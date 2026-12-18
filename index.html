@@ -58,18 +58,24 @@
           </svg>
           <div class="welcome-copy">
             <strong>Try this example</strong>
-            <p>Select any text to edit it, or start with a blank page.</p>
+            <span class="welcome-note">Free PDF. No account needed.</span>
+            <p>Select any text to edit it, or start a blank resume.</p>
           </div>
-          <button
-            id="example"
-            class="btn primary"
-            data-action="new"
-            aria-haspopup="dialog"
-            aria-description="Create a separate resume with no example text or photo."
-            hidden
-          >
-            <i data-icon="fresh"></i>Start yours
-          </button>
+          <div class="welcome-actions">
+            <button
+              id="example"
+              class="btn primary"
+              data-action="new"
+              aria-haspopup="dialog"
+              aria-description="Create a separate resume with no example text or photo."
+              hidden
+            >
+              <i data-icon="fresh"></i>Start yours
+            </button>
+            <button class="btn" data-action="import-start" aria-haspopup="dialog">
+              <i data-icon="upload"></i>Import PDF or Word
+            </button>
+          </div>
         </div>
       </div>
       <div class="actions">
