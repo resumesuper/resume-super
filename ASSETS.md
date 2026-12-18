@@ -8,4 +8,8 @@ A single photorealistic square 1:1, high-quality natural professional headshot f
 
 ## Bundled assets
 
-Inter and Source Serif 4 are self-hosted via Fontsource. The five WebP gallery images in `public/previews/` are captured from the local editor using fictional data by `scripts/previews.mjs`. The interface and contact icons come from Lucide. Distribution notices are included in `public/third-party-notices.txt`.
+Inter and Source Serif 4 are self-hosted via Fontsource. The PDF exporter embeds subsets of the local regular and italic faces at the weights used on the page. The seven WebP gallery images in `public/previews/` are captured from the local editor using fictional data by `scripts/previews.mjs`. The interface and contact icons come from Lucide. Distribution notices are included in `public/third-party-notices.txt`.
+
+## Document tools
+
+PDF.js and its local worker read PDF text. The Word importer uses fflate to read the document body. The docx package creates editable Word documents using fflate and Nano ID. Their package notices are included in the static build. The editor fetches these tools on demand.

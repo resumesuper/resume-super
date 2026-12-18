@@ -1,4 +1,4 @@
-import { PDFDocument, PDFString, rgb, setCharacterSpacing } from 'pdf-lib'
+import { PDFDocument, PDFHexString, rgb, setCharacterSpacing } from 'pdf-lib'
 import fontkit from '@pdf-lib/fontkit'
 import { safeLink } from './marks'
 import { sources } from './pdf-fonts'
@@ -133,7 +133,15 @@ export async function exportPdf(name: string) {
               Subtype: 'Link',
               Rect: [x, y, x + width, y + height],
               Border: [0, 0, 0],
-              A: { Type: 'Action', S: 'URI', URI: PDFString.of(new URL(href).href) },
+              A: {
+                Type: 'Action',
+                S: 'URI', // A URI can contain unmatched parentheses, which would break a PDF literal string.
+                URI: PDFHexString.of(
+                  Array.from(new TextEncoder().encode(new URL(href).href), (byte) =>
+                    byte.toString(16).padStart(2, '0'),
+                  ).join(''),
+                ),
+              },
             })
             page.node.addAnnot(pdf.context.register(annotation))
             const underline = baseline - size * 0.14
