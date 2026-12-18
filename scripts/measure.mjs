@@ -23,7 +23,7 @@ async function run(browser, edits, home = false) {
       times.homepage.push(
         await page.evaluate(async () => {
           const frame = () => new Promise(requestAnimationFrame)
-          while (!document.querySelector('[data-demo-pdf]')) {
+          while (!document.querySelector('[data-demo-toggle]')) {
             if (performance.now() > 15000) throw Error('Home was not ready within 15 seconds')
             await frame()
           }

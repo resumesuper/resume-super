@@ -42,7 +42,7 @@ test('gallery filters, comparison, zoom and returning to all templates work toge
   await expect(cards).toHaveCount(templates.length)
 })
 
-test('the job comparison, review, library and paired documents are visible in both languages', async ({
+test('the job comparison, review, resume copies and paired documents are visible in both languages', async ({
   page,
 }) => {
   await page.goto('/#why')
@@ -52,9 +52,7 @@ test('the job comparison, review, library and paired documents are visible in bo
   for (const lang of ['en', 'id']) {
     await page.locator('#language').selectOption(lang)
     await expect(tour.locator('.exhibit:visible')).toHaveCount(3)
-    await expect(tour.locator('.files')).toContainText(
-      lang === 'id' ? 'CV utama Olivia' : 'Olivia’s master resume',
-    )
+    await expect(tour.locator('#job-copy h3')).toContainText(lang === 'id' ? 'CV untuk kafe' : 'For the café')
     await expect(tour.locator('.missing')).toHaveText(lang === 'id' ? 'Pemetaan GIS' : 'GIS mapping')
     await expect(tour.locator('.correction')).toContainText(
       lang === 'id' ? 'baris yang berulang' : 'repeated line',

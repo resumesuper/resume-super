@@ -40,35 +40,6 @@ function menu() {
   matchMedia('(max-width:985px)').addEventListener('change', close)
 }
 
-function practice(root: HTMLElement, language: 'en' | 'id') {
-  initDemo(root, language)
-  const button = root.querySelector<HTMLButtonElement>('[data-demo-pdf]')!
-  const status = root.querySelector<HTMLElement>('[data-demo-status]')!
-  const id = language === 'id'
-  button.onclick = async () => {
-    const paper = root.querySelector<HTMLElement>('[data-demo-paper]')!.cloneNode(true) as HTMLElement
-    button.disabled = true
-    status.textContent = id ? 'Menyiapkan PDF…' : 'Preparing PDF…'
-    try {
-      const { downloadSample } = await import('./sample-pdf')
-      if (!button.isConnected) return
-      await downloadSample(paper)
-      status.textContent = id ? 'PDF contoh siap.' : 'Sample PDF ready.'
-    } catch (error) {
-      status.textContent =
-        error instanceof Error && error.message === 'Browser font fallback required'
-          ? id
-            ? 'Beberapa karakter tidak didukung. Ganti karakter tersebut lalu coba lagi.'
-            : 'Some characters are unsupported. Replace them and try again.'
-          : id
-            ? 'PDF belum bisa dibuat. Coba lagi.'
-            : 'Couldn’t create the PDF. Please try again.'
-    } finally {
-      button.disabled = false
-    }
-  }
-}
-
 function languages() {
   const pref = 'resumesuper:language'
   const select = document.querySelector<HTMLSelectElement>('#language')!
@@ -89,7 +60,7 @@ function languages() {
     document.querySelector('.language span')!.textContent = language.toUpperCase()
     labels.forEach((render) => render(id))
     gallery(language)
-    practice(demo, language)
+    initDemo(demo, language)
     tour(language)
     revealExamples()
   }
@@ -130,7 +101,7 @@ function revealExamples() {
     { threshold: 0.24 },
   )
   for (const area of document.querySelectorAll(
-    '.exhibit, .papers, .demo-stage, #gallery, .fan, .custom-stage, .rewrite-pair, .vault, .samples, .fit-pages',
+    '.exhibit, .papers, .demo-stage, #gallery, .fan, .custom-stage, .rewrite-pair, .vault, .format-preview, .fit-pages',
   ))
     observer.observe(area)
 }

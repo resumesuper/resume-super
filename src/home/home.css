@@ -912,3 +912,19 @@ footer svg {
     padding: 6px;
   }
 }
+#faq h2 span:last-child {
+  color: #007366;
+}
+@media (min-width: 986px) {
+  #faq h2 {
+    position: sticky;
+    top: 116px;
+    align-self: start;
+    font-size: clamp(36px, 3.65vw, 52px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #faq details[open] p {
+    animation: tour-lift 0.26s ease-out;
+  }
+}

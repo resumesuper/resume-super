@@ -502,42 +502,39 @@ svg.vault-shield {
   color: #00685c;
   font-size: clamp(38px, 4.3vw, 64px);
 }
-.samples {
+.format-preview {
   background: white;
   border: 1px solid #d2e6ee;
   border-radius: 22px;
   box-shadow: 0 12px 42px #236e7a17;
   padding: clamp(24px, 2.8vw, 40px);
 }
-.samples h3 {
+.format-preview h3 {
   margin: 0 0 16px;
   font:
     700 clamp(21px, 1.75vw, 26px)/1.24 'DM Sans',
     sans-serif;
 }
-.samples a {
+.format-preview > div {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 18px 0;
-  justify-content: start;
+  gap: 19px;
+  padding: 16px 0;
 }
-.samples a + a {
+.format-preview > div + div {
   border-top: 1px solid #d4e3eb;
   padding-bottom: 0;
 }
-.samples small {
-  display: block;
-  color: #486173;
-  margin-top: 5px;
-  font-size: 0.92em;
+.format-preview h4 {
+  font-size: clamp(16px, 1.3vw, 18px);
+  margin: 0;
+  font-weight: 650;
+  color: #203f55;
 }
-.samples svg {
-  color: #00675c;
-  margin-left: auto;
-  width: 24px;
-  height: 24px;
-  flex: none;
+.format-preview p {
+  font-size: clamp(15px, 1.2vw, 17px);
+  margin-top: 5px;
+  text-wrap: pretty;
 }
 .file-type {
   display: flex;
@@ -566,14 +563,9 @@ svg.vault-shield {
   opacity: 0.35;
   border-radius: 0 0 0 3px;
 }
-.samples a:last-child .file-type {
+.format-preview > div:last-child .file-type {
   background: #e0edff;
   color: #21559a;
-}
-.samples a:hover b {
-  color: #00695d;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 @media (max-width: 985px) {
   .tour-index {
@@ -754,11 +746,11 @@ svg.vault-shield {
   .match-row span {
     grid-column: 1/-1;
   }
-  .samples {
+  .format-preview {
     padding: 20px;
     font-size: 15px;
   }
-  .samples a {
+  .format-preview > div {
     gap: 11px;
   }
   .file-type {
@@ -788,11 +780,9 @@ svg.vault-shield {
       border-color 0.25s,
       color 0.25s;
   }
-  .samples a svg,
   .tour-index svg {
     transition: transform 0.24s;
   }
-  .samples a:hover svg,
   .tour-index a:hover svg {
     transform: translateY(3px);
   }
@@ -816,7 +806,7 @@ svg.vault-shield {
     animation: mark-words 0.44s 0.12s backwards;
   }
   .proof.arrived .correction,
-  .samples.arrived,
+  .format-preview.arrived,
   .fit-pages.arrived,
   .match.arrived .posting {
     animation: tour-lift 0.46s cubic-bezier(0.23, 0.68, 0.23, 1);

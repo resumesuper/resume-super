@@ -99,15 +99,15 @@ test.describe('mobile feature tour', () => {
     await expect(jobs.locator('.missing')).toHaveText('Pemetaan GIS')
 
     const copies = page.locator('#copies')
-    const active = copies.locator('[data-library-panel][aria-hidden=false]')
-    await expect(active).toContainText('City Print Studio')
-    await copies.getByRole('button', { name: 'Pencapaian' }).tap()
-    await copies.getByRole('button', { name: 'Tambahkan ke contoh' }).tap()
-    await expect(active.locator('p').last()).toHaveText(await active.locator('p').first().innerText())
-    await copies.getByRole('button', { name: 'Urungkan' }).tap()
-    await expect(active.locator('p').last()).toContainText('Tambahkan')
-    await copies.getByRole('button', { name: 'Riwayat versi' }).tap()
-    await expect(active).toContainText(/Kemarin.*Hari ini/s)
+    const original = copies.locator('.copy-doc').first().getByRole('listitem')
+    const copy = copies.locator('#job-copy').getByRole('listitem')
+    await expect(original).toHaveText(['Tutor', 'Kasir', 'Barista'])
+    await expect(copy).toHaveText(['Barista', 'Tutor', 'Kasir'])
+    await copies.getByRole('button', { name: 'Di toko' }).tap()
+    await expect(copy).toHaveText(['Kasir', 'Tutor', 'Barista'])
+    await expect(original).toHaveText(['Tutor', 'Kasir', 'Barista'])
+    await copies.getByRole('button', { name: 'Di kafe' }).tap()
+    await expect(copy.first()).toHaveText('Barista')
     const privacy = page.locator('#privacy')
     await privacy.locator('summary').tap()
     await expect(privacy.getByRole('link')).toHaveAttribute('href', '/editor/?restore=1')
@@ -179,4 +179,82 @@ test('hero rotation can be paused, resumed or replaced by a stable manual choice
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(toggle).toBeHidden()
   await expect(page.locator('#create')).toHaveAttribute('href', '/editor/?start=blank&template=rail')
+})
+
+test('choosing a different job only changes the example copy, including after switching languages', async ({
+  page,
+}) => {
+  await page.goto('/#copies')
+  const original = page.locator('.copy-doc').first().getByRole('listitem')
+  const copy = page.locator('#job-copy')
+  const items = copy.getByRole('listitem')
+  await expect(original).toHaveText(['Tutor', 'Cashier', 'Barista'])
+  await expect(items).toHaveText(['Barista', 'Tutor', 'Cashier'])
+  const retail = page.getByRole('button', { name: 'Retail job' })
+  await retail.press('Enter')
+  await expect(retail).toHaveAttribute('aria-pressed', 'true')
+  await expect(copy.getByRole('heading')).toHaveText('For the store')
+  await expect(items).toHaveText(['Cashier', 'Tutor', 'Barista'])
+  await expect(original).toHaveText(['Tutor', 'Cashier', 'Barista'])
+  await page.locator('#language').selectOption('id')
+  await expect(copy.getByRole('heading')).toHaveText('CV untuk toko')
+  await expect(items.first()).toHaveText('Kasir')
+  await expect(original.first()).toHaveText('Tutor')
+})
+
+test('file guidance and ResumeSuper help point to app actions without offering fictional downloads', async ({
+  page,
+}) => {
+  await page.goto('/#free')
+  const formats = page.locator('#free')
+  await expect(formats).toContainText('PDF for job applications')
+  await expect(formats).toContainText('single-column Word document')
+  await expect(page.locator('a[download], a[href$=".docx"], a[href$=".pdf"]')).toHaveCount(0)
+  await expect(page.getByText(/download (a |.*’s )?sample/i)).toHaveCount(0)
+  const faq = page.locator('#faq')
+  for (const [language, answers] of [
+    [
+      'en',
+      [
+        'without an account',
+        'Import a PDF',
+        'My resumes',
+        'Change template',
+        'Tailor a copy',
+        'Saved achievements',
+        'Restore this version',
+        'Download editable Word file',
+        'restore the backup',
+      ],
+    ],
+    [
+      'id',
+      [
+        'tanpa akun',
+        'Impor PDF',
+        'Daftar CV',
+        'Ganti templat',
+        'Sesuaikan salinan',
+        'Pencapaian tersimpan',
+        'Pulihkan versi ini',
+        'Unduh dokumen Word',
+        'pulihkan cadangan',
+      ],
+    ],
+  ] as const) {
+    await page.locator('#language').selectOption(language)
+    const topics = faq.locator('details')
+    await expect(topics).toHaveCount(answers.length)
+    for (const [i, answer] of answers.entries()) {
+      const topic = topics.nth(i)
+      await topic.locator('summary').press('Enter')
+      await expect(topic.locator('p')).toBeVisible()
+      await expect(topic).toContainText(answer)
+      await topic.locator('summary').press('Space')
+      await expect(topic.locator('p')).toBeHidden()
+    }
+    for (const action of ['import', 'library', 'restore']) {
+      await expect(faq.locator('a[href="/editor/?' + action + '=1"]')).toHaveCount(1)
+    }
+  }
 })

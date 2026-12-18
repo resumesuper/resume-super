@@ -9,7 +9,7 @@ test('home starts locally with the editor, conversions and PDF tools deferred', 
   page.on('request', (req) => requests.push(req.url()))
   await page.goto('/')
   await expect(page.locator('.featured img')).toBeVisible()
-  await expect(page.locator('[data-demo-pdf]')).toBeEnabled()
+  await expect(page.locator('[data-demo-toggle]')).toBeEnabled()
   const origin = new URL(page.url()).origin
   expect(requests.every((url) => url.startsWith(origin + '/'))).toBe(true)
   const scripts = [...new Set(requests.filter((url) => url.endsWith('.js')))]
