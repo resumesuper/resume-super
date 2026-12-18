@@ -105,6 +105,25 @@ export async function saveDraft(draft: Draft): Promise<Draft> {
   })
 }
 
+// Check the source and reserve a distinct name in the same transaction. Only
+// conflict recovery intentionally copies a stale tab's in-memory changes.
+export function copyDraft(source: Draft, rescue = false): Promise<Draft> {
+  const original = validateDraft(source)
+  const copy = asNewDocument(original)
+  return transaction('readwrite', async (docs) => {
+    if (!rescue && original.revision) sameRevision(await current(docs, original.id), original)
+    const names = new Set((await request(docs.getAll())).map((row) => row.data?.name))
+    for (let n = 1; ; n++) {
+      const suffix = n === 1 ? ' – Copy' : ' – Copy ' + n
+      copy.data.name = original.data.name.slice(0, 80 - suffix.length).trimEnd() + suffix
+      if (!names.has(copy.data.name)) break
+    }
+    copy.revision = 1
+    await request(docs.add(copy))
+    return copy
+  })
+}
+
 export async function importDrafts(drafts: Draft[]): Promise<Draft[]> {
   // Validate all members first, then commit fresh IDs together or none at all.
   const copies = drafts.map((d) => ({ ...asNewDocument(validateDraft(d)), revision: 1 }))
@@ -132,19 +151,31 @@ export function deleteDraft(draft: Draft): Promise<void> {
   })
 }
 
-export async function clearAll(): Promise<void> {
+type Snapshot = Pick<Draft, 'id' | 'revision'>[]
+
+export async function clearAll(expected: Snapshot, legacy: string | null): Promise<void> {
   await transaction('readwrite', async (docs, meta) => {
-    // Clear the old source too so a later reload cannot migrate deleted data.
-    localStorage.removeItem(legacyKey)
-    localStorage.removeItem('resumesuper:tip')
+    // getAll returns primary key order. Include unreadable records in the
+    // comparison so the confirmation cannot silently cover a changed library.
+    const rows = await request(docs.getAll())
+    if (
+      rows.length !== expected.length ||
+      rows.some((row, i) => row.id !== expected[i].id || row.revision !== expected[i].revision) ||
+      localStorage.getItem(legacyKey) !== legacy
+    )
+      throw new Error('Your library changed in another tab. Reopen My resumes before clearing this device.')
     await request(docs.clear())
     await request(meta.clear())
   })
+  // Local storage cannot roll back with IndexedDB. Retire the exact legacy
+  // source only after the database confirms the clear has committed.
+  if (localStorage.getItem(legacyKey) === legacy) localStorage.removeItem(legacyKey)
+  localStorage.removeItem('resumesuper:tip')
 }
 
 type Library = { drafts: Draft[]; activeId?: string; warning?: string }
 
-function readLibrary(): Promise<Library> {
+export function readLibrary(): Promise<Library & { snapshot: Snapshot }> {
   return transaction('readonly', async (docs, meta) => {
     const draftRows = await request(docs.getAll())
     const active = await request(meta.get(activeKey))
@@ -160,7 +191,8 @@ function readLibrary(): Promise<Library> {
     }
     drafts.sort((a, b) => b.updatedAt - a.updatedAt)
     const activeId = drafts.find((d) => d.id === active && !d.trashed)?.id
-    return { drafts, activeId, warning }
+    const snapshot = draftRows.map(({ id, revision }) => ({ id, revision }))
+    return { drafts, activeId, warning, snapshot }
   })
 }
 

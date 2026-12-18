@@ -2,6 +2,7 @@ import { createResume, section, type Resume } from './model'
 import { $, choice, escape, gallery, icon, tool } from './ui'
 import {
   clearAll,
+  copyDraft,
   type Draft,
   decodeBackup,
   deleteDraft,
@@ -12,6 +13,7 @@ import {
   listDrafts,
   makeDraft,
   MAX_BACKUP_BYTES,
+  readLibrary,
   saveDraft,
   ConflictError,
 } from './storage'
@@ -90,7 +92,8 @@ export function library(hooks: Hooks) {
     editor.setAttribute('aria-busy', String(value))
   }
   const file = $<HTMLInputElement>('#backup-file')
-  let listed: Draft[] = []
+  let listed: Awaited<ReturnType<typeof readLibrary>> = { drafts: [], snapshot: [] }
+  let legacyToClear: string | null = null
   let pending: Draft[] = []
   let selected = 'classic'
   let busy = false
@@ -113,7 +116,7 @@ export function library(hooks: Hooks) {
       ${choice('start-first', 'school', 'First job', 'data-note="Education, projects and volunteering"')}
       ${choice('start-work', 'work', 'Experienced', 'data-note="Work history and accomplishments"')}
       ${choice('start-skip', 'page', 'Start with default sections')}
-      <p class="fine">This creates a separate resume. Your existing work stays here.</p>
+      <p class="fine">Your new resume starts with no example text or photo. Your existing work stays here.</p>
       <button class="change-link" data-action="restore">Restore from backup</button>`,
     )
   }
@@ -164,13 +167,14 @@ export function library(hooks: Hooks) {
   }
   async function showLibrary(trash = false) {
     if (!(await ready())) return
-    listed = (await listDrafts()).sort((a, b) => b.updatedAt - a.updatedAt)
-    const visible = listed.filter((d) => d.trashed === trash)
-    const count = listed.filter((d) => d.trashed).length
+    listed = await readLibrary()
+    const visible = listed.drafts.filter((d) => d.trashed === trash)
+    const count = listed.drafts.filter((d) => d.trashed).length
     modal(
       trash ? 'Trash' : 'My resumes',
       `
       <div class="doc-library">
+        ${listed.warning ? '<p>' + escape(listed.warning) + '</p>' : ''}
         ${
           trash
             ? '<p>Open a resume to restore it. Items stay here until you delete them permanently.</p>'
@@ -180,18 +184,23 @@ export function library(hooks: Hooks) {
         <div class="doc-list">${visible.map((d) => documentRow(d, d.id === session.draft.id)).join('') || '<p class="empty-list">' + (trash ? 'Trash is empty.' : 'Create your first resume or restore a backup from this device.') + '</p>'}</div>
         <div class="doc-actions minor">
           ${trash ? '<button data-action="library">Back to resumes</button>' : `<button data-action="trashed">${icon('delete')}Trash (${count})</button>`}
-          ${listed.length ? '<button data-action="all-backups">Back up all</button>' : ''}
+          ${listed.drafts.length ? '<button data-action="all-backups">' + (listed.warning ? 'Back up readable resumes' : 'Back up all') + '</button>' : ''}
           <button data-action="clear-local">Clear device</button>
         </div>
         <p class="fine">Stored in this browser on this device. Keep a backup to take your work elsewhere.</p>
       </div>`,
     )
   }
-  function backup(docs: Draft[], bulk: boolean) {
+  function backup(docs: Draft[], bulk: boolean, partial = false) {
+    if (!docs.length) throw new Error('No readable resumes remain. Reopen My resumes to check your library.')
     pending = structuredClone(docs)
+    const summary = bulk
+      ? `This file contains ${docs.length} saved resume${docs.length === 1 ? '' : 's'}, including any in Trash.`
+      : `This file lets you edit ${escape(docs[0].data.name)} in another browser.`
     modal(
       'Download editable backup',
-      `<p>${bulk ? 'All ' + pending.length + ' saved resumes, including any in Trash, will be in one file.' : 'This file lets you edit ' + escape(docs[0].data.name) + ' in another browser.'} It contains personal details, hidden entries and photos. Keep it private. Send employers the PDF instead.</p>
+      `<p>${summary} Keep it private. It can include personal details, hidden entries and photos. Send employers the PDF instead.</p>
+      ${partial ? '<p>Some local data could not be read and will be missing from this backup. Keep your browser data until you recover it.</p>' + legacyAction() : ''}
       <button class="btn primary wide" data-action="save-json" data-bulk="${bulk}">${icon('download')} Download backup</button>`,
     )
   }
@@ -231,14 +240,8 @@ export function library(hooks: Hooks) {
       )
     }
   })
-  function copy(doc: Draft) {
-    const cloned = makeDraft(doc.data, doc.sample)
-    cloned.data.name = doc.data.name.slice(0, 73) + ' – Copy'
-    if (doc.needsReview) cloned.needsReview = true
-    return cloned
-  }
   async function perform(action: string, el: HTMLElement) {
-    const doc = listed.find((d) => d.id === el.dataset.doc)
+    const doc = listed.drafts.find((d) => d.id === el.dataset.doc)
     switch (action) {
       case 'browse-start':
         modal(
@@ -285,7 +288,7 @@ export function library(hooks: Hooks) {
         else toast('Saved locally')
         return
       case 'rescue':
-        await saveNew(copy(session.draft))
+        open(await copyDraft(session.draft, true))
         toast('Your changes are saved in a separate copy.')
         return
       case 'latest':
@@ -314,8 +317,8 @@ export function library(hooks: Hooks) {
       case 'tailor':
       case 'copy':
         if (await ready()) {
-          await saveNew(copy(doc ?? session.draft))
-          if (session.state === 'saved') toast('Copy created. The original is unchanged.')
+          open(await copyDraft(doc ?? session.draft))
+          toast('Copy created. The original is unchanged.')
         }
         return
       case 'trash':
@@ -345,9 +348,11 @@ export function library(hooks: Hooks) {
       case 'backup':
         backup([session.draft], false)
         return
-      case 'all-backups':
-        backup(await listDrafts(), true)
+      case 'all-backups': {
+        const library = await readLibrary()
+        backup(library.drafts, true, !!library.warning || legacyBackup() !== null)
         return
+      }
       case 'save-json':
         fileDownload(
           el.dataset.bulk === 'true' ? 'ResumeSuper library' : pending[0].data.name,
@@ -377,16 +382,28 @@ export function library(hooks: Hooks) {
         return
       }
       case 'clear-local':
+        legacyToClear = legacyBackup()
         modal(
           'Clear this device?',
           '<p>This permanently removes all drafts, photos, trash and original migration data saved by ResumeSuper in this browser. Downloaded files stay on your device.</p>' +
-            choice('all-backups', 'download', 'Back up all first') +
+            (listed.warning
+              ? '<p>Some local resumes are unreadable. Clearing this device also deletes those records.</p>'
+              : '') +
+            legacyAction() +
+            (listed.drafts.length
+              ? choice(
+                  'all-backups',
+                  'download',
+                  listed.warning ? 'Back up readable resumes' : 'Back up all first',
+                )
+              : '') +
             choice('forget', 'delete', 'Permanently clear local data'),
         )
         return
       case 'forget':
-        await clearAll()
-        listed = []
+        await clearAll(listed.snapshot, legacyToClear)
+        listed = { drafts: [], snapshot: [] }
+        legacyToClear = null
         pending = []
         oldWarning = ''
         open(makeDraft(createResume(true), true))

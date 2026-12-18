@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
 import { build } from 'vite'
 import { legacyCases, broken } from './fixtures/m1'
 import baseline from './fixtures/m1-baseline.json' with { type: 'json' }
@@ -218,6 +219,36 @@ test('restore into another origin preserves user data and assigns new identities
   }
 })
 
+test('copying the same master concurrently reserves distinct names and rejects stale sources', async ({
+  page,
+}) => {
+  const result = await page.evaluate(async (raw) => {
+    const db = window.vault
+    const initial = db.decodeBackup(raw)[0]
+    initial.data.name = 'Sam Rivera'
+    initial.data.design.paper = 'letter'
+    initial.data.sections[1].entries[0].hidden = true
+    const original = await db.saveDraft(initial)
+    const copies = await Promise.all([db.copyDraft(original), db.copyDraft(original)])
+    const changed = structuredClone(original)
+    changed.data.profile.role = 'Events assistant'
+    const latest = await db.saveDraft(changed)
+    const stale = await db.copyDraft(original).catch((error) => error instanceof db.ConflictError)
+    return { stale, original, copies, latest, library: await db.listDrafts() }
+  }, JSON.stringify(legacyCases.edited))
+  expect(result.stale).toBe(true)
+  expect(result.library).toHaveLength(3)
+  expect(result.library).toContainEqual(result.latest)
+  expect(result.copies.map((copy) => copy.data.name).sort()).toEqual([
+    'Sam Rivera – Copy',
+    'Sam Rivera – Copy 2',
+  ])
+  for (const copy of result.copies) {
+    expect(copy.needsReview).toBe(true)
+    expect({ ...copy.data, name: result.original.data.name }).toEqual(result.original.data)
+  }
+})
+
 test('malformed, oversized, and unsafe files cannot be restored', async ({ page }) => {
   const failed = await page.evaluate(async (text) => {
     const { decodeBackup, encodeBackup, MAX_BACKUP_BYTES } = window.vault
@@ -236,6 +267,12 @@ test('malformed, oversized, and unsafe files cannot be restored', async ({ page 
         { design: { ...base.data.design, color: 'url(https://example.com)' } },
         { html: '<script>bad</script>' },
         { sections: [base.data.sections[0], base.data.sections[0]] },
+        {
+          sections: [
+            base.data.sections[0],
+            { ...base.data.sections[1], id: base.data.sections[0].id + '-0-0' },
+          ],
+        },
         { sections: [{ ...base.data.sections[0], id: '" onclick="bad' }] },
         { sections: [{ ...base.data.sections[0], kind: 'constructor' }] },
         { sections: [{ ...base.data.sections[0], entries: [] }] },
@@ -283,6 +320,74 @@ test('simulated quota failure rolls back a batch and leaves current revision unc
   expect(result.docs).toEqual([result.initial])
 })
 
+test('a save interrupted after put offers the latest text as an emergency backup, then retries', async ({
+  page,
+}) => {
+  await page.goto('/?start=blank')
+  await page.locator('[data-action=start-first]').click()
+  await page.locator('.fullName').fill('Sam Rivera')
+  await expect(page.locator('#status')).toHaveText('Saved locally')
+  await page.evaluate(() => {
+    const put = IDBObjectStore.prototype.put
+    IDBObjectStore.prototype.put = function (value, key) {
+      const req = put.call(this, value, key)
+      if (this.name === 'drafts') {
+        IDBObjectStore.prototype.put = put
+        req.addEventListener('success', () => this.transaction.abort())
+      }
+      return req
+    }
+  })
+  await page.locator('.role').fill('Events assistant')
+  await expect(page.locator('#status')).toHaveText('Not saved')
+  await page.addScriptTag({ content: script })
+  const previous = await page.evaluate(async () => (await window.vault.listDrafts())[0])
+  expect(previous.data.profile.role).toBe('')
+  await page.locator('#notice button').click()
+  await page.locator('dialog [data-action=backup]').click()
+  const download = page.waitForEvent('download')
+  await page.locator('[data-action=save-json]').click()
+  const json = await readFile(await (await download).path(), 'utf8')
+  const [recovered] = await page.evaluate((raw) => window.vault.decodeBackup(raw), json)
+  expect(recovered.data.profile).toMatchObject({ fullName: 'Sam Rivera', role: 'Events assistant' })
+  await page.locator('#notice button').click()
+  await page.locator('[data-action=retry]').click()
+  await expect(page.locator('#status')).toHaveText('Saved locally')
+  const [saved] = await page.evaluate(() => window.vault.listDrafts())
+  expect(saved.revision).toBe(previous.revision + 1)
+  expect(saved.data).toEqual(recovered.data)
+})
+
+test('clear rejects a changed library and an aborted clear preserves the original recovery file', async ({
+  page,
+}) => {
+  const result = await page.evaluate(
+    async ({ key, raw }) => {
+      const db = window.vault
+      const original = await db.saveDraft(db.decodeBackup(raw)[0])
+      const { snapshot } = await db.readLibrary()
+      original.data.profile.role = 'Changed in another tab'
+      const latest = await db.saveDraft(original)
+      const stale = await db.clearAll(snapshot, null).catch(() => true)
+      const refreshed = await db.readLibrary()
+      localStorage.setItem(key, raw)
+      const legacyChanged = await db.clearAll(refreshed.snapshot, null).catch(() => true)
+      const clear = IDBObjectStore.prototype.clear
+      IDBObjectStore.prototype.clear = function () {
+        if (this.name === 'meta') throw new DOMException('Interrupted', 'AbortError')
+        return clear.call(this)
+      }
+      const aborted = await db.clearAll(refreshed.snapshot, raw).catch((e) => e.name === 'AbortError')
+      IDBObjectStore.prototype.clear = clear
+      return { stale, legacyChanged, aborted, latest, drafts: await db.listDrafts(), raw: db.legacyBackup() }
+    },
+    { key, raw: JSON.stringify(legacyCases.edited) },
+  )
+  expect(result.stale && result.legacyChanged && result.aborted).toBe(true)
+  expect(result.drafts).toEqual([result.latest])
+  expect(result.raw).toBe(JSON.stringify(legacyCases.edited))
+})
+
 test('trash, recovery, stale delete, permanent delete and clear preserve unrelated data', async ({
   page,
 }) => {
@@ -311,7 +416,7 @@ test('trash, recovery, stale delete, permanent delete and clear preserve unrelat
       await db.importDrafts([original])
       localStorage.setItem(key, raw)
       localStorage.setItem('unrelated', 'untouched')
-      await db.clearAll()
+      await db.clearAll((await db.readLibrary()).snapshot, raw)
       return {
         hidden,
         active,

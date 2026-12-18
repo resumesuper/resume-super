@@ -136,6 +136,14 @@ function resume(value: unknown, legacy: boolean): Resume {
       entries: list(s.entries, LIMITS.entries, 1).map(entry),
     }
   }
+  // A heading and an entry field share the same editor lookup table. A
+  // crafted heading ID must never redirect edits to another section's line.
+  const sections = list(data.sections, LIMITS.sections).map(section)
+  const sectionIds = new Set(sections.map((s) => s.id))
+  for (const { id } of sections) {
+    const field = /^(.+)-\d+-(?:title|subtitle|location|dates|\d+)$/.exec(id)
+    check(!field || !sectionIds.has(field[1]), 'This backup contains conflicting field IDs.')
+  }
   return {
     name: text(data.name),
     profile: {
@@ -155,7 +163,7 @@ function resume(value: unknown, legacy: boolean): Resume {
       gap: integer(style.gap, 14, 40),
       margin: integer(style.margin, 32, 74),
     },
-    sections: list(data.sections, LIMITS.sections).map(section),
+    sections,
   }
 }
 
