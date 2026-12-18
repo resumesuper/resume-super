@@ -88,10 +88,18 @@ export function reviewHtml(data: Resume, starts: string[], cover = false) {
       : ''
   }
   ${list.map((x) => `<button class="choice issue" data-action="fix" data-target="${escape(x.field)}">${icon('warning')}<span>${escape(x.label)}<small>${escape(x.detail)}</small></span>${icon('next')}</button>`).join('')}
+  ${
+    cover
+      ? ''
+      : `<div class="review-tools">
+    ${choice('inspect', 'review', 'Readability and writing', 'data-note="Check headings, bullets, spacing and PDF text."')}
+    ${choice('job-match', 'work', 'Compare a job description', 'data-note="See which terms appear in your resume."')}
+    </div>`
+  }
   ${choice('plain-text', 'content', 'Check text order')}
   ${choice('word', 'download', 'Download editable Word file')}
   <p class="fine">Word uses a single column for easy editing. Page breaks and fonts may change.</p>
-  <p class="fine">This local check covers contact details, entries and dates. It cannot predict a hiring decision.</p>
+
   <button class="btn primary wide" data-action="review-preview">${icon('eye')}${cover ? 'Preview cover letter' : 'Preview resume'}</button>`
 }
 

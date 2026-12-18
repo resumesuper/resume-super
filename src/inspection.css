@@ -1,0 +1,46 @@
+dialog:has(.inspection) {
+  width: min(534px, calc(100% - 24px));
+  scroll-padding-block: 10px;
+}
+.inspection h3 {
+  margin: 16px 0 5px;
+  padding: 10px 12px;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  background: #f2f6fc;
+  color: #30487a;
+  border-radius: 8px;
+  gap: 10px;
+}
+.check-row > span {
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #43536a;
+  font-weight: 400;
+}
+.check-row strong,
+.check-row small {
+  display: block;
+}
+.check-row strong {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  margin: 2px 0;
+}
+.check-row small {
+  color: #24519d;
+  font-size: 12px;
+}
+.check-row + .check-row {
+  border-top: 1px solid #e5eaf2;
+}
+.inspection [data-action='verify-pdf'] {
+  border: 1px solid #cad7f6;
+  border-radius: 10px;
+}
+.inspection .fine {
+  margin-bottom: 8px;
+}

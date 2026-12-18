@@ -1,0 +1,115 @@
+#job-match {
+  width: min(560px, 94vw);
+  overscroll-behavior: contain;
+}
+#job-match :is(button, textarea, #job-summary):focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+#job-match header {
+  margin-bottom: 12px;
+}
+#job-match button {
+  white-space: normal;
+  height: auto;
+  min-height: 44px;
+}
+#job-match .icon-btn {
+  width: 44px;
+}
+#job-match label {
+  font-weight: 600;
+}
+#job-match textarea {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  border: 1px solid #8796ad;
+  border-radius: 8px;
+  padding: 10px;
+  font: inherit;
+  color: inherit;
+  font-size: 16px;
+  line-height: 1.45;
+  resize: vertical;
+  height: clamp(84px, 20dvh, 180px);
+}
+#job-match p {
+  font-size: 13px;
+  margin: 5px 0 10px;
+}
+#job-match #job-privacy {
+  display: flex;
+  align-items: start;
+  gap: 6px;
+}
+#job-privacy svg {
+  width: 15px;
+  height: 19px;
+}
+#job-match .job-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+#job-match .job-actions .text-btn {
+  color: var(--blue);
+  padding-inline: 2px;
+}
+#job-match [role='alert'] {
+  color: #963021;
+}
+#job-match [role='alert']:empty {
+  display: none;
+}
+#job-results {
+  border-top: 1px solid var(--border);
+  margin-top: 14px;
+}
+#job-results :is(h3, h4) {
+  margin: 14px 0 0;
+}
+#job-results h3 {
+  font-size: 16px;
+}
+#job-results ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+#job-results li {
+  display: grid;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 6px 9px;
+  background: #f2f4f8;
+  color: #364763;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+#job-results #job-found li {
+  color: #175c51;
+  background: #eaf7f3;
+}
+#job-results li b {
+  font-weight: 600;
+}
+#job-results li span {
+  font-size: 12px;
+}
+#job-match #job-done {
+  margin-top: 18px;
+}
+@media (max-width: 420px) {
+  #job-match {
+    padding: 14px;
+  }
+  #job-match .btn {
+    padding-inline: 10px;
+  }
+}

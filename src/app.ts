@@ -298,6 +298,52 @@ function chooseTemplate() {
     '<p>Try a design on your own text before applying it.</p>' + gallery(data.design.template),
   )
 }
+function showReview() {
+  // Empty editor prompts can push real content onto a phantom extra page.
+  const origin = position()
+  const output = visiblePageText()
+  workspace.scrollTo(origin.left, origin.top)
+  modal(cover ? 'Review cover letter' : 'Review your resume', reviewHtml(data, output.map(excerpt), cover))
+}
+
+// Keep optional tools out of the initial bundle. Closing the loading dialog
+// also cancels opening the tool when a slow chunk eventually arrives.
+function loadTool(title: string, load: () => Promise<() => void>) {
+  modal(title, '<p role="status">Opening…</p>')
+  const status = $('[role=status]', dialog)
+  void load()
+    .then((open) => {
+      if (!dialog.open || !status.isConnected) return
+      dialog.close()
+      open()
+    })
+    .catch(() => {
+      if (status.isConnected && dialog.open)
+        status.textContent = 'Could not load this tool. Close and try again.'
+    })
+}
+
+async function testPdf() {
+  const controller = new AbortController()
+  modal('Test PDF text order', '<p role="status">Reading your PDF on this device…</p>')
+  const status = $('[role=status]', dialog)
+  // An earlier Review dialog can dispatch a queued close after this one opens.
+  const cancel = () => {
+    if (!dialog.open || !status.isConnected) controller.abort()
+  }
+  dialog.addEventListener('close', cancel)
+  let result: string
+  try {
+    const { checkPdf } = await import('./check-pdf')
+    result = await checkPdf(controller.signal)
+  } catch (error) {
+    result = '<p>' + exportMessage(error) + '</p>' + choice('plain-text', 'content', 'Check text order')
+  } finally {
+    dialog.removeEventListener('close', cancel)
+  }
+  if (!controller.signal.aborted && dialog.open && status.isConnected)
+    modal('Test PDF text order', result + choice('inspect', 'back', 'Back to checks'))
+}
 
 async function tryDesign(template?: string) {
   setPreview(true)
@@ -668,17 +714,46 @@ document.addEventListener('click', (e) => {
       break
     case 'review-end':
     case 'review-back':
-    case 'review': {
-      // Empty editor prompts can push real content onto a phantom extra page.
-      const origin = position()
-      const output = visiblePageText()
-      workspace.scrollTo(origin.left, origin.top)
-      modal(
-        cover ? 'Review cover letter' : 'Review your resume',
-        reviewHtml(data, output.map(excerpt), cover),
-      )
+    case 'review':
+      showReview()
+      break
+    case 'inspect':
+      loadTool('Readability and writing', async () => {
+        const { inspectionHtml } = await import('./inspection')
+        return () => modal('Readability and writing', inspectionHtml(data))
+      })
+      break
+    case 'inspect-design': {
+      designing = true
+      sidebar()
+      if (btn('open-panel').offsetWidth) setPanel(true)
+      const key = el.dataset.target!
+      const dest =
+        key === 'templates' || key === 'color' ? btn(key) : $('[data-setting="' + key + '"]', panel)
+      dest.focus()
+      dest.scrollIntoView({ block: 'nearest' })
       break
     }
+    case 'inspect-bullet': {
+      // Some imported jobs have no bullet field yet. Only create the first
+      // editable line when the person chooses this specific suggestion.
+      const target = el.dataset.target!
+      const title = $('[data-field="' + CSS.escape(target.slice(0, -1) + 'title') + '"]', resume)
+      if (title) {
+        const entry = context(title).record
+        if (!entry.lines.length) update(() => entry.lines.push(''), target)
+      }
+      break
+    }
+    case 'verify-pdf':
+      void testPdf()
+      break
+    case 'job-match':
+      loadTool('Compare a job description', async () => {
+        const { showJobMatch } = await import('./job-match')
+        return () => showJobMatch(data, showReview)
+      })
+      break
     case 'review-preview':
       setPreview(true)
       btn('preview').focus()
