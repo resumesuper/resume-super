@@ -19,7 +19,8 @@ export const id: Record<string, string> = {
 
   'Start a new resume': 'Buat CV baru',
   'Try this example': 'Coba contoh ini',
-  'Select any text to edit it, or start with a blank page.':
+  'Free PDF. No account needed.': 'PDF gratis. Tanpa akun.',
+  'Select any text to edit it, or start a blank resume.':
     'Pilih teks untuk mengeditnya atau buat CV kosong.',
   'You’ll start with no example text or photo. Your other resumes stay here.':
     'CV baru tidak berisi teks atau foto contoh. CV lain tetap tersimpan di sini.',

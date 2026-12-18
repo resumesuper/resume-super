@@ -125,21 +125,26 @@ function toast(message: string) {
   toastTimer = window.setTimeout(() => (el.hidden = true), 3300)
 }
 function sidebar() {
+  document.body.classList.toggle('tip-dismissed', !tip)
   panel.innerHTML = designing ? design(data, cover) : contents(data, files.session.draft.sample, cover)
   if (!tip) $('#hint')?.remove()
   btn('content').setAttribute('aria-pressed', String(!designing))
   btn('design').setAttribute('aria-pressed', String(designing))
+  if (!designing && lastField) {
+    const field = $('[data-field="' + CSS.escape(lastField) + '"]', resume)
+    if (field) indicateField(field)
+  }
 }
 function draw() {
   $('#doc-title').textContent =
     files.session.draft.sample && data.name === 'My Resume' ? t('Example') : data.name
-  sidebar()
   resume.classList.toggle('letter', cover)
   $('span', btn('review-end')).textContent = cover ? 'Review cover letter' : 'Review resume'
   resume.innerHTML = render(data, cover)
   if (preview) lockFields(true)
   else resume.setAttribute('aria-label', cover ? 'Editable cover letter' : 'Editable resume')
   prepareTemplate(data)
+  sidebar()
   applyStyle(data.design)
   paginate()
 }
@@ -219,7 +224,7 @@ function restorePosition(origin: EditorPosition) {
   workspace.scrollTo(origin.left, origin.top)
   return !!field
 }
-function focusField(id: string) {
+function focusField(id: string, select = true) {
   setPanel(false)
   const el = $('[data-field="' + CSS.escape(id) + '"]', resume)
   if (!el) return
@@ -228,6 +233,7 @@ function focusField(id: string) {
   el.scrollIntoView({ block: 'center', inline: 'nearest' })
   const range = new Range()
   range.selectNodeContents(el)
+  if (!select) range.collapse(false)
   getSelection()?.removeAllRanges()
   getSelection()?.addRange(range)
 }
@@ -428,9 +434,22 @@ resume.addEventListener('focusin', (event) => {
   if (!el.dataset.field) return
   lastField = el.dataset.field
   lastCaret = undefined
+  indicateField(el)
+})
+
+function indicateField(el: HTMLElement) {
+  const section = el.closest<HTMLElement>('[data-id]')?.dataset.id
+  $('.jump[aria-current]', panel)?.removeAttribute('aria-current')
+  if (section)
+    $('.nav-row[data-id="' + CSS.escape(section) + '"] .jump', panel)?.setAttribute(
+      'aria-current',
+      'location',
+    )
   const guide = $('#guide-text')
   if (guide) guide.textContent = guidance(el)
-})
+  const shortcut = $('#next-hint')
+  if (shortcut) shortcut.hidden = el.matches('.body')
+}
 resume.addEventListener('input', (event) => {
   const el = event.target as HTMLElement
   const id = el.dataset.field!
@@ -555,7 +574,15 @@ resume.addEventListener('beforeinput', (event) => {
   } else if (enter) {
     e.preventDefault()
     if (el.classList.contains('body')) insertPlainText(el, '\n')
-    else el.blur()
+    else {
+      // Keep Tab available for every control. Enter follows the fields in
+      // reading order, skipping headings and leaving existing words intact.
+      beforeInput = undefined
+      const inputs = all('.field', resume)
+      const next = inputs.slice(inputs.indexOf(el) + 1).find((field) => !field.matches('.section-name'))
+      if (next) focusField(next.dataset.field!, false)
+      else btn('review-end').focus()
+    }
   }
 })
 panel.addEventListener('change', (e) => {
@@ -672,6 +699,7 @@ document.addEventListener('click', (e) => {
         })
         .catch(() => toast('Unable to load the language. Try again.'))
       break
+    case 'import-start':
     case 'import-file':
       void import('./importer')
         .then((module) => module.startImport(files.importResume))
@@ -796,6 +824,7 @@ document.addEventListener('click', (e) => {
       break
     case 'dismiss':
       tip = false
+      document.body.classList.add('tip-dismissed')
       $('#hint').remove()
       try {
         localStorage.setItem('resumesuper:tip', '1')
@@ -816,6 +845,7 @@ document.addEventListener('click', (e) => {
           : first === -1
             ? id
             : id + '-' + first + '-' + (isText(s.kind) ? '0' : 'title'),
+        false,
       )
       break
     }
@@ -829,7 +859,8 @@ document.addEventListener('click', (e) => {
       if (data.sections.length >= LIMITS.sections) return toast('This resume has reached its section limit.')
       const item = section(el.dataset.kind as Kind)
       item.label = t(item.label)
-      update(() => data.sections.push(item), item.id)
+      const target = item.kind === 'custom' ? item.id : item.id + '-0-' + (isText(item.kind) ? '0' : 'title')
+      update(() => data.sections.push(item), target)
       break
     }
     case 'visibility':
@@ -972,6 +1003,7 @@ document.addEventListener('click', (e) => {
       modal(
         'Help & shortcuts',
         `<p>Click text to change it. Use the + beside a section heading for a new entry. Press Enter in a bullet to add another.</p>
+        <p>Press Enter in a short field to move to the next detail. Tab also reaches buttons and headings.</p>
         <p>Drag the six dots to reorder sections or click them for more options. Use the eye to hide a section without deleting it.</p>
         <p>Select text to format it. Use Ctrl/⌘ B for bold, I for italics and K for links. Press F1 in a field for writing help.</p>
         <p>Undo with Ctrl/⌘ Z. Redo with Ctrl/⌘ Shift Z.</p>

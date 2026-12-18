@@ -466,7 +466,7 @@ test.describe('First application on an emulated phone', () => {
     await page.locator('.mobile-tools').tap()
     await page.getByRole('button', { name: 'Add section' }).tap()
     await page.getByRole('button', { name: 'Languages', exact: true }).tap()
-    await editor.getByRole('button', { name: 'Save and edit next field' }).tap()
+    await expect(editor.locator('#touch-title')).toHaveText('Write your languages')
     await write('Write your languages', 'English and Spanish')
     await page.locator('#preview').tap()
     await expect(page.locator('.portrait')).toBeHidden()

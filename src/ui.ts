@@ -167,7 +167,8 @@ export function contents(data: Resume, sample = false, cover = false) {
     <p class="fine">Personal details and design are shared with your resume. Download each document separately.</p>
     ${letterKeys.map((key) => choice('letter-field', 'line', letterLabels[key], 'data-target="letter.' + key + '"')).join('')}`
 
-  return `<h2>Resume sections</h2>
+  const hint = `<div id="hint"><span>${icon('tip')}</span><p><span id="guide-text" role="status">${sample ? 'Try editing this example, or start yours without the sample text or photo.' : 'Select a field to edit it. Empty fields disappear in Preview and your PDF.'}</span>${sample ? '<button data-action="blank">Start with a blank resume</button>' : '<small id="next-hint" hidden>Enter for the next field</small>'}</p>${tool('dismiss', 'x', 'Dismiss tip')}</div>`
+  return `${sample ? '' : hint}<h2>Resume sections</h2>
     <div class="section-list">
       <div class="nav-row" data-id="profile">
         <span class="fixed"></span>
@@ -187,7 +188,7 @@ export function contents(data: Resume, sample = false, cover = false) {
     </div>
     <button class="add-section" data-action="add-section">${icon('plus')}Add section</button>
     <button class="add-letter" data-action="letter">${icon('email')}Cover letter${icon('next')}</button>
-    <div id="hint"><span>${icon('tip')}</span><p><span id="guide-text" role="status">${sample ? 'Try editing this example, or start yours without the sample text or photo.' : 'Select a field to edit it. Empty fields disappear in Preview and your PDF.'}</span>${sample ? '<button data-action="blank">Start with a blank resume</button>' : ''}</p>${tool('dismiss', 'x', 'Dismiss tip')}</div>`
+    ${sample ? hint : ''}`
 }
 
 export const colors = {
@@ -283,8 +284,8 @@ function personal(data: Resume) {
   const contacts = { email: 'Email', phone: 'Phone', address: 'City, State', website: 'Website' }
   return `<section data-id="profile" class="unit personal">
     <div class="identity">
-      <div>${detail('fullName', 'Your name')}${detail('role', 'Job title')}</div>
       <button class="portrait ${!data.photo ? 'empty' : ''}" data-action="photo" aria-label="Profile photo">${photo}</button>
+      <div>${detail('fullName', 'Your name')}${detail('role', 'Job title')}</div>
     </div>
     <div class="contacts">${(Object.keys(contacts) as (keyof typeof contacts)[])
       .map((key) => `<div class="contact">${icon(key)}${detail(key, contacts[key])}</div>`)

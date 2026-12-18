@@ -32,6 +32,9 @@ const id: Record<string, string> = {
   Content: 'Isi',
   Design: 'Desain',
   'Help & shortcuts': 'Bantuan',
+  'Enter for the next field': 'Enter untuk kolom berikutnya',
+  'Press Enter in a short field to move to the next detail. Tab also reaches buttons and headings.':
+    'Tekan Enter di kolom singkat untuk beralih ke kolom berikutnya. Tab juga menjangkau tombol dan judul.',
   'Document options': 'Opsi dokumen',
   'Close tools': 'Tutup alat',
   Tools: 'Alat',

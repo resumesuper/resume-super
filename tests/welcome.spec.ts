@@ -58,7 +58,13 @@ test.describe('Compact first visit', () => {
       await expect(start).toBeInViewport({ ratio: 1 })
       expect((await start.boundingBox())!.height).toBeGreaterThanOrEqual(44)
       for (const selector of ['.fullName', '.writing-trigger', '.review-btn']) {
-        await expect(page.locator(selector)).toBeInViewport({ ratio: 1 })
+        // A scaled page can report 0.99999958 even when all four edges are on screen.
+        const item = page.locator(selector)
+        await expect(item).toBeInViewport({ ratio: 0.99999 })
+        const box = (await item.boundingBox())!
+        expect(
+          Math.min(box.x, box.y, 320 - box.x - box.width, 590 - box.y - box.height),
+        ).toBeGreaterThanOrEqual(0)
       }
       await start.tap()
       await expect(chooser).toHaveAccessibleName(lang === 'en' ? 'Start a new resume' : 'Buat CV baru')
