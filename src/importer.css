@@ -1,0 +1,92 @@
+#import-dialog {
+  width: min(560px, 94vw);
+  overscroll-behavior: contain;
+}
+#import-dialog #import-title:focus {
+  outline: none;
+}
+#import-dialog .fine {
+  margin: 0 0 12px;
+}
+#import-dialog label,
+#import-dialog summary {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+#import-dialog :is(input, textarea):not([type='checkbox']) {
+  display: block;
+  width: 100%;
+  border: 1px solid #8998b0;
+  padding: 10px;
+  margin: 5px 0 12px;
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.45;
+  font-size: 16px;
+}
+#import-dialog textarea {
+  height: clamp(110px, 25dvh, 260px);
+  resize: vertical;
+  tab-size: 3;
+}
+#import-dialog summary,
+#import-dialog .import-structure {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+#import-dialog summary {
+  display: list-item;
+  color: var(--blue);
+  padding: 12px 0;
+}
+#import-dialog [type='checkbox'] {
+  width: 19px;
+  height: 19px;
+  margin: 0 10px 0 0;
+  accent-color: var(--blue);
+}
+#import-fields {
+  padding: 12px;
+  background: #f3f6fb;
+  white-space: pre-wrap;
+  line-height: 1.55;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+#import-dialog footer {
+  display: flex;
+  justify-content: end;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+#import-dialog .btn {
+  min-height: 44px;
+  white-space: normal;
+  height: auto;
+  padding: 8px 14px;
+}
+#import-error:empty,
+#import-status:empty {
+  display: none;
+}
+#import-error {
+  color: #972c29;
+}
+#import-error,
+#import-status {
+  margin: 12px 0 0;
+}
+@media (max-width: 420px) {
+  #import-dialog {
+    padding: 14px;
+  }
+  #import-dialog footer .btn {
+    padding-inline: 9px;
+  }
+}

@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  // Pre-bundle both dynamic dependencies during development. Otherwise the
+  // Pre-bundle document tools during development. Otherwise the
   // first export can trigger Vite's dependency discovery reload.
-  optimizeDeps: { include: ['@pdf-lib/fontkit', 'pdf-lib'] },
+  optimizeDeps: { include: ['@pdf-lib/fontkit', 'pdf-lib', 'fflate', 'docx', 'pdfjs-dist'] },
   server: { watch: { ignored: ['**/tmp/**', '**/test-results/**', '**/site/**'] } },
 })

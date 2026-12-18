@@ -1,0 +1,147 @@
+import { LIMITS } from './backup'
+import { createResume, entry, section, isText, type Entry, type Kind, type Resume } from './model'
+import { ImportError } from './read-file'
+
+// Match complete headings only. Keep the author's wording and language.
+const headings = {
+  summary:
+    /^(summary|professional summary|personal statement|profile|about me|objective|ringkasan|profil|tentang saya)$/i,
+  work: /^(work( history| experience)?|professional experience|employment( history)?|experience|pengalaman( kerja)?|riwayat pekerjaan)$/i,
+  school: /^(education|qualifications|academic background|pendidikan|riwayat pendidikan)$/i,
+  skills: /^(skills|technical skills|core skills|key skills|competencies|keahlian|keterampilan)$/i,
+  project: /^(projects?|selected projects|personal projects|proyek)$/i,
+  volunteer: /^(volunteer( work| experience|ing)?|relawan|pengalaman relawan)$/i,
+  certificate: /^(certifications?|certificates?|licenses|sertifikasi|sertifikat)$/i,
+  language: /^(languages?|bahasa)$/i,
+  custom:
+    /^(awards|honou?rs|interests|publications|references|activities|training|penghargaan|minat|publikasi|referensi|pelatihan)$/i,
+}
+const divider = /[|·•\t]| {3,}/
+const bullet = /^(?:[•●▪◦‣]|[-*–]\s)\s*/
+const year = String.raw`(?:(?:jan|feb|mar|apr|may|mei|jun|jul|aug|agu|sep|oct|okt|nov|dec|des|expected)[a-z]{0,6}\.?\s+)?(?:19|20)\d{2}`
+const date = new RegExp(
+  String.raw`(?:^|\s)(${year}(?:\s*(?:[-–—]|to)\s*(?:${year}|present|current|now|sekarang|saat ini))?)$`,
+  'i',
+)
+
+function profile(lines: string[], p: Resume['profile']) {
+  const other: string[] = []
+  for (const row of lines) {
+    const parts = row
+      .split(divider)
+      .map((v) => v.trim())
+      .filter(Boolean)
+    for (let part of parts) {
+      if (!p.email && part.includes('@')) {
+        const email = part.match(/[^\s@,;:]{1,100}@[^\s@,;]{1,255}\.[^\s@,;]{1,64}/)
+        if (email) {
+          p.email = email[0]
+          part = part
+            .replace(email[0], '')
+            .replace(/^email\s*:\s*/i, '')
+            .trim()
+        }
+      }
+      if (!part) continue
+      const phone = part.replace(/^(?:phone|tel|mobile|telepon)\s*:\s*/i, '')
+      if (!p.phone && /^\+?[\d() .-]{6,}$/.test(phone)) p.phone = phone
+      else if (!p.website && /^(?:https?:\/\/)?[^\s@.]+\.\S+$/i.test(part)) p.website = part
+      else if (!p.fullName && part.length <= 100 && /^[\p{L}\p{M} .,'’-]+$/u.test(part)) p.fullName = part
+      else if (!p.address && part.length <= 120 && (part.includes(',') || parts.length > 2)) p.address = part
+      else if (!p.role && part.length <= 100 && !bullet.test(part)) p.role = part
+      else other.push(part)
+    }
+  }
+  return other
+}
+
+// A header can be a single row ("Title · Dates · Employer · City"), or
+// span several lines. Keep ambiguous material as editable highlights.
+function records(kind: Kind, rows: string[]) {
+  const entries: Entry[] = []
+  let current: Entry | undefined
+  for (const line of rows) {
+    if (!line) {
+      if (current?.lines.length || current?.dates) current = undefined
+      continue
+    }
+    const isBullet = bullet.test(line)
+    const parts = line
+      .split(divider)
+      .map((v) => v.trim())
+      .filter(Boolean)
+    const hasDate = !isBullet && parts.some((part) => date.test(part))
+    if (!current || (current.dates && hasDate && !/[.!?]$/.test(line))) {
+      current = entry(kind, '', '', '', '', [])
+      entries.push(current)
+    }
+    if (isBullet || current.lines.length || (current.title && current.subtitle && !hasDate)) {
+      current.lines.push(line.replace(bullet, '') || line)
+      continue
+    }
+    for (let part of parts) {
+      const dates = part.match(date)
+      if (!current.dates && dates && (part.length < 125 || dates[0] === part)) {
+        current.dates = dates[1]
+        part = part.slice(0, dates.index).trim()
+      }
+      if (!part) continue
+      if (!current.title) current.title = part
+      else if (!current.subtitle) current.subtitle = part
+      else if (!current.location) current.location = part
+      else current.lines.push(part)
+    }
+  }
+  return entries
+}
+
+export function mapResume(text: string, organize = true) {
+  const data = createResume(false)
+  if (!organize) {
+    const block = section('custom', entry('custom', '', '', '', '', [text]))
+    block.label = ''
+    data.sections = [block]
+    return data
+  }
+  data.sections = []
+  let active: { kind: Kind; label: string } | undefined
+  let rows: string[] = []
+  function flush() {
+    if (!rows.some(Boolean) && !active) return
+    if (!active) rows = profile(rows, data.profile)
+    if (active && !rows.some(Boolean)) {
+      // Even a heading with no body is source text, not an empty prompt.
+      rows = [active.label]
+      active = undefined
+    }
+    if (rows.some(Boolean)) {
+      const kind = active?.kind ?? 'custom'
+      const entries = isText(kind)
+        ? [entry(kind, '', '', '', '', [rows.join('\n').trim()])]
+        : records(kind, rows)
+      if (entries.length > LIMITS.entries || entries.some((e) => e.lines.length > LIMITS.lines))
+        throw new ImportError('Split long sections into smaller sections before importing.')
+      const block = section(kind, ...entries)
+      block.label = active?.label ?? ''
+      data.sections.push(block)
+    }
+    rows = []
+  }
+  const kinds = Object.keys(headings) as Kind[]
+  for (const row of text.split(/\r?\n/)) {
+    const line = row.trim()
+    const colon = line.indexOf(':')
+    const label = colon < 0 ? line : line.slice(0, colon).trim()
+    const kind = kinds.find((k) => headings[k].test(label))
+    if (kind) {
+      flush()
+      active = { kind, label }
+      if (colon >= 0) rows.push(line.slice(colon + 1).trim())
+    } else rows.push(line)
+  }
+  flush()
+  if (data.sections.length > LIMITS.sections)
+    throw new ImportError('This resume has too many sections. Try importing a shorter copy.')
+  if (!data.sections.length) data.sections = [section('summary')]
+  return data
+}
