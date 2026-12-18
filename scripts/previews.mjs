@@ -13,7 +13,12 @@ try {
   await page.locator('.fullName').waitFor({ timeout: 5000 })
   await page.locator('#preview').click()
   const images = new Map()
-  for (const id of ['classic', 'compact', 'graduate', 'editorial', 'studio']) {
+  const designs = await page.evaluate(async () =>
+    (await import('/src/templates.ts')).templates.map((t) => t.id),
+  )
+  const requested = process.argv.slice(2)
+  for (const id of designs) {
+    if (requested.length && !requested.includes(id)) continue
     await page.evaluate(async (id) => {
       const { applyStyle, paginate } = await import('/src/layout.ts')
       const { createResume, section, entry } = await import('/src/model.ts')
@@ -46,6 +51,11 @@ try {
         ]
       }
       if (id === 'editorial') data.photo = ''
+      if (id === 'duo' || id === 'rail') {
+        data.sections.push(
+          section('certificate', entry('certificate', 'Accessible Design', 'Design Guild', '', '2025')),
+        )
+      }
       document.querySelector('#resume').innerHTML = render(data)
       prepareTemplate(data)
       applyStyle(data.design)

@@ -1,6 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { readFile } from 'node:fs/promises'
+import { createResume } from '../src/model'
+import { encodeBackup, makeDraft } from '../src/backup'
 
 const sizes = { a4: [595.5, 842.25], letter: [612, 792] }
 type Paper = keyof typeof sizes
@@ -9,7 +11,7 @@ type Box = { left: number; right: number; bottom: number; top: number }
 // PDF readers infer spaces differently around wrapped text and letter spacing.
 const content = (text: string) => text.normalize('NFKC').replace(/\s/g, '')
 
-async function extract(bytes: Uint8Array, paper: Paper, pages: number, portrait?: Box) {
+async function extract(bytes: Uint8Array, paper: Paper, pages: number, portrait?: Box, href?: string) {
   const task = getDocument({ data: bytes })
   const doc = await task.promise
   const [width, height] = sizes[paper]
@@ -22,6 +24,16 @@ async function extract(bytes: Uint8Array, paper: Paper, pages: number, portrait?
     expect(Math.abs(viewport.width - width)).toBeLessThan(1)
     expect(Math.abs(viewport.height - height)).toBeLessThan(1)
     const { items } = await sheet.getTextContent()
+    if (href) {
+      const links = (await sheet.getAnnotations()).filter((a) => a.url === href)
+      expect(links.length).toBeGreaterThan(0)
+      for (const { rect } of links) {
+        expect(rect[0]).toBeGreaterThan(18)
+        expect(rect[1]).toBeGreaterThan(18)
+        expect(rect[2]).toBeLessThan(width - 18)
+        expect(rect[3]).toBeLessThan(height - 18)
+      }
+    }
     let text = ''
     const clipped: string[] = []
     const overlaps: string[] = []
@@ -71,13 +83,45 @@ async function downloadExample(page: Page) {
   await page.locator('[data-action="confirm-download"]').click()
 }
 
-async function comparePdf(page: Page, paper: Paper, lines?: number) {
+// In two columns, read each sheet's header, main column and side column
+// before continuing onto the next sheet. Measure actual rendered text nodes.
+async function bySheet(page: Page) {
+  const rendered = await page.locator('#resume .field:visible').evaluateAll((fields) => {
+    const sheets = [...document.querySelectorAll('.sheet')].map((el) => el.getBoundingClientRect())
+    const rows = sheets.map(() => ['', ''])
+    const range = new Range()
+    for (const field of fields) {
+      const side = field.closest('.side-column') ? 1 : 0
+      const walker = document.createTreeWalker(field, NodeFilter.SHOW_TEXT)
+      while (walker.nextNode()) {
+        const node = walker.currentNode as Text
+        if (!node.data.trim()) continue
+        range.selectNodeContents(node)
+        const { top, bottom } = range.getBoundingClientRect()
+        const index = sheets.findIndex((s) => top >= s.top && bottom <= s.bottom)
+        if (index < 0) throw new Error('A text run crosses the gap between sheets')
+        rows[index][side] +=
+          getComputedStyle(field).textTransform === 'uppercase' ? node.data.toUpperCase() : node.data
+      }
+    }
+    return rows
+  })
+  const headings = await page.locator('.section-name:visible').allInnerTexts()
+  for (const col of rendered.flat())
+    expect(headings.some((heading) => content(col).endsWith(content(heading)))).toBe(false)
+  return rendered.map((row) => content(row.join('')))
+}
+
+async function comparePdf(page: Page, paper: Paper, lines?: number, href?: string) {
   await page.locator('#preview').click()
   const count = await page.locator('.sheet').count()
   if (lines === 96) expect(count).toBeGreaterThanOrEqual(3)
   else if (lines !== undefined) expect(count).toBe(lines ? 2 : 1)
-  const visible = await page.locator('#resume .field:visible').allInnerTexts()
-  const headings = await page.locator('.section-name:visible').allInnerTexts()
+  const expected = await bySheet(page)
+  if (!(await page.locator('.columns').count())) {
+    const visible = await page.locator('#resume .field:visible').allInnerTexts()
+    expect(expected.join('')).toBe(content(visible.join('')))
+  }
   const portrait = await page.locator('.portrait img').evaluateAll(([image], [width, height]) => {
     if (!image) return
     const root = document.querySelector('#resume')!.getBoundingClientRect()
@@ -95,17 +139,16 @@ async function comparePdf(page: Page, paper: Paper, lines?: number) {
     downloadExample(page),
   ])
   const bytes = await readFile(await download.path())
-  const saved = await extract(new Uint8Array(bytes), paper, count, portrait)
-  expect(saved.join('')).toBe(content(visible.join('')))
-  for (const sheet of saved) expect(headings.some((heading) => sheet.endsWith(content(heading)))).toBe(false)
+  const saved = await extract(new Uint8Array(bytes), paper, count, portrait, href)
+  expect(saved).toEqual(expected)
   if (lines) expect(saved.join('').match(/endsHere\./g)).toHaveLength(lines)
   const printed = await page.pdf({ preferCSSPageSize: true, printBackground: true })
-  expect(await extract(new Uint8Array(printed), paper, count, portrait)).toEqual(saved)
+  expect(await extract(new Uint8Array(printed), paper, count, portrait, href)).toEqual(saved)
   await page.locator('#preview').click()
   return saved
 }
 
-for (const template of ['classic', 'compact', 'graduate', 'editorial', 'studio']) {
+for (const template of ['classic', 'compact', 'graduate', 'editorial', 'studio', 'duo', 'rail']) {
   test(`${template} preserves reading order and page breaks in downloads and print`, async ({ page }) => {
     await page.goto('/')
     await page.locator('.fullName').fill('María López')
@@ -279,4 +322,56 @@ test('reflow preserves backward selections across multiple sheets', async ({ pag
   expect(selection.length).toBeGreaterThan(3000)
   expect(selection.preserved).toBe(true)
   expect(selection.backward).toBe(true)
+})
+
+test('rich text, links and explicitly assigned columns flow independently on Letter', async ({ page }) => {
+  const data = createResume(true)
+  data.profile.fullName = 'María López'
+  Object.assign(data.design, {
+    template: 'rail',
+    paper: 'letter',
+    font: 'serif',
+    leading: 1.6,
+    tracking: 0.02,
+  })
+  data.sections[2].column = 'side'
+  const href = 'https://example.com/work?item=1&ref=cv'
+  for (const [index, name] of [
+    [0, 'Intro'],
+    [3, 'Tools'],
+  ] as const) {
+    const entry = data.sections[index].entries[0]
+    const value = Array.from({ length: 94 }, (_, i) => name + ' ' + i + ' endsHere.').join('\n')
+    entry.lines = [value]
+    entry.format = {
+      0: [
+        { start: 13, end: 30, bold: true },
+        { start: 34, end: 75, italic: true },
+        { start: 79, end: value.length - 100, bold: true, italic: true, href },
+      ],
+    }
+  }
+  await page.goto('/')
+  await page.setInputFiles('#backup-file', {
+    name: 'columns.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(encodeBackup([makeDraft(data, true)])),
+  })
+  await page.locator('[data-action=confirm-restore]').click()
+  await expect(page.locator('.side-column .section-name').first()).toHaveText('Education')
+  await expect(page.locator('.main-column .body strong').first()).toHaveCSS('font-weight', '700')
+  await expect(page.locator('.side-column .body em').first()).toHaveCSS('font-style', 'italic')
+  await expect(page.locator('.side-column .body').first()).toHaveCSS('font-family', /Source Serif 4/)
+  await page.evaluate(() => document.fonts.ready)
+  const saved = await comparePdf(page, 'letter', undefined, href)
+  expect(saved).toHaveLength(3)
+  for (const text of saved) {
+    expect(text).toContain('Intro')
+    expect(text).toContain('Tools')
+  }
+  expect(saved.join('').match(/endsHere\./g)).toHaveLength(188)
+  await page.locator('[data-action=review]').click()
+  await page.locator('[data-action=plain-text]').click()
+  const reading = content((await page.locator('.reading').textContent())!).toLowerCase()
+  for (const text of saved) expect(reading).toContain(text.toLowerCase())
 })

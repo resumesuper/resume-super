@@ -1,7 +1,8 @@
 import { $, all } from './ui'
 import type { Resume } from './model'
-import { markBlank, templateId } from './templates'
+import { arrangeSections, markBlank, templateId } from './templates'
 import { readCaret, restoreCaret } from './selection'
+import { t } from './locale'
 
 // CSS pixels at 96 dpi. PDF measurements and print geometry share this source.
 export const paperSizes = {
@@ -78,6 +79,14 @@ export function applyStyle(design: Resume['design']) {
     bounds.removeAttribute('data-pages')
   }
   resume.dataset.template = templateId(design.template)
+  arrangeSections(resume, resume.classList.contains('letter') ? '' : resume.dataset.template)
+  resume.dataset.font = design.font ?? ''
+  for (const key of ['tracking', 'leading'] as const) {
+    const value = design[key]
+    resume.toggleAttribute('data-' + key, value !== undefined)
+    if (value === undefined) resume.style.removeProperty('--' + key)
+    else resume.style.setProperty('--' + key, String(value) + (key === 'tracking' ? 'em' : ''))
+  }
   // Keep keyboard navigation, PDF text and the browser's print order consistent.
   const compact = resume.dataset.template === 'compact'
   for (const date of all(compact ? '.job .dates' : '.entry-head > .dates', resume)) {
@@ -133,6 +142,93 @@ export function queueLayout() {
   if (!scheduled) scheduled = requestAnimationFrame(() => paginate())
 }
 
+// A line can cross several bold, italic or linked spans. Map offsets in
+// the full field back to the text node that contains a proposed break.
+function textIndex(field: HTMLElement) {
+  const walker = document.createTreeWalker(field, NodeFilter.SHOW_TEXT)
+  const parts: { node: Text; start: number }[] = []
+  let length = 0
+  while (walker.nextNode()) {
+    const node = walker.currentNode as Text
+    if (!node.length) continue
+    parts.push({ node, start: length })
+    length += node.length
+  }
+  function point(index: number) {
+    let lo = 0,
+      hi = parts.length - 1
+    while (lo < hi) {
+      const mid = Math.ceil((lo + hi) / 2)
+      if (parts[mid].start > index) hi = mid - 1
+      else lo = mid
+    }
+    return { node: parts[lo].node, at: index - parts[lo].start }
+  }
+  return { length, point }
+}
+
+export function visiblePageText() {
+  const already = resume.classList.contains('preview')
+  resume.classList.add('preview')
+  paginate()
+  const origin = resume.getBoundingClientRect()
+  const result = Array.from({ length: pages }, () => [] as string[])
+  const range = new Range()
+  for (const unit of all('.unit', resume)) {
+    if (!unit.getClientRects().length) continue
+    const blocks = new Map<number, string[]>()
+    for (const field of all('.field', unit)) {
+      if (!field.getClientRects().length) continue
+      const walker = document.createTreeWalker(field, NodeFilter.SHOW_TEXT)
+      const parts = new Map<number, string>()
+      while (walker.nextNode()) {
+        const node = walker.currentNode as Text
+        if (!node.length) continue
+        range.selectNodeContents(node)
+        const index = Math.floor((range.getBoundingClientRect().top - origin.top) / scale / STEP)
+        parts.set(index, (parts.get(index) ?? '') + node.data)
+      }
+      for (const [index, value] of parts) {
+        if (value.trim()) blocks.set(index, [...(blocks.get(index) ?? []), value.trim()])
+      }
+    }
+    for (const [index, fields] of blocks) result[index]?.push(fields.join('   '))
+  }
+  if (!already) {
+    resume.classList.remove('preview')
+    paginate()
+  }
+  return result.map((blocks) => blocks.join('\n'))
+}
+
+// Chrome turns an entire block inside an anchor into a PDF link, including
+// a page spacer. Start a second anchor after the gap for print only, then
+// restore the original formatting tree before laying out the editor again.
+const printLinks = new Map<HTMLAnchorElement, Node[]>()
+function placeBreak(node: Text, at: number, size: number, print: boolean) {
+  const spacer = document.createElement('span')
+  spacer.contentEditable = 'false'
+  spacer.dataset.split = ''
+  spacer.style.cssText = 'display:block;width:0;height:' + size + 'px;user-select:none;visibility:hidden'
+  const link = node.parentElement?.closest('a')
+  if (!print || !link) {
+    node.splitText(at).before(spacer)
+    return
+  }
+  if (!printLinks.has(link))
+    printLinks.set(
+      link,
+      Array.from(link.childNodes, (c) => c.cloneNode(true)),
+    )
+  const range = new Range()
+  range.selectNodeContents(link)
+  range.setStart(node, at)
+  const tail = link.cloneNode(false) as HTMLAnchorElement
+  tail.dataset.printTail = ''
+  tail.append(range.extractContents())
+  link.after(spacer, tail)
+}
+
 export function paginate(print = false) {
   cancelAnimationFrame(scheduled)
   scheduled = 0
@@ -142,6 +238,11 @@ export function paginate(print = false) {
   const usable = HEIGHT - margin * 2
   const oldSplits = all('[data-split]', resume)
   let restore = oldSplits.length ? bookmark() : undefined
+  if (printLinks.size) {
+    for (const [link, children] of printLinks) link.replaceChildren(...children)
+    for (const tail of all('[data-print-tail]', resume)) tail.remove()
+    printLinks.clear()
+  }
   for (const split of oldSplits) {
     const p = split.parentElement!
     split.remove()
@@ -177,84 +278,108 @@ export function paginate(print = false) {
     }
     metrics = all('.unit:not([data-stack]), [data-stack] :is(.field, .portrait)', resume).map(measure)
   }
-  let page = 0,
-    used = 0
   const splits: { node: Text; at: number; size: number }[] = []
-  const offsets = metrics.map(({ el, height, lead, split }, i) => {
-    if (!height) return 0
-    let required = height
-    let keep = el
-    for (let j = i + 1; keep.hasAttribute('data-keep') && j < metrics.length; j++) {
-      // In preview a hidden record or empty bullet occupies no space.
-      const next = metrics[j]
-      if (!next.height) continue
-      // A job with no visible bullets must not drag the next job along.
-      if (
-        next.el.classList.contains('heading') ||
-        (keep.classList.contains('entry-head') && keep.parentElement !== next.el.parentElement)
-      )
-        break
-      required += next.lead + (next.split ? 80 : next.height)
-      keep = next.el
-    }
-    let offset = 0
-    if (used && used + lead + (split ? 80 : required) > usable) {
-      offset = step - used - lead
-      page++
-      used = 0
-    } else {
-      used += lead
-    }
-    // Long paragraphs can continue across a page. Keep shorter entries together.
-    const field = el.matches('.field') ? el : el.querySelector<HTMLElement>('.body')
-    if (split && field && field.childNodes.length > 1) field.normalize()
-    if (split && used + height > usable && field?.firstChild instanceof Text) {
-      const node = field.firstChild
-      const line = parseFloat(getComputedStyle(field).lineHeight)
-      const top = field.getBoundingClientRect().top
-      const range = new Range()
-      function lineTop(index: number) {
-        range.setStart(node, index)
-        range.setEnd(node, index + 1)
-        const y = (range.getBoundingClientRect().top - top) / factor
-        return Math.round(y / line) * line
+  const offsets = new Map<HTMLElement, number>()
+  function flow(items: typeof metrics, startPage = 0, startUsed = 0) {
+    let page = startPage,
+      used = startUsed
+    items.forEach(({ el, height, lead, split }, i) => {
+      if (!height) {
+        offsets.set(el, 0)
+        return
       }
-      // Locate the first character on the next page without measuring every
-      // line on each keystroke. This includes runs of explicit blank lines.
-      let consumed = 0
-      let start = 0
-      while (used + height - consumed > usable) {
-        let lo = start,
-          hi = node.length
-        while (lo < hi) {
-          const mid = Math.floor((lo + hi) / 2)
-          if (used + lineTop(mid) - consumed + line <= usable) lo = mid + 1
-          else hi = mid
-        }
-        if (lo === node.length || lo === start) break
-        const y = lineTop(lo)
-        splits.push({ node, at: lo, size: step - used - y + consumed })
-        start = lo
-        used = 0
-        consumed = y
+      let required = height
+      let keep = el
+      for (let j = i + 1; keep.hasAttribute('data-keep') && j < items.length; j++) {
+        // In preview a hidden record or empty bullet occupies no space.
+        const next = items[j]
+        if (!next.height) continue
+        // A job with no visible bullets must not drag the next job along.
+        if (
+          next.el.classList.contains('heading') ||
+          (keep.classList.contains('entry-head') && keep.parentElement !== next.el.parentElement)
+        )
+          break
+        required += next.lead + (next.split ? 80 : next.height)
+        keep = next.el
+      }
+      let offset = 0
+      if (used && used + lead + (split ? 80 : required) > usable) {
+        offset = step - used - lead
         page++
+        used = 0
+      } else {
+        used += lead
       }
-      used += height - consumed
-    } else used += height
-    return offset
-  })
+      // Long paragraphs can continue across a page. Keep shorter entries together.
+      const field = el.matches('.field') ? el : el.querySelector<HTMLElement>('.body')
+      if (split && used + height > usable && field) {
+        const text = textIndex(field)
+        const line = parseFloat(getComputedStyle(field).lineHeight)
+        const top = field.getBoundingClientRect().top
+        const range = new Range()
+        function lineTop(index: number) {
+          const { node, at } = text.point(index)
+          range.setStart(node, at)
+          range.setEnd(node, at + 1)
+          const y = (range.getBoundingClientRect().top - top) / factor
+          return Math.round(y / line) * line
+        }
+        // Locate the first character on the next page without measuring every
+        // line on each keystroke. This includes runs of explicit blank lines.
+        let consumed = 0
+        let start = 0
+        while (used + height - consumed > usable) {
+          let lo = start,
+            hi = text.length
+          while (lo < hi) {
+            const mid = Math.floor((lo + hi) / 2)
+            if (used + lineTop(mid) - consumed + line <= usable) lo = mid + 1
+            else hi = mid
+          }
+          if (lo === text.length || lo === start) break
+          const y = lineTop(lo)
+          splits.push({ ...text.point(lo), size: step - used - y + consumed })
+          start = lo
+          used = 0
+          consumed = y
+          page++
+        }
+        used += height - consumed
+      } else used += height
+      offsets.set(el, offset)
+    })
+    return { page, used }
+  }
+  const columns = $('.columns', resume)
+  const hasColumns = columns && getComputedStyle(columns).display === 'grid'
+  let firstShade = 0,
+    shadeLeft = 0
+  if (hasColumns) {
+    // Both lanes inherit the header height. Thereafter each paginates
+    // independently so extra material in one lane cannot evict the other.
+    const header = flow(metrics.filter(({ el }) => el.closest('.personal')))
+    const main = flow(
+      metrics.filter(({ el }) => el.closest('.main-column')),
+      header.page,
+      header.used,
+    )
+    const side = flow(
+      metrics.filter(({ el }) => el.closest('.side-column')),
+      header.page,
+      header.used,
+    )
+    pages = Math.max(main.page, side.page) + 1
+    firstShade = header.page * step + header.used + margin + 10
+    const left = $('.main-column', columns).getBoundingClientRect().right
+    const right = $('.side-column', columns).getBoundingClientRect().left
+    shadeLeft = ((left + right) / 2 - resume.getBoundingClientRect().left) / factor
+  } else pages = flow(metrics).page + 1
   if (splits.length) {
     restore ??= bookmark()
-    for (const { node, at, size } of splits.reverse()) {
-      const spacer = document.createElement('span')
-      spacer.contentEditable = 'false'
-      spacer.dataset.split = ''
-      spacer.style.cssText = 'display:block;height:' + size + 'px;user-select:none'
-      node.splitText(at).before(spacer)
-    }
+    for (const { node, at, size } of splits.reverse()) placeBreak(node, at, size, print)
   }
-  offsets.forEach((value, i) => {
-    const el = metrics[i].el
+  offsets.forEach((value, el) => {
     if (Number(el.dataset.offset || 0) !== value) {
       el.dataset.offset = String(value)
       el.style.setProperty('--break', value + 'px')
@@ -262,13 +387,32 @@ export function paginate(print = false) {
   })
   restore?.()
   resume.toggleAttribute('data-print', print)
-  pages = page + 1
+  const accents = all('.column-accent', resume)
+  if (hasColumns) {
+    for (let i = 0; i < pages; i++) {
+      const top = Math.max(i * step + margin / 2, firstShade)
+      const height = i * step + HEIGHT - margin / 2 - top
+      if (height < 40) continue
+      const accent = accents.pop() ?? document.createElement('div')
+      accent.className = 'column-accent'
+      accent.setAttribute('aria-hidden', 'true')
+      accent.style.cssText = `left:${shadeLeft}px;top:${top}px;height:${height}px`
+      if (!accent.isConnected) resume.prepend(accent)
+    }
+  }
+  for (const accent of accents) accent.remove()
   const paper = $('#paper')
-  if (paper.childElementCount !== pages || paper.dataset.step !== String(STEP)) {
+  const label = t('Page')
+  if (
+    paper.childElementCount !== pages ||
+    paper.dataset.step !== String(STEP) ||
+    paper.dataset.label !== label
+  ) {
     paper.dataset.step = String(STEP)
+    paper.dataset.label = label
     paper.innerHTML = Array.from(
       { length: pages },
-      (_, i) => `<div class="sheet" style="top:${i * STEP}px"></div>`,
+      (_, i) => `<div class="sheet" data-label="${label} ${i + 1}" style="top:${i * STEP}px"></div>`,
     ).join('')
   }
   if (!print && bounds.dataset.pages !== String(pages)) {

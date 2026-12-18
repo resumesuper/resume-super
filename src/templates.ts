@@ -27,10 +27,55 @@ export const templates = [
     name: 'Studio',
     description: 'A bold introduction and prominent links for portfolio work.',
   },
+  {
+    id: 'duo',
+    name: 'Duo',
+    description: 'Two balanced columns for experience alongside skills and credentials.',
+  },
+  {
+    id: 'rail',
+    name: 'Rail',
+    description: 'A wide work history with a tinted sidebar for quick reference.',
+  },
 ]
 
 export function templateId(name: string) {
   return templates.find((t) => t.id === name)?.id ?? 'classic'
+}
+
+export function isColumns(template: string) {
+  return template === 'duo' || template === 'rail'
+}
+
+export function defaultColumn(kind: string): 'main' | 'side' {
+  return ['skills', 'language', 'certificate', 'custom'].includes(kind) ? 'side' : 'main'
+}
+
+// DOM order is also the keyboard order. Preserve the section order from
+// the draft when changing back to a single column or canceling a trial.
+export function arrangeSections(root: HTMLElement, template: string) {
+  const previous = root.querySelector('.columns')
+  if (isColumns(template) === !!previous) return
+  const parts = [...root.querySelectorAll<HTMLElement>('.part')]
+  if (previous) {
+    root.append(...parts.sort((a, b) => Number(a.dataset.order) - Number(b.dataset.order)))
+    previous.remove()
+    return
+  }
+  const columns = document.createElement('div')
+  columns.className = 'columns'
+  const main = document.createElement('div')
+  const side = document.createElement('div')
+  main.className = 'main-column'
+  side.className = 'side-column'
+  columns.append(main, side)
+  root.append(columns)
+  parts.forEach((part, i) => {
+    part.dataset.order = String(i)
+    const lane = part.dataset.column || defaultColumn(part.dataset.kind!)
+    if (lane === 'side') side.append(part)
+    else main.append(part)
+  })
 }
 
 // Keep spaces editable while excluding whitespace-only fields and their

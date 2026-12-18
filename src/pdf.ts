@@ -1,30 +1,32 @@
-import { PDFDocument, rgb, setCharacterSpacing } from 'pdf-lib'
+import { PDFDocument, PDFString, rgb, setCharacterSpacing } from 'pdf-lib'
 import fontkit from '@pdf-lib/fontkit'
-import normal from '@fontsource/inter/files/inter-latin-400-normal.woff?url'
-import medium from '@fontsource/inter/files/inter-latin-500-normal.woff?url'
-import semibold from '@fontsource/inter/files/inter-latin-600-normal.woff?url'
-import bold from '@fontsource/inter/files/inter-latin-700-normal.woff?url'
-import serif from '@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff?url'
+import { safeLink } from './marks'
+import { sources } from './pdf-fonts'
 import { all } from './ui'
 import { HEIGHT, WIDTH, STEP, pages, resume, scale, textRows } from './layout'
 
-const sources: Record<string, string> = { 400: normal, 500: medium, 600: semibold, 700: bold, serif }
 const pt = 72 / 96
 
 function fontKey(style: CSSStyleDeclaration) {
-  return style.fontFamily.includes('Source Serif 4') ? 'serif' : style.fontWeight
+  const family = style.fontFamily.includes('Source Serif 4') ? 'serif' : 'inter'
+  return [family, style.fontWeight, style.fontStyle].join('-')
 }
 
 async function embedFonts(pdf: PDFDocument) {
   const required = new Set(
-    all('.field', resume)
-      .filter((el) => el.textContent && el.getClientRects().length)
+    all('.field, .field :is(strong, em, a)', resume)
+      .filter(
+        (el) =>
+          el.getClientRects().length &&
+          [...el.childNodes].some((node) => node instanceof Text && node.length),
+      )
       .map((el) => fontKey(getComputedStyle(el))),
   )
   const fonts = await Promise.all(
-    [...required].map(async (weight) => {
-      const url = sources[weight]
-      const face = weight === 'serif' ? '600 16px "Source Serif 4"' : weight + ' 16px Inter'
+    [...required].map(async (key) => {
+      const url = sources[key]
+      const [family, weight, style] = key.split('-')
+      const face = style + ' ' + weight + ' 16px ' + (family === 'serif' ? '"Source Serif 4"' : 'Inter')
       // A failed screen font changes the measured line widths, even if the PDF font loads.
       if (!url || !document.fonts.check(face)) throw new Error('Font unavailable')
       const response = await fetch(url).catch(() => undefined)
@@ -33,7 +35,7 @@ async function embedFonts(pdf: PDFDocument) {
         subset: true,
         features: { liga: false, calt: false },
       })
-      return [weight, { font, chars: new Set(font.getCharacterSet()) }] as const
+      return [key, { font, chars: new Set(font.getCharacterSet()) }] as const
     }),
   )
   return new Map(fonts)
@@ -89,18 +91,22 @@ export async function exportPdf(name: string) {
 
   const images: Promise<void>[] = []
   // Walk the document in reading order. Keep text as Unicode PDF text, not a screenshot.
-  for (const el of all('.field,.masthead,.rule,.dot,.contact svg,.portrait img', resume)) {
+  for (const el of all('.field,.column-accent,.masthead,.rule,.dot,.contact svg,.portrait img', resume)) {
     const rect = el.getBoundingClientRect()
     if (!rect.width || !rect.height) continue
     const style = getComputedStyle(el)
     if (el.classList.contains('field')) {
       if (!el.textContent) continue
-      const key = fontKey(style)
-      const { font, chars } = fonts.get(key)!
-      const size = parseFloat(style.fontSize) * pt
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
       while (walker.nextNode()) {
         const node = walker.currentNode as Text
+        if (!node.length) continue
+        const container = node.parentElement!
+        const style = getComputedStyle(container)
+        const key = fontKey(style)
+        const { font, chars } = fonts.get(key)!
+        const size = parseFloat(style.fontSize) * pt
+        const href = container.closest('a')?.getAttribute('href')
         for (const row of textRows(node)) {
           let text = node.data
             .slice(row.start, row.end)
@@ -116,13 +122,33 @@ export async function exportPdf(name: string) {
           const spacing = (width - font.widthOfTextAtSize(text, size)) / letters.length
           page.pushOperators(setCharacterSpacing(spacing))
           // The Range gives the font box. Use each bundled face's ascent/descent to find its baseline.
-          const baseline = y + height * (key === 'serif' ? 335 / (1036 + 335) : 494 / (1984 + 494))
-          page.drawText(text, { font, size, color: color(style.color), x, y: baseline })
+          const baseline = y + height * (key.startsWith('serif-') ? 335 / (1036 + 335) : 494 / (1984 + 494))
+          const ink = color(style.color)
+          page.drawText(text, { font, size, color: ink, x, y: baseline })
+          // A wrapped link gets a separate annotation for each rendered row.
+          // Never let a URL cover a neighboring field or the gap between pages.
+          if (href && safeLink(href)) {
+            const annotation = pdf.context.obj({
+              Type: 'Annot',
+              Subtype: 'Link',
+              Rect: [x, y, x + width, y + height],
+              Border: [0, 0, 0],
+              A: { Type: 'Action', S: 'URI', URI: PDFString.of(new URL(href).href) },
+            })
+            page.node.addAnnot(pdf.context.register(annotation))
+            const underline = baseline - size * 0.14
+            page.drawLine({
+              start: { x, y: underline },
+              end: { x: x + width, y: underline },
+              color: ink,
+              thickness: size * 0.05,
+            })
+          }
         }
       }
     } else {
       const { page, x, y, width, height } = position(rect)
-      if (el.matches('.rule,.masthead')) {
+      if (el.matches('.rule,.masthead,.column-accent')) {
         page.drawRectangle({
           x,
           y,
