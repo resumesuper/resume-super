@@ -1,6 +1,30 @@
 .brand {
   text-decoration: none;
 }
+.bar {
+  box-shadow: 0 1px 4px #182e5208;
+  position: relative;
+}
+.bar .btn {
+  font-weight: 600;
+  border-radius: 10px;
+}
+.bar .btn.primary {
+  background: #284ede;
+  border-color: #264bd4;
+  box-shadow: 0 2px 4px #173aa51c;
+}
+.bar .btn.primary:hover {
+  background: #203ebe;
+}
+.draft-state,
+.welcome {
+  display: contents;
+}
+.welcome-art,
+.welcome-copy {
+  display: none;
+}
 .library-link,
 .review-btn {
   color: #445570;
@@ -27,6 +51,12 @@
   min-width: max-content;
   padding: 6px;
   font-weight: 400;
+}
+#status:not(.error) svg {
+  color: #23766b;
+}
+.example-mode #status:not(.error) svg {
+  color: #506793;
 }
 #notice {
   display: flex;
@@ -66,19 +96,59 @@
     bottom: 110px;
   }
 }
+@media screen {
+  #workspace {
+    background: #eef1f6;
+  }
+  #sidebar {
+    box-shadow: 3px 0 10px #1d335005;
+  }
+  .sheet {
+    box-shadow:
+      0 0 0 1px #17335d0d,
+      0 2px 4px #1c315708,
+      0 10px 32px #1c31570d;
+  }
+}
 .tools {
-  gap: 14px;
+  gap: 10px;
+  background: #eef1f6;
+}
+.tools .writing-trigger,
+.review-btn,
+.mobile-tools {
+  font-weight: 600;
+}
+.tools .writing-trigger {
+  color: #344b76;
+}
+.tools .writing-trigger svg {
+  color: #9d5913;
+  fill: #ffe8b2;
 }
 .zoom {
   margin-left: 0;
+  background: white;
+  padding: 2px;
+  border-radius: 10px;
+  box-shadow:
+    0 1px 3px #152b5110,
+    0 0 0 1px #2038580d;
+}
+.zoom button:hover:not(:disabled) {
+  background: var(--pale);
+  color: #2148c4;
 }
 .review-btn {
   margin-left: auto;
-  color: #415371;
+  color: #2244b6;
   font-size: 12.5px;
 }
 .review-btn svg {
   width: 16px;
+}
+.review-btn:hover {
+  background: white;
 }
 /* A keyboard route from the last field to review without another lap
    through the tools. Keep the short document canvas free of duplicate UI. */
@@ -290,33 +360,249 @@ dialog:has(.template-grid) {
   box-shadow: 0 1px 4px #40506719;
   background: white;
 }
+/* Starting a document changes its structure, never the current draft. */
+dialog:has(.start-summary) {
+  width: min(680px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 25px 28px 18px;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  border-radius: 20px;
+}
+dialog:has(.start-summary) header {
+  margin-bottom: 5px;
+}
+dialog:has(.start-summary) h2 {
+  font-size: 23px;
+  letter-spacing: -0.75px;
+  font-weight: 680;
+}
+.start-note {
+  margin: 0 0 22px;
+}
+.start-setup {
+  display: grid;
+  grid-template-columns: minmax(170px, 32%) minmax(0, 1fr);
+  gap: 26px;
+}
 .start-summary {
   display: flex;
-  align-items: center;
-  gap: 16px;
-  margin: 4px 0 17px;
-  background: #f4f7fd;
-  border-radius: 10px;
-  padding: 16px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  background: #eef3ff;
+  border-radius: 14px;
+  padding: 13px 9px 8px;
+  gap: 2px;
+}
+.start-summary button {
+  color: #2148c4;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 9px;
+  white-space: normal;
+}
+.start-summary [data-action='browse-start'] {
+  flex-direction: column;
+  gap: 13px;
+  padding: 6px 0;
 }
 .start-summary img {
-  width: 56px;
+  width: 110px;
+  box-shadow:
+    0 0 0 1px #36588412,
+    0 9px 16px #2c47711a;
 }
 .start-summary strong {
+  color: var(--ink);
   display: block;
+  font-size: 15px;
+  font-weight: 650;
+  margin-bottom: 3px;
 }
-.change-link {
-  color: var(--blue);
-  font-size: 13px;
-  padding: 7px 0;
-  border-radius: 4px;
+.start-summary [data-writing-help] {
+  min-height: 38px;
+  color: #344b72;
 }
-.change-link:hover {
+.start-summary [data-writing-help] svg {
+  width: 15px;
+}
+.start-summary button:hover {
+  background: #ffffff9c;
+}
+.start-summary button:hover .change-link {
   text-decoration: underline;
 }
-.intro {
+.start-options {
+  display: grid;
+  align-content: center;
+  gap: 9px;
+}
+#start-title {
+  margin: 0;
+  letter-spacing: -0.35px;
+  font-size: 17px;
+  font-weight: 650;
+}
+#start-tip {
+  margin: -5px 0 5px;
   font-size: 13px;
-  margin: 0 0 6px;
+}
+.start-options .choice {
+  border: 1px solid #dae1ee;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 620;
+  column-gap: 13px;
+  line-height: 1.3;
+}
+.start-options .choice[data-note] {
+  grid-template-columns: 38px minmax(0, 1fr) 16px;
+}
+.start-options .choice[data-note]::after {
+  font-size: 13px;
+}
+.start-options .choice svg:first-child {
+  background: #eef2fa;
+  color: #445a86;
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+}
+.start-options [data-action='start-first'] svg:first-child {
+  background: #dcf5eb;
+  color: #186851;
+}
+.start-options [data-action='start-work'] svg:first-child {
+  background: #ffeed8;
+  color: #904d10;
+}
+.start-options .choice:is(:hover, :focus-visible) {
+  border-color: #92abef;
+  background: #f5f8ff;
+  color: #2148c4;
+}
+.start-files {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  margin-top: 22px;
+  padding-top: 12px;
+  gap: 12px;
+}
+.start-files .choice {
+  color: #344b72;
+  font-size: 13px;
+  border-radius: 9px;
+  min-height: 44px;
+  gap: 9px;
+}
+.start-files .choice:hover {
+  color: #2148c4;
+}
+@media (max-width: 620px) {
+  dialog:has(.start-summary) {
+    padding: 16px;
+    max-width: calc(100% - 20px);
+    width: min(460px, calc(100% - 20px));
+  }
+  dialog:has(.start-summary) h2 {
+    font-size: 20px;
+  }
+  .start-note {
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+  .start-setup {
+    grid-template-columns: 100%;
+    gap: 17px;
+  }
+  .start-summary {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px;
+    border-radius: 10px;
+  }
+  .start-summary [data-action='browse-start'] {
+    padding: 4px 3px;
+    text-align: left;
+    flex-direction: row;
+    gap: 8px;
+  }
+  .start-summary img {
+    width: 40px;
+  }
+  .start-summary [data-writing-help] {
+    min-width: 96px;
+    min-height: 46px;
+    line-height: 1.35;
+    padding-inline: 3px;
+  }
+  .start-summary [data-writing-help] svg {
+    display: none;
+  }
+  .start-options {
+    gap: 7px;
+  }
+  #start-title {
+    font-size: 16px;
+  }
+  #start-tip {
+    margin: -4px 0 3px;
+  }
+  .start-options .choice {
+    padding: 10px;
+    column-gap: 10px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+  .start-options .choice[data-note] {
+    grid-template-columns: 34px minmax(0, 1fr) 14px;
+  }
+  .start-options .choice[data-note]::after {
+    font-size: 12.5px;
+  }
+  .start-options .choice svg:first-child {
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+  }
+  .start-files {
+    margin-top: 12px;
+    padding-top: 12px;
+    gap: 8px;
+  }
+  .start-files .choice {
+    background: #f2f5fb;
+    min-height: 50px;
+    padding: 5px 9px;
+    line-height: 1.35;
+  }
+  .start-files .choice svg:last-child {
+    display: none;
+  }
+}
+@media (max-width: 360px), (max-height: 625px) and (max-width: 620px) {
+  dialog:has(.start-summary) {
+    padding: 12px 14px;
+  }
+  .start-setup {
+    gap: 12px;
+  }
+  .start-note {
+    margin-bottom: 10px;
+  }
+  .start-options .choice {
+    padding: 8px;
+  }
+  .start-files .choice {
+    font-size: 12.5px;
+    padding-inline: 6px;
+    gap: 6px;
+  }
 }
 .fit-card p {
   margin: 4px 0 0;
@@ -666,6 +952,149 @@ dialog:has(.doc-library) {
   }
   .tools .icon-btn {
     width: 28px;
+  }
+}
+/* Keep one Start yours action in keyboard order ahead of export. Once the
+   tip is dismissed, or when space is tight, it returns to the title bar. */
+@media screen and (min-height: 500px) {
+  .example-mode:not(.previewing):has(#hint) {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+
+    main {
+      height: auto;
+      flex: 1;
+      min-height: 0;
+    }
+    .bar {
+      --edge: clamp(8px, 2.4vw, 28px);
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      height: auto;
+      padding-inline: var(--edge);
+      row-gap: 0;
+    }
+    .bar .title-area {
+      display: contents;
+    }
+    .draft-state {
+      display: flex;
+      align-items: center;
+      flex: 1 1 0;
+      min-width: 0;
+      height: var(--bar);
+      gap: 12px;
+    }
+    .welcome {
+      order: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex: 1 0 100%;
+      background: #fff7e8;
+      color: #403322;
+      border-top: 1px solid #f5e8d4;
+      padding: 9px var(--edge);
+      margin-inline: calc(-1 * var(--edge));
+    }
+    .welcome-art {
+      display: block;
+      width: 84px;
+      height: auto;
+    }
+    .welcome-copy {
+      display: block;
+    }
+    .welcome-copy strong {
+      letter-spacing: -0.3px;
+      font-size: 17px;
+    }
+    .welcome-copy p {
+      margin-top: 3px;
+      color: #644d36;
+      font-size: 13px;
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+    #example {
+      min-height: 44px;
+      margin-left: 8px;
+    }
+    @media (min-width: 961px) {
+      .bar .brand span {
+        display: inline;
+      }
+      .draft-state {
+        padding-left: 18px;
+        position: relative;
+      }
+      .draft-state::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        height: 32px;
+        border-left: 1px solid var(--border);
+      }
+    }
+    @media (max-width: 760px) {
+      .draft-state {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0;
+      }
+      #rename {
+        max-width: 100%;
+      }
+      .bar #status {
+        display: flex;
+        gap: 3px;
+        padding: 0;
+        height: 24px;
+        font-size: 11px;
+        min-width: 0;
+        max-width: 100%;
+      }
+      .bar #status span {
+        display: inline;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .welcome {
+        gap: 10px;
+      }
+      .welcome-art {
+        width: 56px;
+      }
+      .welcome-copy strong {
+        font-size: 15px;
+      }
+      .welcome-copy p {
+        font-size: 12px;
+      }
+      #example {
+        font-size: 13px;
+        border-radius: 9px;
+        padding-inline: 12px;
+        margin-left: 0;
+      }
+    }
+    @media (max-width: 420px) {
+      .welcome-art {
+        width: 44px;
+      }
+    }
+    @media (max-width: 360px) {
+      .welcome-art {
+        display: none;
+      }
+      .welcome {
+        justify-content: space-between;
+        padding-inline: 14px;
+      }
+    }
   }
 }
 @media print {

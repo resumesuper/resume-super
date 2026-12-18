@@ -29,21 +29,48 @@
         <i data-icon="library"></i><span>My resumes</span>
       </button>
       <div class="title-area">
-        <button id="rename" title="Rename resume" data-action="rename">
-          <span id="doc-title" translate="no">My Resume</span><i data-icon="pencil"></i>
-        </button>
-        <button id="status" aria-live="polite" data-action="storage">
-          <i data-icon="saved"></i><span>Opening…</span>
-        </button>
-        <button
-          id="example"
-          class="btn primary"
-          data-action="new"
-          aria-description="Create a separate resume with no example text or photo."
-          hidden
-        >
-          <i data-icon="fresh"></i>Start yours
-        </button>
+        <div class="draft-state">
+          <button id="rename" title="Rename resume" data-action="rename">
+            <span id="doc-title" translate="no">My Resume</span><i data-icon="pencil"></i>
+          </button>
+          <button id="status" aria-live="polite" data-action="storage">
+            <i data-icon="saved"></i><span>Opening…</span>
+          </button>
+        </div>
+        <div class="welcome">
+          <svg class="welcome-art" viewBox="0 0 100 72" fill="none" aria-hidden="true">
+            <path d="M4 40C2 21 25 12 49 10c37-4 51 20 43 35S64 65 41 64 6 57 4 40" fill="#ffdea0" />
+            <g transform="rotate(-9 44 37)">
+              <rect x="25" y="10" width="42" height="55" rx="4" fill="#e6a154" />
+              <rect x="21" y="6" width="42" height="55" rx="4" fill="white" stroke="#233963" />
+              <path d="M29 16h16" stroke="#315ce7" stroke-width="4" stroke-linecap="round" />
+              <path d="M29 26h25m-25 7h19m-19 7h24m-24 7h10" stroke="#9bafda" stroke-linecap="round" />
+            </g>
+            <path
+              d="m47 49 3-10 26-27q3-3 6 0l2 2q3 3 0 6L57 47Z"
+              fill="#4167e8"
+              stroke="#203766"
+              stroke-linejoin="round"
+            />
+            <path d="m50 39 7 8-10 2Z" fill="#fff4da" stroke="#203766" stroke-linejoin="round" />
+            <path d="m74 14 8 8-4 4-8-8Z" fill="#bed6ff" />
+            <path d="m8 16 4-3m-1 9 5-1m63 24 1 6m-3-3h6" stroke="#ab5615" stroke-linecap="round" />
+          </svg>
+          <div class="welcome-copy">
+            <strong>Try this example</strong>
+            <p>Select any text to edit it, or start with a blank page.</p>
+          </div>
+          <button
+            id="example"
+            class="btn primary"
+            data-action="new"
+            aria-haspopup="dialog"
+            aria-description="Create a separate resume with no example text or photo."
+            hidden
+          >
+            <i data-icon="fresh"></i>Start yours
+          </button>
+        </div>
       </div>
       <div class="actions">
         <div class="history">

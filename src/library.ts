@@ -113,18 +113,31 @@ export function library(hooks: Hooks) {
     hooks.open(doc.data, focus)
   }
   function newResume(template = 'classic') {
-    selected = getTemplate(template).id
+    const design = getTemplate(template)
+    selected = design.id
     modal(
       'Start a new resume',
-      `
-      <div class="start-summary"><img src="/previews/${selected}.webp" alt=""><div><strong>${getTemplate(selected).name}</strong><button class="change-link" data-action="browse-start">Change template</button><button type="button" data-writing-help class="change-link">See examples</button></div></div>
-      <p class="intro">Choose a starting order. You can rearrange sections later.</p>
-      ${choice('start-first', 'school', 'First job', 'data-note="Education, projects and volunteering"')}
-      ${choice('start-work', 'work', 'Experienced', 'data-note="Work history and accomplishments"')}
-      ${choice('start-skip', 'page', 'Start with default sections')}
-      <p class="fine">Your new resume starts with no example text or photo. Your existing work stays here.</p>
-      ${choice('restore', 'download', 'Restore from backup')}
-      ${choice('import-file', 'upload', 'Import PDF or Word')}`,
+      `<p class="start-note">You’ll start with no example text or photo. Your other resumes stay here.</p>
+      <div class="start-setup">
+        <div class="start-summary">
+          <button type="button" data-action="browse-start" aria-label="Change template" aria-describedby="start-design" aria-haspopup="dialog">
+            <img src="/previews/${selected}.webp" alt="">
+            <span><strong id="start-design">${design.name}</strong><span class="change-link">Change template</span></span>
+          </button>
+          <button type="button" data-writing-help aria-haspopup="dialog">${icon('tip')}See examples</button>
+        </div>
+        <div class="start-options" role="group" aria-labelledby="start-title" aria-describedby="start-tip">
+          <h3 id="start-title">Choose your starting sections</h3>
+          <p id="start-tip">You can rearrange the sections later.</p>
+          ${choice('start-first', 'school', 'First job', 'data-note="Education, projects and volunteering"')}
+          ${choice('start-work', 'work', 'Experienced', 'data-note="Work history and accomplishments"')}
+          ${choice('start-skip', 'page', 'Start with default sections')}
+        </div>
+      </div>
+      <div class="start-files">
+        ${choice('import-file', 'upload', 'Import PDF or Word')}
+        ${choice('restore', 'download', 'Restore from backup')}
+      </div>`,
     )
   }
   function recovery() {

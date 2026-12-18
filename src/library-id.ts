@@ -18,17 +18,20 @@ export const id: Record<string, string> = {
   'Back up now': 'Cadangkan sekarang',
 
   'Start a new resume': 'Buat CV baru',
+  'Try this example': 'Coba contoh ini',
+  'Select any text to edit it, or start with a blank page.':
+    'Pilih teks untuk mengeditnya atau buat CV kosong.',
+  'You’ll start with no example text or photo. Your other resumes stay here.':
+    'CV baru tidak berisi teks atau foto contoh. CV lain tetap tersimpan di sini.',
+  'Choose your starting sections': 'Pilih bagian awal CV',
+  'You can rearrange the sections later.': 'Urutan bagian bisa diubah nanti.',
   'Change template': 'Ganti templat',
   'See examples': 'Lihat contoh',
-  'Choose a starting order. You can rearrange sections later.':
-    'Pilih urutan awal. Anda bisa mengatur ulang bagian CV nanti.',
   'First job': 'Pekerjaan pertama',
   'Education, projects and volunteering': 'Pendidikan, proyek, dan kegiatan sukarela',
   Experienced: 'Berpengalaman',
   'Work history and accomplishments': 'Pengalaman kerja dan pencapaian',
   'Start with default sections': 'Gunakan bagian standar',
-  'Your new resume starts with no example text or photo. Your existing work stays here.':
-    'CV baru Anda akan kosong, tanpa teks atau foto contoh. CV sebelumnya tetap ada di sini.',
   'Restore from backup': 'Pulihkan dari cadangan',
   'Import PDF or Word': 'Impor PDF atau Word',
   'Choose a starting template': 'Pilih templat awal',
