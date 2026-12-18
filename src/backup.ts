@@ -2,6 +2,7 @@ import { safeLink } from './marks'
 import {
   createResume,
   emptyLetter,
+  isDesignChoice,
   kinds,
   type Formatted,
   type Letter,
@@ -148,13 +149,17 @@ function resume(value: unknown, legacy: boolean): Resume {
   const profile = fields(data.profile, 'fullName role email phone address website')
   const style = fields(
     data.design,
-    legacy ? 'color size gap margin' : 'color size gap margin template paper font leading tracking',
+    legacy
+      ? 'color size gap margin'
+      : 'color size gap margin template paper font leading tracking portrait heading icons',
   )
   const color = text(style.color, 7)
   check(/^#[0-9a-f]{6}$/i.test(color))
   const paper = legacy ? 'a4' : style.paper
   check(paper === 'a4' || paper === 'letter')
-  check(style.font === undefined || style.font === 'inter' || style.font === 'serif')
+  check(style.font === undefined || isDesignChoice('font', style.font))
+  check(style.portrait === undefined || isDesignChoice('portrait', style.portrait))
+  check(style.heading === undefined || isDesignChoice('heading', style.heading))
   const ids = new Set([
     'profile',
     ...Object.keys(emptyLetter()).map((k) => 'letter.' + k),
@@ -239,6 +244,9 @@ function resume(value: unknown, legacy: boolean): Resume {
       paper,
       color,
       ...(style.font ? { font: style.font } : {}),
+      ...(style.portrait ? { portrait: style.portrait } : {}),
+      ...(style.heading ? { heading: style.heading } : {}),
+      ...(style.icons === undefined ? {} : { icons: flag(style.icons) }),
       ...(style.leading === undefined ? {} : { leading: range(style.leading, 1.2, 1.7) }),
       ...(style.tracking === undefined ? {} : { tracking: range(style.tracking, -0.02, 0.05) }),
       size: integer(style.size, 13, 18),

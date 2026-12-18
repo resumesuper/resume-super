@@ -35,6 +35,19 @@ export type Section = Formatted & {
   hidden: boolean
   entries: Entry[]
 }
+// The editor and portable backup reader share the same closed set of choices.
+export const designOptions = {
+  font: { inter: 'Inter', serif: 'Source Serif 4', dm: 'DM Sans', lora: 'Lora' },
+  portrait: { rounded: 'Rounded corners', square: 'Square' },
+  heading: { plain: 'Plain', underline: 'Underline', band: 'Tinted band' },
+}
+export type DesignOption = keyof typeof designOptions
+export function isDesignChoice<K extends DesignOption>(
+  key: K,
+  value: unknown,
+): value is keyof (typeof designOptions)[K] {
+  return typeof value === 'string' && Object.hasOwn(designOptions[key], value)
+}
 export type Resume = Formatted & {
   letter?: Letter
   name: string
@@ -42,7 +55,10 @@ export type Resume = Formatted & {
   photo: string
   sections: Section[]
   design: {
-    font?: 'inter' | 'serif'
+    font?: keyof typeof designOptions.font
+    portrait?: keyof typeof designOptions.portrait
+    heading?: keyof typeof designOptions.heading
+    icons?: boolean
     leading?: number
     tracking?: number
     template: string
