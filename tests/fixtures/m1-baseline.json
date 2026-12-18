@@ -1,0 +1,156 @@
+{
+  "blank": {
+    "text": [
+      "Summary",
+      "Work Experience",
+      "Education",
+      "Skills"
+    ],
+    "dimensions": [
+      [
+        794,
+        1123
+      ]
+    ],
+    "pageCount": 1
+  },
+  "sample": {
+    "text": [
+      "Olivia Bennett",
+      "Senior Product Designer",
+      "olivia@bennett.design",
+      "+1 (415) 555-0148",
+      "San Francisco, CA",
+      "bennett.design",
+      "Summary",
+      "Product designer with 7+ years of experience turning complex problems into simple, intuitive digital experiences. I partner with engineering and product teams to build accessible tools that help people do their best work.",
+      "Work Experience",
+      "Senior Product Designer",
+      "Mar 2022 – Present",
+      "Linear",
+      "San Francisco, CA",
+      "Led the redesign of project views, helping teams find and prioritize issues 32% faster.",
+      "Built a design system with 60+ reusable components across web and desktop.",
+      "Mentored three designers and introduced weekly design critiques.",
+      "Product Designer",
+      "Jun 2019 – Feb 2022",
+      "Notion",
+      "San Francisco, CA",
+      "Redesigned onboarding for new teams, increasing activation by 24%.",
+      "Worked with researchers to simplify sharing and permissions for enterprise users.",
+      "Education",
+      "BFA in Interaction Design",
+      "2015 – 2019",
+      "California College of the Arts",
+      "San Francisco, CA",
+      "Skills",
+      "Product strategy, user research, interaction design, prototyping, design systems, usability testing, accessibility, Figma, Framer, HTML & CSS",
+      "Languages",
+      "English (Native), Spanish (Professional)"
+    ],
+    "dimensions": [
+      [
+        794,
+        1123
+      ]
+    ],
+    "pageCount": 1
+  },
+  "edited": {
+    "text": [
+      "María Fernández",
+      "Senior Product Designer",
+      "olivia@bennett.design",
+      "+1 (415) 555-0148",
+      "San Francisco, CA",
+      "bennett.design",
+      "Summary",
+      "Product designer with 7+ years of experience turning complex problems into simple, intuitive digital experiences. I partner with engineering and product teams to build accessible tools that help people do their best work.",
+      "Work Experience",
+      "Senior Product Designer",
+      "Mar 2022 – Present",
+      "Linear",
+      "San Francisco, CA",
+      "Led the redesign of project views, helping teams find and prioritize issues 32% faster.",
+      "Built a design system with 60+ reusable components across web and desktop.",
+      "Mentored three designers and introduced weekly design critiques.",
+      "Product Designer",
+      "Jun 2019 – Feb 2022",
+      "Notion",
+      "San Francisco, CA",
+      "Redesigned onboarding for new teams, increasing activation by 24%.",
+      "Worked with researchers to simplify sharing and permissions for enterprise users.",
+      "Intern",
+      "Summer 2018",
+      "Neighborhood Events",
+      "San Diego, CA",
+      "Prepared weekly attendance reports for five venues.",
+      "Education",
+      "BFA in Interaction Design",
+      "2015 – 2019",
+      "California College of the Arts",
+      "San Francisco, CA",
+      "Skills",
+      "Product strategy, user research, interaction design, prototyping, design systems, usability testing, accessibility, Figma, Framer, HTML & CSS",
+      "Languages",
+      "English (Native), Spanish (Professional)"
+    ],
+    "dimensions": [
+      [
+        794,
+        1123
+      ]
+    ],
+    "pageCount": 1
+  },
+  "long": {
+    "text": [
+      "Olivia Bennett",
+      "Senior Product Designer",
+      "olivia@bennett.design",
+      "+1 (415) 555-0148",
+      "San Francisco, CA",
+      "bennett.design",
+      "Summary",
+      "Sentence 0 ends here.\nSentence 1 ends here.\nSentence 2 ends here.\nSentence 3 ends here.\nSentence 4 ends here.\nSentence 5 ends here.\nSentence 6 ends here.\nSentence 7 ends here.\nSentence 8 ends here.\nSentence 9 ends here.\nSentence 10 ends here.\nSentence 11 ends here.\nSentence 12 ends here.\nSentence 13 ends here.\nSentence 14 ends here.\nSentence 15 ends here.\nSentence 16 ends here.\nSentence 17 ends here.\nSentence 18 ends here.\nSentence 19 ends here.\nSentence 20 ends here.\nSentence 21 ends here.\nSentence 22 ends here.\nSentence 23 ends here.\nSentence 24 ends here.\nSentence 25 ends here.\nSentence 26 ends here.\nSentence 27 ends here.\nSentence 28 ends here.\nSentence 29 ends here.\nSentence 30 ends here.\nSentence 31 ends here.\nSentence 32 ends here.\nSentence 33 ends here.\nSentence 34 ends here.\nSentence 35 ends here.\nSentence 36 ends here.\nSentence 37 ends here.\nSentence 38 ends here.\nSentence 39 ends here.\nSentence 40 ends here.\nSentence 41 ends here.\nSentence 42 ends here.\nSentence 43 ends here.\nSentence 44 ends here.\nSentence 45 ends here.\nSentence 46 ends here.\nSentence 47 ends here.\nSentence 48 ends here.\nSentence 49 ends here.\nSentence 50 ends here.\nSentence 51 ends here.\nSentence 52 ends here.\nSentence 53 ends here.\nSentence 54 ends here.\nSentence 55 ends here.\nSentence 56 ends here.\nSentence 57 ends here.\nSentence 58 ends here.\nSentence 59 ends here.\nSentence 60 ends here.\nSentence 61 ends here.\nSentence 62 ends here.\nSentence 63 ends here.\nSentence 64 ends here.\nSentence 65 ends here.\nSentence 66 ends here.\nSentence 67 ends here.\nSentence 68 ends here.\nSentence 69 ends here.\nSentence 70 ends here.\nSentence 71 ends here.\nSentence 72 ends here.\nSentence 73 ends here.\nSentence 74 ends here.\nSentence 75 ends here.\nSentence 76 ends here.\nSentence 77 ends here.\nSentence 78 ends here.\nSentence 79 ends here.\nSentence 80 ends here.\nSentence 81 ends here.\nSentence 82 ends here.\nSentence 83 ends here.\nSentence 84 ends here.\nSentence 85 ends here.\nSentence 86 ends here.\nSentence 87 ends here.\nSentence 88 ends here.\nSentence 89 ends here.\nSentence 90 ends here.\nSentence 91 ends here.\nSentence 92 ends here.\nSentence 93 ends here.\nSentence 94 ends here.\nSentence 95 ends here.",
+      "Work Experience",
+      "Senior Product Designer",
+      "Mar 2022 – Present",
+      "Linear",
+      "San Francisco, CA",
+      "Led the redesign of project views, helping teams find and prioritize issues 32% faster.",
+      "Built a design system with 60+ reusable components across web and desktop.",
+      "Mentored three designers and introduced weekly design critiques.",
+      "Product Designer",
+      "Jun 2019 – Feb 2022",
+      "Notion",
+      "San Francisco, CA",
+      "Redesigned onboarding for new teams, increasing activation by 24%.",
+      "Worked with researchers to simplify sharing and permissions for enterprise users.",
+      "Education",
+      "BFA in Interaction Design",
+      "2015 – 2019",
+      "California College of the Arts",
+      "San Francisco, CA",
+      "Skills",
+      "Product strategy, user research, interaction design, prototyping, design systems, usability testing, accessibility, Figma, Framer, HTML & CSS",
+      "Languages",
+      "English (Native), Spanish (Professional)"
+    ],
+    "dimensions": [
+      [
+        794,
+        1123
+      ],
+      [
+        794,
+        1123
+      ],
+      [
+        794,
+        1123
+      ]
+    ],
+    "pageCount": 3
+  }
+}

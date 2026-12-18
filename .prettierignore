@@ -1,0 +1,5 @@
+# Preserve the exact Phase 1 inputs and measurements for upgrade tests.
+tests/fixtures/m1-*.json
+dist/
+tmp/
+test-results/

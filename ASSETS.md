@@ -1,0 +1,11 @@
+# Visual assets
+
+The identity mark in `public/mark.svg` is original. The fictional example portrait in `public/sample.jpg` was created with the built-in image generation tool. The output was converted to a 360-pixel JPEG for the editor.
+
+## Portrait prompt
+
+A single photorealistic square 1:1, high-quality natural professional headshot for a fictional senior product designer’s resume. A friendly woman about 32, medium lightly tanned skin, brown eyes, dark chestnut wavy shoulder length hair parted slightly off-center, genuine confident warm smile showing teeth, wearing a simple charcoal navy crewneck, tiny gold stud earrings. Front-facing looking directly into the lens, shoulders slightly turned. Head and upper shoulders only, top of hair fully in frame with a little headroom, face centered, whole head occupies roughly 72% of height. Softly lit by diffused daylight from left against a plain warm light dove-gray studio backdrop, editorial portrait photography, subtle skin texture, sharp eyes, believable natural hair. Neutral elegant understated professional look. This is a real-looking individual portrait, not a graphic. No border, no layout, no circle, no objects, no text.
+
+## Bundled assets
+
+Inter and Source Serif 4 are self-hosted via Fontsource. The five WebP gallery images in `public/previews/` are captured from the local editor using fictional data by `scripts/previews.mjs`. The interface and contact icons come from Lucide. Distribution notices are included in `public/third-party-notices.txt`.

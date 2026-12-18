@@ -1,0 +1,206 @@
+import { LIMITS } from './backup'
+import { resume } from './layout'
+import { guidance } from './review'
+import { $, all, icon } from './ui'
+import './touch.css'
+
+const phone = matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 1024px)')
+type AddBullet = (field: HTMLElement, value: string) => void
+let addBullet: AddBullet
+
+export function initTouch(insert: AddBullet) {
+  addBullet = insert
+  // Let scrolling and pinch zoom work. Only suppress the mouse focus that
+  // would bring up a second keyboard on the scaled page before the click.
+  resume.addEventListener('mousedown', (event) => {
+    if (phone.matches && event.button === 0 && (event.target as Element).closest('.field:read-write'))
+      event.preventDefault()
+  })
+  resume.addEventListener('click', (event) => {
+    const field = (event.target as Element).closest<HTMLElement>('.field')
+    if (field && editOnPhone(field)) event.preventDefault()
+  })
+  resume.addEventListener('keydown', (event) => {
+    const field = event.target as HTMLElement
+    if (event.key === 'Enter' && !event.isComposing && field.matches('.field') && editOnPhone(field))
+      event.preventDefault()
+  })
+}
+
+// iOS and Android can shrink or pan the visual viewport without resizing the
+// layout viewport. Keep both the text and Done above the keyboard.
+function position(sheet: HTMLDialogElement) {
+  const viewport = window.visualViewport
+  const height = viewport?.height ?? innerHeight
+  const width = viewport?.width ?? innerWidth
+  sheet.style.setProperty('--visible-height', height + 'px')
+  sheet.style.width = Math.min(width, 540) + 'px'
+  sheet.style.left = width / 2 + (viewport?.offsetLeft ?? 0) + 'px'
+  sheet.style.top = height + (viewport?.offsetTop ?? 0) + 'px'
+  sheet.classList.toggle('short-screen', height < 335)
+  sheet.classList.toggle('narrow-screen', width < 300)
+}
+
+export function editOnPhone(field: HTMLElement) {
+  if (!phone.matches || !field.isContentEditable || resume.matches('.preview, [inert]')) return false
+
+  const sheet = document.createElement('dialog')
+  sheet.id = 'touch-editor'
+  sheet.setAttribute('aria-labelledby', 'touch-title')
+  sheet.innerHTML = `
+    <header>
+      <div>
+        <small id="touch-context"></small>
+        <h2 id="touch-title"></h2>
+      </div>
+      <button type="button" class="icon-btn" aria-label="Save and edit previous field">${icon('next')}</button>
+      <button type="button" class="icon-btn" aria-label="Save and edit next field">${icon('next')}</button>
+      <button type="button" id="touch-actions" class="icon-btn">${icon('more')}</button>
+    </header>
+    <form>
+      <p id="touch-guide"></p>
+      <footer>
+        <button type="button" class="btn text-btn">Cancel</button>
+        <button type="button" class="btn add">${icon('plus')}Add bullet</button>
+        <button type="submit" class="btn primary">Done</button>
+      </footer>
+    </form>`
+  const [back, next, actions, cancel, add, done] = sheet.querySelectorAll('button')
+  const form = $('form', sheet)
+  const guide = $('#touch-guide', sheet)
+  const fields = all('.field', resume)
+  let control: HTMLInputElement | HTMLTextAreaElement
+  let inserting = false
+
+  function show(target: HTMLElement, newBullet = false) {
+    field = target
+    inserting = newBullet
+    const index = fields.indexOf(target)
+    back.disabled = index <= 0
+    next.disabled = index === fields.length - 1
+    back.hidden = next.hidden = newBullet
+    const record = target.closest('.record')
+    const bullet = target.closest<HTMLElement>('.bullet')
+    // Give people a full-size route to menus that shrink with the page.
+    const entryMenu = record?.querySelector<HTMLButtonElement>('[data-action="entry-menu"]')
+    const sectionMenu = target
+      .closest('.part')
+      ?.querySelector<HTMLButtonElement>('[data-action="section-menu"]')
+    const menu = entryMenu ?? sectionMenu
+    actions.hidden = newBullet || !menu
+    actions.setAttribute('aria-label', entryMenu ? 'Save and manage entry' : 'Save and manage section')
+    actions.onclick = () => {
+      if (!menu) return
+      save()
+      finish()
+      menu.focus({ preventScroll: true })
+      menu.click()
+    }
+    add.hidden = newBullet || !bullet || record!.querySelectorAll('.bullet').length >= LIMITS.lines
+    // Several entries can share a field label such as "Dates". Show where
+    // the edit belongs even when the keyboard covers the original text.
+    const context = $('#touch-context', sheet)
+    const section = target.closest('.part')?.querySelector('.section-name')
+    const organization = record?.querySelector('.subtitle')
+    context.textContent = [section, organization]
+      .filter((el) => el && el !== target && !target.matches('.plain .body'))
+      .map((el) => el?.textContent)
+      .filter(Boolean)
+      .join(' · ')
+    context.hidden = !context.textContent
+    const label = bullet ? 'Bullet ' + (Number(bullet.dataset.line) + 1) : target.dataset.hint!
+    $('#touch-title', sheet).textContent = newBullet ? 'New bullet' : label
+    control?.remove()
+    control = document.createElement(target.matches('.body') ? 'textarea' : 'input')
+    control.maxLength = control instanceof HTMLTextAreaElement ? LIMITS.line : LIMITS.field
+    control.setAttribute('aria-labelledby', 'touch-title')
+    control.placeholder = target.dataset.hint!
+    control.value = newBullet ? '' : target.textContent || ''
+    control.autofocus = true
+    if (target.matches('.email, .phone, .website')) {
+      control.inputMode = target.matches('.phone') ? 'tel' : target.matches('.email') ? 'email' : 'url'
+      control.autocapitalize = 'off'
+      control.spellcheck = false
+    }
+    if (control instanceof HTMLInputElement) control.enterKeyHint = 'done'
+    guide.hidden = !target.matches('.body, .dates, .role, .section-name, .address, .website')
+    if (!guide.hidden) {
+      guide.textContent = guidance(target)
+    }
+    const hints = [context, guide].filter((el) => !el.hidden).map((el) => el.id)
+    if (hints.length) control.setAttribute('aria-describedby', hints.join(' '))
+    // Keep a new bullet local until it has actual text. Cancel and Escape
+    // should never leave a blank row or an undo step behind.
+    function checkText() {
+      const empty = !control.value.trim()
+      done.disabled = newBullet && empty
+      add.disabled = empty
+    }
+    control.oninput = checkText
+    checkText()
+    form.prepend(control)
+    if (!sheet.open) sheet.showModal()
+    control.focus({ preventScroll: true })
+    if (document.body.classList.contains('example-mode')) control.select()
+  }
+
+  function save() {
+    const text = control.value.trim() ? control.value : ''
+    if (inserting) {
+      const index = fields.indexOf(field)
+      addBullet(field, text)
+      field = all('.field', resume)[index + 1]
+    } else if (field.textContent !== text) {
+      field.textContent = text
+      field.dispatchEvent(new InputEvent('input', { bubbles: true }))
+    }
+  }
+
+  function finish() {
+    window.visualViewport?.removeEventListener('resize', reposition)
+    window.visualViewport?.removeEventListener('scroll', reposition)
+    sheet.close()
+    sheet.remove()
+    // Return keyboard and assistive technology users to the edited field
+    // without reopening the on-screen keyboard on the tiny original text.
+    field.inputMode = 'none'
+    field.focus({ preventScroll: true })
+    field.addEventListener('blur', () => field.removeAttribute('inputmode'), { once: true })
+    field.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }
+
+  back.onclick = next.onclick = (event) => {
+    save()
+    show(fields[fields.indexOf(field) + (event.currentTarget === back ? -1 : 1)])
+  }
+  add.onclick = () => {
+    save()
+    show(field, true)
+  }
+  form.onsubmit = (event) => {
+    event.preventDefault()
+    if (done.disabled) return
+    save()
+    finish()
+  }
+  cancel.onclick = finish
+  sheet.oncancel = (event) => {
+    event.preventDefault()
+    finish()
+  }
+  sheet.onkeydown = (event) => {
+    // Keep native text undo scoped to the editor until Done.
+    event.stopPropagation()
+    if (!event.isComposing && (event.ctrlKey || event.metaKey) && ['Enter', 's'].includes(event.key)) {
+      event.preventDefault()
+      done.click()
+    }
+  }
+  const reposition = () => position(sheet)
+  document.body.append(sheet)
+  reposition()
+  window.visualViewport?.addEventListener('resize', reposition)
+  window.visualViewport?.addEventListener('scroll', reposition)
+  show(field)
+  return true
+}

@@ -1,0 +1,322 @@
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+#document .sheet {
+  height: var(--sheet-height);
+}
+#resume .masthead {
+  display: none;
+  background: var(--accent);
+  pointer-events: none;
+}
+#resume .contact {
+  min-width: 0;
+}
+#resume.preview .personal:not(:has(.field:not(:empty), .portrait img)),
+#resume.preview .contacts:not(:has(.field:not(:empty))) {
+  display: none;
+}
+
+/* Compact. Keep dates readable, and let the company wrap if names get long. */
+#resume[data-template='compact'] {
+  .identity {
+    gap: 12px;
+  }
+  .identity > div {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+  .fullName {
+    font-size: 2.19em;
+    letter-spacing: -0.042em;
+  }
+  .role {
+    font-size: 1.15em;
+    margin-top: 0;
+    font-weight: 600;
+  }
+  .portrait,
+  .portrait img {
+    height: 58px;
+    width: 58px;
+  }
+  .contacts {
+    margin-top: 9px;
+    justify-content: start;
+    gap: 5px 23px;
+  }
+  .contact svg {
+    display: none;
+  }
+  .heading {
+    --lead: calc(var(--gap) * 0.76);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+  }
+  .section-name {
+    width: fit-content;
+    font-size: 0.9em;
+    color: #18283e;
+    letter-spacing: 0.07em;
+  }
+  .rule {
+    background: var(--accent);
+    flex: none;
+  }
+  .entry-head,
+  .plain {
+    --lead: 7px;
+  }
+  .entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    line-height: 1.35;
+    align-items: baseline;
+    gap: 2px 14px;
+  }
+  .job {
+    display: contents;
+  }
+  .title {
+    font-size: 1.04em;
+  }
+  .dates {
+    order: 1;
+    margin-left: auto;
+    max-width: 100%;
+  }
+  .company {
+    gap: 7px;
+    max-width: 100%;
+    font-size: 0.94em;
+    margin-top: 0;
+  }
+  .subtitle {
+    color: var(--accent);
+  }
+  .record + .record .entry-head {
+    --lead: 13px;
+  }
+  .entry-head + .bullet {
+    --lead: 5px;
+  }
+  .paragraph {
+    line-height: 1.4;
+  }
+  .bullet {
+    --lead: 2px;
+  }
+}
+
+/* Graduate. A central masthead and vertical section markers create a clear outline. */
+#resume[data-template='graduate'] {
+  .identity {
+    text-align: center;
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+  .identity > div {
+    max-width: 100%;
+  }
+  .portrait,
+  .portrait img {
+    height: 80px;
+    width: 80px;
+  }
+  .fullName {
+    font-size: 2.55em;
+  }
+  .role {
+    margin-top: 5px;
+    font-size: 1.21em;
+  }
+  .contacts {
+    justify-content: center;
+    margin-top: 14px;
+    gap: 7px 20px;
+  }
+  .contact svg {
+    width: 14px;
+    height: 14px;
+  }
+  .heading {
+    gap: 10px;
+    --lead: calc(var(--gap) * 0.92);
+  }
+  .rule {
+    order: -1;
+    flex: 0 0 4px;
+    height: 1.28em;
+    background: var(--accent);
+  }
+  .section-name {
+    text-transform: none;
+    color: #1c3044;
+    font-size: 1.23em;
+    letter-spacing: -0.025em;
+  }
+  .entry-head,
+  .plain {
+    --lead: 8px;
+  }
+  .title {
+    font-size: 1.08em;
+  }
+  .company {
+    margin-top: 2px;
+  }
+  .part:is([data-kind='school'], [data-kind='project']) .title {
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .part[data-kind='school'] .subtitle {
+    font-weight: 700;
+  }
+  .bullet .dot {
+    background: var(--accent);
+  }
+}
+
+/* Editorial. Use the same serif face in the editable page and in the exported PDF. */
+#resume[data-template='editorial'] {
+  .masthead {
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-bottom: 14px;
+  }
+  .fullName,
+  .section-name,
+  .title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.023em;
+  }
+  .fullName {
+    font-size: 3.1em;
+    line-height: 1.18;
+  }
+  .role {
+    font-size: 1.18em;
+    margin-top: 4px;
+  }
+  .contacts {
+    margin-top: 16px;
+    justify-content: start;
+    gap: 8px 24px;
+  }
+  .contact svg {
+    display: none;
+  }
+  .heading {
+    --lead: calc(var(--gap) * 0.93);
+    gap: 18px;
+  }
+  .section-name {
+    text-transform: none;
+    color: var(--accent);
+    font-size: 1.5em;
+    line-height: 1.3;
+  }
+  .rule {
+    background: #b5bac2;
+  }
+  .title {
+    font-size: 1.26em;
+    line-height: 1.28;
+  }
+  .company {
+    margin-top: 4px;
+  }
+  .subtitle {
+    font-weight: 500;
+  }
+  .bullet {
+    padding-left: 1px;
+  }
+}
+
+/* Studio. The tint is an explicit rectangle so print and download agree. */
+#resume[data-template='studio'] {
+  .personal {
+    isolation: isolate;
+    padding-bottom: 15px;
+  }
+  .masthead {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    inset: -22px -22px -7px;
+    opacity: 0.075;
+  }
+  .identity {
+    justify-content: start;
+  }
+  .portrait {
+    order: -1;
+  }
+  .fullName {
+    color: var(--accent);
+    font-size: 3.15em;
+    letter-spacing: -0.045em;
+  }
+  .role {
+    font-size: 1.34em;
+    font-weight: 600;
+    color: #19273c;
+    margin-top: 3px;
+  }
+  .website,
+  .email {
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .contacts {
+    margin-top: 19px;
+    gap: 9px 14px;
+  }
+  .section-name {
+    text-transform: none;
+    font-size: 1.34em;
+    letter-spacing: -0.033em;
+    color: #19273c;
+  }
+  .rule {
+    order: -1;
+    flex: 0 0 31px;
+    height: 4px;
+    background: var(--accent);
+  }
+  .heading {
+    gap: 11px;
+  }
+  .personal + .part .heading {
+    --lead: calc(var(--gap) + 9px);
+  }
+  .title {
+    font-size: 1.15em;
+  }
+  .subtitle,
+  .part[data-kind='project'] .title {
+    color: var(--accent);
+  }
+  .bullet .dot {
+    background: var(--accent);
+  }
+}
+/* Browsers discard margins at a natural page break. A forced break retains
+   the top inset on the first block of the new sheet. */
+@media print {
+  #resume[data-print] .unit[data-offset]:not([data-offset='0']) {
+    break-before: page;
+    margin-top: 0;
+    padding-top: var(--margin);
+  }
+}

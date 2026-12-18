@@ -1,0 +1,53 @@
+# Usability tests and release checklist
+
+[Roadmap](../../ROADMAP.md) · [Milestones](MILESTONES.md) · **Proposed targets. Applicant sessions have not run.**
+
+## Moderated sessions
+
+Use the same fictional facts each time. Ask participants to think aloud. Do not demonstrate controls. If stuck, ask what they expected. Record a direct instruction as assisted. Use anonymous participant codes and record only outcomes, elapsed times, device and points of confusion. Avoid personal documents, recordings and session replay.
+
+| Round | Participants | Decision |
+|---|---|---|
+| M0 baseline | Five non-technical applicants on the original prototype, including at least two phone users | Rank the three biggest obstacles. Run A first. Record missing functions in B and C as gaps. |
+| M3 alpha | Five new applicants | At least four complete A independently within ten minutes. Iterate on the leading failure. |
+| M6 beta | Ten new applicants, five on computers and five on physical phones, including at least four first-job applicants | At least four of five per device group pass A. At least eight of ten pass B and eight of ten pass C. No lost original or unintended example content. |
+
+**Task A · First application.** “You’re Sam Rivera applying for a customer service role. Your email is sam@example.com. You completed a business diploma at Central College in 2025. You organized a campus event for 80 attendees, managed the signup desk and speak English and Spanish. You have no paid work history. Make a resume you would send and open the PDF.”
+
+Time from the first product screen until the PDF opens. A pass requires an unaided finish in ten minutes, correct name and contact, education, event and language details, no invented employment, no stray example data, no visible placeholders and no clipping. Let the applicant choose any template and number of pages. Ask what they expected it to cost.
+
+**Task B · A second application.** “Keep the customer service resume. Prepare a version for an events assistant role. Emphasize the event, try a different design and show both versions.” Pass when the person can reopen the unchanged original and identify a separately named, edited copy without help. Target five minutes.
+
+**Task C · Another browser.** “You need to keep editing this resume on another computer. Show how you would do that.” Provide a second browser profile and a way to transfer a file. Pass when the applicant restores an editable document, changes a line and knows where future changes will be saved. Target five minutes. Record expectations about cloud storage before explaining anything.
+
+| Participant code | Round and device | A time / pass | B time / pass | C time / pass | Help given | First obstacle | Lost or sample content | Action |
+|---|---|---|---|---|---|---|---|---|
+| _Blank_ | | | | | | | | |
+
+Report exact counts and observed failures. These small trials guide decisions. They cannot establish a market-wide completion rate.
+
+## Product quality checks
+
+| Area | Proposed release requirement | Evidence |
+|---|---|---|
+| PDF content | Every released template × A4 and Letter × short, two-page and three-page cases. No lost, clipped, duplicated or overlapping text. Never emit hidden fields, UI hints or watermarks. | Open each case and compare extracted text in logical order with the visible model. Check accents, long links, duplicate roles, unusual dates, photos, no photo and 96 pasted lines. Verify scaled preview and full-size zoom agree. |
+| Export recovery | Unsupported scripts receive clear print guidance. A missing font, failed photo load or layout error preserves the draft and permits retry. | Verify the fallback visually and by copying the name from the PDF. Explain any script limitation. Test offline export only if advertised. |
+| Data safety | No silent overwrites, accidental sample leakage or loss through template changes. The application can recover from a storage failure. | Test previous versions, a shared-device clear, concurrent tabs, unavailable storage, invalid backups, restore in a second browser and one rollback. |
+| Devices | Current desktop Chrome, Firefox, Safari and Edge, plus physical iPhone Safari and Android Chrome. | Run the core start, edit, duplicate, restore and export tasks. Check soft keyboards, touch, orientation, paste, selection, file opening and sharing. Record OS and browser versions. |
+| Accessibility | Aim for [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/) across the public site and editor. No critical task requires a mouse, drag or hover. | Test keyboard focus order, screen reader announcements, dialog return, contrast, zoom and reduced motion. Use VoiceOver and one Windows screen reader. Do not claim conformance from automation alone. |
+| Performance | Initial editor JavaScript ≤50 KB gzip. Keep the PDF bundle out of initial requests. On an agreed midrange phone, target median cold editor readiness ≤2.5 s on simulated 4G and p95 input-to-next-frame ≤50 ms on a three-page draft. | Track bundle sizes in CI. Run five cold loads and 100 edits on the same named device and profile. Separately measure cold and repeat PDF time. Record slow cases and compare with the prior release. |
+| Public discovery | Template and help content readable in HTML, valid canonical links, sitemap and distinct page titles. Exclude editor, document and recovery routes from search. | Inspect served HTML, crawl internal links, test template URLs directly, verify draft data never appears in a public URL, generated page, request body or analytics payload. |
+
+For public pages, use [Core Web Vitals](https://web.dev/articles/vitals) as field targets when enough aggregate data exists. At the 75th percentile, separately on mobile and desktop, target LCP ≤2.5 s, INP ≤200 ms and CLS ≤0.1. When field data is unavailable, label results as lab measurements. Do not add tracking to collect resume contents or infer a job outcome.
+
+## Go or hold
+
+- [ ] Applicant tasks and the browser matrix pass. Record actual results, unresolved limitations and the build tested.
+- [ ] No open issue causes lost drafts, exposure of personal content, broken downloads on a supported path, or a blocker in a required keyboard or touch task. Re-test any fix.
+- [ ] A fresh checkout builds and passes the automated suite. A static staging deployment works without a backend. Confirm that rollback can read existing drafts or offer a safe recovery copy.
+- [ ] Public documentation explains local-only storage, backups, deleting local data, supported scripts, known issues and how to report a problem with fictional data.
+- [ ] Owner approves name, license, public source, hosting, cost ceiling and release. Review contributor instructions, dependency notices and asset provenance. Verify a fresh user can self-host from the documentation.
+- [ ] If support is activated, the destination is approved, no payment is required, failed donation links never block the editor, and exports still work with that domain blocked.
+- [ ] Publish a versioned release and change notes only after approval. Assign the first support review for day 7.
+
+**If a critical issue appears after launch**, pause the affected action, preserve and offer an editable backup, and roll back only to a build proven compatible with current drafts. Use a forward fix if migration makes rollback unsafe. Record the incident and add a regression test.

@@ -1,0 +1,115 @@
+{
+  "name": "My Resume",
+  "profile": {
+    "fullName": "Olivia Bennett",
+    "role": "Senior Product Designer",
+    "email": "olivia@bennett.design",
+    "phone": "+1 (415) 555-0148",
+    "address": "San Francisco, CA",
+    "website": "bennett.design"
+  },
+  "photo": "/sample.jpg",
+  "design": {
+    "color": "#2c58c7",
+    "size": 15,
+    "gap": 26,
+    "margin": 52
+  },
+  "sections": [
+    {
+      "kind": "summary",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "label": "Summary",
+      "hidden": false,
+      "entries": [
+        {
+          "title": "",
+          "subtitle": "",
+          "location": "",
+          "dates": "",
+          "lines": [
+            "Product designer with 7+ years of experience turning complex problems into simple, intuitive digital experiences. I partner with engineering and product teams to build accessible tools that help people do their best work."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "00000000-0000-4000-8000-000000000002",
+      "label": "Work Experience",
+      "hidden": false,
+      "entries": [
+        {
+          "title": "Senior Product Designer",
+          "subtitle": "Linear",
+          "location": "San Francisco, CA",
+          "dates": "Mar 2022 – Present",
+          "lines": [
+            "Led the redesign of project views, helping teams find and prioritize issues 32% faster.",
+            "Built a design system with 60+ reusable components across web and desktop.",
+            "Mentored three designers and introduced weekly design critiques."
+          ]
+        },
+        {
+          "title": "Product Designer",
+          "subtitle": "Notion",
+          "location": "San Francisco, CA",
+          "dates": "Jun 2019 – Feb 2022",
+          "lines": [
+            "Redesigned onboarding for new teams, increasing activation by 24%.",
+            "Worked with researchers to simplify sharing and permissions for enterprise users."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "school",
+      "id": "00000000-0000-4000-8000-000000000003",
+      "label": "Education",
+      "hidden": false,
+      "entries": [
+        {
+          "title": "BFA in Interaction Design",
+          "subtitle": "California College of the Arts",
+          "location": "San Francisco, CA",
+          "dates": "2015 – 2019",
+          "lines": []
+        }
+      ]
+    },
+    {
+      "kind": "skills",
+      "id": "00000000-0000-4000-8000-000000000004",
+      "label": "Skills",
+      "hidden": false,
+      "entries": [
+        {
+          "title": "",
+          "subtitle": "",
+          "location": "",
+          "dates": "",
+          "lines": [
+            "Product strategy, user research, interaction design, prototyping, design systems, usability testing, accessibility, Figma, Framer, HTML & CSS"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "language",
+      "id": "00000000-0000-4000-8000-000000000005",
+      "label": "Languages",
+      "hidden": false,
+      "entries": [
+        {
+          "title": "",
+          "subtitle": "",
+          "location": "",
+          "dates": "",
+          "lines": [
+            "English (Native), Spanish (Professional)"
+          ]
+        }
+      ]
+    }
+  ]
+}

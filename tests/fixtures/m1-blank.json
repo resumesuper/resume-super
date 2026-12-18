@@ -1,0 +1,86 @@
+{
+  "name": "My Resume",
+  "profile": {
+    "fullName": "",
+    "role": "",
+    "email": "",
+    "phone": "",
+    "address": "",
+    "website": ""
+  },
+  "photo": "",
+  "design": {
+    "color": "#2c58c7",
+    "size": 15,
+    "gap": 26,
+    "margin": 52
+  },
+  "sections": [
+    {
+      "kind": "summary",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "label": "Summary",
+      "hidden": false,
+      "entries": [
+        {
+          "title": "",
+          "subtitle": "",
+          "location": "",
+          "dates": "",
+          "lines": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "work",
+      "id": "00000000-0000-4000-8000-000000000002",
+      "label": "Work Experience",
+      "hidden": false,
+      "entries": [
+        {
+          "title": "",
+          "subtitle": "",
+          "location": "",
+          "dates": "",
+          "lines": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "school",
+      "id": "00000000-0000-4000-8000-000000000003",
+      "label": "Education",
+      "hidden": false,
+      "entries": [
+        {
+          "title": "",
+          "subtitle": "",
+          "location": "",
+          "dates": "",
+          "lines": []
+        }
+      ]
+    },
+    {
+      "kind": "skills",
+      "id": "00000000-0000-4000-8000-000000000004",
+      "label": "Skills",
+      "hidden": false,
+      "entries": [
+        {
+          "title": "",
+          "subtitle": "",
+          "location": "",
+          "dates": "",
+          "lines": [
+            ""
+          ]
+        }
+      ]
+    }
+  ]
+}

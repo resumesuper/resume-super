@@ -1,0 +1,268 @@
+import { templates, templateId } from './templates'
+import {
+  createElement,
+  FileCheck2,
+  FolderOpen,
+  Upload,
+  Copy,
+  HandHeart,
+  Pencil,
+  CloudCheck,
+  Undo2,
+  Redo2,
+  Eye,
+  Download,
+  PanelsTopLeft,
+  Palette,
+  CircleHelp,
+  Ellipsis,
+  FileText,
+  Minus,
+  Plus,
+  Maximize,
+  PanelLeft,
+  GripVertical,
+  UserRound,
+  AlignLeft,
+  BriefcaseBusiness,
+  GraduationCap,
+  Shapes,
+  FolderClosed,
+  Award,
+  Languages,
+  Text,
+  LockKeyhole,
+  EyeOff,
+  Lightbulb,
+  Check,
+  X,
+  ChevronRight,
+  Mail,
+  Phone,
+  MapPin,
+  Globe,
+  ArrowUp,
+  ArrowDown,
+  Trash2,
+  ImagePlus,
+  Camera,
+  RotateCcw,
+  ListPlus,
+  ArrowLeft,
+  TriangleAlert,
+  Settings2,
+  Printer,
+  FilePlus2,
+  LoaderCircle,
+} from 'lucide'
+import { isText, kinds, type Kind, type Resume, type Section } from './model'
+
+const icons = {
+  library: FolderOpen,
+  copy: Copy,
+  upload: Upload,
+  review: FileCheck2,
+  volunteer: HandHeart,
+  pencil: Pencil,
+  saved: CloudCheck,
+  undo: Undo2,
+  redo: Redo2,
+  eye: Eye,
+  download: Download,
+  content: PanelsTopLeft,
+  design: Palette,
+  help: CircleHelp,
+  more: Ellipsis,
+  page: FileText,
+  minus: Minus,
+  plus: Plus,
+  fit: Maximize,
+  panel: PanelLeft,
+  grip: GripVertical,
+  profile: UserRound,
+  summary: AlignLeft,
+  work: BriefcaseBusiness,
+  school: GraduationCap,
+  skills: Shapes,
+  project: FolderClosed,
+  certificate: Award,
+  language: Languages,
+  custom: Text,
+  lock: LockKeyhole,
+  hidden: EyeOff,
+  tip: Lightbulb,
+  check: Check,
+  x: X,
+  next: ChevronRight,
+  email: Mail,
+  phone: Phone,
+  address: MapPin,
+  website: Globe,
+  up: ArrowUp,
+  down: ArrowDown,
+  delete: Trash2,
+  addPhoto: ImagePlus,
+  photo: Camera,
+  reset: RotateCcw,
+  line: ListPlus,
+  back: ArrowLeft,
+  warning: TriangleAlert,
+  settings: Settings2,
+  print: Printer,
+  fresh: FilePlus2,
+  spinner: LoaderCircle,
+}
+type Icon = keyof typeof icons
+const graphics = new Map<Icon, string>()
+export function icon(key: Icon) {
+  if (!graphics.has(key)) graphics.set(key, createElement(icons[key], { 'aria-hidden': 'true' }).outerHTML)
+  return graphics.get(key)!
+}
+export const $ = <T extends HTMLElement = HTMLElement>(query: string, parent: ParentNode = document) =>
+  parent.querySelector<T>(query)!
+export const all = (query: string, parent: ParentNode = document) => [
+  ...parent.querySelectorAll<HTMLElement>(query),
+]
+export const escape = (text: string) =>
+  text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+export function gallery(id: string, start = false) {
+  return `<div class="template-grid">${templates
+    .map(
+      (t) =>
+        `<button class="template-card" data-action="${start ? 'select-template' : 'try-template'}" data-template="${t.id}" aria-label="${start ? 'Choose' : 'Preview'} ${t.name}" aria-pressed="${t.id === id}"><img src="/previews/${t.id}.webp" alt=""><b>${t.name}</b><small>${t.description}</small></button>`,
+    )
+    .join('')}</div>`
+}
+export function tool(action: string, graphic: Icon, title: string, attrs = '') {
+  return `<button class="icon-btn" type="button" aria-label="${escape(title)}" title="${escape(title)}" data-action="${action}" ${attrs}>${icon(graphic)}</button>`
+}
+export function choice(action: string, graphic: Icon, label: string, attrs = '') {
+  return `<button class="choice" type="button" data-action="${action}" ${attrs}>${icon(graphic)}${escape(label)}${icon('next')}</button>`
+}
+
+export function contents(data: Resume, sample = false) {
+  return `<h2>Resume sections</h2>
+    <div class="section-list">
+      <div class="nav-row" data-id="profile">
+        <span class="fixed"></span>
+        <button class="jump" data-action="jump">${icon('profile')}<span>Personal Details</span></button>
+        <span class="fixed" title="Personal details stay at the top">${icon('lock')}</span>
+      </div>
+      ${data.sections
+        .map((s) => {
+          const title = s.label || kinds[s.kind]
+          return `<div class="nav-row ${s.hidden ? 'muted' : ''}" data-id="${escape(s.id)}">
+          ${tool('section-menu', 'grip', 'Move or manage ' + title, 'data-handle')}
+          <button class="jump" data-action="jump">${icon(s.kind)}<span>${escape(title)}</span></button>
+          ${tool('visibility', s.hidden ? 'hidden' : 'eye', (s.hidden ? 'Show ' : 'Hide ') + title)}
+        </div>`
+        })
+        .join('')}
+    </div>
+    <button class="add-section" data-action="add-section">${icon('plus')}Add section</button>
+    <div id="hint"><span>${icon('tip')}</span><p><span id="guide-text">Click any text on your resume to edit it directly.</span>${sample ? '<button data-action="blank">Start with a blank resume</button>' : ''}</p>${tool('dismiss', 'x', 'Dismiss tip')}</div>`
+}
+
+export const colors = ['#2c58c7', '#192438', '#087767', '#7e45ad', '#b23e5e', '#a55616']
+export function design(data: Resume) {
+  const slider = (key: 'size' | 'gap' | 'margin', label: string, min: number, max: number) =>
+    `<label class="slider">${label}<output>${data.design[key]} px</output>
+      <input type="range" data-setting="${key}" min="${min}" max="${max}" value="${data.design[key]}"></label>`
+  const current = templates.find((t) => t.id === templateId(data.design.template))!
+  return `<h2>Template</h2>
+  <button class="active-design" data-action="templates"><img src="/previews/${current.id}.webp" alt=""><span><b>${current.name}</b><small>Change template</small></span>${icon('next')}</button>
+  ${current.id !== data.design.template ? '<p class="fine">Saved template unavailable. Showing Classic until you choose another.</p>' : ''}
+  <h2>Page size</h2>
+  <div class="size-switch">${['a4', 'letter'].map((key) => `<button data-action="paper" data-paper="${key}" aria-pressed="${data.design.paper === key}">${key === 'a4' ? 'A4' : 'US Letter'}</button>`).join('')}</div>
+  <h2>Accent color</h2><div class="swatches">${colors
+    .map(
+      (color, i) =>
+        `<button style="--swatch:${color}" aria-label="${['Blue', 'Ink', 'Teal', 'Purple', 'Rose', 'Brown'][i]}" aria-pressed="${color === data.design.color}" data-action="color" data-color="${color}">${icon('check')}</button>`,
+    )
+    .join('')}</div>
+  ${slider('size', 'Font size', 13, 18)}${slider('gap', 'Section spacing', 14, 40)}${slider('margin', 'Page margins', 32, 74)}
+  <button class="btn wide" data-action="photo">${icon('photo')}Profile photo</button>
+  <button class="btn text-btn wide" data-action="reset-style">${icon('reset')}Reset design</button>`
+}
+
+// Keep the focused DOM node alive while typing. Only structural edits rebuild the fields.
+export const setters = new Map<string, (value: string) => void>()
+function field(
+  id: string,
+  value: string,
+  hint: string,
+  set: (v: string) => void,
+  cls: string,
+  multiline = false,
+) {
+  setters.set(id, set)
+  return `<div class="field ${cls}" data-field="${escape(id)}" data-hint="${escape(hint)}" role="textbox" aria-label="${escape(hint)}" aria-multiline="${multiline}" contenteditable="plaintext-only" spellcheck="false">${escape(value)}</div>`
+}
+
+function personal(data: Resume) {
+  const p = data.profile
+  const detail = (key: keyof typeof p, label: string) => field(key, p[key], label, (v) => (p[key] = v), key)
+  const photo = data.photo ? `<img alt="Profile" src="${escape(data.photo)}">` : icon('addPhoto')
+  const contacts = { email: 'Email', phone: 'Phone', address: 'City, State', website: 'Website' }
+  return `<section data-id="profile" class="unit personal">
+    <div class="identity">
+      <div>${detail('fullName', 'Your name')}${detail('role', 'Job title')}</div>
+      <button class="portrait ${!data.photo ? 'empty' : ''}" data-action="photo" aria-label="Profile photo">${photo}</button>
+    </div>
+    <div class="contacts">${(Object.keys(contacts) as (keyof typeof contacts)[])
+      .map((key) => `<div class="contact">${icon(key)}${detail(key, contacts[key])}</div>`)
+      .join('')}</div>
+    </section>`
+}
+
+function renderSection(s: Section) {
+  const single = isText(s.kind)
+  const label = s.label || kinds[s.kind]
+  const heading = field(s.id, s.label, kinds[s.kind], (v) => (s.label = v), 'section-name')
+  return `<section data-id="${escape(s.id)}" class="part">
+    <div class="unit heading" data-keep>
+      ${heading}<div class="rule"></div>
+      <div class="inline-tools">
+        ${single ? '' : tool('add-entry', 'plus', 'Add entry to ' + label)}
+        ${tool('section-menu', 'more', 'Manage ' + label)}
+      </div>
+    </div>
+    ${s.entries
+      .map((item, i) => {
+        const base = s.id + '-' + i + '-'
+        const detail = (key: keyof Omit<typeof item, 'lines' | 'hidden' | 'id'>, hint: string) =>
+          field(base + key, item[key], hint, (v) => (item[key] = v), key)
+        if (item.hidden)
+          return `<div class="record record-hidden unit" data-entry="${i}"><button class="unhide-entry" data-action="hide-entry">${icon('hidden')} Show ${escape(item.title || 'hidden entry')}</button></div>`
+        const start = single
+          ? ''
+          : `<div class="unit entry-head" ${item.lines.length ? 'data-keep' : ''}>
+        <div class="job">${detail('title', s.kind === 'school' ? 'Degree' : s.kind === 'work' || s.kind === 'volunteer' ? 'Position' : 'Title')}${detail('dates', 'Dates')}</div>
+        <div class="company">${detail('subtitle', s.kind === 'school' ? 'School' : s.kind === 'work' ? 'Company' : 'Organization')}<span class="dot"></span>${detail('location', 'Location')}</div>
+        <div class="inline-tools">${tool('entry-menu', 'more', 'Manage entry ' + (i + 1))}</div>
+      </div>`
+        return `<div class="record" data-entry="${i}">${start}${item.lines
+          .map(
+            (line, j) =>
+              `<div class="unit paragraph ${single ? 'plain' : 'bullet'}" data-line="${j}">
+          ${single ? '' : '<span class="dot"></span>'}
+          ${field(base + j, line, single ? 'Write your ' + label.toLowerCase() : 'Add a highlight', (v) => (item.lines[j] = v), 'body', true)}
+          ${single ? '' : `<div class="inline-tools">${tool('line-menu', 'more', 'Manage bullet ' + (j + 1))}</div>`}
+        </div>`,
+          )
+          .join('')}</div>`
+      })
+      .join('')}
+  </section>`
+}
+
+export function render(data: Resume) {
+  setters.clear()
+  return (
+    personal(data) +
+    data.sections
+      .filter((s) => !s.hidden)
+      .map(renderSection)
+      .join('')
+  )
+}

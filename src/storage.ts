@@ -1,0 +1,235 @@
+import { asNewDocument, migrateLegacy, validateDraft, type Draft } from './backup'
+
+export { makeDraft, decodeBackup, encodeBackup, MAX_BACKUP_BYTES, type Draft } from './backup'
+
+const legacyKey = 'resumesuper:draft:v1'
+const databaseName = 'resumesuper'
+const activeKey = 'active'
+
+export class ConflictError extends Error {
+  constructor(public current?: Draft) {
+    super(
+      current ? 'This resume has newer changes in another tab.' : 'This resume was removed in another tab.',
+    )
+    this.name = 'ConflictError'
+  }
+}
+
+export function legacyBackup(): string | null {
+  try {
+    return localStorage.getItem(legacyKey)
+  } catch {
+    return null
+  }
+}
+
+function openDatabase(): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open(databaseName, 1)
+    let blocked = false
+    open.onupgradeneeded = () => {
+      open.result.createObjectStore('drafts', { keyPath: 'id' })
+      open.result.createObjectStore('meta')
+    }
+    open.onerror = () => reject(open.error)
+    open.onblocked = () => {
+      blocked = true
+      reject(new Error('Close other ResumeSuper tabs and try again.'))
+    }
+    open.onsuccess = () => {
+      if (blocked) open.result.close()
+      else resolve(open.result)
+    }
+  })
+}
+
+function request<T>(r: IDBRequest<T>): Promise<T> {
+  return new Promise((resolve, reject) => {
+    r.onsuccess = () => resolve(r.result)
+    r.onerror = () => reject(r.error)
+  })
+}
+
+// Keep every revision check and write in one serializable transaction. Returning
+// from put() alone does not mean that the browser committed a write.
+async function transaction<T>(
+  mode: IDBTransactionMode,
+  run: (docs: IDBObjectStore, meta: IDBObjectStore) => Promise<T>,
+): Promise<T> {
+  const db = await openDatabase()
+  try {
+    const tx = db.transaction(['drafts', 'meta'], mode)
+    const committed = new Promise<void>((resolve, reject) => {
+      tx.oncomplete = () => resolve()
+      tx.onabort = () => reject(tx.error ?? new Error('Could not save changes on this device.'))
+    })
+    try {
+      const result = await run(tx.objectStore('drafts'), tx.objectStore('meta'))
+      await committed
+      return result
+    } catch (error) {
+      try {
+        tx.abort()
+      } catch {
+        /* Already aborted or committed. */
+      }
+      await committed.catch(() => {})
+      throw error
+    }
+  } finally {
+    db.close()
+  }
+}
+
+async function current(docs: IDBObjectStore, id: string): Promise<Draft | undefined> {
+  const value = await request(docs.get(id))
+  return value === undefined ? undefined : validateDraft(value)
+}
+
+function sameRevision(actual: Draft | undefined, expected: Draft) {
+  if (actual ? actual.revision !== expected.revision : expected.revision !== 0)
+    throw new ConflictError(actual)
+}
+
+export async function saveDraft(draft: Draft): Promise<Draft> {
+  // Capture the caller's data before the first await. More keystrokes may
+  // arrive while this revision is pending.
+  const next = validateDraft(draft)
+  return transaction('readwrite', async (docs) => {
+    const saved = await current(docs, next.id)
+    sameRevision(saved, next)
+    next.revision++
+    next.updatedAt = Math.max(Date.now(), (saved?.updatedAt ?? 0) + 1)
+    await request(docs.put(next))
+    return next
+  })
+}
+
+export async function importDrafts(drafts: Draft[]): Promise<Draft[]> {
+  // Validate all members first, then commit fresh IDs together or none at all.
+  const copies = drafts.map((d) => ({ ...asNewDocument(validateDraft(d)), revision: 1 }))
+  return transaction('readwrite', async (docs) => {
+    for (const copy of copies) await request(docs.add(copy))
+    return copies
+  })
+}
+
+export function setActive(id: string): Promise<void> {
+  return transaction('readwrite', async (docs, meta) => {
+    const draft = await current(docs, id)
+    if (!draft || draft.trashed) throw new ConflictError(draft)
+    await request(meta.put(id, activeKey))
+  })
+}
+
+export function deleteDraft(draft: Draft): Promise<void> {
+  const { id, revision } = draft
+  return transaction('readwrite', async (docs, meta) => {
+    const saved = await current(docs, id)
+    if (!saved || saved.revision !== revision) throw new ConflictError(saved)
+    await request(docs.delete(id))
+    if ((await request(meta.get(activeKey))) === id) await request(meta.delete(activeKey))
+  })
+}
+
+export async function clearAll(): Promise<void> {
+  await transaction('readwrite', async (docs, meta) => {
+    // Clear the old source too so a later reload cannot migrate deleted data.
+    localStorage.removeItem(legacyKey)
+    localStorage.removeItem('resumesuper:tip')
+    await request(docs.clear())
+    await request(meta.clear())
+  })
+}
+
+type Library = { drafts: Draft[]; activeId?: string; warning?: string }
+
+function readLibrary(): Promise<Library> {
+  return transaction('readonly', async (docs, meta) => {
+    const draftRows = await request(docs.getAll())
+    const active = await request(meta.get(activeKey))
+    const drafts: Draft[] = []
+    let warning: string | undefined
+    for (const row of draftRows) {
+      try {
+        drafts.push(validateDraft(row))
+      } catch {
+        warning =
+          'Some local resumes could not be read. Their data is still stored. Try updating ResumeSuper before clearing site data.'
+      }
+    }
+    drafts.sort((a, b) => b.updatedAt - a.updatedAt)
+    const activeId = drafts.find((d) => d.id === active && !d.trashed)?.id
+    return { drafts, activeId, warning }
+  })
+}
+
+export async function listDrafts(): Promise<Draft[]> {
+  return (await readLibrary()).drafts
+}
+
+// The marker and draft are committed together. Reading them again through a
+// fresh connection ensures a failed write cannot retire the original. A digest
+// lets two tabs retry the same migration without making duplicate drafts.
+async function migrateOnce(json: string, draft: Draft) {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(json))
+  const key = 'm1:' + Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, '0')).join('')
+  const staged = { ...draft, revision: 1 }
+  await transaction('readwrite', async (docs, meta) => {
+    if ((await request(meta.get(key))) !== undefined) return
+    await request(docs.add(staged))
+    await request(meta.put(staged.id, key))
+    if (!(await request(meta.get(activeKey)))) await request(meta.put(staged.id, activeKey))
+  })
+  await transaction('readwrite', async (docs, meta) => {
+    const id = await request(meta.get(key))
+    if (id === 'verified') return
+    // Entry IDs are assigned during migration and may differ on a retry.
+    const signature = (d: Draft) =>
+      JSON.stringify(d.data, (field, value) =>
+        field === 'entries'
+          ? value.map(({ id: _id, ...entry }: Draft['data']['sections'][number]['entries'][number]) => entry)
+          : value,
+      )
+    const saved = await current(docs, id)
+    if (!saved || signature(saved) !== signature(staged))
+      throw new Error('Could not verify your original draft.')
+    await request(meta.put('verified', key))
+  })
+  if (localStorage.getItem(legacyKey) === json) localStorage.removeItem(legacyKey)
+}
+
+export async function initialize(): Promise<Library> {
+  let raw: string | null = null
+  let original: Draft | undefined
+  const warnings: string[] = []
+  try {
+    raw = localStorage.getItem(legacyKey)
+  } catch {
+    warnings.push('Browser settings prevented checking for an older draft.')
+  }
+  if (raw !== null) {
+    try {
+      original = migrateLegacy(raw)
+      await migrateOnce(raw, original)
+    } catch {
+      warnings.push(
+        'Your original draft is still in this browser. Save its recovery file before clearing site data.',
+      )
+    }
+  }
+  let result: Library
+  try {
+    result = await readLibrary()
+  } catch {
+    result = { drafts: [] }
+    warnings.push('Local saving is unavailable. Download an editable backup before leaving.')
+  }
+  if (!result.drafts.length && original) {
+    // Fresh storage failure. Keep the valid input editable in memory and allow
+    // an emergency backup without claiming a successful save.
+    result = { drafts: [original], activeId: original.id }
+  }
+  if (result.warning) warnings.push(result.warning)
+  return { ...result, warning: warnings.join(' ') || undefined }
+}
