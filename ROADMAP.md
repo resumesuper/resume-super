@@ -25,6 +25,18 @@ Our primary audience is a first-time or occasional applicant who is unsure what 
 5. **Review and download.** A short, optional check links directly to fixes. Preview hides empty content. Download produces selectable text in reading order. Keep an editable backup available separately.
 6. **Apply again.** Duplicate a master, reuse relevant achievements, tailor a few lines and the accompanying letter, then export. Keep the original intact.
 
+## Phase three · Approved for development
+
+The immediate goal is to help a first-time applicant start confidently, explain their experience and check the result before downloading. Keep the most common actions visible and the optional tools easy to find. Preserve the familiar editing surface, local storage and free exports. [The phase three brief](ULTRA.md) defines the scope.
+
+| Improvement | Applicant outcome | Evidence to collect |
+|---|---|---|
+| Detailed review | Find specific readability, layout, consistency and parsing concerns and open the right field or setting | Relevant advice on fictional documents, hidden content excluded, correction and recheck |
+| Job comparison | Compare a vacancy to the resume and identify terms worth considering | Local matching in English and Indonesian, honest limitations, no saved listing |
+| Personalization | Choose additional typefaces, colors, portrait shapes, heading styles and icons | Verified design persistence, undo, safe backups and legible PDF and print output |
+| Writing guidance | Improve weak sentences with action verbs and examples from relevant occupations | Contextual advice on desktop and touch without modifying the draft |
+| Editor usability | Recognize the example, choose a clean start and find help without learning technical terms | Inspect first and return visits, keyboard paths, narrow screens, both languages and export |
+
 ## Phase two · Implemented locally
 
 The owner moved the following work into the local editor before release. Each priority builds on the existing first application, tailored copy and backup journeys.

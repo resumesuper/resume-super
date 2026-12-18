@@ -2,9 +2,22 @@
 
 ## Current handoff
 
-All three phase two priorities are implemented locally. Start from the current Git state. See the [delivery record](docs/product/DELIVERY.md) for automated results, file limits and remaining human checks. The [roadmap](ROADMAP.md) includes a proposed first screen for applicants. The public site remains deferred.
+Phase three starts at `6f8993d` with all three phase two priorities implemented locally. See the [delivery record](docs/product/DELIVERY.md) for automated results, file limits and remaining human checks. The [roadmap](ROADMAP.md) includes a proposed first screen for applicants. The public site remains deferred.
 
 Protect the first application, second copy and browser transfer as the editor evolves. Run the seven-design, two-paper, three-length matrix. Check the resume and letter separately, including Word reflow, formatted links, language switching, import review, previous versions and saved achievements. Treat the original brief below as historical context.
+
+## Phase three development brief
+
+The owner approved the four improvements below and an editor usability pass. Keep applicant data on the device, require no paid service, and keep all downloads available without a check or a score. Public website development, SEO, launch, donations and marketing remain on hold.
+
+1. **Review.** Flag readability, incomplete descriptions, inconsistent formatting and possible parsing problems. Explain each concern, point to a specific field or setting where possible, and let the applicant decide. Check only printable content. Avoid hiring predictions or a fabricated applicant tracking score.
+2. **Job comparison.** Compare a pasted job description with the visible resume. Distinguish phrases already used from possible gaps, state the limits of word matching and discourage invented skills. Keep the posting out of drafts, backups, logs and requests. Clear it on exit.
+3. **Personalization.** Extend the available fonts and colors and offer portrait shapes, section icons and heading styles. Preserve defaults for existing drafts. Test reload, undo, backup, export and rejection of unrecognized settings. Keep text selectable and icons decorative.
+4. **Writing help.** Highlight weak or repetitive wording and show action verbs and concrete occupation-specific examples. Make advice relevant to the selected field. Never insert sample facts into a personal document automatically.
+
+The UI/UX lead owns the first-use and mobile experience. Frontend engineering owns the local comparison. PDF and template engineering owns rendering. Storage and data reliability reviews persistence and privacy. QA and accessibility checks the integrated workflows independently. The lead owns commands, shared UI, review, writing assistance, acceptance and local Git commits. Rotate assignments across available slots.
+
+Review the real interface at desktop and phone widths using isolated profiles and fictional documents. Include keyboard, touch, English and Indonesian flows. Re-run the existing regression matrix, measure performance against the 50,000 gzip byte initial JavaScript limit, run `npm run verify` and document the evidence. Keep applicant and physical-device validation separate.
 
 ## Phase two development brief
 
