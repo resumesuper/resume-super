@@ -41,7 +41,7 @@ export function customize(root: HTMLElement, language: 'en' | 'id') {
       'font',
       font,
       font,
-      `<b style="font-family:'${font}'">Aa</b>${font === 'Source Serif 4' ? 'Source' : font}`,
+      `<b style="--sample-font:'${font}'">Aa</b>${font === 'Source Serif 4' ? 'Source' : font}`,
     ),
   )
   const colorOptions = colors.map(([value, name, id]) =>
@@ -103,7 +103,7 @@ export function customize(root: HTMLElement, language: 'en' | 'id') {
     const font = checked('font')!
     const color = checked('color')!
     const layout = checked('layout')!
-    paper.style.fontFamily = font.value
+    paper.style.setProperty('--sample-font', `'${font.value}'`)
     paper.style.setProperty('--custom-accent', color.value)
     paper.dataset.columns = layout.value
     paper.setAttribute(

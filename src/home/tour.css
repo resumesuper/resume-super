@@ -84,8 +84,10 @@
   font-weight: 620;
   color: #086a5e;
 }
-.rewrite-pair p {
+.sample-fonts .rewrite-pair p {
   font-family: 'Lora', Georgia, serif;
+}
+.rewrite-pair p {
   line-height: 1.47;
   letter-spacing: -0.025em;
   color: #1a384e;

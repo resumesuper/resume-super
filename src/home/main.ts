@@ -152,11 +152,25 @@ function returning() {
   })
 }
 
+// Start the extra typefaces a screen ahead of the design and writing examples.
+function prepareFonts() {
+  const examples = document.getElementById('why')!
+  new IntersectionObserver(
+    ([entry], observer) => {
+      if (!entry.isIntersecting) return
+      examples.classList.add('sample-fonts')
+      observer.disconnect()
+    },
+    { rootMargin: '850px 0px' },
+  ).observe(examples)
+}
+
 const action = editorAction()
 if (action) location.replace('/editor/?' + action)
 else {
   menu()
   languages()
+  prepareFonts()
   waves()
   returning()
 }

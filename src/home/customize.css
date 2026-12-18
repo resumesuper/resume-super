@@ -58,6 +58,10 @@
   font-weight: 530;
   font-size: 13px;
 }
+.sample-fonts .custom-fonts b,
+.sample-fonts .custom-paper {
+  font-family: var(--sample-font), serif;
+}
 .custom-fonts b {
   font-size: 24px;
   letter-spacing: -0.045em;
