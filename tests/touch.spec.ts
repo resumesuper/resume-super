@@ -131,10 +131,59 @@ test.describe('Phone editing', () => {
     await expect(sheet.getByRole('textbox')).toHaveValue('')
   })
 
+  test('full-size menus remove one bullet and recover a hidden job from its section', async ({ page }) => {
+    const work = page.locator('[data-kind="work"].part')
+    const bullets = work.locator('.bullet .body')
+    const before = await bullets.count()
+    const first = await bullets.first().textContent()
+    await bullets.first().tap()
+    await page.getByRole('button', { name: 'Save and manage bullet' }).tap()
+    await page.getByRole('button', { name: 'Remove bullet' }).tap()
+    await expect(bullets).toHaveCount(before - 1)
+    await page.getByLabel('Undo', { exact: true }).tap()
+    await expect(bullets.first()).toHaveText(first!)
+    await work.locator('.title').first().tap()
+    await page.getByRole('button', { name: 'Save and manage entry' }).tap()
+    await page.getByRole('button', { name: 'Hide entry' }).tap()
+    await expect(work.locator('.record-hidden')).toHaveCount(1)
+    await work.locator('.section-name').tap()
+    await page.getByRole('button', { name: 'Save and manage section' }).tap()
+    await page.getByRole('dialog').getByRole('button', { name: 'Show Senior Product Designer' }).tap()
+    await expect(work.locator('.record-hidden')).toHaveCount(0)
+    await expect(bullets.first()).toHaveText(first!)
+  })
+
+  test('Next preserves existing line breaks and oversized pastes leave the current edit intact', async ({
+    page,
+  }) => {
+    const role = page.locator('.role')
+    const sheet = page.locator('#touch-editor')
+    const input = sheet.getByRole('textbox')
+    const value = 'Events assistant\nCampus events'
+    await role.evaluate((field, value) => {
+      field.textContent = value
+      field.dispatchEvent(new InputEvent('input', { bubbles: true }))
+    }, value)
+    await role.tap()
+    await expect(input).toHaveValue(value)
+    await sheet.getByLabel('Save and edit next field').tap()
+    expect(await role.textContent()).toBe(value)
+    await input.fill('sam@example.com')
+    const cancelled = await input.evaluate((field: HTMLInputElement) => {
+      const clipboardData = new DataTransfer()
+      clipboardData.setData('text/plain', 'x'.repeat(field.maxLength + 1))
+      return !field.dispatchEvent(new ClipboardEvent('paste', { clipboardData, cancelable: true }))
+    })
+    expect(cancelled).toBe(true)
+    await expect(sheet.getByRole('alert')).toContainText('Too much text')
+    await expect(input).toHaveValue('sam@example.com')
+  })
+
   test('rename and tool actions stay reachable across phone and tablet widths', async ({ page }) => {
-    for (const width of [320, 375, 541, 760, 768, 1024]) {
+    for (const width of [320, 375, 541, 760, 768, 1051, 1101, 1221, 1024]) {
       await page.setViewportSize({ width, height: 844 })
       await expect(page.locator('#rename')).toBeVisible()
+      await expect(page.locator('#download')).toHaveAccessibleName('Download PDF')
       await expect(page.locator('#example')).toContainText('Start yours')
       for (const selector of ['.bar', '.tools', '#doc-title']) {
         await expect
@@ -174,4 +223,20 @@ test('desktop clicks retain direct editing', async ({ page }) => {
   await name.click()
   await expect(name).toBeFocused()
   await expect(page.locator('#touch-editor')).toHaveCount(0)
+})
+
+test('Start yours precedes export in the keyboard order and zoom keeps review in reach', async ({ page }) => {
+  const start = page.locator('#example')
+  for (let i = 0; i < 5; i++) {
+    await page.keyboard.press('Tab')
+    if (await start.evaluate((button) => button === document.activeElement)) break
+    await expect(page.locator('#download')).not.toBeFocused()
+  }
+  await expect(start).toBeFocused()
+  await page.locator('.body').last().scrollIntoViewIfNeeded()
+  await expect(page.locator('.review-btn')).toBeInViewport({ ratio: 1 })
+  for (let i = 0; i < 7; i++) await page.getByLabel('Zoom out').click()
+  expect(
+    await page.locator('.tools').evaluate((element) => element.scrollWidth - element.clientWidth),
+  ).toBeLessThanOrEqual(1)
 })

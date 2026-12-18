@@ -58,9 +58,9 @@ button:disabled {
   cursor: default;
   color: #b9c2d1;
 }
-button:focus-visible,
-input:focus-visible {
-  outline: 3px solid #9bbaff;
+:is(a, button, input):focus-visible,
+.swatches button:focus-visible {
+  outline: 3px solid #234693;
   outline-offset: 2px;
 }
 button:active:not(:disabled) {
@@ -142,7 +142,7 @@ svg {
 }
 #status {
   gap: 6px;
-  color: #6a768b;
+  color: var(--slate);
   font-size: 12px;
   white-space: nowrap;
 }
@@ -275,20 +275,27 @@ h2 {
   position: relative;
 }
 .nav-row.muted {
-  opacity: 0.57;
+  background: #f2f4f8;
+}
+.nav-row.muted .jump {
+  color: var(--slate);
+}
+.nav-row.muted [data-action='visibility'] {
+  color: var(--blue);
+  background: #e2eaff;
 }
 .fixed,
 .nav-row .icon-btn {
   display: grid;
   place-items: center;
   width: 32px;
-  color: #8591a5;
+  color: #677891;
   height: 32px;
 }
 .nav-row [data-handle],
 .nav-row span.fixed:first-child {
-  color: #b0b9c9;
-  width: 24px;
+  color: #76849a;
+  width: 28px;
 }
 [data-handle] {
   touch-action: none;
@@ -301,7 +308,7 @@ h2 {
 }
 .nav-row .fixed svg {
   width: 14px;
-  color: #abb5c5;
+  color: #657995;
 }
 .nav-row [data-handle] svg {
   width: 17px;
@@ -383,6 +390,9 @@ h2 {
   font-weight: 600;
   display: block;
   margin-top: 6px;
+  min-height: 24px;
+  white-space: normal;
+  text-align: left;
 }
 #hint [data-action='blank']:hover {
   text-decoration: underline;
@@ -392,9 +402,9 @@ h2 {
   height: 18px;
 }
 #hint .icon-btn {
-  width: 18px;
-  height: 18px;
-  color: #8799bb;
+  width: 24px;
+  height: 24px;
+  color: var(--slate);
 }
 #hint button svg {
   width: 14px;
@@ -418,17 +428,22 @@ h2 {
   background-size: 18px 18px;
   overflow-anchor: none;
   scrollbar-width: thin;
+  scroll-padding-top: 66px;
 }
 .tools {
   margin: 0 auto;
   width: min(100%, 794px);
+  min-width: min(100%, 440px);
   height: 62px;
   justify-content: space-between;
   color: #586781;
   font-weight: 500;
   font-size: 13px;
   position: sticky;
+  top: 0;
   left: 0;
+  z-index: 1;
+  background-color: #f0f3f8;
 }
 .page-info {
   gap: 8px;
@@ -529,7 +544,12 @@ h2 {
   background: #f5f8ff;
   box-shadow:
     0 0 0 2px #f5f8ff,
-    0 0 0 3.5px #a7c4ff;
+    0 0 0 4px #3462be;
+}
+@media (forced-colors: active) {
+  .field:focus {
+    outline: 2px solid Highlight;
+  }
 }
 .unit {
   position: relative;
@@ -582,8 +602,8 @@ h2 {
 }
 .portrait.empty {
   background: #f5f7fb;
-  color: #7d8ca6;
-  border: 1px dashed #b4bfd4;
+  color: var(--slate);
+  border: 1px dashed #7d8ca6;
 }
 .portrait.empty svg {
   width: 26px;
@@ -714,6 +734,7 @@ h2 {
   background: #dbe8ff;
 }
 .unit:is(:hover, :focus-within) > .inline-tools,
+.heading > .inline-tools,
 .inline-tools:focus-within {
   opacity: 1;
   pointer-events: auto;
@@ -848,6 +869,7 @@ dialog input {
   gap: 12px;
   font-size: 14px;
   white-space: normal;
+  overflow-wrap: anywhere;
   text-align: left;
 }
 .choice svg {
@@ -863,6 +885,7 @@ dialog input {
 }
 #toast {
   position: fixed;
+  pointer-events: none;
   left: 50%;
   bottom: 26px;
   transform: translateX(-50%);
@@ -875,6 +898,9 @@ dialog input {
   font-size: 13px;
   width: max-content;
   max-width: 92vw;
+  overflow-wrap: anywhere;
+  max-height: 35dvh;
+  overflow: auto;
 }
 @media (max-width: 1150px) {
   :root {
@@ -975,20 +1001,15 @@ dialog input {
   }
   #workspace {
     padding: 0 12px 28px;
+    scroll-padding-top: 54px;
   }
   .tools {
     height: 50px;
-    top: 0;
-    z-index: 2;
-    background-color: #f0f3f8;
     width: 100% !important;
   }
   .tools .icon-btn {
     width: 35px;
     height: 38px;
-  }
-  .field {
-    scroll-margin: 54px;
   }
   #preview span {
     display: none;
@@ -1011,10 +1032,8 @@ dialog input {
     padding-left: 2px;
   }
   .paragraph .inline-tools {
-    display: none;
-  }
-  .paragraph:focus-within .inline-tools {
-    display: flex;
+    opacity: 0;
+    pointer-events: none;
   }
 }
 @media (max-width: 540px) {
@@ -1042,6 +1061,12 @@ dialog input {
     gap: 5px;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .field {
+    transition: none;
+  }
+}
 @page {
   size: 794px 1123px;
   margin: 0;
@@ -1067,6 +1092,7 @@ dialog input {
   .bar,
   #sidebar,
   .tools,
+  .review-end,
   #toast,
   dialog {
     display: none !important;

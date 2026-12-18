@@ -498,6 +498,20 @@ document.addEventListener('click', (e) => {
         (!s.hidden && !isText(s.kind) ? choice('add-entry', 'plus', 'Add entry') : '') +
           (index > 0 ? choice('up', 'up', 'Move up') : '') +
           (index < data.sections.length - 1 ? choice('down', 'down', 'Move down') : '') +
+          (s.hidden
+            ? ''
+            : s.entries
+                .map((item, i) =>
+                  item.hidden
+                    ? choice(
+                        'show-entry',
+                        'eye',
+                        'Show ' + (item.title || 'entry ' + (i + 1)),
+                        `data-index="${i}"`,
+                      )
+                    : '',
+                )
+                .join('')) +
           choice('visibility', s.hidden ? 'eye' : 'hidden', s.hidden ? 'Show section' : 'Hide section') +
           choice('delete-section', 'delete', 'Remove section'),
       )
@@ -546,6 +560,10 @@ document.addEventListener('click', (e) => {
     case 'hide-entry':
       update(() => (record.hidden = !record.hidden))
       toast(record.hidden ? 'Entry hidden. You can show it again in the editor.' : 'Entry shown.')
+      break
+    case 'show-entry':
+      update(() => (s.entries[Number(el.dataset.index)].hidden = false))
+      toast('Entry shown.')
       break
     case 'delete-entry':
       update(() => {

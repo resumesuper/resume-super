@@ -54,11 +54,12 @@ export function editOnPhone(field: HTMLElement) {
         <h2 id="touch-title"></h2>
       </div>
       <button type="button" class="icon-btn" aria-label="Save and edit previous field">${icon('next')}</button>
-      <button type="button" class="icon-btn" aria-label="Save and edit next field">${icon('next')}</button>
+      <button type="button" class="icon-btn next-field" aria-label="Save and edit next field"><span>Next</span>${icon('next')}</button>
       <button type="button" id="touch-actions" class="icon-btn">${icon('more')}</button>
     </header>
     <form>
       <p id="touch-guide"></p>
+      <div id="touch-error" role="alert"></div>
       <footer>
         <button type="button" class="btn text-btn">Cancel</button>
         <button type="button" class="btn add">${icon('plus')}Add bullet</button>
@@ -68,9 +69,11 @@ export function editOnPhone(field: HTMLElement) {
   const [back, next, actions, cancel, add, done] = sheet.querySelectorAll('button')
   const form = $('form', sheet)
   const guide = $('#touch-guide', sheet)
+  const error = $('#touch-error', sheet)
   const fields = all('.field', resume)
   let control: HTMLInputElement | HTMLTextAreaElement
   let inserting = false
+  let initial = ''
 
   function show(target: HTMLElement, newBullet = false) {
     field = target
@@ -82,13 +85,15 @@ export function editOnPhone(field: HTMLElement) {
     const record = target.closest('.record')
     const bullet = target.closest<HTMLElement>('.bullet')
     // Give people a full-size route to menus that shrink with the page.
+    const bulletMenu = bullet?.querySelector<HTMLButtonElement>('[data-action="line-menu"]')
     const entryMenu = record?.querySelector<HTMLButtonElement>('[data-action="entry-menu"]')
     const sectionMenu = target
       .closest('.part')
       ?.querySelector<HTMLButtonElement>('[data-action="section-menu"]')
-    const menu = entryMenu ?? sectionMenu
+    const menu = bulletMenu ?? entryMenu ?? sectionMenu
     actions.hidden = newBullet || !menu
-    actions.setAttribute('aria-label', entryMenu ? 'Save and manage entry' : 'Save and manage section')
+    const subject = bulletMenu ? 'bullet' : entryMenu ? 'entry' : 'section'
+    actions.setAttribute('aria-label', 'Save and manage ' + subject)
     actions.onclick = () => {
       if (!menu) return
       save()
@@ -111,11 +116,15 @@ export function editOnPhone(field: HTMLElement) {
     const label = bullet ? 'Bullet ' + (Number(bullet.dataset.line) + 1) : target.dataset.hint!
     $('#touch-title', sheet).textContent = newBullet ? 'New bullet' : label
     control?.remove()
-    control = document.createElement(target.matches('.body') ? 'textarea' : 'input')
-    control.maxLength = control instanceof HTMLTextAreaElement ? LIMITS.line : LIMITS.field
+    const value = newBullet ? '' : target.textContent || ''
+    // Existing backups can include line breaks in a short field. A native
+    // single-line input silently deletes them even when just moving through.
+    control = document.createElement(target.matches('.body') || /[\r\n]/.test(value) ? 'textarea' : 'input')
+    control.maxLength = target.matches('.body') ? LIMITS.line : LIMITS.field
     control.setAttribute('aria-labelledby', 'touch-title')
     control.placeholder = target.dataset.hint!
-    control.value = newBullet ? '' : target.textContent || ''
+    control.value = value
+    initial = control.value
     control.autofocus = true
     if (target.matches('.email, .phone, .website')) {
       control.inputMode = target.matches('.phone') ? 'tel' : target.matches('.email') ? 'email' : 'url'
@@ -123,20 +132,25 @@ export function editOnPhone(field: HTMLElement) {
       control.spellcheck = false
     }
     if (control instanceof HTMLInputElement) control.enterKeyHint = 'done'
-    guide.hidden = !target.matches('.body, .dates, .role, .section-name, .address, .website')
-    if (!guide.hidden) {
-      guide.textContent = guidance(target)
-    }
-    const hints = [context, guide].filter((el) => !el.hidden).map((el) => el.id)
-    if (hints.length) control.setAttribute('aria-describedby', hints.join(' '))
+    guide.textContent = guidance(target)
+    control.setAttribute('aria-describedby', context.hidden ? guide.id : context.id + ' ' + guide.id)
     // Keep a new bullet local until it has actual text. Cancel and Escape
     // should never leave a blank row or an undo step behind.
     function checkText() {
+      error.textContent = ''
       const empty = !control.value.trim()
       done.disabled = newBullet && empty
       add.disabled = empty
     }
     control.oninput = checkText
+    control.onpaste = (event) => {
+      const pasted = event.clipboardData?.getData('text/plain').replace(/\r\n?/g, '\n')
+      const selected = (control.selectionEnd ?? 0) - (control.selectionStart ?? 0)
+      if (pasted && control.value.length - selected + pasted.length > control.maxLength) {
+        event.preventDefault()
+        error.textContent = 'Too much text to paste here. Try a shorter selection.'
+      }
+    }
     checkText()
     form.prepend(control)
     if (!sheet.open) sheet.showModal()
@@ -145,6 +159,7 @@ export function editOnPhone(field: HTMLElement) {
   }
 
   function save() {
+    if (!inserting && control.value === initial) return
     const text = control.value.trim() ? control.value : ''
     if (inserting) {
       const index = fields.indexOf(field)

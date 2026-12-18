@@ -46,6 +46,16 @@
 #touch-editor header button:first-of-type svg {
   transform: rotate(180deg);
 }
+#touch-editor .next-field {
+  width: auto;
+  padding-inline: 9px 6px;
+  color: #2548a4;
+  gap: 2px;
+}
+#touch-editor.narrow-screen .next-field span,
+#touch-editor.short-screen .next-field span {
+  display: none;
+}
 #touch-editor :is(input, textarea) {
   display: block;
   width: 100%;
@@ -72,6 +82,11 @@
   margin: 10px 0 0;
   font-size: 13px;
   line-height: 1.45;
+}
+#touch-error:not(:empty) {
+  color: #983033;
+  margin-top: 8px;
+  font-size: 13px;
 }
 #touch-editor footer {
   display: flex;
@@ -145,7 +160,7 @@
 }
 
 /* Stack the local-save status below the name where both labels fit. */
-@media (min-width: 375px) and (max-width: 540px) {
+@media (max-width: 540px) {
   body:not(.example-mode) .bar .title-area {
     flex-direction: column;
     align-items: start;
@@ -161,9 +176,13 @@
     height: 24px;
     padding: 0;
     font-size: 11px;
+    min-width: 0;
+    max-width: 100%;
   }
   .bar #status span {
     display: inline;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .bar #status svg {
     width: 14px;

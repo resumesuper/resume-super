@@ -35,6 +35,15 @@
         <button id="status" aria-live="polite" data-action="storage">
           <i data-icon="saved"></i><span>Opening…</span>
         </button>
+        <button
+          id="example"
+          class="btn primary"
+          data-action="new"
+          aria-description="Create a separate resume with no example text or photo."
+          hidden
+        >
+          <i data-icon="fresh"></i>Start yours
+        </button>
       </div>
       <div class="actions">
         <div class="history">
@@ -54,12 +63,12 @@
         <button id="preview" class="btn" data-action="preview" aria-label="Preview">
           <i data-icon="eye"></i><span>Preview</span>
         </button>
-        <button id="download" class="btn primary" data-action="download">
+        <button id="download" class="btn primary" data-action="download" aria-label="Download PDF">
           <i data-icon="download"></i><span>Download PDF</span>
         </button>
       </div>
     </header>
-    <div id="notice" hidden></div>
+    <div id="notice" role="alert" aria-atomic="true" hidden></div>
     <main>
       <h1 class="sr">Free resume builder</h1>
       <aside id="sidebar" aria-label="Resume tools">
@@ -86,9 +95,10 @@
       <div id="shade" data-action="close-panel"></div>
       <section id="workspace" aria-label="Resume canvas">
         <div class="tools">
-          <button class="mobile-tools" data-action="open-panel"><i data-icon="panel"></i>Tools</button>
+          <button class="mobile-tools" data-action="open-panel" aria-controls="sidebar" aria-expanded="false">
+            <i data-icon="panel"></i>Tools
+          </button>
           <span class="page-info"><i data-icon="page"></i><span id="page-count">Page 1 of 1</span></span>
-          <button id="example" data-action="new" hidden><span>Example · </span>Start yours</button>
           <button class="review-btn" data-action="review"><i data-icon="review"></i>Review</button>
           <div class="zoom">
             <button class="icon-btn" data-action="out" aria-label="Zoom out" title="Zoom out">
