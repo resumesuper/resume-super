@@ -167,7 +167,7 @@ export const colors = ['#2c58c7', '#192438', '#087767', '#7e45ad', '#b23e5e', '#
 export function design(data: Resume) {
   const slider = (key: 'size' | 'gap' | 'margin', label: string, min: number, max: number) =>
     `<label class="slider">${label}<output>${data.design[key]} px</output>
-      <input type="range" data-setting="${key}" min="${min}" max="${max}" value="${data.design[key]}"></label>`
+      <input type="range" aria-label="${label}" data-setting="${key}" min="${min}" max="${max}" value="${data.design[key]}"></label>`
   const current = templates.find((t) => t.id === templateId(data.design.template))!
   return `<h2>Template</h2>
   <button class="active-design" data-action="templates"><img src="/previews/${current.id}.webp" alt=""><span><b>${current.name}</b><small>Change template</small></span>${icon('next')}</button>

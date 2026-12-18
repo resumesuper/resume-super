@@ -429,6 +429,7 @@ h2 {
   overflow-anchor: none;
   scrollbar-width: thin;
   scroll-padding-top: 66px;
+  scroll-padding-bottom: 8px;
 }
 .tools {
   margin: 0 auto;

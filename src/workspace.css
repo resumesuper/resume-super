@@ -655,9 +655,13 @@ dialog:has(.doc-library) {
     width: 26px;
   }
 }
-@media (max-width: 360px) {
-  .brand,
+@media (max-width: 380px) {
   .bar #status svg {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .brand {
     display: none;
   }
   .tools .icon-btn {

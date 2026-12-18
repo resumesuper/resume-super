@@ -187,9 +187,21 @@ function modal(title: string, html: string) {
   else $('header button', dialog).focus({ preventScroll: true })
 }
 function lockFields(on: boolean) {
+  resume.setAttribute('aria-label', on ? 'Resume preview' : 'Editable resume')
   for (const field of all('.field', resume)) {
     field.contentEditable = on ? 'false' : 'plaintext-only'
-    field.setAttribute('aria-readonly', String(on))
+    // Expose the actual document text in preview, including to assistive technology.
+    if (on) {
+      field.dataset.editLabel = field.getAttribute('aria-label')!
+      field.removeAttribute('aria-label')
+      field.removeAttribute('aria-multiline')
+      field.removeAttribute('role')
+    } else {
+      field.setAttribute('aria-label', field.dataset.editLabel!)
+      field.setAttribute('aria-multiline', String(field.matches('.body')))
+      field.setAttribute('role', 'textbox')
+      delete field.dataset.editLabel
+    }
   }
   for (const button of all('button', resume)) button.inert = on
 }

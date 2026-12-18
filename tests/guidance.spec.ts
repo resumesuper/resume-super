@@ -87,3 +87,29 @@ test('review flags malformed contact fields and accepts a bare portfolio domain'
   await page.locator('.review-btn').click()
   await expect(page.getByText(/No missing details/)).toBeVisible()
 })
+
+test('Design names each slider and Preview exposes reading text instead of editing controls', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const resume = page.getByRole('article', { name: 'Editable resume' })
+  const title = resume.getByRole('textbox', { name: 'Position, Work Experience, entry 1' })
+  await expect(title).toBeEditable()
+  await page.locator('[data-action=design]').click()
+  for (const name of ['Font size', 'Section spacing', 'Page margins']) {
+    await expect(page.getByRole('slider', { name, exact: true })).toBeVisible()
+  }
+  await page.locator('#preview').click()
+  const preview = page.getByRole('article', { name: 'Resume preview' })
+  await expect(preview.getByRole('textbox')).toHaveCount(0)
+  await expect(preview).toMatchAriaSnapshot(`
+    - article "Resume preview":
+      - text: /Olivia Bennett/
+  `)
+  await page.keyboard.press('Escape')
+  await expect(title).toBeEditable()
+  await expect(resume.getByRole('textbox', { name: /bullet 1 in Work Experience, entry 1/ })).toHaveAttribute(
+    'aria-multiline',
+    'true',
+  )
+})
