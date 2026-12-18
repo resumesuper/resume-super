@@ -4,7 +4,7 @@
 
 **19 December 2026 · Local development build**
 
-The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. The public site, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
+The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
 ## Who owns what
 
@@ -19,7 +19,31 @@ The near-term goal is for a new applicant to finish a correct PDF and safely reu
 
 These responsibilities describe how work is divided during development sessions. The local app has no background agent service.
 
-## Phase four · Current build
+## Phase five · Local homepage
+
+The [brief](../../ULTRA.md#phase-five-development-brief) and [roadmap](../../ROADMAP.md#phase-five--homepage-and-visual-identity) started at `0ecbf23` with planning commit `059fbd8`. Implementation `87b42ab` connects [the homepage](http://127.0.0.1:5173/) and [the editor](http://127.0.0.1:5173/editor/). The browser workflows are in `cd2adcc`. Both pages keep the original origin. No schema or draft conversion was required.
+
+**Design review.** The initial review compared centered and split layouts. The first draft used a tilted mockup and decorative elements. The revised page anchors the introduction on an upright example and a working template chooser. The featured writing sample changes with the chosen design. The primary action and final invitation start the same template.
+
+**Scope.** The earlier template work in `0b7d466` added Folio, Signal, Ledger, Atlas and Journal to the original seven layouts. The owner then asked us to focus exclusively on how the homepage shows existing tools. The revised presentation and tests in `db73bb5` leave the editor, shared catalog, storage and file generation unchanged. A second review of [Novorésumé](https://novoresume.com/) informed the choice to pair short explanations with product examples. The artwork, content and motion are original.
+
+| Path | Engineering evidence |
+|---|---|
+| First application | Switch the featured design by keyboard, enlarge the example, start a blank Graduate resume, enter education and project details, then extract the finished PDF. Check reading order and absence of fictional example details. Start all twelve designs independently. Use the four gallery filters, page the results and cycle through the filtered selection in the preview dialog. |
+| Import and return | Review and cancel fictional PDF and Word imports, then save corrected versions separately and reopen the original. Check root bookmarks, a legacy draft, blocked storage, Trash, a second start and a library backup. The homepage checks for a live draft in a read-only transaction. No saved name or portrait appears in the page. |
+| How it works | Change the layout and edit one sample bullet. Try a suggested rewrite, undo, switch languages and leave the page. The sample never becomes a saved draft. The one-page example PDF includes the practice line. Tests cover accented words, long unbroken text, unsupported characters, retry and Indonesian output. |
+| Feature illustrations | Show terms found and missing in a job comparison, a highlighted duplicate and three separate applications. Preview the matching letter and resume, switch documents by keyboard, zoom, close and check focus return. Use fictional content throughout. |
+| Navigation | Firefox initially displayed only 89% of the first template button on keyboard focus at 320 pixels. Account for the sticky header and both axes of the gallery. Repeat all 24 preview and start controls with keyboard input. Check the skip link, menu dismissal and Indonesian handoff. |
+| Visual review | Inspect Chrome renders on desktop and phone-sized viewports. Move the writing sample clear of the template controls on tablets and keep the pages inside the envelope. A layout sweep across 25 widths from 320 to 1440 in both languages found no page overflow or overlap with the chooser. |
+| Motion | Capture the homepage in Chrome at 1440 × 900. Check writing highlights, the repeated line, paper reveal and final spread. Animations settled with none running at rest. Check the static examples with reduced motion at 320 pixels. |
+
+The frontend, storage and PDF specialists implemented the practice editor, return detection and sample download. Independent QA covered keyboard access and narrow layouts. The product lead integrated these modules, updated editor entry points, reviewed rendered pages and owns the final checks.
+
+**Verification.** At `db73bb5`, `npm run measure` and then `npm run verify` passed. The latter checked formatting, strict TypeScript, the Vite production build and **272 test executions**. The main Chrome run passed 158 cases. Playwright WebKit and Firefox each passed 57. These totals include 24 homepage cases per engine and the Chrome suite’s 72 PDF and print comparisons across twelve designs, A4 and US Letter, and three lengths. The [lab measurements](#performance) include the shared module on both entries.
+
+**Limits.** These are synthetic workflows. The [homepage observation guide](VALIDATION.md#homepage-observation-guide) is ready for future sessions. Five-second recognition, independent completion, physical device performance, real screen readers, native Safari and Edge, Microsoft Word, Indonesian language review and deployment rollback remain unverified. No publication or recruitment has taken place.
+
+## Phase four · Editor polish
 
 From `bfa8e0f`, the [phase four brief](../../ULTRA.md) and roadmap (`1f36dd1`) organized five independent walkthroughs around first use, editing, templates, phones and recovery. The table records engineering observations using fictional data and isolated profiles. The [editor guide](../../README.md) describes the resulting controls.
 
@@ -117,19 +141,20 @@ The direct PDF path uses bundled Latin fonts. Other scripts depend on local prin
 
 ## Performance
 
-Tested the production build on an Apple M3 Pro Mac (Mac15,6), macOS 26.6.2, Node 22.17.0 and headless Chrome 159.0.8154.110. Phase four initial JavaScript measured **43,797 gzip bytes** against the 50,000-byte budget. Earlier builds measured 42,666 in phase three, 40,360 in phase two and 28,926 before that. Vite estimated 44.14 KB for the latest build. The on-demand PDF generator (506.65 KB gzip) still triggers a large-chunk warning. The reader, PDF worker, Word generator, advanced review, job comparison and writing examples also load only when needed.
+Tested the production build on an Apple M3 Pro Mac (Mac15,6), macOS 26.6.2, Node 22.17.0 and headless Chrome 159.0.8154.110. Initial JavaScript totals **8,374 gzip bytes for the homepage** and **44,516 for the editor**. Each total includes the 1,808-byte shared module and is below 50,000 bytes. The earlier editor measured 43,797 bytes in phase four, 42,666 in phase three, 40,360 in phase two and 28,926 before that. Vite reports a large on-demand PDF and font chunk (504 KB gzip). The reader, PDF worker, Word generator, advanced review, job comparison and writing examples also load only when needed.
 
-Run `npm run measure` for the [throttled lab sample](../../scripts/measure.mjs). It uses a fresh browser context for each navigation, a 390 × 844 CSS pixel viewport, fourfold CPU slowdown, 100 ms network latency, 4 Mbps down and 1 Mbps up. Readiness includes the example fields, start button, fonts and next frame. PDF times run from invoking the download to a completed local file. Both exports use the same three-page input in each context.
+Run `npm run measure` for the [throttled lab sample](../../scripts/measure.mjs). It uses a fresh browser context for each navigation, a 390 × 844 CSS pixel viewport, fourfold CPU slowdown, 100 ms network latency, 4 Mbps down and 1 Mbps up. Homepage readiness includes the initialized practice controls, decoded featured image, fonts and next frame. Editor readiness includes the example fields, start button, fonts and next frame. PDF times run from invoking the download to a completed local file. Both exports use the same three-page input in each context.
 
 Times below are in milliseconds. Each pair gives the median followed by the maximum for loads and downloads, or the 95th percentile for edits.
 
-| Lab check | Samples | Earlier median | Phase two | Phase three | Phase four |
-|---|---:|---:|---:|---:|---:|
-| Cold editor readiness | 5 | 476 | 497 / 504 | 522 / 533 | 521 / 613 |
-| First PDF including module and fonts | 5 | 1,804 | 1,781 / 1,799 | 1,804 / 1,816 | 1,776 / 1,843 |
-| Repeat PDF | 5 | 337 | 320 / 326 | 337 / 345 | 324 / 349 |
-| Synthetic insertion to next frame, throttled | 100 | 19.3 | 19 / 20.7 | 18.8 / 20.1 | 19.6 / 21 |
-| Synthetic insertion to next frame, unthrottled desktop suite | 100 | 18.7 | 19 / 19.8 | 19.6 / 20.9 | 19.9 / 21.4 |
+| Lab check | Samples | Earlier median | Phase two | Phase three | Phase four | Phase five |
+|---|---:|---:|---:|---:|---:|---:|
+| Cold homepage readiness | 5 | — | — | — | — | 623 / 634 |
+| Cold editor readiness | 5 | 476 | 497 / 504 | 522 / 533 | 521 / 613 | 552 / 555 |
+| First PDF including module and fonts | 5 | 1,804 | 1,781 / 1,799 | 1,804 / 1,816 | 1,776 / 1,843 | 1,832 / 1,837 |
+| Repeat PDF | 5 | 337 | 320 / 326 | 337 / 345 | 324 / 349 | 353 / 368 |
+| Synthetic insertion to next frame, throttled | 100 | 19.3 | 19 / 20.7 | 18.8 / 20.1 | 19.6 / 21 | 20.7 / 21.8 |
+| Synthetic insertion to next frame, unthrottled desktop suite | 100 | 18.7 | 19 / 19.8 | 19.6 / 20.9 | 19.9 / 21.4 | 18.7 / 20.7 |
 
 Throttled results fall below the proposed 2.5 s readiness and 50 ms input targets in this setup. The synthetic edits exercise on-page insertion and pagination. Physical phone performance, soft keyboard timing and end-to-end user interaction latency remain unmeasured.
 

@@ -1,6 +1,6 @@
 # Visual assets
 
-The identity mark in `public/mark.svg` is original. The fictional example portrait in `public/sample.jpg` was created with the built-in image generation tool. The output was converted to a 360-pixel JPEG for the editor.
+The identity mark in `public/mark.svg` is original. The local homepage uses CSS gradients and original inline SVG drawings for its template controls and illustrations. The envelope, folded pocket, paper plane, highlighted examples and page transitions are local HTML, CSS and SVG. Each full-page preview comes from the editor with fictional content. The fictional example portrait in `public/sample.jpg` was created with the built-in image generation tool. The output was converted to a 360-pixel JPEG for the editor.
 
 ## Portrait prompt
 
@@ -8,7 +8,7 @@ A single photorealistic square 1:1, high-quality natural professional headshot f
 
 ## Bundled assets
 
-Inter, Source Serif 4, DM Sans and Lora are self-hosted via Fontsource. The browser requests only the faces used on the page. The PDF exporter embeds subsets of local regular and italic faces at the selected weights. The seven WebP gallery images in `public/previews/` are captured from the local editor using fictional data by `scripts/previews.mjs`. The interface, contacts and optional section icons use Lucide. Distribution notices are included in `public/third-party-notices.txt`.
+Inter, Source Serif 4, DM Sans and Lora are self-hosted via Fontsource. The browser requests only the faces used on the page. The PDF exporter embeds subsets of local regular and italic faces at the selected weights. The twelve WebP resume previews and one matching letter in `public/previews/` are captured from the local editor using fictional data by `scripts/previews.mjs`. The interface, contacts and optional section icons use Lucide. Distribution notices are included in `public/third-party-notices.txt`.
 
 ## Document tools
 

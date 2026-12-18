@@ -2,7 +2,7 @@
 
 [Development handoff](ULTRA.md) · [Current build and checks](docs/product/DELIVERY.md) · [Product roadmap](ROADMAP.md) · [Research](docs/product/RESEARCH.md) · [Usability protocol](docs/product/VALIDATION.md)
 
-ResumeSuper is a local-first resume editor under development. Write on the page in one of seven designs, add a matching cover letter and download a selectable PDF or editable Word file. There is no account, export fee, page quota or watermark. The public release, license choice and donation setup are pending.
+ResumeSuper is a local-first resume editor under development. Write on the page in one of twelve designs, add a matching cover letter and download a selectable PDF or editable Word file. There is no account, export fee, page quota or watermark. The public release, license choice and donation setup are pending.
 
 ## Run the editor
 
@@ -13,14 +13,23 @@ npm ci
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Open [the editor](http://127.0.0.1:5173/) or [start a new resume](http://127.0.0.1:5173/?start=blank). Keep the same host and port to see previous drafts. The production preview on a different port has separate storage. Use an editable backup to move between them.
+Open [ResumeSuper](http://127.0.0.1:5173/), [go straight to the editor](http://127.0.0.1:5173/editor/) or [start a new resume](http://127.0.0.1:5173/editor/?start=blank). Keep the same host and port to see previous drafts. The production preview on a different port has separate storage. Use an editable backup to move between them.
+
+## Start from home
+
+- Select **Rail**, **Graduate** or **Classic** beside the example, then **Create my resume**. Click the page to open a larger preview. **All 12** opens the [gallery](http://127.0.0.1:5173/#templates). Filter by first job, one column or two columns. Use the arrows for another group or open a full page to compare layouts one at a time. The example text and portrait stay out of new drafts.
+- **Import PDF or Word** opens the editor’s import dialog. Select a file and review the extracted text before saving. A JSON backup uses [Restore backup](http://127.0.0.1:5173/editor/?restore=1). Existing bookmarks for opening the library, starting, restoring, showing the example or choosing a template still work.
+- **Continue editing** reopens the last saved resume. The homepage checks for a draft without showing personal details. **Open editor** is available even when the browser cannot check storage.
+- In [How it works](http://127.0.0.1:5173/#how-it-works), switch among three designs, edit the highlighted line, try a suggested rewrite and download the sample PDF. Keep practice text fictional. Leaving the page clears practice edits. **Start with** opens the editor with only the chosen design.
+- [Features](http://127.0.0.1:5173/#why) shows a job comparison, a repeated line and separate versions for different applications. In [Cover letters](http://127.0.0.1:5173/#letters), open Olivia’s example. Use the arrows to see both pages, zoom for detail and press Escape to return.
+- Switch between English and Indonesian in the header or the phone menu. The editor uses the same language preference when the browser allows local storage. Fictional gallery documents remain in English.
 
 ## Make a resume
 
 1. Choose **Start yours** on the example or **My resumes → New resume**. Pick a first-job, experienced or default section order. A new draft has no example text or photo. If you already have a resume, choose **Import PDF or Word** on the welcome screen.
 2. Click a field and type. Press Enter in a short field to move to the next detail. Tab also reaches buttons and headings. Press Enter in a bullet to split it. Select words for bold, italics and links, or use Ctrl or Command with B, I or K. Open **Writing help** or **Examples** for a sample resume and letter.
 3. **Content** highlights the section you’re editing. Select another to jump there. The eye changes visibility and the six-dot handle opens the section menu. **Add section** takes you to the first field, or the heading for a custom section. Undo and redo use Ctrl or Command with Z and Shift Z. This short-term history resets when switching drafts or reloading. Saved versions are available separately.
-4. Open **Design → Change template** to compare Classic, Compact, Graduate, Editorial, Studio, Duo and Rail. Use the arrows to try more layouts on your text. A blank draft shows a labeled example during comparison. **Apply** keeps the final choice in one undo step. **Cancel** restores the original. In Duo and Rail, move sections between columns from the section menu.
+4. Open **Design → Change template** to compare Classic, Compact, Graduate, Editorial, Studio, Folio, Signal, Ledger, Atlas, Journal, Duo and Rail. Use the arrows to try more layouts on your text. A blank draft shows a labeled example during comparison. **Apply** keeps the final choice in one undo step. **Cancel** restores the original. In Atlas, Journal, Duo and Rail, move sections between columns from the section menu.
 5. **Review** links to likely mistakes and shows the expected text order. For multiple pages, **Try tighter spacing** shows the changed settings if they reduce the page count. Cancel the preview or undo an applied change in one step.
 6. **Preview** hides empty fields and controls. With the keyboard, Tab past the last editor control to **Review resume**, choose **Preview resume** and press Tab for **Download PDF**. Some scripts need your device’s fonts. If prompted, choose **Print or save as PDF** and check the result in print preview.
 
@@ -63,11 +72,13 @@ The editor stores drafts in this browser’s IndexedDB. Clearing site data or lo
 
 ## Development
 
-Vite builds static HTML, CSS and TypeScript. No backend is required. The app uses self-hosted fonts and has no analytics. Document readers, PDF and Word generators and the Indonesian language pack load on demand.
+Vite builds static HTML, CSS and TypeScript. No backend is required. The app uses self-hosted fonts and has no analytics. Document readers, PDF and Word generators and the editor’s Indonesian language pack load on demand. Vite builds two HTML entries at the same origin. Only the editor owns draft migration and writes.
 
 | Files | Responsibility |
 |---|---|
-| [model](src/model.ts), [backup](src/backup.ts) | Document types, examples, history, backup validation and migration |
+| [Homepage](index.html), [feature illustrations](src/home/features.css), [navigation](src/home/main.ts), [return visits](src/home/returning.ts) | First visit, language choice, legacy entry links and read-only draft detection |
+| [Catalog](src/catalog.ts), [gallery](src/home/gallery.ts), [practice editor](src/home/demo.ts), [sample PDF](src/home/sample-pdf.ts) | Shared template options, preview controls and an isolated three-step demonstration |
+| [Editor](editor/index.html), [model](src/model.ts), [backup](src/backup.ts) | Document types, examples, history, backup validation and migration |
 | [storage](src/storage.ts), [session](src/session.ts), [library](src/library.ts), [versions](src/versions.ts) | IndexedDB transactions, revision checks, autosaving, recovery, saved achievements and library commands |
 | [app](src/app.ts), [ui](src/ui.ts), [touch](src/touch.ts), [review](src/review.ts), [selection](src/selection.ts) | Editing commands, controls, phone fields, review and caret restoration |
 | [marks](src/marks.ts), [format](src/format.ts), [locale](src/locale.ts) | Formatting ranges, selection tools and interface language |
@@ -92,6 +103,6 @@ npm run verify
 
 `npm run verify` checks formatting, builds once with strict TypeScript checks, runs the main Playwright suite, then runs the portable workflows in WebKit and Firefox. Run `npm test` or `npm run test:engines` to repeat either suite separately. The main suite uses installed Chromium or the local Chrome channel. Set `BROWSER_CHANNEL=chrome` to select Chrome. The WebKit and Firefox runner honors `PLAYWRIGHT_BROWSERS_PATH` and can use the existing project cache in `tmp/browsers/`.
 
-Run `npm run measure` separately with port 4180 free. It builds the editor and measures five cold loads, paired first and repeat exports, and 100 insertions on three pages in throttled desktop Chrome. See [the measurement conditions](docs/product/DELIVERY.md#performance).
+Run `npm run measure` separately with port 4180 free. It builds both pages and measures five independent cold loads per entry, paired first and repeat editor exports, and 100 insertions on three pages in throttled desktop Chrome. See [the measurement conditions](docs/product/DELIVERY.md#performance).
 
-With the development server on port 5173, `npm run previews` rebuilds the template thumbnails from fictional data in an isolated profile. See [asset notes](ASSETS.md) for the sample portrait and font notices. The [original sample PDF](output/pdf/resume-super-sample.pdf) is the Phase 1 reference.
+With the development server on port 5173, `npm run previews` rebuilds the twelve gallery previews and matching sample letter from fictional data in an isolated profile. See [asset notes](ASSETS.md) for the sample portrait and font notices. The [original sample PDF](output/pdf/resume-super-sample.pdf) is the Phase 1 reference.

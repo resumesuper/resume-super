@@ -44,13 +44,26 @@ After A–C, use a separate copy of Sam’s resume. Keep these observations out 
 3. Ask them to personalize the copy, undo one choice, then return after a reload. Observe whether they can identify the original, find the edited copy and explain which changes they kept.
 4. Provide a draft with a repeated bullet and crowded type. Ask them to check it before sending, correct one concern and show the text a PDF reader found. Record whether they understand that another reader may differ and can still download without resolving every suggestion.
 
+## Homepage observation guide
+
+Use the local homepage for phase five observations when the owner authorizes sessions. Run these separately from timed tasks. Record the language, device, entry point and first action. Use fresh browser profiles and fictional documents.
+
+1. Show the first screen for five seconds. Hide it and ask “What could you do here? What would you expect to pay? Where would you start?” Record the answers before redisplaying it. Repeat in English and Indonesian with separate participants.
+2. Ask a first-time applicant to compare a student and an experienced example. Observe whether they recognize the large page as an example and can predict the design they will get. Check whether the first-job and column filters help them narrow the choices. Check enlarged previews by keyboard and touch.
+3. Ask someone with a fictional file to bring it in and decide whether to keep the result. Ask what they expect to happen to the original. Check that they can tell the difference between a PDF, a Word document and an editable backup.
+4. Ask a returning visitor to resume work in a seeded profile. Ask where drafts live, who can open them and how to move one to another device. Confirm the homepage discloses no name or photo from the saved application.
+5. Observe a practice edit, a suggested rewrite and a sample download. Ask what would carry over to a new application. Record any confusion over whose information is being edited or downloaded.
+6. Ask which skill is missing from the illustrated application and what the review caught. Watch whether the visitor can find both documents in the matching letter preview. Record what they expect the tool to change automatically. Include people who prefer reduced motion.
+
+Run timed tasks A–C with a separate group starting at the homepage. Include navigation time. Keep direct-editor results separate. The browser regression suite cannot establish recognition, confidence or unaided completion.
+
 ## Phase four observation guide
 
 Use this guide for future sessions. The local scripted walkthroughs are recorded in [development status](DELIVERY.md). No participants have been observed.
 
 **Five-second first impression.** Use a separate group so the test does not teach the timed task. Show the fresh editor for five seconds, then hide it. Ask “Whose resume did you see? Where would you start your own? What do you expect to pay for the PDF?” Record each answer before showing the screen again. Ask someone with an existing file where they would begin. Record the first control they choose and any confusion between editing the example and starting clean.
 
-**First application and reuse.** Run A–C without coaching. Start at the editor during development and label the entry point. Repeat from the public entry page only when one is authorized. Keep the 8 of 10 target and the per-device minimum. Inspect the opened PDF for unintended example content and verify that the original survives tailoring and transfer. Treat any lost work or unexpected example content as a failure even if the task was quick.
+**First application and reuse.** Run A–C without coaching. Use the direct editor for this baseline and label the entry point. Compare separately with the local homepage. Keep the 8 of 10 target and the per-device minimum. Inspect the opened PDF for unintended example content and verify that the original survives tailoring and transfer. Treat any lost work or unexpected example content as a failure even if the task was quick.
 
 **Follow-up probes.** After timing, use these fictional cases. Ask for the outcome in the middle column without showing the controls. Stop and record the first irreversible or unsafe result.
 
@@ -73,7 +86,7 @@ Record language, viewport or device, first action, mistaken edits, help given an
 | Data safety | No silent overwrites, accidental sample leakage or loss through template changes. The application can recover from a storage failure. | Test previous versions, a shared-device clear, concurrent tabs, unavailable storage, invalid backups, restore in a second browser and one rollback. |
 | Devices | Current desktop Chrome, Firefox, Safari and Edge, plus physical iPhone Safari and Android Chrome. | Run the core start, edit, duplicate, restore and export tasks. Check soft keyboards, touch, orientation, paste, selection, file opening and sharing. Record OS and browser versions. |
 | Accessibility | Aim for [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/) across the public site and editor. No critical task requires a mouse, drag or hover. | Test keyboard focus order, screen reader announcements, dialog return, contrast, zoom and reduced motion. Use VoiceOver and one Windows screen reader. Do not claim conformance from automation alone. |
-| Performance | Initial editor JavaScript ≤50 KB gzip. Keep the PDF bundle out of initial requests. On an agreed midrange phone, target median cold editor readiness ≤2.5 s on simulated 4G and p95 input-to-next-frame ≤50 ms on a three-page draft. | Track bundle sizes in CI. Run five cold loads and 100 edits on the same named device and profile. Separately measure cold and repeat PDF time. Record slow cases and compare with the prior release. |
+| Performance | Initial JavaScript ≤50,000 gzip bytes per entry including shared chunks. Keep the PDF bundle out of initial requests. On an agreed midrange phone, target median cold editor readiness ≤2.5 s on simulated 4G and p95 input-to-next-frame ≤50 ms on a three-page draft. | Track bundle sizes in CI. Run five cold loads and 100 edits on the same named device and profile. Separately measure cold and repeat PDF time. Record slow cases and compare with the prior release. |
 | Public discovery | Template and help content readable in HTML, valid canonical links, sitemap and distinct page titles. Exclude editor, document and recovery routes from search. | Inspect served HTML, crawl internal links, test template URLs directly, verify draft data never appears in a public URL, generated page, request body or analytics payload. |
 
 For public pages, use [Core Web Vitals](https://web.dev/articles/vitals) as field targets when enough aggregate data exists. At the 75th percentile, separately on mobile and desktop, target LCP ≤2.5 s, INP ≤200 ms and CLS ≤0.1. When field data is unavailable, label results as lab measurements. Do not add tracking to collect resume contents or infer a job outcome.

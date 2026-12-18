@@ -1,10 +1,10 @@
 # ResumeSuper product roadmap
 
-**19 December 2026 · Development first · Phase five in progress**
+**19 December 2026 · Development first · Phase five verified locally**
 
-[Current build and test results](docs/product/DELIVERY.md) · [Open the local editor](http://127.0.0.1:5173/)
+[Current build and test results](docs/product/DELIVERY.md) · [Local homepage](http://127.0.0.1:5173/) · [Local editor](http://127.0.0.1:5173/editor/)
 
-The local editor includes seven layouts, guided writing, PDF and Word tools, a matching cover letter, a local library and recovery. Homepage design and development are approved locally. Applicant sessions and physical device checks remain open. SEO, marketing, donations and deployment are paused.
+The local editor includes twelve layouts, guided writing, PDF and Word tools, a matching cover letter, a local library and recovery. The bilingual homepage provides clean starts, local import, saved work and a sample editor. Applicant sessions and physical device checks remain open. SEO, marketing, donations and deployment are paused.
 
 [Product research](docs/product/RESEARCH.md) · [Milestones and acceptance criteria](docs/product/MILESTONES.md) · [M2 implementation backlog](docs/product/M2.md) · [Usability and launch checks](docs/product/VALIDATION.md)
 
@@ -27,14 +27,14 @@ Our primary audience is a first-time or occasional applicant who is unsure what 
 
 ## Phase five · Homepage and visual identity
 
-Build the local entry experience described in [the development brief](ULTRA.md). Test original gradient treatments and a legible example, then connect the whole journey to the editor.
+The [local homepage](http://127.0.0.1:5173/) connects the [phase five brief](ULTRA.md#phase-five-development-brief) to the editor. The first design used a tilted sheet and floating decorations. Owner feedback prompted a new layout with an upright document, a working template chooser and a blue-to-mint gradient. After a second review, the homepage presents job comparison, review and saved copies together. A separate illustration opens the matching letter and resume. This refinement uses the existing editor as delivered. The next product question is whether first-time users recognize the clean start, import and return paths in five seconds. See the [observation protocol](docs/product/VALIDATION.md#homepage-observation-guide).
 
 | Area | Acceptance check |
 |---|---|
 | First visit | A clean start and import are visible. Return visits offer a private shortcut. |
-| Templates | All seven designs open larger examples and start an independent draft with the chosen template. |
+| Templates | All twelve designs have large previews and direct starts. Filters and paging work together. |
 | How it works | Choose a design, improve a line with guidance and try PDF output without saving the example. |
-| Benefits and FAQ | Explain costs, storage, privacy, output and recovery in plain language. Offer a final way to start. |
+| Feature illustrations and FAQ | Show how a posting compares to a resume, how a repeated line is flagged and how versions stay separate. Preview a matching pair of documents. Explain costs, storage, privacy, output and recovery in plain language. Offer a final way to start. |
 | Quality | Check both languages, keyboard, touch, reduced motion, responsiveness, speed, draft continuity and local-only requests. |
 
 Phase six remains applicant validation and release preparation. Phase seven requires explicit approval for a public release.
@@ -51,7 +51,7 @@ All five [walkthroughs](ULTRA.md) have run with fictional applications. The [del
 | P1 · Mobile | Indonesian applicant | Labeled field navigation skips headings. Editing controls fit short landscape layouts. Pending changes request a browser warning on exit. |
 | P1 · Reliability | Returning applicant | Compare conflicting revisions before discarding edits. Canceled backup reads and slow imports leave the next task alone. |
 
-Use the [five-second observation and applicant protocol](docs/product/VALIDATION.md#phase-four-observation-guide) to check the first click and whether eight of ten applicants can complete a correct PDF in ten minutes. Require at least four of five in each device group, zero unintended example content and zero lost drafts.
+Use the [direct editor baseline](docs/product/VALIDATION.md#phase-four-observation-guide) alongside the homepage protocol to check the first click and whether eight of ten applicants can complete a correct PDF in ten minutes. Require at least four of five in each device group, zero unintended example content and zero lost drafts.
 
 ## Phase three · Implemented locally
 
@@ -81,14 +81,15 @@ Keep existing drafts readable, protect originals on import and keep file process
 
 ## Homepage direction
 
-The first screen should reassure a person who has never written a resume. Novorésumé sets the benchmark for ease of use. Use our own visual language, illustrations, examples and words throughout. Test the first impression in English and Indonesian.
+The first screen names the product, shows the result and explains what stays on this device. Novorésumé is a reference for ease of use. ResumeSuper uses its own layouts, illustrations, examples and copy. Assess both languages separately.
 
-- **Show a result people can imagine making.** Pair one short invitation with a large, legible example from our actual editor. Start with a student's education, project and volunteer work. Make it easy to see an experienced applicant's version too. Use warm colors, generous space and plain language.
-- **Give one clear next step.** Emphasize **Create my resume**. Offer **Use an existing resume** for PDF or Word. A returning visitor can continue on this device without putting a name, photo or document in public HTML. Starting fresh must leave existing work intact.
+- **Show a result people can imagine making.** Rail shows a graduate’s education, projects and volunteer work. Classic shows an experienced community coordinator. Switching the preview changes the starting template. The gallery includes all twelve designs, a larger view and zoom.
+- **Explain existing tools visually.** Use the graduate’s project in the writing example, review and letter. Reveal highlighted terms and the repeated line once on scroll. Keep meaning intact with motion disabled.
+- **Give one clear next step.** Emphasize **Create my resume**. Offer **Import PDF or Word** alongside it. A returning visitor can continue on this device without putting a name, photo or document in public HTML. Starting fresh must leave existing work intact.
 - **Remove uncertainty before the first click.** Say that downloading is free, no account is required and drafts stay in this browser. Show how the page changes when someone edits a line. Keep template browsing optional and advanced settings inside the editor.
 - **Make the phone view equally useful.** Keep the action and a readable document excerpt on the first screen. Check keyboard order, large text, reduced motion and slow connections. Load the editor and file tools only when needed.
 
-When applicant observation is authorized, show the first screen briefly to people outside software and design. Ask what they can make, where they would start and what they expect to pay. Watch the first click, record hesitation and run [task A](docs/product/VALIDATION.md) from that screen. The early local prototype is a reference only. Publication and outreach stay deferred.
+When applicant observation is authorized, show the first screen briefly to people outside software and design. Ask what they can make, where they would start and what they expect to pay. Watch the first click, record hesitation and run [task A](docs/product/VALIDATION.md) from that screen. Publication and outreach stay deferred.
 
 ## Delivery sequence
 
@@ -100,10 +101,10 @@ The effort column preserves initial estimates in developer days. Development ran
 | M1 · Proof of concept | **Complete.** Inline editor and local A4 export | Done | Ten browser checks and a [sample PDF](output/pdf/resume-super-sample.pdf) |
 | [M2 · Safe drafts and templates](docs/product/M2.md) | Engineering checks passed for save, restore, conflicts and design changes | 8–12 | Load a legacy draft, try a second design, undo and restore in a clean browser |
 | M3 · Guided editor | Keyboard and emulated phone paths passed with fictional facts. Applicant sessions pending | 7–10 | Four of five new testers finish unaided in ten minutes using supplied facts |
-| M4 · Template gallery and review | Seven designs covered by 42 PDF and print comparisons. Review and reversible fit checked | 8–12 | Every published template passes the PDF matrix and content survives all switches |
+| M4 · Template gallery and review | Twelve designs in the 72-case PDF and print matrix. Review and reversible fit checked | 8–12 | Every published template passes the PDF matrix and content survives all switches |
 | M5 · Local library | Automated checks passed for two tailored copies, Trash and full collection transfer | 5–8 | Create two variants, restore a deleted copy and migrate to another browser |
 | M6 · Inclusive beta | Keyboard, browser and throttled lab checks run. Device, screen reader and applicant trials pending | 8–12 | Device, accessibility, performance and applicant trials pass |
-| M7 · Public v1 | Deferred website, open repository and optional support | 5–8 | Reproducible build, release checklist, working rollback and owner approval |
+| M7 · Public v1 | Public hosting, open repository and optional support | 5–8 | Reproducible build, release checklist, working rollback and owner approval |
 | M8 · After launch | Repair the biggest measured failure, then choose an expansion | Days 7, 30, 90 | Publish a short decision record at each review |
 
 The next review focuses on first use, keyboard editing, real phone keyboards and the quality of exported PDFs. Do not treat the original estimates as a countdown to launch.
