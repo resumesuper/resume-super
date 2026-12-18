@@ -188,9 +188,21 @@ export function editOnPhone(field: HTMLElement) {
     if (document.body.classList.contains('example-mode')) control.select()
   }
 
-  function save() {
+  function hasPendingEdit() {
+    if (control.value !== initial) return true
     const runs = formatting()
-    if (!inserting && control.value === initial && runs === original) return
+    return runs !== original && JSON.stringify(runs) !== JSON.stringify(original)
+  }
+  // The draft's autosave only sees a phone edit after it is confirmed.
+  // Request a browser warning on reload without making Cancel irreversible.
+  function warnIfEditing(event: BeforeUnloadEvent) {
+    if (!hasPendingEdit()) return
+    event.preventDefault()
+    event.returnValue = true
+  }
+  function save() {
+    if (!inserting && !hasPendingEdit()) return
+    const runs = formatting()
     const text = control.value.trim() ? control.value : ''
     if (inserting) {
       const index = fields.indexOf(field)
@@ -203,6 +215,7 @@ export function editOnPhone(field: HTMLElement) {
   }
 
   function finish() {
+    window.removeEventListener('beforeunload', warnIfEditing)
     window.visualViewport?.removeEventListener('resize', reposition)
     window.visualViewport?.removeEventListener('scroll', reposition)
     sheet.close()
@@ -250,5 +263,6 @@ export function editOnPhone(field: HTMLElement) {
   window.visualViewport?.addEventListener('resize', reposition)
   window.visualViewport?.addEventListener('scroll', reposition)
   show(field)
+  window.addEventListener('beforeunload', warnIfEditing)
   return true
 }
