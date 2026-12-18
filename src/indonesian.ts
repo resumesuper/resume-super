@@ -157,6 +157,16 @@ const id: Record<string, string> = {
     'Dua kolom seimbang untuk pengalaman, keahlian, dan kualifikasi.',
   'A wide work history with a tinted sidebar for quick reference.':
     'Kolom utama yang luas dan kolom samping berwarna untuk informasi singkat.',
+  'A centered serif heading with fine rules for formal applications.':
+    'Judul serif di tengah dan garis tipis untuk lamaran formal.',
+  'A bold color banner with a clear introduction for creative roles.':
+    'Bagian atas berwarna tegas dengan pengantar yang jelas untuk pekerjaan kreatif.',
+  'Dates in a separate column to make your career path easy to follow.':
+    'Tanggal di kolom tersendiri agar perjalanan karier mudah dibaca.',
+  'A structured two-column layout for technical skills and project details.':
+    'Dua kolom terstruktur untuk keahlian teknis dan detail proyek.',
+  'A two-column serif layout for writing, teaching and research.':
+    'Dua kolom dengan huruf serif untuk penulisan, pengajaran dan riset.',
   'Choose a template': 'Pilih templat',
   'Previous template': 'Templat sebelumnya',
   'Next template': 'Templat berikutnya',

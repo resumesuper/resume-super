@@ -4,7 +4,7 @@ import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { createResume } from '../src/model'
 import { encodeBackup, makeDraft } from '../src/backup'
 
-for (const template of ['duo', 'rail']) {
+for (const template of ['duo', 'rail', 'atlas', 'journal']) {
   test(`${template} keeps a long role beside its dates and drops empty column decoration on later pages`, async ({
     page,
   }) => {

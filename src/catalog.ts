@@ -27,6 +27,36 @@ export const templates = [
     description: 'A bold introduction and prominent links for portfolio work.',
   },
   {
+    id: 'folio',
+    accent: '#192438',
+    name: 'Folio',
+    description: 'A centered serif heading with fine rules for formal applications.',
+  },
+  {
+    id: 'signal',
+    accent: '#b23e5e',
+    name: 'Signal',
+    description: 'A bold color banner with a clear introduction for creative roles.',
+  },
+  {
+    id: 'ledger',
+    accent: '#377036',
+    name: 'Ledger',
+    description: 'Dates in a separate column to make your career path easy to follow.',
+  },
+  {
+    id: 'atlas',
+    accent: '#08678b',
+    name: 'Atlas',
+    description: 'A structured two-column layout for technical skills and project details.',
+  },
+  {
+    id: 'journal',
+    accent: '#84600b',
+    name: 'Journal',
+    description: 'A two-column serif layout for writing, teaching and research.',
+  },
+  {
     id: 'duo',
     accent: '#08678b',
     name: 'Duo',
@@ -42,4 +72,8 @@ export const templates = [
 
 export function templateId(name: string) {
   return templates.find((t) => t.id === name)?.id ?? 'classic'
+}
+
+export function isColumns(template: string) {
+  return ['duo', 'rail', 'atlas', 'journal'].includes(template)
 }

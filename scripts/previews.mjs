@@ -17,7 +17,7 @@ try {
     (await import('/src/templates.ts')).templates.map((t) => t.id),
   )
   const requested = process.argv.slice(2)
-  for (const id of designs) {
+  for (const id of [...designs, 'letter']) {
     if (requested.length && !requested.includes(id)) continue
     await page.evaluate(async (id) => {
       const { applyStyle, paginate } = await import('/src/layout.ts')
@@ -25,9 +25,10 @@ try {
       const { render } = await import('/src/ui.ts')
       const { prepareTemplate } = await import('/src/templates.ts')
       const data = createResume(true)
-      data.design.template = id
+      const cover = id === 'letter'
+      data.design.template = cover ? 'rail' : id
       const { templates } = await import('/src/catalog.ts')
-      data.design.color = templates.find((t) => t.id === id).accent ?? data.design.color
+      data.design.color = templates.find((t) => t.id === data.design.template).accent ?? data.design.color
 
       // Show a range of occupations and career stages in the gallery. These
       // fictional details are confined to preview generation.
@@ -221,7 +222,203 @@ try {
           section('certificate', entry('certificate', 'Accessible Design', 'Design Guild', '', '2025')),
         )
       }
-      document.querySelector('#resume').innerHTML = render(data)
+      if (id === 'folio') {
+        profile('Amina Okafor', 'Housing Attorney', 'Chicago, IL')
+        data.sections = [
+          text(
+            'summary',
+            'I represent tenants in eviction proceedings and help families negotiate repairs. I also train volunteer lawyers to handle their first housing court cases.',
+          ),
+          section(
+            'work',
+            entry('work', 'Staff Attorney', 'Lake Street Legal Aid', 'Chicago, IL', '2021 – Present', [
+              'Represent tenants at over 90 hearings each year in Cook County.',
+              'Negotiated payment plans that kept 34 families in their homes last year.',
+              'Lead monthly case reviews for a team of 12 volunteer attorneys.',
+            ]),
+            entry('work', 'Legal Fellow', 'West Park Housing Clinic', 'Chicago, IL', '2019 – 2021', [
+              'Interviewed clients and prepared motions for emergency repairs.',
+              'Wrote a guide to security deposits with a neighborhood tenants’ union.',
+            ]),
+          ),
+          section(
+            'school',
+            entry('school', 'Juris Doctor', 'Lakeside School of Law', 'Chicago, IL', '2019'),
+            entry('school', 'BA in Political Science', 'Prairie College', 'Evanston, IL', '2016'),
+          ),
+          { ...text('custom', 'Illinois, admitted in 2019'), label: 'Bar Admission' },
+          text('skills', 'Civil litigation, mediation, legal research, client interviews, brief writing'),
+        ]
+      }
+      if (id === 'signal') {
+        profile('Nico Vega', 'Art Director', 'Austin, TX', 'vega.example.com')
+        data.sections = [
+          text(
+            'summary',
+            'I build visual identities for music festivals and independent labels. My work ranges from album covers and tour posters to stage projections.',
+          ),
+          section(
+            'work',
+            entry('work', 'Art Director', 'Offbeat Studio', 'Austin, TX', '2022 – Present', [
+              'Direct a team of four designers and illustrators on eight campaigns a year.',
+              'Created the stage graphics and printed program for a festival with 18,000 visitors.',
+              'Commissioned local photographers for portraits of 26 emerging artists.',
+            ]),
+            entry('work', 'Graphic Designer', 'Wild Peach Records', 'Austin, TX', '2019 – 2022', [
+              'Designed vinyl sleeves and digital artwork for 32 releases.',
+              'Built a poster kit that touring bands could adapt for each venue.',
+            ]),
+          ),
+          section(
+            'project',
+            entry('project', 'After Hours', 'City Sound Week', '', '2025', [
+              'Paired six musicians with screen printers for a series of limited edition posters.',
+            ]),
+          ),
+          section(
+            'school',
+            entry('school', 'BFA in Graphic Design', 'Hill Country College', 'Austin, TX', '2019'),
+          ),
+          text(
+            'skills',
+            'Art direction, typography, print production, Illustrator, Photoshop, After Effects',
+          ),
+        ]
+      }
+      if (id === 'ledger') {
+        profile('Grace Kim', 'Financial Analyst', 'Minneapolis, MN')
+        data.sections = [
+          text(
+            'summary',
+            'I help plant managers understand production costs and plan equipment purchases. My forecasts cover three factories and a $24 million operating budget.',
+          ),
+          section(
+            'work',
+            entry('work', 'Financial Analyst', 'North Mill Packaging', 'Minneapolis, MN', '2022 – Present', [
+              'Prepare quarterly forecasts with purchasing, production and sales teams.',
+              'Found $86,000 in duplicate freight charges by matching invoices to shipping records.',
+              'Built a cost model to compare leasing and buying two new production lines.',
+            ]),
+            entry('work', 'Cost Accountant', 'Birch Lake Foods', 'Saint Paul, MN', '2019 – 2022', [
+              'Reconciled inventory accounts for two warehouses at month end.',
+              'Reduced the monthly close from six days to four by automating variance reports.',
+            ]),
+          ),
+          section(
+            'school',
+            entry('school', 'BS in Accounting', 'Twin Rivers University', 'Saint Paul, MN', '2019'),
+          ),
+          section(
+            'certificate',
+            entry(
+              'certificate',
+              'Certified Management Accountant',
+              'Institute of Management Accountants',
+              '',
+              '2024',
+            ),
+          ),
+          text('skills', 'Budgeting, cash flow analysis, forecasting, Excel, Power Query, SQL, Power BI'),
+        ]
+      }
+      if (id === 'atlas') {
+        profile('Omar Haddad', 'Data Engineer', 'Denver, CO', 'haddad.example.com')
+        data.sections = [
+          text(
+            'summary',
+            'I build data tools for transit planners. My team turns millions of bus location records into daily reports on route reliability.',
+          ),
+          section(
+            'work',
+            entry('work', 'Data Engineer', 'Summit Transit', 'Denver, CO', '2022 – Present', [
+              'Cut the nightly route analysis from 90 minutes to 18 by splitting records by depot.',
+              'Added checks for missing stops and duplicate trips across 42 bus routes.',
+              'Worked with dispatchers to map recurring delays during rush hour.',
+            ]),
+            entry('work', 'Data Analyst', 'City Paths', 'Boulder, CO', '2020 – 2022', [
+              'Mapped bike counts from 30 sensors to help planners choose new crossing sites.',
+              'Published monthly traffic reports for five towns.',
+            ]),
+          ),
+          section(
+            'project',
+            entry('project', 'Snow Routes', 'Open data project', '', '2025', [
+              'Built a public map of winter bus detours using live service alerts.',
+            ]),
+          ),
+          section(
+            'school',
+            entry('school', 'BS in Computer Science', 'Alpine College', 'Boulder, CO', '2020'),
+          ),
+          text(
+            'skills',
+            'Python, SQL, data modeling, automated testing, geospatial analysis, data visualization',
+          ),
+          { ...text('custom', 'PostgreSQL, PostGIS, Airflow, dbt, Docker, Git, Tableau'), label: 'Tools' },
+          section(
+            'certificate',
+            entry('certificate', 'Data Engineer Associate', 'Amazon Web Services', '', '2024'),
+          ),
+          {
+            ...text(
+              'custom',
+              'I teach SQL at a free evening class. Students build a bus map using public timetable data.',
+            ),
+            label: 'Mentoring',
+          },
+          text('language', 'English, Arabic'),
+        ]
+      }
+      if (id === 'journal') {
+        profile('Isabel Torres', 'Bilingual Teacher', 'Tucson, AZ')
+        data.sections = [
+          text(
+            'summary',
+            'I teach reading and science in English and Spanish. My students collect stories from relatives and turn them into books for our classroom library.',
+          ),
+          section(
+            'work',
+            entry('work', 'Third Grade Teacher', 'Sunrise Elementary', 'Tucson, AZ', '2021 – Present', [
+              'Plan bilingual lessons for a class of 24 readers.',
+              'Started a family story night that brings 40 families to school each month.',
+              'Guide two student teachers through their first semester in the classroom.',
+            ]),
+            entry('work', 'Reading Tutor', 'Desert Learning Center', 'Tucson, AZ', '2019 – 2021', [
+              'Led small reading groups for children aged six to nine.',
+              'Selected books with families for weekly reading practice at home.',
+            ]),
+          ),
+          section(
+            'school',
+            entry('school', 'MEd in Literacy', 'Sonoran University', 'Tucson, AZ', '2023'),
+            entry('school', 'BA in Elementary Education', 'Valley College', 'Mesa, AZ', '2019'),
+          ),
+          text('language', 'English and Spanish, fluent in both'),
+          section(
+            'certificate',
+            entry('certificate', 'Elementary Education', 'State of Arizona', '', '2019'),
+          ),
+          text('skills', 'Reading assessment, lesson planning, bilingual instruction, family conferences'),
+          {
+            ...text('custom', 'I run a Saturday book club for young readers at the neighborhood library.'),
+            label: 'Community',
+          },
+        ]
+      }
+      if (cover) {
+        data.profile.role = 'Communication Design Graduate'
+        data.letter = {
+          date: 'June 14, 2026',
+          recipient: 'Hiring team\nNorth Bay Transit',
+          subject: 'Application for Junior Designer',
+          greeting: 'Dear hiring team,',
+          body: 'Last spring I watched sixteen commuters try to find their next bus on a crowded route map. Several people missed the same transfer. The route lines looked different in the studio, but nearly identical in sunlight.\n\nFor my graduation project, I redrew the lines using higher contrast and added a second way to recognize each route. I brought the maps back to the station and asked riders to try them at the stop where they would actually be used.\n\nAt North Bay Transit I would love to work with riders and station staff to make the new bus network easier to navigate. I would be happy to walk you through the test prints and what changed between versions.\n\nThank you for considering my application.',
+          closing: 'Sincerely,\nOlivia Bennett',
+        }
+      }
+      const resume = document.querySelector('#resume')
+      resume.classList.toggle('letter', cover)
+      resume.innerHTML = render(data, cover)
       prepareTemplate(data)
       applyStyle(data.design)
       paginate()
@@ -230,6 +427,7 @@ try {
       paginate()
     }, id)
     const count = await page.locator('.sheet').count()
+    if (count !== 1) throw new Error(`Expected a one-page preview for ${id}, found ${count} pages.`)
     const rect = await page.locator('.sheet').first().boundingBox()
     const capture = await page.screenshot({ clip: rect })
     const payload = await page.evaluate(async (data) => {

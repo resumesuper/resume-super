@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { readFile } from 'node:fs/promises'
+import { templates } from '../src/catalog'
 import { createResume } from '../src/model'
 import { encodeBackup, makeDraft } from '../src/backup'
 
@@ -148,7 +149,7 @@ async function comparePdf(page: Page, paper: Paper, lines?: number, href?: strin
   return saved
 }
 
-for (const template of ['classic', 'compact', 'graduate', 'editorial', 'studio', 'duo', 'rail']) {
+for (const { id: template } of templates) {
   test(`${template} preserves reading order and page breaks in downloads and print`, async ({ page }) => {
     await page.goto('/editor/')
     await page.locator('.fullName').fill('María López')

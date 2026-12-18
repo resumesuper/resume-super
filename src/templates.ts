@@ -1,11 +1,11 @@
 import type { Resume } from './model'
 import './templates.css'
+import './more-templates.css'
+import './column-templates.css'
+import './template-options.css'
 
-export { templates, templateId } from './catalog'
-
-export function isColumns(template: string) {
-  return template === 'duo' || template === 'rail'
-}
+import { isColumns } from './catalog'
+export { templates, templateId, isColumns } from './catalog'
 
 // Use the portrait's percentage radius in both file formats, independent of zoom.
 export function portraitPng(image: HTMLImageElement, size: number) {

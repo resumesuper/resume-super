@@ -1,0 +1,144 @@
+/* Atlas. The accent at the left of the contact block is echoed by a
+   narrower divider, which the paginator draws only where both lanes exist. */
+#resume[data-template='atlas'] {
+  .columns {
+    grid-template-columns: minmax(0, 63fr) minmax(0, 37fr);
+    gap: 46px;
+  }
+  .column-accent {
+    width: 2px;
+    opacity: 0.45;
+  }
+  .personal:not([data-stack]) {
+    padding-left: 24px;
+  }
+  .masthead {
+    display: block;
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 7px;
+  }
+  .fullName,
+  .role,
+  .section-name,
+  .title {
+    font-family: 'DM Sans', Arial, sans-serif;
+  }
+  .fullName {
+    font-size: 3.2em;
+    letter-spacing: -0.05em;
+  }
+  .role {
+    font-weight: 600;
+    font-size: 1.37em;
+    margin-top: 3px;
+  }
+  .contacts {
+    justify-content: start;
+    gap: 7px 20px;
+  }
+  .heading {
+    gap: 10px;
+  }
+  .rule {
+    order: -1;
+    flex: none;
+    width: 0.65em;
+    height: 0.65em;
+    background: var(--accent);
+  }
+  .section-name {
+    text-transform: none;
+    font-size: 1.31em;
+    letter-spacing: -0.035em;
+    color: #17283f;
+  }
+  .side-column .section-name,
+  .subtitle {
+    color: var(--accent);
+  }
+  .title {
+    font-size: 1.14em;
+  }
+  .dates {
+    font-weight: 600;
+  }
+}
+
+/* Journal. A centered nameplate and italic byline introduce a pair of
+   newspaper columns. Fine rules separate topics within each column. */
+#resume[data-template='journal'] {
+  .columns {
+    grid-template-columns: minmax(0, 59fr) minmax(0, 41fr);
+    gap: 44px;
+  }
+  .column-accent {
+    display: none;
+  }
+  .personal {
+    padding-bottom: 13px;
+  }
+  .identity {
+    justify-content: center;
+    text-align: center;
+    gap: 18px;
+  }
+  .masthead {
+    display: block;
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: #263349;
+  }
+  .fullName,
+  .role,
+  .title {
+    font-family: Lora, Georgia, serif;
+  }
+  .fullName {
+    font-size: 3em;
+    letter-spacing: -0.035em;
+  }
+  .role {
+    font-size: 1.26em;
+    font-style: italic;
+    letter-spacing: 0;
+  }
+  .contacts {
+    justify-content: center;
+    gap: 6px 21px;
+  }
+  .contact svg {
+    display: none;
+  }
+  .heading {
+    flex-direction: column;
+    align-items: start;
+    gap: 5px;
+  }
+  .section-name {
+    font-size: 0.87em;
+    letter-spacing: 0.105em;
+  }
+  .rule {
+    width: 100%;
+    flex: none;
+    background: #9ba3ab;
+  }
+  .title {
+    font-size: 1.1em;
+    letter-spacing: -0.015em;
+  }
+  .dates {
+    color: var(--accent);
+    max-width: 46%;
+  }
+  .body {
+    font-family: 'Source Serif 4', Georgia, serif;
+  }
+  .paragraph {
+    font-size: 1.05em;
+    line-height: 1.37;
+    letter-spacing: 0;
+  }
+}
