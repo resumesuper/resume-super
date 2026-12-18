@@ -1,0 +1,156 @@
+dialog:has(.version-panel) {
+  width: min(490px, calc(100% - 24px));
+}
+.version-panel {
+  overflow-wrap: anywhere;
+}
+.version-panel p {
+  font-size: 13px;
+  margin: 10px 0;
+}
+.version-panel .fine {
+  margin: 16px 0 0;
+  font-size: 12px;
+}
+.version-panel button {
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+}
+.version-current,
+.version-row {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  padding: 12px;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 8px;
+  text-align: left;
+}
+.version-current {
+  flex-wrap: wrap;
+  color: #234693;
+  background: var(--pale);
+}
+.version-current span {
+  font-size: 12px;
+}
+.version-row + .version-row,
+.achievement-row {
+  border-top: 1px solid var(--border);
+}
+.version-row:hover {
+  background: #f4f7fd;
+  color: var(--blue);
+}
+.version-row > span {
+  min-width: 0;
+}
+.version-row b {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.version-meta,
+.version-style {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--slate);
+}
+.version-page {
+  margin-top: 14px;
+  max-height: 42dvh;
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-top-width: 4px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.version-page [translate='no'] {
+  white-space: pre-wrap;
+}
+.version-page img {
+  float: right;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.version-page > strong {
+  font-size: 18px;
+}
+.version-page h4 {
+  margin: 1em 0 0;
+}
+.version-page summary {
+  cursor: pointer;
+  color: var(--blue);
+  padding: 8px 0;
+}
+.version-entry {
+  margin: 6px 0 10px;
+}
+.version-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.version-actions .btn {
+  flex: 1 1 auto;
+  padding: 6px 10px;
+}
+.version-panel .achievement-target {
+  margin: 12px 0;
+}
+.achievement-row {
+  padding: 16px 0;
+}
+.achievement-row .version-actions {
+  justify-content: end;
+}
+.achievement-row .btn {
+  flex: 0 1 auto;
+}
+.achievement-text {
+  white-space: pre-wrap;
+  margin: 6px 0;
+  line-height: 1.55;
+  color: var(--slate);
+}
+.achievement-status:empty {
+  display: none;
+}
+.version-panel .achievement-status {
+  color: #106553;
+}
+.version-panel [data-confirm-delete],
+.version-panel [role='alert'] {
+  color: #aa2e38;
+}
+#achievement-form label {
+  display: block;
+  font-weight: 600;
+}
+#achievement-form :is(input, textarea) {
+  font:
+    400 16px/1.5 Inter,
+    sans-serif;
+}
+#achievement-form textarea {
+  display: block;
+  resize: vertical;
+  padding: 10px;
+  width: 100%;
+  border: 1px solid #c7d1e1;
+  border-radius: 7px;
+  margin: 6px 0 18px;
+  color: inherit;
+}
+.version-panel :is(textarea, [tabindex], summary):focus-visible {
+  outline: 3px solid #234693;
+  outline-offset: 2px;
+}

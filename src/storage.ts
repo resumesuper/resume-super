@@ -1,3 +1,4 @@
+import { t } from './locale'
 import { asNewDocument, LIMITS, migrateLegacy, validateDraft, type Draft } from './backup'
 
 export { makeDraft, decodeBackup, encodeBackup, MAX_BACKUP_BYTES, type Draft } from './backup'
@@ -183,7 +184,7 @@ export function copyDraft(source: Draft, rescue = false): Promise<Draft> {
     if (!rescue && original.revision) sameRevision(await current(docs, original.id), original)
     const names = new Set((await request(docs.getAll())).map((row) => row.data?.name))
     for (let n = 1; ; n++) {
-      const suffix = n === 1 ? ' – Copy' : ' – Copy ' + n
+      const suffix = ' – ' + t('Copy') + (n === 1 ? '' : ' ' + n)
       copy.data.name = original.data.name.slice(0, 80 - suffix.length).trimEnd() + suffix
       if (!names.has(copy.data.name)) break
     }
