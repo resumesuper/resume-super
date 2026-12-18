@@ -16,8 +16,8 @@
 #resume .contact {
   min-width: 0;
 }
-#resume.preview .personal:not(:has(.field:not(:empty), .portrait img)),
-#resume.preview .contacts:not(:has(.field:not(:empty))) {
+#resume.preview .personal:not(:has(.field:not([data-blank]), .portrait img)),
+#resume.preview :is(.contacts, .entry-head):not(:has(.field:not([data-blank]))) {
   display: none;
 }
 
@@ -311,10 +311,27 @@
     background: var(--accent);
   }
 }
+/* An exceptionally tall header needs line breaks between pages. Remove
+   side-by-side columns and decorations that would cross the page gap. */
+#resume .unit[data-stack] {
+  display: flow-root;
+  margin-top: 0;
+  padding-bottom: 0;
+  :is(.identity, .identity > div, .contacts, .contact, .job, .company) {
+    display: contents;
+  }
+  :is(.masthead, .contact svg, .rule, .dot) {
+    display: none;
+  }
+  :is(.field, .portrait) {
+    margin-top: calc(8px + var(--break, 0px));
+    max-width: 100%;
+  }
+}
 /* Browsers discard margins at a natural page break. A forced break retains
    the top inset on the first block of the new sheet. */
 @media print {
-  #resume[data-print] .unit[data-offset]:not([data-offset='0']) {
+  #resume[data-print] [data-offset]:not([data-offset='0']) {
     break-before: page;
     margin-top: 0;
     padding-top: var(--margin);

@@ -33,9 +33,16 @@ export function templateId(name: string) {
   return templates.find((t) => t.id === name)?.id ?? 'classic'
 }
 
+// Keep spaces editable while excluding whitespace-only fields and their
+// headings, bullets and icons from preview, text order and both PDF routes.
+export function markBlank(field: Element) {
+  field.toggleAttribute('data-blank', !field.textContent?.trim())
+}
+
 // Decorations live on the rendered page only. The document stays portable.
 export function prepareTemplate(data: Resume) {
   const root = document.querySelector<HTMLElement>('#resume')!
+  for (const field of root.querySelectorAll('.field')) markBlank(field)
   const personal = root.querySelector('.personal')
   if (personal && !personal.querySelector('.masthead')) {
     const mark = document.createElement('span')

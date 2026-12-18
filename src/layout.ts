@@ -1,6 +1,7 @@
 import { $, all } from './ui'
 import type { Resume } from './model'
-import { templateId } from './templates'
+import { markBlank, templateId } from './templates'
+import { readCaret, restoreCaret } from './selection'
 
 // CSS pixels at 96 dpi. PDF measurements and print geometry share this source.
 export const paperSizes = {
@@ -59,6 +60,9 @@ function pageCount() {
 workspace.addEventListener('scroll', pageCount, { passive: true })
 new ResizeObserver(resize).observe(workspace)
 document.fonts.addEventListener('loadingdone', queueLayout)
+resume.addEventListener('input', ({ target }) => {
+  if (target instanceof Element && target.matches('.field')) markBlank(target)
+})
 
 export function applyStyle(design: Resume['design']) {
   const paper = design.paper === 'letter' ? 'letter' : 'a4'
@@ -116,24 +120,12 @@ export function textRows(node: Text) {
 }
 
 function bookmark() {
-  const sel = window.getSelection()
+  // Rebuilding page spacers replaces text nodes. Keep both ends of a selection
+  // in document text offsets, including backward keyboard selections.
   const field = document.activeElement
-  if (!sel?.focusNode || !field?.classList.contains('field') || !field.contains(sel.focusNode)) return
-  const r = new Range()
-  r.selectNodeContents(field)
-  r.setEnd(sel.focusNode, sel.focusOffset)
-  let offset = r.toString().length
-  return () => {
-    const walker = document.createTreeWalker(field, NodeFilter.SHOW_TEXT)
-    while (walker.nextNode()) {
-      const node = walker.currentNode as Text
-      if (offset <= node.length) {
-        sel.collapse(node, offset)
-        return
-      }
-      offset -= node.length
-    }
-  }
+  if (!(field instanceof HTMLElement && field.matches('.field'))) return
+  const caret = readCaret(field)
+  if (caret) return () => restoreCaret(field, caret)
 }
 
 let scheduled = 0
@@ -155,33 +147,57 @@ export function paginate(print = false) {
     split.remove()
     p.normalize()
   }
-  const units = all('.unit', resume)
+  for (const group of all('[data-stack]', resume)) {
+    group.removeAttribute('data-stack')
+    for (const child of all('[data-offset]', group)) {
+      child.style.removeProperty('--break')
+      child.removeAttribute('data-offset')
+    }
+  }
   // Some browsers activate print styles before dispatching beforeprint.
   const factor = resume.getBoundingClientRect().width / WIDTH || scale
-  // Read geometry once, then apply only the page offsets that changed.
-  const metrics = units.map((el) => {
+  function measure(el: HTMLElement) {
     const rect = el.getBoundingClientRect()
     const lead = parseFloat(getComputedStyle(el).marginTop) - Number(el.dataset.offset || 0)
-    return { el, height: rect.height / factor, lead }
-  })
+    const height = rect.height / factor
+    const split = height > usable / 2 && el.matches('.paragraph, .field')
+    return { el, height, lead, split }
+  }
+  // Measure once in normal use. Let oversized fields flow separately,
+  // reserving room for the heading and first bullet of a long entry.
+  let metrics = all('.unit', resume).map(measure)
+  const oversized = metrics.filter(
+    ({ height, split, el }) => !split && height > (el.matches('.heading, .entry-head') ? usable / 2 : usable),
+  )
+  if (oversized.length) {
+    for (const { el } of oversized) {
+      el.dataset.stack = ''
+      el.style.removeProperty('--break')
+      el.removeAttribute('data-offset')
+    }
+    metrics = all('.unit:not([data-stack]), [data-stack] :is(.field, .portrait)', resume).map(measure)
+  }
   let page = 0,
     used = 0
   const splits: { node: Text; at: number; size: number }[] = []
-  const offsets = metrics.map(({ el, height, lead }, i) => {
+  const offsets = metrics.map(({ el, height, lead, split }, i) => {
     if (!height) return 0
     let required = height
-    let keep = el.hasAttribute('data-keep')
-    for (let j = i + 1; keep && j < metrics.length; j++) {
+    let keep = el
+    for (let j = i + 1; keep.hasAttribute('data-keep') && j < metrics.length; j++) {
       // In preview a hidden record or empty bullet occupies no space.
       const next = metrics[j]
       if (!next.height) continue
-      if (next.el.classList.contains('heading')) break
-      const canSplit = next.el.classList.contains('paragraph') && next.height > usable / 2
-      required += next.lead + (canSplit ? 80 : next.height)
-      keep = next.el.hasAttribute('data-keep')
+      // A job with no visible bullets must not drag the next job along.
+      if (
+        next.el.classList.contains('heading') ||
+        (keep.classList.contains('entry-head') && keep.parentElement !== next.el.parentElement)
+      )
+        break
+      required += next.lead + (next.split ? 80 : next.height)
+      keep = next.el
     }
     let offset = 0
-    const split = height > usable / 2 && el.classList.contains('paragraph')
     if (used && used + lead + (split ? 80 : required) > usable) {
       offset = step - used - lead
       page++
@@ -190,7 +206,7 @@ export function paginate(print = false) {
       used += lead
     }
     // Long paragraphs can continue across a page. Keep shorter entries together.
-    const field = el.querySelector<HTMLElement>('.body')
+    const field = el.matches('.field') ? el : el.querySelector<HTMLElement>('.body')
     if (split && field && field.childNodes.length > 1) field.normalize()
     if (split && used + height > usable && field?.firstChild instanceof Text) {
       const node = field.firstChild
@@ -238,7 +254,7 @@ export function paginate(print = false) {
     }
   }
   offsets.forEach((value, i) => {
-    const el = units[i]
+    const el = metrics[i].el
     if (Number(el.dataset.offset || 0) !== value) {
       el.dataset.offset = String(value)
       el.style.setProperty('--break', value + 'px')

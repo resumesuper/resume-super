@@ -725,12 +725,15 @@ h2 {
   right: -31px;
   gap: 3px;
 }
+#resume:not(.preview) .heading .section-name {
+  max-width: calc(100% - 42px);
+}
 #resume.preview .inline-tools,
-.preview .field:empty,
-.preview .contact:has(:empty.field),
+.preview .field:is(:empty, [data-blank]),
+.preview .contact:has(.field:is(:empty, [data-blank])),
 .preview .portrait.empty,
-.preview .company:has(.field:empty) .dot,
-.preview .bullet:has(.body:empty) {
+.preview .company:has(.field:is(:empty, [data-blank])) .dot,
+.preview .bullet:has(.body:is(:empty, [data-blank])) {
   display: none;
 }
 #resume.preview .field {
@@ -739,9 +742,9 @@ h2 {
   user-select: text;
   cursor: text;
 }
-.preview .part:not(:has(.record .field:not(:empty))),
-.preview .record:not(:has(.field:not(:empty))),
-.preview .heading:has(.section-name:empty) {
+.preview .part:not(:has(.record .field:not(:empty, [data-blank]))),
+.preview .record:not(:has(.field:not(:empty, [data-blank]))),
+.preview .heading:has(.section-name:is(:empty, [data-blank])) {
   display: none;
 }
 body.previewing #sidebar,
