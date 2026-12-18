@@ -2,9 +2,11 @@
 
 ## Current handoff
 
-Phase four starts at `bfa8e0f`. Phase three added review, job comparison, writing help and design settings. See the [delivery record](docs/product/DELIVERY.md) for automated results, file limits and remaining human checks. The [roadmap](ROADMAP.md) includes a proposed public first screen. The public site remains deferred.
+Phase four began at `bfa8e0f`. All five engineering priorities are implemented locally through `d7a906c`. The [delivery record](docs/product/DELIVERY.md) covers the findings, automated checks and remaining risks. The [roadmap](ROADMAP.md) includes a proposed public first screen. The public site remains deferred.
 
-Start the next review with a clean draft and a tailored copy. Use [the applicant tasks](docs/product/VALIDATION.md) to check whether a first-time applicant can find the new tools, understand a missed term and inspect a PDF without help. Keep comparisons temporary, writing suggestions optional and old documents readable. Recheck browser Back after leaving an open comparison. The [editor guide](README.md#tailor-and-check-a-resume) gives the steps.
+For the next review, use the [phase four observation guide](docs/product/VALIDATION.md#phase-four-observation-guide) and the applicant tasks A–C. Check first impressions separately from timed sessions. The five scripted walkthroughs used fictional applications. Real applicants, on-screen keyboards on physical phones, screen readers and release gates still need independent evidence. No outreach or publication is authorized.
+
+Keep comparisons temporary, writing suggestions optional and old documents readable. Recheck browser Back after leaving an open comparison, delayed file tools after cancellation and concurrent changes during recovery. The [editor guide](README.md#tailor-and-check-a-resume) gives the steps.
 
 Protect the first application, second copy and browser transfer as the editor evolves. Run the seven-design, two-paper, three-length matrix. Check the resume and letter separately, including Word reflow, formatted links, language switching, import review, previous versions and saved achievements. Treat the original brief below as historical context.
 

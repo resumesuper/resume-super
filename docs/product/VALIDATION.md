@@ -44,6 +44,26 @@ After A–C, use a separate copy of Sam’s resume. Keep these observations out 
 3. Ask them to personalize the copy, undo one choice, then return after a reload. Observe whether they can identify the original, find the edited copy and explain which changes they kept.
 4. Provide a draft with a repeated bullet and crowded type. Ask them to check it before sending, correct one concern and show the text a PDF reader found. Record whether they understand that another reader may differ and can still download without resolving every suggestion.
 
+## Phase four observation guide
+
+Use this guide for future sessions. The local scripted walkthroughs are recorded in [development status](DELIVERY.md). No participants have been observed.
+
+**Five-second first impression.** Use a separate group so the test does not teach the timed task. Show the fresh editor for five seconds, then hide it. Ask “Whose resume did you see? Where would you start your own? What do you expect to pay for the PDF?” Record each answer before showing the screen again. Ask someone with an existing file where they would begin. Record the first control they choose and any confusion between editing the example and starting clean.
+
+**First application and reuse.** Run A–C without coaching. Start at the editor during development and label the entry point. Repeat from the public entry page only when one is authorized. Keep the 8 of 10 target and the per-device minimum. Inspect the opened PDF for unintended example content and verify that the original survives tailoring and transfer. Treat any lost work or unexpected example content as a failure even if the task was quick.
+
+**Follow-up probes.** After timing, use these fictional cases. Ask for the outcome in the middle column without showing the controls. Stop and record the first irreversible or unsafe result.
+
+| Scenario | Prompt | Observe |
+|---|---|---|
+| Graduate | Add English and Spanish, then show the PDF. | Can the person find Languages and type without replacing a heading? |
+| Retail worker | Add a cashier job at Corner Market in 2024, correct the year to 2025, then undo the correction. | Watch how they find the next field, check the year and discover Undo. |
+| Career changer | Try two different layouts on your copy. Keep one, then return to the original look. | Do they recognize the current design, understand page count and preserve all their words? |
+| Indonesian phone user | Edit a project, rotate the phone, change your mind and keep the old wording. Change the name and reopen the draft. | Check the real keyboard, touch reach, Cancel, Done, saved status and understanding of browser storage. |
+| Returning applicant | Use two tabs with different job titles. Keep both versions and take an editable copy to another browser. | Can they distinguish saved work from pending edits and choose the correct file? |
+
+Record language, viewport or device, first action, mistaken edits, help given and the first point of confusion alongside the A–C results. Review blocked tasks before adding features.
+
 ## Product quality checks
 
 | Area | Proposed release requirement | Evidence |

@@ -1,6 +1,6 @@
 # ResumeSuper product roadmap
 
-**19 December 2026 · Development first · Phase four in progress**
+**19 December 2026 · Development first · Phase four implemented locally**
 
 [Current build and test results](docs/product/DELIVERY.md) · [Open the local editor](http://127.0.0.1:5173/)
 
@@ -27,17 +27,17 @@ Our primary audience is a first-time or occasional applicant who is unsure what 
 
 ## Phase four · Product polish and usability
 
-Work through the [five walkthroughs](ULTRA.md) on the existing editor. Resolve risks to saved work and downloads first. Keep the most frequent actions visible and advanced choices available on demand.
+All five [walkthroughs](ULTRA.md) have run with fictional applications. The [delivery record](docs/product/DELIVERY.md) describes the engineering checks and fixes. The next product decision is whether applicants can start and finish independently.
 
-| Priority | Applicant | What to verify |
+| Priority | Applicant | Implemented in the editor |
 |---|---|---|
-| P0 · First use | Graduate | Recognize the example and start a clean first application. Check the first click in a later five-second observation. |
-| P0 · Editor | Retail worker | Find the next field, correct a mistake, add content and reach review without losing context. |
-| P1 · Templates | Career changer | Compare the seven designs and trust the preview when switching layouts and exporting. |
-| P1 · Mobile | Indonesian applicant | Complete a document on a narrow screen, recover from a mistaken edit and open the PDF. |
-| P1 · Reliability | Returning applicant | Tailor two copies, keep the original, recover changes and transfer work to another browser. |
+| P0 · First use | Graduate | A stable example screen with clean start and import side by side. Empty Preview explains what to do next. |
+| P0 · Editor | Retail worker | Contextual advice, active section highlighting, consecutive contact fields and Enter to advance. Section navigation preserves existing words. |
+| P1 · Templates | Career changer | Larger gallery examples, one-step comparison on the draft, a single reversible choice, more legible dates and improved wrapping. |
+| P1 · Mobile | Indonesian applicant | Labeled field navigation skips headings. Editing controls fit short landscape layouts. Pending changes request a browser warning on exit. |
+| P1 · Reliability | Returning applicant | Compare conflicting revisions before discarding edits. Canceled backup reads and slow imports leave the next task alone. |
 
-Separate scripted walkthrough evidence from applicant observations. The [validation protocol](docs/product/VALIDATION.md) retains the ten-minute export target, zero unexpected sample content and zero lost drafts. The planned homepage, open-source release and launch remain deferred.
+Use the [five-second observation and applicant protocol](docs/product/VALIDATION.md#phase-four-observation-guide) to check the first click and whether eight of ten applicants can complete a correct PDF in ten minutes. Require at least four of five in each device group, zero unintended example content and zero lost drafts. The planned homepage, open-source release and launch remain deferred.
 
 ## Phase three · Implemented locally
 

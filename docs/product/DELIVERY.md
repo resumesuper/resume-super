@@ -19,7 +19,29 @@ The near-term goal is for a new applicant to finish a correct PDF and safely reu
 
 These responsibilities describe how work is divided during development sessions. The local app has no background agent service.
 
-## Phase three · Current build
+## Phase four · Current build
+
+From `bfa8e0f`, the [phase four brief](../../ULTRA.md) and roadmap (`1f36dd1`) organized five independent walkthroughs around first use, editing, templates, phones and recovery. The table records engineering observations using fictional data and isolated profiles. The [editor guide](../../README.md) describes the resulting controls.
+
+| Walkthrough | Friction found | Change and evidence |
+|---|---|---|
+| Graduate | Import was behind a second dialog. Switching to Design moved the example by 79 CSS pixels in one phone layout. Field advice fell below the fold on short laptops. | The example now offers a clean start and file import together. Switching tabs keeps the document in place. Advice appears above the section list on personal resumes. Checked 23 widths, two languages and four editor states in Chrome, plus the first-job PDF at 1440, 390 and 320 pixels. |
+| Retail worker | Tabbing after the role landed on the photo, so a typed email went nowhere. Enter dropped focus. Adding Languages selected its heading. | Tab now moves from job title to email. Enter advances through short fields. The sidebar highlights the current section. Standard sections open at their first detail, custom sections at the heading. Tested correction, undo, review and keyboard access to the portrait. |
+| Career changer | Small thumbnails made designs hard to compare. Each change required reopening the gallery. In narrow columns, separators could wrap alone and empty dividers continued down later pages. | Larger samples and previous and next controls allow comparison before a single Apply. A blank draft shows a labeled example outside the document. Regenerated all seven thumbnails. Checked long names, dates, links, photos and secondary columns. Independent scripts compared 37 pages of PDF with print across 21 career-change variants, plus 14 one-page samples. |
+| Indonesian phone applicant | Next selected section headings. The navigation label disappeared at small widths, and a landscape keyboard could leave too little room for the controls. Reload could discard an unconfirmed edit. | Next skips headings, which remain editable by tapping. Progress identifies the field within its section. Tested consecutive edits, rotation, Cancel, reload and a one-page PDF in Indonesian. Checked 18 viewport sizes per engine with English and Indonesian controls. Confirmed that dismissing a Chrome reload prompt preserved a pending line. |
+| Returning applicant | An older file read could replace a later backup. A competing change or deletion after opening a conflict prompt could discard edits in favor of an unseen revision or the example. | Canceled reads lose access to the later dialog. Review shows both versions, checks the saved revision again and offers a copy or backup. Tested another write, Trash, recovery and a slow save. Two tailored copies and a master transferred to another profile with identical draft data and new IDs. |
+
+**Independent checks.** QA ran [tasks A–C](VALIDATION.md) in both interface languages in Chrome and in Indonesian in WebKit and Firefox. A keyboard path through task A took 29 Tab presses using Enter for short fields. The count describes that script only. A delayed import could open over an active phone edit after cancellation. Loading is now cancelable, and the late module cannot replace the new task. Keyboard checks covered the gallery and template controls down to 320 × 320 CSS pixels. Reviewed rendered example, first-job and career-change documents and phone and desktop captures.
+
+**Verification.** `npm run verify` passed at `d7a906c` with Prettier, strict TypeScript, Vite and **193 browser runs**. Headless Chrome 159.0.8154.110 passed 127 cases. Playwright WebKit 27.2 and Firefox 162.0.1 each passed 33. This adds 17 main cases and 15 per additional engine since phase three. All 42 comparisons of selectable PDF and browser print passed across seven designs, A4 and US Letter, and three document lengths. The separate `npm run measure` results are below.
+
+**Code history.** `495cc4d` covers field navigation, `a5d365b` phone editing, `c887e9b` the welcome screen, `f9389e6` template output, `4a12394` comparison, empty previews and import cancellation, `10ed758` recovery and `d7a906c` exit warnings and additional browser coverage. Draft formats and the Phase 1 fixtures are unchanged.
+
+**Limits.** Browsers may suppress exit warnings or terminate a mobile tab without firing a warning. Confirm phone edits with **Done** or a field navigation button and check the save indicator. A design example on an empty resume illustrates the layout with fictional data. It never populates the draft. The optional PDF generator still produces a build size warning. See [performance](#performance).
+
+**Human validation is pending.** No five-second recognition or unaided completion rate has been measured. No real applicant, physical iPhone or Android, screen reader, native Safari, Edge or Microsoft Word, fluent Indonesian review or staged rollback session was performed. The [observation guide](VALIDATION.md#phase-four-observation-guide) separates first impressions from timed tasks.
+
+## Phase three · Earlier build at `bfa8e0f`
 
 The four [phase three improvements](../../ULTRA.md) and editor refinement are available locally. From `6f8993d`, the commits cover scope (`6d73714`), portable design settings (`ee32960`), first use (`3dcd2b5`), templates and export (`9e21ceb`), writing help (`ede3cdc`), review and job comparison (`c572a22`) and regression tests (`edd1a9d`). See [how to use the tools](../../README.md#tailor-and-check-a-resume).
 
@@ -95,17 +117,19 @@ The direct PDF path uses bundled Latin fonts. Other scripts depend on local prin
 
 ## Performance
 
-Tested the production build on an Apple M3 Pro Mac (Mac15,6), macOS 26.6.2, Node 22.17.0 and headless Chrome 159.0.8154.110. Phase three initial JavaScript measured **42,666 gzip bytes** against the 50,000-byte budget, up from 40,360 in phase two and 28,926 earlier. Vite estimated 43.00 KB. The on-demand PDF generator (506.65 KB gzip) still triggers a large-chunk warning. The reader, PDF worker, Word generator, advanced review, job comparison and writing examples also load only when needed.
+Tested the production build on an Apple M3 Pro Mac (Mac15,6), macOS 26.6.2, Node 22.17.0 and headless Chrome 159.0.8154.110. Phase four initial JavaScript measured **43,797 gzip bytes** against the 50,000-byte budget. Earlier builds measured 42,666 in phase three, 40,360 in phase two and 28,926 before that. Vite estimated 44.14 KB for the latest build. The on-demand PDF generator (506.65 KB gzip) still triggers a large-chunk warning. The reader, PDF worker, Word generator, advanced review, job comparison and writing examples also load only when needed.
 
 Run `npm run measure` for the [throttled lab sample](../../scripts/measure.mjs). It uses a fresh browser context for each navigation, a 390 × 844 CSS pixel viewport, fourfold CPU slowdown, 100 ms network latency, 4 Mbps down and 1 Mbps up. Readiness includes the example fields, start button, fonts and next frame. PDF times run from invoking the download to a completed local file. Both exports use the same three-page input in each context.
 
-| Lab check | Samples | Earlier median | Phase two median / slowest or p95 | Phase three median | Phase three slowest or p95 |
+Times below are in milliseconds. Each pair gives the median followed by the maximum for loads and downloads, or the 95th percentile for edits.
+
+| Lab check | Samples | Earlier median | Phase two | Phase three | Phase four |
 |---|---:|---:|---:|---:|---:|
-| Cold editor readiness | 5 | 476 ms | 497 / 504 ms | 522 ms | 533 ms maximum |
-| First PDF including module and fonts | 5 | 1,804 ms | 1,781 / 1,799 ms | 1,804 ms | 1,816 ms maximum |
-| Repeat PDF | 5 | 337 ms | 320 / 326 ms | 337 ms | 345 ms maximum |
-| Synthetic insertion to next frame, throttled | 100 | 19.3 ms | 19 / 20.7 ms | 18.8 ms | 20.1 ms p95 |
-| Synthetic insertion to next frame, unthrottled desktop suite | 100 | 18.7 ms | 19 / 19.8 ms | 19.6 ms | 20.9 ms p95 |
+| Cold editor readiness | 5 | 476 | 497 / 504 | 522 / 533 | 521 / 613 |
+| First PDF including module and fonts | 5 | 1,804 | 1,781 / 1,799 | 1,804 / 1,816 | 1,776 / 1,843 |
+| Repeat PDF | 5 | 337 | 320 / 326 | 337 / 345 | 324 / 349 |
+| Synthetic insertion to next frame, throttled | 100 | 19.3 | 19 / 20.7 | 18.8 / 20.1 | 19.6 / 21 |
+| Synthetic insertion to next frame, unthrottled desktop suite | 100 | 18.7 | 19 / 19.8 | 19.6 / 20.9 | 19.9 / 21.4 |
 
 Throttled results fall below the proposed 2.5 s readiness and 50 ms input targets in this setup. The synthetic edits exercise on-page insertion and pagination. Physical phone performance, soft keyboard timing and end-to-end user interaction latency remain unmeasured.
 
