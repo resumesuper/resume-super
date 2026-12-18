@@ -17,12 +17,13 @@ Open [ResumeSuper](http://127.0.0.1:5173/), [go straight to the editor](http://1
 
 ## Start from home
 
-- Select **Rail**, **Graduate** or **Classic** beside the example, then **Create my resume**. Click the page to open a larger preview. **All 12** opens the [gallery](http://127.0.0.1:5173/#templates). Filter by first job, one column or two columns. Use the arrows for another group or open a full page to compare layouts one at a time. The example text and portrait stay out of new drafts.
+- Choose **Modern**, **Bold** or **Simple**, then **Create my resume**. Selecting a style pauses rotation. Click the front sheet to enlarge it. **See all 12 templates** opens the [gallery](http://127.0.0.1:5173/#templates). Filter by first job, one column or two columns. Use the arrows for another group or open a full page to compare layouts one at a time. The example text and portrait stay out of new drafts.
 - **Import PDF or Word** opens the editor’s import dialog. Select a file and review the extracted text before saving. A JSON backup uses [Restore backup](http://127.0.0.1:5173/editor/?restore=1). Existing bookmarks for opening the library, starting, restoring, showing the example or choosing a template still work.
 - **Continue editing** reopens the last saved resume. The homepage checks for a draft without showing personal details. **Open editor** is available even when the browser cannot check storage.
-- In [How it works](http://127.0.0.1:5173/#how-it-works), switch among three designs, edit the highlighted line, try a suggested rewrite and download the sample PDF. Keep practice text fictional. Leaving the page clears practice edits. **Start with** opens the editor with only the chosen design.
-- [Features](http://127.0.0.1:5173/#why) shows a job comparison, a repeated line and separate versions for different applications. In [Cover letters](http://127.0.0.1:5173/#letters), open Olivia’s example. Use the arrows to see both pages, zoom for detail and press Escape to return.
-- Switch between English and Indonesian in the header or the phone menu. The editor uses the same language preference when the browser allows local storage. Fictional gallery documents remain in English.
+- In [How it works](http://127.0.0.1:5173/#how-it-works), switch among three designs, edit the highlighted line, try a suggested rewrite and select **Preview resume**. Use **Back to editing** to make another change. Keep practice text fictional. Leaving the page clears practice edits. **Start with** opens the editor with only the chosen design.
+- [Features](http://127.0.0.1:5173/#why) links to interactive examples. Change Amina’s design, compare writing samples, fit Ravi’s resume on one page, remove a duplicate from Maya’s resume and compare two jobs for Olivia. In [Cover letters](http://127.0.0.1:5173/#letters), open Olivia’s example. Use the arrows to see both pages, zoom for detail and press Escape to return.
+- In [Resume copies](http://127.0.0.1:5173/#copies), compare Alex’s original with the versions for a café and a store. Only the copy changes. [Privacy](http://127.0.0.1:5173/#privacy) explains backups. [File formats](http://127.0.0.1:5173/#free) helps you choose PDF or Word for an application. [Using ResumeSuper](http://127.0.0.1:5173/#faq) explains how to reopen, edit, copy, restore and download your resume.
+- Switch between English and Indonesian in the header or the phone menu. The editor uses the same language preference when the browser allows local storage. The gallery documents remain in English.
 
 ## Make a resume
 
@@ -77,7 +78,8 @@ Vite builds static HTML, CSS and TypeScript. No backend is required. The app use
 | Files | Responsibility |
 |---|---|
 | [Homepage](index.html), [feature illustrations](src/home/features.css), [navigation](src/home/main.ts), [return visits](src/home/returning.ts) | First visit, language choice, legacy entry links and read-only draft detection |
-| [Catalog](src/catalog.ts), [gallery](src/home/gallery.ts), [practice editor](src/home/demo.ts), [sample PDF](src/home/sample-pdf.ts) | Shared template options, preview controls and an isolated three-step demonstration |
+| [Style selector](src/home/hero.ts), [waves](src/home/waves.ts), [feature tour](src/home/tour.ts), [design](src/home/customize.ts), [page fit](src/home/fit.ts), [copies](src/home/copies.ts) | Interactive homepage illustrations with fictional data and reduced-motion support |
+| [Catalog](src/catalog.ts), [gallery](src/home/gallery.ts), [practice and preview](src/home/demo.ts) | Shared template options, preview controls and an isolated three-step demonstration |
 | [Editor](editor/index.html), [model](src/model.ts), [backup](src/backup.ts) | Document types, examples, history, backup validation and migration |
 | [storage](src/storage.ts), [session](src/session.ts), [library](src/library.ts), [versions](src/versions.ts) | IndexedDB transactions, revision checks, autosaving, recovery, saved achievements and library commands |
 | [app](src/app.ts), [ui](src/ui.ts), [touch](src/touch.ts), [review](src/review.ts), [selection](src/selection.ts) | Editing commands, controls, phone fields, review and caret restoration |

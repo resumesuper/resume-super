@@ -87,7 +87,7 @@ Preserve the existing draft, separate examples from real content and give each p
 
 ## M7 · Public website and open-source release
 
-**The local homepage is implemented. Publishing remains on hold.** The gallery shows all twelve layouts, including Folio, Signal, Ledger, Atlas and Journal added after M4. Check the three feature examples, the resume and letter preview and the equivalent reduced-motion view. See the [homepage direction](../../ROADMAP.md#homepage-direction) for the first screen and first-use checks.
+**The local homepage is implemented. Publishing remains on hold.** The gallery shows all twelve layouts, including Folio, Signal, Ledger, Atlas and Journal added after M4. Check the thirteen sections, the style selector, the feature index, the original and copy comparison, file guidance, app help and reduced motion. See the [homepage direction](../../ROADMAP.md#homepage-direction) for the first screen and first-use checks.
 
 **Depends on** M6. **Estimate** 5–8 days. Start writing public copy and contributor guidance during beta.
 

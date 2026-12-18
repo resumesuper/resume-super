@@ -52,8 +52,10 @@ Use the local homepage for phase five observations when the owner authorizes ses
 2. Ask a first-time applicant to compare a student and an experienced example. Observe whether they recognize the large page as an example and can predict the design they will get. Check whether the first-job and column filters help them narrow the choices. Check enlarged previews by keyboard and touch.
 3. Ask someone with a fictional file to bring it in and decide whether to keep the result. Ask what they expect to happen to the original. Check that they can tell the difference between a PDF, a Word document and an editable backup.
 4. Ask a returning visitor to resume work in a seeded profile. Ask where drafts live, who can open them and how to move one to another device. Confirm the homepage discloses no name or photo from the saved application.
-5. Observe a practice edit, a suggested rewrite and a sample download. Ask what would carry over to a new application. Record any confusion over whose information is being edited or downloaded.
+5. Observe a practice edit, a suggested rewrite, a preview and a return to editing. Ask what would carry over to a new application. Record any confusion over whose information is being edited.
 6. Ask which skill is missing from the illustrated application and what the review caught. Watch whether the visitor can find both documents in the matching letter preview. Record what they expect the tool to change automatically. Include people who prefer reduced motion.
+7. Ask someone to stop on a style and explain which layout they expect to start with. Observe whether the rotation or background waves interrupt reading. Ask them to change the font, fit the two-page sample on one page and undo.
+8. Switch between the café and retail examples. Ask which resume changed and why. Ask when they would choose PDF or Word. Observe whether they can use the FAQ to find an earlier version and transfer a draft privately.
 
 Run timed tasks A–C with a separate group starting at the homepage. Include navigation time. Keep direct-editor results separate. The browser regression suite cannot establish recognition, confidence or unaided completion.
 

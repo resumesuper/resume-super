@@ -23,6 +23,32 @@ These responsibilities describe how work is divided during development sessions.
 
 The [brief](../../ULTRA.md#phase-five-development-brief) and [roadmap](../../ROADMAP.md#phase-five--homepage-and-visual-identity) started at `0ecbf23` with planning commit `059fbd8`. Implementation `87b42ab` connects [the homepage](http://127.0.0.1:5173/) and [the editor](http://127.0.0.1:5173/editor/). The browser workflows are in `cd2adcc`. Both pages keep the original origin. No schema or draft conversion was required.
 
+### Thirteen-section homepage
+
+The tour began in `134152b`. After the owner found the activity log and application names confusing, `fb7012b` replaced them with two visible resumes. The download section now answers which file to send. The homepage offers an inline practice preview and never downloads a fictional application. The measurement script waits for the new preview control. The editor, template catalog, file generators for personal resumes and storage are unchanged.
+
+**First impression.** The owner found the template names and a single sentence about a transit map confusing on arrival. The first screen now shows what the visitor can make, what it costs and where to start. Modern, Bold and Simple bring Olivia, Nico and Maya to the front of the stack. Choosing a style sets the starting design in both invitations to create a resume. Writing advice accompanies the editable line under How it works. The gallery retains all twelve named designs.
+
+**Motion.** The example changes every six seconds while the stack is mostly visible. Hovering over a sheet or the start actions suspends the timer. Choosing a style or focusing the controls by keyboard pauses it until the visitor selects Play. Background waves follow native scrolling and settle when scrolling stops. Reduced motion disables rotation and decorative animation. A recording exposed a jump when switching the practice page to preview. Removing the input reduced the page height and scrolled the page back 58 CSS pixels on desktop and 91 at phone widths. In `abd74c5`, edit and preview share the same space. The inactive controls are hidden and inert. Repeated toggles at 320, 390 and 1440 pixels kept the button and scroll position steady. The final 1440 × 900 Chrome recording had no backward jumps over four pixels or running animations at the end.
+
+| Walkthrough | Engineering checks |
+|---|---|
+| Choose a style and practice | Enlarge the front page, choose Bold by keyboard, start with Signal and extract the applicant’s own text from the PDF. Filter the gallery, edit Jamie’s volunteer experience, preview it and resume editing. Check that language changes preserve practice edits, leaving clears them and no download starts. |
+| Design and writing | Try four typefaces, twelve colors and one or two columns on Amina’s application. Change the language with choices intact. Compare draft and revised lines for five kinds of work. |
+| Fit and review | Move Ravi’s skills from a second sheet and undo. Check the original text, page count and position in the production build. Remove a repeated line from Maya’s resume, check again and reset without losing keyboard focus. |
+| Applications | Compare two job postings and view Olivia’s matching resume and cover letter. Compare Alex’s original with a café application showing Barista first and a retail application showing Cashier first. The original always starts with Tutor. The examples leave draft storage unchanged. |
+| Privacy, file formats and app help | Check the transfer instructions, PDF and Word guidance and absence of sample downloads. Expand and collapse all nine answers by keyboard in both languages. Verify the destinations for import, saved resumes and backup restore. The help covers changing designs, reusing a line, recovering an earlier version and exporting the visitor’s own resume. |
+
+**Review and fixes.** UI/UX reviewed desktop and phone captures. Frontend built the design controls, template engineering handled page fit, storage engineering kept the library demonstration isolated, and QA covered keyboard and browser interactions. The lead integrated the tour and checked the production build in English and Indonesian at 32 widths from 320 to 1440 CSS pixels. The final sweep found no horizontal overflow or overlaps in the checked controls and illustrations. Separating the horizontal and vertical movements kept the skills block on the right sheet after CSS minification. The app help uses the labels found in the editor. The actual download controls remain in the editor.
+
+**Loading.** The first build of the tour measured 1,162 ms to readiness. The browser fetched fonts for later examples while the main text waited. In `363741f`, the homepage preloads Inter and requests the sample typefaces as the visitor approaches the tour. A quoted family name lets Source Serif 4 render correctly on Amina’s page. The [lab sample](#performance) measured 738 ms at `abd74c5`. The earlier homepage took 623 ms.
+
+**Verification.** At `abd74c5`, `npm run measure` and `npm run verify` passed in sequence. Verification checked formatting, strict TypeScript, the production build and **299 browser test executions**. Chrome passed 167 cases. Playwright WebKit and Firefox passed 66 each. Each engine exercised 33 homepage cases, including keyboard access, phone-sized touch, reduced motion, bilingual guidance, preview without downloading, personal draft privacy and clean starts. Chrome compared PDF and print in 72 combinations of twelve templates, two paper sizes and three lengths.
+
+**Limits.** All applications were fictional. The [observation guide](VALIDATION.md#homepage-observation-guide) includes the style switcher, waves, separate copies and file choices. Real applicants, physical phones, screen readers, native Safari and Edge, Microsoft Word and fluent Indonesian review remain untested. No public deployment or outreach took place.
+
+### Earlier homepage at `db73bb5`
+
 **Design review.** The initial review compared centered and split layouts. The first draft used a tilted mockup and decorative elements. The revised page anchors the introduction on an upright example and a working template chooser. The featured writing sample changes with the chosen design. The primary action and final invitation start the same template.
 
 **Scope.** The earlier template work in `0b7d466` added Folio, Signal, Ledger, Atlas and Journal to the original seven layouts. The owner then asked us to focus exclusively on how the homepage shows existing tools. The revised presentation and tests in `db73bb5` leave the editor, shared catalog, storage and file generation unchanged. A second review of [Novorésumé](https://novoresume.com/) informed the choice to pair short explanations with product examples. The artwork, content and motion are original.
@@ -141,22 +167,22 @@ The direct PDF path uses bundled Latin fonts. Other scripts depend on local prin
 
 ## Performance
 
-Tested the production build on an Apple M3 Pro Mac (Mac15,6), macOS 26.6.2, Node 22.17.0 and headless Chrome 159.0.8154.110. Initial JavaScript totals **8,374 gzip bytes for the homepage** and **44,516 for the editor**. Each total includes the 1,808-byte shared module and is below 50,000 bytes. The earlier editor measured 43,797 bytes in phase four, 42,666 in phase three, 40,360 in phase two and 28,926 before that. Vite reports a large on-demand PDF and font chunk (504 KB gzip). The reader, PDF worker, Word generator, advanced review, job comparison and writing examples also load only when needed.
+Tested the production build on an Apple M3 Pro Mac (Mac15,6), macOS 26.6.2, Node 22.17.0 and headless Chrome 159.0.8154.110. Initial JavaScript totals **14,203 gzip bytes for the homepage** and **44,360 for the editor**. Each total includes the 1,045-byte shared catalog and is below 50,000 bytes. The earlier homepage measured 8,374 bytes. The earlier editor measured 43,797 bytes in phase four, 42,666 in phase three, 40,360 in phase two and 28,926 before that. Vite reports a large on-demand PDF and font chunk (507 KB gzip). The reader, PDF worker, Word generator and the editor’s review, job comparison and writing tools load only when needed.
 
 Run `npm run measure` for the [throttled lab sample](../../scripts/measure.mjs). It uses a fresh browser context for each navigation, a 390 × 844 CSS pixel viewport, fourfold CPU slowdown, 100 ms network latency, 4 Mbps down and 1 Mbps up. Homepage readiness includes the initialized practice controls, decoded featured image, fonts and next frame. Editor readiness includes the example fields, start button, fonts and next frame. PDF times run from invoking the download to a completed local file. Both exports use the same three-page input in each context.
 
 Times below are in milliseconds. Each pair gives the median followed by the maximum for loads and downloads, or the 95th percentile for edits.
 
-| Lab check | Samples | Earlier median | Phase two | Phase three | Phase four | Phase five |
-|---|---:|---:|---:|---:|---:|---:|
-| Cold homepage readiness | 5 | — | — | — | — | 623 / 634 |
-| Cold editor readiness | 5 | 476 | 497 / 504 | 522 / 533 | 521 / 613 | 552 / 555 |
-| First PDF including module and fonts | 5 | 1,804 | 1,781 / 1,799 | 1,804 / 1,816 | 1,776 / 1,843 | 1,832 / 1,837 |
-| Repeat PDF | 5 | 337 | 320 / 326 | 337 / 345 | 324 / 349 | 353 / 368 |
-| Synthetic insertion to next frame, throttled | 100 | 19.3 | 19 / 20.7 | 18.8 / 20.1 | 19.6 / 21 | 20.7 / 21.8 |
-| Synthetic insertion to next frame, unthrottled desktop suite | 100 | 18.7 | 19 / 19.8 | 19.6 / 20.9 | 19.9 / 21.4 | 18.7 / 20.7 |
+| Lab check | Samples | Earlier median | Phase two | Phase three | Phase four | Phase five | Homepage refinement |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Cold homepage readiness | 5 | — | — | — | — | 623 / 634 | 738 / 747 |
+| Cold editor readiness | 5 | 476 | 497 / 504 | 522 / 533 | 521 / 613 | 552 / 555 | 567 / 594 |
+| First PDF including module and fonts | 5 | 1,804 | 1,781 / 1,799 | 1,804 / 1,816 | 1,776 / 1,843 | 1,832 / 1,837 | 2,024 / 2,051 |
+| Repeat PDF | 5 | 337 | 320 / 326 | 337 / 345 | 324 / 349 | 353 / 368 | 550 / 590 |
+| Synthetic insertion to next frame, throttled | 100 | 19.3 | 19 / 20.7 | 18.8 / 20.1 | 19.6 / 21 | 20.7 / 21.8 | 37.1 / 38.8 |
+| Synthetic insertion to next frame, unthrottled desktop suite | 100 | 18.7 | 19 / 19.8 | 19.6 / 20.9 | 19.9 / 21.4 | 18.7 / 20.7 | 36.7 / 38.7 |
 
-Throttled results fall below the proposed 2.5 s readiness and 50 ms input targets in this setup. The synthetic edits exercise on-page insertion and pagination. Physical phone performance, soft keyboard timing and end-to-end user interaction latency remain unmeasured.
+Throttled results fall below the proposed 2.5 s readiness and 50 ms input targets in this setup. The synthetic edits exercise on-page insertion and pagination. The editor source is unchanged. The initial bundles now share the template catalog. Insertion and PDF generation took longer in this session than in the earlier phase five run. The measurements do not establish the cause. Physical phone performance, soft keyboard timing and end-to-end user interaction latency remain unmeasured.
 
 ## Recovery and rollback
 

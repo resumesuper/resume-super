@@ -4,7 +4,7 @@
 
 [Current build and test results](docs/product/DELIVERY.md) · [Local homepage](http://127.0.0.1:5173/) · [Local editor](http://127.0.0.1:5173/editor/)
 
-The local editor includes twelve layouts, guided writing, PDF and Word tools, a matching cover letter, a local library and recovery. The bilingual homepage provides clean starts, local import, saved work and a sample editor. Applicant sessions and physical device checks remain open. SEO, marketing, donations and deployment are paused.
+The local editor includes twelve layouts, guided writing, PDF and Word tools, a matching cover letter, a local library and recovery. The bilingual homepage provides clean starts, local import, saved work and an interactive practice page. Applicant sessions and physical device checks remain open. SEO, marketing, donations and deployment are paused.
 
 [Product research](docs/product/RESEARCH.md) · [Milestones and acceptance criteria](docs/product/MILESTONES.md) · [M2 implementation backlog](docs/product/M2.md) · [Usability and launch checks](docs/product/VALIDATION.md)
 
@@ -27,14 +27,17 @@ Our primary audience is a first-time or occasional applicant who is unsure what 
 
 ## Phase five · Homepage and visual identity
 
-The [local homepage](http://127.0.0.1:5173/) connects the [phase five brief](ULTRA.md#phase-five-development-brief) to the editor. The first design used a tilted sheet and floating decorations. Owner feedback prompted a new layout with an upright document, a working template chooser and a blue-to-mint gradient. After a second review, the homepage presents job comparison, review and saved copies together. A separate illustration opens the matching letter and resume. This refinement uses the existing editor as delivered. The next product question is whether first-time users recognize the clean start, import and return paths in five seconds. See the [observation protocol](docs/product/VALIDATION.md#homepage-observation-guide).
+The [local homepage](http://127.0.0.1:5173/) connects the [phase five brief](ULTRA.md#phase-five-development-brief) to the editor. The first design used a tilted sheet and floating decorations. Owner feedback prompted a new layout with an upright document, a working template chooser and a blue-to-mint gradient. The [thirteen-section tour](ULTRA.md#phase-five-development-brief) now shows different applicants and gives each tool a working example. The opening view uses plain style names. The writing advice appears with the practice field. This refinement uses the existing editor as delivered. The next product question is whether first-time users recognize the clean start, import and return paths in five seconds. See the [observation protocol](docs/product/VALIDATION.md#homepage-observation-guide).
 
 | Area | Acceptance check |
 |---|---|
 | First visit | A clean start and import are visible. Return visits offer a private shortcut. |
 | Templates | All twelve designs have large previews and direct starts. Filters and paging work together. |
-| How it works | Choose a design, improve a line with guidance and try PDF output without saving the example. |
-| Feature illustrations and FAQ | Show how a posting compares to a resume, how a repeated line is flagged and how versions stay separate. Preview a matching pair of documents. Explain costs, storage, privacy, output and recovery in plain language. Offer a final way to start. |
+| How it works | Choose a design, improve a line and preview the result in place. Starting a resume brings over only the layout. |
+| Design and writing | Try all four fonts, twelve colors and one or two columns. Compare the draft and improved line in five fields. |
+| Fit, review and job comparison | Fit an example on one page and undo. Remove a duplicate and recheck. Switch between two job postings and highlight different terms. |
+| Letters and saved work | Enlarge both documents. Compare the order of experience on the original resume and two job applications. Keep the original visible. |
+| Privacy, free downloads and FAQ | Explain browser storage, backup and transfer. Help people choose between PDF and Word without downloading a fictional resume. Answer practical questions with the controls in the app. Repeat the start and import actions. |
 | Quality | Check both languages, keyboard, touch, reduced motion, responsiveness, speed, draft continuity and local-only requests. |
 
 Phase six remains applicant validation and release preparation. Phase seven requires explicit approval for a public release.
@@ -83,8 +86,8 @@ Keep existing drafts readable, protect originals on import and keep file process
 
 The first screen names the product, shows the result and explains what stays on this device. Novorésumé is a reference for ease of use. ResumeSuper uses its own layouts, illustrations, examples and copy. Assess both languages separately.
 
-- **Show a result people can imagine making.** Rail shows a graduate’s education, projects and volunteer work. Classic shows an experienced community coordinator. Switching the preview changes the starting template. The gallery includes all twelve designs, a larger view and zoom.
-- **Explain existing tools visually.** Use the graduate’s project in the writing example, review and letter. Reveal highlighted terms and the repeated line once on scroll. Keep meaning intact with motion disabled.
+- **Show a result people can imagine making.** Modern shows Olivia in Rail, Bold shows Nico in Signal and Simple shows Maya in Classic. Choosing a style pauses automatic changes and selects that starting template. The gallery includes all twelve designs, a larger view and zoom.
+- **Explain existing tools visually.** Give each demonstration a relevant example. Use Jamie’s volunteer work for practice and Alex’s work history for copies. Keep Olivia’s job comparison and matching letter together. Let the background waves settle when scrolling stops. Keep meaning intact with motion disabled.
 - **Give one clear next step.** Emphasize **Create my resume**. Offer **Import PDF or Word** alongside it. A returning visitor can continue on this device without putting a name, photo or document in public HTML. Starting fresh must leave existing work intact.
 - **Remove uncertainty before the first click.** Say that downloading is free, no account is required and drafts stay in this browser. Show how the page changes when someone edits a line. Keep template browsing optional and advanced settings inside the editor.
 - **Make the phone view equally useful.** Keep the action and a readable document excerpt on the first screen. Check keyboard order, large text, reduced motion and slow connections. Load the editor and file tools only when needed.
