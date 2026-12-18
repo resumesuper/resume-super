@@ -1,9 +1,11 @@
+import { id as inspection } from './inspection-id'
 import { id as library } from './library-id'
 import { id as examples } from './guidance-id'
 import { id as versions } from './versions-id'
 import { id as imports } from './importer-id'
 
 const id: Record<string, string> = {
+  ...inspection,
   ...examples,
   ...versions,
   ...imports,
@@ -34,6 +36,8 @@ const id: Record<string, string> = {
   'Close tools': 'Tutup alat',
   Tools: 'Alat',
   Review: 'Periksa',
+  'Compare a job description': 'Bandingkan deskripsi pekerjaan',
+  'Could not load this tool. Close and try again.': 'Alat ini gagal dimuat. Tutup dan coba lagi.',
   'Zoom out': 'Perkecil',
   'Zoom in': 'Perbesar',
   'Reset zoom': 'Atur ulang tampilan',

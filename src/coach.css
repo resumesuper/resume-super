@@ -1,0 +1,97 @@
+.coach {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(210px, 32%) 1fr;
+  align-items: start;
+  gap: 22px;
+}
+.coach label {
+  display: block;
+  font-weight: 600;
+}
+.coach select {
+  margin: 8px 0 16px;
+  width: 100%;
+  min-height: 44px;
+  color: var(--ink);
+  font: inherit;
+  background: white;
+  border: 1px solid #97a9c4;
+  border-radius: 9px;
+  padding: 0 6px;
+  text-overflow: ellipsis;
+}
+.coach > *,
+.coach-content > * {
+  min-width: 0;
+}
+#verb-list ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+#verb-list li {
+  padding: 4px 9px;
+  border: 1px solid #c9d8fa;
+  border-radius: 7px;
+  background: white;
+  color: #274b97;
+  font-size: 13px;
+  font-weight: 500;
+}
+#writing-help .coach-content p {
+  color: #354562;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.coach-current,
+#coach-example {
+  border-radius: 12px;
+  padding: 18px;
+  background: white;
+  margin-bottom: 12px;
+}
+.coach-current p:first-of-type {
+  padding-left: 10px;
+  border-left: 3px solid #b0c0ee;
+  margin-bottom: 10px !important;
+}
+#coach-example div {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #f3f5f9;
+}
+#coach-example div + div {
+  background: #e9f8f2;
+  color: #176253;
+}
+#coach-example strong {
+  font-size: 12.5px;
+}
+.coach-foot {
+  display: flex;
+  gap: 6px;
+  align-items: start;
+}
+.coach-foot svg {
+  color: #2654bd;
+  margin-top: 2px;
+}
+@media (max-width: 650px) {
+  .coach {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .coach select {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+  .coach-current,
+  #coach-example {
+    padding: 14px;
+  }
+}

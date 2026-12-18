@@ -1,4 +1,14 @@
 export const id: Record<string, string> = {
+  'Action verbs': 'Kata kerja',
+  'Choose a field of work': 'Pilih bidang pekerjaan',
+  'Your line': 'Kalimat Anda',
+  'Check that the verb reflects your role and the outcome is accurate.':
+    'Pastikan kata kerja sesuai dengan peran Anda dan hasilnya akurat.',
+  'Only include numbers you can verify. A clear outcome also works.':
+    'Cantumkan hanya angka yang bisa Anda pastikan. Hasil yang jelas juga berguna.',
+  'From a task to a result': 'Dari tugas ke hasil',
+  Before: 'Sebelum',
+  After: 'Sesudah',
   'Writing help': 'Panduan menulis',
   'Writing help (F1)': 'Panduan menulis (F1)',
   'See examples': 'Lihat contoh',

@@ -270,3 +270,22 @@
     min-height: 32px;
   }
 }
+
+@media (max-width: 560px) {
+  .writing-options svg {
+    display: none;
+  }
+  .writing-options {
+    display: grid;
+    grid-template-columns: 1fr minmax(max-content, 1.2fr) 1fr;
+    gap: 2px;
+    align-self: stretch;
+    margin-inline: 10px;
+  }
+  .writing-options button {
+    min-width: 0;
+    white-space: normal;
+    font-size: clamp(11px, 3.4vw, 13px);
+    padding-inline: 2px;
+  }
+}

@@ -1,4 +1,5 @@
 import { kinds, type Kind, type Letter, type Resume } from './model'
+import { writingHint } from './writing'
 import { guidance } from './review'
 import { readCaret, restoreCaret } from './selection'
 import { $, escape, icon } from './ui'
@@ -244,7 +245,7 @@ function paper(example: Example, cover: boolean, quote?: string) {
   </article>`
 }
 
-function showHelp(initial: Example, cover: boolean, field?: HTMLElement) {
+function showHelp(initial: Example, cover: boolean, role: string, field?: HTMLElement) {
   const dialog = document.createElement('dialog')
   dialog.id = 'writing-help'
   dialog.setAttribute('aria-labelledby', 'writing-title')
@@ -256,30 +257,59 @@ function showHelp(initial: Example, cover: boolean, field?: HTMLElement) {
     <div class="writing-options" role="group" aria-label="Choose an example">
       <button type="button">${icon('school')}First job</button>
       <button type="button">${icon('work')}Experienced</button>
+      <button type="button">${icon('pencil')}Action verbs</button>
     </div>
-    <div class="writing-content" tabindex="0" role="region" aria-label="${cover ? 'Writing tips and example cover letter' : 'Writing tips and example resume'}"></div>`
-  const [close, first, work] = dialog.querySelectorAll('button')
+    <div class="writing-content"  tabindex="0" role="region" aria-label="${cover ? 'Writing tips and example cover letter' : 'Writing tips and example resume'}"></div>`
+  const [close, first, work, verbs] = dialog.querySelectorAll('button')
+  const input = document.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+    '#touch-editor :is(input, textarea)',
+  )
+  const line = field?.closest('.bullet') ? (input?.value ?? field.textContent ?? '') : ''
+  const current = field?.closest('.record')?.querySelector('.title')?.textContent
+  const hint = writingHint(line)
   const content = $('.writing-content', dialog)
   const choose = (example: Example) => {
+    verbs.setAttribute('aria-pressed', 'false')
     first.setAttribute('aria-pressed', String(example === student))
     work.setAttribute('aria-pressed', String(example === experienced))
     const { html, quote } = advice(example, cover, field)
     content.innerHTML = html + paper(example, cover, quote)
+    if (hint) $('.writing-tip p', content).textContent = hint
     content.scrollTop = 0
   }
   first.onclick = () => choose(student)
   work.onclick = () => choose(experienced)
-  close.onclick = () => dialog.close()
+  verbs.onclick = async () => {
+    first.setAttribute('aria-pressed', 'false')
+    work.setAttribute('aria-pressed', 'false')
+    verbs.setAttribute('aria-pressed', 'true')
+    content.innerHTML = '<p role="status">Opening…</p>'
+    const loading = $('[role=status]', content)
+    try {
+      const { coach } = await import('./coach')
+      if (dialog.open && loading.isConnected) {
+        coach(content, current || role, line)
+        content.scrollTop = 0
+      }
+    } catch {
+      loading.textContent = 'Could not load this tool. Close and try again.'
+    }
+  }
   choose(initial)
 
-  const input = document.querySelector<HTMLInputElement | HTMLTextAreaElement>(
-    '#touch-editor :is(input, textarea)',
-  )
   const caret = field && document.activeElement === field && readCaret(field)
-  dialog.onclose = () => {
+  // The native close event runs later and can move the caret after the
+  // applicant has already resumed typing. Restore it during dismissal.
+  function dismiss() {
+    dialog.close()
     dialog.remove()
     if (input) input.focus({ preventScroll: true })
     else if (field && document.activeElement === field && caret) restoreCaret(field, caret)
+  }
+  close.onclick = dismiss
+  dialog.oncancel = (event) => {
+    event.preventDefault()
+    dismiss()
   }
   document.body.append(dialog)
   dialog.showModal()
@@ -307,7 +337,12 @@ export function installGuidance(get: () => Resume) {
     const useWork =
       current?.closest('[data-kind="work"]') ||
       (!start && !document.body.classList.contains('example-mode') && order?.kind === 'work')
-    showHelp(useWork ? experienced : student, !start && $('#resume').classList.contains('letter'), current)
+    showHelp(
+      useWork ? experienced : student,
+      !start && $('#resume').classList.contains('letter'),
+      start ? '' : data.profile.role,
+      current,
+    )
   }
   // Keep the current caret when opening help directly from the page.
   document.addEventListener('mousedown', (event) => {
