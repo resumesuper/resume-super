@@ -26,6 +26,15 @@ Time from the first product screen until the PDF opens. A pass requires an unaid
 
 Report exact counts and observed failures. These small trials guide decisions. They cannot establish a market-wide completion rate.
 
+## Follow-up tasks for phase two
+
+Run these separately after A–C so the exercise does not teach someone how to complete the first-use tasks. Use fictional files and a fresh profile. Record a failure if the wrong document is changed, hidden information appears in an export, or a reviewer needs to explain a control. These are proposed checks.
+
+1. Give the applicant a short text PDF or DOCX with a deliberately awkward line break. Ask them to check the imported text, fix the line, open a new draft and show that their original is intact. Repeat with a scan and observe whether they understand the recovery advice.
+2. Ask them to emphasize a result, link a project, place skills in the sidebar and explain which words move to the second page. Have them open the PDF and the Word file and identify layout differences.
+3. Ask them to reuse an achievement in a letter for the second role, export just that letter, reload and recover an earlier version. Ask what a backup would carry to another computer.
+4. Repeat in Indonesian with a fluent reviewer. Include an English job title, an existing heading and an applicant name that matches a control label. Switching the interface must preserve all three.
+
 ## Product quality checks
 
 | Area | Proposed release requirement | Evidence |

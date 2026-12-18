@@ -1,5 +1,11 @@
 # ResumeSuper development handoff
 
+## Current handoff
+
+All three phase two priorities are implemented locally. Start from the current Git state. See the [delivery record](docs/product/DELIVERY.md) for automated results, file limits and remaining human checks. The [roadmap](ROADMAP.md) includes a proposed first screen for applicants. The public site remains deferred.
+
+Protect the first application, second copy and browser transfer as the editor evolves. Run the seven-design, two-paper, three-length matrix. Check the resume and letter separately, including Word reflow, formatted links, language switching, import review, previous versions and saved achievements. Treat the original brief below as historical context.
+
 ## Phase two development brief
 
 Start from the verified local editor at `e0467c9`. The owner approved all three priorities below. Keep the earlier applicant journeys and recovery guarantees as regression criteria. Marketing, SEO, donations, hosting and release decisions stay deferred.

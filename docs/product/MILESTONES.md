@@ -46,20 +46,22 @@ Preserve the existing draft, separate examples from real content and give each p
 
 **Depends on** M3. **Estimate** 8–12 days. Includes the two M2 designs.
 
-| Proposed template | Use | Layout requirement |
+| Template | Use | Layout requirement |
 |---|---|---|
 | Classic | General use | Evolve the existing one-column template, photo optional and off for new drafts |
 | Compact | Longer work history | Tighter hierarchy, plain header, company and dates arranged differently |
 | Graduate | First job | Prominent education and projects, room for coursework, no dependency on paid jobs |
 | Editorial | Experienced professionals | A more formal typographic hierarchy and clear longer descriptions |
 | Studio | Portfolio-oriented roles | Emphasize projects, links and an optional photo while keeping linear text order |
+| Duo | A longer project list alongside qualifications | Two columns split 58/42 with a full-width header |
+| Rail | Detailed employment history with short supporting sections | A 68/32 layout with a tinted sidebar |
 
 - Show a small gallery with realistic thumbnails, use cases and a recommended starting point. Let someone preview their own content before switching. Where a template suggests an order, apply it only to a new document or by explicit choice.
 - Add Letter alongside A4. Offer readable type sizes, spacing, margin presets and contrast-checked accents. Keep pagination automatic with no artificial page cap. Never delete words to fit. A fit suggestion must disclose its changes and undo in one step.
 - Review locally for likely mistakes such as missing contact details, incomplete dates and invalid links. Provide a short reason, jump to field, edit or dismiss. Make warnings optional. Block only unusable or empty output and direct users to a recovery path.
 - Offer an expected reading-order view if feasible. Test separately against extracted PDF text. Distinguish unsupported fonts, missing assets and layout overflow in error messages. Keep the draft editable after every error.
 
-**Exit demo** — Every released design passes [the PDF matrix](VALIDATION.md) at both paper sizes. Switching designs preserves hidden content, visible content, order and media. A release of three verified designs is an explicit fallback if two miss the quality bar. Defer a two-column design until text order and pagination are proven.
+**Exit demo** — Every released design passes [the PDF matrix](VALIDATION.md) at both paper sizes. Switching designs preserves hidden content, visible content, order and media. For Duo and Rail check main then side on each sheet, including when one column finishes early.
 
 ## M5 · Local library and job-specific copies
 
@@ -85,7 +87,7 @@ Preserve the existing draft, separate examples from real content and give each p
 
 ## M7 · Public website and open-source release
 
-**On hold while development and validation take priority.**
+**On hold while development and validation take priority.** See the [homepage direction](../../ROADMAP.md#homepage-direction--deferred-until-editor-validation) for the first screen and first-use checks.
 
 **Depends on** M6. **Estimate** 5–8 days. Start writing public copy and contributor guidance during beta.
 
@@ -113,7 +115,9 @@ Generate public page titles, descriptions, canonical links and a sitemap for the
 
 **Day 90.** Review the improvement against the same task. Keep, revise or remove it. Decide whether to expand based on evidence.
 
-| Candidate | Evidence that justifies a prototype | Boundary |
+The first four candidates below moved into the second engineering phase. Use these questions to evaluate the local implementations with applicants. Offline installation remains deferred.
+
+| Capability | User need to check | Boundary |
 |---|---|---|
 | Import PDF or DOCX | Applicants with a prior resume repeatedly abandon retyping | Local parsing first. Show uncertain matches and unassigned text. Review before creating a new draft. |
 | Word export | Applicants report employers requiring editable files | Validate text, lists and reading order in common office apps. Explain possible reflow. |

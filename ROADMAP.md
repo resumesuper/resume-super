@@ -4,7 +4,7 @@
 
 [Current build and test results](docs/product/DELIVERY.md) · [Open the local editor](http://127.0.0.1:5173/)
 
-The editor now includes draft recovery, five layouts, direct PDF export, mobile editing and a library. Work on the website, SEO, marketing and donations is paused. The milestone criteria below distinguish implemented features from outcomes that still require applicants and physical devices.
+The local editor includes seven layouts, guided writing, PDF and Word tools, a matching cover letter, a local library and recovery. Applicant sessions and physical device checks remain open. Public website work, SEO, marketing, donations and deployment are paused.
 
 [Product research](docs/product/RESEARCH.md) · [Milestones and acceptance criteria](docs/product/MILESTONES.md) · [M2 implementation backlog](docs/product/M2.md) · [Usability and launch checks](docs/product/VALIDATION.md)
 
@@ -23,9 +23,9 @@ Our primary audience is a first-time or occasional applicant who is unsure what 
 3. **Write on the page.** Click or tap the name, heading or bullet. Examples sit beside empty fields. Keep advanced options behind Design. Never seed a real draft with someone else's claims or photo.
 4. **Make it fit.** Show what moves to page two when trying a different look. Let the user keep two pages, reduce spacing within readable limits, or cancel. Preserve every word.
 5. **Review and download.** A short, optional check links directly to fixes. Preview hides empty content. Download produces selectable text in reading order. Keep an editable backup available separately.
-6. **Apply again.** Duplicate a master, rename the copy, tailor a few lines, export. Keep the original intact. Offer a quiet support link after export.
+6. **Apply again.** Duplicate a master, reuse relevant achievements, tailor a few lines and the accompanying letter, then export. Keep the original intact.
 
-## Phase two · Approved for development
+## Phase two · Implemented locally
 
 The owner moved the following work into the local editor before release. Each priority builds on the existing first application, tailored copy and backup journeys.
 
@@ -37,6 +37,17 @@ The owner moved the following work into the local editor before release. Each pr
 
 Keep existing drafts readable, protect originals on import and keep file processing in the browser. [The engineering brief](ULTRA.md) sets out the full scope. The release gates below still apply.
 
+## Homepage direction · Deferred until editor validation
+
+The first screen should reassure a person who has never written a resume. Novorésumé sets the benchmark for ease of use. Use our own visual language, illustrations, examples and words throughout. Test the first impression in English and Indonesian.
+
+- **Show a result people can imagine making.** Pair one short invitation with a large, legible example from our actual editor. Start with a student's education, project and volunteer work. Make it easy to see an experienced applicant's version too. Use warm colors, generous space and plain language.
+- **Give one clear next step.** Emphasize **Create my resume**. Offer **Use an existing resume** for PDF or Word. A returning visitor can continue on this device without putting a name, photo or document in public HTML. Starting fresh must leave existing work intact.
+- **Remove uncertainty before the first click.** Say that downloading is free, no account is required and drafts stay in this browser. Show how the page changes when someone edits a line. Keep template browsing optional and advanced settings inside the editor.
+- **Make the phone view equally useful.** Keep the action and a readable document excerpt on the first screen. Check keyboard order, large text, reduced motion and slow connections. Load the editor and file tools only when needed.
+
+Before committing to a visual treatment, show the first screen briefly to people outside software and design. Ask what they can make, where they would start and what they expect to pay. Watch the first click, record hesitation and run [task A](docs/product/VALIDATION.md) from that screen. A polished page still needs evidence that people can finish. The early local prototype is a reference only. This direction does not authorize implementation, publication or outreach.
+
 ## Delivery sequence
 
 The effort column preserves initial estimates in developer days. Development ran in parallel across storage, templates, UX and integration. See the [delivery record](docs/product/DELIVERY.md) for what remains.
@@ -47,7 +58,7 @@ The effort column preserves initial estimates in developer days. Development ran
 | M1 · Proof of concept | **Complete.** Inline editor and local A4 export | Done | Ten browser checks and a [sample PDF](output/pdf/resume-super-sample.pdf) |
 | [M2 · Safe drafts and templates](docs/product/M2.md) | Engineering checks passed for save, restore, conflicts and design changes | 8–12 | Load a legacy draft, try a second design, undo and restore in a clean browser |
 | M3 · Guided editor | Keyboard and emulated phone paths passed with fictional facts. Applicant sessions pending | 7–10 | Four of five new testers finish unaided in ten minutes using supplied facts |
-| M4 · Template gallery and review | Five designs passed 30 print and PDF comparisons. Review and reversible fit checked | 8–12 | Every published template passes the PDF matrix and content survives all switches |
+| M4 · Template gallery and review | Seven designs covered by 42 PDF and print comparisons. Review and reversible fit checked | 8–12 | Every published template passes the PDF matrix and content survives all switches |
 | M5 · Local library | Automated checks passed for two tailored copies, Trash and full collection transfer | 5–8 | Create two variants, restore a deleted copy and migrate to another browser |
 | M6 · Inclusive beta | Keyboard, browser and throttled lab checks run. Device, screen reader and applicant trials pending | 8–12 | Device, accessibility, performance and applicant trials pass |
 | M7 · Public v1 | Deferred website, open repository and optional support | 5–8 | Reproducible build, release checklist, working rollback and owner approval |
@@ -60,9 +71,9 @@ The next review focuses on first use, keyboard editing, real phone keyboards and
 | Priority | Include | Reason |
 |---|---|---|
 | Required for v1 | Direct editing, accessible section controls, meaningful defaults, safe sample mode, original templates, A4 and US Letter, readable multipage PDF, recovery, portable backups, local copies, mobile editing, launch documentation | Covers the complete application cycle |
-| Target for v1 | Five templates total, reversible spacing suggestions, a plain-text reading-order view, worked examples for first-job and returning applicants | Improves confidence and choice |
-| First cuts if behind | Release three verified single-column designs and defer the other two. Keep page warnings and manual spacing if automatic fitting is unreliable. | Protect document safety, readability and mobile access |
-| Evaluate after v1 | Assisted PDF or DOCX import, editable Word export, Indonesian localization, matching cover letters, reusable bullet library, offline installation | Each needs a demonstrated user problem and its own quality checks |
+| Implemented for validation | Seven templates, typography and column controls, spacing suggestions, reading order, rich text, writing examples, saved versions, PDF and DOCX import, Word export, Indonesian controls, cover letters and saved achievements | Check ease of use, fidelity and recovery in realistic tasks |
+| Before release | Resolve any data loss, confusing example content, document clipping or blocked mobile and keyboard tasks first | Protect document safety, readability and access |
+| Evaluate after v1 | Offline installation | Requires testing the complete export path and app updates offline |
 | Requires a separate product decision | Public sharing, account sync, hosted AI, job tracking, third-party template execution | Adds personal data, operating cost or maintenance responsibilities |
 
 **Launch assumptions.** English and Indonesian interfaces, A4 default with Letter available, Latin text for direct download and a visibly explained browser-print route for other scripts. Validate these assumptions with the first cohort. Keep strings translatable. No launch date, license, donation provider, domain or hosting vendor has been chosen.
