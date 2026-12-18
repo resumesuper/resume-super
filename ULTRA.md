@@ -1,6 +1,16 @@
 # ResumeSuper development handoff
 
-## Prompt for a new chat
+## Phase two development brief
+
+Start from the verified local editor at `e0467c9`. The owner approved all three priorities below. Keep the earlier applicant journeys and recovery guarantees as regression criteria. Marketing, SEO, donations, hosting and release decisions stay deferred.
+
+1. **Editor experience.** Let people emphasize selected text, use italics and attach safe links on desktop and touch. Preserve formatting in history, backups, print, PDF and Word. Offer typeface selection, useful page-break feedback, contextual writing help and complete fictional examples for first applications and experienced applicants. Keep previous saved versions available across reloads, with a way to inspect and recover one.
+2. **Design flexibility.** Add original two-column and sidebar options. Keep the header legible, let people move sections between columns and tune line and letter spacing. Preserve natural reading order and accurate page boundaries on both paper sizes. Compare all seven designs with short, medium and long content.
+3. **Practical productivity.** Read text from PDF and DOCX locally, review the result before creating a new draft and handle unreadable input without losing work. Generate editable Word files. Pair a matching cover letter with each resume, make achievements reusable and offer an Indonesian interface. Keep the person's wording intact when switching languages.
+
+Use the five roles in [delivery status](docs/product/DELIVERY.md), rotating active assignments as needed. The lead owns shared commands, format validation, integration and sequential test runs. Check the initial compressed bundle against 50,000 bytes and load expensive document tools only on demand. Exercise keyboard, responsive, invalid-input, privacy and cross-profile cases with synthetic documents. Record the tested limits of document conversion and distinguish automated evidence from observed applicant or device sessions.
+
+## Original development handoff
 
 > Take over ResumeSuper as product and engineering lead. Read AGENTS.md and ULTRA.md, then execute the development brief in this repository. Spin up a dedicated UI/UX lead and delegate independent engineering and QA work. Own the decisions, integration, tests and local Git commits. Work through the full brief without stopping at a plan. Keep marketing, SEO, donations and publishing on hold.
 

@@ -25,6 +25,18 @@ Our primary audience is a first-time or occasional applicant who is unsure what 
 5. **Review and download.** A short, optional check links directly to fixes. Preview hides empty content. Download produces selectable text in reading order. Keep an editable backup available separately.
 6. **Apply again.** Duplicate a master, rename the copy, tailor a few lines, export. Keep the original intact. Offer a quiet support link after export.
 
+## Phase two · Approved for development
+
+The owner moved the following work into the local editor before release. Each priority builds on the existing first application, tailored copy and backup journeys.
+
+| Priority | Applicant outcome | Acceptance evidence |
+|---|---|---|
+| 1 · Editor | Learn from complete examples, emphasize text, link to work, spot overflow and recover earlier work. | Keyboard and touch edits, print and PDF links, page-break review, reload and restore. |
+| 2 · Design | Try two additional professional layouts, choose a typeface, set line and letter spacing and move sections between columns. | Seven designs × two paper sizes × three lengths, plus template cancellation, undo, hidden content and long fields. |
+| 3 · Productivity | Bring a PDF or Word resume, review the text locally, reuse achievements, prepare a matching letter, download editable Word files and work in Indonesian. | File round trips, rejection and cancel paths, hidden text checks, persistence, language switching and independent review. |
+
+Keep existing drafts readable, protect originals on import and keep file processing in the browser. [The engineering brief](ULTRA.md) sets out the full scope. The release gates below still apply.
+
 ## Delivery sequence
 
 The effort column preserves initial estimates in developer days. Development ran in parallel across storage, templates, UX and integration. See the [delivery record](docs/product/DELIVERY.md) for what remains.
@@ -53,7 +65,7 @@ The next review focuses on first use, keyboard editing, real phone keyboards and
 | Evaluate after v1 | Assisted PDF or DOCX import, editable Word export, Indonesian localization, matching cover letters, reusable bullet library, offline installation | Each needs a demonstrated user problem and its own quality checks |
 | Requires a separate product decision | Public sharing, account sync, hosted AI, job tracking, third-party template execution | Adds personal data, operating cost or maintenance responsibilities |
 
-**Launch assumptions.** English UI first, A4 default with Letter available, Latin text for direct download and a visibly explained browser-print route for other scripts. Validate these assumptions with the first cohort. Keep strings translatable. No launch date, license, donation provider, domain or hosting vendor has been chosen.
+**Launch assumptions.** English and Indonesian interfaces, A4 default with Letter available, Latin text for direct download and a visibly explained browser-print route for other scripts. Validate these assumptions with the first cohort. Keep strings translatable. No launch date, license, donation provider, domain or hosting vendor has been chosen.
 
 ## How we will know it works
 
