@@ -6,7 +6,7 @@ import base from './playwright.config'
 export default defineConfig({
   ...base,
   outputDir: 'test-results/engines',
-  testMatch: 'workflows.spec.ts',
+  testMatch: ['workflows.spec.ts', 'productivity.spec.ts'],
   use: { baseURL: base.use?.baseURL, viewport: base.use?.viewport },
   projects: [
     { name: 'webkit', use: { browserName: 'webkit' } },

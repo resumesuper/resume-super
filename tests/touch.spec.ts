@@ -13,6 +13,25 @@ test.beforeEach(async ({ page }) => {
 test.describe('Phone editing', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
 
+  test('switching between letter and resume keeps the keyboard closed and the return path visible', async ({
+    page,
+  }) => {
+    const tools = page.locator('[data-action=open-panel]')
+    await tools.tap()
+    await page.locator('#controls [data-action=letter]').tap()
+    const back = page.locator('[data-action=return-resume]')
+    await expect(back).toBeInViewport()
+    await expect(page.locator('#touch-editor')).toBeHidden()
+    await page.locator('.letter-body .field').tap()
+    await page.locator('#touch-editor').getByRole('textbox').fill('I can help your team.')
+    await page.locator('#touch-editor').getByText('Done').tap()
+    await back.tap()
+    await expect(tools).toBeFocused()
+    await expect(page.locator('#touch-editor')).toBeHidden()
+    await expect(page.locator('.fullName')).toHaveText('Olivia Bennett')
+    await expect(back).toBeHidden()
+  })
+
   test('tap, cancel, save and undo keep the page and the local draft in sync', async ({ page }) => {
     const name = page.locator('.fullName')
     const sheet = page.getByRole('dialog', { name: 'Your name' })
