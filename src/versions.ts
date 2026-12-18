@@ -31,8 +31,7 @@ function timestamp(doc: Draft) {
   })
 }
 
-function versionDetails(doc: Draft) {
-  const design = doc.data.design
+function styleDetails(design: Resume['design']) {
   const template = templates.find((item) => item.id === design.template) ?? templates[0]
   const accent = Object.entries(colors).find(([, value]) => value === design.color.toLowerCase())
   const style = [
@@ -47,8 +46,10 @@ function versionDetails(doc: Draft) {
   ]
     .filter(Boolean)
     .join(' · ')
-  return `<span class="version-meta"><span>Version</span> ${doc.revision} · <span translate="no">${timestamp(doc)}</span></span>
-    <span class="version-style" translate="no">${escape(style)}</span>`
+  return `<span class="version-style" translate="no">${escape(style)}</span>`
+}
+function versionDetails(doc: Draft) {
+  return `<span class="version-meta"><span>Version</span> ${doc.revision} · <span translate="no">${timestamp(doc)}</span></span>${styleDetails(doc.data.design)}`
 }
 
 // Surface the earlier value that distinguishes adjacent saves, so several
@@ -76,7 +77,7 @@ function excerpt(data: Resume, next: Resume) {
   )
 }
 
-function preview(data: Resume) {
+function preview(data: Resume, label = 'Version preview') {
   const { fullName, role, ...contact } = data.profile
   const lines = (parts: string[]) => parts.filter(Boolean).map(escape).join(' · ')
   const hidden = (label: string, body: string) => `<details><summary>${label}</summary>${body}</details>`
@@ -109,10 +110,21 @@ function preview(data: Resume) {
   const photo = data.photo
     ? `<img alt="Profile photo" width="48" height="48" style="border-radius:${radius}" src="${escape(data.photo)}">`
     : ''
-  return `<div class="version-page" role="region" aria-label="Version preview" tabindex="0" style="border-top-color:${data.design.color}">
+  return `<div class="version-page" role="region" aria-label="${escape(label)}" tabindex="0" style="border-top-color:${data.design.color}">
     ${photo}<strong translate="no">${escape(fullName)}</strong><div translate="no">${escape(role)}</div>
     <div translate="no">${details}</div>${sections}
     ${photo || fullName || role || details || sections ? '' : '<span>Empty resume</span>'}${letter}</div>`
+}
+
+export function conflictPreview(saved: Draft, local: Draft) {
+  return `<div class="version-panel conflict-review">
+    <strong>Saved in this browser</strong>
+    <div translate="no">${escape(saved.data.name)}</div>${versionDetails(saved)}${preview(saved.data, 'Saved in this browser')}
+    <details><summary>Unsaved edits in this tab</summary>
+      <div translate="no">${escape(local.data.name)}</div>${styleDetails(local.data.design)}${preview(local.data, 'Unsaved edits in this tab')}
+    </details>
+    <p>Opening the saved resume will discard this tab’s edits. Save a copy to keep both versions.</p>
+  </div>`
 }
 
 export async function showVersions(doc: Draft, modal: Modal) {

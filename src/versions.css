@@ -12,6 +12,15 @@ dialog:has(.version-panel) {
   margin: 16px 0 0;
   font-size: 12px;
 }
+.conflict-review .version-page {
+  max-height: 28dvh;
+}
+.conflict-review > details > summary {
+  color: #234693;
+  cursor: pointer;
+  padding-block: 14px;
+  font-weight: 600;
+}
 .version-panel button {
   min-height: 44px;
   height: auto;

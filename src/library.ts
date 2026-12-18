@@ -153,6 +153,35 @@ export function library(hooks: Hooks) {
         legacyAction(),
     )
   }
+  async function reviewSaved(revision?: number) {
+    const saved = (await listDrafts()).find((d) => d.id === session.draft.id && !d.trashed)
+    if (saved && saved.revision === revision) {
+      open(saved)
+      return
+    }
+    // Never discard local edits for a different revision or a deleted draft.
+    // A new write between preview and confirmation needs a fresh decision.
+    const preview = saved ? (await import('./versions')).conflictPreview(saved, session.draft) : ''
+    const message = !saved
+      ? 'This resume was removed in another tab. Your edits are still here.'
+      : revision === undefined
+        ? 'Compare the saved resume with your edits before deciding which to keep.'
+        : 'The saved resume changed again. Review it before discarding your edits.'
+    modal(
+      'Review saved version',
+      `<p role="status">${message}</p>${preview}` +
+        choice('rescue', 'copy', 'Save these edits as a copy') +
+        choice('backup', 'download', 'Download editable backup') +
+        (saved
+          ? choice(
+              'confirm-latest',
+              'reset',
+              'Discard and open saved resume',
+              `data-revision="${saved.revision}"`,
+            )
+          : choice('latest-removed', 'reset', 'Discard unsaved changes…')),
+    )
+  }
   function legacyAction() {
     return legacyBackup() ? choice('legacy', 'download', 'Save original Phase 1 file') : ''
   }
@@ -261,11 +290,17 @@ export function library(hooks: Hooks) {
     const chosen = file.files?.[0]
     file.value = ''
     if (!chosen) return
-    pending = []
+    modal('Review backup', '<p id="reading-backup" role="status">Reading backup…</p>')
+    const reading = $('#reading-backup')
     try {
       if (chosen.size > MAX_BACKUP_BYTES) throw new Error('This file exceeds the backup size limit.')
-      pending = decodeBackup(await chosen.text())
+      const json = await chosen.text()
+      // A canceled read must not replace a later preview or download.
+      if (!reading.closest('dialog[open]')) return
+      const incoming = decodeBackup(json)
       const existing = await listDrafts()
+      if (!reading.closest('dialog[open]')) return
+      pending = incoming
       const names = new Set(existing.map((d) => d.data.name))
       const items = pending.map((d) => {
         const duplicate = names.has(d.data.name)
@@ -279,6 +314,7 @@ export function library(hooks: Hooks) {
         <button class="btn primary wide" data-action="confirm-restore">Restore copies</button>`,
       )
     } catch (error) {
+      if (!reading.closest('dialog[open]')) return
       modal(
         'Unable to restore',
         `<p>${escape(error instanceof Error ? error.message : 'Invalid backup.')} Your library is unchanged.</p>` +
@@ -354,21 +390,17 @@ export function library(hooks: Hooks) {
         toast('Your changes are saved in a separate copy.')
         return
       case 'latest':
-        modal(
-          'Discard this tab’s edits?',
-          '<p>Only continue if you have saved a backup or no longer need these changes. If no saved version remains, the example will open.</p>' +
-            choice('confirm-latest', 'reset', 'Discard and open saved resume') +
-            choice('discard-to-example', 'fresh', 'Discard and open example'),
-        )
-        return
+        if (session.state === 'conflict') return reviewSaved()
+        return discardPrompt()
+      case 'latest-removed':
+        return discardPrompt()
+      case 'review-latest':
+        return reviewSaved()
       case 'discard-to-example':
         open(makeDraft(createResume(true), true))
         return
-      case 'confirm-latest': {
-        const saved = (await listDrafts()).find((d) => d.id === session.draft.id && !d.trashed)
-        open(saved ?? makeDraft(createResume(true), true))
-        return
-      }
+      case 'confirm-latest':
+        return reviewSaved(Number(el.dataset.revision))
       case 'open-doc':
         if (doc && (await ready())) {
           const current = (await listDrafts()).find((d) => d.id === doc.id && !d.trashed)
@@ -472,6 +504,17 @@ export function library(hooks: Hooks) {
         toast('Local data cleared.')
         return
     }
+  }
+  function discardPrompt() {
+    modal(
+      'Discard this tab’s edits?',
+      '<p>Only continue if you have saved a backup or no longer need these changes.</p>' +
+        choice('backup', 'download', 'Download editable backup') +
+        (session.draft.revision && session.state === 'failed'
+          ? choice('review-latest', 'reset', 'Review saved version')
+          : '') +
+        choice('discard-to-example', 'fresh', 'Discard and open example'),
+    )
   }
   function run(action: string, el: HTMLElement) {
     if (busy) return

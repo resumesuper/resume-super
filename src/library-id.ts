@@ -20,8 +20,7 @@ export const id: Record<string, string> = {
   'Start a new resume': 'Buat CV baru',
   'Try this example': 'Coba contoh ini',
   'Free PDF. No account needed.': 'PDF gratis. Tanpa akun.',
-  'Select any text to edit it, or start a blank resume.':
-    'Pilih teks untuk mengeditnya atau buat CV kosong.',
+  'Select any text to edit it, or start a blank resume.': 'Pilih teks untuk mengeditnya atau buat CV kosong.',
   'You’ll start with no example text or photo. Your other resumes stay here.':
     'CV baru tidak berisi teks atau foto contoh. CV lain tetap tersimpan di sini.',
   'Choose your starting sections': 'Pilih bagian awal CV',
@@ -63,8 +62,18 @@ export const id: Record<string, string> = {
     'Versi dipulihkan. Perubahan sebelumnya ada di Riwayat versi.',
   'Your changes are saved in a separate copy.': 'Perubahan Anda disimpan sebagai salinan terpisah.',
   'Discard this tab’s edits?': 'Buang perubahan di tab ini?',
-  'Only continue if you have saved a backup or no longer need these changes. If no saved version remains, the example will open.':
-    'Lanjutkan hanya jika Anda sudah menyimpan cadangan atau tidak lagi memerlukan perubahan ini. Jika tidak ada versi tersimpan, contoh CV akan terbuka.',
+  'Only continue if you have saved a backup or no longer need these changes.':
+    'Lanjutkan hanya jika Anda sudah menyimpan cadangan atau tidak lagi memerlukan perubahan ini.',
+  'Compare the saved resume with your edits before deciding which to keep.':
+    'Bandingkan CV tersimpan dengan perubahan Anda sebelum memilih versi yang ingin dipertahankan.',
+  'The saved resume changed again. Review it before discarding your edits.':
+    'CV tersimpan berubah lagi. Periksa sebelum membuang perubahan Anda.',
+  'This resume was removed in another tab. Your edits are still here.':
+    'CV ini dihapus di tab lain. Perubahan Anda masih ada di sini.',
+  'Unsaved edits in this tab': 'Perubahan yang belum disimpan di tab ini',
+  'Opening the saved resume will discard this tab’s edits. Save a copy to keep both versions.':
+    'Membuka CV tersimpan akan membuang perubahan di tab ini. Simpan salinan untuk mempertahankan kedua versi.',
+  'Reading backup…': 'Membaca cadangan…',
   'Discard and open saved resume': 'Buang perubahan dan buka CV tersimpan',
   'Discard and open example': 'Buang perubahan dan buka contoh',
 
