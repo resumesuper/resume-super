@@ -34,10 +34,10 @@ The effort column preserves initial estimates in developer days. Development ran
 | M0 · Discovery | Initial product comparison complete, applicant research pending | Run alongside M2 | Record where five applicants struggle with M1 |
 | M1 · Proof of concept | **Complete.** Inline editor and local A4 export | Done | Ten browser checks and a [sample PDF](output/pdf/resume-super-sample.pdf) |
 | [M2 · Safe drafts and templates](docs/product/M2.md) | Engineering checks passed for save, restore, conflicts and design changes | 8–12 | Load a legacy draft, try a second design, undo and restore in a clean browser |
-| M3 · Guided editor | Guided start implemented, applicant testing pending | 7–10 | Four of five new testers finish unaided in ten minutes using supplied facts |
-| M4 · Template gallery and review | Five designs and review implemented, PDF comparisons passed | 8–12 | Every published template passes the PDF matrix and content survives all switches |
-| M5 · Local library | Copy, Trash, restore and local backups implemented | 5–8 | Create two variants, restore a deleted copy and migrate to another browser |
-| M6 · Inclusive beta | Browser checks in progress, physical device trials pending | 8–12 | Device, accessibility, performance and applicant trials pass |
+| M3 · Guided editor | Keyboard and emulated phone paths passed with fictional facts. Applicant sessions pending | 7–10 | Four of five new testers finish unaided in ten minutes using supplied facts |
+| M4 · Template gallery and review | Five designs passed 30 print and PDF comparisons. Review and reversible fit checked | 8–12 | Every published template passes the PDF matrix and content survives all switches |
+| M5 · Local library | Automated checks passed for two tailored copies, Trash and full collection transfer | 5–8 | Create two variants, restore a deleted copy and migrate to another browser |
+| M6 · Inclusive beta | Keyboard, browser and throttled lab checks run. Device, screen reader and applicant trials pending | 8–12 | Device, accessibility, performance and applicant trials pass |
 | M7 · Public v1 | Deferred website, open repository and optional support | 5–8 | Reproducible build, release checklist, working rollback and owner approval |
 | M8 · After launch | Repair the biggest measured failure, then choose an expansion | Days 7, 30, 90 | Publish a short decision record at each review |
 
