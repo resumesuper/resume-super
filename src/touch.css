@@ -39,22 +39,35 @@
   font-size: 14px;
   gap: 5px;
 }
-#touch-editor header button {
+#touch-editor .icon-btn {
   background: #f2f5fb;
   border-radius: 10px;
 }
 #touch-editor header button:first-of-type svg {
   transform: rotate(180deg);
 }
-#touch-editor .next-field {
+#touch-editor header .next-field {
   width: auto;
-  padding-inline: 9px 6px;
+  padding-inline: 12px 8px;
   color: #2548a4;
+  font-weight: 600;
+  background: #e6edff;
   gap: 2px;
 }
-#touch-editor.narrow-screen .next-field span,
-#touch-editor.short-screen .next-field span {
-  display: none;
+#touch-editor:not(.narrow-screen) header .next-field span {
+  display: inline;
+}
+#touch-editor .touch-tools,
+#touch-editor .touch-tools .format-bar {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+#touch-editor .touch-tools {
+  margin-top: 8px;
+}
+#touch-editor .touch-tools .format-bar {
+  margin: 0 auto 0 0;
 }
 #touch-editor :is(input, textarea) {
   display: block;
@@ -117,13 +130,48 @@
 #touch-editor.short-screen footer {
   margin-top: 8px;
 }
+#touch-editor.short-screen .touch-tools {
+  margin-top: 4px;
+}
+#touch-editor.short-screen :is(input, textarea) {
+  padding-block: 9px;
+}
 #touch-editor.short-screen textarea {
-  height: clamp(45px, calc(var(--visible-height) - 175px), 130px);
+  height: clamp(45px, calc(var(--visible-height) - 182px), 130px);
+}
+#touch-editor.short-screen h2 {
+  font-size: 16px;
+}
+/* A landscape keyboard can leave less than 200px above it. */
+#touch-editor.landscape-keyboard form {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 6px;
+}
+#touch-editor.landscape-keyboard :is(input, textarea, #touch-error) {
+  grid-column: 1 / -1;
+}
+#touch-editor.landscape-keyboard #touch-error {
+  grid-row: 2;
+}
+#touch-editor.landscape-keyboard footer {
+  margin-top: 4px;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+#touch-editor.landscape-keyboard footer button {
+  padding-inline: 5px;
+}
+#touch-editor.landscape-keyboard .add svg {
+  display: none;
 }
 #touch-editor.narrow-screen {
   padding-inline: 10px;
 }
 #touch-editor.narrow-screen header {
+  flex-wrap: wrap;
+}
+#touch-editor.narrow-screen .touch-tools {
   flex-wrap: wrap;
 }
 #touch-editor.narrow-screen header div {
@@ -138,6 +186,19 @@
 }
 #touch-editor.narrow-screen p {
   display: none;
+}
+#touch-editor.landscape-keyboard .touch-tools,
+#touch-editor.landscape-keyboard .touch-tools .format-bar {
+  gap: 2px;
+}
+@media (max-width: 339px) {
+  #touch-editor {
+    padding-inline: 12px;
+  }
+  #touch-editor .touch-tools,
+  #touch-editor .touch-tools .format-bar {
+    gap: 2px;
+  }
 }
 
 /* Preserve document actions between the phone and tablet header layouts. */

@@ -1,5 +1,6 @@
 import { LIMITS } from './backup'
 import { resume } from './layout'
+import { t } from './locale'
 import { guidance } from './review'
 import { marks } from './marks'
 import type { Mark } from './model'
@@ -37,10 +38,11 @@ function position(sheet: HTMLDialogElement) {
   const height = viewport?.height ?? innerHeight
   const width = viewport?.width ?? innerWidth
   sheet.style.setProperty('--visible-height', height + 'px')
-  sheet.style.width = Math.min(width, 540) + 'px'
+  sheet.style.width = Math.min(width, height < 240 ? 600 : 540) + 'px'
   sheet.style.left = width / 2 + (viewport?.offsetLeft ?? 0) + 'px'
   sheet.style.top = height + (viewport?.offsetTop ?? 0) + 'px'
   sheet.classList.toggle('short-screen', height < 335)
+  sheet.classList.toggle('landscape-keyboard', height < 240 && width >= 540)
   sheet.classList.toggle('narrow-screen', width < 300)
 }
 
@@ -58,10 +60,12 @@ export function editOnPhone(field: HTMLElement) {
       </div>
       <button type="button" class="icon-btn" aria-label="Save and edit previous field">${icon('next')}</button>
       <button type="button" class="icon-btn next-field" aria-label="Save and edit next field"><span>Next</span>${icon('next')}</button>
-      <button type="button" id="touch-actions" class="icon-btn">${icon('more')}</button>
-      <button type="button" data-writing-help class="icon-btn" aria-label="Writing help">${icon('tip')}</button>
     </header>
     <form>
+      <div class="touch-tools">
+        <button type="button" id="touch-actions" class="icon-btn">${icon('more')}</button>
+        <button type="button" data-writing-help class="icon-btn" aria-label="Writing help">${icon('tip')}</button>
+      </div>
       <p id="touch-guide"></p>
       <div id="touch-error" role="alert"></div>
       <footer>
@@ -76,19 +80,27 @@ export function editOnPhone(field: HTMLElement) {
   const form = $('form', sheet)
   const guide = $('#touch-guide', sheet)
   const error = $('#touch-error', sheet)
+  const tools = $('.touch-tools', sheet)
   const fields = all('.field', resume)
   let control: HTMLInputElement | HTMLTextAreaElement
   let inserting = false
   let initial = ''
   let formatting: () => Mark[], original: Mark[]
 
+  // Tapping a heading still edits it. Moving through personal details should
+  // never drop someone into a heading where they expect to type an answer.
+  function adjacent(direction: -1 | 1) {
+    let index = fields.indexOf(field) + direction
+    while (fields[index]?.matches('.section-name')) index += direction
+    return fields[index]
+  }
+
   function show(target: HTMLElement, newBullet = false) {
     sheet.dataset.field = target.dataset.field!
     field = target
     inserting = newBullet
-    const index = fields.indexOf(target)
-    back.disabled = index <= 0
-    next.disabled = index === fields.length - 1
+    back.disabled = !adjacent(-1)
+    next.disabled = !adjacent(1)
     back.hidden = next.hidden = newBullet
     const record = target.closest('.record')
     const bullet = target.closest<HTMLElement>('.bullet')
@@ -113,11 +125,17 @@ export function editOnPhone(field: HTMLElement) {
     // Several entries can share a field label such as "Dates". Show where
     // the edit belongs even when the keyboard covers the original text.
     const context = $('#touch-context', sheet)
-    const section = target.closest('.part')?.querySelector('.section-name')
+    const group = target.closest<HTMLElement>('.part, .personal')
+    const section = group?.querySelector('.section-name')
     const organization = record?.querySelector('.subtitle')
-    context.textContent = [section, organization]
-      .filter((el) => el && el !== target && !target.matches('.plain .body'))
-      .map((el) => el?.textContent)
+    const steps = group ? all('.field:not(.section-name)', group) : all('[data-field^="letter."]', resume)
+    const index = steps.indexOf(target)
+    context.textContent = [
+      !newBullet && index >= 0 && steps.length > 1 ? `${index + 1}/${steps.length}` : '',
+      !group ? t('Cover letter') : group.matches('.personal') ? t('Personal Details') : '',
+      section !== target && !target.matches('.plain .body') ? section?.textContent : '',
+      organization !== target ? organization?.textContent : '',
+    ]
       .filter(Boolean)
       .join(' · ')
     context.hidden = !context.textContent
@@ -164,6 +182,7 @@ export function editOnPhone(field: HTMLElement) {
     form.prepend(control)
     original = newBullet ? [] : marks(bindings.get(target.dataset.field!)!)
     formatting = phoneFormat(control, original)
+    tools.prepend($('.format-bar', form))
     if (!sheet.open) sheet.showModal()
     control.focus({ preventScroll: true })
     if (document.body.classList.contains('example-mode')) control.select()
@@ -197,8 +216,10 @@ export function editOnPhone(field: HTMLElement) {
   }
 
   back.onclick = next.onclick = (event) => {
+    const target = adjacent(event.currentTarget === back ? -1 : 1)
+    if (!target) return
     save()
-    show(fields[fields.indexOf(field) + (event.currentTarget === back ? -1 : 1)])
+    show(target)
   }
   add.onclick = () => {
     save()
