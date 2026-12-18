@@ -29,7 +29,7 @@ import {
 
 import { includesExample, isEditedExample, LIMITS } from './backup'
 import { getTemplate, library } from './library'
-import { markBlank, prepareTemplate, isColumns, defaultColumn } from './templates'
+import { markBlank, prepareTemplate, isColumns, defaultColumn, templates } from './templates'
 import { guidance, reviewHtml, previewText } from './review'
 import './workspace.css'
 import { initTouch, editOnPhone } from './touch'
@@ -47,7 +47,7 @@ let designing = false,
   exporting = false,
   tip = true
 let toastTimer = 0
-let trial: { design: Resume['design'] } | undefined
+let trial: { design: Resume['design']; originalPages: number } | undefined
 let previewOrigin: EditorPosition
 let lastField = ''
 let lastCaret: Caret | undefined
@@ -288,6 +288,7 @@ function setPreview(on: boolean) {
   if (on) previewOrigin = position()
   preview = on
   document.body.classList.toggle('previewing', on)
+  $('#empty-preview').hidden = !on || !!data.photo || hasDetails()
   setPanel(false)
   resume.classList.toggle('preview', on)
   lockFields(on)
@@ -304,6 +305,16 @@ function chooseTemplate() {
     '<p>Try a design on your own text before applying it.</p>' + gallery(data.design.template),
   )
 }
+// Mouse and keyboard users can browse a larger example before trying a layout.
+function showSample(event: Event) {
+  const card = (event.target as Element).closest('.template-card')
+  if (!card) return
+  const image = $<HTMLImageElement>('.template-sample img', dialog)
+  const src = $<HTMLImageElement>('img', card).src
+  if (image.src !== src) image.src = src
+}
+dialog.addEventListener('pointerover', showSample)
+dialog.addEventListener('focusin', showSample)
 function showReview() {
   // Empty editor prompts can push real content onto a phantom extra page.
   const origin = position()
@@ -351,16 +362,18 @@ async function testPdf() {
     modal('Test PDF text order', result + choice('inspect', 'back', 'Back to checks'))
 }
 
-async function tryDesign(template?: string) {
-  setPreview(true)
-  paginate()
-  const originalPages = pages
+async function tryDesign(template?: string, direction?: string) {
+  // All comparisons share one origin and create at most one undo step.
+  if (!trial) setPreview(true)
+  const originalPages = trial?.originalPages ?? pages
   const design = { ...data.design }
-  trial = { design }
+  trial = { design, originalPages }
   document.body.classList.add('trying')
   const banner = $('#trial')
   banner.hidden = false
-  banner.innerHTML = '<span>Preparing preview…</span>'
+  banner.innerHTML =
+    '<span>Preparing preview…</span><button class="btn" data-action="cancel-design">Cancel</button>'
+  workspace.scrollTo(0, 0)
   $('.bar').inert = true
   $('#notice').inert = true
   const current = trial
@@ -398,8 +411,19 @@ async function tryDesign(template?: string) {
   const breakLabel = nextPage
     ? '<small>Page 2 starts with <b translate="no">' + escape(excerpt(nextPage)) + '</b></small>'
     : ''
-  banner.innerHTML = `<span><b>${label}</b> · ${originalPages} → ${pages} page${pages === 1 ? '' : 's'}${changes}${breakLabel}</span><button class="btn" data-action="cancel-design">Cancel</button><button class="btn primary" data-action="apply-design">Apply</button>`
-  btn('apply-design').focus({ preventScroll: true })
+  const compare = template
+    ? `<div class="compare-design">${tool('previous-template', 'next', 'Previous template')}${tool('next-template', 'next', 'Next template')}</div>`
+    : ''
+  // A new draft has no printable fields. Keep the illustration completely
+  // outside the document, print styles, saved data and undo history.
+  const empty = template && !cover && !data.photo && !hasDetails()
+  if (empty)
+    $('#paper').style.setProperty('--example-sheet', `url("/previews/${getTemplate(template).id}.webp")`)
+  const info = empty
+    ? '<small>Example only. Your resume will stay blank.</small>'
+    : ` · ${originalPages} → ${pages} page${pages === 1 ? '' : 's'}${changes}${breakLabel}`
+  banner.innerHTML = `<span role="status"><b>${label}</b>${info}</span>${compare}<button class="btn" data-action="cancel-design">Cancel</button><button class="btn primary" data-action="apply-design">Apply</button>`
+  btn(direction ?? 'apply-design').focus({ preventScroll: true })
 }
 function excerpt(text: string) {
   const first = text.split('\n')[0]
@@ -409,6 +433,7 @@ function endTrial(apply: boolean) {
   const current = trial
   if (!current) return
   trial = undefined
+  $('#paper').style.removeProperty('--example-sheet')
   document.body.classList.remove('trying')
   $('#trial').hidden = true
   $('#trial').innerHTML = ''
@@ -701,9 +726,10 @@ document.addEventListener('click', (e) => {
       break
     case 'import-start':
     case 'import-file':
-      void import('./importer')
-        .then((module) => module.startImport(files.importResume))
-        .catch(() => toast('Could not load the importer. Please try again.'))
+      loadTool('Import PDF or Word', async () => {
+        const { startImport } = await import('./importer')
+        return () => startImport(files.importResume)
+      })
       break
     case 'close':
       break
@@ -730,6 +756,15 @@ document.addEventListener('click', (e) => {
     case 'try-template':
       void tryDesign(el.dataset.template)
       break
+    case 'previous-template':
+    case 'next-template': {
+      if (!trial) break
+      const id = trial.design.template
+      const index = templates.findIndex((t) => t.id === id)
+      const offset = action === 'next-template' ? 1 : -1
+      void tryDesign(templates[(index + offset + templates.length) % templates.length].id, action)
+      break
+    }
     case 'try-fit':
       void tryDesign()
       break
@@ -1043,6 +1078,10 @@ document.addEventListener('click', (e) => {
       setPreview(!preview)
       if (!preview) restorePosition(previewOrigin)
       break
+    case 'start-writing':
+      setPreview(false)
+      focusField('fullName')
+      break
     case 'word':
     case 'print':
     case 'download':
@@ -1127,9 +1166,12 @@ window.addEventListener('afterprint', () => {
   resume.classList.toggle('preview', preview)
   paginate()
 })
+function hasDetails() {
+  return all('.field:not(.section-name)', resume).some((field) => field.textContent?.trim())
+}
 function requestExport(mode: 'print' | 'download' | 'word') {
   if (cover && !data.letter?.body.trim()) return toast('Write the letter body before exporting.')
-  if (!all('.field:not(.section-name)', resume).some((field) => field.textContent?.trim())) {
+  if (!hasDetails()) {
     toast('Add your details before exporting.')
     return
   }

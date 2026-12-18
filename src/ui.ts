@@ -138,12 +138,18 @@ export const all = (query: string, parent: ParentNode = document) => [
 export const escape = (text: string) =>
   text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 export function gallery(id: string, start = false) {
-  return `<div class="template-grid">${templates
-    .map(
-      (t) =>
-        `<button class="template-card" data-action="${start ? 'select-template' : 'try-template'}" data-template="${t.id}" aria-label="${start ? 'Choose' : 'Preview'} ${t.name}" aria-description="${escape(t.description)}" aria-pressed="${t.id === id}"><img src="/previews/${t.id}.webp" alt=""><b>${t.name}</b><small>${t.description}</small></button>`,
-    )
-    .join('')}</div>`
+  const current = templateId(id)
+  return `<div class="template-browser">
+    <div class="template-sample" aria-hidden="true"><img src="/previews/${current}.webp" alt=""></div>
+    <div class="template-grid">${templates
+      .map(
+        (t) =>
+          `<button class="template-card" data-action="${start ? 'select-template' : 'try-template'}" data-template="${t.id}" aria-label="${start ? 'Choose' : 'Preview'} ${t.name}" aria-description="${escape(t.description)}" aria-pressed="${t.id === current}">
+        <img src="/previews/${t.id}.webp" alt="">
+        <span><b>${t.name}</b><small>${t.description}</small></span>
+        ${icon(t.id === current ? 'check' : 'next')}</button>`,
+      )
+      .join('')}</div></div>`
 }
 export function tool(action: string, graphic: Icon, title: string, attrs = '') {
   return `<button class="icon-btn" type="button" aria-label="${escape(title)}" title="${escape(title)}" data-action="${action}" ${attrs}>${icon(graphic)}</button>`

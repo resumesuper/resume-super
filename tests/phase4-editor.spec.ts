@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test'
 
 test('a retail applicant can type through contact and work details and revisit them safely', async ({
   page,
+  browserName,
 }) => {
   await page.goto('/')
   await page.locator('#example').press('Enter')
@@ -10,9 +11,10 @@ test('a retail applicant can type through contact and work details and revisit t
   const type = (s: string) => page.keyboard.type(s)
   const active = page.locator('.jump[aria-current=location]')
   await expect(active).toHaveText('Personal Details')
-  await key('Shift+Tab')
+  const tab = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab'
+  await key('Shift+' + tab)
   await expect(page.locator('.portrait')).toBeFocused()
-  await key('Tab')
+  await key(tab)
   await type('Sam Rivers')
   await key('Tab')
   await type('Retail assistant')

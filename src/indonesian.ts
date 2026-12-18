@@ -25,6 +25,9 @@ const id: Record<string, string> = {
   'Redo (Ctrl/⌘ Shift Z)': 'Ulangi (Ctrl/⌘ Shift Z)',
   Preview: 'Pratinjau',
   'Back to editor': 'Kembali ke editor',
+  'There’s nothing to preview yet. Empty fields stay out of your PDF.':
+    'Belum ada isi untuk ditampilkan. Kolom kosong tidak muncul di PDF.',
+  'Enter your name': 'Masukkan nama Anda',
   'Download PDF': 'Unduh PDF',
   'Free resume builder': 'Pembuat CV gratis',
   'Resume tools': 'Alat CV',
@@ -155,6 +158,9 @@ const id: Record<string, string> = {
   'A wide work history with a tinted sidebar for quick reference.':
     'Kolom utama yang luas dan kolom samping berwarna untuk informasi singkat.',
   'Choose a template': 'Pilih templat',
+  'Previous template': 'Templat sebelumnya',
+  'Next template': 'Templat berikutnya',
+  'Example only. Your resume will stay blank.': 'Hanya contoh. CV Anda tetap kosong.',
   'Try a design on your own text before applying it.': 'Lihat desain dengan teks Anda sebelum menerapkannya.',
   'Preparing preview…': 'Menyiapkan pratinjau…',
   'Tighter spacing': 'Jarak lebih rapat',
@@ -343,7 +349,6 @@ const id: Record<string, string> = {
   'Undo with Ctrl/⌘ Z. Redo with Ctrl/⌘ Shift Z.': 'Urungkan dengan Ctrl/⌘ Z. Ulangi dengan Ctrl/⌘ Shift Z.',
   'Your draft stays in this browser. Clearing site data removes it. Preview hides empty fields before export.':
     'Draf tersimpan di peramban ini dan ikut terhapus jika Anda menghapus data situs. Kolom kosong disembunyikan di pratinjau.',
-  'Could not load the importer. Please try again.': 'Gagal memuat alat impor. Coba lagi.',
   'Write the letter body before exporting.': 'Tulis isi surat sebelum mengunduhnya.',
   'Add your details before exporting.': 'Lengkapi data diri sebelum mengunduh.',
   'Check for sample details': 'Periksa data contoh',
