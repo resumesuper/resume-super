@@ -2,7 +2,9 @@
 
 ## Current handoff
 
-Phase three starts at `6f8993d` with all three phase two priorities implemented locally. See the [delivery record](docs/product/DELIVERY.md) for automated results, file limits and remaining human checks. The [roadmap](ROADMAP.md) includes a proposed first screen for applicants. The public site remains deferred.
+Phase three began at `6f8993d`. All four improvements and the editor usability pass are implemented locally through `edd1a9d`. See the [delivery record](docs/product/DELIVERY.md) for automated results, file limits and remaining human checks. The [roadmap](ROADMAP.md) includes a proposed first screen for applicants. The public site remains deferred.
+
+Start the next review with a clean draft and a tailored copy. Use [the applicant tasks](docs/product/VALIDATION.md) to check whether a first-time applicant can find the new tools, understand a missed term and inspect a PDF without help. Keep comparisons temporary, writing suggestions optional and old documents readable. Recheck browser Back after leaving an open comparison. The [editor guide](README.md#tailor-and-check-a-resume) gives the steps.
 
 Protect the first application, second copy and browser transfer as the editor evolves. Run the seven-design, two-paper, three-length matrix. Check the resume and letter separately, including Word reflow, formatted links, language switching, import review, previous versions and saved achievements. Treat the original brief below as historical context.
 

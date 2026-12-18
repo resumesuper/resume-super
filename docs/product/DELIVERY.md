@@ -2,7 +2,7 @@
 
 [Roadmap](../../ROADMAP.md) · [M2 acceptance criteria](M2.md) · [Test protocol](VALIDATION.md)
 
-**18 December 2026 · Local development build**
+**19 December 2026 · Local development build**
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. The public site, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
@@ -19,7 +19,25 @@ The near-term goal is for a new applicant to finish a correct PDF and safely reu
 
 These responsibilities describe how work is divided during development sessions. The local app has no background agent service.
 
-## Phase two · Current build
+## Phase three · Current build
+
+The four [phase three improvements](../../ULTRA.md) and editor refinement are available locally. From `6f8993d`, the commits cover scope (`6d73714`), portable design settings (`ee32960`), first use (`3dcd2b5`), templates and export (`9e21ceb`), writing help (`ede3cdc`), review and job comparison (`c572a22`) and regression tests (`edd1a9d`). See [how to use the tools](../../README.md#tailor-and-check-a-resume).
+
+| Area | What changed | Checks and findings |
+|---|---|---|
+| First use | The example has a clearer **Start yours** action, a larger touch target and a preview of the starting design. The chooser explains what goes into a new draft. | Inspected desktop and phone captures. Tested keyboard selection, Escape, 320-pixel screens, both languages and long draft names. A clean start keeps the chosen design and leaves example details behind. |
+| Detailed review | Structure, writing and readability suggestions link to fields and design settings. A separate test generates a temporary PDF and extracts its text locally. | Checked correction targets, hidden content, empty text, multiple pages, print fallback, cancellation and retry. Fixed extracted text covering the return button on short screens. |
+| Job comparison | The browser looks for up to 24 terms from an English or Indonesian posting in the job title and visible entries. It shows where it found each match. | Checked that pasted text stayed out of storage, JSON, logs and requests. A separate Chrome test found that Back could restore an open comparison. The editor now clears it on page exit. Retested a browser cache restore with the resume intact and the posting gone. |
+| Design | Added DM Sans, Lora, six more accent colors, photo shapes, heading styles and optional decorative icons. Existing drafts keep their defaults. | Checked formatting, images, print, downloads, reset, undo, reload, history, stale restores, invalid files and backup transfer. The optional settings use the existing IndexedDB v2 and JSON formats. |
+| Writing guidance | Action verbs, prompts and before-and-after examples cover ten occupation groups in both languages. Guidance considers the selected bullet, including an unsaved phone edit. | Verified that opening help leaves the draft untouched and Cancel discards the phone edit. Fixed a caret race that could scramble typing immediately after closing help. |
+
+**Verification.** At `edd1a9d`, `npm run verify` passed formatting, strict TypeScript, Vite and **146 browser runs** with fictional data in isolated profiles. Headless Chrome 159.0.8154.110 ran 110 cases. Playwright WebKit 27.2 and Firefox 162.0.1 each ran 18. The suite includes applicant paths A–C and the 42 comparisons of PDF and print across seven designs, two paper sizes and three lengths. The Phase 1 fixtures are unchanged. Additional scripted checks compared text page by page on 15 sheets across four long, personalized layouts. Reviewed sample renders and narrow and wide editor captures. See [performance](#performance) for the separate lab run.
+
+**Interpretation.** Job comparison accepts up to 30,000 characters. It can miss synonyms and count words out of context. Readability suggestions are optional. PDF comparison normalizes characters, case and spacing and uses the local reader limits below. Different readers may extract text differently. These tools give no hiring prediction or guarantee about employer software. They never gate downloads. Word keeps editable text and omits decorative section treatments. Older builds can reject the new design fields.
+
+**Still open.** Applicant sessions, physical phones, assistive technology, native Safari, Edge and Microsoft Word, fluent Indonesian review and a staged rollback remain unverified. The [follow-up tasks](VALIDATION.md#follow-up-tasks-for-phase-three) describe the next usability checks.
+
+## Phase two · Earlier build at `6f8993d`
 
 The local editor implements all three priorities in [ULTRA.md](../../ULTRA.md). The starting checkpoint was `e0467c9`. The brief is in `ab2369f`, draft validation and revisions in `89a29ac`, template and PDF work in `b480430`, document tools in `8a89387`, PDF link corrections and notices in `0b381c6`, bilingual tools in `392da7c`, editor integration in `10f8136` and the final workflow tests in `97ab5ea`.
 
@@ -77,23 +95,23 @@ The direct PDF path uses bundled Latin fonts. Other scripts depend on local prin
 
 ## Performance
 
-Tested the production build on an Apple M3 Pro Mac (Mac15,6), macOS 26.6.2, Node 22.17.0 and headless Chrome 159.0.8154.110. Phase two initial JavaScript measured **40,360 gzip bytes** against the 50,000-byte budget, up from 28,926. Vite estimated 40.64 KB. The on-demand PDF generator (506.32 KB gzip) still triggers a large-chunk warning. The reader, PDF worker and Word generator also load only when needed.
+Tested the production build on an Apple M3 Pro Mac (Mac15,6), macOS 26.6.2, Node 22.17.0 and headless Chrome 159.0.8154.110. Phase three initial JavaScript measured **42,666 gzip bytes** against the 50,000-byte budget, up from 40,360 in phase two and 28,926 earlier. Vite estimated 43.00 KB. The on-demand PDF generator (506.65 KB gzip) still triggers a large-chunk warning. The reader, PDF worker, Word generator, advanced review, job comparison and writing examples also load only when needed.
 
 Run `npm run measure` for the [throttled lab sample](../../scripts/measure.mjs). It uses a fresh browser context for each navigation, a 390 × 844 CSS pixel viewport, fourfold CPU slowdown, 100 ms network latency, 4 Mbps down and 1 Mbps up. Readiness includes the example fields, start button, fonts and next frame. PDF times run from invoking the download to a completed local file. Both exports use the same three-page input in each context.
 
-| Lab check | Samples | Earlier median | Phase two median | Phase two slowest or p95 |
-|---|---:|---:|---:|---:|
-| Cold editor readiness | 5 | 476 ms | 497 ms | 504 ms maximum |
-| First PDF including module and fonts | 5 | 1,804 ms | 1,781 ms | 1,799 ms maximum |
-| Repeat PDF | 5 | 337 ms | 320 ms | 326 ms maximum |
-| Synthetic insertion to next frame, throttled | 100 | 19.3 ms | 19 ms | 20.7 ms p95 |
-| Synthetic insertion to next frame, unthrottled desktop suite | 100 | 18.7 ms | 19 ms | 19.8 ms p95 |
+| Lab check | Samples | Earlier median | Phase two median / slowest or p95 | Phase three median | Phase three slowest or p95 |
+|---|---:|---:|---:|---:|---:|
+| Cold editor readiness | 5 | 476 ms | 497 / 504 ms | 522 ms | 533 ms maximum |
+| First PDF including module and fonts | 5 | 1,804 ms | 1,781 / 1,799 ms | 1,804 ms | 1,816 ms maximum |
+| Repeat PDF | 5 | 337 ms | 320 / 326 ms | 337 ms | 345 ms maximum |
+| Synthetic insertion to next frame, throttled | 100 | 19.3 ms | 19 / 20.7 ms | 18.8 ms | 20.1 ms p95 |
+| Synthetic insertion to next frame, unthrottled desktop suite | 100 | 18.7 ms | 19 / 19.8 ms | 19.6 ms | 20.9 ms p95 |
 
 Throttled results fall below the proposed 2.5 s readiness and 50 ms input targets in this setup. The synthetic edits exercise on-page insertion and pagination. Physical phone performance, soft keyboard timing and end-to-end user interaction latency remain unmeasured.
 
 ## Recovery and rollback
 
-Before phase two, an isolated Chrome profile ran the earlier editor, the previous alpha at `7a15ebd`, then the earlier editor again. The alpha opened a master and a copy with photos, hidden text and Letter settings intact and saved an edit. The earlier editor reopened that revision and restored the older collection into another profile with distinct IDs and identical document data. The phase two fields and a staged deployment rollback remain outside this check.
+Before phase two, an isolated Chrome profile ran the earlier editor, the previous alpha at `7a15ebd`, then the earlier editor again. The alpha opened a master and a copy with photos, hidden text and Letter settings intact and saved an edit. The earlier editor reopened that revision and restored the older collection into another profile with distinct IDs and identical document data. This check predates phase two and three fields and does not cover a staged deployment rollback.
 
 1. Keep the original browser origin stable. Preserve a JSON backup before replacing a build or clearing local data. A library backup includes drafts in Trash. Hidden content and photos remain in the file.
 2. For Phase 1, import `resumesuper:draft:v1` once. Commit the upgraded draft and a migration marker together. Verify content through a new connection before removing the original key. If the source is unreadable, retain it for recovery.

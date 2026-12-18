@@ -1,6 +1,6 @@
 # ResumeSuper product roadmap
 
-**18 December 2026 · Development first · Local editor build under validation**
+**19 December 2026 · Development first · Phase three implemented locally**
 
 [Current build and test results](docs/product/DELIVERY.md) · [Open the local editor](http://127.0.0.1:5173/)
 
@@ -25,17 +25,19 @@ Our primary audience is a first-time or occasional applicant who is unsure what 
 5. **Review and download.** A short, optional check links directly to fixes. Preview hides empty content. Download produces selectable text in reading order. Keep an editable backup available separately.
 6. **Apply again.** Duplicate a master, reuse relevant achievements, tailor a few lines and the accompanying letter, then export. Keep the original intact.
 
-## Phase three · Approved for development
+## Phase three · Implemented locally
 
 The immediate goal is to help a first-time applicant start confidently, explain their experience and check the result before downloading. Keep the most common actions visible and the optional tools easy to find. Preserve the familiar editing surface, local storage and free exports. [The phase three brief](ULTRA.md) defines the scope.
 
-| Improvement | Applicant outcome | Evidence to collect |
+| Improvement | Applicant outcome | Engineering evidence |
 |---|---|---|
-| Detailed review | Find specific readability, layout, consistency and parsing concerns and open the right field or setting | Relevant advice on fictional documents, hidden content excluded, correction and recheck |
-| Job comparison | Compare a vacancy to the resume and identify terms worth considering | Local matching in English and Indonesian, honest limitations, no saved listing |
-| Personalization | Choose additional typefaces, colors, portrait shapes, heading styles and icons | Verified design persistence, undo, safe backups and legible PDF and print output |
-| Writing guidance | Improve weak sentences with action verbs and examples from relevant occupations | Contextual advice on desktop and touch without modifying the draft |
-| Editor usability | Recognize the example, choose a clean start and find help without learning technical terms | Inspect first and return visits, keyboard paths, narrow screens, both languages and export |
+| Detailed review | Find a concern, go to the field or setting and read back the actual PDF text | Checked visible content, correction links, multipage text order, cancellation and retry after a font failure |
+| Job comparison | Compare a vacancy privately and see where terms appear | Checked English and Indonesian posts, hidden content, storage, backups, network traffic and browser Back |
+| Personalization | Choose from four fonts, twelve colors, three portrait shapes, heading treatments and optional icons | Exercised undo, reload, saved versions, backup transfer, PDF, print and Word |
+| Writing guidance | Strengthen a bullet with action verbs and examples from ten occupations | Checked both languages, immediate typing after help, unsaved phone edits and Cancel |
+| Editor usability | Recognize the example and choose a clean starting point | Reviewed desktop and narrow layouts, keyboard focus and touch controls. Tested the chooser down to 320 CSS pixels |
+
+The [delivery record](docs/product/DELIVERY.md) covers automated results. The next product decision depends on [observed applicant tasks](docs/product/VALIDATION.md), including whether the new guidance helps people write accurately and finish independently.
 
 ## Phase two · Implemented locally
 
@@ -83,7 +85,7 @@ The next review focuses on first use, keyboard editing, real phone keyboards and
 | Priority | Include | Reason |
 |---|---|---|
 | Required for v1 | Direct editing, accessible section controls, meaningful defaults, safe sample mode, original templates, A4 and US Letter, readable multipage PDF, recovery, portable backups, local copies, mobile editing, launch documentation | Covers the complete application cycle |
-| Implemented for validation | Seven templates, typography and column controls, spacing suggestions, reading order, rich text, writing examples, saved versions, PDF and DOCX import, Word export, Indonesian controls, cover letters and saved achievements | Check ease of use, fidelity and recovery in realistic tasks |
+| Implemented for validation | Seven templates, style and column controls, spacing suggestions, PDF text checks, job comparison, rich text, writing guidance, saved versions, PDF and DOCX import, Word export, Indonesian controls, cover letters and saved achievements | Check ease of use, fidelity and recovery in realistic tasks |
 | Before release | Resolve any data loss, confusing example content, document clipping or blocked mobile and keyboard tasks first | Protect document safety, readability and access |
 | Evaluate after v1 | Offline installation | Requires testing the complete export path and app updates offline |
 | Requires a separate product decision | Public sharing, account sync, hosted AI, job tracking, third-party template execution | Adds personal data, operating cost or maintenance responsibilities |

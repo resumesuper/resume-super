@@ -20,13 +20,22 @@ Open [the editor](http://127.0.0.1:5173/) or [start a new resume](http://127.0.0
 1. Select **Start yours** on the example or **My resumes → New resume**. Change template if desired. Choose a first-job, experienced or default section order. A new personal draft has no example text or photo.
 2. Click a field on the page. Open **Writing help** or **Examples** for a first-job or experienced applicant's resume and letter. On a phone, tap a field for a larger editor. **Done**, **Next** and the back arrow save that field. **Cancel** discards the current field change. Select text for bold, italics and links. On desktop use Ctrl or Command with B, I or K.
 3. Use **Content** to jump between sections, the eye to change visibility and the six-dot handle to move or manage a section. Jobs, projects and degrees each have their own menu. Press Enter in a bullet to split it. Keyboard undo and redo use Ctrl or Command with Z and Shift Z. This short-term history resets on switching drafts or reloading. Saved versions are available separately.
-4. Use **Design** to try Classic, Compact, Graduate, Editorial, Studio, Duo or Rail. Apply a design to keep it, or cancel the preview. In Duo and Rail, move a section between columns from its menu. Change typeface, size, line or letter spacing, color, margins or A4 and US Letter paper. Personal photos are optional.
+4. Use **Design** to try Classic, Compact, Graduate, Editorial, Studio, Duo or Rail. Apply a design to keep it, or cancel the preview. In Duo and Rail, move a section between columns from its menu. Choose from four fonts, twelve accent colors, section heading styles and optional icons. Adjust size, spacing, margins and paper (A4 or US Letter). An optional photo can have a circular, rounded or square frame.
 5. **Review** links to likely mistakes and shows the expected text order. For multiple pages, **Try tighter spacing** shows the changed settings if they reduce the page count. Cancel the preview or undo an applied change in one step.
 6. **Preview** hides empty fields and controls. With the keyboard, Tab past the last editor control to **Review resume**, choose **Preview resume** and press Tab for **Download PDF**. Some scripts need your device’s fonts. If prompted, choose **Print or save as PDF** and check the result in print preview.
 
 You can download the example. If you edit it and recognizable example details remain, the editor asks you to check them before downloading or printing. **Start a clean resume** keeps the edited example separate. Always check the final document, especially when printing directly from a browser menu.
 
 Select **EN** or **ID** at the foot of the sidebar (under **Tools** on a phone) to change the interface and default headings for new sections. Text already in a document stays as written.
+
+## Tailor and check a resume
+
+These tools are optional. You can download at any time.
+
+- **Writing help → Action verbs** offers examples for ten kinds of work, including a first job. Open it from a bullet with F1 or tap **Examples** on a phone. Pick a field of work and compare the two versions of the example. Use your own facts. Opening help leaves your words unchanged.
+- **Review → Compare a job description** accepts up to 30,000 characters in English or Indonesian. Select **Compare** to see up to 24 terms and where they appear in your job title and visible entries. The comparison skips hidden material, contact details and the letter. It can miss synonyms and count unrelated uses of a word. Add a skill only if you can explain how you used it. Closing the comparison or leaving the page clears the posting. It stays out of saved drafts and backups.
+- **Review → Readability and writing** points to issues such as repeated bullets, inconsistent dates and tight spacing. Follow a suggestion to its field or design setting, make the change you want and check again.
+- **Test PDF text order** on that screen creates a temporary PDF and reads it back on your device. Inspect the extracted text, especially for columns. Other readers can interpret a PDF differently. The test uses the import limits below. You can still download larger documents.
 
 ## Bring a file, reuse work and write a letter
 
@@ -44,7 +53,7 @@ The editor stores drafts in this browser’s IndexedDB. Clearing site data or lo
 - Use **Tailor a copy** on your master for each job. Copies get distinct names and their own editing history. Select the name to rename a copy. To bring back a hidden job, open its section menu and select **Show** beside its title.
 - Open the save indicator or **Document options → Version history** to inspect up to ten previous saves and restore one as a new revision. Permanent deletion removes that draft's saved versions. **Clear device** also removes saved achievements.
 - The save indicator and **Document options** offer an editable JSON backup. **Back up all** includes Trash. Backups include each draft's current text, styles, photo, hidden entries and paired letter. Earlier versions and the saved achievement library stay in this browser. Keep backups private and send only the intended PDF or Word file to employers. Files can contain up to 500 drafts and 20 MB of data.
-- **Restore backup** shows a summary before importing separate copies. Existing drafts keep their IDs. When two tabs disagree, save the edits as another copy or back them up before discarding changes. If saving fails, keep the tab open and download a backup.
+- **Restore backup** shows a summary before importing separate copies. Existing drafts keep their IDs. Use the current editor to open backups with the new styles. Older builds may reject those settings. When two tabs disagree, save the edits as another copy or back them up before discarding changes. If saving fails, keep the tab open and download a backup.
 - Phase 1 data at the same origin is migrated automatically. The original key remains until the new record is verified. If verification fails, **Save original Phase 1 file** preserves the old input. A valid original JSON file can also be restored manually. See [migration and rollback notes](docs/product/DELIVERY.md#recovery-and-rollback).
 
 ## Development
@@ -56,7 +65,9 @@ Vite builds static HTML, CSS and TypeScript. No backend is required. The app use
 | [model](src/model.ts), [backup](src/backup.ts) | Document types, examples, history, backup validation and migration |
 | [storage](src/storage.ts), [session](src/session.ts), [library](src/library.ts), [versions](src/versions.ts) | IndexedDB transactions, revision checks, autosaving, recovery, saved achievements and library commands |
 | [app](src/app.ts), [ui](src/ui.ts), [touch](src/touch.ts), [review](src/review.ts), [selection](src/selection.ts) | Editing commands, controls, phone fields, review and caret restoration |
-| [marks](src/marks.ts), [format](src/format.ts), [guidance](src/guidance.ts), [locale](src/locale.ts) | Formatting ranges, selection tools, writing examples and interface language |
+| [marks](src/marks.ts), [format](src/format.ts), [locale](src/locale.ts) | Formatting ranges, selection tools and interface language |
+| [guidance](src/guidance.ts), [coach](src/coach.ts), [writing](src/writing.ts) | Full examples, suggestions for specific occupations and bullet feedback |
+| [inspection](src/inspection.ts), [check-pdf](src/check-pdf.ts), [job-match](src/job-match.ts) | Optional readability checks, PDF text comparison and local job comparison |
 | [templates](src/templates.ts), [layout](src/layout.ts), [pdf](src/pdf.ts), [word](src/word.ts) | Template definitions, measured page breaks, reading order, PDF and editable Word generation |
 | [importer](src/importer.ts), [reader](src/read-file.ts), [mapping](src/map-resume.ts) | Local file handling, review and conversion to a new resume |
 

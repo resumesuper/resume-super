@@ -35,6 +35,15 @@ Run these separately after A–C so the exercise does not teach someone how to c
 3. Ask them to reuse an achievement in a letter for the second role, export just that letter, reload and recover an earlier version. Ask what a backup would carry to another computer.
 4. Repeat in Indonesian with a fluent reviewer. Include an English job title, an existing heading and an applicant name that matches a control label. Switching the interface must preserve all three.
 
+## Follow-up tasks for phase three
+
+After A–C, use a separate copy of Sam’s resume. Keep these observations out of the timed results. Repeat in Indonesian with a fluent reviewer. No applicant sessions have run.
+
+1. Give the applicant the line “Helped with an event.” Ask them to find writing advice, then describe Sam’s contribution. Record whether they use the supplied facts and avoid copying example claims.
+2. Provide the fictional listing “Events assistant. Manage registration, welcome attendees and track expenses in Excel.” Ask what the resume already covers and what they would change. Observe whether the applicant recognizes that running a signup desk could mean registration and that Sam has no stated Excel experience. Ask where the listing goes after closing the comparison.
+3. Ask them to personalize the copy, undo one choice, then return after a reload. Observe whether they can identify the original, find the edited copy and explain which changes they kept.
+4. Provide a draft with a repeated bullet and crowded type. Ask them to check it before sending, correct one concern and show the text a PDF reader found. Record whether they understand that another reader may differ and can still download without resolving every suggestion.
+
 ## Product quality checks
 
 | Area | Proposed release requirement | Evidence |
