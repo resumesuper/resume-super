@@ -1,6 +1,24 @@
 export type Kind =
   'summary' | 'work' | 'school' | 'skills' | 'project' | 'certificate' | 'language' | 'custom' | 'volunteer'
-export type Entry = {
+export type Mark = { start: number; end: number; bold?: true; italic?: true; href?: string }
+export type Formatted = { format?: Record<string, Mark[]> }
+export type Letter = {
+  date: string
+  recipient: string
+  subject: string
+  greeting: string
+  body: string
+  closing: string
+}
+export const emptyLetter = (): Letter => ({
+  date: '',
+  recipient: '',
+  subject: '',
+  greeting: '',
+  body: '',
+  closing: '',
+})
+export type Entry = Formatted & {
   id: string
   hidden?: boolean
   title: string
@@ -9,13 +27,24 @@ export type Entry = {
   dates: string
   lines: string[]
 }
-export type Section = { id: string; kind: Kind; label: string; hidden: boolean; entries: Entry[] }
-export type Resume = {
+export type Section = Formatted & {
+  column?: 'main' | 'side'
+  id: string
+  kind: Kind
+  label: string
+  hidden: boolean
+  entries: Entry[]
+}
+export type Resume = Formatted & {
+  letter?: Letter
   name: string
   profile: { fullName: string; role: string; email: string; phone: string; address: string; website: string }
   photo: string
   sections: Section[]
   design: {
+    font?: 'inter' | 'serif'
+    leading?: number
+    tracking?: number
     template: string
     paper: 'a4' | 'letter'
     color: string

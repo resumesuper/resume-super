@@ -1,4 +1,15 @@
-import { createResume, kinds, type Entry, type Kind, type Resume, type Section } from './model'
+import { safeLink } from './marks'
+import {
+  createResume,
+  emptyLetter,
+  kinds,
+  type Formatted,
+  type Letter,
+  type Entry,
+  type Kind,
+  type Resume,
+  type Section,
+} from './model'
 
 export const MAX_BACKUP_BYTES = 20 * 1024 * 1024
 export const LIMITS = { field: 100_000, line: 500_000, sections: 200, entries: 500, lines: 1000 }
@@ -91,16 +102,69 @@ function photo(value: unknown): string {
   return uri
 }
 
+function range(n: unknown, min: number, max: number) {
+  check(typeof n === 'number' && Number.isFinite(n) && n >= min && n <= max)
+  return n
+}
+function format(raw: unknown, values: Record<string, string>): Formatted {
+  if (raw === undefined) return {}
+  const result: NonNullable<Formatted['format']> = {}
+  for (const [key, spans] of Object.entries(fields(raw, Object.keys(values).join(' ')))) {
+    check(Object.hasOwn(values, key))
+    let last = 0
+    const value = values[key]
+    result[key] = list(spans, value.length).map((raw) => {
+      const span = fields(raw, 'start end bold italic href')
+      const start = integer(span.start, last, value.length)
+      const end = integer(span.end, start + 1, value.length)
+      check(!/[\uDC00-\uDFFF]/.test(value.charAt(start) + value.charAt(end)))
+      last = end
+      check(span.bold === undefined || span.bold === true)
+      check(span.italic === undefined || span.italic === true)
+      check(span.href === undefined || (typeof span.href === 'string' && safeLink(span.href)))
+      check(span.bold || span.italic || span.href)
+      return {
+        start,
+        end,
+        ...(span.bold ? { bold: true as const } : {}),
+        ...(span.italic ? { italic: true as const } : {}),
+        ...(span.href ? { href: span.href } : {}),
+      }
+    })
+  }
+  return { format: result }
+}
+
+function letter(raw: unknown) {
+  const value = emptyLetter()
+  const obj = fields(raw, Object.keys(value).join(' '))
+  for (const key of Object.keys(value) as (keyof Letter)[]) value[key] = text(obj[key], LIMITS.line)
+  return value
+}
+
 // Closed schema. Rebuild the object using known fields only, including inside arrays.
 function resume(value: unknown, legacy: boolean): Resume {
-  const data = fields(value, 'name profile photo sections design')
+  const data = fields(value, 'name profile photo sections design' + (legacy ? '' : ' letter format'))
   const profile = fields(data.profile, 'fullName role email phone address website')
-  const style = fields(data.design, legacy ? 'color size gap margin' : 'color size gap margin template paper')
+  const style = fields(
+    data.design,
+    legacy ? 'color size gap margin' : 'color size gap margin template paper font leading tracking',
+  )
   const color = text(style.color, 7)
   check(/^#[0-9a-f]{6}$/i.test(color))
   const paper = legacy ? 'a4' : style.paper
   check(paper === 'a4' || paper === 'letter')
-  const ids = new Set(['profile', 'fullName', 'role', 'email', 'phone', 'address', 'website'])
+  check(style.font === undefined || style.font === 'inter' || style.font === 'serif')
+  const ids = new Set([
+    'profile',
+    ...Object.keys(emptyLetter()).map((k) => 'letter.' + k),
+    'fullName',
+    'role',
+    'email',
+    'phone',
+    'address',
+    'website',
+  ])
   function unique(raw: unknown) {
     const key = id(raw)
     check(!ids.has(key), 'This backup contains duplicate or reserved field IDs.')
@@ -110,20 +174,26 @@ function resume(value: unknown, legacy: boolean): Resume {
   function entry(raw: unknown): Entry {
     const e = fields(
       raw,
-      legacy ? 'title subtitle location dates lines' : 'id hidden title subtitle location dates lines',
+      legacy ? 'title subtitle location dates lines' : 'id hidden title subtitle location dates lines format',
     )
-    return {
-      id: legacy ? crypto.randomUUID() : unique(e.id),
-      ...(e.hidden === undefined ? {} : { hidden: flag(e.hidden) }),
+    const lines = list(e.lines, LIMITS.lines).map((line) => text(line, LIMITS.line))
+    const details = {
       title: text(e.title),
       subtitle: text(e.subtitle),
       location: text(e.location),
       dates: text(e.dates),
-      lines: list(e.lines, LIMITS.lines).map((line) => text(line, LIMITS.line)),
+    }
+    return {
+      id: legacy ? crypto.randomUUID() : unique(e.id),
+      ...(e.hidden === undefined ? {} : { hidden: flag(e.hidden) }),
+      ...details,
+      lines,
+      ...format(e.format, { ...details, ...Object.fromEntries(lines.entries()) }),
     }
   }
   function section(raw: unknown): Section {
-    const s = fields(raw, 'id kind label hidden entries')
+    const s = fields(raw, 'id kind label hidden entries' + (legacy ? '' : ' column format'))
+    check(s.column === undefined || s.column === 'main' || s.column === 'side')
     check(
       typeof s.kind === 'string' && Object.hasOwn(kinds, s.kind),
       'This file uses an unsupported section type.',
@@ -132,6 +202,8 @@ function resume(value: unknown, legacy: boolean): Resume {
       id: unique(s.id),
       kind: s.kind as Kind,
       label: text(s.label),
+      ...(s.column ? { column: s.column } : {}),
+      ...format(s.format, { label: text(s.label) }),
       hidden: flag(s.hidden),
       entries: list(s.entries, LIMITS.entries, 1).map(entry),
     }
@@ -144,21 +216,31 @@ function resume(value: unknown, legacy: boolean): Resume {
     const field = /^(.+)-\d+-(?:title|subtitle|location|dates|\d+)$/.exec(id)
     check(!field || !sectionIds.has(field[1]), 'This backup contains conflicting field IDs.')
   }
+  const profileText = {
+    fullName: text(profile.fullName),
+    role: text(profile.role),
+    email: text(profile.email),
+    phone: text(profile.phone),
+    address: text(profile.address),
+    website: text(profile.website),
+  }
+  const cover = data.letter === undefined ? undefined : letter(data.letter)
   return {
     name: text(data.name),
-    profile: {
-      fullName: text(profile.fullName),
-      role: text(profile.role),
-      email: text(profile.email),
-      phone: text(profile.phone),
-      address: text(profile.address),
-      website: text(profile.website),
-    },
+    profile: profileText,
+    ...(cover ? { letter: cover } : {}),
+    ...format(data.format, {
+      ...profileText,
+      ...Object.fromEntries(Object.entries(cover ?? {}).map(([k, v]) => ['letter.' + k, v])),
+    }),
     photo: photo(data.photo),
     design: {
       template: legacy ? 'classic' : id(style.template),
       paper,
       color,
+      ...(style.font ? { font: style.font } : {}),
+      ...(style.leading === undefined ? {} : { leading: range(style.leading, 1.2, 1.7) }),
+      ...(style.tracking === undefined ? {} : { tracking: range(style.tracking, -0.02, 0.05) }),
       size: integer(style.size, 13, 18),
       gap: integer(style.gap, 14, 40),
       margin: integer(style.margin, 32, 74),
@@ -225,7 +307,7 @@ export function isEditedExample(data: Resume, original: Resume) {
   // A layout change, rename or visibility toggle leaves the example text intact.
   const content = ({ profile, photo, sections }: Resume) =>
     JSON.stringify([profile, photo, sections], (key, value) =>
-      key === 'id' || key === 'hidden' ? undefined : value,
+      key === 'id' || key === 'hidden' || key === 'column' || key === 'format' ? undefined : value,
     )
   return content(data) !== content(original)
 }

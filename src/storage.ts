@@ -1,10 +1,17 @@
-import { asNewDocument, migrateLegacy, validateDraft, type Draft } from './backup'
+import { asNewDocument, LIMITS, migrateLegacy, validateDraft, type Draft } from './backup'
 
 export { makeDraft, decodeBackup, encodeBackup, MAX_BACKUP_BYTES, type Draft } from './backup'
 
 const legacyKey = 'resumesuper:draft:v1'
 const databaseName = 'resumesuper'
 const activeKey = 'active'
+const achievementRevision = 'achievement-revision'
+export const VERSION_LIMIT = 10
+
+// Use the existing metadata store. Compound keys isolate each draft's
+// revisions and keep history out of both draft reads and portable files.
+const versionRange = (id: string) =>
+  IDBKeyRange.bound(['version', id, 0], ['version', id, Number.MAX_SAFE_INTEGER])
 
 export class ConflictError extends Error {
   constructor(public current?: Draft) {
@@ -91,17 +98,79 @@ function sameRevision(actual: Draft | undefined, expected: Draft) {
     throw new ConflictError(actual)
 }
 
+async function commitRevision(docs: IDBObjectStore, meta: IDBObjectStore, next: Draft, saved?: Draft) {
+  if (saved && !saved.trashed && !next.trashed) {
+    const keys = await request(meta.getAllKeys(versionRange(next.id)))
+    for (const key of keys.slice(0, Math.max(0, keys.length + 1 - VERSION_LIMIT)))
+      await request(meta.delete(key))
+    await request(meta.put(saved, ['version', saved.id, saved.revision]))
+  }
+  next.revision++
+  next.updatedAt = Math.max(Date.now(), (saved?.updatedAt ?? 0) + 1)
+  await request(docs.put(next))
+  return next
+}
+
 export async function saveDraft(draft: Draft): Promise<Draft> {
   // Capture the caller's data before the first await. More keystrokes may
   // arrive while this revision is pending.
   const next = validateDraft(draft)
-  return transaction('readwrite', async (docs) => {
+  return transaction('readwrite', async (docs, meta) => {
     const saved = await current(docs, next.id)
     sameRevision(saved, next)
-    next.revision++
-    next.updatedAt = Math.max(Date.now(), (saved?.updatedAt ?? 0) + 1)
-    await request(docs.put(next))
-    return next
+    return commitRevision(docs, meta, next, saved)
+  })
+}
+
+export function previousVersions({ id, revision }: Draft): Promise<Draft[]> {
+  return transaction('readonly', async (docs, meta) => {
+    const saved = await current(docs, id)
+    if (!saved || saved.trashed || saved.revision !== revision) throw new ConflictError(saved)
+    const versions = await request(meta.getAll(versionRange(id)))
+    return versions
+      .map(validateDraft)
+      .filter((d) => d.id === id && !d.trashed)
+      .reverse()
+  })
+}
+
+export function restoreVersion({ id, revision }: Draft, selected: number): Promise<Draft> {
+  return transaction('readwrite', async (docs, meta) => {
+    const saved = await current(docs, id)
+    if (!saved || saved.trashed || saved.revision !== revision) throw new ConflictError(saved)
+    const earlier = validateDraft(await request(meta.get(['version', id, selected])))
+    if (earlier.id !== id || earlier.revision !== selected || earlier.trashed) throw new ConflictError(saved)
+    // Always advance the live revision, even when returning to older content.
+    return commitRevision(docs, meta, { ...earlier, revision }, saved)
+  })
+}
+
+export type Achievement = { id: string; name: string; text: string; createdAt: number }
+const achievementKey = (id: string) => ['achievement', id]
+
+export function listAchievements(): Promise<Achievement[]> {
+  return transaction('readonly', async (_, meta) => {
+    const range = IDBKeyRange.bound(achievementKey(''), achievementKey('\uffff'))
+    const items: Achievement[] = await request(meta.getAll(range))
+    return items.sort((a, b) => b.createdAt - a.createdAt)
+  })
+}
+
+export function saveAchievement(name: string, text: string): Promise<Achievement> {
+  return transaction('readwrite', async (_, meta) => {
+    if (!name.trim() || name.length > 80 || !text.trim() || text.length > LIMITS.line)
+      throw new Error('Check the name and achievement text.')
+    const item = { id: crypto.randomUUID(), createdAt: Date.now(), name: name.trim(), text }
+    await request(meta.add(item, achievementKey(item.id)))
+    await request(meta.put(crypto.randomUUID(), achievementRevision))
+    return item
+  })
+}
+
+export function deleteAchievement(id: string): Promise<void> {
+  return transaction('readwrite', async (_, meta) => {
+    await request(meta.delete(achievementKey(id)))
+    await request(meta.put(crypto.randomUUID(), achievementRevision))
   })
 }
 
@@ -147,11 +216,12 @@ export function deleteDraft(draft: Draft): Promise<void> {
     const saved = await current(docs, id)
     if (!saved || saved.revision !== revision) throw new ConflictError(saved)
     await request(docs.delete(id))
+    await request(meta.delete(versionRange(id)))
     if ((await request(meta.get(activeKey))) === id) await request(meta.delete(activeKey))
   })
 }
 
-type Snapshot = Pick<Draft, 'id' | 'revision'>[]
+type Snapshot = { drafts: Pick<Draft, 'id' | 'revision'>[]; achievements?: string }
 
 export async function clearAll(expected: Snapshot, legacy: string | null): Promise<void> {
   await transaction('readwrite', async (docs, meta) => {
@@ -159,8 +229,11 @@ export async function clearAll(expected: Snapshot, legacy: string | null): Promi
     // comparison so the confirmation cannot silently cover a changed library.
     const rows = await request(docs.getAll())
     if (
-      rows.length !== expected.length ||
-      rows.some((row, i) => row.id !== expected[i].id || row.revision !== expected[i].revision) ||
+      rows.length !== expected.drafts.length ||
+      rows.some(
+        (row, i) => row.id !== expected.drafts[i].id || row.revision !== expected.drafts[i].revision,
+      ) ||
+      (await request(meta.get(achievementRevision))) !== expected.achievements ||
       localStorage.getItem(legacyKey) !== legacy
     )
       throw new Error('Your library changed in another tab. Reopen My resumes before clearing this device.')
@@ -191,7 +264,10 @@ export function readLibrary(): Promise<Library & { snapshot: Snapshot }> {
     }
     drafts.sort((a, b) => b.updatedAt - a.updatedAt)
     const activeId = drafts.find((d) => d.id === active && !d.trashed)?.id
-    const snapshot = draftRows.map(({ id, revision }) => ({ id, revision }))
+    const snapshot = {
+      drafts: draftRows.map(({ id, revision }) => ({ id, revision })),
+      achievements: await request(meta.get(achievementRevision)),
+    }
     return { drafts, activeId, warning, snapshot }
   })
 }
