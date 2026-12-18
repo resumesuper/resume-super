@@ -1,0 +1,42 @@
+# ResumeSuper development handoff
+
+## Prompt for a new chat
+
+> Take over ResumeSuper as product and engineering lead. Read AGENTS.md and ULTRA.md, then execute the development brief in this repository. Spin up a dedicated UI/UX lead and delegate independent engineering and QA work. Own the decisions, integration, tests and local Git commits. Work through the full brief without stopping at a plan. Keep marketing, SEO, donations and publishing on hold.
+
+## Where to begin
+
+The working alpha is already committed on local `main`. The original application checkpoint is `96d1384`. Start from the current working tree and inspect subsequent commits. The owner wants an easy, fast editor for non-technical users and does not want to coordinate agents.
+
+1. Read [delivery status](docs/product/DELIVERY.md), [roadmap](ROADMAP.md) and [applicant tasks A–C](docs/product/VALIDATION.md). Use [research](docs/product/RESEARCH.md) for design context. Its prototype observations describe an older version.
+2. Check the running editor at [the development origin](http://127.0.0.1:5173/). If needed, run `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort`. For a clean checkout, see [setup and verification](README.md). Existing dependencies and test browsers may already be available.
+3. Walk through the product with synthetic resumes in isolated browser profiles before changing it. Check a fresh visit, a return visit, a phone-sized viewport and keyboard-only operation. Capture the most consequential failures and their causes. Fix any reproducible data loss, privacy issue or broken export first.
+
+The alpha supports on-page editing, mobile field controls, five templates, A4 and US Letter, PDF download and print fallback, review, a local library, backups, Trash and conflict recovery. The starting baseline is 45 Chrome tests plus seven portable workflows in each of WebKit and Firefox. Preserve the coverage and add regression cases. Passing automated tests does not establish applicant usability.
+
+## Team and assignment
+
+Launch the UI/UX lead first. Use available parallel slots for independent work and reuse them as tasks finish. Agree on interfaces before changing shared files.
+
+| Owner | Work |
+|---|---|
+| Product and engineering lead | Own the user journey, shared commands in `src/app.ts`, integration, scope decisions, performance, final verification, documentation and commits. |
+| UI/UX lead | Inspect desktop and phone interactions. Improve hierarchy, labels, touch, focus and accessibility. Own the agreed UI, CSS and touch files. Review the integrated result at the end. |
+| Draft and recovery engineer | Exercise concurrent and interrupted writes, migration, backup and restore, library and example separation. Own storage, session, backup and library files. |
+| PDF and QA engineer | Check rendered output and print across designs and paper sizes. Own layout, templates, PDF and corresponding tests. After integration give an independent reviewer the three applicant tasks. |
+
+## Finish the development work
+
+Work through these outcomes in order of user impact. Verify suspected gaps in the running build. Keep working interactions intact and avoid unrelated rewrites.
+
+1. **First application.** Make the path from example to a clean personal draft obvious. Support template choice, first job and experienced sections, returning drafts and backup restore. Improve guidance for empty fields without inserting invented content. Check the risk of exporting an edited example when someone changes only a role or bullet. Keep intentional example downloads possible. Complete task A using the keyboard and again in mobile emulation.
+2. **Confident editing.** Make add, edit, reorder, hide, recover, undo and redo discoverable on both desktop and touch. Check caret and scroll restoration, dialog focus, keyboard traps, zoom, narrow screens, photo actions and long pasted text. Ensure review links land in the intended field. Confirm page-fit suggestions preserve words, show the layout changes and undo in one step.
+3. **Safe second application.** Run tasks B and C end to end. Exercise two tailored copies of one master, a deletion and recovery, a full collection backup and a restore in an independent profile. Compare hidden content, photos, style, paper size and original text. Test concurrent saves and failed writes, including an emergency backup. Keep deterministic regression tests for failures found.
+4. **Trustworthy output.** Keep the 30-case comparison across five designs, two sizes and three content lengths. Inspect rendered PDF pages for clipped or overlapping text, isolated headings, long links and photo placement. Verify fallback and retry paths. Check reading order against extracted PDF text. Keep empty hints, hidden content and controls out of the output.
+5. **Speed and accessibility.** Check cold and repeat export time separately, initial JS size and input latency on a three-page document. Test keyboard navigation, visible focus, accessible names, recovery announcements and contrast. Use [the quality targets](docs/product/VALIDATION.md). Label the device, browser, measurements and limits.
+
+## Completion and reporting
+
+- Run targeted tests, then `npm run verify`. Check the final state visually on desktop and mobile. Verify that local commits contain only intentional changes. Keep running independent work if a particular test requires unavailable hardware or participants.
+- Update [delivery status](docs/product/DELIVERY.md) with fixes, evidence, remaining risks and unverified gates. Preserve the distinction between implemented features, automated checks and observed human tasks. Physical iPhone and Android, screen readers, real applicant trials and a staged rollback remain unverified at handoff.
+- Report the working local URL, key improvements, test results and commit IDs. State any genuine blockers precisely. Do not publish or contact people. The earlier public-site experiment is parked locally under `tmp/deferred/site/`, outside Git and the build. It is unnecessary for development.

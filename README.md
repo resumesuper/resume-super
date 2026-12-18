@@ -1,12 +1,12 @@
 # ResumeSuper
 
-[Current build and checks](docs/product/DELIVERY.md) · [Product roadmap](ROADMAP.md) · [Research](docs/product/RESEARCH.md) · [Usability protocol](docs/product/VALIDATION.md)
+[Development handoff](ULTRA.md) · [Current build and checks](docs/product/DELIVERY.md) · [Product roadmap](ROADMAP.md) · [Research](docs/product/RESEARCH.md) · [Usability protocol](docs/product/VALIDATION.md)
 
 ResumeSuper is a local-first resume editor under development. Choose a layout, type on the page, and download a PDF with selectable text. There is no account, export fee, page quota or watermark. The public release, license choice and donation setup are pending.
 
 ## Run the editor
 
-Use Node.js 22.13 or newer and npm. The editor needs JavaScript and a secure browser context. Localhost works for development.
+Use Node.js 22.13 or newer and npm. The tested version is pinned in `.nvmrc`. The editor needs JavaScript and a secure browser context. Localhost works for development.
 
 ```sh
 npm ci
@@ -50,14 +50,13 @@ npm run build
 npm run preview
 ```
 
-Stop the preview before starting the automated tests. Playwright starts its own production preview on port 4180.
+For a fresh checkout, install the Playwright browsers once after `npm ci`. The local development server can stay on 5173. Leave port 4180 free for the test preview.
 
 ```sh
-npm test
-npx playwright install webkit firefox
-npm run test:engines
+npx playwright install chromium webkit firefox
+npm run verify
 ```
 
-The main suite uses installed Chromium or the local Chrome channel. If neither is present, use `npx playwright install chromium`. Set `BROWSER_CHANNEL=chrome` to select Chrome. The second suite runs the portable workflows in Firefox and WebKit. If the test engines were installed in the project’s temporary directory, run `PLAYWRIGHT_BROWSERS_PATH="$PWD/tmp/browsers" npm run test:engines`.
+`npm run verify` checks formatting, builds once with strict TypeScript checks, runs the main Playwright suite, then runs the portable workflows in WebKit and Firefox. Run `npm test` or `npm run test:engines` to repeat either suite separately. The main suite uses installed Chromium or the local Chrome channel. Set `BROWSER_CHANNEL=chrome` to select Chrome. The WebKit and Firefox runner honors `PLAYWRIGHT_BROWSERS_PATH` and can use the existing project cache in `tmp/browsers/`.
 
 With the development server on port 5173, `npm run previews` rebuilds the template thumbnails from fictional data in an isolated profile. See [asset notes](ASSETS.md) for the sample portrait and font notices. The [original sample PDF](output/pdf/resume-super-sample.pdf) is the Phase 1 reference.

@@ -5,6 +5,7 @@ import base from './playwright.config'
 // remain in the main suite because page.pdf() uses Chromium's print driver.
 export default defineConfig({
   ...base,
+  outputDir: 'test-results/engines',
   testMatch: 'workflows.spec.ts',
   use: { baseURL: base.use?.baseURL, viewport: base.use?.viewport },
   projects: [
