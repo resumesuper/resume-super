@@ -82,6 +82,14 @@ export function arrangeSections(root: HTMLElement, template: string) {
 // headings, bullets and icons from preview, text order and both PDF routes.
 export function markBlank(field: Element) {
   field.toggleAttribute('data-blank', !field.textContent?.trim())
+  field.querySelector('[data-caret-end]')?.remove()
+  if (field.matches('.body') && field.textContent?.endsWith('\n')) {
+    const end = document.createElement('span')
+    end.contentEditable = 'false'
+    end.dataset.caretEnd = ''
+    end.setAttribute('aria-hidden', 'true')
+    field.append(end)
+  }
 }
 
 // Decorations live on the rendered page only. The document stays portable.

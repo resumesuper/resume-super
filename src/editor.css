@@ -1,0 +1,265 @@
+.add-letter {
+  color: #34476a;
+  padding: 0 10px;
+  margin: 12px 0;
+  width: 100%;
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 500;
+  gap: 10px;
+  border-radius: 8px;
+}
+.add-letter:hover {
+  background: #f3f6fb;
+}
+.add-letter svg:last-child {
+  margin-left: auto;
+  width: 16px;
+}
+#controls > .wide[data-action='letter'] {
+  margin-bottom: 20px;
+}
+.letter-nav {
+  display: none;
+}
+@media screen and (max-width: 960px) {
+  body:not(.previewing) #workspace:has(#resume.letter) .letter-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    max-width: 794px;
+    margin: 0 auto 8px;
+    font-size: 13px;
+  }
+  .letter-nav button {
+    min-height: 44px;
+    gap: 6px;
+    color: #2d4c92;
+    font-size: inherit;
+  }
+}
+.jump small {
+  color: #576787;
+  font-weight: 400;
+  font-size: 11px;
+  margin-left: auto;
+}
+.typeface {
+  display: block;
+  margin-bottom: 22px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.typeface select {
+  font: inherit;
+  width: 100%;
+  color: var(--ink);
+  background: white;
+  padding: 9px;
+  border: 1px solid #abb8cf;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+#resume.letter .paragraph {
+  --lead: calc(var(--gap) * 0.72);
+}
+#resume.letter .letter-date {
+  --lead: var(--gap);
+  color: #495971;
+}
+#resume.letter .letter-subject {
+  font-size: 1.12em;
+  font-weight: 700;
+  color: var(--accent);
+}
+#resume.letter.preview .paragraph:has(.field[data-blank]) {
+  display: none;
+}
+#resume.letter .letter-body {
+  line-height: var(--leading, 1.65);
+}
+#resume:not(.preview) .field a {
+  cursor: text;
+}
+#resume.preview .field a {
+  cursor: pointer;
+}
+.page-breaks {
+  padding: 0;
+  display: grid;
+  gap: 5px;
+  list-style: none;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  font-size: 13px;
+}
+.page-breaks span {
+  color: #34476a;
+}
+#trial small {
+  display: block;
+  font-size: 12px;
+  color: #34476a;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 420px) {
+  #touch-editor .next-field span {
+    display: none;
+  }
+}
+.format-bar {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+.format-bar button {
+  font-size: 16px;
+  color: #34476a;
+  width: 36px;
+  height: 34px;
+  border-radius: 7px;
+}
+.format-bar button[aria-pressed='true'],
+.format-bar button:enabled:hover {
+  background: #e5eaff;
+  color: #173cba;
+}
+.format-bar button:disabled {
+  opacity: 0.45;
+}
+.format-bar em {
+  font-family: Georgia, serif;
+  font-weight: 600;
+}
+#selection-tools {
+  position: fixed;
+  z-index: 8;
+  padding: 4px;
+  background: white;
+  border-radius: 11px;
+  border: 1px solid #d6deef;
+  box-shadow: 0 2px 15px #14254a25;
+}
+#touch-editor .format-bar {
+  margin: 4px 0 0;
+  gap: 6px;
+}
+#touch-editor .format-bar button {
+  background: #eef3fb;
+}
+#touch-editor .format-bar button[aria-pressed='true'] {
+  background: #2548a4;
+  color: white;
+}
+#touch-editor .format-bar button:last-child {
+  margin-left: auto;
+}
+#touch-editor:not(.short-screen) textarea {
+  height: clamp(54px, calc(var(--visible-height) - 300px), 190px);
+}
+#touch-editor.short-screen .format-bar button {
+  min-height: 34px;
+}
+.link-dialog label {
+  font-size: 14px;
+}
+.link-dialog input {
+  display: block;
+  margin-top: 10px;
+  width: 100%;
+  font-size: 16px;
+  padding: 10px;
+  border: 1px solid #8998b0;
+  border-radius: 8px;
+}
+.link-dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.link-dialog [role='alert'] {
+  color: #983033;
+}
+@media print {
+  #selection-tools {
+    display: none !important;
+  }
+}
+.foot [data-action='language'] {
+  border: 1px solid #d9e0ec;
+  border-radius: 8px;
+  min-height: 34px;
+  gap: 5px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.foot [data-action='language'] svg {
+  width: 16px;
+}
+.foot {
+  padding-inline: 16px 12px;
+}
+:lang(id) #touch-editor footer {
+  flex-wrap: wrap;
+}
+:lang(id) #touch-editor footer button {
+  font-size: 13px;
+  padding-inline: 8px;
+}
+:lang(id) .doc-actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 460px) {
+  :lang(id) #touch-editor .next-field span {
+    display: none;
+  }
+  :lang(id) .writing-options button {
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  :lang(id) #touch-editor .btn.add {
+    font-size: 12px;
+    gap: 2px;
+  }
+  :lang(id) #touch-editor .btn.add svg {
+    display: none;
+  }
+}
+/* A trailing newline needs a final line box in Chromium to hold the caret. */
+[data-caret-end] {
+  display: inline-block;
+  width: 0;
+  height: 1em;
+}
+.preview [data-caret-end] {
+  display: none;
+}
+@media (max-height: 330px) {
+  .link-dialog {
+    padding: 10px 14px;
+    max-height: 96dvh;
+  }
+  .link-dialog header {
+    margin-bottom: 6px;
+  }
+  .link-dialog input {
+    margin-top: 4px;
+  }
+  .link-dialog [role='alert'] {
+    margin-block: 5px;
+    font-size: 12px;
+  }
+  .link-dialog footer {
+    gap: 4px;
+  }
+  .link-dialog footer .btn {
+    padding: 0 8px;
+    font-size: 13px;
+    min-height: 36px;
+  }
+}

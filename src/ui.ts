@@ -1,4 +1,4 @@
-import { templates, templateId } from './templates'
+import { templates, templateId, isColumns, defaultColumn } from './templates'
 import {
   createElement,
   FileCheck2,
@@ -55,7 +55,17 @@ import {
   FilePlus2,
   LoaderCircle,
 } from 'lucide'
-import { isText, kinds, type Kind, type Resume, type Section } from './model'
+import { marks, renderMarks, type Binding } from './marks'
+import {
+  isText,
+  kinds,
+  emptyLetter,
+  type Letter,
+  type Formatted,
+  type Kind,
+  type Resume,
+  type Section,
+} from './model'
 
 const icons = {
   library: FolderOpen,
@@ -140,7 +150,21 @@ export function choice(action: string, graphic: Icon, label: string, attrs = '')
   return `<button class="choice" type="button" data-action="${action}" ${attrs}>${icon(graphic)}${escape(label)}${icon('next')}</button>`
 }
 
-export function contents(data: Resume, sample = false) {
+const letterLabels = {
+  date: 'Date',
+  recipient: 'Recipient and company',
+  subject: 'Subject',
+  greeting: 'Greeting',
+  body: 'Letter body',
+  closing: 'Closing and signature',
+}
+const letterKeys = Object.keys(letterLabels) as (keyof Letter)[]
+export function contents(data: Resume, sample = false, cover = false) {
+  if (cover)
+    return `<button class="btn wide" data-action="letter">${icon('back')}Back to resume</button><h2>Cover letter</h2>
+    <p class="fine">Personal details and design are shared with your resume. Download each document separately.</p>
+    ${letterKeys.map((key) => choice('letter-field', 'line', letterLabels[key], 'data-target="letter.' + key + '"')).join('')}`
+
   return `<h2>Resume sections</h2>
     <div class="section-list">
       <div class="nav-row" data-id="profile">
@@ -153,21 +177,30 @@ export function contents(data: Resume, sample = false) {
           const title = s.label || kinds[s.kind]
           return `<div class="nav-row ${s.hidden ? 'muted' : ''}" data-id="${escape(s.id)}">
           ${tool('section-menu', 'grip', 'Move or manage ' + title, 'data-handle')}
-          <button class="jump" data-action="jump">${icon(s.kind)}<span>${escape(title)}</span></button>
+          <button class="jump" data-action="jump">${icon(s.kind)}<span translate="no">${escape(title)}</span>${isColumns(data.design.template) ? '<small>' + ((s.column ?? defaultColumn(s.kind)) === 'side' ? 'Side' : 'Main') + '</small>' : ''}</button>
           ${tool('visibility', s.hidden ? 'hidden' : 'eye', (s.hidden ? 'Show ' : 'Hide ') + title)}
         </div>`
         })
         .join('')}
     </div>
     <button class="add-section" data-action="add-section">${icon('plus')}Add section</button>
+    <button class="add-letter" data-action="letter">${icon('email')}Cover letter${icon('next')}</button>
     <div id="hint"><span>${icon('tip')}</span><p><span id="guide-text" role="status">${sample ? 'Try editing this example, or start yours without the sample text or photo.' : 'Select a field to edit it. Empty fields disappear in Preview and your PDF.'}</span>${sample ? '<button data-action="blank">Start with a blank resume</button>' : ''}</p>${tool('dismiss', 'x', 'Dismiss tip')}</div>`
 }
 
 export const colors = ['#2c58c7', '#192438', '#087767', '#7e45ad', '#b23e5e', '#a55616']
 export function design(data: Resume) {
-  const slider = (key: 'size' | 'gap' | 'margin', label: string, min: number, max: number) =>
-    `<label class="slider">${label}<output>${data.design[key]} px</output>
-      <input type="range" aria-label="${label}" data-setting="${key}" min="${min}" max="${max}" value="${data.design[key]}"></label>`
+  const slider = (
+    key: 'size' | 'gap' | 'margin' | 'leading' | 'tracking',
+    label: string,
+    min: number,
+    max: number,
+    step = 1,
+    unit = ' px',
+    fallback = 0,
+  ) =>
+    `<label class="slider">${label}<output>${data.design[key] === undefined ? 'Auto' : data.design[key] + unit}</output>
+      <input type="range" aria-label="${label}" data-setting="${key}" min="${min}" max="${max}" step="${step}" data-unit="${unit}" value="${data.design[key] ?? fallback}"></label>`
   const current = templates.find((t) => t.id === templateId(data.design.template))!
   return `<h2>Template</h2>
   <button class="active-design" data-action="templates"><img src="/previews/${current.id}.webp" alt=""><span><b>${current.name}</b><small>Change template</small></span>${icon('next')}</button>
@@ -180,12 +213,19 @@ export function design(data: Resume) {
         `<button style="--swatch:${color}" aria-label="${['Blue', 'Ink', 'Teal', 'Purple', 'Rose', 'Brown'][i]}" aria-pressed="${color === data.design.color}" data-action="color" data-color="${color}">${icon('check')}</button>`,
     )
     .join('')}</div>
+  <label class="typeface">Font family<select id="font-family">
+    <option value="">Template default</option>
+    <option value="inter" ${data.design.font === 'inter' ? 'selected' : ''}>Inter</option>
+    <option value="serif" ${data.design.font === 'serif' ? 'selected' : ''}>Source Serif 4</option>
+  </select></label>
   ${slider('size', 'Font size', 13, 18)}${slider('gap', 'Section spacing', 14, 40)}${slider('margin', 'Page margins', 32, 74)}
+  ${slider('leading', 'Line spacing', 1.2, 1.7, 0.05, '×', 1.5)}${slider('tracking', 'Letter spacing', -0.02, 0.05, 0.005, ' em', 0)}
   <button class="btn wide" data-action="photo">${icon('photo')}Profile photo</button>
   <button class="btn text-btn wide" data-action="reset-style">${icon('reset')}Reset design</button>`
 }
 
 // Keep the focused DOM node alive while typing. Only structural edits rebuild the fields.
+export const fields = new Map<string, Binding>()
 export const setters = new Map<string, (value: string) => void>()
 function field(
   id: string,
@@ -193,16 +233,24 @@ function field(
   hint: string,
   set: (v: string) => void,
   cls: string,
+  owner: Formatted,
+  key: string,
   multiline = false,
   accessibleName = hint,
 ) {
-  setters.set(id, set)
-  return `<div class="field ${cls}" data-field="${escape(id)}" data-hint="${escape(hint)}" role="textbox" aria-label="${escape(accessibleName)}" aria-multiline="${multiline}" contenteditable="plaintext-only" spellcheck="false">${escape(value)}</div>`
+  const binding = { owner, key, value }
+  fields.set(id, binding)
+  setters.set(id, (text) => {
+    binding.value = text
+    set(text)
+  })
+  return `<div class="field ${cls}" data-field="${escape(id)}" data-hint="${escape(hint)}" role="textbox" aria-label="${escape(accessibleName)}" aria-multiline="${multiline}" contenteditable="plaintext-only" spellcheck="false">${renderMarks(value, marks(binding), escape)}</div>`
 }
 
 function personal(data: Resume) {
   const p = data.profile
-  const detail = (key: keyof typeof p, label: string) => field(key, p[key], label, (v) => (p[key] = v), key)
+  const detail = (key: keyof typeof p, label: string) =>
+    field(key, p[key], label, (v) => (p[key] = v), key, data, key)
   const photo = data.photo ? `<img alt="Profile" src="${escape(data.photo)}">` : icon('addPhoto')
   const contacts = { email: 'Email', phone: 'Phone', address: 'City, State', website: 'Website' }
   return `<section data-id="profile" class="unit personal">
@@ -219,8 +267,8 @@ function personal(data: Resume) {
 function renderSection(s: Section) {
   const single = isText(s.kind)
   const label = s.label || kinds[s.kind]
-  const heading = field(s.id, s.label, kinds[s.kind], (v) => (s.label = v), 'section-name')
-  return `<section data-id="${escape(s.id)}" class="part">
+  const heading = field(s.id, s.label, kinds[s.kind], (v) => (s.label = v), 'section-name', s, 'label')
+  return `<section data-id="${escape(s.id)}" class="part" ${s.column ? 'data-column="' + s.column + '"' : ''}>
     <div class="unit heading" data-keep>
       ${heading}<div class="rule"></div>
       <div class="inline-tools">
@@ -232,8 +280,18 @@ function renderSection(s: Section) {
       .map((item, i) => {
         const base = s.id + '-' + i + '-'
         const context = kinds[s.kind] + ', entry ' + (i + 1)
-        const detail = (key: keyof Omit<typeof item, 'lines' | 'hidden' | 'id'>, hint: string) =>
-          field(base + key, item[key], hint, (v) => (item[key] = v), key, false, hint + ', ' + context)
+        const detail = (key: keyof Omit<typeof item, 'lines' | 'hidden' | 'id' | 'format'>, hint: string) =>
+          field(
+            base + key,
+            item[key],
+            hint,
+            (v) => (item[key] = v),
+            key,
+            item,
+            key,
+            false,
+            hint + ', ' + context,
+          )
         if (item.hidden)
           return `<div class="record record-hidden unit" data-entry="${i}"><button class="unhide-entry" data-action="hide-entry">${icon('hidden')} Show ${escape(item.title || 'hidden entry')}</button></div>`
         const start = single
@@ -248,7 +306,7 @@ function renderSection(s: Section) {
             (line, j) =>
               `<div class="unit paragraph ${single ? 'plain' : 'bullet'}" data-line="${j}">
           ${single ? '' : '<span class="dot"></span>'}
-          ${field(base + j, line, single ? 'Write your ' + label.toLowerCase() : 'Add a highlight', (v) => (item.lines[j] = v), 'body', true, single ? undefined : 'Add a highlight, bullet ' + (j + 1) + ' in ' + context)}
+          ${field(base + j, line, single ? 'Write your ' + label.toLowerCase() : 'Add a highlight', (v) => (item.lines[j] = v), 'body', item, String(j), true, single ? undefined : 'Add a highlight, bullet ' + (j + 1) + ' in ' + context)}
           ${single ? '' : `<div class="inline-tools">${tool('line-menu', 'more', 'Manage bullet ' + (j + 1) + ' in ' + context)}</div>`}
         </div>`,
           )
@@ -258,8 +316,19 @@ function renderSection(s: Section) {
   </section>`
 }
 
-export function render(data: Resume) {
+export function render(data: Resume, cover = false) {
   setters.clear()
+  fields.clear()
+  if (cover)
+    return (
+      personal(data) +
+      letterKeys
+        .map((key) => {
+          const id = 'letter.' + key
+          return `<div class="unit paragraph letter-${key}" ${key === 'greeting' ? 'data-keep' : ''}>${field(id, data.letter?.[key] ?? '', letterLabels[key], (v) => ((data.letter ??= emptyLetter())[key] = v), 'body', data, id, true)}</div>`
+        })
+        .join('')
+    )
   return (
     personal(data) +
     data.sections

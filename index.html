@@ -30,7 +30,7 @@
       </button>
       <div class="title-area">
         <button id="rename" title="Rename resume" data-action="rename">
-          <span id="doc-title">My Resume</span><i data-icon="pencil"></i>
+          <span id="doc-title" translate="no">My Resume</span><i data-icon="pencil"></i>
         </button>
         <button id="status" aria-live="polite" data-action="storage">
           <i data-icon="saved"></i><span>Opening…</span>
@@ -79,6 +79,9 @@
         <div id="controls"></div>
         <div class="foot">
           <button data-action="help"><i data-icon="help"></i>Help &amp; shortcuts</button>
+          <button type="button" data-action="language" title="Language" aria-label="Language">
+            <i data-icon="language"></i><span>EN</span>
+          </button>
           <button
             data-action="options"
             class="icon-btn"
@@ -116,6 +119,10 @@
             </button>
           </div>
         </div>
+        <div class="letter-nav">
+          <button type="button" data-action="return-resume"><i data-icon="back"></i>Back to resume</button>
+          <strong>Cover letter</strong>
+        </div>
         <div id="trial" hidden></div>
         <div id="bounds">
           <div id="document">
@@ -124,7 +131,7 @@
           </div>
         </div>
         <button class="btn review-end" data-action="review-end">
-          <i data-icon="review"></i>Review resume
+          <i data-icon="review"></i><span>Review resume</span>
         </button>
       </section>
     </main>

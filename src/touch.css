@@ -118,7 +118,7 @@
   margin-top: 8px;
 }
 #touch-editor.short-screen textarea {
-  height: clamp(48px, calc(var(--visible-height) - 136px), 160px);
+  height: clamp(45px, calc(var(--visible-height) - 175px), 130px);
 }
 #touch-editor.narrow-screen {
   padding-inline: 10px;

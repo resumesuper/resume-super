@@ -1,5 +1,7 @@
+import { t } from './locale'
 import { isText, kinds, type Resume } from './model'
-import { $, all, escape, icon, choice } from './ui'
+import { visiblePageText } from './layout'
+import { escape, icon, choice } from './ui'
 
 type Finding = { label: string; field: string; detail: string }
 
@@ -40,7 +42,12 @@ export function findings(data: Resume) {
       if (e.hidden || ![e.title, e.subtitle, e.dates, e.location, ...e.lines].some((value) => value.trim()))
         continue
       const base = s.id + '-' + i + '-'
-      const where = [s.label.trim() || kinds[s.kind], 'Entry ' + (i + 1), e.title.trim(), e.subtitle.trim()]
+      const where = [
+        s.label.trim() || kinds[s.kind],
+        t('Entry') + ' ' + (i + 1),
+        e.title.trim(),
+        e.subtitle.trim(),
+      ]
         .filter(Boolean)
         .map((part) => (part.length > 64 ? part.slice(0, 64) + '…' : part))
         .join(' · ')
@@ -50,15 +57,22 @@ export function findings(data: Resume) {
       if (s.kind === 'school' && !e.subtitle.trim()) add('Name the school', base + 'subtitle', where)
       if (['work', 'volunteer'].includes(s.kind) && !e.subtitle.trim())
         add('Name the organization', base + 'subtitle', where)
-      if (problem) add('Check dates', base + 'dates', where + '. ' + problem)
+      if (problem) add('Check dates', base + 'dates', where + '. ' + t(problem))
       else if (['school', 'work', 'volunteer'].includes(s.kind) && !dates)
         add('Include dates', base + 'dates', where)
     }
   }
   return items
 }
-export function reviewHtml(data: Resume, pages: number) {
-  const list = findings(data)
+export function reviewHtml(data: Resume, starts: string[], cover = false) {
+  const pages = starts.length
+  const list = findings(cover ? { ...data, sections: [] } : data)
+  if (cover && !data.letter?.body.trim())
+    list.push({
+      label: 'Add the letter body',
+      detail: 'Explain why you want this role and give one example.',
+      field: 'letter.body',
+    })
   const summary = list.length
     ? 'Select a suggestion to edit the field. All checks are optional.'
     : 'No missing details found in the fields we checked. Read through the PDF before sending it.'
@@ -66,31 +80,25 @@ export function reviewHtml(data: Resume, pages: number) {
   ${
     pages > 1
       ? `<div class="fit-card"><strong>${pages} pages</strong><p>Multiple pages are free. You can also try tighter spacing without changing your words.</p>
+  <ul class="page-breaks">${starts
+    .slice(1)
+    .map((v, i) => `<li><b>Page ${i + 2} starts with </b><span translate="no">${escape(v)}</span></li>`)
+    .join('')}</ul>
   <button class="btn" data-action="try-fit">Try tighter spacing</button></div>`
       : ''
   }
   ${list.map((x) => `<button class="choice issue" data-action="fix" data-target="${escape(x.field)}">${icon('warning')}<span>${escape(x.label)}<small>${escape(x.detail)}</small></span>${icon('next')}</button>`).join('')}
   ${choice('plain-text', 'content', 'Check text order')}
+  ${choice('word', 'download', 'Download editable Word file')}
+  <p class="fine">Word uses a single column for easy editing. Page breaks and fonts may change.</p>
   <p class="fine">This local check covers contact details, entries and dates. It cannot predict a hiring decision.</p>
-  <button class="btn primary wide" data-action="review-preview">${icon('eye')}Preview resume</button>`
+  <button class="btn primary wide" data-action="review-preview">${icon('eye')}${cover ? 'Preview cover letter' : 'Preview resume'}</button>`
 }
 
 export function previewText() {
-  const root = $('#resume')
-  const wasPreview = root.classList.contains('preview')
-  root.classList.add('preview')
-  const blocks = all('.unit', root)
-    .map((el) =>
-      all('.field', el)
-        .filter((field) => field.getBoundingClientRect().height > 0)
-        .map((field) => field.textContent?.trim())
-        .filter(Boolean)
-        .join('   '),
-    )
-    .filter(Boolean)
-  root.classList.toggle('preview', wasPreview)
+  const blocks = visiblePageText()
   return (
-    '<p>Expected reading order, with layout and icons removed.</p><pre class="reading">' +
+    '<p>Expected reading order, with layout and icons removed.</p><pre class="reading" translate="no">' +
     escape(blocks.join('\n')) +
     '</pre>' +
     choice('review-back', 'back', 'Back to review')
@@ -98,6 +106,15 @@ export function previewText() {
 }
 
 export function guidance(el: HTMLElement) {
+  const letter: Record<string, string> = {
+    'letter.date': 'Use the date you plan to send this letter.',
+    'letter.recipient': 'Include a name, team and company if you know them.',
+    'letter.subject': 'Name the position and include a job reference if available.',
+    'letter.greeting': 'Use a name or try “Dear Hiring Team,”.',
+    'letter.body': 'Explain why you want this role. Share a relevant result and how it could help the team.',
+    'letter.closing': 'Thank the reader and sign with your name.',
+  }
+  if (Object.hasOwn(letter, el.dataset.field!)) return letter[el.dataset.field!]
   const kind = el.closest<HTMLElement>('.part')?.dataset.kind
   if (el.matches('.fullName')) return 'Use the name you want employers to know you by. A photo is optional.'
   if (el.matches('.role')) return 'Use the title of the job you want, such as Receptionist.'

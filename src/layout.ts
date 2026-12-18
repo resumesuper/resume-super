@@ -1,6 +1,6 @@
 import { $, all } from './ui'
 import type { Resume } from './model'
-import { arrangeSections, markBlank, templateId } from './templates'
+import { arrangeSections, templateId } from './templates'
 import { readCaret, restoreCaret } from './selection'
 import { t } from './locale'
 
@@ -61,9 +61,6 @@ function pageCount() {
 workspace.addEventListener('scroll', pageCount, { passive: true })
 new ResizeObserver(resize).observe(workspace)
 document.fonts.addEventListener('loadingdone', queueLayout)
-resume.addEventListener('input', ({ target }) => {
-  if (target instanceof Element && target.matches('.field')) markBlank(target)
-})
 
 export function applyStyle(design: Resume['design']) {
   const paper = design.paper === 'letter' ? 'letter' : 'a4'

@@ -1,16 +1,31 @@
+import './editor.css'
+import { desktopFormat } from './format'
+import { t, savedLanguage, setLanguage } from './locale'
+import { edited, marks, put, renderMarks, spliceLines, splitLine } from './marks'
+import { installGuidance } from './guidance'
 import { createResume, entry, History, isText, kinds, section, type Kind, type Resume } from './model'
-import { $, all, choice, contents, design, escape, gallery, icon, render, setters, tool } from './ui'
-import { applyStyle, changeZoom, pages, paginate, queueLayout, resize, resume, workspace } from './layout'
+import { $, all, choice, contents, design, escape, gallery, icon, render, fields, setters, tool } from './ui'
+import {
+  applyStyle,
+  changeZoom,
+  pages,
+  visiblePageText,
+  paginate,
+  queueLayout,
+  resize,
+  resume,
+  workspace,
+} from './layout'
 
 import { includesExample, isEditedExample, LIMITS } from './backup'
 import { getTemplate, library } from './library'
-import { prepareTemplate } from './templates'
+import { markBlank, prepareTemplate, isColumns, defaultColumn } from './templates'
 import { guidance, reviewHtml, previewText } from './review'
 import './workspace.css'
 import { initTouch, editOnPhone } from './touch'
 import { readCaret, restoreCaret, type Caret } from './selection'
 
-type EditorPosition = { field: string; caret?: Caret; top: number; left: number }
+type EditorPosition = { cover: boolean; field: string; caret?: Caret; top: number; left: number }
 let history = new History<EditorPosition>()
 const dialog = $<HTMLDialogElement>('dialog')
 const panel = $('#controls')
@@ -27,7 +42,8 @@ let previewOrigin: EditorPosition
 let lastField = ''
 let lastCaret: Caret | undefined
 let beforeInput: EditorPosition | undefined
-let loaded = false
+let loaded = false,
+  cover = false
 try {
   tip = !localStorage.getItem('resumesuper:tip')
 } catch {
@@ -39,7 +55,39 @@ for (const i of all('[data-icon]')) i.outerHTML = icon(i.dataset.icon as Paramet
 const files = library({
   modal,
   toast,
+  target() {
+    if (preview) return
+    const control = $<HTMLInputElement | HTMLTextAreaElement>('#touch-editor :is(input,textarea)')
+    if (control)
+      return {
+        field: control,
+        caret: { anchor: control.selectionStart ?? 0, focus: control.selectionEnd ?? 0 },
+      }
+    const field = $('[data-field="' + CSS.escape(lastField) + '"]', resume)
+    if (field?.getClientRects().length)
+      return { field, caret: document.activeElement === field ? readCaret(field) : lastCaret }
+  },
+  insert(field, caret, text) {
+    if (!field.isConnected) return
+    if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
+      const start = caret?.anchor ?? field.value.length,
+        end = caret?.focus ?? start
+      if (field.value.length + text.length - (end - start) > field.maxLength)
+        return toast('Too much text to paste here. Try a shorter selection.')
+      field.setRangeText(text, start, end, 'end')
+      field.dispatchEvent(new Event('input', { bubbles: true }))
+      field.focus()
+      return
+    }
+    setPanel(false)
+    field.focus({ preventScroll: true })
+    const end = field.textContent?.length ?? 0
+    restoreCaret(field, caret ?? { anchor: end, focus: end })
+    insertPlainText(field, field.matches('.body') ? text : text.replace(/[\r\n]/g, ' '), true)
+    field.scrollIntoView({ block: 'nearest' })
+  },
   open(next, focus) {
+    cover = false
     data = next
     lastField = ''
     lastCaret = beforeInput = undefined
@@ -67,17 +115,20 @@ function toast(message: string) {
   toastTimer = window.setTimeout(() => (el.hidden = true), 3300)
 }
 function sidebar() {
-  panel.innerHTML = designing ? design(data) : contents(data, files.session.draft.sample)
+  panel.innerHTML = designing ? design(data) : contents(data, files.session.draft.sample, cover)
   if (!tip) $('#hint')?.remove()
   btn('content').setAttribute('aria-pressed', String(!designing))
   btn('design').setAttribute('aria-pressed', String(designing))
 }
 function draw() {
   $('#doc-title').textContent =
-    files.session.draft.sample && data.name === 'My Resume' ? 'Example' : data.name
+    files.session.draft.sample && data.name === 'My Resume' ? t('Example') : data.name
   sidebar()
-  resume.innerHTML = render(data)
+  resume.classList.toggle('letter', cover)
+  $('span', btn('review-end')).textContent = cover ? 'Review cover letter' : 'Review resume'
+  resume.innerHTML = render(data, cover)
   if (preview) lockFields(true)
+  else resume.setAttribute('aria-label', cover ? 'Editable cover letter' : 'Editable resume')
   prepareTemplate(data)
   applyStyle(data.design)
   paginate()
@@ -140,6 +191,7 @@ matchMedia('(max-width: 960px)').addEventListener('change', (event) => {
 function position(el = document.activeElement as HTMLElement | null): EditorPosition {
   const field = el?.dataset.field
   return {
+    cover,
     field: field ?? lastField,
     caret: field ? readCaret(el!) : lastCaret,
     top: workspace.scrollTop,
@@ -173,6 +225,7 @@ function travel(redo: boolean) {
   if (preview || exporting) return
   const next = history.step(data, position(), redo)
   if (!next) return
+  cover = next.position.cover
   data = next.data
   changed()
   draw()
@@ -187,7 +240,17 @@ function modal(title: string, html: string) {
   else $('header button', dialog).focus({ preventScroll: true })
 }
 function lockFields(on: boolean) {
-  resume.setAttribute('aria-label', on ? 'Resume preview' : 'Editable resume')
+  resume.setAttribute(
+    'aria-label',
+    cover
+      ? on
+        ? 'Cover letter preview'
+        : 'Editable cover letter'
+      : on
+        ? 'Resume preview'
+        : 'Editable resume',
+  )
+  for (const a of all('.field a', resume)) a.tabIndex = on ? 0 : -1
   for (const field of all('.field', resume)) {
     field.contentEditable = on ? 'false' : 'plaintext-only'
     // Expose the actual document text in preview, including to assistive technology.
@@ -269,8 +332,16 @@ async function tryDesign(template?: string) {
     .filter((key) => design[key] !== data.design[key])
     .map((key) => ' · ' + settings[key] + ' ' + data.design[key] + ' → ' + design[key] + ' px')
     .join('')
-  banner.innerHTML = `<span><b>${label}</b> · ${originalPages} → ${pages} page${pages === 1 ? '' : 's'}${changes}</span><button class="btn" data-action="cancel-design">Cancel</button><button class="btn primary" data-action="apply-design">Apply</button>`
+  const nextPage = pages > 1 ? visiblePageText()[1] : ''
+  const breakLabel = nextPage
+    ? '<small>Page 2 starts with <b translate="no">' + escape(excerpt(nextPage)) + '</b></small>'
+    : ''
+  banner.innerHTML = `<span><b>${label}</b> · ${originalPages} → ${pages} page${pages === 1 ? '' : 's'}${changes}${breakLabel}</span><button class="btn" data-action="cancel-design">Cancel</button><button class="btn primary" data-action="apply-design">Apply</button>`
   btn('apply-design').focus({ preventScroll: true })
+}
+function excerpt(text: string) {
+  const first = text.split('\n')[0]
+  return first.length <= 60 ? first : first.slice(0, 59) + '…'
 }
 function endTrial(apply: boolean) {
   const current = trial
@@ -311,7 +382,7 @@ resume.addEventListener('input', (event) => {
   if (!set) return
   // Browsers represent pasted newlines as either text, divs or br elements.
   // Store the visual lines as text so pagination and reload see identical data.
-  if (!(event as InputEvent).isComposing && el.querySelector(':scope > :not([data-split])')) {
+  if (!(event as InputEvent).isComposing && el.querySelector('div,br,p')) {
     for (const spacer of all('[data-split]', el)) spacer.remove()
     const text = el.textContent ? el.innerText.replace(/\r/g, '') : ''
     el.textContent = el.classList.contains('body') ? text : text.replace(/\n/g, ' ')
@@ -324,6 +395,7 @@ resume.addEventListener('input', (event) => {
   const text = el.textContent || ''
   const limit = el.classList.contains('body') ? LIMITS.line : LIMITS.field
   const origin = beforeInput?.field === id ? beforeInput : position(el)
+  const beforeInputCaret = beforeInput?.field === id ? beforeInput.caret : undefined
   beforeInput = undefined
   if (text.length > limit) {
     draw()
@@ -331,9 +403,23 @@ resume.addEventListener('input', (event) => {
     toast('This field is too long. Your previous text is still here.')
     return
   }
-  history.checkpoint(data, origin, id)
+  history.checkpoint(
+    data,
+    origin,
+    event instanceof CustomEvent || (event as InputEvent).inputType === 'insertReplacementText' ? '' : id,
+  )
+  const binding = fields.get(id)!
+  const formatted = marks(binding).length || el.querySelector('a,em,strong')
+  if (event instanceof CustomEvent) put(binding, event.detail)
+  else if (formatted) put(binding, edited(marks(binding), binding.value, text, beforeInputCaret))
   set(text)
+  if ((formatted || event instanceof CustomEvent) && !(event as InputEvent).isComposing) {
+    const caret = readCaret(el)
+    el.innerHTML = renderMarks(text, marks(binding), escape)
+    if (caret) restoreCaret(el, caret)
+  }
   if (!text && !(event as InputEvent).isComposing) el.replaceChildren()
+  markBlank(el)
   if (el.classList.contains('section-name')) sidebar()
   changed()
   queueLayout()
@@ -347,7 +433,7 @@ resume.addEventListener('paste', (e) => {
   insertPlainText(el as HTMLElement, el.classList.contains('body') ? text.trim() : text.replace(/\n/g, ' '))
 })
 
-function insertPlainText(field: HTMLElement, text: string) {
+function insertPlainText(field: HTMLElement, text: string, separate = false) {
   const selection = getSelection()
   if (!selection?.rangeCount) return
   const range = selection.getRangeAt(0)
@@ -363,7 +449,12 @@ function insertPlainText(field: HTMLElement, text: string) {
   range.insertNode(node)
   selection.collapse(node, node.length)
   field.normalize()
-  field.dispatchEvent(new InputEvent('input', { bubbles: true }))
+  field.dispatchEvent(
+    new InputEvent('input', {
+      bubbles: true,
+      inputType: separate ? 'insertReplacementText' : 'insertFromPaste',
+    }),
+  )
 }
 
 function context(el: HTMLElement) {
@@ -379,7 +470,7 @@ function lineBreak(el: HTMLElement, back: boolean) {
   const { id, at, line, record } = context(el)
   const target = id + '-' + at + '-'
   if (back) {
-    update(() => record.lines.splice(line, 1), line ? target + (line - 1) : target + 'title')
+    update(() => spliceLines(record, line, 1), line ? target + (line - 1) : target + 'title')
     getSelection()?.collapseToEnd()
     return
   }
@@ -390,8 +481,8 @@ function lineBreak(el: HTMLElement, back: boolean) {
   start.selectNodeContents(el)
   start.setEnd(range.startContainer, range.startOffset)
   const before = start.toString()
-  const after = record.lines[line].slice(before.length + range.toString().length)
-  update(() => record.lines.splice(line, 1, before, after), target + (line + 1))
+  const end = before.length + range.toString().length
+  update(() => splitLine(record, line, before.length, end), target + (line + 1))
   getSelection()?.collapseToStart()
 }
 resume.addEventListener('beforeinput', (event) => {
@@ -411,13 +502,23 @@ resume.addEventListener('beforeinput', (event) => {
     else el.blur()
   }
 })
+panel.addEventListener('change', (e) => {
+  const select = e.target
+  if (!(select instanceof HTMLSelectElement) || select.id !== 'font-family') return
+  history.checkpoint(data, position())
+  if (select.value === 'inter' || select.value === 'serif') data.design.font = select.value
+  else delete data.design.font
+  changed()
+  applyStyle(data.design)
+  queueLayout()
+})
 panel.addEventListener('input', (e) => {
   const input = e.target as HTMLInputElement
-  const setting = input.dataset.setting as 'margin' | 'gap' | 'size'
+  const setting = input.dataset.setting as 'margin' | 'gap' | 'size' | 'leading' | 'tracking'
   if (!setting) return
   history.checkpoint(data, position(), setting)
   data.design[setting] = input.valueAsNumber
-  $('output', input.parentElement!).textContent = input.value + ' px'
+  $('output', input.parentElement!).textContent = input.value + input.dataset.unit
   applyStyle(data.design)
   changed()
   queueLayout()
@@ -476,7 +577,55 @@ document.addEventListener('click', (e) => {
   if (el.closest('[data-id]')) active = context(el)
   const { id, section: s, index, record, at, line } = active || {}
   switch (action) {
+    case 'language':
+      modal(
+        'Choose language',
+        '<p>This changes the editor and new section headings. Your existing text stays the same.</p>' +
+          ['en', 'id']
+            .map((lang) =>
+              choice(
+                'choose-language',
+                lang === document.documentElement.lang ? 'check' : 'language',
+                lang === 'en' ? 'English' : 'Bahasa Indonesia',
+                `data-language="${lang}" lang="${lang}" translate="no" aria-pressed="${lang === document.documentElement.lang}"`,
+              ),
+            )
+            .join(''),
+      )
+      break
+    case 'choose-language':
+      void setLanguage(el.dataset.language === 'id' ? 'id' : 'en')
+        .then(() => {
+          // Keep the current draft and its undo history in this session.
+          draw()
+          resize()
+          btn('language').focus()
+        })
+        .catch(() => toast('Unable to load the language. Try again.'))
+      break
+    case 'import-file':
+      void import('./importer')
+        .then((module) => module.startImport(files.importResume))
+        .catch(() => toast('Could not load the importer. Please try again.'))
+      break
     case 'close':
+      break
+    case 'return-resume':
+    case 'letter':
+      if (preview) setPreview(false)
+      setPanel(false)
+      cover = !cover
+      lastField = ''
+      lastCaret = undefined
+      designing = false
+      draw()
+      workspace.scrollTo(0, 0)
+      if (btn('open-panel').offsetWidth) btn(cover ? 'return-resume' : 'open-panel').focus()
+      else if (cover) focusField('letter.date')
+      else btn('letter').focus()
+      break
+    case 'letter-field':
+      focusField(el.dataset.target!)
       break
     case 'templates':
       chooseTemplate()
@@ -499,13 +648,12 @@ document.addEventListener('click', (e) => {
     case 'review': {
       // Empty editor prompts can push real content onto a phantom extra page.
       const origin = position()
-      resume.classList.add('preview')
-      paginate()
-      const outputPages = pages
-      resume.classList.remove('preview')
-      paginate()
+      const output = visiblePageText()
       workspace.scrollTo(origin.left, origin.top)
-      modal('Review your resume', reviewHtml(data, outputPages))
+      modal(
+        cover ? 'Review cover letter' : 'Review your resume',
+        reviewHtml(data, output.map(excerpt), cover),
+      )
       break
     }
     case 'review-preview':
@@ -519,9 +667,10 @@ document.addEventListener('click', (e) => {
     case 'plain-text':
       modal('Text order', previewText())
       break
+    case 'confirm-word':
     case 'confirm-download':
     case 'confirm-print':
-      finishExport(action === 'confirm-print' ? 'print' : 'download')
+      finishExport(action === 'confirm-word' ? 'word' : action === 'confirm-print' ? 'print' : 'download')
       break
     case 'retry-download': {
       const photo = $<HTMLImageElement>('.portrait img')
@@ -581,6 +730,7 @@ document.addEventListener('click', (e) => {
     case 'insert': {
       if (data.sections.length >= LIMITS.sections) return toast('This resume has reached its section limit.')
       const item = section(el.dataset.kind as Kind)
+      item.label = t(item.label)
       update(() => data.sections.push(item), item.id)
       break
     }
@@ -591,7 +741,14 @@ document.addEventListener('click', (e) => {
     case 'section-menu':
       modal(
         s.label || kinds[s.kind],
-        (!s.hidden && !isText(s.kind) ? choice('add-entry', 'plus', 'Add entry') : '') +
+        (isColumns(data.design.template)
+          ? choice(
+              'switch-column',
+              'panel',
+              (s.column ?? defaultColumn(s.kind)) === 'side' ? 'Move to main column' : 'Move to side column',
+            )
+          : '') +
+          (!s.hidden && !isText(s.kind) ? choice('add-entry', 'plus', 'Add entry') : '') +
           (index > 0 ? choice('up', 'up', 'Move up') : '') +
           (index < data.sections.length - 1 ? choice('down', 'down', 'Move down') : '') +
           (s.hidden
@@ -611,6 +768,9 @@ document.addEventListener('click', (e) => {
           choice('visibility', s.hidden ? 'eye' : 'hidden', s.hidden ? 'Show section' : 'Hide section') +
           choice('delete-section', 'delete', 'Remove section'),
       )
+      break
+    case 'switch-column':
+      update(() => (s.column = (s.column ?? defaultColumn(s.kind)) === 'side' ? 'main' : 'side'))
       break
     case 'up':
     case 'down':
@@ -677,11 +837,11 @@ document.addEventListener('click', (e) => {
     case 'insert-line': {
       if (record.lines.length >= LIMITS.lines) return toast('This entry has reached its bullet limit.')
       const i = action === 'add-line' ? record.lines.length : line + 1
-      update(() => record.lines.splice(i, 0, ''), id + '-' + at + '-' + i)
+      update(() => spliceLines(record, i, 0, ''), id + '-' + at + '-' + i)
       break
     }
     case 'delete-line':
-      update(() => record.lines.splice(line, 1))
+      update(() => spliceLines(record, line, 1))
       break
     case 'color':
       update(() => (data.design.color = el.dataset.color!))
@@ -715,6 +875,7 @@ document.addEventListener('click', (e) => {
         'Help & shortcuts',
         `<p>Click text to change it. Use the + beside a section heading for a new entry. Press Enter in a bullet to add another.</p>
         <p>Drag the six dots to reorder sections or click them for more options. Use the eye to hide a section without deleting it.</p>
+        <p>Select text to format it. Use Ctrl/⌘ B for bold, I for italics and K for links. Press F1 in a field for writing help.</p>
         <p>Undo with Ctrl/⌘ Z. Redo with Ctrl/⌘ Shift Z.</p>
         <p>Your draft stays in this browser. Clearing site data removes it. Preview hides empty fields before export.</p>` +
           choice('options', 'settings', 'Document options'),
@@ -726,6 +887,11 @@ document.addEventListener('click', (e) => {
         choice('rename', 'pencil', 'Rename resume') +
           choice('new', 'fresh', 'New resume') +
           choice('tailor', 'copy', 'Tailor a copy') +
+          choice('word', 'download', 'Download editable Word file') +
+          choice('import-file', 'upload', 'Import PDF or Word') +
+          choice('letter', 'email', cover ? 'Back to resume' : 'Cover letter') +
+          choice('versions', 'reset', 'Version history') +
+          choice('achievements', 'work', 'Saved achievements') +
           choice('backup', 'download', 'Download editable backup') +
           choice('restore', 'upload', 'Restore from backup') +
           choice('library', 'library', 'My resumes') +
@@ -747,6 +913,7 @@ document.addEventListener('click', (e) => {
       setPreview(!preview)
       if (!preview) restorePosition(previewOrigin)
       break
+    case 'word':
     case 'print':
     case 'download':
       requestExport(action)
@@ -830,7 +997,8 @@ window.addEventListener('afterprint', () => {
   resume.classList.toggle('preview', preview)
   paginate()
 })
-function requestExport(mode: 'print' | 'download') {
+function requestExport(mode: 'print' | 'download' | 'word') {
+  if (cover && !data.letter?.body.trim()) return toast('Write the letter body before exporting.')
   if (!all('.field:not(.section-name)', resume).some((field) => field.textContent?.trim())) {
     toast('Add your details before exporting.')
     return
@@ -838,7 +1006,7 @@ function requestExport(mode: 'print' | 'download') {
   const doc = files.session.draft
   if (doc.sample || doc.needsReview) {
     const original = createResume(true)
-    if ((doc.needsReview || isEditedExample(data, original)) && includesExample(data, original)) {
+    if ((cover || doc.needsReview || isEditedExample(data, original)) && includesExample(data, original)) {
       modal(
         'Check for sample details',
         '<p>This resume still contains example details. Check the photo, contact information and work history before sharing. You can also start a separate blank resume and keep these edits.</p>' +
@@ -851,11 +1019,11 @@ function requestExport(mode: 'print' | 'download') {
   }
   finishExport(mode)
 }
-function finishExport(mode: 'print' | 'download') {
+function finishExport(mode: 'print' | 'download' | 'word') {
   if (mode === 'print') {
     setPanel(false)
     window.print()
-  } else void download()
+  } else void download(mode === 'word')
 }
 function exportMessage(error: unknown) {
   switch (error instanceof Error && error.message) {
@@ -871,7 +1039,7 @@ function exportMessage(error: unknown) {
       return 'The exporter could not load everything it needs. Your draft is still here. Retry or use your browser’s print preview.'
   }
 }
-async function download() {
+async function download(word = false) {
   exporting = true
   const button = btn('download')
   const restoreFocus = document.activeElement === button
@@ -882,8 +1050,8 @@ async function download() {
   resume.classList.add('preview')
   $('main').inert = true
   try {
-    const [{ exportPdf }] = await Promise.all([
-      import('./pdf'),
+    const [module] = await Promise.all([
+      word ? import('./word') : import('./pdf'),
       document.fonts.ready,
       $<HTMLImageElement>('.portrait img')
         ?.decode()
@@ -892,9 +1060,18 @@ async function download() {
         }),
     ])
     paginate()
-    await exportPdf(data.name)
-    toast('Your PDF is ready.')
+    const name = data.name + (cover ? ' – ' + t('Cover letter') : '')
+    if ('exportWord' in module) await module.exportWord(name, data.design)
+    else await module.exportPdf(name)
+    toast(word ? 'Your editable Word file is ready.' : 'Your PDF is ready.')
   } catch (error) {
+    if (word) {
+      recovery =
+        '<p>Could not create the Word file. Your draft is safe. Try again or choose PDF.</p>' +
+        choice('word', 'reset', 'Try again') +
+        choice('download', 'download', 'Download PDF')
+      return
+    }
     const retryable = !(
       error instanceof Error &&
       ['Browser font fallback required', 'Content outside the page'].includes(error.message)
@@ -914,16 +1091,27 @@ async function download() {
     button.removeAttribute('aria-busy')
     button.innerHTML = icon('download') + '<span>Download PDF</span>'
     if (restoreFocus || recovery) button.focus({ preventScroll: true })
+    if (recovery) modal(word ? 'Word export' : 'Use browser PDF export', recovery)
   }
-  if (recovery) modal('Use browser PDF export', recovery)
 }
 resize()
-initTouch((el, value) => {
-  const { record, line } = context(el)
-  update(() => record.lines.splice(line + 1, 0, value))
+installGuidance(() => data)
+desktopFormat((field, caret, runs) => {
+  if (preview || exporting || files.busy || trial) return
+  const origin = { ...position(field), caret }
+  const binding = fields.get(origin.field)!
+  update(() => put(binding, runs), undefined, origin)
+  restorePosition(origin)
 })
-void files
-  .start()
+initTouch((el, value, runs) => {
+  const { record, line } = context(el)
+  update(() => {
+    spliceLines(record, line + 1, 0, value)
+    if (runs.length) (record.format ??= {})[line + 1] = runs
+  })
+})
+void savedLanguage()
+  .then(() => files.start())
   .then(() => {
     loaded = true
     document.fonts.ready.then(queueLayout)

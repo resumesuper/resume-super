@@ -1,11 +1,14 @@
 import { LIMITS } from './backup'
 import { resume } from './layout'
 import { guidance } from './review'
-import { $, all, icon } from './ui'
+import { marks } from './marks'
+import type { Mark } from './model'
+import { phoneFormat } from './format'
+import { $, all, icon, fields as bindings } from './ui'
 import './touch.css'
 
 const phone = matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 1024px)')
-type AddBullet = (field: HTMLElement, value: string) => void
+type AddBullet = (field: HTMLElement, value: string, runs: Mark[]) => void
 let addBullet: AddBullet
 
 export function initTouch(insert: AddBullet) {
@@ -56,6 +59,7 @@ export function editOnPhone(field: HTMLElement) {
       <button type="button" class="icon-btn" aria-label="Save and edit previous field">${icon('next')}</button>
       <button type="button" class="icon-btn next-field" aria-label="Save and edit next field"><span>Next</span>${icon('next')}</button>
       <button type="button" id="touch-actions" class="icon-btn">${icon('more')}</button>
+      <button type="button" data-writing-help class="icon-btn" aria-label="Writing help">${icon('tip')}</button>
     </header>
     <form>
       <p id="touch-guide"></p>
@@ -66,7 +70,9 @@ export function editOnPhone(field: HTMLElement) {
         <button type="submit" class="btn primary">Done</button>
       </footer>
     </form>`
-  const [back, next, actions, cancel, add, done] = sheet.querySelectorAll('button')
+  const [back, next, actions, cancel, add, done] = sheet.querySelectorAll<HTMLButtonElement>(
+    'button:not([data-writing-help])',
+  )
   const form = $('form', sheet)
   const guide = $('#touch-guide', sheet)
   const error = $('#touch-error', sheet)
@@ -74,8 +80,10 @@ export function editOnPhone(field: HTMLElement) {
   let control: HTMLInputElement | HTMLTextAreaElement
   let inserting = false
   let initial = ''
+  let formatting: () => Mark[], original: Mark[]
 
   function show(target: HTMLElement, newBullet = false) {
+    sheet.dataset.field = target.dataset.field!
     field = target
     inserting = newBullet
     const index = fields.indexOf(target)
@@ -115,6 +123,7 @@ export function editOnPhone(field: HTMLElement) {
     context.hidden = !context.textContent
     const label = bullet ? 'Bullet ' + (Number(bullet.dataset.line) + 1) : target.dataset.hint!
     $('#touch-title', sheet).textContent = newBullet ? 'New bullet' : label
+    $('.format-bar', form)?.remove()
     control?.remove()
     const value = newBullet ? '' : target.textContent || ''
     // Existing backups can include line breaks in a short field. A native
@@ -153,21 +162,24 @@ export function editOnPhone(field: HTMLElement) {
     }
     checkText()
     form.prepend(control)
+    original = newBullet ? [] : marks(bindings.get(target.dataset.field!)!)
+    formatting = phoneFormat(control, original)
     if (!sheet.open) sheet.showModal()
     control.focus({ preventScroll: true })
     if (document.body.classList.contains('example-mode')) control.select()
   }
 
   function save() {
-    if (!inserting && control.value === initial) return
+    const runs = formatting()
+    if (!inserting && control.value === initial && runs === original) return
     const text = control.value.trim() ? control.value : ''
     if (inserting) {
       const index = fields.indexOf(field)
-      addBullet(field, text)
+      addBullet(field, text, runs)
       field = all('.field', resume)[index + 1]
-    } else if (field.textContent !== text) {
+    } else if (field.textContent !== text || runs !== original) {
       field.textContent = text
-      field.dispatchEvent(new InputEvent('input', { bubbles: true }))
+      field.dispatchEvent(new CustomEvent('input', { bubbles: true, detail: text ? runs : [] }))
     }
   }
 
