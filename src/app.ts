@@ -2,7 +2,7 @@ import { createResume, entry, History, isText, kinds, section, type Kind, type R
 import { $, all, choice, contents, design, escape, gallery, icon, render, setters, tool } from './ui'
 import { applyStyle, changeZoom, pages, paginate, queueLayout, resize, resume, workspace } from './layout'
 
-import { includesExample, LIMITS } from './backup'
+import { includesExample, isEditedExample, LIMITS } from './backup'
 import { getTemplate, library } from './library'
 import { prepareTemplate } from './templates'
 import { guidance, reviewHtml, previewText } from './review'
@@ -428,11 +428,10 @@ document.addEventListener('click', (e) => {
       break
     case 'confirm-download':
     case 'confirm-print':
-      if (files.session.draft.needsReview) {
-        files.session.draft.needsReview = false
-        changed()
-      }
       finishExport(action === 'confirm-print' ? 'print' : 'download')
+      break
+    case 'retry-download':
+      void download()
       break
     case 'rename':
       modal(
@@ -717,17 +716,19 @@ window.addEventListener('afterprint', () => {
   paginate()
 })
 function requestExport(mode: 'print' | 'download') {
+  if (!all('.field:not(.section-name)', resume).some((field) => field.textContent?.trim())) {
+    toast('Add your details before exporting.')
+    return
+  }
   const doc = files.session.draft
   if (doc.sample || doc.needsReview) {
     const original = createResume(true)
-    const changedIdentity = (['fullName', 'email', 'phone'] as const).some(
-      (key) => data.profile[key] !== original.profile[key],
-    )
-    if ((doc.needsReview || changedIdentity) && includesExample(data, original)) {
+    if ((doc.needsReview || isEditedExample(data, original)) && includesExample(data, original)) {
       modal(
         'Check for sample details',
-        '<p>Some details still match the example. Check the name, photo, contact details and job history before sharing it.</p>' +
+        '<p>This resume still contains example details. Check the photo, contact information and work history before sharing. You can also start a separate blank resume and keep these edits.</p>' +
           choice('close', 'pencil', 'Return to editing') +
+          choice('new', 'fresh', 'Start a clean resume') +
           choice('confirm-' + mode, 'check', mode === 'print' ? 'Continue to print' : 'Continue to download'),
       )
       return
@@ -756,13 +757,11 @@ function exportMessage(error: unknown) {
   }
 }
 async function download() {
-  if (!all('.field:not(.section-name)', resume).some((field) => field.textContent?.trim())) {
-    toast('Add your details before downloading.')
-    return
-  }
   exporting = true
   const button = btn('download')
+  const restoreFocus = document.activeElement === button
   button.disabled = true
+  button.setAttribute('aria-busy', 'true')
   button.innerHTML = icon('spinner') + '<span>Exporting…</span>'
   resume.classList.add('preview')
   $('main').inert = true
@@ -780,11 +779,17 @@ async function download() {
     await exportPdf(data.name)
     toast('Your PDF is ready.')
   } catch (error) {
-    if (!(error instanceof Error && error.message === 'Browser font fallback required'))
-      console.warn('PDF export unavailable', error)
+    const retryable = !(
+      error instanceof Error &&
+      ['Browser font fallback required', 'Content outside the page'].includes(error.message)
+    )
     modal(
       'Use browser PDF export',
-      '<p>' + exportMessage(error) + '</p>' + choice('confirm-print', 'print', 'Print or save as PDF'),
+      '<p>' +
+        exportMessage(error) +
+        '</p>' +
+        (retryable ? choice('retry-download', 'reset', 'Retry download') : '') +
+        choice('confirm-print', 'print', 'Print or save as PDF'),
     )
   } finally {
     resume.classList.toggle('preview', preview)
@@ -792,7 +797,9 @@ async function download() {
     paginate()
     exporting = false
     button.disabled = false
+    button.removeAttribute('aria-busy')
     button.innerHTML = icon('download') + '<span>Download PDF</span>'
+    if (restoreFocus && !dialog.open) button.focus({ preventScroll: true })
   }
 }
 resize()

@@ -251,6 +251,42 @@ test('changing an example identity prompts for review before app print and direc
   await expect(page.locator('.email')).toHaveText('applicant@example.org')
 })
 
+test('role and bullet edits alone flag remaining example details, including after reopening', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.locator('.role').fill('Customer service assistant')
+  await click(page, 'download')
+  await expect(page.getByText('Check for sample details')).toBeVisible()
+  await click(page, 'close')
+  await click(page, 'undo')
+  await expect(page.locator('.role')).toHaveText('Senior Product Designer')
+  const line = page.locator('.bullet .body').first()
+  await line.fill('Managed the signup desk.')
+  await expect(page.locator('#status')).toHaveText('Saved locally')
+  await page.reload()
+  await expect(line).toHaveText('Managed the signup desk.')
+  await click(page, 'options')
+  await click(page, 'print')
+  await expect(page.locator('[data-action=confirm-print]')).toBeVisible()
+  await click(page, 'close')
+  await click(page, 'download')
+  await page.getByRole('button', { name: 'Start a clean resume' }).click()
+  await click(page, 'start-work')
+  await expect(page.locator('.fullName')).toBeEmpty()
+  await expect(page.locator('.portrait img')).toHaveCount(0)
+  await expect(page.locator('.section-name').first()).toHaveText('Work Experience')
+  await click(page, 'library')
+  await page.locator('.doc-main').filter({ hasText: 'Example' }).click()
+  await expect(line).toHaveText('Managed the signup desk.')
+  await click(page, 'download')
+  const pdf = await getDocument({ data: new Uint8Array(await saveFile(page, 'confirm-download')) }).promise
+  const content = await (await pdf.getPage(1)).getTextContent()
+  expect(content.items.map((item) => ('str' in item ? item.str : '')).join('')).toContain(
+    'Managed the signup desk.',
+  )
+})
+
 test('start with a template and review only the text that will appear in the PDF', async ({ page }) => {
   await page.goto('/?start=blank')
   await click(page, 'browse-start')

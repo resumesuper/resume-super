@@ -213,6 +213,15 @@ function signature(data: Resume) {
   return JSON.stringify(data, (key, value) => (key === 'id' ? undefined : value))
 }
 
+export function isEditedExample(data: Resume, original: Resume) {
+  // A layout change, rename or visibility toggle leaves the example text intact.
+  const content = ({ profile, photo, sections }: Resume) =>
+    JSON.stringify([profile, photo, sections], (key, value) =>
+      key === 'id' || key === 'hidden' ? undefined : value,
+    )
+  return content(data) !== content(original)
+}
+
 export function includesExample(data: Resume, sample = createResume(true)) {
   if (data.photo === '/sample.jpg') return true
   const profile = Object.values(sample.profile)
