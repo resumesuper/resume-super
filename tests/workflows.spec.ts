@@ -320,3 +320,117 @@ test('start with a template and review only the text that will appear in the PDF
   expect(text).not.toContain('Olivia')
   expect(text).not.toContain('PROJECTS')
 })
+
+test('two tailored applications and their master survive Trash and a full move to a fresh browser', async ({
+  page,
+  browser,
+}) => {
+  const master = 'Customer service'
+  const roles = ['Events assistant', 'Guest services']
+  const activity = 'Organized a campus event for 80 attendees and managed the signup desk.'
+  const row = (tab: Page, name: string) =>
+    tab.locator('.doc-row').filter({ has: tab.getByText(name, { exact: true }) })
+  async function rename(name: string) {
+    await click(page, 'rename')
+    await page.locator('#rename-input').fill(name)
+    await page.getByText('Save name').click()
+  }
+  async function collection(tab: Page) {
+    await click(tab, 'library')
+    await click(tab, 'all-backups')
+    const buffer = await saveFile(tab, 'save-json')
+    const docs: Draft[] = JSON.parse(buffer.toString()).documents
+    expect(docs).toHaveLength(3)
+    return { buffer, docs, byName: Object.fromEntries(docs.map((d) => [d.data.name, d.data])) }
+  }
+  await page.goto('/')
+  await page.locator('#example').click()
+  await click(page, 'start-first')
+  await page.locator('.fullName').fill('Sam Rivera')
+  await page.locator('.role').fill(master)
+  await page.locator('.email').fill('sam@example.com')
+  await page.locator('[data-kind=school] .title').fill('Business diploma')
+  await page.locator('[data-kind=school] .subtitle').fill('Central College')
+  await page.locator('[data-kind=school] .dates').fill('2025')
+  await page.locator('[data-kind=project] .title').fill('Campus event')
+  await page.locator('[data-kind=project] .body').fill(activity)
+  await page.locator('[data-kind=skills] .body').fill('English and Spanish')
+  await page.locator('[data-kind=volunteer] .title').fill('Private planning note')
+  await page.getByRole('button', { name: 'Hide Volunteer Experience' }).click()
+  await rename(master)
+  await page.locator('.portrait').click()
+  const file = page.waitForEvent('filechooser')
+  await click(page, 'upload')
+  await (await file).setFiles('public/sample.jpg')
+  await expect(page.locator('.portrait img')).toHaveAttribute('src', /^data:image\/jpeg/)
+  const original = (await backup(page)).doc
+  for (const [i, role] of roles.entries()) {
+    await click(page, 'library')
+    await row(page, master).locator('[data-action=copy]').click()
+    await expect(page.locator('#doc-title')).toHaveText(master + ' – Copy')
+    await expect(page.locator('[data-action=undo]')).toBeDisabled()
+    await rename(role)
+    await page.locator('.role').fill(role)
+    await page
+      .locator('[data-kind=project] .body')
+      .fill(
+        i
+          ? 'Managed guest signups for 80 attendees.'
+          : 'Coordinated a campus event for 80 attendees, including registration.',
+      )
+    await click(page, 'design')
+    await click(page, 'templates')
+    await page.locator('button[data-template=' + (i ? 'studio' : 'graduate') + ']').click()
+    await click(page, 'apply-design')
+    await page.locator('button[data-paper=letter]').click()
+    await page
+      .locator('[data-action=color]')
+      .nth(i + 1)
+      .click()
+  }
+  const before = await collection(page)
+  expect(before.byName[master]).toEqual(original.data)
+  expect(before.byName[roles[0]].design).toMatchObject({ template: 'graduate', paper: 'letter' })
+  expect(before.byName[roles[1]].design).toMatchObject({ template: 'studio', paper: 'letter' })
+  for (const doc of before.docs) {
+    expect(doc.data.photo === original.data.photo).toBe(true)
+    expect(doc.data.sections.at(-1)).toMatchObject({
+      hidden: true,
+      entries: [{ title: 'Private planning note' }],
+    })
+  }
+  await click(page, 'library')
+  await row(page, roles[0]).locator('[data-action=trash]').click()
+  await expect(page.locator('.doc-row')).toHaveCount(2)
+  await click(page, 'trashed')
+  await row(page, roles[0]).locator('.doc-main').click()
+  await expect(page.locator('.doc-row')).toHaveCount(3)
+  await row(page, master).locator('.doc-main').click()
+  await expect(page.locator('.role')).toHaveText(master)
+  await expect(page.locator('[data-kind=project] .body')).toHaveText(activity)
+  const recovered = await collection(page)
+  expect(recovered.byName).toEqual(before.byName)
+  await page.close()
+  const other = await browser.newPage()
+  try {
+    await other.goto('/?restore')
+    await chooseFile(other, recovered.buffer)
+    await expect(other.locator('.backup-list li')).toHaveCount(3)
+    await click(other, 'confirm-restore')
+    const restored = await collection(other)
+    expect(restored.byName).toEqual(before.byName)
+    expect(new Set([...before.docs, ...restored.docs].map((d) => d.id)).size).toBe(6)
+    await click(other, 'library')
+    await row(other, roles[0]).locator('.doc-main').click()
+    const line = other.locator('[data-kind=project] .body')
+    await line.fill('Organized registration for 80 attendees.')
+    await expect(other.locator('#status')).toHaveText('Saved locally')
+    await other.reload()
+    await expect(line).toHaveText('Organized registration for 80 attendees.')
+    const updated = await collection(other)
+    expect(updated.byName[master]).toEqual(original.data)
+    expect(updated.byName[roles[1]]).toEqual(before.byName[roles[1]])
+  } finally {
+    await other.close()
+  }
+})
