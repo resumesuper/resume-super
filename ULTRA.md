@@ -2,11 +2,23 @@
 
 ## Current handoff
 
-Phase three began at `6f8993d`. All four improvements and the editor usability pass are implemented locally through `edd1a9d`. See the [delivery record](docs/product/DELIVERY.md) for automated results, file limits and remaining human checks. The [roadmap](ROADMAP.md) includes a proposed first screen for applicants. The public site remains deferred.
+Phase four starts at `bfa8e0f`. Phase three added review, job comparison, writing help and design settings. See the [delivery record](docs/product/DELIVERY.md) for automated results, file limits and remaining human checks. The [roadmap](ROADMAP.md) includes a proposed public first screen. The public site remains deferred.
 
 Start the next review with a clean draft and a tailored copy. Use [the applicant tasks](docs/product/VALIDATION.md) to check whether a first-time applicant can find the new tools, understand a missed term and inspect a PDF without help. Keep comparisons temporary, writing suggestions optional and old documents readable. Recheck browser Back after leaving an open comparison. The [editor guide](README.md#tailor-and-check-a-resume) gives the steps.
 
 Protect the first application, second copy and browser transfer as the editor evolves. Run the seven-design, two-paper, three-length matrix. Check the resume and letter separately, including Word reflow, formatted links, language switching, import review, previous versions and saved achievements. Treat the original brief below as historical context.
+
+## Phase four development brief
+
+Make the existing editor easier to understand and trust. Run five independent walkthroughs with fictional data in isolated profiles. Capture what goes wrong, fix the highest impact problems and repeat the affected steps on the integrated build. Keep the seven designs, language choice, shortcuts, free exports and local recovery intact. Leave marketing, the website, SEO, donations, licensing, deployment and outreach on hold.
+
+1. **First use.** As a graduate with no paid experience, recognize the example, choose a suitable starting order, enter real fields and finish without sample text or a photo. Make the invitation to start obvious on the first screen.
+2. **Editor refinement.** As a retail worker, edit contact and job details, find a section, correct a mistake and review the result. Reduce unnecessary steps, distracting controls and ambiguous labels. Check keyboard focus and empty states.
+3. **Template quality.** As a career changer, compare layouts and inspect the selected design with realistic content. Check short and long names, columns, page breaks, links, hidden sections and photos. Keep the gallery, editor, print and selectable PDF consistent.
+4. **Mobile experience.** As an Indonesian applicant, complete a resume in a narrow viewport. Check field progression, cancel, rotation, zoom, preview and export. Test the equivalent paths in English.
+5. **Reliability.** As a returning applicant, tailor two copies, reopen them, undo a change and transfer the collection. Stress slow saves, concurrent tabs, canceled actions and recovery. Confirm that the original and exported content are correct.
+
+The UI/UX lead, frontend, template and PDF, storage and QA specialists work on separate files. The product lead owns shared commands, the integrated walkthroughs, sequential suites and commits. Record specific evidence in [delivery](docs/product/DELIVERY.md). Run the 42-case output matrix, `npm run measure` and `npm run verify`. Keep initial JavaScript below 50,000 gzip bytes. Five-second recognition and independent completion by 8 of 10 applicants in ten minutes are [human validation goals](docs/product/VALIDATION.md). Do not infer them from scripts.
 
 ## Phase three development brief
 

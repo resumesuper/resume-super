@@ -1,6 +1,6 @@
 # ResumeSuper product roadmap
 
-**19 December 2026 · Development first · Phase three implemented locally**
+**19 December 2026 · Development first · Phase four in progress**
 
 [Current build and test results](docs/product/DELIVERY.md) · [Open the local editor](http://127.0.0.1:5173/)
 
@@ -24,6 +24,20 @@ Our primary audience is a first-time or occasional applicant who is unsure what 
 4. **Make it fit.** Show what moves to page two when trying a different look. Let the user keep two pages, reduce spacing within readable limits, or cancel. Preserve every word.
 5. **Review and download.** A short, optional check links directly to fixes. Preview hides empty content. Download produces selectable text in reading order. Keep an editable backup available separately.
 6. **Apply again.** Duplicate a master, reuse relevant achievements, tailor a few lines and the accompanying letter, then export. Keep the original intact.
+
+## Phase four · Product polish and usability
+
+Work through the [five walkthroughs](ULTRA.md) on the existing editor. Resolve risks to saved work and downloads first. Keep the most frequent actions visible and advanced choices available on demand.
+
+| Priority | Applicant | What to verify |
+|---|---|---|
+| P0 · First use | Graduate | Recognize the example and start a clean first application. Check the first click in a later five-second observation. |
+| P0 · Editor | Retail worker | Find the next field, correct a mistake, add content and reach review without losing context. |
+| P1 · Templates | Career changer | Compare the seven designs and trust the preview when switching layouts and exporting. |
+| P1 · Mobile | Indonesian applicant | Complete a document on a narrow screen, recover from a mistaken edit and open the PDF. |
+| P1 · Reliability | Returning applicant | Tailor two copies, keep the original, recover changes and transfer work to another browser. |
+
+Separate scripted walkthrough evidence from applicant observations. The [validation protocol](docs/product/VALIDATION.md) retains the ten-minute export target, zero unexpected sample content and zero lost drafts. The planned homepage, open-source release and launch remain deferred.
 
 ## Phase three · Implemented locally
 
