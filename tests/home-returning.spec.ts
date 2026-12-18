@@ -1,0 +1,105 @@
+import { expect, test, type Page } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
+import type { Draft } from '../src/backup'
+import { legacyCases } from './fixtures/m1'
+
+const returning = (page: Page) => page.locator('[data-continue]:visible').first()
+const legacyKey = 'resumesuper:draft:v1'
+
+async function savedDraft(page: Page, name: string) {
+  await page.goto('/editor/?start=blank')
+  await page.locator('[data-action=start-skip]').click()
+  await page.locator('.fullName').fill(name)
+  await expect(page.locator('#status')).toHaveText('Saved locally')
+}
+
+test('home can reopen a draft without displaying, sending or changing it', async ({ page }) => {
+  const name = 'PrivateRaeCanary'
+  await savedDraft(page, name)
+  const storage = () => page.context().storageState({ indexedDB: true })
+  const before = await storage()
+  expect(JSON.stringify(before)).toContain(name)
+  const events: string[] = []
+  page.on('console', (event) => events.push(event.text()))
+  page.on('request', (request) => events.push(request.url(), request.postData() ?? ''))
+  await page.goto('/')
+  await expect(returning(page)).toHaveAttribute('href', '/editor/')
+  await page.reload()
+  await expect(returning(page)).toBeVisible()
+  expect(await page.content()).not.toContain(name)
+  expect(events.join(' ')).not.toContain(name)
+  expect(await storage()).toEqual(before)
+  await returning(page).click()
+  await expect(page.locator('.fullName')).toHaveText(name)
+})
+
+test('starting again from home retains both applications in the editable backup', async ({ page }) => {
+  await savedDraft(page, 'Taylor Rivers')
+  await page.goto('/')
+  await expect(returning(page)).toBeVisible()
+  await page.locator('a[href^="/editor/?start"]:visible').first().click()
+  await page.locator('[data-action=start-first]').click()
+  await expect(page.locator('.fullName')).toBeEmpty()
+  await page.locator('.fullName').fill('Sam Flores')
+  await expect(page.locator('#status')).toHaveText('Saved locally')
+  await page.goto('/')
+  await returning(page).click()
+  await expect(page.locator('.fullName')).toHaveText('Sam Flores')
+  await page.locator('[data-action=library]:visible').first().click()
+  await page.locator('[data-action=all-backups]').click()
+  const file = page.waitForEvent('download')
+  await page.locator('[data-action=save-json]').click()
+  const backup = await readFile(await (await file).path(), 'utf8')
+  const drafts: Draft[] = JSON.parse(backup).documents
+  expect(drafts.map((d) => d.data.profile.fullName).sort()).toEqual(['Sam Flores', 'Taylor Rivers'])
+})
+
+test('only the editor migrates a legacy resume', async ({ page }) => {
+  const raw = JSON.stringify(legacyCases.edited)
+  await page.addInitScript(
+    ({ key, raw }) => {
+      if (location.pathname === '/') localStorage.setItem(key, raw)
+    },
+    { key: legacyKey, raw },
+  )
+  await page.goto('/')
+  await expect(returning(page)).toBeVisible()
+  expect(await page.content()).not.toContain(legacyCases.edited.profile.fullName)
+  expect(await page.evaluate((key) => localStorage.getItem(key), legacyKey)).toBe(raw)
+  expect(await page.evaluate(() => indexedDB.databases())).toEqual([])
+  await returning(page).click()
+  await expect(page.locator('.fullName')).toHaveText(legacyCases.edited.profile.fullName)
+  expect(await page.evaluate((key) => localStorage.getItem(key), legacyKey)).toBeNull()
+})
+
+test('home updates after the last saved draft moves into or out of Trash', async ({ page, context }) => {
+  const editor = await context.newPage()
+  await savedDraft(editor, 'Taylor Rivers')
+  await page.goto('/')
+  await expect(returning(page)).toBeVisible()
+  await editor.locator('[data-action=library]:visible').first().click()
+  await editor.locator('.doc-row [data-action=trash]').click()
+  await expect(editor.locator('.empty-list')).toBeVisible()
+  await page.evaluate(() => window.dispatchEvent(new Event('pageshow')))
+  await expect(returning(page)).toBeHidden()
+  await editor.locator('[data-action=trashed]').click()
+  await editor.locator('.doc-row [data-action=recover]').first().click()
+  await expect(editor.locator('.doc-row [data-action=trash]')).toBeVisible()
+  await page.bringToFront()
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+  await expect(returning(page)).toBeVisible()
+})
+
+test('a broken legacy value and unavailable storage leave the homepage usable', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.addInitScript((key) => {
+    localStorage.setItem(key, '{"name":"unfinished"')
+    Object.defineProperty(window, 'indexedDB', { value: undefined })
+  }, legacyKey)
+  await page.goto('/')
+  await expect(returning(page)).toBeHidden()
+  await expect(page.locator('a[href^="/editor/"]:visible').first()).toBeVisible()
+  expect(await page.evaluate((key) => localStorage.getItem(key), legacyKey)).toBe('{"name":"unfinished"')
+  expect(errors).toEqual([])
+})
