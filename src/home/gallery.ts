@@ -1,3 +1,4 @@
+import { initHero } from './hero'
 import { isColumns, templates as catalog } from '../catalog'
 
 // Mix visibly distinct designs in the first row. Keep the editor’s cycling order stable.
@@ -90,7 +91,7 @@ export function initGallery() {
     settle(gallery)
   }
   for (const button of filters) button.onclick = () => filter(button)
-  document.querySelector<HTMLAnchorElement>('.rail a')!.onclick = () => filter(filters[0])
+  document.querySelector<HTMLAnchorElement>('.browse-styles')!.onclick = () => filter(filters[0])
   const interval = () => cards[filtered[1]].offsetLeft - cards[filtered[0]].offsetLeft
   const pageSize = (width: number) => Math.max(1, Math.round(gallery.clientWidth / width))
   const step = () => interval() * pageSize(interval())
@@ -187,60 +188,14 @@ export function initGallery() {
       advance(e.key === 'ArrowLeft' ? -1 : 1)
     }
   }
-  const featured = document.querySelector<HTMLButtonElement>('.featured')!
-  const starts = document.querySelectorAll<HTMLAnchorElement>('#create, .finish .primary')
-  const layouts = document.querySelectorAll<HTMLButtonElement>('[data-layout]')
-  let choice = templates.findIndex((t) => t.id === 'rail')
-  const examples: Record<string, string[]> = {
-    rail: [
-      'Tested high-contrast transit maps with 16 commuters.',
-      'Menguji peta transportasi umum berkontras tinggi bersama 16 komuter.',
-    ],
-    graduate: [
-      'Organized weekly mentoring sessions for 20 first-year design students.',
-      'Mengadakan sesi bimbingan mingguan bagi 20 mahasiswa baru jurusan desain.',
-    ],
-    classic: [
-      'Recruited 35 volunteers for an arts festival attended by 900 residents.',
-      'Merekrut 35 relawan untuk festival seni yang dihadiri 900 warga.',
-    ],
-  }
-  const rewrite = document.querySelector<HTMLElement>('.rewrite')!
-  function showChoice() {
-    const template = templates[choice]
-    featured.setAttribute(
-      'aria-label',
-      (document.documentElement.lang === 'id' ? 'Lihat contoh ' : 'View example of ') + template.name,
-    )
-    const text = examples[template.id][document.documentElement.lang === 'id' ? 1 : 0]
-    const action = document.createElement('strong')
-    const split = text.indexOf(' ')
-    action.textContent = text.slice(0, split)
-    rewrite.replaceChildren(action, text.slice(split))
-    const sample = featured.querySelector('img')!
-    const source = image(choice)
-    if (sample.getAttribute('src') !== source) {
-      sample.onload = () => settle(sample)
-      sample.src = source
-    }
-    document.querySelector<HTMLImageElement>('.fan img:last-child')!.src = source
-    for (const start of starts) start.href = '/editor/?start=blank&template=' + template.id
-    for (const button of layouts)
-      button.setAttribute('aria-pressed', String(button.dataset.layout === template.id))
-  }
-  for (const button of layouts)
-    button.onclick = () => {
-      choice = templates.findIndex((t) => t.id === button.dataset.layout)
-      showChoice()
-    }
-  featured.onclick = () => {
+  const hero = initHero((template) => {
     paired = false
     choices = cards.map((_, i) => i)
-    preview(choice)
+    preview(templates.findIndex((item) => item.id === template))
     dialog.showModal()
-  }
+  })
   return (language: 'en' | 'id') => {
-    showChoice()
+    hero(language)
     const id = language === 'id'
     cards.forEach((card, i) => {
       const template = templates[i]

@@ -149,6 +149,9 @@
   flex-wrap: wrap;
   gap: 6px;
 }
+.demo-person {
+  flex-wrap: nowrap;
+}
 .demo-person img {
   order: 1;
   border-radius: 50%;

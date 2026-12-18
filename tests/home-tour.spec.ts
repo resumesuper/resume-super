@@ -38,7 +38,7 @@ test('gallery filters, comparison, zoom and returning to all templates work toge
     await expect(dialog).toHaveAccessibleName(names[0])
     await page.keyboard.press('Escape')
   }
-  await page.locator('.rail a').press('Enter')
+  await page.locator('.showcase .browse-styles').press('Enter')
   await expect(cards).toHaveCount(templates.length)
 })
 
@@ -72,24 +72,25 @@ test('the job comparison, review, library and paired documents are visible in bo
     await expect(dialog.getByRole('link')).toHaveAttribute('href', '/editor/?template=rail')
     await page.keyboard.press('Escape')
     await expect(pair).toBeFocused()
+    await page.locator('[data-layout=rail]').press('Enter')
     await page.locator('.featured').press('Enter')
     await expect(dialog).toHaveAccessibleName('Rail')
     await page.keyboard.press('Escape')
   }
 })
-test('a full row advances and a changed hero keeps the writing example and both start links in sync', async ({
+test('a full row advances and the closing preview follows the chosen style with reduced motion', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
-  await page.locator('[data-layout=graduate]').click()
-  await expect(page.locator('.rewrite')).toContainText('mentoring')
+  await page.locator('[data-layout=signal]').click()
+  await expect(page.locator('.featured img')).toHaveAttribute('src', '/previews/signal.webp')
   await expect(page.locator('.finish .primary')).toHaveAttribute(
     'href',
-    '/editor/?start=blank&template=graduate',
+    '/editor/?start=blank&template=signal',
   )
   await expect(page.locator('.finish .actions a').last()).toHaveAttribute('href', '/editor/?import=1')
-  await expect(page.locator('.fan img').last()).toHaveAttribute('src', '/previews/graduate.webp')
+  await expect(page.locator('.fan img').last()).toHaveAttribute('src', '/previews/signal.webp')
   const range = page.locator('.range')
   const next = page.getByRole('button', { name: 'Next templates' })
   await expect(range).toHaveText('1–4 / 12')
@@ -114,13 +115,15 @@ test.describe('reading the examples on a phone', () => {
         expect(
           await scene.evaluate((el) => {
             const bounds = el.getBoundingClientRect()
+            // Firefox can round adjacent edges to slightly different fractions of a CSS pixel.
+            const tolerance = 0.01
             return [...el.children].every((child) => {
               const rect = child.getBoundingClientRect()
               return (
-                rect.left >= bounds.left &&
-                rect.top >= bounds.top &&
-                rect.right <= bounds.right &&
-                rect.bottom <= bounds.bottom
+                rect.left >= bounds.left - tolerance &&
+                rect.top >= bounds.top - tolerance &&
+                rect.right <= bounds.right + tolerance &&
+                rect.bottom <= bounds.bottom + tolerance
               )
             })
           }),

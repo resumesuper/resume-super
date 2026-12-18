@@ -1,4 +1,7 @@
 import './features.css'
+import './waves.css'
+import { waves } from './waves'
+import { tour } from './tour'
 import { templateId } from '../catalog'
 import { initGallery } from './gallery'
 import { initDemo } from './demo'
@@ -87,6 +90,8 @@ function languages() {
     labels.forEach((render) => render(id))
     gallery(language)
     practice(demo, language)
+    tour(language)
+    revealExamples()
   }
   select.onchange = () => {
     display(select.value === 'id')
@@ -109,20 +114,24 @@ function languages() {
   })
 }
 
+let observer: IntersectionObserver | undefined
 function revealExamples() {
+  observer?.disconnect()
   // Start each example once, when someone actually reaches it. Keep the
   // finished state visible with reduced motion and in background tabs.
-  const observer = new IntersectionObserver(
-    (entries) => {
+  observer = new IntersectionObserver(
+    (entries, current) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue
         entry.target.classList.add('arrived')
-        observer.unobserve(entry.target)
+        current.unobserve(entry.target)
       }
     },
     { threshold: 0.24 },
   )
-  for (const area of document.querySelectorAll('.exhibit, .papers, .demo-stage, #gallery, .fan'))
+  for (const area of document.querySelectorAll(
+    '.exhibit, .papers, .demo-stage, #gallery, .fan, .custom-stage, .rewrite-pair, .vault, .samples, .fit-pages',
+  ))
     observer.observe(area)
 }
 
@@ -148,6 +157,6 @@ if (action) location.replace('/editor/?' + action)
 else {
   menu()
   languages()
-  revealExamples()
+  waves()
   returning()
 }

@@ -1,0 +1,205 @@
+#fit {
+  display: grid;
+  grid-template-columns: 39% 56%;
+  gap: 5%;
+  align-items: center;
+}
+.fit-copy p {
+  margin: 18px 0 26px;
+  font-size: clamp(16px, 1.32vw, 19px);
+  text-wrap: pretty;
+}
+.fit-controls,
+.fit-toggle {
+  display: flex;
+  align-items: center;
+}
+.fit-controls {
+  flex-wrap: wrap;
+  gap: 16px;
+  font-weight: 550;
+  color: #456077;
+}
+.fit-caption {
+  display: none;
+}
+.fit-toggle {
+  padding: 12px 21px;
+  min-height: 48px;
+  gap: 10px;
+  background: #1b374e;
+  border-radius: 30px;
+  font-weight: 620;
+  color: white;
+}
+.fit-toggle svg {
+  color: #8af5d8;
+  flex: none;
+}
+.fit-toggle:hover {
+  background: #075959;
+}
+#fit[data-pages='1'] .fit-toggle path:first-child,
+#fit[data-pages='2'] .fit-toggle path:last-child {
+  display: none;
+}
+.fit-pages {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 100/72;
+}
+.fit-sheet {
+  position: absolute;
+  top: 2.75cqw;
+  width: 47cqw;
+  height: 66.5cqw;
+  border-radius: 1.1cqw;
+  background: white;
+  box-shadow:
+    0 2cqw 5cqw #17385621,
+    0 0.3cqw 0.8cqw #1738560f;
+}
+.fit-second {
+  right: 0;
+}
+.fit-first {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3.6cqw;
+  font-size: 1.68cqw;
+  line-height: 1.31;
+  color: #314c5f;
+}
+.fit-first strong {
+  display: block;
+  margin-bottom: 0.16cqw;
+  font-size: 1.85cqw;
+  color: #192e3c;
+}
+.fit-first strong + strong {
+  margin-top: 1.3cqw;
+}
+.fit-person strong {
+  font-size: 3.55cqw;
+  line-height: 1.1;
+  color: #384e65;
+  letter-spacing: -0.045em;
+}
+.fit-first b {
+  display: block;
+  margin-bottom: 0.68cqw;
+  padding-bottom: 0.52cqw;
+  border-bottom: 0.13cqw solid #b8c9df;
+  font-size: 1.53cqw;
+  text-transform: uppercase;
+  color: #495e76;
+  letter-spacing: 0.06em;
+}
+/* Keep the skills in a single block. On the wider layout it starts on
+   the next sheet, exactly one page width and a gutter to the right. */
+.fit-transfer {
+  position: absolute;
+  inset: 52.6cqw 2.3cqw auto;
+  transform: translateX(53cqw);
+}
+.fit-skills {
+  transform: translateY(-50.3cqw);
+  padding: 1.3cqw;
+  border-radius: 0.75cqw;
+  outline: 0.24cqw dashed #128377;
+  background: #ddfbf2;
+}
+svg.fit-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #158479;
+  stroke-width: 0.52;
+}
+.fit-path path:first-child {
+  stroke-dasharray: 1.8 1.45;
+}
+#fit[data-pages='1'] .fit-first {
+  transform: translateX(26.5cqw) scale(1.075);
+  padding-bottom: 15cqw;
+}
+#fit[data-pages='1'] .fit-second {
+  opacity: 0;
+  transform: translateX(-26.5cqw);
+}
+#fit[data-pages='1'] .fit-transfer,
+#fit[data-pages='1'] .fit-skills {
+  transform: none;
+}
+#fit[data-pages='1'] .fit-skills {
+  outline-color: transparent;
+  background: transparent;
+}
+#fit[data-pages='1'] .fit-path {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fit-path {
+    transition: opacity 0.2s 0.55s;
+  }
+  #fit[data-pages='1'] .fit-path {
+    transition-delay: 0s;
+  }
+  .fit-sheet,
+  .fit-transfer {
+    transition: transform 0.64s cubic-bezier(0.45, 0, 0.12, 1);
+  }
+  .fit-first {
+    transition-property: transform, padding-bottom;
+  }
+  .fit-second {
+    transition-property: transform, opacity;
+  }
+  /* Move down before moving across, so the skills don't obscure the work history.
+     Undo follows the same path in reverse. */
+  .fit-skills {
+    transition:
+      transform 0.39s 0.25s ease-in,
+      background-color 0.18s,
+      outline-color 0.18s;
+  }
+  #fit[data-pages='1'] .fit-skills {
+    transition-delay: 0s, 0.48s, 0.48s;
+    transition-timing-function: ease-out, ease, ease;
+  }
+  .fit-toggle {
+    transition: background-color 0.2s;
+  }
+}
+@media (max-width: 985px) {
+  .fit-caption {
+    display: block;
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #415e70;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 785px) {
+  #fit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    max-width: 540px;
+  }
+  .fit-copy p {
+    margin: 14px 0 20px;
+  }
+}
+@media (max-width: 390px), (min-width: 786px) and (max-width: 985px) {
+  .fit-controls {
+    font-size: 14px;
+    gap: 10px;
+  }
+  .fit-toggle {
+    padding-inline: 14px;
+    gap: 6px;
+  }
+}

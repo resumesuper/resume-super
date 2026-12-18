@@ -27,14 +27,23 @@ test('a first application from the live design chooser produces the applicant’
   page.on('request', (r) => events.push(r.url(), r.postData() ?? ''))
   page.on('console', (msg) => events.push(msg.text()))
   await page.goto('/')
-  for (const id of ['classic', 'rail', 'graduate']) {
-    await page.locator('[data-layout=' + id + ']').press('Enter')
-    await expect(page.locator('.rail [aria-pressed=true]')).toHaveCount(1)
-    await expect(page.locator('.featured img')).toHaveAttribute('src', '/previews/' + id + '.webp')
-    await expect(page.locator('#create')).toHaveAttribute('href', new RegExp('template=' + id + '$'))
+  const showcase = page.locator('.showcase')
+  for (const [id, style] of [
+    ['classic', 'Simple'],
+    ['rail', 'Modern'],
+    ['signal', 'Bold'],
+  ]) {
+    const choice = showcase.locator('[data-layout=' + id + ']')
+    await expect(choice).toHaveAccessibleName(style)
+    await choice.press('Enter')
+    await expect(showcase.locator('[data-layout][aria-pressed=true]')).toHaveCount(1)
+    await expect(choice).toHaveAttribute('aria-pressed', 'true')
+    await expect(showcase.locator('.featured img')).toHaveAttribute('src', '/previews/' + id + '.webp')
+    for (const start of ['#create', '.finish .primary'])
+      await expect(page.locator(start)).toHaveAttribute('href', '/editor/?start=blank&template=' + id)
   }
-  await page.locator('.featured').press('Enter')
-  await expect(page.getByRole('dialog')).toHaveAccessibleName('Graduate')
+  await showcase.locator('.featured').press('Enter')
+  await expect(page.getByRole('dialog')).toHaveAccessibleName('Signal')
   const zoom = page.getByRole('button', { name: 'Enlarge page' })
   await zoom.press('Space')
   await expect(zoom).toHaveAttribute('aria-pressed', 'true')
@@ -43,8 +52,9 @@ test('a first application from the live design chooser produces the applicant’
   await expect(zoom).toHaveAttribute('aria-pressed', 'false')
   await page.keyboard.press('Escape')
   await page.locator('#create').press('Enter')
-  await expect(page.locator('#start-design')).toHaveText('Graduate')
+  await expect(page.locator('#start-design')).toHaveText('Signal')
   await page.locator('[data-action=start-first]').press('Enter')
+  await expect(page.locator('#resume')).toHaveAttribute('data-template', 'signal')
   await expect(page.locator('.fullName')).toBeFocused()
   await expect(page.locator('.fullName')).toBeEmpty()
   for (const [field, value] of [
@@ -70,7 +80,7 @@ test('a first application from the live design chooser produces the applicant’
     expect(text).toMatch(
       /Sky Adler.*Diploma in Business.*North Coast College.*Student fair.*18 volunteers.*spreadsheets/,
     )
-    expect(text).not.toMatch(/Olivia|Ari Santoso|Example|ResumeSuper/)
+    expect(text).not.toMatch(/Olivia|Ari Santoso|Nico Vega|Example|ResumeSuper/)
   } finally {
     await reader.destroy()
   }

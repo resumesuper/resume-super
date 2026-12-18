@@ -1,0 +1,290 @@
+@import '@fontsource/dm-sans/latin-400.css';
+@import '@fontsource/lora/latin-400.css';
+@import '@fontsource/lora/latin-700.css';
+@import '@fontsource/source-serif-4/latin-400.css';
+@import '@fontsource/source-serif-4/latin-700.css';
+
+#customize {
+  display: grid;
+  grid-template-columns: minmax(0, 1.13fr) minmax(0, 0.87fr);
+  align-items: center;
+  column-gap: clamp(34px, 7vw, 112px);
+}
+.custom-guide {
+  grid-area: 1 / 2;
+}
+.custom-guide p {
+  margin: 18px 0 30px;
+  font-size: clamp(16px, 1.32vw, 19px);
+  text-wrap: pretty;
+}
+.custom-options {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 340px);
+  align-items: center;
+  gap: 22px clamp(14px, 2vw, 30px);
+  font-size: 16px;
+  font-weight: 600;
+}
+.custom-options [role='radiogroup'] {
+  display: grid;
+  gap: 8px;
+}
+.custom-options label {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  cursor: pointer;
+  color: #344d60;
+}
+.custom-options input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.custom-fonts {
+  grid-template-columns: repeat(4, 1fr);
+}
+.custom-fonts label {
+  flex-direction: column;
+  min-height: 70px;
+  font-weight: 530;
+  font-size: 13px;
+}
+.custom-fonts b {
+  font-size: 24px;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.custom-layouts {
+  grid-template-columns: repeat(2, 1fr);
+  font-size: 14px;
+}
+.custom-layouts svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  stroke-width: 1.6;
+}
+.custom-fonts label,
+.custom-layouts label {
+  border-radius: 11px;
+  border: 1px solid #c4d5e1;
+}
+.custom-fonts label:hover,
+.custom-layouts label:hover {
+  border-color: #208574;
+}
+.custom-fonts label:has(:checked),
+.custom-layouts label:has(:checked) {
+  border-color: #087767;
+  box-shadow: inset 0 0 0 1px #087767;
+  background: #e1fbf3;
+  color: #075c51;
+}
+.custom-options .custom-colors {
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+}
+.custom-colors label {
+  border-radius: 20px;
+}
+.custom-colors svg {
+  background: var(--swatch);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+  color: transparent;
+}
+.custom-colors :checked + svg {
+  box-shadow:
+    0 0 0 3px white,
+    0 0 0 5px var(--swatch);
+  color: white;
+}
+.custom-colors label:hover :not(:checked) + svg {
+  box-shadow:
+    0 0 0 3px white,
+    0 0 0 4px var(--swatch);
+}
+.custom-options label:has(:focus-visible) {
+  outline: 3px solid #1839b0;
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  .custom-options label:has(:checked) {
+    border: 3px solid Highlight;
+  }
+  .custom-colors svg {
+    forced-color-adjust: none;
+  }
+}
+
+.custom-stage {
+  grid-area: 1 / 1;
+  position: relative;
+  container-type: inline-size;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse 65% 90% at 0 100%, #b6f7df, transparent),
+    radial-gradient(ellipse 97% 80% at 96% 8%, #c6ecff, transparent),
+    linear-gradient(148deg, #6fc8cc, #8ab6ed 62%, #a6b4f2);
+}
+.custom-stage:before,
+.custom-stage:after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 44% -46% -50%;
+  transform: rotate(18deg);
+  border-radius: 50%;
+  border-top: 1px solid #ffffffda;
+  background: linear-gradient(#fff5, transparent 46%);
+}
+.custom-stage:after {
+  top: 57%;
+}
+.custom-paper {
+  margin: 6cqw auto;
+  width: 83%;
+  min-height: 65cqw;
+  padding: 5cqw 5.5cqw;
+  background: white;
+  color: #34465a;
+  border-radius: 1.4cqw;
+  box-shadow:
+    0 0.8cqw 1.5cqw #15314d0a,
+    0 3cqw 7cqw #13356838;
+  font-size: 2.5cqw;
+  line-height: 1.4;
+}
+.custom-person {
+  text-align: center;
+  color: #182942;
+  font-size: 2.7cqw;
+  border-bottom: max(3px, 0.6cqw) double color-mix(in srgb, var(--custom-accent) 60%, white);
+  padding-bottom: 2.6cqw;
+}
+.custom-person b {
+  display: block;
+  color: var(--custom-accent);
+  letter-spacing: -0.025em;
+  font-size: 6.2cqw;
+  line-height: 1.2;
+  margin-bottom: 0.45cqw;
+}
+.custom-body {
+  margin-top: 3.4cqw;
+}
+.custom-body b {
+  display: block;
+  color: #182942;
+  font-size: 2.7cqw;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5cqw;
+}
+.custom-body strong {
+  display: block;
+  text-transform: uppercase;
+  font-size: 2.14cqw;
+  color: var(--custom-accent);
+  letter-spacing: 0.115em;
+  margin-bottom: 1.1cqw;
+}
+.custom-work b + b {
+  margin-top: 2.5cqw;
+}
+.custom-paper[data-columns='2'] .custom-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 25cqw;
+  align-items: center;
+  margin-top: 4.6cqw;
+  gap: 3cqw;
+}
+.custom-paper[data-columns='2'] .custom-details {
+  padding: 3.7cqw 2.3cqw;
+  background: color-mix(in srgb, var(--custom-accent) 7%, white);
+  border-left: 0.35cqw solid var(--custom-accent);
+}
+.custom-details div + div {
+  margin-top: 2.5cqw;
+}
+.custom-paper[data-columns='1'] .custom-details {
+  margin-top: 2.6cqw;
+}
+.custom-paper[data-columns='1'] .custom-details strong {
+  display: inline;
+  margin-right: 2cqw;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .custom-person,
+  .custom-person b,
+  .custom-body strong,
+  .custom-details,
+  .custom-options label,
+  .custom-colors svg {
+    transition:
+      color 0.22s,
+      background-color 0.22s,
+      border-color 0.22s,
+      box-shadow 0.22s;
+  }
+  .custom-stage.arrived .custom-paper {
+    animation: custom-lift 0.62s cubic-bezier(0.23, 0.68, 0.23, 1);
+  }
+  @keyframes custom-lift {
+    from {
+      transform: translateY(7%) rotate(-2deg);
+    }
+  }
+}
+@media (max-width: 1080px) {
+  #customize {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr);
+    column-gap: 4%;
+  }
+  .custom-options {
+    font-size: 14px;
+    gap: 14px;
+  }
+  .custom-guide p {
+    margin: 12px 0 20px;
+  }
+}
+@media (max-width: 875px) {
+  #customize {
+    max-width: 560px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+  }
+  .custom-guide,
+  .custom-stage {
+    grid-area: auto;
+  }
+}
+@media (max-width: 425px) {
+  .custom-options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  .custom-options span:not(:first-child) {
+    margin-top: 8px;
+  }
+  .custom-fonts label {
+    min-height: 60px;
+    font-size: 12px;
+  }
+  .custom-layouts {
+    font-size: 13px;
+  }
+}

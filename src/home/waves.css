@@ -1,0 +1,62 @@
+/* Paths overhang both edges so that even at full travel the paper stays covered. */
+.tide,
+.ripples {
+  pointer-events: none;
+  stroke: none;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+}
+.tide {
+  z-index: 1;
+  bottom: -1px;
+  height: clamp(100px, 12vw, 178px);
+  fill: #fff;
+}
+.tide path:first-child {
+  fill: #e0fffa54;
+  stroke: #ffffffa6;
+  stroke-width: 1;
+}
+.tide path:nth-child(2) {
+  fill: #ffffff6b;
+}
+.finish-draft,
+.ownership,
+.practice {
+  isolation: isolate;
+  position: relative;
+}
+.ripples {
+  z-index: -1;
+  height: clamp(190px, 28vw, 420px);
+  top: 46%;
+  transform: translateY(-50%);
+  fill: url(#foam);
+  stroke: #ffffffbd;
+}
+.ownership .ripples {
+  top: 54%;
+  transform: translateY(-50%) scaleX(-1);
+}
+.practice .ripples {
+  top: 62%;
+}
+.ripples use {
+  vector-effect: non-scaling-stroke;
+}
+.ripples use + use {
+  opacity: 0.72;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.tide, .ripples) > :first-child {
+    transform: translateX(calc(var(--drift, 0) * 8%));
+  }
+  :is(.tide, .ripples) > :nth-child(2) {
+    transform: translateX(calc(var(--drift, 0) * -6%));
+  }
+  .tide path:last-child {
+    transform: translateX(calc(var(--drift, 0) * 4%));
+  }
+}

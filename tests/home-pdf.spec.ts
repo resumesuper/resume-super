@@ -64,3 +64,33 @@ test('the Studio example PDF follows the Indonesian demo and writing suggestion'
     'Menguji peta transportasi umum berkontras tinggi bersama 16 komuter. Keahlian',
   )
 })
+
+test('the two free sample files contain the same fictional application in reading order', async ({
+  page,
+}) => {
+  const { strFromU8, unzipSync } = await import('fflate')
+  await page.goto('/#free')
+  const sample = async (extension: string) => {
+    const pending = page.waitForEvent('download')
+    await page.locator('#free a[href$=".' + extension + '"]').press('Enter')
+    const file = await pending
+    expect(file.suggestedFilename()).toBe('Olivia-Bennett.' + extension)
+    return new Uint8Array(await readFile(await file.path()))
+  }
+  const reader = getDocument({ data: await sample('pdf') })
+  try {
+    const pdf = await reader.promise
+    expect(pdf.numPages).toBe(1)
+    const { items } = await (await pdf.getPage(1)).getTextContent()
+    const text = items.map((item) => ('str' in item ? item.str : '')).join(' ')
+    const xml = strFromU8(unzipSync(await sample('docx'))['word/document.xml'])
+    expect(xml).toContain('<w:t')
+    const normalize = (text: string) => text.toLowerCase().replace(/[\s·]+/g, '')
+    expect(normalize(text)).toEqual(normalize(xml.replace(/<[^>]+>/g, '')))
+    expect(text).toMatch(
+      /Olivia Bennett.*EDUCATION.*PROJECTS.*16 commuters.*VOLUNTEER EXPERIENCE.*SKILLS.*LANGUAGES.*CERTIFICATIONS/,
+    )
+  } finally {
+    await reader.destroy()
+  }
+})
