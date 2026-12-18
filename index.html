@@ -31,43 +31,50 @@
         </symbol>
       </defs>
     </svg>
-    <header class="shell">
-      <a class="brand" href="#top"
-        ><img src="/mark.svg" width="38" height="38" alt="" /><span>Resume<b>Super</b></span></a
-      >
-      <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
-      </button>
-      <nav id="nav">
-        <a href="#templates" data-id="Templat">Templates</a>
-        <a href="#how-it-works" data-id="Cara kerja">How it works</a>
-        <a href="#why" data-id="Mengapa ResumeSuper?">Why ResumeSuper</a>
-        <a href="#faq" data-id="Tanya jawab">FAQ</a>
-        <label class="language">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" />
-            <ellipse cx="12" cy="12" rx="4.5" ry="10" />
-            <path d="M2 12h20" />
-          </svg>
-          <span aria-hidden="true">EN</span
-          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-          <select aria-label="Language" data-id-aria="Bahasa" id="language">
-            <option value="en" lang="en">English</option>
-            <option value="id" lang="id">Bahasa Indonesia</option>
-          </select>
-        </label>
-      </nav>
-      <div class="right">
-        <a href="/editor/" data-editor
-          ><span data-id="Buka editor">Open editor</span> <svg aria-hidden="true"><use href="#out" /></svg
-        ></a>
-        <a href="/editor/" data-continue hidden
-          ><span data-id="Lanjutkan">Continue editing</span> <svg aria-hidden="true"><use href="#out" /></svg
-        ></a>
-      </div>
-    </header>
+    <div class="masthead">
+      <header class="shell">
+        <a class="brand" href="#top"
+          ><img src="/mark.svg" width="38" height="38" alt="" /><span>Resume<b>Super</b></span></a
+        >
+        <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+        </button>
+        <nav id="nav">
+          <a href="#templates" data-id="Templat">Templates</a>
+          <a href="#how-it-works" data-id="Cara kerja">How it works</a>
+          <a href="#why" data-id="Fitur">Features</a>
+          <a href="#letters" data-id="Surat lamaran">Cover letters</a>
+          <a href="#faq" data-id="Tanya jawab">FAQ</a>
+          <label class="language">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+              <path d="M2 12h20" />
+            </svg>
+            <span aria-hidden="true">EN</span
+            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            <select aria-label="Language" data-id-aria="Bahasa" id="language">
+              <option value="en" lang="en">English</option>
+              <option value="id" lang="id">Bahasa Indonesia</option>
+            </select>
+          </label>
+        </nav>
+        <div class="right">
+          <a href="/editor/" data-editor
+            ><span data-id="Buka editor">Open editor</span> <svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+          <a href="/editor/" data-continue hidden
+            ><span data-id="Lanjutkan">Continue editing</span>
+            <svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </div>
+      </header>
+    </div>
     <main>
       <div class="intro">
+        <svg class="tide" viewBox="0 0 1440 120" aria-hidden="true" preserveAspectRatio="none">
+          <path d="M0 33C500 172 932 -88 1440 50V120H0Z" />
+        </svg>
         <div class="hero shell">
           <div class="pitch">
             <h1>
@@ -76,9 +83,10 @@
               >
             </h1>
             <p
-              data-id="Tulis langsung di halaman CV. Gunakan contoh saat perlu ide, lalu unduh dalam format PDF atau Word."
+              data-id="Buat CV dan surat lamaran yang serasi. Pilih contoh sesuai bidang Anda, lalu unduh dalam format PDF atau Word."
             >
-              Write on the page with help from examples. Download your resume as a PDF or Word file.
+              Build a resume and matching cover letter with examples for your field. Download both as PDF or
+              Word files.
             </p>
             <ul class="perks">
               <li>
@@ -142,7 +150,7 @@
                   <rect x="14" y="3" width="7" height="7" rx="1" />
                   <rect x="3" y="14" width="7" height="7" rx="1" />
                   <rect x="14" y="14" width="7" height="7" rx="1" /></svg
-                ><span data-id="Semua">All 7</span></a
+                ><span data-id="12 desain">All 12</span></a
               >
             </div>
             <button class="featured" aria-haspopup="dialog">
@@ -152,13 +160,36 @@
                 ><span data-id="Pratinjau">Preview</span></span
               >
             </button>
+            <a href="#how-it-works" class="writing-sample">
+              <span class="writing-label"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m4 16-1 5 5-1L21 7l-4-4Zm10-10 4 4" /></svg
+                ><span data-id="Contoh penulisan">Writing example</span
+                ><svg aria-hidden="true"><use href="#arrow" /></svg
+              ></span>
+              <span class="rewrite"></span>
+            </a>
           </div>
         </div>
       </div>
       <section id="templates" class="shell block" aria-labelledby="style-title">
         <div class="section-nav">
           <h2 id="style-title" data-id="Templat CV">Resume templates</h2>
+        </div>
+        <p
+          data-id="Pilih tata letak dan sesuaikan huruf, warna, serta jarak. Ganti desain kapan saja tanpa mengetik ulang."
+        >
+          Choose a layout, then adjust the fonts, colors and spacing. Switch designs anytime without retyping.
+        </p>
+        <div class="section-nav browse">
+          <div class="filters" role="group" aria-label="Filter templates" data-id-aria="Filter templat">
+            <button aria-pressed="true" data-filter="all" data-id="Semua (12)">All (12)</button>
+            <button aria-pressed="false" data-filter="first" data-id="Pekerjaan pertama">First job</button>
+            <button aria-pressed="false" data-filter="single" data-id="Satu kolom">One column</button>
+            <button aria-pressed="false" data-filter="columns" data-id="Dua kolom">Two columns</button>
+          </div>
           <div class="arrows">
+            <span class="range" aria-live="polite"></span>
             <button aria-label="Previous templates" data-id-aria="Templat sebelumnya" data-previous>
               <svg aria-hidden="true"><use href="#arrow" /></svg>
             </button>
@@ -167,9 +198,6 @@
             </button>
           </div>
         </div>
-        <p data-id="Pilih tata letak untuk memulai. Anda bisa menggantinya tanpa mengetik ulang.">
-          Pick a layout to get started. You can change it later without retyping anything.
-        </p>
         <ul id="gallery"></ul>
         <dialog id="preview" aria-labelledby="template-name" aria-describedby="description">
           <div class="section-nav">
@@ -206,52 +234,143 @@
           ></a>
         </dialog>
       </section>
-      <div class="practice"><section class="shell" id="how-it-works"></section></div>
-      <section id="why" class="shell block">
-        <h2 data-id="Mengapa ResumeSuper?">Why ResumeSuper?</h2>
-        <div class="reasons">
-          <div>
-            <svg viewBox="0 0 64 64" aria-hidden="true">
-              <rect x="13" y="6" width="38" height="51" rx="5" transform="rotate(-8 32 32)" />
-              <path d="M22 18h18M22 26h9M22 35h20" />
-              <circle cx="46" cy="45" r="14" />
-              <path d="m40 45 4 4 8-9" />
-            </svg>
-            <h3 data-id="Gratis hingga halaman terakhir">Every page is free</h3>
-            <p
-              data-id="Tambahkan halaman sesuai kebutuhan. Unduh PDF atau file Word yang bisa diedit, tanpa biaya dan tanpa tanda air."
-            >
-              Use as many pages as you need. Download a PDF or an editable Word file with no fees or
-              watermarks.
+      <div class="practice">
+        <section class="shell" id="how-it-works"></section>
+      </div>
+      <section id="why" class="shell block" aria-labelledby="tour-title">
+        <h2 id="tour-title" data-id="Mengapa ResumeSuper?">Why ResumeSuper?</h2>
+        <p data-id="Dari membaca lowongan hingga memeriksa CV, semua alat ini gratis.">
+          From reading the job posting to checking your final draft, every tool is free.
+        </p>
+        <div class="scenes">
+          <article class="feature" id="comparison">
+            <h3 data-id="Bandingkan dengan lowongan">Compare a job posting</h3>
+            <p data-id="Lihat keahlian dari lowongan yang sudah tercantum di CV dan yang mungkin terlewat.">
+              See which skills from a job description you’ve already mentioned and which ones you might have
+              missed.
             </p>
+            <div class="exhibit match">
+              <div class="posting">
+                <b data-id="Desainer Junior">Junior Designer</b>
+                <span>North Bay Transit</span>
+                <p>
+                  <span data-id="Kami mencari desainer dengan keahlian"
+                    >We’re looking for a designer with experience in</span
+                  >
+                  <mark data-id="tipografi">typography</mark>,
+                  <mark data-id="aksesibilitas">accessibility</mark> <span data-id="dan">and</span>
+                  <mark data-id="pemetaan GIS">GIS mapping</mark>.
+                </p>
+              </div>
+              <div class="matches">
+                <strong
+                  ><svg aria-hidden="true"><use href="#tick" /></svg
+                  ><span data-id="Di CV Olivia">On Olivia’s resume</span></strong
+                >
+                <div><i data-id="Tipografi">Typography</i><i data-id="Aksesibilitas">Accessibility</i></div>
+                <strong data-id="Belum disebutkan">Not mentioned</strong>
+                <span class="missing" data-id="Pemetaan GIS">GIS mapping</span>
+              </div>
+            </div>
+          </article>
+          <article class="feature" id="review">
+            <h3 data-id="Periksa sebelum mengirim">Catch mistakes early</h3>
+            <p
+              data-id="Temukan poin yang berulang dan bagian yang belum lengkap. Periksa urutan teks yang dibaca dari PDF dua kolom."
+            >
+              Find repeated bullets and unfinished sections. Check the order a PDF reader sees your text in,
+              even across columns.
+            </p>
+            <div class="exhibit proofreading">
+              <div class="draft-sheet">
+                <b>Olivia Bennett</b>
+                <span data-id="Lulusan Desain Komunikasi">Communication Design Graduate</span>
+                <h4 data-id="Proyek">Projects</h4>
+                <strong data-id="Peta transportasi umum">Transit maps for commuters</strong>
+                <p data-id="Menguji peta kontras tinggi bersama 16 penumpang.">
+                  Tested high-contrast transit maps with 16 commuters.
+                </p>
+                <p>
+                  <mark data-id="Menguji peta kontras tinggi bersama 16 penumpang."
+                    >Tested high-contrast transit maps with 16 commuters.</mark
+                  >
+                </p>
+              </div>
+              <div class="correction">
+                <strong data-id="Periksa baris yang berulang">Check a repeated line</strong>
+                <span data-id="Poin ini muncul dua kali dalam proyek yang sama."
+                  >This bullet appears twice in the same project.</span
+                >
+              </div>
+            </div>
+          </article>
+          <article class="feature" id="copies">
+            <h3 data-id="Simpan CV untuk tiap lamaran">Keep a copy for each job</h3>
+            <p
+              data-id="Sesuaikan salinan untuk setiap lowongan. CV asli Anda tetap utuh dan versi sebelumnya bisa dipulihkan."
+            >
+              Tailor a copy while keeping your original intact. If you change your mind, you can go back to an
+              earlier save.
+            </p>
+            <div class="exhibit collection">
+              <div class="files">
+                <b data-id="CV saya">My resumes</b>
+                <div>
+                  <img alt="" loading="lazy" src="/previews/rail.webp" />
+                  <div>
+                    <strong>North Bay Transit</strong
+                    ><span data-id="Desainer Junior · CV dan surat lamaran"
+                      >Junior Designer · Resume and cover letter</span
+                    >
+                  </div>
+                </div>
+                <div>
+                  <img alt="" loading="lazy" src="/previews/studio.webp" />
+                  <div>
+                    <strong>City Print Studio</strong
+                    ><span data-id="Asisten Studio · CV">Studio Assistant · Resume</span>
+                  </div>
+                </div>
+                <div>
+                  <img alt="" loading="lazy" src="/previews/rail.webp" />
+                  <div>
+                    <strong data-id="CV utama Olivia">Olivia’s master resume</strong
+                    ><span data-id="Versi asli · 3 versi tersimpan">Original · 3 saved versions</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="letters" aria-labelledby="letter-title">
+        <div class="shell">
+          <div class="correspondence">
+            <h2 id="letter-title" data-id="Surat lamaran yang serasi dengan CV Anda">
+              A cover letter to match your resume
+            </h2>
+            <p
+              data-id="Nama, detail kontak, dan desain CV Anda langsung muncul di surat lamaran. Gunakan ruang ini untuk bercerita tentang salah satu proyek Anda."
+            >
+              Your name, contact details and design carry over. Pick a project from your resume and tell the
+              story behind it.
+            </p>
+            <p data-id="Unduh keduanya secara terpisah dalam format PDF atau Word.">
+              Download each document separately as a PDF or Word file.
+            </p>
+            <button class="read-pair" aria-haspopup="dialog">
+              <span data-id="Lihat CV dan surat lamaran Olivia">Preview Olivia’s resume and letter</span
+              ><svg aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
           </div>
-          <div>
-            <svg viewBox="0 0 64 64" aria-hidden="true">
-              <rect x="14" y="15" width="41" height="41" rx="6" transform="rotate(9 34 34)" />
-              <rect x="6" y="6" width="38" height="43" rx="6" />
-              <path d="M15 18h20M15 26h10M35 44l17-17 6 6-17 17-8 2zM47 32l6 6" />
+          <div class="papers" aria-hidden="true">
+            <div class="envelope"></div>
+            <img loading="lazy" alt="" width="794" height="1123" src="/previews/rail.webp" />
+            <img loading="lazy" alt="" width="794" height="1123" src="/previews/letter.webp" />
+            <div class="pocket"></div>
+            <svg class="seal" viewBox="0 0 52 52">
+              <path d="m10 26 31-13-11 28-6-11-14-4Z M24 30l17-17M24 30l-3 8 6-4" />
             </svg>
-            <h3 data-id="Satu CV untuk tiap lowongan">A copy for each job</h3>
-            <p
-              data-id="Buat salinan CV, tonjolkan pengalaman yang relevan, lalu tulis surat lamaran dengan desain yang serasi."
-            >
-              Duplicate a resume, highlight the experience that fits the role and write a matching cover
-              letter.
-            </p>
-          </div>
-          <div>
-            <svg viewBox="0 0 64 64" aria-hidden="true">
-              <path d="M32 5 54 14Q55 44 32 58 9 44 10 14Z" />
-              <rect x="21" y="26" width="22" height="16" rx="4" />
-              <path d="M26 26v-4a6 6 0 0 1 12 0v4M32 33v3" />
-            </svg>
-            <h3 data-id="Data tetap di tangan Anda">Your work stays with you</h3>
-            <p
-              data-id="Tanpa akun. Draf tersimpan di peramban ini. Unduh cadangan sebelum menghapus data peramban atau berganti perangkat."
-            >
-              No account required. Drafts stay in this browser. Download a backup before clearing browser data
-              or changing devices.
-            </p>
           </div>
         </div>
       </section>
@@ -321,12 +440,27 @@
           </details>
         </div>
       </section>
-      <div class="finish shell">
-        <h2 data-id="Siap membuat CV?">Start your resume today</h2>
-        <a class="primary" href="/editor/?start=blank"
-          ><span data-id="Buat CV saya">Create my resume</span>
-          <svg aria-hidden="true"><use href="#arrow" /></svg
-        ></a>
+      <div class="closing">
+        <div class="finish shell">
+          <div class="cta">
+            <h2 data-id="Siap membuat CV?">Ready to start your resume?</h2>
+            <p data-id="Mulai dari awal atau gunakan teks dari file PDF atau Word Anda.">
+              Start fresh or bring the text from a PDF or Word file.
+            </p>
+            <div class="actions">
+              <a class="primary" href="/editor/?start=blank"
+                ><span data-id="Buat CV saya">Create my resume</span>
+                <svg aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              <a href="/editor/?import=1"><span data-id="Impor CV saya">Import my resume</span></a>
+            </div>
+          </div>
+          <div class="fan" aria-hidden="true">
+            <img alt="" width="794" height="1123" loading="lazy" src="/previews/folio.webp" />
+            <img alt="" width="794" height="1123" loading="lazy" src="/previews/signal.webp" />
+            <img alt="" width="794" height="1123" loading="lazy" src="/previews/rail.webp" />
+          </div>
+        </div>
       </div>
     </main>
     <footer class="shell">

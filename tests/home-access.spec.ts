@@ -1,3 +1,4 @@
+import { templates } from '../src/catalog'
 import { expect, test } from '@playwright/test'
 
 // macOS WebKit includes links and buttons when tabbing with Option.
@@ -38,7 +39,7 @@ test('the skip link and gallery preview work from the keyboard and restore focus
 test.describe('Small homepage', () => {
   test.use({ viewport: { width: 320, height: 590 }, hasTouch: true, reducedMotion: 'reduce' })
 
-  test('tabbing through the seven templates reveals every preview and start link', async ({
+  test('tabbing through all templates reveals every preview and start link', async ({
     page,
     browserName,
   }) => {
@@ -47,7 +48,7 @@ test.describe('Small homepage', () => {
     await page.goto('/#templates')
     await page.evaluate(() => document.fonts.ready)
     const controls = page.locator('#gallery :is(button, a)')
-    await expect(controls).toHaveCount(14)
+    await expect(controls).toHaveCount(templates.length * 2)
     await page.getByRole('button', { name: 'Next templates' }).focus()
     for (const control of await controls.all()) {
       await page.keyboard.press(tabKey(browserName))

@@ -79,7 +79,7 @@ test('a first application from the live design chooser produces the applicant’
   await expect(page.locator('[data-continue]')).toBeVisible()
 })
 
-test('all seven enlarged examples open a clean start with the previewed layout', async ({ page }) => {
+test('all enlarged examples open a clean start with the previewed layout', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   for (const template of templates) {
     await page.goto('/#templates')
@@ -102,5 +102,5 @@ test('all seven enlarged examples open a clean start with the previewed layout',
     await expect(page.locator('#status')).toHaveText('Saved locally')
   }
   await page.locator('[data-action=library]:visible').first().click()
-  await expect(page.locator('.doc-row')).toHaveCount(7)
+  await expect(page.locator('.doc-row')).toHaveCount(templates.length)
 })

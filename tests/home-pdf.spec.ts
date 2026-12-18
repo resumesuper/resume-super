@@ -36,10 +36,11 @@ test('sample PDFs keep the chosen design and edited text after a font warning', 
   await page.locator('[data-demo-pdf]').click()
   await expect(page.locator('[data-demo-status]')).toContainText(/characters|letters|symbols|font/i)
   expect(downloads).toHaveLength(0)
-  await line.fill('Interviewed café owners in Montréal.')
+  await line.fill('Mapped métro stops in Montréal.')
   const classic = await exportExample(page)
+  expect(classic.text).toContain('Olivia Bennett Communication Design Graduate')
   expect(classic.text).toContain(
-    'WORK EXPERIENCE Product Designer 2022 – 2025 Northline Studio Interviewed café owners in Montréal. SKILLS',
+    'PROJECTS Transit maps for commuters 2026 Graduation project Mapped métro stops in Montréal. SKILLS',
   )
   expect(classic.text).not.toMatch(/Helped with|Try an example|action verb/)
   await page.locator('[data-demo-design=graduate]').click()
@@ -57,8 +58,9 @@ test('the Studio example PDF follows the Indonesian demo and writing suggestion'
   await page.locator('[data-demo-improve]').click()
   const studio = await exportExample(page)
   expect(studio.nameX).toBeGreaterThan(100)
-  expect(studio.text).toContain('Pengalaman Kerja Desainer Produk')
+  expect(studio.text).toContain('Olivia Bennett Lulusan Desain Komunikasi Visual')
+  expect(studio.text).toContain('Proyek Peta transportasi umum untuk komuter 2026 Proyek akhir')
   expect(studio.text).toContain(
-    'Mewawancarai 12 pengguna baru untuk mencari kendala saat mendaftar. Keahlian',
+    'Menguji peta transportasi umum berkontras tinggi bersama 16 komuter. Keahlian',
   )
 })

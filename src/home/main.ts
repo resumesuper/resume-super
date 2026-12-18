@@ -1,3 +1,4 @@
+import './features.css'
 import { templateId } from '../catalog'
 import { initGallery } from './gallery'
 import { initDemo } from './demo'
@@ -108,6 +109,23 @@ function languages() {
   })
 }
 
+function revealExamples() {
+  // Start each example once, when someone actually reaches it. Keep the
+  // finished state visible with reduced motion and in background tabs.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('arrived')
+        observer.unobserve(entry.target)
+      }
+    },
+    { threshold: 0.24 },
+  )
+  for (const area of document.querySelectorAll('.exhibit, .papers, .demo-stage, #gallery, .fan'))
+    observer.observe(area)
+}
+
 function returning() {
   const editor = document.querySelector<HTMLElement>('[data-editor]')!
   const resume = document.querySelector<HTMLElement>('[data-continue]')!
@@ -130,5 +148,6 @@ if (action) location.replace('/editor/?' + action)
 else {
   menu()
   languages()
+  revealExamples()
   returning()
 }

@@ -1,0 +1,134 @@
+import { expect, test } from '@playwright/test'
+import { templates, isColumns } from '../src/catalog'
+import { createResume } from '../src/model'
+import { encodeBackup, decodeBackup, makeDraft } from '../src/backup'
+
+test('each advertised layout survives an editable backup with the original section order', () => {
+  const list = templates.map(({ id }) => {
+    const data = createResume(false)
+    data.design.template = id
+    data.profile.fullName = 'Olivia Stone'
+    data.sections[1].column = 'side'
+    return makeDraft(data)
+  })
+  const result = decodeBackup(encodeBackup(list))
+  expect(result.map((d) => d.data)).toEqual(list.map((d) => d.data))
+})
+
+test('gallery filters, comparison, zoom and returning to all templates work together', async ({ page }) => {
+  await page.goto('/#templates')
+  const cards = page.locator('#gallery li:visible')
+  await expect(cards).toHaveCount(12)
+  for (const [filter, count] of [
+    ['single', templates.filter((t) => !isColumns(t.id)).length],
+    ['first', 4],
+    ['columns', 4],
+  ] as const) {
+    const trigger = page.locator('[data-filter=' + filter + ']')
+    await trigger.press('Enter')
+    await expect(trigger).toHaveAttribute('aria-pressed', 'true')
+    await expect(cards).toHaveCount(count)
+    const names = await cards.locator('h3').allTextContents()
+    await cards.first().getByRole('button').press('Enter')
+    const dialog = page.getByRole('dialog')
+    for (const name of names) {
+      await expect(dialog).toHaveAccessibleName(name)
+      await page.keyboard.press('ArrowRight')
+    }
+    await expect(dialog).toHaveAccessibleName(names[0])
+    await page.keyboard.press('Escape')
+  }
+  await page.locator('.rail a').press('Enter')
+  await expect(cards).toHaveCount(templates.length)
+})
+
+test('the job comparison, review, library and paired documents are visible in both languages', async ({
+  page,
+}) => {
+  await page.goto('/#why')
+  const tour = page.locator('#why')
+  const dialog = page.getByRole('dialog')
+  const pair = page.locator('.read-pair')
+  for (const lang of ['en', 'id']) {
+    await page.locator('#language').selectOption(lang)
+    await expect(tour.locator('.exhibit:visible')).toHaveCount(3)
+    await expect(tour.locator('.files')).toContainText(
+      lang === 'id' ? 'CV utama Olivia' : 'Olivia’s master resume',
+    )
+    await expect(tour.locator('.missing')).toHaveText(lang === 'id' ? 'Pemetaan GIS' : 'GIS mapping')
+    await expect(tour.locator('.correction')).toContainText(
+      lang === 'id' ? 'baris yang berulang' : 'repeated line',
+    )
+    await pair.press('Enter')
+    await expect(dialog).toHaveAccessibleName(lang === 'id' ? 'Surat lamaran' : 'Cover letter')
+    await expect(dialog.locator('img')).toHaveAttribute('src', '/previews/letter.webp')
+    await dialog.locator('img').evaluate((i) => (i as HTMLImageElement).decode())
+    await dialog.locator('.zoom').press('Enter')
+    await expect(dialog.locator('.zoom')).toHaveAttribute('aria-pressed', 'true')
+    await page.keyboard.press('ArrowLeft')
+    await expect(dialog).toHaveAccessibleName(lang === 'id' ? 'CV' : 'Resume')
+    await expect(dialog.locator('img')).toHaveAttribute('src', '/previews/rail.webp')
+    await expect(dialog.locator('.zoom')).toHaveAttribute('aria-pressed', 'false')
+    await expect(dialog.getByRole('link')).toHaveAttribute('href', '/editor/?template=rail')
+    await page.keyboard.press('Escape')
+    await expect(pair).toBeFocused()
+    await page.locator('.featured').press('Enter')
+    await expect(dialog).toHaveAccessibleName('Rail')
+    await page.keyboard.press('Escape')
+  }
+})
+test('a full row advances and a changed hero keeps the writing example and both start links in sync', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await page.locator('[data-layout=graduate]').click()
+  await expect(page.locator('.rewrite')).toContainText('mentoring')
+  await expect(page.locator('.finish .primary')).toHaveAttribute(
+    'href',
+    '/editor/?start=blank&template=graduate',
+  )
+  await expect(page.locator('.finish .actions a').last()).toHaveAttribute('href', '/editor/?import=1')
+  await expect(page.locator('.fan img').last()).toHaveAttribute('src', '/previews/graduate.webp')
+  const range = page.locator('.range')
+  const next = page.getByRole('button', { name: 'Next templates' })
+  await expect(range).toHaveText('1–4 / 12')
+  await next.click()
+  await expect(range).toHaveText('5–8 / 12')
+  await next.click()
+  await expect(range).toHaveText('9–12 / 12')
+  await expect(next).toBeDisabled()
+})
+test.describe('reading the examples on a phone', () => {
+  test.use({ reducedMotion: 'reduce', viewport: { width: 320, height: 590 }, hasTouch: true })
+  test('each scene stays in bounds and remains still with reduced motion', async ({ page }) => {
+    await page.goto('/#why')
+    await page.evaluate(() => document.fonts.ready)
+    for (const id of ['comparison', 'review', 'copies', 'letters']) {
+      const scene = page.locator('#' + id + ' :is(.exhibit,.papers)')
+      await scene.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+      await expect(scene).toBeInViewport({ ratio: 0.98 })
+      expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
+      expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320)
+      if (id !== 'letters')
+        expect(
+          await scene.evaluate((el) => {
+            const bounds = el.getBoundingClientRect()
+            return [...el.children].every((child) => {
+              const rect = child.getBoundingClientRect()
+              return (
+                rect.left >= bounds.left &&
+                rect.top >= bounds.top &&
+                rect.right <= bounds.right &&
+                rect.bottom <= bounds.bottom
+              )
+            })
+          }),
+        ).toBe(true)
+    }
+    await page.locator('.read-pair').tap()
+    await expect(page.getByRole('dialog')).toHaveAccessibleName('Cover letter')
+    await page.locator('dialog .close').tap()
+    await expect(page.getByRole('dialog')).toBeHidden()
+  })
+})

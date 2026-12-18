@@ -32,16 +32,16 @@ export function initDemo(root: HTMLElement, language: 'en' | 'id') {
       ),
     ],
   ]
-  const original = copy('Helped with user research.', 'Membantu dalam riset pengguna.')
+  const original = copy('Helped with a transit map.', 'Membantu membuat peta transportasi umum.')
   const stronger = copy(
-    'Interviewed 12 new users to find out where they got stuck during signup.',
-    'Mewawancarai 12 pengguna baru untuk mencari kendala saat mendaftar.',
+    'Tested high-contrast transit maps with 16 commuters.',
+    'Menguji peta transportasi umum berkontras tinggi bersama 16 komuter.',
   )
   const tip = copy(
     'Use an action verb and a specific detail.',
     'Gunakan kata kerja aktif dan detail yang spesifik.',
   )
-  const role = copy('Product Designer', 'Desainer Produk')
+  const role = copy('Communication Design Graduate', 'Lulusan Desain Komunikasi Visual')
   root.setAttribute('aria-labelledby', 'demo-heading')
   root.innerHTML = `<div class="demo-guide">
       <h2 id="demo-heading">${copy('How it works', 'Cara kerjanya')}</h2>
@@ -56,10 +56,10 @@ export function initDemo(root: HTMLElement, language: 'en' | 'id') {
           <img loading="lazy" width="54" height="54" src="/sample.jpg" alt="">
           <div><h3 data-demo-name>Olivia Bennett</h3><span data-demo-role>${role}</span></div>
         </div>
-        <div class="demo-contacts"><span data-demo-email>olivia@example.com</span><span data-demo-location>San Francisco, CA</span></div>
-        <h4 data-demo-work>${copy('Work Experience', 'Pengalaman Kerja')}</h4>
-        <div class="demo-job"><strong data-demo-title>${role}</strong><span data-demo-dates>2022 – 2025</span></div>
-        <span data-demo-company>Northline Studio</span>
+        <div class="demo-contacts"><span data-demo-email>olivia@bennett.design</span><span data-demo-location>San Francisco, CA</span></div>
+        <h4 data-demo-work>${copy('Projects', 'Proyek')}</h4>
+        <div class="demo-job"><strong data-demo-title>${copy('Transit maps for commuters', 'Peta transportasi umum untuk komuter')}</strong><span data-demo-dates>2026</span></div>
+        <span data-demo-company>${copy('Graduation project', 'Proyek akhir')}</span>
         <div class="demo-edit">
           <label for="demo-line"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4Zm10-10 4 4"/></svg></label>
           <textarea id="demo-line" data-demo-line rows="2" maxlength="160" aria-label="${copy('Edit this sample bullet', 'Edit poin contoh ini')}" aria-describedby="demo-tip demo-privacy" autocomplete="off" autocapitalize="off" spellcheck="false">${original}</textarea>
@@ -69,7 +69,7 @@ export function initDemo(root: HTMLElement, language: 'en' | 'id') {
           <button type="button" data-demo-improve></button>
         </div>
         <h4 data-demo-skills>${copy('Skills', 'Keahlian')}</h4>
-        <span data-demo-tools>${copy('Prototyping, user interviews, Figma', 'Pembuatan prototipe, wawancara pengguna, Figma')}</span>
+        <span data-demo-tools>${copy('Typography, illustration, accessibility, Figma', 'Tipografi, ilustrasi, aksesibilitas, Figma')}</span>
       </article>
       <div class="demo-export">
         <span id="demo-privacy">${copy('Practice only. Edits stay separate from your resume and aren’t saved.', 'Hanya untuk latihan. Perubahan terpisah dari CV Anda dan tidak disimpan.')}</span>
