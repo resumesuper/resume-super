@@ -78,6 +78,9 @@ export function applyStyle(design: Resume['design']) {
   resume.dataset.template = templateId(design.template)
   arrangeSections(resume, resume.classList.contains('letter') ? '' : resume.dataset.template)
   resume.dataset.font = design.font ?? ''
+  resume.dataset.portrait = design.portrait ?? ''
+  resume.dataset.heading = design.heading ?? ''
+  resume.toggleAttribute('data-icons', !!design.icons)
   for (const key of ['tracking', 'leading'] as const) {
     const value = design[key]
     resume.toggleAttribute('data-' + key, value !== undefined)
@@ -93,6 +96,7 @@ export function applyStyle(design: Resume['design']) {
   }
   const style = resume.style
   style.setProperty('--accent', design.color)
+  style.setProperty('--band', design.color + '1a')
   for (const key of ['size', 'margin', 'gap'] as const) style.setProperty('--' + key, design[key] + 'px')
 }
 

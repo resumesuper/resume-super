@@ -2,6 +2,9 @@ export const id: Record<string, string> = {
   'Version history': 'Riwayat versi',
   'Version preview': 'Pratinjau versi',
   Version: 'Versi',
+  'Section icons': 'Ikon bagian',
+  'Square photo': 'Foto persegi',
+  'Rounded photo': 'Foto bersudut membulat',
   'Current resume': 'CV saat ini',
   'Preview a previous save before restoring it.': 'Lihat versi terdahulu sebelum memulihkannya.',
   'Earlier versions will appear here as you edit this resume.':

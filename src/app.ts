@@ -3,7 +3,17 @@ import { desktopFormat } from './format'
 import { t, savedLanguage, setLanguage } from './locale'
 import { edited, marks, put, renderMarks, spliceLines, splitLine } from './marks'
 import { installGuidance } from './guidance'
-import { createResume, entry, History, isText, kinds, section, type Kind, type Resume } from './model'
+import {
+  createResume,
+  entry,
+  History,
+  isDesignChoice,
+  isText,
+  kinds,
+  section,
+  type Kind,
+  type Resume,
+} from './model'
 import { $, all, choice, contents, design, escape, gallery, icon, render, fields, setters, tool } from './ui'
 import {
   applyStyle,
@@ -115,7 +125,7 @@ function toast(message: string) {
   toastTimer = window.setTimeout(() => (el.hidden = true), 3300)
 }
 function sidebar() {
-  panel.innerHTML = designing ? design(data) : contents(data, files.session.draft.sample, cover)
+  panel.innerHTML = designing ? design(data, cover) : contents(data, files.session.draft.sample, cover)
   if (!tip) $('#hint')?.remove()
   btn('content').setAttribute('aria-pressed', String(!designing))
   btn('design').setAttribute('aria-pressed', String(designing))
@@ -503,11 +513,24 @@ resume.addEventListener('beforeinput', (event) => {
   }
 })
 panel.addEventListener('change', (e) => {
-  const select = e.target
-  if (!(select instanceof HTMLSelectElement) || select.id !== 'font-family') return
-  history.checkpoint(data, position())
-  if (select.value === 'inter' || select.value === 'serif') data.design.font = select.value
-  else delete data.design.font
+  const control = e.target
+  const style = data.design
+  if (control instanceof HTMLInputElement && control.id === 'section-icons') {
+    history.checkpoint(data, position())
+    if (control.checked) style.icons = true
+    else delete style.icons
+  } else if (control instanceof HTMLSelectElement) {
+    const {
+      value,
+      dataset: { design: key },
+    } = control
+    if (key !== 'font' && key !== 'heading' && key !== 'portrait') return
+    history.checkpoint(data, position())
+    if (!value) delete style[key]
+    else if (key === 'font' && isDesignChoice(key, value)) style.font = value
+    else if (key === 'heading' && isDesignChoice(key, value)) style.heading = value
+    else if (key === 'portrait' && isDesignChoice(key, value)) style.portrait = value
+  } else return
   changed()
   applyStyle(data.design)
   queueLayout()

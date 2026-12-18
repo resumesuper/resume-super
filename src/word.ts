@@ -13,6 +13,7 @@ import { safeLink } from './marks'
 import type { Resume } from './model'
 import { all } from './ui'
 import { resume } from './layout'
+import { portraitPng } from './templates'
 
 function color(style: CSSStyleDeclaration) {
   return style.color
@@ -40,7 +41,7 @@ function runs(field: HTMLElement) {
           break: i ? 1 : undefined,
           bold: Number(style.fontWeight) >= 600,
           italics: style.fontStyle === 'italic',
-          font: style.fontFamily.includes('Serif') ? 'Georgia' : 'Arial',
+          font: /Source Serif 4|Lora/.test(style.fontFamily) ? 'Georgia' : 'Arial',
           color: color(style),
           size: Math.round(parseFloat(style.fontSize) * 1.5),
           underline: href ? {} : undefined,
@@ -54,14 +55,7 @@ function runs(field: HTMLElement) {
 function portrait() {
   const image = resume.querySelector<HTMLImageElement>('.portrait img')
   if (!image) return
-  const canvas = document.createElement('canvas')
-  canvas.width = canvas.height = 260
-  const ctx = canvas.getContext('2d')!
-  ctx.beginPath()
-  ctx.arc(130, 130, 130, 0, 2 * Math.PI)
-  ctx.clip()
-  ctx.drawImage(image, 0, 0, 260, 260)
-  const data = Uint8Array.from(atob(canvas.toDataURL().split(',')[1]), (c) => c.charCodeAt(0))
+  const data = Uint8Array.from(atob(portraitPng(image, 260).split(',')[1]), (c) => c.charCodeAt(0))
   return new ImageRun({
     type: 'png',
     data,

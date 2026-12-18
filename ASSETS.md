@@ -8,7 +8,7 @@ A single photorealistic square 1:1, high-quality natural professional headshot f
 
 ## Bundled assets
 
-Inter and Source Serif 4 are self-hosted via Fontsource. The PDF exporter embeds subsets of the local regular and italic faces at the weights used on the page. The seven WebP gallery images in `public/previews/` are captured from the local editor using fictional data by `scripts/previews.mjs`. The interface and contact icons come from Lucide. Distribution notices are included in `public/third-party-notices.txt`.
+Inter, Source Serif 4, DM Sans and Lora are self-hosted via Fontsource. The browser requests only the faces used on the page. The PDF exporter embeds subsets of local regular and italic faces at the selected weights. The seven WebP gallery images in `public/previews/` are captured from the local editor using fictional data by `scripts/previews.mjs`. The interface, contacts and optional section icons use Lucide. Distribution notices are included in `public/third-party-notices.txt`.
 
 ## Document tools
 

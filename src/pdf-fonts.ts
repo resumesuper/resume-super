@@ -15,6 +15,22 @@ import serif600Normal from '@fontsource/source-serif-4/files/source-serif-4-lati
 import serif600Italic from '@fontsource/source-serif-4/files/source-serif-4-latin-600-italic.woff?url'
 import serif700Normal from '@fontsource/source-serif-4/files/source-serif-4-latin-700-normal.woff?url'
 import serif700Italic from '@fontsource/source-serif-4/files/source-serif-4-latin-700-italic.woff?url'
+import dm400Normal from '@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff?url'
+import dm400Italic from '@fontsource/dm-sans/files/dm-sans-latin-400-italic.woff?url'
+import dm500Normal from '@fontsource/dm-sans/files/dm-sans-latin-500-normal.woff?url'
+import dm500Italic from '@fontsource/dm-sans/files/dm-sans-latin-500-italic.woff?url'
+import dm600Normal from '@fontsource/dm-sans/files/dm-sans-latin-600-normal.woff?url'
+import dm600Italic from '@fontsource/dm-sans/files/dm-sans-latin-600-italic.woff?url'
+import dm700Normal from '@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff?url'
+import dm700Italic from '@fontsource/dm-sans/files/dm-sans-latin-700-italic.woff?url'
+import lora400Normal from '@fontsource/lora/files/lora-latin-400-normal.woff?url'
+import lora400Italic from '@fontsource/lora/files/lora-latin-400-italic.woff?url'
+import lora500Normal from '@fontsource/lora/files/lora-latin-500-normal.woff?url'
+import lora500Italic from '@fontsource/lora/files/lora-latin-500-italic.woff?url'
+import lora600Normal from '@fontsource/lora/files/lora-latin-600-normal.woff?url'
+import lora600Italic from '@fontsource/lora/files/lora-latin-600-italic.woff?url'
+import lora700Normal from '@fontsource/lora/files/lora-latin-700-normal.woff?url'
+import lora700Italic from '@fontsource/lora/files/lora-latin-700-italic.woff?url'
 
 export const sources: Record<string, string> = {
   'inter-400-normal': inter400Normal,
@@ -33,4 +49,20 @@ export const sources: Record<string, string> = {
   'serif-600-italic': serif600Italic,
   'serif-700-normal': serif700Normal,
   'serif-700-italic': serif700Italic,
+  'dm-400-normal': dm400Normal,
+  'dm-400-italic': dm400Italic,
+  'dm-500-normal': dm500Normal,
+  'dm-500-italic': dm500Italic,
+  'dm-600-normal': dm600Normal,
+  'dm-600-italic': dm600Italic,
+  'dm-700-normal': dm700Normal,
+  'dm-700-italic': dm700Italic,
+  'lora-400-normal': lora400Normal,
+  'lora-400-italic': lora400Italic,
+  'lora-500-normal': lora500Normal,
+  'lora-500-italic': lora500Italic,
+  'lora-600-normal': lora600Normal,
+  'lora-600-italic': lora600Italic,
+  'lora-700-normal': lora700Normal,
+  'lora-700-italic': lora700Italic,
 }

@@ -47,6 +47,18 @@ export function isColumns(template: string) {
   return template === 'duo' || template === 'rail'
 }
 
+// Use the portrait's percentage radius in both file formats, independent of zoom.
+export function portraitPng(image: HTMLImageElement, size: number) {
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = size
+  const ctx = canvas.getContext('2d')!
+  const radius = parseFloat(getComputedStyle(image).borderTopLeftRadius) / 100
+  ctx.roundRect(0, 0, size, size, size * Math.min(radius, 0.5))
+  ctx.clip()
+  ctx.drawImage(image, 0, 0, size, size)
+  return canvas.toDataURL('image/png')
+}
+
 export function defaultColumn(kind: string): 'main' | 'side' {
   return ['skills', 'language', 'certificate', 'custom'].includes(kind) ? 'side' : 'main'
 }

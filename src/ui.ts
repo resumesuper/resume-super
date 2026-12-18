@@ -57,6 +57,8 @@ import {
 } from 'lucide'
 import { marks, renderMarks, type Binding } from './marks'
 import {
+  designOptions,
+  type DesignOption,
   isText,
   kinds,
   emptyLetter,
@@ -188,8 +190,31 @@ export function contents(data: Resume, sample = false, cover = false) {
     <div id="hint"><span>${icon('tip')}</span><p><span id="guide-text" role="status">${sample ? 'Try editing this example, or start yours without the sample text or photo.' : 'Select a field to edit it. Empty fields disappear in Preview and your PDF.'}</span>${sample ? '<button data-action="blank">Start with a blank resume</button>' : ''}</p>${tool('dismiss', 'x', 'Dismiss tip')}</div>`
 }
 
-export const colors = ['#2c58c7', '#192438', '#087767', '#7e45ad', '#b23e5e', '#a55616']
-export function design(data: Resume) {
+export const colors = {
+  Blue: '#2c58c7',
+  Ink: '#192438',
+  Teal: '#087767',
+  Purple: '#7e45ad',
+  Rose: '#b23e5e',
+  Brown: '#a55616',
+  Ocean: '#08678b',
+  Slate: '#495e76',
+  Forest: '#377036',
+  Plum: '#873969',
+  Brick: '#a23a32',
+  Ochre: '#84600b',
+}
+export function design(data: Resume, cover = false) {
+  const select = (key: DesignOption, label: string, id: string) =>
+    `<label class="typeface">${label}<select id="${id}" data-design="${key}">
+      <option value="">${key === 'portrait' ? 'Circle' : 'Template default'}</option>
+      ${Object.entries(designOptions[key])
+        .map(
+          ([value, name]) =>
+            `<option value="${value}" ${data.design[key] === value ? 'selected' : ''}>${name}</option>`,
+        )
+        .join('')}
+    </select></label>`
   const slider = (
     key: 'size' | 'gap' | 'margin' | 'leading' | 'tracking',
     label: string,
@@ -207,19 +232,22 @@ export function design(data: Resume) {
   ${current.id !== data.design.template ? '<p class="fine">Saved template unavailable. Showing Classic until you choose another.</p>' : ''}
   <h2>Page size</h2>
   <div class="size-switch">${['a4', 'letter'].map((key) => `<button data-action="paper" data-paper="${key}" aria-pressed="${data.design.paper === key}">${key === 'a4' ? 'A4' : 'US Letter'}</button>`).join('')}</div>
-  <h2>Accent color</h2><div class="swatches">${colors
+  <h2>Accent color</h2><div class="swatches">${Object.entries(colors)
     .map(
-      (color, i) =>
-        `<button style="--swatch:${color}" aria-label="${['Blue', 'Ink', 'Teal', 'Purple', 'Rose', 'Brown'][i]}" aria-pressed="${color === data.design.color}" data-action="color" data-color="${color}">${icon('check')}</button>`,
+      ([name, color]) =>
+        `<button style="--swatch:${color}" aria-label="${name}" title="${name}" aria-pressed="${color === data.design.color}" data-action="color" data-color="${color}">${icon('check')}</button>`,
     )
     .join('')}</div>
-  <label class="typeface">Font family<select id="font-family">
-    <option value="">Template default</option>
-    <option value="inter" ${data.design.font === 'inter' ? 'selected' : ''}>Inter</option>
-    <option value="serif" ${data.design.font === 'serif' ? 'selected' : ''}>Source Serif 4</option>
-  </select></label>
+  ${select('font', 'Font family', 'font-family')}
+  ${
+    cover
+      ? ''
+      : `<div class="section-look">${select('heading', 'Section headings', 'heading-style')}
+    <label><input type="checkbox" id="section-icons" ${data.design.icons ? 'checked' : ''}>Show section icons</label></div>`
+  }
   ${slider('size', 'Font size', 13, 18)}${slider('gap', 'Section spacing', 14, 40)}${slider('margin', 'Page margins', 32, 74)}
   ${slider('leading', 'Line spacing', 1.2, 1.7, 0.05, '×', 1.5)}${slider('tracking', 'Letter spacing', -0.02, 0.05, 0.005, ' em', 0)}
+  ${select('portrait', 'Photo shape', 'portrait-shape')}
   <button class="btn wide" data-action="photo">${icon('photo')}Profile photo</button>
   <button class="btn text-btn wide" data-action="reset-style">${icon('reset')}Reset design</button>`
 }
@@ -270,7 +298,7 @@ function renderSection(s: Section) {
   const heading = field(s.id, s.label, kinds[s.kind], (v) => (s.label = v), 'section-name', s, 'label')
   return `<section data-id="${escape(s.id)}" class="part" ${s.column ? 'data-column="' + s.column + '"' : ''}>
     <div class="unit heading" data-keep>
-      ${heading}<div class="rule"></div>
+      <div class="heading-label"><span class="heading-icon" aria-hidden="true">${icon(s.kind)}</span>${heading}</div><div class="rule"></div>
       <div class="inline-tools">
         ${single ? '' : tool('add-entry', 'plus', 'Add entry to ' + label)}
         ${tool('section-menu', 'more', 'Manage ' + label)}

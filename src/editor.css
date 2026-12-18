@@ -216,10 +216,6 @@
   :lang(id) #touch-editor .next-field span {
     display: none;
   }
-  :lang(id) .writing-options button {
-    padding-inline: 9px;
-    font-size: 13px;
-  }
 }
 @media (max-width: 370px) {
   :lang(id) #touch-editor .btn.add {
@@ -262,4 +258,74 @@
     font-size: 13px;
     min-height: 36px;
   }
+}
+
+#controls .swatches {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 13px 4px;
+  justify-items: center;
+  margin: 16px 0 24px;
+}
+.section-look {
+  border-block: 1px solid var(--border);
+  padding: 16px 0 12px;
+  margin: 0 0 20px;
+}
+.section-look .typeface {
+  margin-bottom: 4px;
+}
+.section-look label:last-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 13px;
+  min-height: 40px;
+  cursor: pointer;
+}
+#section-icons {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--blue);
+}
+
+dialog:has(.review-tools) {
+  width: min(468px, calc(100% - 24px));
+}
+.review-tools {
+  display: grid;
+  gap: 6px;
+  padding-block: 8px;
+}
+.review-tools button {
+  border: 1px solid #dbe3f3;
+  border-radius: 10px;
+  font-weight: 600;
+  color: #21396c;
+  background: #f7faff;
+}
+.review-tools button:hover {
+  background: #edf3ff;
+  border-color: #a2b6de;
+}
+.review-tools .choice svg:first-child {
+  color: #244fac;
+}
+.review-tools ~ .fine {
+  margin-top: 0;
+  padding-inline: 10px;
+}
+.pdf-verdict strong,
+.pdf-verdict h3 {
+  font-size: 14px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+.pdf-verdict .reading {
+  max-height: clamp(106px, 88dvh - 320px, 42dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
 }

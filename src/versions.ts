@@ -1,5 +1,6 @@
 import { LIMITS, type Draft } from './backup'
-import { kinds, type Resume } from './model'
+import { designOptions, kinds, type Resume } from './model'
+import { t } from './locale'
 import type { Caret } from './selection'
 import {
   deleteAchievement,
@@ -9,7 +10,7 @@ import {
   type Achievement,
 } from './storage'
 import { templates } from './templates'
-import { $, all, escape, icon } from './ui'
+import { $, all, colors, escape, icon } from './ui'
 import './versions.css'
 
 type Modal = (title: string, html: string) => void
@@ -32,9 +33,22 @@ function timestamp(doc: Draft) {
 
 function versionDetails(doc: Draft) {
   const design = doc.data.design
-  const template = templates.find((t) => t.id === design.template) ?? templates[0]
+  const template = templates.find((item) => item.id === design.template) ?? templates[0]
+  const accent = Object.entries(colors).find(([, value]) => value === design.color.toLowerCase())
+  const style = [
+    template.name,
+    design.paper === 'a4' ? 'A4' : 'US Letter',
+    design.size + 'px',
+    accent ? t(accent[0]) : design.color,
+    design.font && designOptions.font[design.font],
+    design.heading && t(designOptions.heading[design.heading]),
+    design.icons && t('Section icons'),
+    design.portrait && t(design.portrait === 'square' ? 'Square photo' : 'Rounded photo'),
+  ]
+    .filter(Boolean)
+    .join(' · ')
   return `<span class="version-meta"><span>Version</span> ${doc.revision} · <span translate="no">${timestamp(doc)}</span></span>
-    <span class="version-style"><span translate="no">${escape(template.name)}</span> · ${design.paper === 'a4' ? 'A4' : 'US Letter'} · ${design.size}px</span>`
+    <span class="version-style" translate="no">${escape(style)}</span>`
 }
 
 // Surface the earlier value that distinguishes adjacent saves, so several
@@ -91,8 +105,9 @@ function preview(data: Resume) {
     .map((part) => `<div translate="no">${escape(part)}</div>`)
     .join('')
   const letter = paragraphs ? '<h4>Cover letter</h4>' + paragraphs : ''
+  const radius = data.design.portrait === 'square' ? '0' : data.design.portrait === 'rounded' ? '16%' : '50%'
   const photo = data.photo
-    ? `<img alt="Profile photo" width="48" height="48" src="${escape(data.photo)}">`
+    ? `<img alt="Profile photo" width="48" height="48" style="border-radius:${radius}" src="${escape(data.photo)}">`
     : ''
   return `<div class="version-page" role="region" aria-label="Version preview" tabindex="0" style="border-top-color:${data.design.color}">
     ${photo}<strong translate="no">${escape(fullName)}</strong><div translate="no">${escape(role)}</div>

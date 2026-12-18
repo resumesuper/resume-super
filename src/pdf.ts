@@ -1,14 +1,26 @@
 import { PDFDocument, PDFHexString, rgb, setCharacterSpacing } from 'pdf-lib'
 import fontkit from '@pdf-lib/fontkit'
 import { safeLink } from './marks'
+import { designOptions, isDesignChoice } from './model'
+import { portraitPng } from './templates'
 import { sources } from './pdf-fonts'
 import { all } from './ui'
 import { HEIGHT, WIDTH, STEP, pages, resume, scale, textRows } from './layout'
 
 const pt = 72 / 96
 
+// Fraction of the browser's line box below the baseline, using the local
+// fonts' descent / (ascent + descent). Shared by all weights and styles.
+const descents: Record<keyof typeof designOptions.font, number> = {
+  inter: 494 / (1984 + 494),
+  serif: 335 / (1036 + 335),
+  dm: 310 / (992 + 310),
+  lora: 274 / (1006 + 274),
+}
+const faces = Object.entries(designOptions.font)
+
 function fontKey(style: CSSStyleDeclaration) {
-  const family = style.fontFamily.includes('Source Serif 4') ? 'serif' : 'inter'
+  const family = faces.find(([, name]) => style.fontFamily.includes(name))?.[0]
   return [family, style.fontWeight, style.fontStyle].join('-')
 }
 
@@ -26,7 +38,9 @@ async function embedFonts(pdf: PDFDocument) {
     [...required].map(async (key) => {
       const url = sources[key]
       const [family, weight, style] = key.split('-')
-      const face = style + ' ' + weight + ' 16px ' + (family === 'serif' ? '"Source Serif 4"' : 'Inter')
+      if (!isDesignChoice('font', family)) throw new Error('Font unavailable')
+      const descent = descents[family]
+      const face = style + ' ' + weight + ' 16px "' + designOptions.font[family] + '"'
       // A failed screen font changes the measured line widths, even if the PDF font loads.
       if (!url || !document.fonts.check(face)) throw new Error('Font unavailable')
       const response = await fetch(url).catch(() => undefined)
@@ -35,7 +49,7 @@ async function embedFonts(pdf: PDFDocument) {
         subset: true,
         features: { liga: false, calt: false },
       })
-      return [key, { font, chars: new Set(font.getCharacterSet()) }] as const
+      return [key, { font, descent, chars: new Set(font.getCharacterSet()) }] as const
     }),
   )
   return new Map(fonts)
@@ -47,29 +61,24 @@ function color(css: string) {
 }
 
 async function rasterize(el: HTMLElement, size: number) {
+  if (el instanceof HTMLImageElement) return portraitPng(el, size)
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = size
   const ctx = canvas.getContext('2d')!
-  if (el instanceof HTMLImageElement) {
-    ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2)
-    ctx.clip()
-    ctx.drawImage(el, 0, 0, size, size)
-  } else {
-    const svg = el.cloneNode(true) as SVGElement
-    svg.setAttribute('stroke', getComputedStyle(el).color)
-    svg.setAttribute('stroke-width', '2')
-    svg.setAttribute('width', String(size))
-    svg.setAttribute('height', String(size))
-    const image = new Image()
-    image.src =
-      'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg))
-    await image.decode()
-    ctx.drawImage(image, 0, 0)
-  }
+  const svg = el.cloneNode(true) as SVGElement
+  svg.setAttribute('stroke', getComputedStyle(el).color)
+  svg.setAttribute('stroke-width', '2')
+  svg.setAttribute('width', String(size))
+  svg.setAttribute('height', String(size))
+  const image = new Image()
+  image.src =
+    'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg))
+  await image.decode()
+  ctx.drawImage(image, 0, 0)
   return canvas.toDataURL('image/png')
 }
 
-export async function exportPdf(name: string) {
+export async function buildPdf(name: string) {
   const pdf = await PDFDocument.create()
   pdf.setTitle(name)
   pdf.setCreator('ResumeSuper')
@@ -91,7 +100,10 @@ export async function exportPdf(name: string) {
 
   const images: Promise<void>[] = []
   // Walk the document in reading order. Keep text as Unicode PDF text, not a screenshot.
-  for (const el of all('.field,.column-accent,.masthead,.rule,.dot,.contact svg,.portrait img', resume)) {
+  for (const el of all(
+    '.field,.column-accent,.masthead,.rule,.dot,.contact svg,.portrait img,.heading-icon svg,[data-heading="band"] .heading-label',
+    resume,
+  )) {
     const rect = el.getBoundingClientRect()
     if (!rect.width || !rect.height) continue
     const style = getComputedStyle(el)
@@ -104,7 +116,7 @@ export async function exportPdf(name: string) {
         const container = node.parentElement!
         const style = getComputedStyle(container)
         const key = fontKey(style)
-        const { font, chars } = fonts.get(key)!
+        const { font, descent, chars } = fonts.get(key)!
         const size = parseFloat(style.fontSize) * pt
         const href = container.closest('a')?.getAttribute('href')
         for (const row of textRows(node)) {
@@ -122,7 +134,7 @@ export async function exportPdf(name: string) {
           const spacing = (width - font.widthOfTextAtSize(text, size)) / letters.length
           page.pushOperators(setCharacterSpacing(spacing))
           // The Range gives the font box. Use each bundled face's ascent/descent to find its baseline.
-          const baseline = y + height * (key.startsWith('serif-') ? 335 / (1036 + 335) : 494 / (1984 + 494))
+          const baseline = y + height * descent
           const ink = color(style.color)
           page.drawText(text, { font, size, color: ink, x, y: baseline })
           // A wrapped link gets a separate annotation for each rendered row.
@@ -156,14 +168,14 @@ export async function exportPdf(name: string) {
       }
     } else {
       const { page, x, y, width, height } = position(rect)
-      if (el.matches('.rule,.masthead,.column-accent')) {
+      if (el.matches('.rule,.masthead,.column-accent,.heading-label')) {
         page.drawRectangle({
           x,
           y,
           width,
           height,
           color: color(style.backgroundColor),
-          opacity: Number(style.opacity),
+          opacity: Number(style.opacity) * Number(style.backgroundColor.match(/[\d.]+/g)?.[3] ?? 1),
         })
       } else if (el.classList.contains('dot')) {
         page.drawCircle({
@@ -182,7 +194,11 @@ export async function exportPdf(name: string) {
     }
   }
   await Promise.all(images)
-  const file = new Blob([new Uint8Array(await pdf.save())], { type: 'application/pdf' })
+  return pdf.save()
+}
+
+export async function exportPdf(name: string) {
+  const file = new Blob([new Uint8Array(await buildPdf(name))], { type: 'application/pdf' })
   const link = document.createElement('a')
   link.href = URL.createObjectURL(file)
   link.download = name.replace(/[/\\:*?"<>|]/g, '-') + '.pdf'
