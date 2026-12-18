@@ -1,10 +1,10 @@
 # ResumeSuper product roadmap
 
-**19 December 2026 · Development first · Phase four implemented locally**
+**19 December 2026 · Development first · Phase five in progress**
 
 [Current build and test results](docs/product/DELIVERY.md) · [Open the local editor](http://127.0.0.1:5173/)
 
-The local editor includes seven layouts, guided writing, PDF and Word tools, a matching cover letter, a local library and recovery. Applicant sessions and physical device checks remain open. Public website work, SEO, marketing, donations and deployment are paused.
+The local editor includes seven layouts, guided writing, PDF and Word tools, a matching cover letter, a local library and recovery. Homepage design and development are approved locally. Applicant sessions and physical device checks remain open. SEO, marketing, donations and deployment are paused.
 
 [Product research](docs/product/RESEARCH.md) · [Milestones and acceptance criteria](docs/product/MILESTONES.md) · [M2 implementation backlog](docs/product/M2.md) · [Usability and launch checks](docs/product/VALIDATION.md)
 
@@ -25,6 +25,20 @@ Our primary audience is a first-time or occasional applicant who is unsure what 
 5. **Review and download.** A short, optional check links directly to fixes. Preview hides empty content. Download produces selectable text in reading order. Keep an editable backup available separately.
 6. **Apply again.** Duplicate a master, reuse relevant achievements, tailor a few lines and the accompanying letter, then export. Keep the original intact.
 
+## Phase five · Homepage and visual identity
+
+Build the local entry experience described in [the development brief](ULTRA.md). Test original gradient treatments and a legible example, then connect the whole journey to the editor.
+
+| Area | Acceptance check |
+|---|---|
+| First visit | A clean start and import are visible. Return visits offer a private shortcut. |
+| Templates | All seven designs open larger examples and start an independent draft with the chosen template. |
+| How it works | Choose a design, improve a line with guidance and try PDF output without saving the example. |
+| Benefits and FAQ | Explain costs, storage, privacy, output and recovery in plain language. Offer a final way to start. |
+| Quality | Check both languages, keyboard, touch, reduced motion, responsiveness, speed, draft continuity and local-only requests. |
+
+Phase six remains applicant validation and release preparation. Phase seven requires explicit approval for a public release.
+
 ## Phase four · Product polish and usability
 
 All five [walkthroughs](ULTRA.md) have run with fictional applications. The [delivery record](docs/product/DELIVERY.md) describes the engineering checks and fixes. The next product decision is whether applicants can start and finish independently.
@@ -37,7 +51,7 @@ All five [walkthroughs](ULTRA.md) have run with fictional applications. The [del
 | P1 · Mobile | Indonesian applicant | Labeled field navigation skips headings. Editing controls fit short landscape layouts. Pending changes request a browser warning on exit. |
 | P1 · Reliability | Returning applicant | Compare conflicting revisions before discarding edits. Canceled backup reads and slow imports leave the next task alone. |
 
-Use the [five-second observation and applicant protocol](docs/product/VALIDATION.md#phase-four-observation-guide) to check the first click and whether eight of ten applicants can complete a correct PDF in ten minutes. Require at least four of five in each device group, zero unintended example content and zero lost drafts. The planned homepage, open-source release and launch remain deferred.
+Use the [five-second observation and applicant protocol](docs/product/VALIDATION.md#phase-four-observation-guide) to check the first click and whether eight of ten applicants can complete a correct PDF in ten minutes. Require at least four of five in each device group, zero unintended example content and zero lost drafts.
 
 ## Phase three · Implemented locally
 
@@ -65,7 +79,7 @@ The owner moved the following work into the local editor before release. Each pr
 
 Keep existing drafts readable, protect originals on import and keep file processing in the browser. [The engineering brief](ULTRA.md) sets out the full scope. The release gates below still apply.
 
-## Homepage direction · Deferred until editor validation
+## Homepage direction
 
 The first screen should reassure a person who has never written a resume. Novorésumé sets the benchmark for ease of use. Use our own visual language, illustrations, examples and words throughout. Test the first impression in English and Indonesian.
 
@@ -74,7 +88,7 @@ The first screen should reassure a person who has never written a resume. Novor�
 - **Remove uncertainty before the first click.** Say that downloading is free, no account is required and drafts stay in this browser. Show how the page changes when someone edits a line. Keep template browsing optional and advanced settings inside the editor.
 - **Make the phone view equally useful.** Keep the action and a readable document excerpt on the first screen. Check keyboard order, large text, reduced motion and slow connections. Load the editor and file tools only when needed.
 
-Before committing to a visual treatment, show the first screen briefly to people outside software and design. Ask what they can make, where they would start and what they expect to pay. Watch the first click, record hesitation and run [task A](docs/product/VALIDATION.md) from that screen. A polished page still needs evidence that people can finish. The early local prototype is a reference only. This direction does not authorize implementation, publication or outreach.
+When applicant observation is authorized, show the first screen briefly to people outside software and design. Ask what they can make, where they would start and what they expect to pay. Watch the first click, record hesitation and run [task A](docs/product/VALIDATION.md) from that screen. The early local prototype is a reference only. Publication and outreach stay deferred.
 
 ## Delivery sequence
 

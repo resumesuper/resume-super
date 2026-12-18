@@ -2,13 +2,25 @@
 
 ## Current handoff
 
-Phase four began at `bfa8e0f`. All five engineering priorities are implemented locally through `d7a906c`. The [delivery record](docs/product/DELIVERY.md) covers the findings, automated checks and remaining risks. The [roadmap](ROADMAP.md) includes a proposed public first screen. The public site remains deferred.
+Phase five begins at `0ecbf23`. The owner authorized local design and development of the homepage. Keep public deployment, SEO, marketing campaigns, outreach, donations, licensing and release decisions deferred. The [delivery record](docs/product/DELIVERY.md) covers earlier checks. Follow the [roadmap](ROADMAP.md) and the brief below.
 
 For the next review, use the [phase four observation guide](docs/product/VALIDATION.md#phase-four-observation-guide) and the applicant tasks A–C. Check first impressions separately from timed sessions. The five scripted walkthroughs used fictional applications. Real applicants, on-screen keyboards on physical phones, screen readers and release gates still need independent evidence. No outreach or publication is authorized.
 
 Keep comparisons temporary, writing suggestions optional and old documents readable. Recheck browser Back after leaving an open comparison, delayed file tools after cancellation and concurrent changes during recovery. The [editor guide](README.md#tailor-and-check-a-resume) gives the steps.
 
 Protect the first application, second copy and browser transfer as the editor evolves. Run the seven-design, two-paper, three-length matrix. Check the resume and letter separately, including Word reflow, formatted links, language switching, import review, previous versions and saved achievements. Treat the original brief below as historical context.
+
+## Phase five development brief
+
+Build a welcoming, original homepage for people who have never written a resume. Compare visual concepts, inspect the integrated design at phone and desktop sizes, and refine the result. Keep the existing editor accessible directly and preserve its performance, privacy and data formats.
+
+1. **First impression.** Use a luminous gradient, readable type and an original illustration built around an example resume. Make a clean start, PDF or Word import and returning to local work obvious. Say what is free and where drafts live.
+2. **Template gallery.** Offer all seven actual templates with useful descriptions, larger previews and direct starts. Leave existing work intact.
+3. **Learn by doing.** Show how to choose a design, write a stronger line and download a PDF in an interactive three-step example. Keep example changes out of personal drafts and the library.
+4. **Trust and support.** Explain free downloads, editable Word files, privacy, local backups and limits. Include concise answers to common questions and a clear final action. Avoid fabricated reviews, usage figures and hiring claims.
+5. **Integration.** Serve the homepage at `/` and the editor at `/editor/` on the original development origin. Preserve bookmarked editor actions. Support English and Indonesian, keyboards, touch, narrow layouts, zoom and reduced motion. Never expose personal document details on the homepage. Defer editor and file code until needed.
+
+The UI/UX, frontend, storage, PDF and QA specialists own separate reviews and implementation areas. The lead owns design selection, navigation, integration, tests and local commits. Exercise a first application from the homepage, import, a return visit and safe second copies with fictional data. Check initial requests and the 50,000 gzip byte JavaScript budget for both entries. Run `npm run measure` and `npm run verify` sequentially. Record actual evidence and keep real applicant and device validation open.
 
 ## Phase four development brief
 

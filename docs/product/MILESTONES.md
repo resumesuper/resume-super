@@ -87,7 +87,7 @@ Preserve the existing draft, separate examples from real content and give each p
 
 ## M7 · Public website and open-source release
 
-**On hold while development and validation take priority.** See the [homepage direction](../../ROADMAP.md#homepage-direction--deferred-until-editor-validation) for the first screen and first-use checks.
+**Local homepage work is approved. Publishing remains on hold.** See the [homepage direction](../../ROADMAP.md#homepage-direction) for the first screen and first-use checks.
 
 **Depends on** M6. **Estimate** 5–8 days. Start writing public copy and contributor guidance during beta.
 

@@ -71,7 +71,7 @@ The local editor implements all three priorities in [ULTRA.md](../../ULTRA.md). 
 
 **Verification.** `npm run verify` passed formatting, strict TypeScript, Vite and **115 browser runs** in isolated profiles using fictional data. Headless Chrome ran 89 cases. Playwright WebKit and Firefox each ran 13, including four new workflows for Word and PDF, letters, layout changes and language switching. The earlier applicant paths A–C remain in the suite. The Phase 1 fixtures are unchanged.
 
-**Visual checks.** Reviewed desktop and narrow-screen captures of the editor, writing help, formatting and letter controls, plus rendered PDF and Word samples. Validated the structure of three exported DOCX samples and checked a LibreOffice rendering. No native Microsoft Word session was performed. The local [homepage direction](../../ROADMAP.md#homepage-direction--deferred-until-editor-validation) describes proposed first-use checks. Its public implementation remains on hold.
+**Visual checks.** Reviewed desktop and narrow-screen captures of the editor, writing help, formatting and letter controls, plus rendered PDF and Word samples. Validated the structure of three exported DOCX samples and checked a LibreOffice rendering. No native Microsoft Word session was performed. The local [homepage direction](../../ROADMAP.md#homepage-direction) describes proposed first-use checks. Its public implementation remains on hold.
 
 ### Limits and recovery
 
