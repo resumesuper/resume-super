@@ -8,7 +8,7 @@ test('an Indonesian applicant can follow Next through a first application and re
   page,
 }) => {
   await page.addInitScript(() => localStorage.setItem('resumesuper:language', 'id'))
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await page.locator('[data-action=start-first]').tap()
   const editor = page.locator('#touch-editor')
   const input = editor.getByRole('textbox')
@@ -76,7 +76,7 @@ test('an Indonesian applicant can follow Next through a first application and re
 test('phone editors can rename headings deliberately and retain unsaved text across rotation', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/editor/')
   const work = page.locator('[data-kind=work].part')
   const heading = work.locator('.section-name')
   const editor = page.locator('#touch-editor')

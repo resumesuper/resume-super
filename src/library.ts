@@ -26,6 +26,7 @@ import { templates } from './templates'
 
 export const getTemplate = (id: string) => templates.find((t) => t.id === id) ?? templates[0]
 type Hooks = {
+  importFile: () => void
   modal: (title: string, html: string) => void
   toast: (message: string) => void
   open: (data: Resume, focus?: boolean) => void
@@ -362,6 +363,7 @@ export function library(hooks: Hooks) {
         if (!(await ready())) return
         const data = createResume(false)
         data.design.template = selected
+        data.design.color = getTemplate(selected).accent ?? data.design.color
         if (action === 'start-first' || (action === 'start-skip' && selected === 'graduate'))
           data.sections = [section('school'), section('project'), section('skills'), section('volunteer')]
         if (action === 'start-work')
@@ -549,6 +551,7 @@ export function library(hooks: Hooks) {
         'Check your saved work',
         `<p>${escape(oldWarning)}</p>` + legacyAction() + choice('close', 'check', 'Continue editing'),
       )
+    else if (params.has('import')) hooks.importFile()
     else if (params.has('restore')) restoreDialog()
     else if (params.has('library')) await showLibrary().catch(() => recovery())
     else if (params.has('template') || params.has('start')) newResume(params.get('template') || 'classic')

@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 test('starting a resume with the keyboard keeps the selected template and leaves the example behind', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/editor/')
   const welcome = page.locator('.welcome-copy')
   const start = page.locator('#example')
   await expect(welcome).toContainText('Select any text to edit it')
@@ -40,7 +40,7 @@ test.describe('Compact first visit', () => {
   test.use({ viewport: { width: 320, height: 590 }, isMobile: true, hasTouch: true })
 
   test('the introduction and all start options are reachable in both languages', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/editor/')
     await page.locator('.fullName').waitFor()
     await page.evaluate(() => document.fonts.ready)
     const start = page.locator('#example')
@@ -81,7 +81,7 @@ test.describe('Compact first visit', () => {
   })
 
   test('a long title leaves preview and download in the top row', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/editor/')
     await page.locator('.fullName').waitFor()
     const title = 'Application for the summer library volunteer program at Oak Bend'
     await page.locator('#rename').tap()

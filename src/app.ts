@@ -63,6 +63,7 @@ try {
 for (const i of all('[data-icon]')) i.outerHTML = icon(i.dataset.icon as Parameters<typeof icon>[0])
 
 const files = library({
+  importFile: openImport,
   modal,
   toast,
   target() {
@@ -338,6 +339,13 @@ function loadTool(title: string, load: () => Promise<() => void>) {
       if (status.isConnected && dialog.open)
         status.textContent = 'Could not load this tool. Close and try again.'
     })
+}
+
+function openImport() {
+  loadTool('Import PDF or Word', async () => {
+    const { startImport } = await import('./importer')
+    return () => startImport(files.importResume)
+  })
 }
 
 async function testPdf() {
@@ -726,10 +734,7 @@ document.addEventListener('click', (e) => {
       break
     case 'import-start':
     case 'import-file':
-      loadTool('Import PDF or Word', async () => {
-        const { startImport } = await import('./importer')
-        return () => startImport(files.importResume)
-      })
+      openImport()
       break
     case 'close':
       break

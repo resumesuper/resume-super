@@ -8,9 +8,9 @@ import { preview } from 'vite'
 const viewport = { width: 390, height: 844 }
 const network = { offline: false, latency: 100, downloadThroughput: 500000, uploadThroughput: 125000 }
 const rate = 4
-const times = { ready: [], firstPdf: [], repeatPdf: [], edit: [] }
+const times = { homepage: [], ready: [], firstPdf: [], repeatPdf: [], edit: [] }
 
-async function run(browser, edits) {
+async function run(browser, edits, home = false) {
   const context = await browser.newContext({ viewport, hasTouch: true, isMobile: true })
   try {
     const page = await context.newPage()
@@ -18,7 +18,23 @@ async function run(browser, edits) {
     await cdp.send('Network.enable')
     await cdp.send('Network.emulateNetworkConditions', network)
     await cdp.send('Emulation.setCPUThrottlingRate', { rate })
-    await page.goto('http://127.0.0.1:4180/', { waitUntil: 'commit' })
+    if (home) {
+      await page.goto('http://127.0.0.1:4180/', { waitUntil: 'commit' })
+      times.homepage.push(
+        await page.evaluate(async () => {
+          const frame = () => new Promise(requestAnimationFrame)
+          while (!document.querySelector('[data-demo-pdf]')) {
+            if (performance.now() > 15000) throw Error('Home was not ready within 15 seconds')
+            await frame()
+          }
+          await Promise.all([document.fonts.ready, document.querySelector('.featured img').decode()])
+          await frame()
+          return Math.round(performance.now())
+        }),
+      )
+      return
+    }
+    await page.goto('http://127.0.0.1:4180/editor/', { waitUntil: 'commit' })
     // Start time is navigationStart. Include opening storage and laying out the example.
     times.ready.push(
       await page.evaluate(async () => {
@@ -87,6 +103,8 @@ try {
   })
   try {
     console.log({ browser: browser.version(), viewport, network, cpuSlowdown: rate })
+    // Measure each entry in a separate cold context.
+    for (let i = 0; i < 5; i++) await run(browser, false, true)
     for (let i = 0; i < 5; i++) await run(browser, i === 0)
     for (const [metric, values] of Object.entries(times)) {
       const sorted = [...values].sort((a, b) => a - b)

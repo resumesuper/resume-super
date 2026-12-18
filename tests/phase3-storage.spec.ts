@@ -45,7 +45,7 @@ test('style history rejects a stale restore and the recovered settings travel to
   context,
   browser,
 }) => {
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await action(page, 'start-work')
   await page.locator('.fullName').fill('Ari Lee')
   await action(page, 'design')
@@ -59,7 +59,7 @@ test('style history rejects a stale restore and the recovered settings travel to
   await action(page, 'reset-style')
   await saved(page)
   const second = await context.newPage()
-  await second.goto('/')
+  await second.goto('/editor/')
   await expect(second.locator('.fullName')).toHaveText('Ari Lee')
   await action(page, 'options')
   await action(page, 'versions')
@@ -88,7 +88,7 @@ test('style history rejects a stale restore and the recovered settings travel to
   expect(recovered.revision).toBe(latest.revision + 1)
   const other = await browser.newPage()
   try {
-    await other.goto('/?restore')
+    await other.goto('/editor/?restore')
     await expect(other.locator('[data-action=choose-backup]')).toBeVisible()
     await other.locator('#backup-file').setInputFiles({
       name: 'settings.json',
@@ -139,7 +139,7 @@ function database(page: Page) {
 }
 
 test('job comparison leaves IndexedDB unchanged while open and after closing', async ({ page }) => {
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await action(page, 'start-work')
   await page.locator('.fullName').fill('Ari Lee')
   await saved(page)

@@ -19,7 +19,7 @@ for (const template of ['duo', 'rail']) {
     school.column = 'side'
     school.entries[0].subtitle = 'College of the Pacific Northwest'
     school.entries[0].location = 'Portland, OR'
-    await page.goto('/')
+    await page.goto('/editor/')
     await page.setInputFiles('#backup-file', {
       name: 'events.json',
       mimeType: 'application/json',

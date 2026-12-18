@@ -17,7 +17,7 @@ function click(page: Page, action: string) {
     .click({ timeout: 4000 })
 }
 async function blank(page: Page, name = 'Jordan Lee') {
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await click(page, 'start-skip')
   await expect(page.locator('.fullName')).toBeEmpty()
   await page.locator('.fullName').fill(name)
@@ -106,7 +106,7 @@ test('legacy migration, separate restore, clean PDF and invalid file recovery wo
     },
     { raw: JSON.stringify(legacyCases.edited) },
   )
-  await page.goto('/')
+  await page.goto('/editor/')
   for (let i = 0; i < 2; i++) {
     await expect(page.locator('.fullName')).toHaveText('María Fernández')
     await page.reload()
@@ -161,7 +161,7 @@ test('another tab cannot silently overwrite an edit and both versions are recove
 }) => {
   await blank(page)
   const second = await context.newPage()
-  await second.goto('/')
+  await second.goto('/editor/')
   await expect(second.locator('.fullName')).toHaveText('Jordan Lee')
   await page.locator('.role').fill('Version A')
   await expect(page.locator('#status')).toHaveText('Saved locally')
@@ -179,7 +179,7 @@ test('another tab cannot silently overwrite an edit and both versions are recove
 
 test('when storage is disabled the user can edit, keep a backup and explicitly discard', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(window, 'indexedDB', { value: undefined }))
-  await page.goto('/')
+  await page.goto('/editor/')
   await expect(page.getByText(/Local saving is unavailable/)).toBeVisible()
   await page.getByText('Continue editing').click()
   await click(page, 'new')
@@ -203,7 +203,7 @@ test('when storage is disabled the user can edit, keep a backup and explicitly d
 test('hidden sections and jobs stay out of preview, reading order and PDF across reload', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/editor/')
   const hide = page.getByRole('button', { name: 'Hide Skills', exact: true })
   await hide.focus()
   await hide.press('Enter')
@@ -239,7 +239,7 @@ test('hidden sections and jobs stay out of preview, reading order and PDF across
 test('changing an example identity prompts for review before app print and direct export', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/editor/')
   await page.locator('.email').fill('applicant@example.org')
   await click(page, 'options')
   await click(page, 'print')
@@ -254,7 +254,7 @@ test('changing an example identity prompts for review before app print and direc
 test('role and bullet edits alone flag remaining example details, including after reopening', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/editor/')
   await page.locator('.role').fill('Customer service assistant')
   await click(page, 'download')
   await expect(page.getByText('Check for sample details')).toBeVisible()
@@ -288,7 +288,7 @@ test('role and bullet edits alone flag remaining example details, including afte
 })
 
 test('start with a template and review only the text that will appear in the PDF', async ({ page }) => {
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await click(page, 'browse-start')
   await page.getByRole('button', { name: 'Choose Graduate' }).click()
   await expect(page.locator('.start-summary')).toContainText('Graduate')
@@ -343,7 +343,7 @@ test('two tailored applications and their master survive Trash and a full move t
     expect(docs).toHaveLength(3)
     return { buffer, docs, byName: Object.fromEntries(docs.map((d) => [d.data.name, d.data])) }
   }
-  await page.goto('/')
+  await page.goto('/editor/')
   await page.locator('#example').click()
   await click(page, 'start-first')
   await page.locator('.fullName').fill('Sam Rivera')
@@ -413,7 +413,7 @@ test('two tailored applications and their master survive Trash and a full move t
   await page.close()
   const other = await browser.newPage()
   try {
-    await other.goto('/?restore')
+    await other.goto('/editor/?restore')
     await chooseFile(other, recovered.buffer)
     await expect(other.locator('.backup-list li')).toHaveCount(3)
     await click(other, 'confirm-restore')

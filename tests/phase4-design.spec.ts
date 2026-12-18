@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 test('compare templates by keyboard without committing intermediate designs or moving the caret', async ({
   page,
 }) => {
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await page.locator('[data-action=start-work]').click()
   const name = page.locator('.fullName')
   await expect(name).toBeFocused()
@@ -59,7 +59,7 @@ test.describe('empty resume on a phone', () => {
     page,
   }) => {
     await page.addInitScript(() => localStorage.setItem('resumesuper:language', 'id'))
-    await page.goto('/?start=blank')
+    await page.goto('/editor/?start=blank')
     await page.locator('[data-action=start-first]').tap()
     await page.locator('#touch-editor .primary').tap()
     await page.locator('.mobile-tools').tap()

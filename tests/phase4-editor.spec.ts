@@ -4,7 +4,7 @@ test('a retail applicant can type through contact and work details and revisit t
   page,
   browserName,
 }) => {
-  await page.goto('/')
+  await page.goto('/editor/')
   await page.locator('#example').press('Enter')
   await page.locator('[data-action=start-work]').press('Enter')
   const key = (k: string) => page.keyboard.press(k)
@@ -54,7 +54,7 @@ test('a retail applicant can type through contact and work details and revisit t
 test('adding a standard section opens its content and a custom section opens its heading', async ({
   page,
 }) => {
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await page.locator('[data-action=start-first]').click()
   for (const kind of ['language', 'project', 'custom']) {
     await page.locator('[data-action=add-section]').click()

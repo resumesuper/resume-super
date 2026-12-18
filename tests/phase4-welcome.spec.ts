@@ -4,7 +4,7 @@ test('a first visit offers file import next to a clean start and returns to the 
   page,
   browserName,
 }) => {
-  await page.goto('/')
+  await page.goto('/editor/')
   const start = page.locator('#example')
   const bringFile = page.locator('[data-action=import-start]')
   await expect(start).toBeVisible()
@@ -29,7 +29,7 @@ test('switching design controls keeps the example in place and field advice fits
   page,
 }) => {
   await page.setViewportSize({ width: 1152, height: 650 })
-  await page.goto('/')
+  await page.goto('/editor/')
   await expect(page.locator('.welcome-note')).toHaveText('Free PDF. No account needed.')
   await page.evaluate(() => document.fonts.ready)
   const canvas = page.locator('#workspace')
@@ -55,7 +55,7 @@ test.describe('Compact example', () => {
   test('the Indonesian import shortcut stays available on Design and storage remains reachable after dismissing the tip', async ({
     page,
   }) => {
-    await page.goto('/')
+    await page.goto('/editor/')
     const tools = page.locator('.mobile-tools')
     const close = page.locator('button[data-action=close-panel]')
     await tools.tap()

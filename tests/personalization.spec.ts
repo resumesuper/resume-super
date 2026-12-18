@@ -25,7 +25,7 @@ for (const option of [
     async ({ page }) => {
       const requests: string[] = []
       page.on('request', (request) => requests.push(request.url()))
-      await page.goto('/')
+      await page.goto('/editor/')
       await page.locator('.fullName').fill('Maya López')
       await page.evaluate(() => document.fonts.ready)
       expect(requests.filter((url) => /(?:dm-sans|lora)-latin/.test(url))).toEqual([])
@@ -111,7 +111,7 @@ for (const option of [
 }
 
 test('heading and photo choices persist, reset in one step and return with undo', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/editor/')
   await page.locator('.fullName').waitFor()
   await page.locator('[data-action=design]').click()
   await page.getByRole('button', { name: 'Forest', exact: true }).click()

@@ -48,7 +48,7 @@ test('DOCX review protects the original, preserves unfamiliar text and accepts c
   page.on('console', (line) => {
     if (line.text().includes('rivera')) unexpected.push('console')
   })
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await page.locator('[data-action=start-work]').click()
   await expect(page.locator('.fullName')).toBeFocused()
   await page.locator('.fullName').fill('Keep Original')
@@ -129,7 +129,7 @@ test('PDF imports selectable text across pages into editable education and langu
     ]) {
       pdf.addPage().drawText(block, { x: 40, y: 770, size: 12 })
     }
-    await page.goto('/?start=blank')
+    await page.goto('/editor/?start=blank')
     await page.locator('[data-action=import-file]').tap()
     await page.locator('#import-file').setInputFiles({
       name: 'application.pdf',
@@ -157,7 +157,7 @@ test('PDF imports selectable text across pages into editable education and langu
 test('scans, oversized or malformed Word archives and protected files fail without creating drafts', async ({
   page,
 }) => {
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await page.locator('[data-action=import-file]').click()
   const blank = await PDFDocument.create()
   blank.addPage().drawRectangle({ width: 200, height: 100 })

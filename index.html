@@ -1,186 +1,340 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Free Resume Builder &amp; PDF Editor | ResumeSuper</title>
-    <meta
-      name="description"
-      content="Build a professional resume for free. Edit your resume directly on the page, arrange sections and download a PDF without an account or a watermark."
-    />
-    <meta name="theme-color" content="#ffffff" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ResumeSuper · Free resume builder</title>
     <link rel="icon" href="/mark.svg" />
     <link
       rel="preload"
       as="font"
       type="font/woff2"
       crossorigin
-      href="/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
+      href="/node_modules/@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff2"
     />
-    <link rel="stylesheet" href="/src/style.css" />
-    <script type="module" src="/src/app.ts"></script>
+    <link rel="stylesheet" href="/src/home/home.css" />
+    <script type="module" src="/src/home/main.ts"></script>
   </head>
-  <body>
-    <header class="bar">
-      <a class="brand" href="/" aria-label="ResumeSuper home"
-        ><img src="/mark.svg" alt="" width="34" height="34" /><span>ResumeSuper</span></a
+  <body id="top">
+    <a class="skip" href="#create" data-id="Langsung ke pembuat CV">Skip to resume builder</a>
+    <svg hidden aria-hidden="true" class="symbols">
+      <defs>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-7 7 7-7 7" /></symbol>
+        <symbol id="out" viewBox="0 0 24 24"><path d="m5 19 13-13M6 6h12v12" /></symbol>
+        <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="3" /></symbol>
+        <symbol id="check" viewBox="0 0 24 24">
+          <path d="m12 2 9 4c0 10-4 13-9 16C7 19 3 16 3 6Z M8.5 11l3 3 5-5" />
+        </symbol>
+        <symbol id="zoom" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="7" />
+          <path d="m15 15 6 6M10 7v6M7 10h6" />
+        </symbol>
+      </defs>
+    </svg>
+    <header class="shell">
+      <a class="brand" href="#top"
+        ><img src="/mark.svg" width="38" height="38" alt="" /><span>Resume<b>Super</b></span></a
       >
-      <button class="library-link" data-action="library" title="My resumes" aria-label="My resumes">
-        <i data-icon="library"></i><span>My resumes</span>
+      <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
       </button>
-      <div class="title-area">
-        <div class="draft-state">
-          <button id="rename" title="Rename resume" data-action="rename">
-            <span id="doc-title" translate="no">My Resume</span><i data-icon="pencil"></i>
-          </button>
-          <button id="status" aria-live="polite" data-action="storage">
-            <i data-icon="saved"></i><span>Opening…</span>
-          </button>
-        </div>
-        <div class="welcome">
-          <svg class="welcome-art" viewBox="0 0 100 72" fill="none" aria-hidden="true">
-            <path d="M4 40C2 21 25 12 49 10c37-4 51 20 43 35S64 65 41 64 6 57 4 40" fill="#ffdea0" />
-            <g transform="rotate(-9 44 37)">
-              <rect x="25" y="10" width="42" height="55" rx="4" fill="#e6a154" />
-              <rect x="21" y="6" width="42" height="55" rx="4" fill="white" stroke="#233963" />
-              <path d="M29 16h16" stroke="#315ce7" stroke-width="4" stroke-linecap="round" />
-              <path d="M29 26h25m-25 7h19m-19 7h24m-24 7h10" stroke="#9bafda" stroke-linecap="round" />
-            </g>
-            <path
-              d="m47 49 3-10 26-27q3-3 6 0l2 2q3 3 0 6L57 47Z"
-              fill="#4167e8"
-              stroke="#203766"
-              stroke-linejoin="round"
-            />
-            <path d="m50 39 7 8-10 2Z" fill="#fff4da" stroke="#203766" stroke-linejoin="round" />
-            <path d="m74 14 8 8-4 4-8-8Z" fill="#bed6ff" />
-            <path d="m8 16 4-3m-1 9 5-1m63 24 1 6m-3-3h6" stroke="#ab5615" stroke-linecap="round" />
+      <nav id="nav">
+        <a href="#templates" data-id="Templat">Templates</a>
+        <a href="#how-it-works" data-id="Cara kerja">How it works</a>
+        <a href="#why" data-id="Mengapa ResumeSuper?">Why ResumeSuper</a>
+        <a href="#faq" data-id="Tanya jawab">FAQ</a>
+        <label class="language">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+            <path d="M2 12h20" />
           </svg>
-          <div class="welcome-copy">
-            <strong>Try this example</strong>
-            <span class="welcome-note">Free PDF. No account needed.</span>
-            <p>Select any text to edit it, or start a blank resume.</p>
-          </div>
-          <div class="welcome-actions">
-            <button
-              id="example"
-              class="btn primary"
-              data-action="new"
-              aria-haspopup="dialog"
-              aria-description="Create a separate resume with no example text or photo."
-              hidden
-            >
-              <i data-icon="fresh"></i>Start yours
-            </button>
-            <button class="btn" data-action="import-start" aria-haspopup="dialog">
-              <i data-icon="upload"></i>Import PDF or Word
-            </button>
-          </div>
-        </div>
-      </div>
-      <div class="actions">
-        <div class="history">
-          <button data-action="undo" class="icon-btn" title="Undo (Ctrl/⌘ Z)" aria-label="Undo" disabled>
-            <i data-icon="undo"></i>
-          </button>
-          <button
-            data-action="redo"
-            class="icon-btn"
-            title="Redo (Ctrl/⌘ Shift Z)"
-            aria-label="Redo"
-            disabled
-          >
-            <i data-icon="redo"></i>
-          </button>
-        </div>
-        <button id="preview" class="btn" data-action="preview" aria-label="Preview">
-          <i data-icon="eye"></i><span>Preview</span>
-        </button>
-        <button id="download" class="btn primary" data-action="download" aria-label="Download PDF">
-          <i data-icon="download"></i><span>Download PDF</span>
-        </button>
+          <span aria-hidden="true">EN</span
+          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          <select aria-label="Language" data-id-aria="Bahasa" id="language">
+            <option value="en" lang="en">English</option>
+            <option value="id" lang="id">Bahasa Indonesia</option>
+          </select>
+        </label>
+      </nav>
+      <div class="right">
+        <a href="/editor/" data-editor
+          ><span data-id="Buka editor">Open editor</span> <svg aria-hidden="true"><use href="#out" /></svg
+        ></a>
+        <a href="/editor/" data-continue hidden
+          ><span data-id="Lanjutkan">Continue editing</span> <svg aria-hidden="true"><use href="#out" /></svg
+        ></a>
       </div>
     </header>
-    <div id="notice" role="alert" aria-atomic="true" hidden></div>
     <main>
-      <h1 class="sr">Free resume builder</h1>
-      <aside id="sidebar" aria-label="Resume tools">
-        <nav class="tabs" aria-label="Editor controls">
-          <button data-action="content" aria-pressed="true"><i data-icon="content"></i>Content</button>
-          <button data-action="design" aria-pressed="false"><i data-icon="design"></i>Design</button>
-        </nav>
-        <div id="controls"></div>
-        <div class="foot">
-          <button data-action="help"><i data-icon="help"></i>Help &amp; shortcuts</button>
-          <button type="button" data-action="language" title="Language" aria-label="Language">
-            <i data-icon="language"></i><span>EN</span>
-          </button>
-          <button
-            data-action="options"
-            class="icon-btn"
-            aria-label="Document options"
-            title="Document options"
-          >
-            <i data-icon="more"></i>
-          </button>
-        </div>
-        <button aria-label="Close tools" class="close-tools icon-btn" data-action="close-panel">
-          <i data-icon="x"></i>
-        </button>
-      </aside>
-      <div id="shade" data-action="close-panel"></div>
-      <section id="workspace" aria-label="Resume canvas">
-        <div class="tools">
-          <button class="mobile-tools" data-action="open-panel" aria-controls="sidebar" aria-expanded="false">
-            <i data-icon="panel"></i>Tools
-          </button>
-          <span class="page-info"><i data-icon="page"></i><span id="page-count">Page 1 of 1</span></span>
-          <button class="review-btn" data-action="review"><i data-icon="review"></i>Review</button>
-          <div class="zoom">
-            <button class="icon-btn" data-action="out" aria-label="Zoom out" title="Zoom out">
-              <i data-icon="minus"></i>
-            </button>
-            <button class="scale" data-action="reset-zoom" title="Reset zoom" aria-label="Reset zoom">
-              100%
-            </button>
-            <button class="icon-btn" data-action="in" aria-label="Zoom in" title="Zoom in">
-              <i data-icon="plus"></i>
-            </button>
-            <span></span>
-            <button class="icon-btn" data-action="fit" aria-label="Fit page" title="Fit page">
-              <i data-icon="fit"></i>
+      <div class="intro">
+        <div class="hero shell">
+          <div class="pitch">
+            <h1>
+              <span data-id="Buat CV online">Free online</span><br /><span data-id="secara gratis"
+                >resume builder</span
+              >
+            </h1>
+            <p
+              data-id="Tulis langsung di halaman CV. Gunakan contoh saat perlu ide, lalu unduh dalam format PDF atau Word."
+            >
+              Write on the page with help from examples. Download your resume as a PDF or Word file.
+            </p>
+            <ul class="perks">
+              <li>
+                <svg aria-hidden="true"><use href="#tick" /></svg
+                ><span data-id="Semua templat dan unduhan gratis">Every template and download is free</span>
+              </li>
+              <li>
+                <svg aria-hidden="true"><use href="#tick" /></svg
+                ><span data-id="Tanpa akun atau tanda air">No sign-up or watermarks</span>
+              </li>
+            </ul>
+            <div class="actions">
+              <a class="primary" id="create" href="/editor/?start=blank&amp;template=rail"
+                ><span data-id="Buat CV saya">Create my resume</span>
+                <svg aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              <a href="/editor/?import=1"
+                ><svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M12 16V3m-6 6 6-6 6 6M3 15v4q0 2 2 2h14q2 0 2-2v-4" /></svg
+                ><span data-id="Impor PDF atau Word">Import PDF or Word</span></a
+              >
+            </div>
+
+            <div class="privacy">
+              <svg aria-hidden="true"><use href="#check" /></svg
+              ><span data-id="Draf tersimpan di peramban ini.">Drafts are saved in this browser.</span>
+            </div>
+          </div>
+          <div class="showcase">
+            <div
+              class="rail"
+              role="group"
+              aria-label="Choose a starting template"
+              data-id-aria="Pilih templat awal"
+            >
+              <button data-layout="rail" aria-pressed="true">
+                <svg viewBox="0 0 40 51" aria-hidden="true">
+                  <path class="block-fill" d="M26 14H40V51H26Z" />
+                  <circle cx="32" cy="7" r="3" />
+                  <path
+                    d="M5 6h14M5 10h8M5 17h8M5 21h16M5 25h16M5 29h11M5 36h8M5 40h16M5 44h14M29 18h7M29 22h4M29 27h7M29 31h5"
+                  /></svg
+                >Rail
+              </button>
+              <button data-layout="graduate" aria-pressed="false">
+                <svg viewBox="0 0 40 51" aria-hidden="true">
+                  <path class="block-fill" d="M0 0h40v20H0Z" />
+                  <circle cx="20" cy="6" r="3" />
+                  <path d="M11 12h18M14 16h12M5 24h10M5 28h30M5 32h21M5 39h10M5 43h30M5 47h23" /></svg
+                >Graduate
+              </button>
+              <button data-layout="classic" aria-pressed="false">
+                <svg viewBox="0 0 40 51" aria-hidden="true">
+                  <circle cx="32" cy="8" r="3" />
+                  <path d="M5 6h15M5 10h8M5 17h9M5 21h30M5 25h30M5 29h21M5 36h12M5 40h30M5 44h21" /></svg
+                >Classic
+              </button>
+              <a href="#templates"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <rect x="14" y="14" width="7" height="7" rx="1" /></svg
+                ><span data-id="Semua">All 7</span></a
+              >
+            </div>
+            <button class="featured" aria-haspopup="dialog">
+              <img src="/previews/rail.webp" fetchpriority="high" width="794" height="1123" alt="" />
+              <span
+                ><svg aria-hidden="true"><use href="#zoom" /></svg
+                ><span data-id="Pratinjau">Preview</span></span
+              >
             </button>
           </div>
         </div>
-        <div class="letter-nav">
-          <button type="button" data-action="return-resume"><i data-icon="back"></i>Back to resume</button>
-          <strong>Cover letter</strong>
-        </div>
-        <div id="trial" hidden></div>
-        <div id="empty-preview" hidden>
-          <p role="status">There’s nothing to preview yet. Empty fields stay out of your PDF.</p>
-          <button class="btn primary" data-action="start-writing">
-            <i data-icon="pencil"></i>Enter your name
-          </button>
-        </div>
-        <div id="bounds">
-          <div id="document">
-            <div id="paper" aria-hidden="true"></div>
-            <article id="resume" aria-label="Editable resume"></article>
+      </div>
+      <section id="templates" class="shell block" aria-labelledby="style-title">
+        <div class="section-nav">
+          <h2 id="style-title" data-id="Templat CV">Resume templates</h2>
+          <div class="arrows">
+            <button aria-label="Previous templates" data-id-aria="Templat sebelumnya" data-previous>
+              <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+            <button aria-label="Next templates" data-id-aria="Templat berikutnya" data-next>
+              <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
           </div>
         </div>
-        <button class="btn review-end" data-action="review-end">
-          <i data-icon="review"></i><span>Review resume</span>
-        </button>
+        <p data-id="Pilih tata letak untuk memulai. Anda bisa menggantinya tanpa mengetik ulang.">
+          Pick a layout to get started. You can change it later without retyping anything.
+        </p>
+        <ul id="gallery"></ul>
+        <dialog id="preview" aria-labelledby="template-name" aria-describedby="description">
+          <div class="section-nav">
+            <div class="arrows">
+              <button aria-label="Previous design" data-id-aria="Desain sebelumnya" data-previous>
+                <svg aria-hidden="true"><use href="#arrow" /></svg>
+              </button>
+              <button aria-label="Next design" data-id-aria="Desain berikutnya" data-next>
+                <svg aria-hidden="true"><use href="#arrow" /></svg>
+              </button>
+            </div>
+            <h3 id="template-name" aria-live="polite"></h3>
+            <div class="arrows">
+              <button
+                class="zoom"
+                aria-pressed="false"
+                aria-label="Enlarge page"
+                data-id-aria="Perbesar halaman"
+              >
+                <svg aria-hidden="true"><use href="#zoom" /></svg>
+              </button>
+              <button class="close" autofocus aria-label="Close preview" data-id-aria="Tutup pratinjau">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="paper-frame" tabindex="0" role="group" aria-labelledby="template-name">
+            <img alt="" width="794" height="1123" />
+          </div>
+          <p id="description"></p>
+          <a class="primary" href="/editor/"
+            ><span data-id="Gunakan templat ini">Use this template</span
+            ><svg aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+        </dialog>
       </section>
+      <div class="practice"><section class="shell" id="how-it-works"></section></div>
+      <section id="why" class="shell block">
+        <h2 data-id="Mengapa ResumeSuper?">Why ResumeSuper?</h2>
+        <div class="reasons">
+          <div>
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="13" y="6" width="38" height="51" rx="5" transform="rotate(-8 32 32)" />
+              <path d="M22 18h18M22 26h9M22 35h20" />
+              <circle cx="46" cy="45" r="14" />
+              <path d="m40 45 4 4 8-9" />
+            </svg>
+            <h3 data-id="Gratis hingga halaman terakhir">Every page is free</h3>
+            <p
+              data-id="Tambahkan halaman sesuai kebutuhan. Unduh PDF atau file Word yang bisa diedit, tanpa biaya dan tanpa tanda air."
+            >
+              Use as many pages as you need. Download a PDF or an editable Word file with no fees or
+              watermarks.
+            </p>
+          </div>
+          <div>
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="14" y="15" width="41" height="41" rx="6" transform="rotate(9 34 34)" />
+              <rect x="6" y="6" width="38" height="43" rx="6" />
+              <path d="M15 18h20M15 26h10M35 44l17-17 6 6-17 17-8 2zM47 32l6 6" />
+            </svg>
+            <h3 data-id="Satu CV untuk tiap lowongan">A copy for each job</h3>
+            <p
+              data-id="Buat salinan CV, tonjolkan pengalaman yang relevan, lalu tulis surat lamaran dengan desain yang serasi."
+            >
+              Duplicate a resume, highlight the experience that fits the role and write a matching cover
+              letter.
+            </p>
+          </div>
+          <div>
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M32 5 54 14Q55 44 32 58 9 44 10 14Z" />
+              <rect x="21" y="26" width="22" height="16" rx="4" />
+              <path d="M26 26v-4a6 6 0 0 1 12 0v4M32 33v3" />
+            </svg>
+            <h3 data-id="Data tetap di tangan Anda">Your work stays with you</h3>
+            <p
+              data-id="Tanpa akun. Draf tersimpan di peramban ini. Unduh cadangan sebelum menghapus data peramban atau berganti perangkat."
+            >
+              No account required. Drafts stay in this browser. Download a backup before clearing browser data
+              or changing devices.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="faq" class="shell block">
+        <h2 data-id="Pertanyaan umum">Common questions</h2>
+        <div>
+          <details>
+            <summary data-id="Apakah saya perlu membayar untuk mengunduh CV?">
+              Will I have to pay to download my resume?
+            </summary>
+            <p
+              data-id="Tidak. Semua templat, halaman tambahan, surat lamaran, dan unduhan gratis. Anda tidak perlu mendaftar atau memasukkan data kartu."
+            >
+              No. Every template, extra page, cover letter and download is free. You won’t need to register or
+              enter card details.
+            </p>
+          </details>
+          <details>
+            <summary data-id="Bagaimana jika saya belum pernah bekerja?">
+              What if I’ve never had a job?
+            </summary>
+            <p>
+              <span
+                data-id="Mulai dengan pendidikan, proyek sekolah, atau pengalaman sukarela. Templat Graduate menonjolkan pendidikan dan proyek."
+                >Start with school, a project or volunteer work. Graduate puts education and projects up
+                front.</span
+              >
+              <a href="/editor/?template=graduate" data-id="Coba Graduate">Try Graduate</a>
+            </p>
+          </details>
+          <details>
+            <summary data-id="Bisakah saya memakai CV yang sudah ada?">
+              Can I use a resume I already have?
+            </summary>
+            <p>
+              <a href="/editor/?import=1" data-id="Impor PDF atau Word (.docx)"
+                >Import a PDF or Word (.docx) file</a
+              ><span
+                data-id=" dari perangkat ini. Anda bisa meninjau teks sebelum membuat draf baru. Tata letak asli tidak disalin. Hasil pindai tanpa teks tidak bisa dibaca."
+              >
+                on this device. Review the extracted text before creating a new draft. The original layout
+                won’t carry over. Image-only scans can’t be read.</span
+              >
+            </p>
+          </details>
+          <details>
+            <summary data-id="Di mana CV saya tersimpan?">Where is my resume saved?</summary>
+            <p
+              data-id="CV tersimpan di peramban dan perangkat ini. Pengeditan, impor, dan pembuatan file dilakukan di sini. Siapa pun yang memakai profil peramban ini dapat membuka draf. Menghapus data situs atau menutup sesi pribadi bisa menghapusnya."
+            >
+              Your resume is saved in this browser on this device. Editing, imports and downloads happen here.
+              Anyone sharing this browser profile can open drafts. Clearing site data or ending a private
+              session can erase them.
+            </p>
+          </details>
+          <details>
+            <summary data-id="Bagaimana cara melanjutkan di perangkat lain?">
+              How do I keep editing on another device?
+            </summary>
+            <p>
+              <span
+                data-id="Di editor, unduh cadangan yang bisa diedit (.json). Pindahkan file tersebut secara aman ke perangkat baru, lalu "
+                >Download an editable backup (.json) in the editor. Move that file securely to your other
+                device, then </span
+              ><a href="/editor/?restore=1" data-id="pulihkan cadangan">restore your backup</a>.
+            </p>
+          </details>
+        </div>
+      </section>
+      <div class="finish shell">
+        <h2 data-id="Siap membuat CV?">Start your resume today</h2>
+        <a class="primary" href="/editor/?start=blank"
+          ><span data-id="Buat CV saya">Create my resume</span>
+          <svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+      </div>
     </main>
-    <dialog aria-labelledby="dialog-title"></dialog>
-    <div id="toast" role="status" hidden></div>
-    <input id="backup-file" type="file" accept=".json,application/json" hidden />
-    <input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp" hidden />
-    <noscript
-      >Enable JavaScript to edit a professional resume, reorder sections and download a PDF. Your draft stays
-      in this browser.</noscript
-    >
+    <footer class="shell">
+      <a class="brand" href="#top"
+        ><img src="/mark.svg" width="32" height="32" alt="" /><span>Resume<b>Super</b></span></a
+      ><a href="#top"
+        ><span data-id="Kembali ke atas">Back to top</span><svg aria-hidden="true"><use href="#arrow" /></svg
+      ></a>
+    </footer>
   </body>
 </html>

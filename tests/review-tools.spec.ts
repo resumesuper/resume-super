@@ -15,7 +15,7 @@ async function inspect(page: Page) {
 test('Review distinguishes writing, structure and design advice and leads to the precise correction', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/editor/')
   const work = page.locator('[data-kind=work]')
   const lines = work.locator('.bullet .body')
   await lines.nth(0).fill('Responsible for support.')
@@ -60,7 +60,7 @@ test('Review distinguishes writing, structure and design advice and leads to the
 test('the writing guide responds to a weak line and occupation without rewriting applicant text', async ({
   page,
 }) => {
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await action(page, 'start-work')
   const role = page.locator('[data-kind=work] .title').first()
   await role.fill('Retail assistant')
@@ -94,7 +94,7 @@ test('a personalized two-column PDF can be read back locally without downloading
 }) => {
   let downloads = 0
   page.on('download', () => downloads++)
-  await page.goto('/')
+  await page.goto('/editor/')
   await page.locator('[data-kind=summary] .body').fill('Private project')
   await page.getByRole('button', { name: 'Hide Summary' }).click()
   await action(page, 'design')
@@ -126,7 +126,7 @@ test('a personalized two-column PDF can be read back locally without downloading
 test('job comparison keeps visible phrases separate from partial matches and clears on exit', async ({
   page,
 }) => {
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await action(page, 'start-first')
   await page.locator('[data-kind=skills] .body').fill('First aid, Excel, JavaScript')
   await action(page, 'review')
@@ -151,7 +151,7 @@ test('Indonesian help reads unsaved phone edits, respects cancel and offers loca
 }) => {
   await page.setViewportSize({ width: 320, height: 590 })
   await page.addInitScript(() => localStorage.setItem('resumesuper:language', 'id'))
-  await page.goto('/')
+  await page.goto('/editor/')
   const line = page.locator('.bullet .body').first()
   const original = await line.innerText()
   await line.click()

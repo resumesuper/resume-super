@@ -12,7 +12,7 @@ async function openComparison(page: Page) {
 }
 
 test('compare visible content by whole terms, return to Review, then leave with Escape', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/editor/')
   await page.locator('.role').fill('Customer Service Assistant')
   await page.locator('[data-kind=skills] .body').fill('Cash handling, JavaScript, NoSQL, C++, Node.js, CI/CD')
   await page.locator('[data-kind=summary] .body').fill('Inventory management')
@@ -66,7 +66,7 @@ test('compare visible content by whole terms, return to Review, then leave with 
 })
 
 test('pasted text stays local and out of the draft, backups, logs and requests', async ({ page }) => {
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await page.locator('[data-action=start-work]').click()
   await page.locator('.fullName').fill('Sam Rivera')
   await expect(page.locator('#status')).toHaveText('Saved locally')
@@ -114,7 +114,7 @@ test.describe('Indonesian phone comparison', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 320, height: 568 } })
   test('matches skill phrases without translating the pasted words or overflowing', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('resumesuper:language', 'id'))
-    await page.goto('/')
+    await page.goto('/editor/')
     await page.locator('[data-kind=skills] .body').fill('Layanan pelanggan, Excel')
     await page.locator('.review-btn').tap()
     await page.locator('dialog[open] [data-action=job-match]').tap()

@@ -150,7 +150,7 @@ async function comparePdf(page: Page, paper: Paper, lines?: number, href?: strin
 
 for (const template of ['classic', 'compact', 'graduate', 'editorial', 'studio', 'duo', 'rail']) {
   test(`${template} preserves reading order and page breaks in downloads and print`, async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/editor/')
     await page.locator('.fullName').fill('María López')
     await page.getByRole('button', { name: 'Design', exact: true }).click()
     await page.locator('[data-action="templates"]').click()
@@ -178,7 +178,7 @@ for (const template of ['classic', 'compact', 'graduate', 'editorial', 'studio',
 
 test('a missing PDF font leaves the draft editable and export can be retried', async ({ page }) => {
   await page.route('**/*.woff', (route) => route.abort())
-  await page.goto('/')
+  await page.goto('/editor/')
   await page.locator('.fullName').fill('Lina François')
   await downloadExample(page)
   await expect(page.locator('dialog')).toContainText('A font could not load.')
@@ -196,7 +196,7 @@ test('a missing PDF font leaves the draft editable and export can be retried', a
 })
 
 test('cancel and undo restore the design, hidden content and focused bullet', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/editor/')
   await page.getByLabel('Hide Languages').click()
   const field = page.locator('.bullet .body').first()
   const edit = 'Helped 80 attendees check in.'
@@ -234,7 +234,7 @@ test('cancel and undo restore the design, hidden content and focused bullet', as
 
 test('a failed profile photo never silently disappears from a download', async ({ page }) => {
   await page.route('**/sample.jpg', (route) => route.abort())
-  await page.goto('/')
+  await page.goto('/editor/')
   await page.locator('.fullName').fill('María López')
   await downloadExample(page)
   await expect(page.locator('dialog')).toContainText('The profile photo could not load.')
@@ -246,7 +246,7 @@ test('a failed profile photo never silently disappears from a download', async (
 })
 
 test('whitespace and hidden content leave no empty headings, bullets or icons', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/editor/')
   await page.locator('.fullName').fill('María López')
   await page.getByLabel('Hide Languages').click()
   await page.locator('.website').fill('   ')
@@ -265,7 +265,7 @@ test('whitespace and hidden content leave no empty headings, bullets or icons', 
 })
 
 test('jobs without highlights paginate independently', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/editor/')
   await page.locator('.fullName').fill('María López')
   await page.getByLabel('Hide Languages').click()
   await page.locator('.body').first().fill('Short summary.')
@@ -287,7 +287,7 @@ test('jobs without highlights paginate independently', async ({ page }) => {
 })
 
 test('oversized links and titles can span sheets and return to the original layout', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/editor/')
   await page.locator('.fullName').fill('María López')
   const link = 'https://example.com/' + 'PortfolioShowcase'.repeat(340)
   await page.locator('.website').fill(link)
@@ -303,7 +303,7 @@ test('oversized links and titles can span sheets and return to the original layo
 })
 
 test('reflow preserves backward selections across multiple sheets', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/editor/')
   const paragraph = page.locator('.body').first()
   await paragraph.fill('Repeated text across pages. '.repeat(370))
   await expect(paragraph.locator('[data-split]').first()).toBeAttached()
@@ -351,7 +351,7 @@ test('rich text, links and explicitly assigned columns flow independently on Let
       ],
     }
   }
-  await page.goto('/')
+  await page.goto('/editor/')
   await page.setInputFiles('#backup-file', {
     name: 'columns.json',
     mimeType: 'application/json',

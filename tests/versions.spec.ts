@@ -20,7 +20,7 @@ async function saved(page: Page) {
   await expect(page.locator('#status')).toHaveText('Saved locally')
 }
 async function start(page: Page) {
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await action(page, 'start-work')
   await page.locator('.fullName').fill('Sam Rivera')
   await saved(page)
@@ -66,7 +66,7 @@ test('a previous version previews and restores the complete resume and letter as
   data.sections[0].entries[0].lines = ['Private work in progress']
   data.letter = { ...emptyLetter(), body: 'Coordinated an event for 80 attendees.' }
   data.format = { 'letter.body': [{ start: 0, end: 11, bold: true }] }
-  await page.goto('/?restore')
+  await page.goto('/editor/?restore')
   await expect(page.locator('[data-action=choose-backup]')).toBeVisible()
   await page.locator('#backup-file').setInputFiles({
     name: 'student.json',
@@ -119,7 +119,7 @@ test('bounded version history rejects concurrent restore, follows Trash and disa
     await saved(page)
   }
   const second = await context.newPage()
-  await second.goto('/')
+  await second.goto('/editor/')
   await expect(second.locator('.role')).toHaveText('Role 12')
   await action(page, 'options')
   await action(page, 'versions')
@@ -190,7 +190,7 @@ test.describe('phone achievements', () => {
   test('a manually entered achievement respects Cancel and Done, then Clear device removes all local data', async ({
     page,
   }) => {
-    await page.goto('/?start=blank')
+    await page.goto('/editor/?start=blank')
     await action(page, 'start-work')
     const sheet = page.locator('#touch-editor')
     await sheet.locator('input').fill('Sam Rivera')

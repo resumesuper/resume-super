@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
   page.on('console', (log) => {
     if (log.type() === 'warning') console.warn(log.text())
   })
-  await page.goto('/')
+  await page.goto('/editor/')
   await page.locator('.fullName').waitFor()
   await page.evaluate(() => document.fonts.ready)
 })
@@ -54,9 +54,11 @@ test('static editor starts without loading the PDF bundle and exports selectable
 }) => {
   const resources = await page.evaluate(() => performance.getEntriesByType('resource').map((r) => r.name))
   const scripts = resources.filter((url) => url.endsWith('.js'))
-  expect(scripts).toHaveLength(1)
-  const script = await page.request.get(scripts[0])
-  expect(gzipSync(await script.body()).byteLength).toBeLessThanOrEqual(50_000)
+  expect(scripts.length).toBeGreaterThan(0)
+  expect(scripts.join(' ')).not.toMatch(/assets\/(?:home|pdf|importer|word|sample-pdf)-/)
+  let bytes = 0
+  for (const url of scripts) bytes += gzipSync(await (await page.request.get(url)).body()).byteLength
+  expect(bytes).toBeLessThanOrEqual(50_000)
   expect(resources.every((url) => url.startsWith(new URL(page.url()).origin + '/'))).toBe(true)
   const { texts } = await download(page)
   expect(texts).toHaveLength(1)

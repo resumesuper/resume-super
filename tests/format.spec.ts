@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
   page.on('pageerror', (error) => {
     throw error
   })
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await page.locator('[data-action=start-work]').click()
   await expect(page.locator('#example')).toBeHidden()
 })
@@ -169,7 +169,7 @@ test('formatted backups round trip across profiles and malformed runs leave the 
       other
         .locator('#backup-file')
         .setInputFiles({ name: 'editable.json', mimeType: 'application/json', buffer })
-    await other.goto('/?restore')
+    await other.goto('/editor/?restore')
     await expect(other.locator('[data-action=choose-backup]')).toBeVisible()
     await choose(buffer)
     await other.locator('[data-action=confirm-restore]').click()

@@ -14,7 +14,7 @@ async function download(page: Page) {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await action(page, 'start-work')
   await page.locator('.fullName').fill('Rae Woods')
   await page.locator('.role').fill('Retail assistant')
@@ -23,7 +23,7 @@ test.beforeEach(async ({ page }) => {
 
 async function conflict(page: Page) {
   const tab = await page.context().newPage()
-  await tab.goto('/')
+  await tab.goto('/editor/')
   await expect(tab.locator('.role')).toHaveText('Retail assistant')
   await page.locator('.role').fill('Store manager')
   await saved(page)

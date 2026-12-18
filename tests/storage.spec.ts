@@ -323,7 +323,7 @@ test('simulated quota failure rolls back a batch and leaves current revision unc
 test('a save interrupted after put offers the latest text as an emergency backup, then retries', async ({
   page,
 }) => {
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await page.locator('[data-action=start-first]').click()
   await page.locator('.fullName').fill('Sam Rivera')
   await expect(page.locator('#status')).toHaveText('Saved locally')

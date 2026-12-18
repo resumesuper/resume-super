@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 test('first-job guidance stays outside the resume and incomplete entries lead to the right field', async ({
   page,
 }) => {
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await page.locator('[data-action=start-first]').click()
   const guide = page.locator('#guide-text')
   await expect(page.locator('.fullName')).toBeFocused()
@@ -43,7 +43,7 @@ test('first-job guidance stays outside the resume and incomplete entries lead to
 test('repeated jobs have distinct labels and review targets, including after hiding one', async ({
   page,
 }) => {
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await page.locator('[data-action=start-work]').click()
   const work = page.locator('[data-kind=work]')
   await expect(page.locator('.fullName')).toBeFocused()
@@ -73,7 +73,7 @@ test('repeated jobs have distinct labels and review targets, including after hid
 })
 
 test('review flags malformed contact fields and accepts a bare portfolio domain', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/editor/')
   await page.locator('.website').fill('ftp://portfolio.example.com')
   await page.locator('.email').fill('sam@example..com')
   await page.locator('.phone').fill('ext.')
@@ -91,7 +91,7 @@ test('review flags malformed contact fields and accepts a bare portfolio domain'
 test('Design names each slider and Preview exposes reading text instead of editing controls', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('/editor/')
   const resume = page.getByRole('article', { name: 'Editable resume' })
   const title = resume.getByRole('textbox', { name: 'Position, Work Experience, entry 1' })
   await expect(title).toBeEditable()

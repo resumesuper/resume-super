@@ -24,7 +24,7 @@ async function word(page: Page) {
   return { name, xml, rels, bytes }
 }
 async function blank(page: Page) {
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await action(page, 'start-work')
   await expect(page.locator('.fullName')).toBeFocused()
   await page.locator('.fullName').fill('Dina Pratiwi')

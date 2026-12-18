@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 test('Writing help offers both complete resumes and returns to a clean start', async ({ page }) => {
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   const start = page.locator('.start-summary [data-writing-help]')
   await start.press('Enter')
   const dialog = page.getByRole('dialog', { name: 'Writing help' })
@@ -47,7 +47,7 @@ test('Writing help offers both complete resumes and returns to a clean start', a
 })
 
 test('field tips and worked bullets preserve the caret and stay out of the resume', async ({ page }) => {
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await page.locator('[data-action="start-work"]').click()
   await expect(page.locator('.fullName')).toBeFocused()
   await page.keyboard.type('Ari Lee')
@@ -83,7 +83,7 @@ test('field tips and worked bullets preserve the caret and stay out of the resum
 test('cover letter examples follow the selected field and language without changing the letter', async ({
   page,
 }) => {
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await page.locator('[data-action=start-first]').click()
   await expect(page.locator('.fullName')).toBeFocused()
   await page.locator('[data-action=letter]').click()
@@ -127,7 +127,7 @@ test('cover letter examples follow the selected field and language without chang
 test.describe('Phone writing help', () => {
   test.use({ viewport: { width: 320, height: 590 }, hasTouch: true, isMobile: true })
   test('examples leave unconfirmed field edits intact and Cancel discards them', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/editor/')
     const help = page.getByRole('dialog', { name: 'Writing help' })
     await page.locator('.writing-trigger').tap()
     await expect(help).toContainText('Lena Soto')

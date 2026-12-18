@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 test.use({ viewport: { width: 320, height: 555 }, hasTouch: true })
 
 test('canceling a slow import cannot steal focus from a new phone draft', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/editor/')
   const shortcut = page.locator('[data-action=import-start]')
   const editor = page.locator('#touch-editor')
   const name = editor.getByRole('textbox', { name: 'Your name' })
@@ -47,7 +47,7 @@ test('canceling a slow import cannot steal focus from a new phone draft', async 
 })
 
 test('only pending phone edits request a warning before leaving, including formatting', async ({ page }) => {
-  await page.goto('/?start=blank')
+  await page.goto('/editor/?start=blank')
   await page.locator('[data-action=start-work]').tap()
   const sheet = page.locator('#touch-editor')
   const field = sheet.getByRole('textbox')

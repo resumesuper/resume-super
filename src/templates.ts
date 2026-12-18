@@ -1,47 +1,7 @@
 import type { Resume } from './model'
 import './templates.css'
 
-export const templates = [
-  {
-    id: 'classic',
-    name: 'Classic',
-    description: 'A familiar layout with clear sections and an optional portrait.',
-  },
-  {
-    id: 'compact',
-    name: 'Compact',
-    description: 'Shorter headers and tighter spacing for a longer work history.',
-  },
-  {
-    id: 'graduate',
-    name: 'Graduate',
-    description: 'A centered heading and extra emphasis on education and projects.',
-  },
-  {
-    id: 'editorial',
-    name: 'Editorial',
-    description: 'Serif headings and fine rules for an understated, formal resume.',
-  },
-  {
-    id: 'studio',
-    name: 'Studio',
-    description: 'A bold introduction and prominent links for portfolio work.',
-  },
-  {
-    id: 'duo',
-    name: 'Duo',
-    description: 'Two balanced columns for experience alongside skills and credentials.',
-  },
-  {
-    id: 'rail',
-    name: 'Rail',
-    description: 'A wide work history with a tinted sidebar for quick reference.',
-  },
-]
-
-export function templateId(name: string) {
-  return templates.find((t) => t.id === name)?.id ?? 'classic'
-}
+export { templates, templateId } from './catalog'
 
 export function isColumns(template: string) {
   return template === 'duo' || template === 'rail'
