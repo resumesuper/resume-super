@@ -42,6 +42,8 @@ export function initDemo(root: HTMLElement, language: 'en' | 'id') {
     'Apa tugas Anda? Berapa orang yang Anda bantu?',
   )
   const role = copy('Business Student', 'Mahasiswa Bisnis')
+  const skills = `<h4>${copy('Skills', 'Keahlian')}</h4>
+    <span>${copy('Event planning, spreadsheets, teamwork', 'Perencanaan acara, pengolahan data, kerja tim')}</span>`
   root.setAttribute('aria-labelledby', 'demo-heading')
   root.innerHTML = `<div class="demo-guide">
       <h2 id="demo-heading">${copy('How it works', 'Cara kerjanya')}</h2>
@@ -59,19 +61,23 @@ export function initDemo(root: HTMLElement, language: 'en' | 'id') {
         <h4 data-demo-work>${copy('Experience', 'Pengalaman')}</h4>
         <div class="demo-job"><strong data-demo-title>${copy('Event Volunteer', 'Relawan Acara')}</strong><span data-demo-dates>2026</span></div>
         <span data-demo-company>${copy('Campus Career Fair', 'Bursa Kerja Kampus')}</span>
-        <div class="demo-entry">
-          <div class="demo-edit">
-            <label for="demo-line"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4Zm10-10 4 4"/></svg></label>
-            <textarea id="demo-line" data-demo-line rows="2" maxlength="160" aria-label="${copy('Edit this sample bullet', 'Edit poin contoh ini')}" aria-describedby="demo-tip demo-privacy" autocomplete="off" autocapitalize="off" spellcheck="false">${original}</textarea>
+        <div class="demo-modes">
+          <div class="demo-entry">
+            <div class="demo-edit">
+              <label for="demo-line"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4Zm10-10 4 4"/></svg></label>
+              <textarea id="demo-line" data-demo-line rows="2" maxlength="160" aria-label="${copy('Edit this sample bullet', 'Edit poin contoh ini')}" aria-describedby="demo-tip demo-privacy" autocomplete="off" autocapitalize="off" spellcheck="false">${original}</textarea>
+            </div>
+            <div class="demo-writing">
+              <span id="demo-tip">${tip}</span>
+              <button type="button" data-demo-improve></button>
+            </div>
+            ${skills}
           </div>
-          <div class="demo-writing">
-            <span id="demo-tip">${tip}</span>
-            <button type="button" data-demo-improve></button>
+          <div class="demo-result" hidden>
+            <p data-demo-preview></p>
+            ${skills}
           </div>
         </div>
-        <p data-demo-preview hidden></p>
-        <h4 data-demo-skills>${copy('Skills', 'Keahlian')}</h4>
-        <span data-demo-tools>${copy('Event planning, spreadsheets, teamwork', 'Perencanaan acara, pengolahan data, kerja tim')}</span>
       </article>
       <div class="demo-export">
         <span id="demo-privacy">${copy('Practice only. Your edits here aren’t saved.', 'Hanya latihan. Perubahan di sini tidak disimpan.')}</span>
@@ -93,10 +99,12 @@ export function initDemo(root: HTMLElement, language: 'en' | 'id') {
   const status = root.querySelector<HTMLElement>('[data-demo-status]')!
   const toggle = root.querySelector<HTMLButtonElement>('[data-demo-toggle]')!
   const entry = root.querySelector<HTMLElement>('.demo-entry')!
+  const result = root.querySelector<HTMLElement>('.demo-result')!
   const finished = root.querySelector<HTMLElement>('[data-demo-preview]')!
   function preview(active: boolean) {
     practice.preview = active
-    entry.hidden = active
+    entry.inert = active
+    result.hidden = !active
     finished.textContent = active ? line.value.trim() : ''
     finished.hidden = !finished.textContent
     toggle.querySelector('span')!.textContent = active
@@ -110,7 +118,7 @@ export function initDemo(root: HTMLElement, language: 'en' | 'id') {
     status.textContent = practice.preview
       ? copy('Resume preview shown.', 'Pratinjau CV ditampilkan.')
       : copy('You can edit the example again.', 'Contoh bisa diedit lagi.')
-    if (!practice.preview) line.focus()
+    if (!practice.preview) line.focus({ preventScroll: true })
   }
   toggle.onclick = switchMode
   root.onkeydown = (event) => {

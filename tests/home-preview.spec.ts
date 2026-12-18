@@ -12,7 +12,11 @@ test('practice previews the chosen design and typed text in place without downlo
   const toggle = demo.locator('[data-demo-toggle]')
   const custom = 'Welcomed <strong>guests</strong> 🌱'
   await line.fill(custom)
+  await page.evaluate(() => document.fonts.ready)
+  const position = () => toggle.evaluate((button) => button.offsetTop)
+  const top = await position()
   await toggle.press('Enter')
+  expect(await position()).toBe(top)
   await expect(toggle).toHaveAccessibleName('Back to editing')
   await expect(demo.getByRole('status')).toContainText('Resume preview shown')
   await expect(line).toBeHidden()
@@ -49,7 +53,10 @@ test('the practice preview follows the language and resets on leaving', async ({
   const demo = page.locator('#how-it-works')
   await demo.locator('[data-demo-design=studio]').click()
   await demo.locator('[data-demo-improve]').click()
-  await demo.getByRole('button', { name: 'Preview resume' }).click()
+  const toggle = demo.getByRole('button', { name: 'Preview resume' })
+  const top = await toggle.evaluate((button) => button.offsetTop)
+  await toggle.click()
+  expect(await demo.locator('[data-demo-toggle]').evaluate((button) => button.offsetTop)).toBe(top)
   await page.locator('#language').selectOption('id')
   await expect(demo.getByRole('article')).toHaveAttribute('data-template', 'studio')
   await expect(demo.locator('[data-demo-preview]')).toHaveText(

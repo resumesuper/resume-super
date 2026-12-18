@@ -235,6 +235,18 @@
   width: 3px;
   height: 1.2em;
 }
+/* Keep the controls in the layout while previewing, so the page and the
+   return button hold their position across screen sizes and font changes. */
+.demo-modes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.demo-modes > div {
+  grid-area: 1 / 1;
+}
+.demo-entry[inert] {
+  visibility: hidden;
+}
 .demo-edit {
   position: relative;
   margin-top: 12px;
@@ -286,6 +298,7 @@
   color: #274550;
 }
 .demo-export button {
+  width: 196px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
