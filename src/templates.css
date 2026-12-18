@@ -42,9 +42,48 @@
 #resume .contact {
   min-width: 0;
 }
+/* Keep long job titles and names in balanced lines. Body paragraphs still
+   wrap normally so typing and splitting across pages remain predictable. */
+#resume :is(.fullName, .role, .title, .subtitle) {
+  text-wrap: balance;
+}
+#resume .contact svg {
+  align-self: start;
+  margin-top: calc(0.75em - 7.5px);
+}
+#resume .company {
+  align-items: start;
+}
+#resume .company .dot {
+  margin-top: calc(0.75em - 2px);
+}
+#resume .dates {
+  color: #40516a;
+}
+#resume .location {
+  color: #485b74;
+}
 #resume.preview .personal:not(:has(.field:not([data-blank]), .portrait img)),
-#resume.preview :is(.contacts, .entry-head):not(:has(.field:not([data-blank]))) {
+#resume.preview :is(.contacts, .entry-head, .company):not(:has(.field:not([data-blank]))) {
   display: none;
+}
+#resume.preview .identity:not(:has(.field:not([data-blank]), .portrait img)) + .contacts {
+  margin-top: 0;
+}
+
+/* Classic. Separate the introduction from the work history without
+   displacing entries on a saved page. */
+#resume[data-template='classic'] {
+  .masthead {
+    display: block;
+    position: absolute;
+    inset: auto 0 -12px;
+    height: 1px;
+    opacity: 0.32;
+  }
+  .section-name {
+    letter-spacing: 0.065em;
+  }
 }
 
 /* Compact. Keep dates readable, and let the company wrap if names get long. */
@@ -94,6 +133,7 @@
   }
   .rule {
     background: var(--accent);
+    opacity: 0.55;
     flex: none;
   }
   .entry-head,
@@ -385,16 +425,28 @@
     --lead: 14px;
   }
   .company {
-    flex-wrap: wrap;
-    gap: 1px 7px;
+    gap: 7px;
     margin-top: 2px;
     font-size: 0.93em;
   }
   .job {
-    flex-wrap: wrap;
-    gap: 1px 8px;
+    gap: 12px;
   }
-  .dates {
+  .main-column .company:has(.subtitle:not([data-blank])) .location {
+    flex-shrink: 0;
+    max-width: 42%;
+  }
+  /* In the narrower lane a long organization or location should never
+     leave a separator stranded at the beginning or end of a line. */
+  .side-column :is(.job, .company) {
+    flex-direction: column;
+    align-items: start;
+    gap: 1px;
+  }
+  .side-column .company .dot {
+    display: none;
+  }
+  .side-column .dates {
     text-align: left;
     max-width: 100%;
   }
@@ -447,6 +499,7 @@
   }
   .dates {
     color: var(--accent);
+    max-width: 46%;
   }
 }
 #resume[data-template='rail'] {

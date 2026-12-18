@@ -355,7 +355,8 @@ export function paginate(print = false) {
   const columns = $('.columns', resume)
   const hasColumns = columns && getComputedStyle(columns).display === 'grid'
   let firstShade = 0,
-    shadeLeft = 0
+    shadeLeft = 0,
+    lastShadePage = -1
   if (hasColumns) {
     // Both lanes inherit the header height. Thereafter each paginates
     // independently so extra material in one lane cannot evict the other.
@@ -371,6 +372,8 @@ export function paginate(print = false) {
       header.used,
     )
     pages = Math.max(main.page, side.page) + 1
+    // Avoid painting a blank sidebar or divider on continuation pages.
+    lastShadePage = resume.dataset.template === 'rail' ? side.page : Math.min(main.page, side.page)
     firstShade = header.page * step + header.used + margin + 10
     const left = $('.main-column', columns).getBoundingClientRect().right
     const right = $('.side-column', columns).getBoundingClientRect().left
@@ -390,7 +393,7 @@ export function paginate(print = false) {
   resume.toggleAttribute('data-print', print)
   const accents = all('.column-accent', resume)
   if (hasColumns) {
-    for (let i = 0; i < pages; i++) {
+    for (let i = 0; i <= lastShadePage; i++) {
       const top = Math.max(i * step + margin / 2, firstShade)
       const height = i * step + HEIGHT - margin / 2 - top
       if (height < 40) continue
