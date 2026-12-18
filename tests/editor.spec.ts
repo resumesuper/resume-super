@@ -110,6 +110,8 @@ test('entry, keyboard bullets, blank fields, design and preview', async ({ page 
   await expect(row).toHaveText('')
   await row.press('Backspace')
   await expect(row).toHaveText('New work')
+  await page.keyboard.type('.')
+  await expect(row).toHaveText('New work.')
   await page.locator('.website').fill('')
   await page.getByRole('button', { name: 'Design', exact: true }).click()
   await page.getByLabel('Teal').click()
@@ -155,7 +157,8 @@ test('phone viewport, tools sheet, scaled PDF and extra characters fallback', as
   await page.locator('#download').click()
   await page.locator('[data-action=confirm-download]').click()
   await expect(page.getByText('Use browser PDF export')).toBeVisible()
-  await page.locator('dialog [data-action="close"]').click()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#download')).toBeFocused()
   const out = await page.pdf({ preferCSSPageSize: true })
   const doc = await getDocument({ data: new Uint8Array(out) }).promise
   expect(doc.numPages).toBe(1)
@@ -288,10 +291,20 @@ test('first application can be completed with the keyboard alone', async ({ page
     'Organized a campus event for 80 attendees and managed the signup desk.',
   )
   await write('[data-kind=skills] .body', 'English and Spanish')
-  await tabTo('#preview')
+  await tabTo('[data-action=review-end]')
+  await expect(page.locator('.review-end')).toBeInViewport({ ratio: 1 })
+  await page.keyboard.press('Enter')
+  await tabTo('[data-action=plain-text]')
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.reading')).toContainText('Sam Rivera')
+  await tabTo('[data-action=review-back]')
+  await page.keyboard.press('Enter')
+  await tabTo('[data-action=review-preview]')
   await page.keyboard.press('Enter')
   await expect(page.locator('#resume')).toHaveClass(/preview/)
-  await tabTo('#download')
+  await expect(page.locator('#preview')).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(page.locator('#download')).toBeFocused()
   const [file] = await Promise.all([
     page.waitForEvent('download', { timeout: 6000 }),
     page.keyboard.press('Enter'),
@@ -313,4 +326,179 @@ test('first application can be completed with the keyboard alone', async ({ page
   ])
     expect(text).toContain(fact)
   expect(text).not.toMatch(/Olivia|VOLUNTEER EXPERIENCE|WORK EXPERIENCE|Write your/i)
+})
+
+test('typing after undo, redo and design previews continues at the previous caret', async ({ page }) => {
+  const line = page.locator('.bullet .body').first()
+  const original = await line.textContent()
+  await line.press('Home')
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.type('X')
+  async function caret(offset: number) {
+    await expect(line).toBeFocused()
+    expect(await page.evaluate(() => [getSelection()?.anchorOffset, getSelection()?.focusOffset])).toEqual([
+      offset,
+      offset,
+    ])
+  }
+  await page.keyboard.press('Control+z')
+  await caret(2)
+  await page.keyboard.press('Control+Shift+z')
+  await caret(3)
+  await page.locator('[data-action=design]').click()
+  await page.locator('[data-action=templates]').click()
+  await page.locator('button[data-template=studio]').click()
+  await page.keyboard.press('Escape')
+  await caret(3)
+  await page.locator('#preview').click()
+  await page.locator('#preview').click()
+  await caret(3)
+  await page.keyboard.type('Y')
+  expect(await line.textContent()).toBe(original!.slice(0, 2) + 'XY' + original!.slice(2))
+})
+
+test('review counts printable pages and fitting reveals each change, cancels and undoes as one step', async ({
+  page,
+}) => {
+  const text = Array.from({ length: 14 }, (_, i) => 'Contribution ' + i).join('\n')
+  await page.locator('.body').first().fill(text)
+  const words = () => page.locator('#resume .field').allTextContents()
+  const original = await words()
+  const design = () =>
+    page
+      .locator('#resume')
+      .evaluate((el) =>
+        ['--gap', '--margin', '--size'].map((key) => getComputedStyle(el).getPropertyValue(key)),
+      )
+  const initial = await design()
+  for (const action of ['cancel-design', 'apply-design']) {
+    await page.locator('.review-btn').click()
+    await expect(page.locator('.fit-card')).toContainText('2 pages')
+    await page.locator('[data-action=try-fit]').click()
+    for (const change of [
+      '2 → 1 page',
+      'Section spacing 26 → 18 px',
+      'Margins 52 → 38 px',
+      'Type 15 → 14 px',
+    ])
+      await expect(page.locator('#trial')).toContainText(change)
+    await expect(page.locator('.sheet')).toHaveCount(1)
+    expect(await words()).toEqual(original)
+    await page.locator('[data-action=' + action + ']').click()
+    if (action === 'apply-design') {
+      expect(await design()).toEqual(['18px', '38px', '14px'])
+      await page.locator('[data-action=undo]').click()
+    }
+    expect(await design()).toEqual(initial)
+    expect(await words()).toEqual(original)
+  }
+  await page.locator('[data-action=undo]').click()
+  await expect(page.locator('.body').first()).not.toHaveText(text)
+  // Editor-only prompts can occupy several pages.
+  for (let i = 0; i < 5; i++) {
+    await page.locator('[data-action=add-section]').click()
+    await page.locator('[data-action=insert][data-kind=project]').click()
+  }
+  await expect(page.locator('.sheet').nth(1)).toBeAttached()
+  await page.locator('.review-btn').click()
+  await expect(page.locator('.fit-card')).toHaveCount(0)
+})
+
+test('Tools returns keyboard focus on dismiss and releases the workspace after a resize', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 700 })
+  const tools = page.locator('.mobile-tools')
+  await tools.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('[data-action=content]')).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(tools).toBeFocused()
+  await page.keyboard.press('Enter')
+  await page.locator('.close-tools').click()
+  await expect(tools).toBeFocused()
+  await tools.click()
+  await page.locator('[data-action=design]').click()
+  await page.locator('button[data-paper=letter]').click()
+  await page.keyboard.press('Control+z')
+  await expect(page.locator('[data-action=design]')).toBeFocused()
+  await expect(page.locator('button[data-paper=a4]')).toHaveAttribute('aria-pressed', 'true')
+  await page.setViewportSize({ width: 1280, height: 740 })
+  await expect(page.locator('#workspace')).toHaveJSProperty('inert', false)
+  await expect(page.locator('.bar')).toHaveJSProperty('inert', false)
+  await page.locator('#preview').click()
+  await page.locator('#rename').click()
+  await page.locator('#rename-input').fill('New name')
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.role')).toHaveJSProperty('isContentEditable', false)
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.role')).toBeEditable()
+})
+
+test.describe('First application on an emulated phone', () => {
+  test.use({ viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true })
+  test('a first-job draft opens as a clean PDF and stays editable after a return visit', async ({ page }) => {
+    await page.locator('#example').tap()
+    await page.locator('[data-action=browse-start]').tap()
+    await page.getByRole('button', { name: 'Choose Graduate' }).tap()
+    await page.locator('[data-action=start-first]').tap()
+    const editor = page.locator('#touch-editor')
+    async function write(label: string, text: string, next = false) {
+      const field = editor.getByRole('textbox', { name: label, exact: true })
+      await expect(field).toBeFocused()
+      await field.fill(text)
+      await editor
+        .getByRole('button', { name: next ? 'Save and edit next field' : 'Done', exact: true })
+        .tap()
+    }
+    await write('Your name', 'Sam Rivera', true)
+    await write('Job title', 'Customer service assistant', true)
+    await write('Email', 'sam@example.com')
+    await page.locator('[data-kind=school] .title').tap()
+    await write('Degree', 'Business diploma', true)
+    await write('Dates', '2025', true)
+    await write('School', 'Central College')
+    await page.locator('[data-kind=project] .title').tap()
+    await write('Title', 'Campus event')
+    await page.locator('[data-kind=project] .body').tap()
+    await write('Bullet 1', 'Organized a campus event for 80 attendees and managed the signup desk.')
+    await page.locator('.mobile-tools').tap()
+    await page.getByRole('button', { name: 'Add section' }).tap()
+    await page.getByRole('button', { name: 'Languages', exact: true }).tap()
+    await editor.getByRole('button', { name: 'Save and edit next field' }).tap()
+    await write('Write your languages', 'English and Spanish')
+    await page.locator('#preview').tap()
+    await expect(page.locator('.portrait')).toBeHidden()
+    const [file] = await Promise.all([
+      page.waitForEvent('download', { timeout: 6000 }),
+      page.locator('#download').tap(),
+    ])
+    const pdf = await getDocument({ data: new Uint8Array(await readFile(await file.path())) }).promise
+    expect(pdf.numPages).toBe(1)
+    const { items } = await (await pdf.getPage(1)).getTextContent()
+    const text = items
+      .map((item) => ('str' in item ? item.str : ''))
+      .join('')
+      .replace(/\s/g, '')
+    for (const expected of [
+      'SamRivera',
+      'Customerserviceassistant',
+      'sam@example.com',
+      'Businessdiploma',
+      'CentralCollege',
+      '2025',
+      'Organizedacampuseventfor80attendees',
+      'managedthesignupdesk',
+      'EnglishandSpanish',
+    ])
+      expect(text).toContain(expected)
+    expect(text).not.toMatch(/Olivia|Linear|Notion|VOLUNTEER|WORKEXPERIENCE|Writeyour|Addahighlight/i)
+    await expect(page.locator('#status')).toHaveText('Saved locally')
+    await page.reload()
+    await expect(page.locator('.fullName')).toHaveText('Sam Rivera')
+    await expect(page.locator('[data-kind=language] .body')).toHaveText('English and Spanish')
+    await expect(page.locator('[data-kind=work]')).toHaveCount(0)
+    await expect(page.locator('#resume')).toHaveAttribute('data-template', 'graduate')
+  })
 })

@@ -8,8 +8,10 @@ import { prepareTemplate } from './templates'
 import { guidance, reviewHtml, previewText } from './review'
 import './workspace.css'
 import { initTouch, editOnPhone } from './touch'
+import { readCaret, restoreCaret, type Caret } from './selection'
 
-let history = new History()
+type EditorPosition = { field: string; caret?: Caret; top: number; left: number }
+let history = new History<EditorPosition>()
 const dialog = $<HTMLDialogElement>('dialog')
 const panel = $('#controls')
 const photoInput = $<HTMLInputElement>('#photo-file')
@@ -20,8 +22,11 @@ let designing = false,
   exporting = false,
   tip = true
 let toastTimer = 0
-let trial: { design: Resume['design']; scroll: number; originalPages: number } | undefined
+let trial: { design: Resume['design'] } | undefined
+let previewOrigin: EditorPosition
 let lastField = ''
+let lastCaret: Caret | undefined
+let beforeInput: EditorPosition | undefined
 let loaded = false
 try {
   tip = !localStorage.getItem('resumesuper:tip')
@@ -37,6 +42,7 @@ const files = library({
   open(next, focus) {
     data = next
     lastField = ''
+    lastCaret = beforeInput = undefined
     history = new History()
     btn('undo').disabled = btn('redo').disabled = true
     if (preview) setPreview(false)
@@ -71,17 +77,18 @@ function draw() {
     files.session.draft.sample && data.name === 'My Resume' ? 'Example' : data.name
   sidebar()
   resume.innerHTML = render(data)
+  if (preview) lockFields(true)
   prepareTemplate(data)
   applyStyle(data.design)
   paginate()
 }
-function update(action: () => void, target?: string) {
+function update(action: () => void, target?: string, origin = position()) {
   const focused = document.activeElement as HTMLElement
   const currentAction = focused.dataset.action
   const parent = focused.closest<HTMLElement>('[data-id]')
   const entryId = parent && context(focused).record?.id
   const index = parent && data.sections.findIndex((s) => s.id === parent.dataset.id)
-  history.checkpoint(data)
+  history.checkpoint(data, origin)
   action()
   changed()
   draw()
@@ -116,14 +123,45 @@ function update(action: () => void, target?: string) {
 function setPanel(open: boolean) {
   document.body.classList.toggle('panel', open)
   $('#workspace').inert = open
-  $('.bar').inert = open
-  if (open) btn('content').focus()
+  $('.bar').inert = open || !!trial
+  $('#notice').inert = open || !!trial
+  btn('open-panel').setAttribute('aria-expanded', String(open))
+  if (open) btn(designing ? 'design' : 'content').focus()
 }
-function focusField(id: string, edit = true) {
+function closePanel() {
+  setPanel(false)
+  btn('open-panel').focus()
+}
+matchMedia('(max-width: 960px)').addEventListener('change', (event) => {
+  if (!event.matches) setPanel(false)
+  else if (!workspace.inert && $('#sidebar').contains(document.activeElement)) closePanel()
+})
+
+function position(el = document.activeElement as HTMLElement | null): EditorPosition {
+  const field = el?.dataset.field
+  return {
+    field: field ?? lastField,
+    caret: field ? readCaret(el!) : lastCaret,
+    top: workspace.scrollTop,
+    left: workspace.scrollLeft,
+  }
+}
+function restorePosition(origin: EditorPosition) {
+  const field = $('[data-field="' + CSS.escape(origin.field) + '"]', resume)
+  if (workspace.inert) {
+    if (!$('#sidebar').contains(document.activeElement)) btn(designing ? 'design' : 'content').focus()
+  } else if (field) {
+    field.focus({ preventScroll: true })
+    if (origin.caret) restoreCaret(field, origin.caret)
+  }
+  workspace.scrollTo(origin.left, origin.top)
+  return !!field
+}
+function focusField(id: string) {
   setPanel(false)
   const el = $('[data-field="' + CSS.escape(id) + '"]', resume)
   if (!el) return
-  if (edit && editOnPhone(el)) return
+  if (editOnPhone(el)) return
   el.focus({ preventScroll: true })
   el.scrollIntoView({ block: 'center', inline: 'nearest' })
   const range = new Range()
@@ -132,16 +170,15 @@ function focusField(id: string, edit = true) {
   getSelection()?.addRange(range)
 }
 function travel(redo: boolean) {
-  if (preview || exporting || !(redo ? history.future : history.past).length) return
-  const target = (document.activeElement as HTMLElement)?.dataset.field
-  data = history.step(data, redo)
+  if (preview || exporting) return
+  const next = history.step(data, position(), redo)
+  if (!next) return
+  data = next.data
   changed()
   draw()
-  if (target) focusField(target, false)
-  else if (lastField) {
-    const el = $('[data-field="' + CSS.escape(lastField) + '"]', resume)
-    el?.focus({ preventScroll: true })
-  }
+  if (!restorePosition(next.position) && document.activeElement === document.body)
+    btn(redo ? 'undo' : 'redo').focus()
+  toast(redo ? 'Change redone.' : 'Change undone.')
 }
 function modal(title: string, html: string) {
   dialog.innerHTML = `<header><h2 id="dialog-title">${escape(title)}</h2>${tool('close', 'x', 'Close')}</header>${html}`
@@ -149,13 +186,20 @@ function modal(title: string, html: string) {
   if (!dialog.open) dialog.showModal()
   else $('header button', dialog).focus({ preventScroll: true })
 }
+function lockFields(on: boolean) {
+  for (const field of all('.field', resume)) {
+    field.contentEditable = on ? 'false' : 'plaintext-only'
+    field.setAttribute('aria-readonly', String(on))
+  }
+  for (const button of all('button', resume)) button.inert = on
+}
 function setPreview(on: boolean) {
+  if (on) previewOrigin = position()
   preview = on
   document.body.classList.toggle('previewing', on)
   setPanel(false)
   resume.classList.toggle('preview', on)
-  for (const field of all('.field', resume)) field.contentEditable = on ? 'false' : 'plaintext-only'
-  for (const button of all('button', resume)) button.inert = on
+  lockFields(on)
   const label = on ? 'Back to editor' : 'Preview'
   btn('preview').innerHTML = icon(on ? 'back' : 'eye') + '<span>' + label + '</span>'
   btn('preview').setAttribute('aria-label', label)
@@ -175,12 +219,13 @@ async function tryDesign(template?: string) {
   paginate()
   const originalPages = pages
   const design = { ...data.design }
-  trial = { design, originalPages, scroll: previousScroll }
+  trial = { design }
   document.body.classList.add('trying')
   const banner = $('#trial')
   banner.hidden = false
   banner.innerHTML = '<span>Preparing preview…</span>'
   $('.bar').inert = true
+  $('#notice').inert = true
   const current = trial
   if (template) {
     design.template = template
@@ -207,11 +252,14 @@ async function tryDesign(template?: string) {
     }
   }
   const label = template ? getTemplate(template).name : 'Tighter spacing'
-  const changes = template ? '' : ` · ${design.size}px type, ${design.margin}px margins, ${design.gap}px gaps`
+  const settings = { gap: 'Section spacing', margin: 'Margins', size: 'Type' }
+  const changes = (Object.keys(settings) as (keyof typeof settings)[])
+    .filter((key) => design[key] !== data.design[key])
+    .map((key) => ' · ' + settings[key] + ' ' + data.design[key] + ' → ' + design[key] + ' px')
+    .join('')
   banner.innerHTML = `<span><b>${label}</b> · ${originalPages} → ${pages} page${pages === 1 ? '' : 's'}${changes}</span><button class="btn" data-action="cancel-design">Cancel</button><button class="btn primary" data-action="apply-design">Apply</button>`
   btn('apply-design').focus({ preventScroll: true })
 }
-let previousScroll = 0
 function endTrial(apply: boolean) {
   const current = trial
   if (!current) return
@@ -221,20 +269,26 @@ function endTrial(apply: boolean) {
   $('#trial').innerHTML = ''
   setPreview(false)
   if (apply && JSON.stringify(data.design) !== JSON.stringify(current.design))
-    update(() => (data.design = current.design))
+    update(() => (data.design = current.design), undefined, previewOrigin)
   else {
     applyStyle(data.design)
     paginate()
   }
-  workspace.scrollTop = current.scroll
-  if (lastField) $('[data-field="' + CSS.escape(lastField) + '"]', resume)?.focus({ preventScroll: true })
-  else btn('design').focus({ preventScroll: true })
+  if (!restorePosition(previewOrigin)) {
+    const fallback = btn('open-panel').offsetWidth ? 'open-panel' : designing ? 'templates' : 'review'
+    btn(fallback).focus({ preventScroll: true })
+  }
 }
 
+resume.addEventListener('focusout', (event) => {
+  const el = event.target as HTMLElement
+  if (el.dataset.field === lastField) lastCaret = readCaret(el)
+})
 resume.addEventListener('focusin', (event) => {
   const el = event.target as HTMLElement
   if (!el.dataset.field) return
   lastField = el.dataset.field
+  lastCaret = undefined
   const guide = $('#guide-text')
   if (guide) guide.textContent = guidance(el)
 })
@@ -257,13 +311,15 @@ resume.addEventListener('input', (event) => {
   }
   const text = el.textContent || ''
   const limit = el.classList.contains('body') ? LIMITS.line : LIMITS.field
+  const origin = beforeInput?.field === id ? beforeInput : position(el)
+  beforeInput = undefined
   if (text.length > limit) {
     draw()
-    focusField(id, false)
+    restorePosition(origin)
     toast('This field is too long. Your previous text is still here.')
     return
   }
-  history.checkpoint(data, id)
+  history.checkpoint(data, origin, id)
   set(text)
   if (!text && !(event as InputEvent).isComposing) el.replaceChildren()
   if (el.classList.contains('section-name')) sidebar()
@@ -273,7 +329,7 @@ resume.addEventListener('input', (event) => {
 // Plain text only. Avoid rich clipboard markup or block-level children.
 resume.addEventListener('paste', (e) => {
   const el = (e.target as HTMLElement).closest('.field')
-  if (!el || !e.clipboardData) return
+  if (!el || !e.clipboardData || preview) return
   e.preventDefault()
   const text = e.clipboardData.getData('text/plain').replace(/\r\n?/g, '\n').replaceAll('\t', ' ')
   insertPlainText(el as HTMLElement, el.classList.contains('body') ? text.trim() : text.replace(/\n/g, ' '))
@@ -283,7 +339,13 @@ function insertPlainText(field: HTMLElement, text: string) {
   const selection = getSelection()
   if (!selection?.rangeCount) return
   const range = selection.getRangeAt(0)
-  if (!field.contains(range.commonAncestorContainer)) return
+  if (!text || !field.contains(range.commonAncestorContainer)) return
+  const limit = field.classList.contains('body') ? LIMITS.line : LIMITS.field
+  if ((field.textContent?.length ?? 0) - range.toString().length + text.length > limit) {
+    toast('Too much text to paste here. Try a shorter selection.')
+    return
+  }
+  beforeInput = position(field)
   range.deleteContents()
   const node = document.createTextNode(text)
   range.insertNode(node)
@@ -306,6 +368,7 @@ function lineBreak(el: HTMLElement, back: boolean) {
   const target = id + '-' + at + '-'
   if (back) {
     update(() => record.lines.splice(line, 1), line ? target + (line - 1) : target + 'title')
+    getSelection()?.collapseToEnd()
     return
   }
   if (record.lines.length >= LIMITS.lines) return toast('This entry has reached its bullet limit.')
@@ -323,11 +386,13 @@ resume.addEventListener('beforeinput', (event) => {
   const e = event as InputEvent
   if (e.isComposing) return
   const el = e.target as HTMLElement
+  beforeInput = position(el)
   const enter = ['insertParagraph', 'insertLineBreak'].includes(e.inputType)
   const back = e.inputType === 'deleteContentBackward' && !el.textContent
   if ((enter || back) && el.closest('.bullet')) {
     e.preventDefault()
     lineBreak(el, back)
+    beforeInput = undefined
   } else if (enter) {
     e.preventDefault()
     if (el.classList.contains('body')) insertPlainText(el, '\n')
@@ -338,7 +403,7 @@ panel.addEventListener('input', (e) => {
   const input = e.target as HTMLInputElement
   const setting = input.dataset.setting as 'margin' | 'gap' | 'size'
   if (!setting) return
-  history.checkpoint(data, setting)
+  history.checkpoint(data, position(), setting)
   data.design[setting] = input.valueAsNumber
   $('output', input.parentElement!).textContent = input.value + ' px'
   applyStyle(data.design)
@@ -358,15 +423,18 @@ dialog.addEventListener('submit', (e) => {
 })
 
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab') $('#toast').hidden = true
   if (!loaded || files.busy || document.querySelector('dialog[open]') || exporting || e.isComposing) return
   if (trial) {
     if (e.key === 'Escape') endTrial(false)
     return
   }
   if (e.key === 'Escape') {
-    setPanel(false)
-    if (preview) setPreview(false)
-    else (document.activeElement as HTMLElement)?.blur()
+    if (workspace.inert) closePanel()
+    else if (preview) {
+      setPreview(false)
+      if (!restorePosition(previewOrigin)) btn('preview').focus()
+    } else (document.activeElement as HTMLElement)?.blur()
   }
   if (e.ctrlKey || e.metaKey) {
     const key = e.key.toLowerCase()
@@ -399,14 +467,12 @@ document.addEventListener('click', (e) => {
     case 'close':
       break
     case 'templates':
-      previousScroll = workspace.scrollTop
       chooseTemplate()
       break
     case 'try-template':
       void tryDesign(el.dataset.template)
       break
     case 'try-fit':
-      previousScroll = workspace.scrollTop
       void tryDesign()
       break
     case 'apply-design':
@@ -416,8 +482,23 @@ document.addEventListener('click', (e) => {
     case 'paper':
       update(() => (data.design.paper = el.dataset.paper === 'letter' ? 'letter' : 'a4'))
       break
-    case 'review':
-      modal('Review your resume', reviewHtml(data, pages))
+    case 'review-end':
+    case 'review-back':
+    case 'review': {
+      // Empty editor prompts can push real content onto a phantom extra page.
+      const origin = position()
+      resume.classList.add('preview')
+      paginate()
+      const outputPages = pages
+      resume.classList.remove('preview')
+      paginate()
+      workspace.scrollTo(origin.left, origin.top)
+      modal('Review your resume', reviewHtml(data, outputPages))
+      break
+    }
+    case 'review-preview':
+      setPreview(true)
+      btn('preview').focus()
       break
     case 'fix':
       if (preview) setPreview(false)
@@ -430,9 +511,12 @@ document.addEventListener('click', (e) => {
     case 'confirm-print':
       finishExport(action === 'confirm-print' ? 'print' : 'download')
       break
-    case 'retry-download':
+    case 'retry-download': {
+      const photo = $<HTMLImageElement>('.portrait img')
+      if (photo && !photo.naturalWidth) photo.src = photo.src
       void download()
       break
+    }
     case 'rename':
       modal(
         'Rename resume',
@@ -444,7 +528,7 @@ document.addEventListener('click', (e) => {
       setPanel(true)
       break
     case 'close-panel':
-      setPanel(false)
+      closePanel()
       break
     case 'content':
     case 'design':
@@ -649,6 +733,7 @@ document.addEventListener('click', (e) => {
       break
     case 'preview':
       setPreview(!preview)
+      if (!preview) restorePosition(previewOrigin)
       break
     case 'print':
     case 'download':
@@ -778,6 +863,7 @@ async function download() {
   exporting = true
   const button = btn('download')
   const restoreFocus = document.activeElement === button
+  let recovery = ''
   button.disabled = true
   button.setAttribute('aria-busy', 'true')
   button.innerHTML = icon('spinner') + '<span>Exporting…</span>'
@@ -801,14 +887,12 @@ async function download() {
       error instanceof Error &&
       ['Browser font fallback required', 'Content outside the page'].includes(error.message)
     )
-    modal(
-      'Use browser PDF export',
+    recovery =
       '<p>' +
-        exportMessage(error) +
-        '</p>' +
-        (retryable ? choice('retry-download', 'reset', 'Retry download') : '') +
-        choice('confirm-print', 'print', 'Print or save as PDF'),
-    )
+      exportMessage(error) +
+      '</p>' +
+      (retryable ? choice('retry-download', 'reset', 'Retry download') : '') +
+      choice('confirm-print', 'print', 'Print or save as PDF')
   } finally {
     resume.classList.toggle('preview', preview)
     $('main').inert = false
@@ -817,8 +901,9 @@ async function download() {
     button.disabled = false
     button.removeAttribute('aria-busy')
     button.innerHTML = icon('download') + '<span>Download PDF</span>'
-    if (restoreFocus && !dialog.open) button.focus({ preventScroll: true })
+    if (restoreFocus || recovery) button.focus({ preventScroll: true })
   }
+  if (recovery) modal('Use browser PDF export', recovery)
 }
 resize()
 initTouch((el, value) => {

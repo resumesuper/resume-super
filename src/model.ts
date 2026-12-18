@@ -123,29 +123,29 @@ export function createResume(sample: boolean): Resume {
 }
 
 // Coalesce adjacent keystrokes in one field. Structural edits are always separate.
-export class History {
-  past: Resume[] = []
-  future: Resume[] = []
+export class History<Position> {
+  past: { data: Resume; position: Position }[] = []
+  future: { data: Resume; position: Position }[] = []
   private field = ''
   private time = 0
 
-  checkpoint(current: Resume, field = '') {
+  checkpoint(current: Resume, position: Position, field = '') {
     const now = performance.now()
     if (!field || field !== this.field || now - this.time > 800) {
-      this.past.push(structuredClone(current))
+      this.past.push({ data: structuredClone(current), position })
       if (this.past.length > 80) this.past.shift()
     }
     this.field = field
     this.time = now
     this.future.length = 0
   }
-  step(current: Resume, redo: boolean) {
+  step(current: Resume, position: Position, redo: boolean) {
     const from = redo ? this.future : this.past
     const target = from.pop()
-    if (!target) return current
+    if (!target) return
     this.field = ''
     const to = redo ? this.past : this.future
-    to.push(current)
+    to.push({ data: current, position })
     return target
   }
 }

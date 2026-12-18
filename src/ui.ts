@@ -129,7 +129,7 @@ export function gallery(id: string, start = false) {
   return `<div class="template-grid">${templates
     .map(
       (t) =>
-        `<button class="template-card" data-action="${start ? 'select-template' : 'try-template'}" data-template="${t.id}" aria-label="${start ? 'Choose' : 'Preview'} ${t.name}" aria-pressed="${t.id === id}"><img src="/previews/${t.id}.webp" alt=""><b>${t.name}</b><small>${t.description}</small></button>`,
+        `<button class="template-card" data-action="${start ? 'select-template' : 'try-template'}" data-template="${t.id}" aria-label="${start ? 'Choose' : 'Preview'} ${t.name}" aria-description="${escape(t.description)}" aria-pressed="${t.id === id}"><img src="/previews/${t.id}.webp" alt=""><b>${t.name}</b><small>${t.description}</small></button>`,
     )
     .join('')}</div>`
 }
@@ -160,7 +160,7 @@ export function contents(data: Resume, sample = false) {
         .join('')}
     </div>
     <button class="add-section" data-action="add-section">${icon('plus')}Add section</button>
-    <div id="hint"><span>${icon('tip')}</span><p><span id="guide-text">Click any text on your resume to edit it directly.</span>${sample ? '<button data-action="blank">Start with a blank resume</button>' : ''}</p>${tool('dismiss', 'x', 'Dismiss tip')}</div>`
+    <div id="hint"><span>${icon('tip')}</span><p><span id="guide-text" role="status">${sample ? 'Try editing this example, or start yours without the sample text or photo.' : 'Select a field to edit it. Empty fields disappear in Preview and your PDF.'}</span>${sample ? '<button data-action="blank">Start with a blank resume</button>' : ''}</p>${tool('dismiss', 'x', 'Dismiss tip')}</div>`
 }
 
 export const colors = ['#2c58c7', '#192438', '#087767', '#7e45ad', '#b23e5e', '#a55616']
@@ -194,9 +194,10 @@ function field(
   set: (v: string) => void,
   cls: string,
   multiline = false,
+  accessibleName = hint,
 ) {
   setters.set(id, set)
-  return `<div class="field ${cls}" data-field="${escape(id)}" data-hint="${escape(hint)}" role="textbox" aria-label="${escape(hint)}" aria-multiline="${multiline}" contenteditable="plaintext-only" spellcheck="false">${escape(value)}</div>`
+  return `<div class="field ${cls}" data-field="${escape(id)}" data-hint="${escape(hint)}" role="textbox" aria-label="${escape(accessibleName)}" aria-multiline="${multiline}" contenteditable="plaintext-only" spellcheck="false">${escape(value)}</div>`
 }
 
 function personal(data: Resume) {
@@ -230,8 +231,9 @@ function renderSection(s: Section) {
     ${s.entries
       .map((item, i) => {
         const base = s.id + '-' + i + '-'
+        const context = kinds[s.kind] + ', entry ' + (i + 1)
         const detail = (key: keyof Omit<typeof item, 'lines' | 'hidden' | 'id'>, hint: string) =>
-          field(base + key, item[key], hint, (v) => (item[key] = v), key)
+          field(base + key, item[key], hint, (v) => (item[key] = v), key, false, hint + ', ' + context)
         if (item.hidden)
           return `<div class="record record-hidden unit" data-entry="${i}"><button class="unhide-entry" data-action="hide-entry">${icon('hidden')} Show ${escape(item.title || 'hidden entry')}</button></div>`
         const start = single
@@ -239,15 +241,15 @@ function renderSection(s: Section) {
           : `<div class="unit entry-head" ${item.lines.length ? 'data-keep' : ''}>
         <div class="job">${detail('title', s.kind === 'school' ? 'Degree' : s.kind === 'work' || s.kind === 'volunteer' ? 'Position' : 'Title')}${detail('dates', 'Dates')}</div>
         <div class="company">${detail('subtitle', s.kind === 'school' ? 'School' : s.kind === 'work' ? 'Company' : 'Organization')}<span class="dot"></span>${detail('location', 'Location')}</div>
-        <div class="inline-tools">${tool('entry-menu', 'more', 'Manage entry ' + (i + 1))}</div>
+        <div class="inline-tools">${tool('entry-menu', 'more', 'Manage entry ' + (i + 1) + ' in ' + kinds[s.kind])}</div>
       </div>`
         return `<div class="record" data-entry="${i}">${start}${item.lines
           .map(
             (line, j) =>
               `<div class="unit paragraph ${single ? 'plain' : 'bullet'}" data-line="${j}">
           ${single ? '' : '<span class="dot"></span>'}
-          ${field(base + j, line, single ? 'Write your ' + label.toLowerCase() : 'Add a highlight', (v) => (item.lines[j] = v), 'body', true)}
-          ${single ? '' : `<div class="inline-tools">${tool('line-menu', 'more', 'Manage bullet ' + (j + 1))}</div>`}
+          ${field(base + j, line, single ? 'Write your ' + label.toLowerCase() : 'Add a highlight', (v) => (item.lines[j] = v), 'body', true, single ? undefined : 'Add a highlight, bullet ' + (j + 1) + ' in ' + context)}
+          ${single ? '' : `<div class="inline-tools">${tool('line-menu', 'more', 'Manage bullet ' + (j + 1) + ' in ' + context)}</div>`}
         </div>`,
           )
           .join('')}</div>`
