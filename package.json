@@ -12,6 +12,7 @@
     "format:check": "prettier --check src tests scripts index.html vite.config.ts playwright*.config.ts",
     "test:engines": "npm run build && node scripts/test-engines.mjs",
     "verify": "npm run format:check && npm test && node scripts/test-engines.mjs",
+    "measure": "npm run build && node scripts/measure.mjs",
     "previews": "node scripts/previews.mjs"
   },
   "dependencies": {
