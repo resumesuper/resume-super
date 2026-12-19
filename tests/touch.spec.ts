@@ -220,6 +220,10 @@ test.describe('Phone editing', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 320, height: 315 })
+    // ResizeObserver fits the page on the next frame. Center the field at its new scale.
+    await expect
+      .poll(() => page.locator('#bounds').evaluate((el) => el.clientWidth))
+      .toBeLessThanOrEqual(await page.locator('#workspace').evaluate((el) => el.clientWidth))
     const body = page.locator('.body').last()
     await body.evaluate((el) => el.scrollIntoView({ block: 'center' }))
     const scroll = () => page.locator('#workspace').evaluate((el) => el.scrollTop)
