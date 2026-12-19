@@ -12,6 +12,10 @@ The [development brief](ULTRA.md#three-flagship-experiences) connects three thin
 
 Try [Guide me](http://127.0.0.1:5173/dashboard/?guide=1), [Template studio](http://127.0.0.1:5173/dashboard/?studio=1) or [My profile](http://127.0.0.1:5173/dashboard/?profile=1). The next product decision depends on whether first-time applicants understand the suggested wording, recognize their field and can explain which resume will change. Use the [observation tasks](docs/product/VALIDATION.md#three-flagship-experiences) and [delivery record](docs/product/DELIVERY.md#three-flagship-experiences). A general job tracker, public profiles, paid services and launch activities remain outside this work.
 
+## AI Tailor research
+
+The [feature tracker](docs/product/AI.md) proposes a first experiment for My profile. Help applicants identify evidence for a job requirement and check whether the final copy still includes it. The [research and evaluation plan](docs/product/AI-RESEARCH.md) covers the existing matcher, bilingual trials, Cloudflare capacity and future commercial questions. Hosted analysis and sign-in remain undecided.
+
 ## Shared interface design
 
 The [six-step redesign](ULTRA.md#interface-redesign) is implemented locally. The [interface guide](docs/product/DESIGN.md) records shared control behavior. The next product check is whether people can find, edit and reuse their own work without help, particularly on a small screen.

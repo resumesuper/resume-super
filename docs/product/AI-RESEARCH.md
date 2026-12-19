@@ -1,0 +1,93 @@
+# AI Tailor research and evaluation
+
+[Feature tracker](AI.md) · [Current development brief](../../ULTRA.md#three-flagship-experiences) · [Applicant tasks](VALIDATION.md#three-flagship-experiences)
+
+**Reviewed 20 December 2026.** This is desk research and a small local comparison using fictional text. No applicant sessions, live model calls, paid services or commercial tests took place.
+
+## Why these features
+
+Prioritize tasks that can change what an applicant actually submits, have an outcome we can check and still work when the shared AI allowance runs out. Prefer reusing the same analysis over making a new request for each click.
+
+| Evidence | Product decision |
+|---|---|
+| [Teal](https://www.tealhq.com/tool/resume-job-description-match) finds keywords in unused master bullets. [Huntr](https://help.huntr.co/en/articles/11031087-responsibility-qualifications-matching) maps requirements to achievements. [Jobscan](https://www.jobscan.co/ai-optimize) lets writers review individual edits. | Matching and edit approval are familiar. Test whether A02–A04 help someone discover an overlooked example and keep it in the submitted file. These product pages describe features. They do not establish better hiring outcomes. |
+| A [Tanah Laut labor office notice](https://disnakerind.tanahlautkab.go.id/lowongan-kerja-pt-gawi-makmur-kalimantan-gawi-plantation-2026-posisi-civil-traksi-it-elektrik/) lists four roles. One asks for a year of experience while welcoming new graduates. A different role distinguishes extra skills. Applications by email have a prescribed subject. | A01 must keep roles and alternatives separate, preserve uncertainty and show the original wording. A05 can catch submission details in the same pass. Never conclude someone is ineligible. |
+| The [University of Portsmouth careers service](https://myport.port.ac.uk/my-course/careers-support/cvs-applications-and-interviews/applications) recommends mapping criteria to examples from work, study and other activities. The [UK Civil Service](https://www.civil-service-careers.gov.uk/artificial-intelligence-and-recruitment/) distinguishes preparation from using AI in live assessments. | Ask about one specific action in A03. Keep A06 for private practice. If a posting limits AI use, surface that instruction and offer the manual path. |
+| [West Nusa Tenggara’s labor office](https://disnakertrans.ntbprov.go.id/bagaimana-etika-mengirim-email-lamaran-kerja/) discusses subject lines, filenames and avoiding unnecessary personal attachments. | A05 checks the employer’s instructions. Do not present general advice as an employer rule or request ID documents. |
+
+The first target is the gap between finding familiar words and deciding what a person can truthfully claim. Multiple-job comparisons and interview practice have a weaker immediate connection to finishing a second application. Keep them behind that test.
+
+## What the current comparison can see
+
+We tested the [job matcher](../../src/job-match.ts) directly at `9bca94a` and repeated the ten fictional cases at `6242ae4` with the same results. Each case used a blank title, one project line and no other content. “Found” means the matcher identified a source for the term, which is the purpose of the existing word comparison.
+
+| Posting | Project line | Observed | Desired behavior in Tailor |
+|---|---|---|---|
+| SQL required. Excel preferred. | Used SQL. | SQL found, Excel absent | SQL required |
+| SQL preferred. Excel required. | Used SQL. | SQL found, Excel absent | Excel required |
+| SQL wajib. Excel diutamakan. | Menggunakan SQL. | SQL found, Excel absent | SQL required |
+| SQL diutamakan. Excel wajib. | Menggunakan SQL. | SQL found, Excel absent | Excel required |
+| Order processing | Took orders via WhatsApp. | Absent | Ask which steps they handled |
+| Order processing | Menerima pesanan melalui WhatsApp. | Absent | Ask the same question in the preferred language |
+| SQL | I have never used SQL. | SQL found | Do not treat this as experience |
+| SQL | Belum pernah menggunakan SQL. | SQL found | Do not treat this as experience |
+| SQL | Used SQL. (entry hidden) | Absent | Keep hidden |
+| Order processing | Order processing | Found | Let the applicant inspect the line |
+
+These examples were selected to expose limits. They cannot estimate an accuracy rate. Reuse them as regression cases and reserve unseen examples for model selection.
+
+## When there is no example yet
+
+[Grinnell College’s career center](https://career.grinnell.edu/resources/independent-project-planning-resources/) recommends showing the results of independent projects in application materials. A08 tests whether a short exercise helps a first-time applicant who chooses “I haven’t done this yet.” Start with one role before creating a library.
+
+**Example for an order desk.** Ask Workers AI to draft a fictional sheet with six orders, one duplicate and one quantity discrepancy. Have a reviewer check the data and answer key. Give the applicant the sheet and ask them to reconcile it, mark uncertainties and write a handover note. Show the checks after they try. Offer an empty Projects entry only if they choose to describe their work. Never supply a finished answer for an employer’s assessment.
+
+## What could run on Cloudflare
+
+**Within the current privacy commitment.** A maintainer could run Workers AI on original fictional role scenarios during development to propose short English and Indonesian phrase pairs, counterexamples and follow-up questions. For instance, ask the model to distinguish *receiving an order* from *processing a refund*. Have bilingual reviewers reject false equivalences and leading prompts. Compare each set with a small hand-written set before adoption. Serve only the reviewed text for the selected profession on demand. Keep a normal build possible without keys, models or network calls. This path spends no inference quota per visitor and makes no claim of live AI analysis.
+
+**If H01 permits public link retrieval.** The [Greenhouse Job Board API](https://docs.greenhouse.io/job-board.html) exposes published job details via GET. Parse a supported board name and job ID locally. Show the destination and request only that listing from a fixed provider endpoint after approval. Ignore tracking parameters, refuse arbitrary destinations and redirects, and never use applicant credentials. Skip demographic fields and application submission. [Lever documents different constraints](https://github.com/lever/postings-api), including cross-origin access and unavailable custom questions. Confirm provider permissions and behavior before adding a source. Keep paste available even when a source fails.
+
+**If H01 separately permits hosted analysis.** Preserve the existing paste-and-compare path with zero network requests. Offer a distinct action that previews the selected posting excerpt and names Cloudflare before sending it. Exclude contact details, URLs, personal notes, profiles, answers, saved bullets and files. Let people remove text or cancel. Handle one selected role per call.
+
+1. Ask for a short list of requirement types, alternatives and instructions, each with a verbatim quote from the selected excerpt. Treat the post as untrusted text. Give the model no tools or access to the editor.
+2. Check field types, length, allowed categories and source quotes locally. Render as plain text. A valid quote can still be misclassified. Let the applicant correct or ignore it. On malformed output, timeout or quota failure, return to the local comparison without a silent retry.
+3. Keep results in memory for the active comparison. Match visible content locally, let the writer approve each change and create a separate copy only on confirmation. Clear posting text and analysis on close or exit. Keep them out of URLs, logs, drafts, analytics and backups.
+
+[Cloudflare documents](https://developers.cloudflare.com/workers-ai/platform/data-usage/) standard stateless inference, operational metadata, legal exceptions and storage when other features are enabled. A remote request still discloses the text. Prefer the direct Workers AI binding. Avoid content logging, prompt caches and stateful features. [AI Gateway logs](https://developers.cloudflare.com/ai-gateway/observability/logging/) default to enabled. Review provider settings and test with fictional markers before allowing any real use.
+
+## How much fits for free
+
+[Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/) gives the Free plan 10,000 Neurons per day across the account, resetting at 00:00 UTC. Further requests fail at exhaustion. [Rate limits](https://developers.cloudflare.com/workers-ai/platform/limits/) also apply to bursts. Model prices and availability can change.
+
+Use 8,000 Neurons as a **planning allowance** with 20% headroom. Estimated Neurons per call equal (input tokens × input rate + output tokens × output rate) divided by one million. Input includes instructions. Each row assumes exclusive use of this allowance, one call per posting and no retries.
+
+| Candidate and Neurons per million input / output tokens | Tokens in / out | Neurons per call | Calls per day | Accounts using all three calls |
+|---|---:|---:|---:|---:|
+| [Granite 4.0 H Micro](https://developers.cloudflare.com/workers-ai/models/granite-4.0-h-micro/) · 1,542 / 10,158 | 1,500 / 200 | 4.3446 | 1,841 | 613 |
+| Granite · longer analysis | 2,500 / 400 | 7.9182 | 1,010 | 336 |
+| [Gemma SEA-LION v4 27B](https://developers.cloudflare.com/workers-ai/models/gemma-sea-lion-v4-27b-it/) · 31,876 / 50,488 | 1,500 / 200 | 57.9116 | 138 | 46 |
+| SEA-LION · longer analysis | 2,500 / 400 | 99.8852 | 80 | 26 |
+
+[IBM’s supported language list](https://huggingface.co/ibm-granite/granite-4.0-h-micro) includes English and omits Indonesian. [AI Singapore](https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT) includes Indonesian in post-training. Neither fact demonstrates extraction quality. Measure actual token use and accuracy in each language before choosing a model. A mix of models draws from the same pool. A longer answer, extra call or retry reduces reach.
+
+**H04 quota design.** If approved, use a [server-verified Google account identifier](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) only for hosted AI. Three uses per account is a product proposal. A person can have multiple accounts. [Cloudflare rate limits are approximate](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/#strict-limits). For a strict ceiling, reserve the account slot and the maximum Neurons allowed for that call together before inference, for example in one [SQLite-backed Durable Object](https://developers.cloudflare.com/durable-objects/platform/pricing/). Bound input and output, deduplicate retries and keep only short-lived opaque identifiers and counters. Deny the hosted call if the counter is unavailable. Leave the editor and local tools independent of that service.
+
+## How to decide
+
+These checks are proposed. Live model and applicant trials have yet to run.
+
+1. **Fictional trial.** Create 12 unseen role scenarios in both languages, including informal work, a career change, multiple roles, alternative qualifications, mixed languages, negations and conflicting instructions. Have two reviewers label source lines and acceptable evidence independently, then resolve disagreements. Hold these cases out of prompt writing.
+2. **Compare fairly.** Run today's matcher, hand-written local prompts and reviewed model suggestions on the same 24 cases. If authorized later, add hosted extraction. Record correct labels, useful extra evidence, false suggestions, omitted instructions, time, calls, failures and retries by language. Require zero automatic additions, invented personal claims, hidden-content disclosures or role mix-ups. Adopt a more complex approach only if it finds more useful matches without increasing false suggestions in either language.
+3. **Follow the copy.** Reuse [tasks A and B](VALIDATION.md#moderated-sessions). Check cancel, undo, keyboard, small screens, stale saves, links, hidden fields, reflow and actual PDF text. Verify the local path sends nothing, including after quota errors. Check the 50,000-byte initial gzip budget. Keep browser emulation separate from physical-device results.
+4. **Observe later if authorized.** Alternate the existing and proposed flows on equivalent fictional roles. Record whether people can explain the chosen evidence, spot an unsupported suggestion and export the correct copy unaided within the existing five-minute second-application target. Report raw outcomes by language and device. Keep the original flow if the extra steps make completion worse.
+
+## Commercial questions for later
+
+[Huntr’s plans](https://huntr.co/pricing) illustrate a market precedent for bundling extra hosted tailoring. ResumeSuper has no evidence of willingness to pay. Occasional applicants may finish in a single visit.
+
+For a future cost comparison, [Cloudflare’s paid overage rate](https://developers.cloudflare.com/workers-ai/platform/pricing/) is $0.011 per 1,000 Neurons. At 1,500 input and 200 output tokens, 1,000 calls entirely above the included allowance would cost about $0.05 on Granite or $0.64 on SEA-LION for inference alone. These figures exclude the base plan, backend, support and payment fees. Stay on Workers Free for any initial pilot and stop when the budget runs out.
+
+- If people repeatedly exhaust the hosted allowance while completing real applications, compare an optional one-time bundle of extra analyses with staying free. Measure cost per useful completed copy including retries, support and abuse. Use consented studies with fictional material and aggregate service costs, without tracking personal documents.
+- If career centers need a managed installation, test whether deployment and support are worth paying for. Keep the open-source build usable without provider credentials.
+- Preserve free designs, unlimited local copies, letters, pages, downloads, backups and local checks. No registration gate on those paths, no watermark and no sale of applicant data. Check provider and model terms before any commercial use. Pricing, licensing, payments, publication and outreach remain separate owner decisions.

@@ -19,6 +19,12 @@ The near-term goal is for a new applicant to finish a correct PDF and safely reu
 
 These responsibilities describe how work is divided during development sessions. The local app has no background agent service.
 
+## AI Tailor research
+
+The [proposal tracker](AI.md) and [research notes](AI-RESEARCH.md) record eight feature candidates and separate decisions about hosting, account limits and sustainability. The ten fictional word comparisons produced the same results at `9bca94a` and `6242ae4`. The matcher recognizes literal terms even in negated statements and can miss related English and Indonesian phrases. These examples establish a baseline for testing applicant-confirmed evidence.
+
+This is documentation only. Checks covered 22 unique tracker IDs, local links, table structure and four capacity calculations. `npm run verify` passed formatting, strict TypeScript, production build and 510 browser checks (252 main, 129 WebKit and 129 Firefox). Cloudflare capacity figures are estimates. No model calls, real applicant sessions, account integration, charges or changes to data handling took place.
+
 ## Three flagship experiences
 
 The [brief](../../ULTRA.md#three-flagship-experiences) began at `35155c5`. The integrated build is `6242ae4`. [Local entry points and instructions](../../README.md#three-ways-to-get-started) cover English and Indonesian.
