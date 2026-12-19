@@ -1,3 +1,4 @@
+import { templates } from '../src/catalog'
 import type { Draft } from '../src/backup'
 import { expect, test, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
@@ -252,7 +253,7 @@ test('a standalone letter can try any design and export only its own text to Wor
     await Promise.all(images.map((image) => (image as HTMLImageElement).decode()))
     return images.map((image) => image.getAttribute('src'))
   })
-  expect(new Set(guides).size).toBe(12)
+  expect(new Set(guides).size).toBe(templates.length)
   await page.locator('.template-card[data-template=signal]').click()
   await expect(page.locator('.sheet').first()).toHaveCSS('background-image', /\/layouts\/letter-signal\.svg/)
   await action(page, 'apply-design')

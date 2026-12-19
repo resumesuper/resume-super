@@ -526,7 +526,7 @@ svg.paper-preview {
   }
 }
 
-.paper-preview:is([data-layout='atlas'], [data-layout='journal'], [data-layout='duo'], [data-layout='rail']) {
+.paper-preview[data-lanes] {
   --name-size: 2.65em;
   --role-size: 1.23em;
   --title-size: 1.07em;
@@ -640,21 +640,24 @@ svg.paper-preview {
   color: var(--accent);
 }
 
-/* Explicit heading choices take precedence over each layout's rules. */
-.paper-preview .paper-page:is([data-heading='plain'], [data-heading='band']) .paper-heading::after {
+/* Match the specificity of the shared document and thumbnail rules so
+   explicit heading choices always override a layout's own defaults. */
+:is(#resume, .paper-preview)
+  .paper-page:is([data-heading='plain'], [data-heading='band'])
+  .paper-heading::after {
   display: none;
 }
-.paper-preview .paper-page[data-heading='band'] .paper-heading {
+:is(#resume, .paper-preview) .paper-page[data-heading='band'] .paper-heading {
   background: color-mix(in srgb, var(--accent) 10%, white);
   color: var(--ink);
   padding: 0.25em 0.55em;
 }
-.paper-preview .paper-page[data-heading='underline'] .paper-heading {
+:is(#resume, .paper-preview) .paper-page[data-heading='underline'] .paper-heading {
   flex-direction: column;
   align-items: start;
   gap: 0.24em;
 }
-.paper-preview .paper-page[data-heading='underline'] .paper-heading::after {
+:is(#resume, .paper-preview) .paper-page[data-heading='underline'] .paper-heading::after {
   display: block;
   order: 0;
   flex: none;

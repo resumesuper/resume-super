@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="en" fill="#344155" font-family="Inter, Arial, sans-serif">
+<rect width="210" height="297" fill="white"/>
+<rect x="122" y="10" width="88" height="54" fill="#155694"/>
+<text x="14" y="34" font-size="17" font-weight="700" fill="#16243b" font-family="'DM Sans', Arial, sans-serif" letter-spacing="-.035em">Your Name</text>
+<text x="14" y="45" font-size="11.4" font-weight="500" fill="#155694" font-family="'DM Sans', Arial, sans-serif">Job title</text>
+<path transform="translate(130 14)" fill="none" stroke="white" stroke-width=".8" stroke-linejoin="round" d="M.5 1.5h7v5h-7z M.5 1.5 4 4.3l3.5-2.8"/>
+<text x="141" y="21" font-size="8" fill="white">Email</text>
+<path transform="translate(130 26)" fill="none" stroke="white" stroke-width=".8" stroke-linejoin="round" d="M1 .6h1.7l.6 2-1 1q.6 1.4 2.1 2.1l1-1 2 .6V7q-2.1 1.2-5-1.5T1 .6Z"/>
+<text x="141" y="33" font-size="8" fill="white">Phone</text>
+<path transform="translate(130 38)" fill="none" stroke="white" stroke-width=".8" stroke-linejoin="round" d="M4 7.6Q1 4.6 1 3.4a3 3 0 0 1 6 0Q7 4.6 4 7.6ZM5 3.3a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/>
+<text x="141" y="45" font-size="8" fill="white">City</text>
+<path transform="translate(130 50)" fill="none" stroke="white" stroke-width=".8" stroke-linejoin="round" d="M.5 4a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0ZM4 .5Q1 4 4 7.5Q7 4 4 .5ZM.5 4h7"/>
+<text x="141" y="57" font-size="8" fill="white">Website</text>
+<rect x="122" y="69" width="1" height="221" fill="#155694" opacity="0.32"/>
+<rect x="14" y="86" width="101" height="0.9" fill="#155694"/>
+<text x="14" y="83" font-size="10" font-weight="700" fill="#155694">Summary</text>
+<text x="14" y="99" font-size="8.2">Highlight your strengths</text>
+<text x="14" y="110.5" font-size="8.2">and the kind of work you</text>
+<text x="14" y="122" font-size="8.2">want to do next.</text>
+<rect x="14" y="148" width="101" height="0.9" fill="#155694"/>
+<text x="14" y="145" font-size="10" font-weight="700" fill="#155694">Work Experience</text>
+<text x="14" y="161" font-size="9" font-weight="700" fill="#16243b" font-family="'DM Sans', Arial, sans-serif">Position</text>
+<text x="115" y="161" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Dates</text>
+<text x="14" y="173" font-size="8.5" font-weight="600" fill="#27364c">Company</text>
+<circle cx="15.5" cy="184" r="1.15" fill="#155694"/>
+<text x="21" y="187" font-size="8.2">Show how you solved a</text>
+<text x="21" y="198.5" font-size="8.2">problem.</text>
+<circle cx="15.5" cy="209" r="1.15" fill="#155694"/>
+<text x="21" y="212" font-size="8.2">Explain what changed</text>
+<text x="21" y="223.5" font-size="8.2">as a result.</text>
+<rect x="14" y="248" width="101" height="0.9" fill="#155694"/>
+<text x="14" y="245" font-size="10" font-weight="700" fill="#155694">Education</text>
+<text x="14" y="261" font-size="9" font-weight="700" fill="#16243b" font-family="'DM Sans', Arial, sans-serif">Degree</text>
+<text x="115" y="261" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Year</text>
+<text x="14" y="273" font-size="8.5" font-weight="600" fill="#27364c">School</text>
+<rect x="129" y="86" width="67" height="0.9" fill="#155694"/>
+<text x="129" y="83" font-size="10" font-weight="700" fill="#155694">Skills</text>
+<text x="129" y="99" font-size="8.2">List the tools and</text>
+<text x="129" y="110.5" font-size="8.2">skills you use in</text>
+<text x="129" y="122" font-size="8.2">this role.</text>
+<rect x="129" y="168" width="67" height="0.9" fill="#155694"/>
+<text x="129" y="165" font-size="10" font-weight="700" fill="#155694">Languages</text>
+<text x="129" y="181" font-size="8.2">Include each</text>
+<text x="129" y="192.5" font-size="8.2">language and</text>
+<text x="129" y="204" font-size="8.2">your level.</text>
+<rect x="129" y="248" width="67" height="0.9" fill="#155694"/>
+<text x="129" y="245" font-size="10" font-weight="700" fill="#155694">Training</text>
+<text x="129" y="261" font-size="9" font-weight="700" fill="#16243b" font-family="'DM Sans', Arial, sans-serif">Course title</text>
+<text x="129" y="273" font-size="8.2" font-weight="500" fill="#40516a">Provider</text>
+</svg>

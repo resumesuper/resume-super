@@ -397,12 +397,7 @@
   pointer-events: none;
   background: var(--accent);
 }
-#resume:is(
-  [data-template='duo'],
-  [data-template='rail'],
-  [data-template='atlas'],
-  [data-template='journal']
-) {
+#resume[data-lanes] {
   .fullName {
     font-size: 2.65em;
   }

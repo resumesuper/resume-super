@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="en" fill="#344155" font-family="'Source Serif 4', Georgia, serif">
+<rect width="210" height="297" fill="white"/>
+<rect x="14" y="65" width="182" height="0.7" fill="#523776"/>
+<text x="14" y="30" font-size="22" font-weight="700" fill="#523776" letter-spacing="-.035em">Your Name</text>
+<text x="14" y="45" font-size="11.4" font-weight="500" fill="#16243b" font-style="italic">Job title</text>
+<text x="14" y="59" font-size="8" fill="#34445a">Email</text>
+<text x="57" y="59" font-size="8" fill="#34445a">Phone</text>
+<text x="102" y="59" font-size="8" fill="#34445a">City</text>
+<text x="138" y="59" font-size="8" fill="#34445a">Website</text>
+<rect x="134" y="69" width="0.65" height="221" fill="#523776" opacity="0.55"/>
+<rect x="14" y="86" width="17" height="0.9" fill="#523776"/>
+<text x="14" y="83" font-size="10" font-weight="700" fill="#523776" font-style="italic">Summary</text>
+<text x="14" y="99" font-size="8.2">Highlight your strengths and</text>
+<text x="14" y="110.5" font-size="8.2">the kind of work you want to</text>
+<text x="14" y="122" font-size="8.2">do next.</text>
+<rect x="14" y="148" width="17" height="0.9" fill="#523776"/>
+<text x="14" y="145" font-size="10" font-weight="700" fill="#523776" font-style="italic">Work Experience</text>
+<text x="14" y="161" font-size="9" font-weight="700" fill="#16243b">Position</text>
+<text x="127" y="161" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Dates</text>
+<text x="14" y="173" font-size="8.5" font-weight="600" fill="#27364c">Company</text>
+<circle cx="15.5" cy="184" r="1.15" fill="#523776"/>
+<text x="21" y="187" font-size="8.2">Show how you solved a</text>
+<text x="21" y="198.5" font-size="8.2">problem.</text>
+<circle cx="15.5" cy="209" r="1.15" fill="#523776"/>
+<text x="21" y="212" font-size="8.2">Explain what changed as a</text>
+<text x="21" y="223.5" font-size="8.2">result.</text>
+<rect x="14" y="248" width="17" height="0.9" fill="#523776"/>
+<text x="14" y="245" font-size="10" font-weight="700" fill="#523776" font-style="italic">Education</text>
+<text x="14" y="261" font-size="9" font-weight="700" fill="#16243b">Degree</text>
+<text x="127" y="261" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Year</text>
+<text x="14" y="273" font-size="8.5" font-weight="600" fill="#27364c">School</text>
+<rect x="141" y="86" width="17" height="0.9" fill="#523776"/>
+<text x="141" y="83" font-size="10" font-weight="700" fill="#523776" font-style="italic">Skills</text>
+<text x="141" y="99" font-size="8.2">List the tools</text>
+<text x="141" y="110.5" font-size="8.2">and skills you</text>
+<text x="141" y="122" font-size="8.2">use in this</text>
+<text x="141" y="133.5" font-size="8.2">role.</text>
+<rect x="141" y="168" width="17" height="0.9" fill="#523776"/>
+<text x="141" y="165" font-size="10" font-weight="700" fill="#523776" font-style="italic">Languages</text>
+<text x="141" y="181" font-size="8.2">Include each</text>
+<text x="141" y="192.5" font-size="8.2">language and</text>
+<text x="141" y="204" font-size="8.2">your level.</text>
+<rect x="141" y="248" width="17" height="0.9" fill="#523776"/>
+<text x="141" y="245" font-size="10" font-weight="700" fill="#523776" font-style="italic">Training</text>
+<text x="141" y="261" font-size="8.1" font-weight="700" fill="#16243b">Course title</text>
+<text x="141" y="273" font-size="8.2" font-weight="500" fill="#40516a">Provider</text>
+</svg>

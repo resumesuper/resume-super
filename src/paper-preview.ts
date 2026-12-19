@@ -160,6 +160,7 @@ export function renderPaper(host: HTMLElement, data: Resume, template: string, l
   svg.setAttribute('translate', 'no')
   svg.setAttribute('class', 'paper-preview')
   svg.dataset.layout = layout
+  svg.toggleAttribute('data-lanes', isColumns(layout))
   viewport.setAttribute('width', String(width))
   viewport.setAttribute('height', String(height))
   const page = part('page')

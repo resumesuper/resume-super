@@ -18,11 +18,11 @@ test('each advertised layout survives an editable backup with the original secti
 test('gallery filters, comparison, zoom and returning to all templates work together', async ({ page }) => {
   await page.goto('/#templates')
   const cards = page.locator('#gallery li:visible')
-  await expect(cards).toHaveCount(12)
+  await expect(cards).toHaveCount(templates.length)
   for (const [filter, count] of [
     ['single', templates.filter((t) => !isColumns(t.id)).length],
-    ['first', 4],
-    ['columns', 4],
+    ['first', 7],
+    ['columns', templates.filter((t) => isColumns(t.id)).length],
   ] as const) {
     const trigger = page.locator('[data-filter=' + filter + ']')
     await trigger.press('Enter')
@@ -91,11 +91,11 @@ test('a full row advances and the closing preview follows the chosen style with 
   await expect(page.locator('.fan img').last()).toHaveAttribute('src', '/previews/signal.webp')
   const range = page.locator('.range')
   const next = page.getByRole('button', { name: 'Next templates' })
-  await expect(range).toHaveText('1–4 / 12')
-  await next.click()
-  await expect(range).toHaveText('5–8 / 12')
-  await next.click()
-  await expect(range).toHaveText('9–12 / 12')
+  for (let i = 0; i < templates.length; i += 4) {
+    if (i) await next.click()
+    const end = Math.min(i + 4, templates.length)
+    await expect(range).toHaveText(`${end - 3}–${end} / ${templates.length}`)
+  }
   await expect(next).toBeDisabled()
 })
 test.describe('reading the examples on a phone', () => {

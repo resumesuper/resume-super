@@ -3,6 +3,7 @@
 import { chromium } from '@playwright/test'
 import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
+import { collection } from './collection-examples.mjs'
 const browser = await chromium.launch({
   channel: process.env.BROWSER_CHANNEL || (existsSync(chromium.executablePath()) ? undefined : 'chrome'),
 })
@@ -16,10 +17,11 @@ try {
   const designs = await page.evaluate(async () =>
     (await import('/src/templates.ts')).templates.map((t) => t.id),
   )
-  const requested = process.argv.slice(2)
+  const requested = process.argv.includes('--collection') ? Object.keys(collection) : process.argv.slice(2)
   for (const id of [...designs, 'letter']) {
     if (requested.length && !requested.includes(id)) continue
-    await page.evaluate(async (id) => {
+    const subject = [id, collection[id]]
+    await page.evaluate(async ([id, sample]) => {
       const { applyStyle, paginate } = await import('/src/layout.ts')
       const { createResume, section, entry } = await import('/src/model.ts')
       const { render } = await import('/src/ui.ts')
@@ -45,6 +47,24 @@ try {
       }
       function text(kind, line) {
         return section(kind, entry(kind, '', '', '', '', [line]))
+      }
+      if (sample) {
+        profile(...sample.profile)
+        const [degree, school, year] = sample.education
+        const education = section('school', entry('school', degree, school, '', year))
+        const work = sample.experience.map(([role, company, dates, ...lines]) =>
+          entry('work', role, company, '', dates, lines),
+        )
+        const history =
+          id === 'path'
+            ? [education, section('project', work[0]), section('volunteer', work[1])]
+            : [section('work', ...work), education]
+        data.sections = [
+          text('summary', sample.summary),
+          ...history,
+          text('skills', sample.skills),
+          ...Object.entries(sample.details).map(([label, line]) => ({ ...text('custom', line), label })),
+        ]
       }
       if (id === 'compact') {
         profile('Ravi Patel', 'Retail Operations Manager', 'Portland, OR')
@@ -425,7 +445,7 @@ try {
       await document.fonts.ready
       await Promise.all([...document.querySelectorAll('#resume img')].map((i) => i.decode()))
       paginate()
-    }, id)
+    }, subject)
     const count = await page.locator('.sheet').count()
     if (count !== 1) throw new Error(`Expected a one-page preview for ${id}, found ${count} pages.`)
     const rect = await page.locator('.sheet').first().boundingBox()

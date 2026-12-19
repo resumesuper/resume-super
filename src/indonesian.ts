@@ -1,3 +1,5 @@
+import { descriptions } from './template-id'
+import { templates } from './catalog'
 import { id as inspection } from './inspection-id'
 import { id as library } from './library-id'
 import { id as examples } from './guidance-id'
@@ -10,6 +12,7 @@ const id: Record<string, string> = {
   ...versions,
   ...imports,
   ...library,
+  ...Object.fromEntries(templates.map((t) => [t.description, descriptions[t.id]])),
   'Text preview': 'Pratinjau teks',
   'Writing tools': 'Alat penulisan',
   'Compare a job': 'Bandingkan lowongan',

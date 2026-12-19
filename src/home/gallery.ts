@@ -1,3 +1,4 @@
+import { descriptions } from '../template-id'
 import { initHero } from './hero'
 import { isColumns, templates as catalog } from '../catalog'
 
@@ -7,21 +8,6 @@ const templates = [...catalog].sort((a, b) => rank(a.id) - rank(b.id))
 function rank(id: string) {
   const position = order.indexOf(id)
   return position < 0 ? order.length : position
-}
-
-const descriptions: Record<string, string> = {
-  classic: 'Tata letak sederhana dengan bagian yang jelas dan foto opsional.',
-  compact: 'Judul singkat dan jarak rapat untuk riwayat kerja yang panjang.',
-  graduate: 'Judul di tengah dengan penekanan pada pendidikan dan proyek.',
-  editorial: 'Judul serif dan garis tipis untuk tampilan formal.',
-  studio: 'Perkenalan yang menonjol dan tautan portofolio yang mudah ditemukan.',
-  folio: 'Judul serif di tengah dan garis tipis untuk lamaran formal.',
-  signal: 'Bagian atas berwarna tegas dengan pengantar yang jelas untuk pekerjaan kreatif.',
-  ledger: 'Tanggal di kolom tersendiri agar perjalanan karier mudah dibaca.',
-  atlas: 'Dua kolom terstruktur untuk keahlian teknis dan detail proyek.',
-  journal: 'Dua kolom dengan huruf serif untuk penulisan, pengajaran dan riset.',
-  duo: 'Dua kolom untuk menampilkan pengalaman, keahlian, dan kualifikasi.',
-  rail: 'Ruang luas untuk pengalaman kerja dengan kolom samping berwarna.',
 }
 
 export function initGallery() {
@@ -81,7 +67,7 @@ export function initGallery() {
       const visible =
         value === 'all' ||
         (value === 'first'
-          ? ['graduate', 'classic', 'studio', 'rail'].includes(id)
+          ? ['graduate', 'classic', 'studio', 'rail', 'path', 'stack', 'host'].includes(id)
           : isColumns(id) === (value === 'columns'))
       card.hidden = !visible
       if (visible) filtered.push(i)

@@ -2,6 +2,7 @@ import type { Resume } from './model'
 import './templates.css'
 import './more-templates.css'
 import './column-templates.css'
+import './collection.css'
 import './template-options.css'
 
 import { isColumns } from './catalog'

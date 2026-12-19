@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="id" fill="#344155" font-family="'Source Serif 4', Georgia, serif">
+<rect width="210" height="297" fill="white"/>
+<rect x="14" y="65" width="182" height="0.7" fill="#523776"/>
+<text x="14" y="30" font-size="22" font-weight="700" fill="#523776" letter-spacing="-.035em">Nama Anda</text>
+<text x="14" y="45" font-size="11.4" font-weight="500" fill="#16243b" font-style="italic">Posisi yang dilamar</text>
+<text x="14" y="59" font-size="8" fill="#34445a">Email</text>
+<text x="57" y="59" font-size="8" fill="#34445a">Telepon</text>
+<text x="108" y="59" font-size="8" fill="#34445a">Kota</text>
+<text x="146" y="59" font-size="8" fill="#34445a">Situs web</text>
+<rect x="134" y="69" width="0.65" height="221" fill="#523776" opacity="0.55"/>
+<rect x="14" y="86" width="17" height="0.9" fill="#523776"/>
+<text x="14" y="83" font-size="10" font-weight="700" fill="#523776" font-style="italic">Ringkasan</text>
+<text x="14" y="99" font-size="8.2">Ceritakan keahlian Anda dan</text>
+<text x="14" y="110.5" font-size="8.2">jenis pekerjaan yang Anda</text>
+<text x="14" y="122" font-size="8.2">inginkan.</text>
+<rect x="14" y="148" width="17" height="0.9" fill="#523776"/>
+<text x="14" y="145" font-size="10" font-weight="700" fill="#523776" font-style="italic">Pengalaman Kerja</text>
+<text x="14" y="161" font-size="9" font-weight="700" fill="#16243b">Jabatan</text>
+<text x="127" y="161" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Periode</text>
+<text x="14" y="173" font-size="8.5" font-weight="600" fill="#27364c">Perusahaan</text>
+<circle cx="15.5" cy="184" r="1.15" fill="#523776"/>
+<text x="21" y="187" font-size="8.2">Uraikan masalah yang</text>
+<text x="21" y="198.5" font-size="8.2">Anda atasi.</text>
+<circle cx="15.5" cy="209" r="1.15" fill="#523776"/>
+<text x="21" y="212" font-size="8.2">Jelaskan hasil yang Anda</text>
+<text x="21" y="223.5" font-size="8.2">capai.</text>
+<rect x="14" y="248" width="17" height="0.9" fill="#523776"/>
+<text x="14" y="245" font-size="10" font-weight="700" fill="#523776" font-style="italic">Pendidikan</text>
+<text x="14" y="261" font-size="9" font-weight="700" fill="#16243b">Gelar</text>
+<text x="127" y="261" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Tahun</text>
+<text x="14" y="273" font-size="8.5" font-weight="600" fill="#27364c">Sekolah</text>
+<rect x="141" y="86" width="17" height="0.9" fill="#523776"/>
+<text x="141" y="83" font-size="10" font-weight="700" fill="#523776" font-style="italic">Keahlian</text>
+<text x="141" y="99" font-size="8.2">Sebutkan</text>
+<text x="141" y="110.5" font-size="8.2">keahlian dan</text>
+<text x="141" y="122" font-size="8.2">alat yang</text>
+<text x="141" y="133.5" font-size="8.2">relevan.</text>
+<rect x="141" y="168" width="17" height="0.9" fill="#523776"/>
+<text x="141" y="165" font-size="10" font-weight="700" fill="#523776" font-style="italic">Bahasa</text>
+<text x="141" y="181" font-size="8.2">Tulis bahasa</text>
+<text x="141" y="192.5" font-size="8.2">dan tingkat</text>
+<text x="141" y="204" font-size="8.2">kemahiran</text>
+<text x="141" y="215.5" font-size="8.2">Anda.</text>
+<rect x="141" y="248" width="17" height="0.9" fill="#523776"/>
+<text x="141" y="245" font-size="10" font-weight="700" fill="#523776" font-style="italic">Pelatihan</text>
+<text x="141" y="261" font-size="8.1" font-weight="700" fill="#16243b">Nama kursus</text>
+<text x="141" y="273" font-size="8.2" font-weight="500" fill="#40516a">Lembaga</text>
+</svg>

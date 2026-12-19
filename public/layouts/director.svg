@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="en" fill="#344155" font-family="Inter, Arial, sans-serif">
+<rect width="210" height="297" fill="white"/>
+<rect x="0" y="0" width="210" height="67" fill="#142b43"/>
+<text x="105" y="30" font-size="22" font-weight="500" fill="white" font-family="Lora, Georgia, serif" text-anchor="middle" letter-spacing="-.035em">Your Name</text>
+<text x="105" y="45" font-size="11.4" font-weight="500" fill="white" text-anchor="middle">Job title</text>
+<text x="42" y="59" font-size="8" fill="white">Email</text>
+<text x="74" y="59" font-size="8" fill="white">Phone</text>
+<text x="110" y="59" font-size="8" fill="white">City</text>
+<text x="137" y="59" font-size="8" fill="white">Website</text>
+<rect x="72" y="82" width="124" height="0.9" fill="#142b43" opacity="0.4"/>
+<text x="14" y="85" font-size="9" font-weight="700" fill="#142b43" letter-spacing=".06em">SUMMARY</text>
+<text x="14" y="101" font-size="8.6">Highlight your strengths and the kind of</text>
+<text x="14" y="112.5" font-size="8.6">work you want to do next.</text>
+<rect x="115" y="132" width="81" height="0.9" fill="#142b43" opacity="0.4"/>
+<text x="14" y="135" font-size="9" font-weight="700" fill="#142b43" letter-spacing=".06em">WORK EXPERIENCE</text>
+<text x="14" y="151" font-size="10" font-weight="700" fill="#16243b" font-family="Lora, Georgia, serif">Position</text>
+<text x="196" y="151" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Dates</text>
+<text x="14" y="163" font-size="8.5" font-weight="600" fill="#27364c">Company</text>
+<text x="58" y="163" font-size="8.5" fill="#40516a">·  Location</text>
+<circle cx="15.5" cy="174" r="1.15" fill="#142b43"/>
+<text x="21" y="177" font-size="8.6">Show how you solved a problem.</text>
+<circle cx="15.5" cy="186.5" r="1.15" fill="#142b43"/>
+<text x="21" y="189.5" font-size="8.6">Explain what changed as a result.</text>
+<rect x="78" y="209" width="118" height="0.9" fill="#142b43" opacity="0.4"/>
+<text x="14" y="212" font-size="9" font-weight="700" fill="#142b43" letter-spacing=".06em">EDUCATION</text>
+<text x="14" y="228" font-size="10" font-weight="700" fill="#16243b" font-family="Lora, Georgia, serif">Degree or course</text>
+<text x="196" y="228" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Year</text>
+<text x="14" y="240" font-size="8.5" font-weight="600" fill="#27364c">School</text>
+<text x="47" y="240" font-size="8.5" fill="#40516a">·  Location</text>
+<rect x="54" y="259" width="142" height="0.9" fill="#142b43" opacity="0.4"/>
+<text x="14" y="262" font-size="9" font-weight="700" fill="#142b43" letter-spacing=".06em">SKILLS</text>
+<text x="14" y="278" font-size="8.6">List the tools and skills you use in this role.</text>
+</svg>

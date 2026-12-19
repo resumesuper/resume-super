@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="id" fill="#344155" font-family="Inter, Arial, sans-serif">
+<rect width="210" height="297" fill="white"/>
+<rect x="0" y="10" width="196" height="3.5" fill="#00695f"/>
+<text x="14" y="36" font-size="22" font-weight="700" fill="#16243b" font-family="'DM Sans', Arial, sans-serif" letter-spacing="-.035em">Nama Anda</text>
+<text x="14" y="51" font-size="11.4" font-weight="500" fill="#00695f">Posisi yang dilamar</text>
+<path transform="translate(14 58)" fill="none" stroke="#00695f" stroke-width=".8" stroke-linejoin="round" d="M.5 1.5h7v5h-7z M.5 1.5 4 4.3l3.5-2.8"/>
+<text x="25" y="65" font-size="8" fill="#34445a">Email</text>
+<path transform="translate(56 58)" fill="none" stroke="#00695f" stroke-width=".8" stroke-linejoin="round" d="M1 .6h1.7l.6 2-1 1q.6 1.4 2.1 2.1l1-1 2 .6V7q-2.1 1.2-5-1.5T1 .6Z"/>
+<text x="67" y="65" font-size="8" fill="#34445a">Telepon</text>
+<path transform="translate(108 58)" fill="none" stroke="#00695f" stroke-width=".8" stroke-linejoin="round" d="M4 7.6Q1 4.6 1 3.4a3 3 0 0 1 6 0Q7 4.6 4 7.6ZM5 3.3a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/>
+<text x="119" y="65" font-size="8" fill="#34445a">Kota</text>
+<path transform="translate(147 58)" fill="none" stroke="#00695f" stroke-width=".8" stroke-linejoin="round" d="M.5 4a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0ZM4 .5Q1 4 4 7.5Q7 4 4 .5ZM.5 4h7"/>
+<text x="158" y="65" font-size="8" fill="#34445a">Situs web</text>
+<rect x="128" y="70" width="74" height="220" fill="#00695f" opacity="0.09"/>
+<rect x="14" y="75" width="2.2" height="9" fill="#00695f"/>
+<text x="20" y="83" font-size="10" font-weight="700" fill="#00695f">Ringkasan</text>
+<text x="14" y="99" font-size="8.2">Ceritakan keahlian Anda</text>
+<text x="14" y="110.5" font-size="8.2">dan jenis pekerjaan yang</text>
+<text x="14" y="122" font-size="8.2">Anda inginkan.</text>
+<rect x="14" y="137" width="2.2" height="9" fill="#00695f"/>
+<text x="20" y="145" font-size="10" font-weight="700" fill="#00695f">Pengalaman Kerja</text>
+<text x="14" y="161" font-size="9" font-weight="700" fill="#16243b">Jabatan</text>
+<text x="121" y="161" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Periode</text>
+<text x="14" y="173" font-size="8.5" font-weight="600" fill="#27364c">Perusahaan</text>
+<circle cx="15.5" cy="184" r="1.15" fill="#00695f"/>
+<text x="21" y="187" font-size="8.2">Uraikan masalah yang</text>
+<text x="21" y="198.5" font-size="8.2">Anda atasi.</text>
+<circle cx="15.5" cy="209" r="1.15" fill="#00695f"/>
+<text x="21" y="212" font-size="8.2">Jelaskan hasil yang Anda</text>
+<text x="21" y="223.5" font-size="8.2">capai.</text>
+<rect x="14" y="237" width="2.2" height="9" fill="#00695f"/>
+<text x="20" y="245" font-size="10" font-weight="700" fill="#00695f">Pendidikan</text>
+<text x="14" y="261" font-size="9" font-weight="700" fill="#16243b">Gelar</text>
+<text x="121" y="261" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Tahun</text>
+<text x="14" y="273" font-size="8.5" font-weight="600" fill="#27364c">Sekolah</text>
+<rect x="135" y="75" width="2.2" height="9" fill="#00695f"/>
+<text x="141" y="83" font-size="10" font-weight="700" fill="#00695f">Keahlian</text>
+<text x="135" y="99" font-size="8.2">Sebutkan</text>
+<text x="135" y="110.5" font-size="8.2">keahlian dan</text>
+<text x="135" y="122" font-size="8.2">alat yang</text>
+<text x="135" y="133.5" font-size="8.2">relevan.</text>
+<rect x="135" y="157" width="2.2" height="9" fill="#00695f"/>
+<text x="141" y="165" font-size="10" font-weight="700" fill="#00695f">Bahasa</text>
+<text x="135" y="181" font-size="8.2">Tulis bahasa</text>
+<text x="135" y="192.5" font-size="8.2">dan tingkat</text>
+<text x="135" y="204" font-size="8.2">kemahiran</text>
+<text x="135" y="215.5" font-size="8.2">Anda.</text>
+<rect x="135" y="237" width="2.2" height="9" fill="#00695f"/>
+<text x="141" y="245" font-size="10" font-weight="700" fill="#00695f">Pelatihan</text>
+<text x="135" y="261" font-size="9" font-weight="700" fill="#16243b">Nama kursus</text>
+<text x="135" y="273" font-size="8.2" font-weight="500" fill="#40516a">Lembaga</text>
+</svg>

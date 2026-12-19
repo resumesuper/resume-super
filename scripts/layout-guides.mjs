@@ -5,6 +5,27 @@ import { readFileSync } from 'node:fs'
 import fontkit from '@pdf-lib/fontkit'
 import { templates, isColumns } from '../src/catalog.ts'
 
+const collection = new Set([
+  'counsel',
+  'balance',
+  'stack',
+  'circuit',
+  'focus',
+  'poster',
+  'canvas',
+  'director',
+  'venture',
+  'rounds',
+  'pulse',
+  'scholar',
+  'thesis',
+  'path',
+  'field',
+  'horizon',
+  'dispatch',
+  'host',
+])
+
 const en = {
   name: 'Your Name',
   role: 'Job title',
@@ -125,14 +146,21 @@ function guide({ id: design, accent = '#2c58c7' }, t, language, letter = false) 
   const is = (...names) => names.includes(design)
   const columns = isColumns(design)
   const compact = is('compact')
-  const centered = is('folio', 'journal', 'graduate')
+  const centered = is('folio', 'journal', 'graduate', 'director', 'rounds', 'host')
+  const split = is('balance', 'circuit', 'venture')
   const left = 14,
     right = 196
   const ink = '#16243b',
     muted = '#40516a'
-  const base = is('folio') ? 'serif' : is('signal') ? 'dm' : 'inter'
+  const base = is('folio', 'counsel', 'thesis') ? 'serif' : is('signal', 'canvas', 'poster') ? 'dm' : 'inter'
   const body = is('journal') ? 'serif' : base
-  const title = is('editorial') ? 'serif' : is('journal') ? 'lora' : is('atlas') ? 'dm' : base
+  const title = is('editorial')
+    ? 'serif'
+    : is('journal', 'director')
+      ? 'lora'
+      : is('atlas', 'stack', 'path', 'circuit')
+        ? 'dm'
+        : base
   const svg = [
     `<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="${language}" fill="#344155" font-family="${fonts[base]}">`,
     '<rect width="210" height="297" fill="white"/>',
@@ -168,19 +196,41 @@ function guide({ id: design, accent = '#2c58c7' }, t, language, letter = false) 
   }
 
   // The nameplate and contact row follow the template even at thumbnail size.
-  const start = centered ? 105 : is('atlas') ? 24 : left
-  const anchor = centered ? ' text-anchor="middle"' : ''
-  const name = is('duo', 'editorial') ? 'serif' : is('journal', 'folio') ? 'lora' : title
-  const nameColor = is('studio', 'rail', 'folio') ? accent : is('signal') ? 'white' : ink
-  const roleColor = is('studio', 'rail', 'folio') ? ink : is('signal') ? 'white' : accent
-  const nameSize = compact
-    ? 17.5
-    : is('studio', 'signal', 'atlas')
-      ? 24
-      : is('graduate', 'ledger', 'rail', 'duo')
-        ? 20
-        : 22
-  const offset = is('ledger', 'editorial') ? 6 : compact ? -3 : 0
+  const inverted = is('signal', 'director', 'canvas')
+  const linksInverted = inverted || is('stack', 'circuit')
+  const start = centered ? 105 : is('focus') ? right : is('atlas', 'poster', 'canvas', 'path') ? 24 : left
+  const anchor = centered ? ' text-anchor="middle"' : is('focus') ? ' text-anchor="end"' : ''
+  const name = is('duo', 'editorial', 'venture', 'rounds')
+    ? 'serif'
+    : is('journal', 'folio', 'balance', 'scholar', 'host')
+      ? 'lora'
+      : is('pulse', 'horizon')
+        ? 'dm'
+        : title
+  const accentName = is(
+    'studio',
+    'rail',
+    'folio',
+    'balance',
+    'focus',
+    'poster',
+    'venture',
+    'thesis',
+    'horizon',
+  )
+  const nameColor = accentName ? accent : inverted ? 'white' : ink
+  const roleColor = accentName && !is('balance', 'focus') ? ink : inverted ? 'white' : accent
+  let nameSize = 22
+  if (split) nameSize = 17
+  if (compact) nameSize = 17.5
+  if (is('graduate', 'ledger', 'rail', 'duo')) nameSize = 20
+  if (is('focus', 'canvas', 'horizon', 'studio', 'signal', 'atlas')) nameSize = 24
+  if (is('poster')) nameSize = 28
+  const offset = is('ledger', 'editorial', 'counsel', 'scholar', 'pulse', 'host', 'poster')
+    ? 6
+    : compact
+      ? -3
+      : 0
   const contactY = compact ? 43 : 59 + offset
   if (is('classic')) bar(left, 66, 182, 0.8, accent, 0.36)
   if (is('studio')) bar(7, 7, 196, 61, accent, 0.075)
@@ -189,12 +239,29 @@ function guide({ id: design, accent = '#2c58c7' }, t, language, letter = false) 
   if (is('editorial')) bar(left, 13, 21, 2)
   if (is('ledger')) bar(left, 12, 182, 3)
   if (is('atlas')) bar(left, 13, 3, 47)
+  if (is('counsel')) bar(left, 11, 182, 1.4)
+  if (is('balance')) bar(left, 66, 182, 1)
+  if (is('stack')) bar(0, 49, 210, 15)
+  if (is('circuit')) bar(122, 10, 88, 54)
+  if (is('focus')) bar(left, 12, 32, 4)
+  if (is('poster')) bar(0, 10, 11, 57)
+  if (is('canvas', 'path')) bar(10, 8, 190, 60, accent, is('canvas') ? 1 : 0.1)
+  if (is('director')) bar(0, 0, 210, 67)
+  if (is('venture')) bar(132, 11, 1.7, 49)
+  if (is('rounds')) bar(left, 49, 182, 15, accent, 0.09)
+  if (is('pulse')) bar(0, 10, 196, 3.5)
+  if (is('scholar')) bar(left, 10, 60, 3.5)
+  if (is('thesis')) bar(left, 65, 182, 0.7)
+  if (is('field')) bar(0, 0, 210, 6)
+  if (is('horizon')) bar(0, 65, 210, 3)
+  if (is('dispatch')) bar(0, 49, 210, 15, accent, 0.12)
+  if (is('host')) bar(84, 10, 42, 1.6)
   text(
     start,
-    30 + offset,
+    split ? 34 : 30 + offset,
     t.name,
     nameSize,
-    is('folio') ? 500 : 700,
+    is('folio', 'focus', 'director') ? 500 : 700,
     nameColor,
     name,
     anchor + ' letter-spacing="-.035em"',
@@ -203,41 +270,103 @@ function guide({ id: design, accent = '#2c58c7' }, t, language, letter = false) 
   text(
     compact ? 119 : start,
     compact ? 27 : 45 + offset,
-    compact ? t.shortRole : t.role,
+    compact || split ? t.shortRole : t.role,
     compact ? 9 : 11.4,
     is('studio', 'rail', 'atlas', 'ledger', 'compact') ? 600 : 500,
     roleColor,
-    is('editorial') ? base : title,
-    anchor + (is('folio', 'journal') ? italic : ''),
+    is('editorial', 'director') ? base : is('scholar', 'host') ? name : title,
+    anchor + (is('folio', 'journal', 'counsel', 'scholar', 'thesis', 'host') ? italic : ''),
   )
-  const icons = !is('compact', 'editorial', 'journal', 'folio')
+  const icons = !is(
+    'compact',
+    'editorial',
+    'journal',
+    'folio',
+    'counsel',
+    'balance',
+    'focus',
+    'director',
+    'venture',
+    'thesis',
+  )
   const contactWidths = t.contacts.map((label) => Math.ceil(width(label, 8, base, 600)) + (icons ? 11 : 0))
   const total = contactWidths.reduce((a, b) => a + b, 0)
   const gap = Math.min(
     centered ? 11 : is('compact', 'editorial', 'atlas') ? 13 : 20,
-    Math.floor((right - (centered ? left : start) - total) / 3),
+    Math.floor((right - (centered || is('focus') ? left : start) - total) / 3),
   )
-  let x = centered ? Math.round(105 - (total + 3 * gap) / 2) : start
+  let x = centered ? Math.round(105 - (total + 3 * gap) / 2) : is('focus') ? right - total - 3 * gap : start
   t.contacts.forEach((label, i) => {
+    if (split) x = is('balance') ? right - contactWidths[i] : is('venture') ? 140 : 130
+    const line = split ? 21 + 12 * i : contactY
     const link = is('studio') && (i === 0 || i === 3)
     if (icons)
       svg.push(
-        `<path transform="translate(${x} ${contactY - 7})" fill="none" stroke="${is('signal') ? 'white' : accent}" stroke-width=".8" stroke-linejoin="round" d="${symbols[i]}"/>`,
+        `<path transform="translate(${x} ${line - 7})" fill="none" stroke="${linksInverted ? 'white' : accent}" stroke-width=".8" stroke-linejoin="round" d="${symbols[i]}"/>`,
       )
     text(
       x + (icons ? 11 : 0),
-      contactY,
+      line,
       label,
       8,
       link ? 600 : 400,
-      is('signal') ? 'white' : link ? accent : '#34445a',
+      linksInverted ? 'white' : link ? accent : '#34445a',
     )
     x += contactWidths[i] + gap
   })
 
   function heading(y, label, x = left, end = right) {
     const side = x > left
-    if (is('graduate', 'studio', 'atlas')) {
+    if (collection.has(design)) {
+      const caps = is(
+        'counsel',
+        'balance',
+        'stack',
+        'focus',
+        'director',
+        'venture',
+        'field',
+        'horizon',
+        'dispatch',
+      )
+      const face = is('scholar', 'host') ? 'lora' : base
+      const value = caps ? label.toUpperCase() : label
+      const ideal = caps ? (columns ? 8 : 9) : columns ? 10 : 11.5
+      const inset = is('stack', 'pulse') ? 6 : is('path') ? 9 : 0
+      const size = Math.min(
+        ideal,
+        Math.floor(
+          ((end - x - inset) / (width(value, 1, face, 700) + (caps ? 0.065 * label.length : 0))) * 10,
+        ) / 10,
+      )
+      const length = Math.ceil(width(value, size, face, 700) + (caps ? 0.065 * label.length * size : 0))
+      if (is('counsel', 'field')) bar(x, y - 12, end - x, is('field') ? 2 : 0.65)
+      if (is('stack', 'pulse')) bar(x, y - 8, 2.2, 9)
+      if (is('path')) bar(x, y - 6, 5, 5)
+      if (is('focus')) bar(x, y - 3, end - x - length - 7, 0.6, '#a8b1be')
+      if (is('poster')) bar(x, y - 12, 23, 2.7)
+      if (is('circuit', 'thesis')) bar(x, y + 3, is('circuit') ? end - x : 17, 0.9)
+      if (is('host')) bar(91, y + 4, 28, 1)
+      if (is('canvas', 'director', 'rounds', 'horizon', 'dispatch') && length + 8 < end - x)
+        bar(
+          x + length + 5,
+          y - 3,
+          Math.min(is('canvas') ? 13 : 182, end - x - length - 5),
+          0.9,
+          accent,
+          is('canvas') ? 1 : 0.4,
+        )
+      text(
+        is('focus') ? right : is('host') ? 105 : x + inset,
+        y,
+        value,
+        size,
+        700,
+        is('stack', 'poster', 'field') ? ink : accent,
+        face,
+        (is('focus', 'host') ? anchor : '') + (caps ? ' letter-spacing=".06em"' : is('thesis') ? italic : ''),
+      )
+    } else if (is('graduate', 'studio', 'atlas')) {
       const marker = is('graduate')
         ? [x, y - 9, 2.5, 10]
         : is('studio')
@@ -333,11 +462,33 @@ function guide({ id: design, accent = '#2c58c7' }, t, language, letter = false) 
     heading(245, t.volunteer)
     entry(261, t.position, t.group, t.dates)
   } else if (columns) {
-    const divider = { duo: 118, atlas: 127, journal: 120, rail: 135 }[design]
+    const divider = {
+      duo: 118,
+      atlas: 127,
+      journal: 120,
+      rail: 135,
+      circuit: 122,
+      canvas: 130,
+      venture: 132,
+      pulse: 128,
+      thesis: 134,
+      field: 124,
+      dispatch: 126,
+    }[design]
     const end = divider - 7,
       side = divider + 7
     if (is('rail')) bar(divider, 68, 210 - divider, 222, accent, 0.075)
     if (is('atlas', 'duo')) bar(divider, 68, is('atlas') ? 1 : 0.65, 222, accent, is('atlas') ? 0.45 : 0.28)
+    if (is('pulse')) bar(divider, 70, 202 - divider, 220, accent, 0.09)
+    if (is('circuit', 'thesis', 'dispatch', 'venture'))
+      bar(
+        divider,
+        69,
+        is('venture') ? 1.7 : is('circuit') ? 1 : 0.65,
+        221,
+        accent,
+        is('venture') ? 0.85 : is('thesis') ? 0.55 : 0.32,
+      )
     heading(83, t.summary, left, end)
     paragraph(left, 99, t.intro, end - left, 8.2)
     heading(145, is('journal', 'duo') ? t.experience : t.work, left, end)
@@ -351,7 +502,7 @@ function guide({ id: design, accent = '#2c58c7' }, t, language, letter = false) 
     heading(165, t.languages, side)
     paragraph(side, 181, t.fluency, right - side, 8.2)
     heading(245, t.training, side)
-    text(side, 261, t.course, is('rail') ? 8.1 : 9, 700, ink, title)
+    text(side, 261, t.course, is('rail', 'thesis', 'venture', 'canvas') ? 8.1 : 9, 700, ink, title)
     text(side, 273, t.provider, 8.2, 500, is('atlas') ? accent : muted)
   } else if (compact) {
     heading(62, t.summary)
@@ -388,6 +539,7 @@ for (const [language, copy] of Object.entries({ en, id })) {
   const dir = new URL(language === 'en' ? '../public/layouts/' : '../public/layouts/id/', import.meta.url)
   await mkdir(dir, { recursive: true })
   for (const template of templates) {
+    if (process.argv.includes('--collection') && !collection.has(template.id)) continue
     await writeFile(new URL(template.id + '.svg', dir), guide(template, copy, language))
     const letter = template.id === 'classic' ? 'letter.svg' : `letter-${template.id}.svg`
     await writeFile(new URL(letter, dir), guide(template, copy, language, true))

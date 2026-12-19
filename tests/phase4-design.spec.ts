@@ -29,10 +29,19 @@ test('compare templates by keyboard without committing intermediate designs or m
     await expect(design).toHaveAttribute('data-template', 'rail')
     await expect(next).toBeVisible()
   }
+  // The old final template now precedes the extended collection. Exercise
+  // wrapping at the actual boundary as well as crossing into the new set.
+  await gallery.press('Enter')
+  await page.getByRole('button', { name: 'Preview Host' }).press('Enter')
+  await next.press('Enter')
+  await expect(design).toHaveAttribute('data-template', 'classic')
+  await previous.press('Enter')
+  await expect(design).toHaveAttribute('data-template', 'host')
+  await page.keyboard.press('Escape')
   await tryRail()
   await next.press('Enter')
   await expect(next).toBeFocused()
-  await expect(design).toHaveAttribute('data-template', 'classic')
+  await expect(design).toHaveAttribute('data-template', 'counsel')
   await previous.press('Enter')
   await expect(previous).toBeFocused()
   await previous.press('Enter')

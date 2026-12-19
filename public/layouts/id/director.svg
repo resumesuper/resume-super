@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="id" fill="#344155" font-family="Inter, Arial, sans-serif">
+<rect width="210" height="297" fill="white"/>
+<rect x="0" y="0" width="210" height="67" fill="#142b43"/>
+<text x="105" y="30" font-size="22" font-weight="500" fill="white" font-family="Lora, Georgia, serif" text-anchor="middle" letter-spacing="-.035em">Nama Anda</text>
+<text x="105" y="45" font-size="11.4" font-weight="500" fill="white" text-anchor="middle">Posisi yang dilamar</text>
+<text x="35" y="59" font-size="8" fill="white">Email</text>
+<text x="67" y="59" font-size="8" fill="white">Telepon</text>
+<text x="109" y="59" font-size="8" fill="white">Kota</text>
+<text x="138" y="59" font-size="8" fill="white">Situs web</text>
+<rect x="79" y="82" width="117" height="0.9" fill="#142b43" opacity="0.4"/>
+<text x="14" y="85" font-size="9" font-weight="700" fill="#142b43" letter-spacing=".06em">RINGKASAN</text>
+<text x="14" y="101" font-size="8.6">Ceritakan keahlian Anda dan jenis pekerjaan</text>
+<text x="14" y="112.5" font-size="8.6">yang Anda inginkan.</text>
+<rect x="126" y="132" width="70" height="0.9" fill="#142b43" opacity="0.4"/>
+<text x="14" y="135" font-size="9" font-weight="700" fill="#142b43" letter-spacing=".06em">PENGALAMAN KERJA</text>
+<text x="14" y="151" font-size="10" font-weight="700" fill="#16243b" font-family="Lora, Georgia, serif">Jabatan</text>
+<text x="196" y="151" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Periode</text>
+<text x="14" y="163" font-size="8.5" font-weight="600" fill="#27364c">Perusahaan</text>
+<text x="67" y="163" font-size="8.5" fill="#40516a">·  Lokasi</text>
+<circle cx="15.5" cy="174" r="1.15" fill="#142b43"/>
+<text x="21" y="177" font-size="8.6">Uraikan masalah yang Anda atasi.</text>
+<circle cx="15.5" cy="186.5" r="1.15" fill="#142b43"/>
+<text x="21" y="189.5" font-size="8.6">Jelaskan hasil yang Anda capai.</text>
+<rect x="82" y="209" width="114" height="0.9" fill="#142b43" opacity="0.4"/>
+<text x="14" y="212" font-size="9" font-weight="700" fill="#142b43" letter-spacing=".06em">PENDIDIKAN</text>
+<text x="14" y="228" font-size="10" font-weight="700" fill="#16243b" font-family="Lora, Georgia, serif">Gelar atau kursus</text>
+<text x="196" y="228" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Tahun</text>
+<text x="14" y="240" font-size="8.5" font-weight="600" fill="#27364c">Sekolah</text>
+<text x="51" y="240" font-size="8.5" fill="#40516a">·  Lokasi</text>
+<rect x="71" y="259" width="125" height="0.9" fill="#142b43" opacity="0.4"/>
+<text x="14" y="262" font-size="9" font-weight="700" fill="#142b43" letter-spacing=".06em">KEAHLIAN</text>
+<text x="14" y="278" font-size="8.6">Sebutkan keahlian dan alat yang relevan.</text>
+</svg>
