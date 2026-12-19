@@ -2,7 +2,7 @@ import { createResume, section, type Resume } from './model'
 import { includesExample, validateDraft } from './backup'
 import { t } from './locale'
 import type { Caret } from './selection'
-import { $, choice, escape, gallery, icon } from './ui'
+import { $, choice, escape, gallery, guide, icon } from './ui'
 import {
   clearAll,
   copyDraft,
@@ -61,7 +61,7 @@ function stateMessage(state: SaveState) {
   const notice = $('#notice')
   notice.hidden = !error
   notice.innerHTML = error
-    ? `<span>${state === 'conflict' ? 'Another tab changed this resume. Your edits are still here.' : 'Storage unavailable. Keep this page open until you save a backup.'}</span><button data-action="storage">${state === 'conflict' ? 'Resolve' : 'Back up now'}</button>`
+    ? `<span>${state === 'conflict' ? 'Another tab changed this document. Your edits are still here.' : 'Storage unavailable. Keep this page open until you save a backup.'}</span><button data-action="storage">${state === 'conflict' ? 'Resolve' : 'Back up now'}</button>`
     : ''
 }
 
@@ -78,21 +78,26 @@ export function library(hooks: Hooks) {
   const desk = $('#dashboard')
   let listed: Awaited<ReturnType<typeof initialize>> = { drafts: [] }
   let trash = false
+  let view: 'all' | 'letters' | 'resumes' = 'all'
+  let currentLetter = false
+  let dispose: (() => void) | undefined
   let navigating = false
   let started = false
   let currentPath = ''
   let currentId: string | undefined
-  // Browser history stores only an internal key. Back must resolve a fresh,
+  // Browser history stores only an internal key and navigation state. Back must resolve a fresh,
   // live revision, even if another tab has switched the active document.
-  function route(id?: string) {
+  function route(id?: string, letter = false) {
     const path = id ? '/editor/' : '/dashboard/'
     const push = started && !navigating && currentPath !== path
-    history[push ? 'pushState' : 'replaceState']({ id }, '', path)
+    history[push ? 'pushState' : 'replaceState']({ id, view, trash, letter }, '', path)
+    currentLetter = letter
     currentPath = path
     currentId = id
     document.body.classList.remove('opening')
     desk.hidden = !!id
     if (id) {
+      dispose?.()
       pending = []
       desk.replaceChildren()
       listed = { drafts: [] }
@@ -105,7 +110,9 @@ export function library(hooks: Hooks) {
   let busy = false
 
   const open = (doc: Draft, focus = false, letter = false) => {
-    route(doc.id)
+    letter ||= doc.kind === 'letter'
+    if ((view === 'letters' && !letter) || (view === 'resumes' && doc.kind)) view = 'all'
+    route(doc.id, letter)
     setBusy(false)
     session.attach(doc)
     $('#example').hidden = !doc.sample
@@ -121,7 +128,7 @@ export function library(hooks: Hooks) {
       <div class="start-setup">
         <div class="start-summary">
           <button type="button" data-action="browse-start" aria-label="Change template" aria-describedby="start-design" aria-haspopup="dialog">
-            <img src="/layouts/${selected}.svg" alt="">
+            <img src="${guide(selected)}" alt="">
             <span><strong id="start-design">${design.name}</strong><span class="change-link">Change template</span></span>
           </button>
           <button type="button" data-writing-help aria-haspopup="dialog">${icon('tip')}See examples</button>
@@ -131,6 +138,7 @@ export function library(hooks: Hooks) {
           <p id="start-tip">You can rearrange the sections later.</p>
           ${choice('start-first', 'school', 'First job', 'data-note="Education, projects and volunteering"')}
           ${choice('start-work', 'work', 'Experienced', 'data-note="Work history and accomplishments"')}
+          ${choice('start-freelance', 'project', 'Freelancer', 'data-note="Projects, skills and client work"')}
           ${choice('start-skip', 'page', 'Start with default sections')}
         </div>
       </div>
@@ -156,17 +164,17 @@ export function library(hooks: Hooks) {
   async function reviewSaved(revision?: number) {
     const saved = (await listDrafts()).find((d) => d.id === session.draft.id && !d.trashed)
     if (saved && saved.revision === revision) {
-      open(saved)
+      open(saved, false, currentLetter)
       return
     }
     // Never discard local edits for a different revision or a deleted draft.
     // A new write between preview and confirmation needs a fresh decision.
     const preview = saved ? (await import('./versions')).conflictPreview(saved, session.draft) : ''
     const message = !saved
-      ? 'This resume was removed in another tab. Your edits are still here.'
+      ? 'This document was removed in another tab. Your edits are still here.'
       : revision === undefined
-        ? 'Compare the saved resume with your edits before deciding which to keep.'
-        : 'The saved resume changed again. Review it before discarding your edits.'
+        ? 'Compare the saved document with your edits before deciding which to keep.'
+        : 'The saved document changed again. Review it before discarding your edits.'
     modal(
       'Review saved version',
       `<p role="status">${message}</p>${preview}` +
@@ -176,7 +184,7 @@ export function library(hooks: Hooks) {
           ? choice(
               'confirm-latest',
               'reset',
-              'Discard and open saved resume',
+              'Discard and open saved document',
               `data-revision="${saved.revision}"`,
             )
           : choice('latest-removed', 'reset', 'Discard unsaved changes…')),
@@ -189,11 +197,11 @@ export function library(hooks: Hooks) {
     if (session.state === 'failed' || session.state === 'conflict') return recovery()
     modal(
       session.state === 'saved' ? 'Saved in this browser' : 'Storage and backup',
-      '<p>Editing on another device? Take an editable backup with you. Clearing browser data removes local resumes.</p>' +
+      '<p>Editing on another device? Take an editable backup with you. Clearing browser data removes local documents.</p>' +
         choice('versions', 'reset', 'Version history') +
         choice('backup', 'download', 'Download editable backup') +
         choice('restore', 'upload', 'Restore from backup') +
-        choice('library', 'library', 'My resumes') +
+        choice('library', 'library', 'My documents') +
         legacyAction(),
     )
   }
@@ -238,26 +246,38 @@ export function library(hooks: Hooks) {
       if (busy) setBusy(false)
     }
   }
-  type DashboardOptions = { trash?: boolean; collection?: typeof listed; focusId?: string; discard?: boolean }
+  type DashboardOptions = {
+    tab?: import('./dashboard').View
+    trash?: boolean
+    collection?: typeof listed
+    focusId?: string
+    discard?: boolean
+  }
   async function showLibrary({
     trash: bin = false,
+    tab = view,
     collection: initial,
     focusId,
     discard = false,
   }: DashboardOptions = {}) {
     if (!discard && !(await ready())) return
-    const [{ dashboard }, collection] = await Promise.all([import('./dashboard'), initial ?? initialize()])
+    const [{ dashboard, disposeDashboard }, collection] = await Promise.all([
+      import('./dashboard'),
+      initial ?? initialize(),
+    ])
+    dispose = disposeDashboard
     if (currentPath === '/editor/') {
       session.detach()
       hooks.leave()
     }
-    const switching = desk.hidden || trash !== bin
+    const switching = desk.hidden || trash !== bin || tab !== view
+    view = tab
     if (switching) desk.replaceChildren()
     trash = bin
     listed = collection
     pending = []
     route()
-    dashboard(listed, trash, legacyBackup() !== null)
+    dashboard(listed, trash, legacyBackup() !== null, view)
     if (switching) desk.scrollTop = 0
     if (!started) return
     const target = focusId
@@ -267,15 +287,16 @@ export function library(hooks: Hooks) {
     focus.focus()
   }
   function backup(docs: Draft[], bulk: boolean, partial = false) {
-    if (!docs.length) throw new Error('No readable resumes remain. Reopen My resumes to check your library.')
+    if (!docs.length)
+      throw new Error('No readable documents remain. Reopen My documents to check your library.')
     pending = structuredClone(docs)
     const summary = bulk
-      ? `This file contains ${docs.length} saved resume${docs.length === 1 ? '' : 's'}, including any in Trash.`
-      : `<span translate="no">${escape(docs[0].data.name)}</span> · <span>Edit this resume in another browser.</span>`
+      ? `This file contains ${docs.length} saved document${docs.length === 1 ? '' : 's'}, including any in Trash.`
+      : `<span translate="no">${escape(docs[0].data.name)}</span> · <span>Edit this document in another browser.</span>`
     modal(
       'Download editable backup',
       `<p>${summary} Keep it private. It can include personal details, hidden entries and photos. Send employers the PDF instead.</p>
-      <p>Version history and saved achievements stay in this browser.</p>
+      <p>Version history and saved content stay in this browser.</p>
       ${partial ? '<p>Some local data could not be read and will be missing from this backup. Keep your browser data until you recover it.</p>' + legacyAction() : ''}
       <button class="btn primary wide" data-action="save-json" data-bulk="${bulk}">${icon('download')} Download backup</button>`,
     )
@@ -283,7 +304,7 @@ export function library(hooks: Hooks) {
   function restoreDialog() {
     modal(
       'Restore from backup',
-      '<p>Choose a ResumeSuper JSON backup. You can check the file before adding any resumes. Existing drafts stay unchanged.</p>' +
+      '<p>Choose a ResumeSuper JSON backup. You can check the file before adding any documents. Existing drafts stay unchanged.</p>' +
         `<button class="btn primary wide" data-action="choose-backup">${icon('upload')}Choose backup file</button><p class="fine">JSON files up to ${MAX_BACKUP_BYTES / 1048576} MB. Processed on your device.</p>`,
     )
   }
@@ -306,11 +327,11 @@ export function library(hooks: Hooks) {
       const items = pending.map((d) => {
         const duplicate = names.has(d.data.name)
         names.add(d.data.name)
-        return `<li><span translate="no">${escape(d.data.name)}</span> · ${getTemplate(d.data.design.template).name}${duplicate ? ' · Same name' : ''}${d.trashed ? ' · Trash' : ''}${d.sample ? ' · Example' : ''}</li>`
+        return `<li><span translate="no">${escape(d.data.name)}</span> · ${d.kind ? t('Cover letter') : getTemplate(d.data.design.template).name}${duplicate ? ' · Same name' : ''}${d.trashed ? ' · Trash' : ''}${d.sample ? ' · Example' : ''}</li>`
       })
       modal(
         'Review backup',
-        `<p>Restore ${items.length} resume${items.length === 1 ? '' : 's'} as separate copies. No existing resume will be replaced.</p>
+        `<p>Restore ${items.length} document${items.length === 1 ? '' : 's'} as separate copies. No existing document will be replaced.</p>
         <ul class="backup-list">${items.join('')}</ul>
         <button class="btn primary wide" data-action="confirm-restore">Restore copies</button>`,
       )
@@ -331,7 +352,7 @@ export function library(hooks: Hooks) {
         return
       case 'restore-version':
         if (await ready()) {
-          open(await restoreVersion(session.draft, Number(el.dataset.revision)))
+          open(await restoreVersion(session.draft, Number(el.dataset.revision)), false, currentLetter)
           toast('Version restored. Your previous edits are in Version history.')
         }
         return
@@ -359,6 +380,7 @@ export function library(hooks: Hooks) {
         return
       case 'start-first':
       case 'start-work':
+      case 'start-freelance':
       case 'start-skip': {
         if (!(await ready())) return
         const data = createResume(false)
@@ -366,6 +388,8 @@ export function library(hooks: Hooks) {
         data.design.color = getTemplate(selected).accent ?? data.design.color
         if (action === 'start-first' || (action === 'start-skip' && selected === 'graduate'))
           data.sections = [section('school'), section('project'), section('skills'), section('volunteer')]
+        if (action === 'start-freelance')
+          data.sections = [section('project'), section('skills'), section('work'), section('summary')]
         if (action === 'start-work')
           data.sections = [section('work'), section('skills'), section('school'), section('summary')]
         for (const s of data.sections) s.label = t(s.label)
@@ -376,10 +400,66 @@ export function library(hooks: Hooks) {
         await saveNew(makeDraft(data), true)
         return
       }
-      case 'library':
-      case 'trashed':
-        await showLibrary({ trash: action === 'trashed' })
+      case 'saved-content': {
+        const dialog = $<HTMLDialogElement>('dialog')
+        await (await import('./versions')).showSavedContent(modal)
+        if (dialog.open) dialog.addEventListener('close', () => void refreshDashboard(), { once: true })
+        else void refreshDashboard()
         return
+      }
+      case 'inspect-layout': {
+        const { inspectLayout } = await import('./document-tools')
+        modal('Template preview', '<div class="layout-inspector"></div>')
+        inspectLayout(
+          el.dataset.layout!,
+          Array.from(
+            desk.querySelectorAll<HTMLElement>('.desk-rail [data-template]'),
+            (b) => b.dataset.template!,
+          ),
+        )
+        return
+      }
+      case 'new-letter':
+        modal('New cover letter', (await import('./document-tools')).letterPicker(listed.drafts))
+        return
+      case 'separate-letter':
+        if (doc && !doc.kind && doc.data.letter && (await ready())) {
+          open(await copyDraft({ ...doc, kind: 'letter', data: { ...doc.data, sections: [] } }))
+          toast('Copy created. The original is unchanged.')
+        }
+        return
+      case 'blank-letter': {
+        if (!(await ready())) return
+        const { standaloneLetter } = await import('./document-tools')
+        view = 'letters'
+        await saveNew(standaloneLetter(listed.drafts), true)
+        return
+      }
+      case 'document-view':
+        return showLibrary({
+          tab: el.dataset.view === 'letters' ? 'letters' : el.dataset.view === 'resumes' ? 'resumes' : 'all',
+        })
+      case 'library':
+      case 'trashed': {
+        const tab = desk.hidden ? view : 'all'
+        await showLibrary({ trash: action === 'trashed', tab })
+        return
+      }
+      case 'edit-tags': {
+        if (!doc) return
+        const tools = await import('./document-tools')
+        modal('Edit tags', tools.editTags(doc, listed.drafts))
+        tools.tagInput()
+        return
+      }
+      case 'save-tags': {
+        if (!doc) return
+        const tags = (await import('./document-tools')).tagInput()
+        if (!$<HTMLInputElement>('#rename-input').reportValidity()) return
+        await saveDraft({ ...doc, tags })
+        $<HTMLDialogElement>('dialog').close()
+        return showLibrary({ focusId: doc.id })
+      }
       case 'storage':
         storageInfo()
         return
@@ -388,7 +468,7 @@ export function library(hooks: Hooks) {
         else toast('Saved locally')
         return
       case 'rescue':
-        open(await copyDraft(session.draft, true))
+        open(await copyDraft(session.draft, true), false, currentLetter)
         toast('Your changes are saved in a separate copy.')
         return
       case 'latest':
@@ -407,13 +487,17 @@ export function library(hooks: Hooks) {
         $('[data-action=language]', desk).focus()
         return
       case 'doc-actions':
-        if (doc) modal('Resume options', (await import('./dashboard')).documentActions(doc))
+        if (doc)
+          modal(
+            doc.kind || view === 'letters' ? 'Letter options' : 'Resume options',
+            (await import('./document-tools')).documentActions(doc, view === 'letters' && !doc.kind),
+          )
         return
       case 'rename-doc':
         if (doc) {
           modal(
-            'Rename resume',
-            `<form data-doc="${escape(doc.id)}"><input id="rename-input" aria-label="Resume name" required maxlength="80" value="${escape(doc.data.name)}"><button class="btn primary wide">Save name</button></form>`,
+            doc.kind ? 'Rename letter' : 'Rename resume',
+            `<form data-doc="${escape(doc.id)}"><input id="rename-input" aria-label="${doc.kind ? 'Letter name' : 'Resume name'}"  required maxlength="80" value="${escape(doc.data.name)}"><button class="btn primary wide">Save name</button></form>`,
           )
           $<HTMLInputElement>('#rename-input').select()
         }
@@ -451,7 +535,7 @@ export function library(hooks: Hooks) {
         if (action === 'permanent') {
           modal(
             'Delete permanently?',
-            `<p><b translate="no">${escape(doc.data.name)}</b></p><p>This permanently deletes the resume and its version history.</p>` +
+            `<p><b translate="no">${escape(doc.data.name)}</b></p><p>This permanently deletes this document, any matching letter and its version history.</p>` +
               choice('purge', 'delete', 'Delete permanently', `data-doc="${doc.id}"`),
           )
           return
@@ -502,16 +586,16 @@ export function library(hooks: Hooks) {
         legacyToClear = legacyBackup()
         modal(
           'Clear this device?',
-          '<p>This permanently removes all resumes, photos, Trash, version history, saved achievements and original migration data in this browser. Downloaded files stay on your device.</p>' +
+          '<p>This permanently removes all resumes, letters, photos, Trash, version history, saved content and original migration data in this browser. Downloaded files stay on your device.</p>' +
             (listed.warning
-              ? '<p>Some local resumes are unreadable. Clearing this device also deletes those records.</p>'
+              ? '<p>Some local documents are unreadable. Clearing this device also deletes those records.</p>'
               : '') +
             legacyAction() +
             (listed.drafts.length
               ? choice(
                   'all-backups',
                   'download',
-                  listed.warning ? 'Back up readable resumes' : 'Back up all first',
+                  listed.warning ? 'Back up readable documents' : 'Back up all first',
                 )
               : '') +
             choice('forget', 'delete', 'Permanently clear local data'),
@@ -523,7 +607,7 @@ export function library(hooks: Hooks) {
         listed = { drafts: [], snapshot: { drafts: [] } }
         legacyToClear = null
         pending = []
-        await showLibrary()
+        await showLibrary({ tab: 'all' })
         toast('Local data cleared.')
         return
     }
@@ -536,7 +620,7 @@ export function library(hooks: Hooks) {
         (session.draft.revision && session.state === 'failed'
           ? choice('review-latest', 'reset', 'Review saved version')
           : '') +
-        choice('discard-edits', 'library', 'Discard and return to My resumes'),
+        choice('discard-edits', 'library', 'Discard and return to My documents'),
     )
   }
   function run(action: string, el: HTMLElement) {
@@ -546,10 +630,10 @@ export function library(hooks: Hooks) {
       .catch((error) => {
         modal(
           'Could not finish',
-          `<p>${escape(error instanceof ConflictError ? 'Another tab changed this resume. Reopen the library for the latest version.' : error instanceof Error ? error.message : 'Local storage is unavailable.')}</p>` +
+          `<p>${escape(error instanceof ConflictError ? 'Another tab changed this document. Reopen the library for the latest version.' : error instanceof Error ? error.message : 'Local storage is unavailable.')}</p>` +
             (desk.hidden
               ? choice('backup', 'download', 'Download current backup')
-              : choice('library', 'reset', 'Refresh resumes')),
+              : choice('library', 'reset', 'Refresh documents')),
         )
       })
       .finally(() => {
@@ -574,13 +658,16 @@ export function library(hooks: Hooks) {
       setup ||
       params.has('import') ||
       params.has('restore')
+    const tab = history.state?.view
+    if (tab === 'resumes' || tab === 'letters' || params.has('letters'))
+      view = params.has('letters') ? 'letters' : tab
     if (!dashboard && params.has('example')) open(makeDraft(createResume(true), true))
     else if (dashboard || !last) {
       await showLibrary({ collection })
       if (params.has('import')) hooks.importFile()
       else if (params.has('restore')) restoreDialog()
       else if (setup) newResume(params.get('template') || 'classic')
-    } else open(last)
+    } else open(last, false, !!history.state?.letter)
     if (warning && desk.hidden)
       modal(
         'Check your saved work',
@@ -591,7 +678,8 @@ export function library(hooks: Hooks) {
 
   window.addEventListener('popstate', async (event) => {
     const id = event.state?.id
-    const restore = () => history.pushState({ id: currentId }, '', currentPath)
+    const restore = () =>
+      history.pushState({ id: currentId, view, trash, letter: currentLetter }, '', currentPath)
     if (!started) return
     if (busy || !hooks.canLeave()) return restore()
     // Dismiss transient tools through their own cancellation paths.
@@ -605,8 +693,10 @@ export function library(hooks: Hooks) {
       if (!(await ready())) return restore()
       const collection = await initialize()
       const doc = collection.drafts.find((d) => d.id === id && !d.trashed)
-      if (doc) open(doc)
-      else await showLibrary({ collection })
+      const tab = event.state?.view
+      view = tab === 'letters' || tab === 'resumes' ? tab : 'all'
+      if (doc) open(doc, false, !!event.state?.letter)
+      else await showLibrary({ collection, trash: !!event.state?.trash })
     } catch {
       restore()
       toast('Could not finish')
@@ -653,6 +743,10 @@ export function library(hooks: Hooks) {
     start,
     run,
     importResume,
+    setLetter(letter: boolean) {
+      currentLetter = letter
+      history.replaceState({ ...history.state, letter }, '', currentPath)
+    },
     get onDashboard() {
       return !desk.hidden
     },

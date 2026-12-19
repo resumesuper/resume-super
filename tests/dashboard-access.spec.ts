@@ -36,7 +36,7 @@ test('from home, keyboard users can cancel setup, import and restore without cre
 }) => {
   await page.goto('/')
   const link = page.locator('[data-editor]:visible')
-  await expect(link).toHaveAccessibleName('My resumes')
+  await expect(link).toHaveAccessibleName('My documents')
   await expect(link).toHaveAttribute('href', '/dashboard/')
   await link.press('Enter')
   await expect(page).toHaveURL(/\/dashboard\/$/)

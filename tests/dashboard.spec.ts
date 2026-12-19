@@ -28,7 +28,7 @@ async function rename(page: Page, name: string) {
   await page.locator('#rename-input').press('Enter')
 }
 
-test('a fresh editor opens My resumes without demo content, file tools or additional origins', async ({
+test('a fresh editor opens My documents without demo content, file tools or additional origins', async ({
   page,
 }) => {
   const requests: string[] = []
@@ -148,7 +148,7 @@ test('stale rename and permanent deletion cannot overwrite a newer revision', as
   await other.locator('#rename-input').fill('Discard this name')
   await other.locator('#rename-input').press('Enter')
   await expect(other.getByRole('dialog')).toContainText('Another tab changed')
-  await other.getByRole('button', { name: 'Refresh resumes' }).click()
+  await other.getByRole('button', { name: 'Refresh documents' }).click()
   await expect(draft(other, 'Bakery')).toHaveCount(1)
   await more(page, 'trash')
   await action(page, 'trashed').click()

@@ -237,3 +237,48 @@ test('Indonesian changes controls and new headings while preserving words that m
   await expect(page.locator('#download')).toHaveAccessibleName('Download PDF')
   await expect(page.locator('.section-name').first()).toHaveText('Pendidikan')
 })
+
+test('a standalone letter can try any design and export only its own text to Word and PDF', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.locator('#letters [href="/dashboard/?letters"]').click()
+  await expect(page.locator('[data-view=letters]')).toHaveAttribute('aria-pressed', 'true')
+  await action(page, 'new-letter')
+  await action(page, 'blank-letter')
+  await action(page, 'design')
+  await action(page, 'templates')
+  const guides = await page.locator('.template-card img').evaluateAll(async (images) => {
+    await Promise.all(images.map((image) => (image as HTMLImageElement).decode()))
+    return images.map((image) => image.getAttribute('src'))
+  })
+  expect(new Set(guides).size).toBe(12)
+  await page.locator('.template-card[data-template=signal]').click()
+  await expect(page.locator('.sheet').first()).toHaveCSS('background-image', /\/layouts\/letter-signal\.svg/)
+  await action(page, 'apply-design')
+  await page.locator('#font-family').selectOption('lora')
+  await expect(page.locator('.font-proof')).toHaveCSS('font-family', /Lora/)
+  await action(page, 'content')
+  await page.locator('.fullName').fill('Dina Pratiwi')
+  await page.locator('.letter-body .field').fill('I led a team of five guides.')
+  await expect(page.locator('#status')).toHaveText('Saved locally')
+  await page.reload()
+  await expect(page.locator('#resume')).toHaveAttribute('data-template', 'signal')
+  const doc = await word(page)
+  expect(doc.xml).toContain('I led a team of five guides.')
+  expect(doc.xml).not.toMatch(/Your Name|Work Experience|Letter body/)
+  const file = await download(page, 'download')
+  const task = getDocument({ data: new Uint8Array(file.bytes) })
+  const pdf = await task.promise
+  try {
+    expect(pdf.numPages).toBe(1)
+    const text = (await (await pdf.getPage(1)).getTextContent()).items
+      .map((run) => ('str' in run ? run.str : ''))
+      .join(' ')
+    expect(text).toContain('Dina Pratiwi')
+    expect(text).toContain('I led a team of five guides.')
+    expect(text).not.toMatch(/Your Name|Work Experience|Letter body/)
+  } finally {
+    await task.destroy()
+  }
+})

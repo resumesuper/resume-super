@@ -284,7 +284,7 @@ body.trying .actions {
   background: #f8faff;
   color: var(--ink);
 }
-.active-design img,
+.active-design .paper-thumb,
 .start-summary img {
   width: 44px;
   aspect-ratio: 794/1123;
@@ -310,7 +310,7 @@ body.trying .actions {
   color: var(--blue);
   font-weight: 500;
 }
-.active-design svg {
+.active-design > svg {
   margin-left: auto;
   color: #607398;
   width: 15px;
@@ -385,7 +385,7 @@ dialog:has(.template-grid) header {
   border-radius: 12px;
   padding: 16px;
 }
-.template-sample img {
+.template-sample .paper-thumb {
   width: min(100%, calc((100dvh - 204px) * 0.707));
   min-width: 0;
   aspect-ratio: 794 / 1123;
@@ -430,7 +430,7 @@ dialog:has(.template-grid) header {
   display: block;
   margin-top: 3px;
 }
-.template-card img {
+.template-card .paper-thumb {
   display: block;
   width: 100%;
   aspect-ratio: 794 / 1123;
@@ -727,13 +727,27 @@ dialog:has(.start-summary) h2 {
     padding: 12px 14px;
   }
   .start-setup {
-    gap: 12px;
+    gap: 8px;
   }
   .start-note {
     margin-bottom: 10px;
   }
+  .start-summary {
+    padding-block: 2px;
+  }
+  .start-summary img {
+    width: 32px;
+  }
+  .start-options {
+    gap: 5px;
+  }
   .start-options .choice {
-    padding: 8px;
+    min-height: 46px;
+    padding: 4px 8px;
+  }
+  .start-files {
+    margin-top: 8px;
+    padding-top: 8px;
   }
   .start-files .choice {
     font-size: 12.5px;
@@ -1240,4 +1254,25 @@ dialog:has(.reading) {
   .record-hidden {
     display: none !important;
   }
+}
+
+.paper-thumb {
+  display: block;
+  aspect-ratio: 794/1123;
+  min-width: 0;
+}
+.paper-thumb img {
+  display: block;
+  width: 100%;
+}
+.font-proof {
+  padding: 9px;
+  margin-top: 6px;
+  border-radius: 8px;
+  font-size: 20px;
+  background: #f5f8fc;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

@@ -46,10 +46,19 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 8px;
     max-width: 794px;
     margin: 0 auto 8px;
     font-size: 13px;
+  }
+  .letter-nav small {
+    flex-basis: 100%;
+    margin-top: -8px;
+    text-align: center;
+    color: #39517b;
+    line-height: 1.4;
+    font-size: 12px;
   }
   .letter-nav button {
     min-height: 44px;

@@ -137,16 +137,21 @@ export const all = (query: string, parent: ParentNode = document) => [
 ]
 export const escape = (text: string) =>
   text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
-export function gallery(id: string, start = false) {
+export const guide = (id: string, cover = false) =>
+  '/layouts/' +
+  (document.documentElement.lang === 'id' ? 'id/' : '') +
+  (cover ? (id === 'classic' ? 'letter' : 'letter-' + id) : id) +
+  '.svg'
+export function gallery(id: string, start = false, cover = false) {
   const current = templateId(id)
   return `<div class="template-browser">
-    <div class="template-sample" aria-hidden="true"><img src="/layouts/${current}.svg" alt=""></div>
+    <div class="template-sample" aria-hidden="true"><span class="paper-thumb" data-layout="${current}"><img src="${guide(current, cover)}" alt=""></span></div>
     <div class="template-grid">${templates
       .map(
         (t) =>
-          `<button class="template-card" data-action="${start ? 'select-template' : 'try-template'}" data-template="${t.id}" aria-label="${start ? 'Choose' : 'Preview'} ${t.name}" aria-description="${escape(t.description)}" aria-pressed="${t.id === current}">
-        <img src="/layouts/${t.id}.svg" alt="">
-        <span><b>${t.name}</b><small>${t.description}</small></span>
+          `<button class="template-card" data-action="${start ? 'select-template' : 'try-template'}" data-template="${t.id}" aria-label="${start ? 'Choose' : 'Preview'} ${t.name}" ${cover ? '' : `aria-description="${escape(t.description)}"`} aria-pressed="${t.id === current}">
+        <span class="paper-thumb" aria-hidden="true" data-layout="${t.id}"><img src="${guide(t.id, cover)}" alt=""></span>
+        <span><b>${t.name}</b>${cover ? '' : `<small>${t.description}</small>`}</span>
         ${icon(t.id === current ? 'check' : 'next')}</button>`,
       )
       .join('')}</div></div>`
@@ -167,10 +172,10 @@ const letterLabels = {
   closing: 'Closing and signature',
 }
 const letterKeys = Object.keys(letterLabels) as (keyof Letter)[]
-export function contents(data: Resume, sample = false, cover = false) {
+export function contents(data: Resume, sample = false, cover = false, standalone = false) {
   if (cover)
-    return `<button class="btn wide" data-action="letter">${icon('back')}Back to resume</button><h2>Cover letter</h2>
-    <p class="fine">Personal details and design are shared with your resume. Download each document separately.</p>
+    return `<button class="btn wide" data-action="letter">${icon('back')}${standalone ? 'My documents' : 'Back to resume'}</button><h2>Cover letter</h2>
+    <p class="fine">${standalone ? 'This letter has its own contact details and design.' : 'Personal details and design are shared with your resume. Download each document separately.'}</p>
     ${letterKeys.map((key) => choice('letter-field', 'line', letterLabels[key], 'data-target="letter.' + key + '"')).join('')}`
 
   const hint = `<div id="hint"><span>${icon('tip')}</span><p><span id="guide-text" role="status">${sample ? 'Try editing this example, or start yours without the sample text or photo.' : 'Select a field to edit it. Empty fields disappear in Preview and your PDF.'}</span>${sample ? '<button data-action="blank">Start with a blank resume</button>' : '<small id="next-hint" hidden>Enter for the next field</small>'}</p>${tool('dismiss', 'x', 'Dismiss tip')}</div>`
@@ -235,7 +240,7 @@ export function design(data: Resume, cover = false) {
       <input type="range" aria-label="${label}" data-setting="${key}" min="${min}" max="${max}" step="${step}" data-unit="${unit}" value="${data.design[key] ?? fallback}"></label>`
   const current = templates.find((t) => t.id === templateId(data.design.template))!
   return `<h2>Template</h2>
-  <button class="active-design" data-action="templates"><img src="/layouts/${current.id}.svg" alt=""><span><b>${current.name}</b><small>Change template</small></span>${icon('next')}</button>
+  <button class="active-design" data-action="templates"><span class="paper-thumb" aria-hidden="true" data-layout="${current.id}"><img src="${guide(current.id, cover)}" alt=""></span><span><b>${current.name}</b><small>Change template</small></span>${icon('next')}</button>
   ${current.id !== data.design.template ? '<p class="fine">Saved template unavailable. Showing Classic until you choose another.</p>' : ''}
   <h2>Page size</h2>
   <div class="size-switch">${['a4', 'letter'].map((key) => `<button data-action="paper" data-paper="${key}" aria-pressed="${data.design.paper === key}">${key === 'a4' ? 'A4' : 'US Letter'}</button>`).join('')}</div>
@@ -246,6 +251,7 @@ export function design(data: Resume, cover = false) {
     )
     .join('')}</div>
   ${select('font', 'Font family', 'font-family')}
+  <div class="font-proof" aria-hidden="true">${data.profile.fullName.trim() ? `<span translate="no">${escape(data.profile.fullName)}</span>` : 'Your name'}</div>
   ${
     cover
       ? ''

@@ -21,7 +21,9 @@ test('compare templates by keyboard without committing intermediate designs or m
     await gallery.press('Enter')
     const rail = page.getByRole('button', { name: 'Preview Rail' })
     await rail.focus()
-    await expect(page.locator('.template-sample img')).toHaveAttribute('src', /\/layouts\/rail\.svg$/)
+    await expect(page.locator('.template-sample .paper-preview[data-layout=rail] .paper-name')).toHaveText(
+      (await name.innerText()).trim(),
+    )
     await expect(design).toHaveAttribute('data-template', 'classic')
     await page.keyboard.press('Enter')
     await expect(design).toHaveAttribute('data-template', 'rail')
@@ -66,12 +68,12 @@ test.describe('empty resume on a phone', () => {
     })
     await page.addInitScript(() => localStorage.setItem('resumesuper:language', 'id'))
     await page.goto('/editor/?start=blank')
-    await expect(page.locator('.start-summary img')).toHaveAttribute('src', '/layouts/classic.svg')
+    await expect(page.locator('.start-summary img')).toHaveAttribute('src', '/layouts/id/classic.svg')
     await page.locator('[data-action=start-first]').tap()
     await page.locator('#touch-editor .primary').tap()
     await page.locator('.mobile-tools').tap()
     await page.locator('.tabs [data-action=design]').tap()
-    await expect(page.locator('.active-design img')).toHaveAttribute('src', '/layouts/classic.svg')
+    await expect(page.locator('.active-design img')).toHaveAttribute('src', '/layouts/id/classic.svg')
     await page.locator('[data-action=templates]').tap()
     const previews = page.locator('.template-card img')
     await expect(previews).toHaveCount(templates.length)
@@ -79,11 +81,14 @@ test.describe('empty resume on a phone', () => {
       await Promise.all(images.map((image) => (image as HTMLImageElement).decode()))
       return images.map((image) => image.getAttribute('src'))
     })
-    expect(sources).toEqual(templates.map(({ id }) => `/layouts/${id}.svg`))
+    expect(sources).toEqual(templates.map(({ id }) => `/layouts/id/${id}.svg`))
     await page.locator('button[data-template=graduate]').tap()
     await expect(page.locator('#trial')).toContainText('Pratinjau tata letak')
     await page.getByRole('button', { name: 'Templat berikutnya' }).tap()
-    await expect(page.locator('.sheet').first()).toHaveCSS('background-image', /\/layouts\/editorial\.svg/)
+    await expect(page.locator('.sheet').first()).toHaveCSS(
+      'background-image',
+      /\/layouts\/id\/editorial\.svg/,
+    )
     const controls = page.locator('#trial button')
     await expect(controls).toHaveCount(4)
     for (const control of await controls.all()) await expect(control).toBeInViewport({ ratio: 0.9999 })

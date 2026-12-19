@@ -81,7 +81,7 @@ test('a tailored copy, fresh draft, trash, restore and deletion leave the origin
   await click(page, 'permanent')
   await click(page, 'purge')
   await expect(page.getByText('Trash is empty.')).toBeVisible()
-  await page.getByRole('button', { name: 'Back to resumes' }).click()
+  await page.getByRole('button', { name: 'Back to documents' }).click()
   await rows.filter({ hasText: 'Summer internship' }).locator('.doc-main').click()
   await expect(page.locator('.fullName')).toHaveText('Jordan Lee')
   await page.reload()

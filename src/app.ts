@@ -14,7 +14,21 @@ import {
   type Kind,
   type Resume,
 } from './model'
-import { $, all, choice, contents, design, escape, gallery, icon, render, fields, setters, tool } from './ui'
+import {
+  $,
+  all,
+  choice,
+  contents,
+  design,
+  escape,
+  gallery,
+  guide,
+  icon,
+  render,
+  fields,
+  setters,
+  tool,
+} from './ui'
 import {
   applyStyle,
   changeZoom,
@@ -81,10 +95,16 @@ const files = library({
   insert(field, caret, text) {
     if (!field.isConnected) return
     if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
+      if (field instanceof HTMLInputElement) text = text.replace(/\r\n?|\n/g, ' ')
       const start = caret?.anchor ?? field.value.length,
         end = caret?.focus ?? start
-      if (field.value.length + text.length - (end - start) > field.maxLength)
-        return toast('Too much text to paste here. Try a shorter selection.')
+      if (field.value.length + text.length - (end - start) > field.maxLength) {
+        const message = 'Too much text to paste here. Try a shorter selection.'
+        const error = $('#touch-error')
+        if (error) error.textContent = message
+        else toast(message)
+        return
+      }
       field.setRangeText(text, start, end, 'end')
       field.dispatchEvent(new Event('input', { bubbles: true }))
       field.focus()
@@ -150,9 +170,33 @@ function toast(message: string) {
   clearTimeout(toastTimer)
   toastTimer = window.setTimeout(() => (el.hidden = true), 3300)
 }
+function standalone() {
+  return files.session.draft.kind === 'letter'
+}
+function renderPreviews(scope: HTMLElement) {
+  if (!data.photo && !hasDetails()) return
+  const doc = data
+  void import('./paper-preview').then(
+    ({ renderPaper }) => {
+      if (!scope.isConnected || data !== doc || files.onDashboard || scope.closest('dialog:not([open])'))
+        return
+      for (const thumb of all('.paper-thumb', scope)) renderPaper(thumb, doc, thumb.dataset.layout!, cover)
+    },
+    () => {
+      /* The layout guide remains available offline. */
+    },
+  )
+}
+function updateProof() {
+  renderPreviews(panel)
+  $('.font-proof').style.fontFamily = getComputedStyle($('.fullName', resume)).fontFamily
+}
 function sidebar() {
   document.body.classList.toggle('tip-dismissed', !tip)
-  panel.innerHTML = designing ? design(data, cover) : contents(data, files.session.draft.sample, cover)
+  panel.innerHTML = designing
+    ? design(data, cover)
+    : contents(data, files.session.draft.sample, cover, standalone())
+  if (designing) updateProof()
   if (!tip) $('#hint')?.remove()
   btn('content').setAttribute('aria-pressed', String(!designing))
   btn('design').setAttribute('aria-pressed', String(designing))
@@ -164,14 +208,17 @@ function sidebar() {
 function draw() {
   $('#doc-title').textContent =
     files.session.draft.sample && data.name === 'My Resume' ? t('Example') : data.name
+  $('#rename').title = standalone() ? 'Rename letter' : 'Rename resume'
+  $('.letter-nav small').hidden = standalone()
+  if (cover) $('span', btn('return-resume')).textContent = standalone() ? 'My documents' : 'Back to resume'
   resume.classList.toggle('letter', cover)
   $('span', btn('review-end')).textContent = cover ? 'Review cover letter' : 'Review resume'
   resume.innerHTML = render(data, cover)
   if (preview) lockFields(true)
   else resume.setAttribute('aria-label', cover ? 'Editable cover letter' : 'Editable resume')
   prepareTemplate(data)
-  sidebar()
   applyStyle(data.design)
+  sidebar()
   paginate()
 }
 function update(action: () => void, target?: string, origin = position()) {
@@ -268,6 +315,7 @@ function travel(redo: boolean) {
   const next = history.step(data, position(), redo)
   if (!next) return
   cover = next.position.cover
+  files.setLetter(cover)
   data = next.data
   changed()
   draw()
@@ -328,16 +376,20 @@ function setPreview(on: boolean) {
 function chooseTemplate() {
   modal(
     'Choose a template',
-    '<p>Try a design on your own text before applying it.</p>' + gallery(data.design.template),
+    (cover && !standalone()
+      ? '<p>Try another design on your letter. A matching resume will change too.</p>'
+      : '<p>Try a design on your own text before applying it.</p>') +
+      gallery(data.design.template, false, cover),
   )
+  renderPreviews($('.template-browser'))
 }
 // Mouse and keyboard users can browse a larger outline before trying a layout.
 function showSample(event: Event) {
   const card = (event.target as Element).closest('.template-card')
   if (!card) return
-  const image = $<HTMLImageElement>('.template-sample img', dialog)
-  const src = $<HTMLImageElement>('img', card).src
-  if (image.src !== src) image.src = src
+  const thumb = $('.paper-thumb', card)
+  const image = $('.template-sample .paper-thumb', dialog)
+  if (image.dataset.layout !== thumb.dataset.layout) image.replaceWith(thumb.cloneNode(true))
 }
 dialog.addEventListener('pointerover', showSample)
 dialog.addEventListener('focusin', showSample)
@@ -449,11 +501,13 @@ async function tryDesign(template?: string, direction?: string) {
     : ''
   // A new draft has no printable fields. Keep the illustration completely
   // outside the document, print styles, saved data and undo history.
-  const empty = template && !cover && !data.photo && !hasDetails()
+  const empty = template && !data.photo && !hasDetails()
   if (empty)
-    $('#paper').style.setProperty('--layout-sheet', `url("/layouts/${getTemplate(template).id}.svg")`)
+    $('#paper').style.setProperty('--layout-sheet', `url("${guide(getTemplate(template).id, cover)}")`)
   const info = empty
-    ? '<small>Layout preview. Your resume will stay blank.</small>'
+    ? cover
+      ? '<small>Layout preview. Your letter will stay blank.</small>'
+      : '<small>Layout preview. Your resume will stay blank.</small>'
     : ` · ${originalPages} → ${pages} page${pages === 1 ? '' : 's'}${changes}${breakLabel}`
   banner.innerHTML = `<span role="status"><b>${label}</b>${info}</span>${compare}<button class="btn" data-action="cancel-design">Cancel</button><button class="btn primary" data-action="apply-design">Apply</button>`
   btn(direction ?? 'apply-design').focus({ preventScroll: true })
@@ -664,6 +718,7 @@ panel.addEventListener('change', (e) => {
   } else return
   changed()
   applyStyle(data.design)
+  updateProof()
   queueLayout()
 })
 panel.addEventListener('input', (e) => {
@@ -683,7 +738,8 @@ dialog.addEventListener('click', (e) => {
 dialog.addEventListener('submit', (e) => {
   e.preventDefault()
   if (files.onDashboard) {
-    files.run('save-title', e.target as HTMLElement)
+    const form = e.target as HTMLElement
+    files.run(form.dataset.submit ?? 'save-title', form)
     return
   }
   const name = $<HTMLInputElement>('#rename-input').value.trim()
@@ -778,9 +834,11 @@ document.addEventListener('click', (e) => {
       break
     case 'return-resume':
     case 'letter':
+      if (standalone()) return files.run('library', el)
       if (preview) setPreview(false)
       setPanel(false)
       cover = !cover
+      files.setLetter(cover)
       lastField = ''
       lastCaret = undefined
       designing = false
@@ -884,8 +942,8 @@ document.addEventListener('click', (e) => {
     }
     case 'rename':
       modal(
-        'Rename resume',
-        `<form><input id="rename-input" aria-label="Resume name" required maxlength="80" value="${escape(data.name)}"><button class="btn primary wide">Save name</button></form>`,
+        standalone() ? 'Rename letter' : 'Rename resume',
+        `<form><input id="rename-input" aria-label="${standalone() ? 'Letter name' : 'Resume name'}" required maxlength="80" value="${escape(data.name)}"><button class="btn primary wide">Save name</button></form>`,
       )
       $<HTMLInputElement>('#rename-input').select()
       break
@@ -1092,17 +1150,17 @@ document.addEventListener('click', (e) => {
     case 'options':
       modal(
         'Document options',
-        choice('rename', 'pencil', 'Rename resume') +
+        choice('rename', 'pencil', standalone() ? 'Rename letter' : 'Rename resume') +
           choice('new', 'fresh', 'New resume') +
-          choice('tailor', 'copy', 'Tailor a copy') +
+          choice('tailor', 'copy', standalone() ? 'Duplicate letter' : 'Tailor a copy') +
           choice('word', 'download', 'Download editable Word file') +
           choice('import-file', 'upload', 'Import PDF or Word') +
-          choice('letter', 'email', cover ? 'Back to resume' : 'Cover letter') +
+          (standalone() ? '' : choice('letter', 'email', cover ? 'Back to resume' : 'Cover letter')) +
           choice('versions', 'reset', 'Version history') +
-          choice('achievements', 'work', 'Saved achievements') +
+          choice('achievements', 'work', 'Saved content') +
           choice('backup', 'download', 'Download editable backup') +
           choice('restore', 'upload', 'Restore from backup') +
-          choice('library', 'library', 'My resumes') +
+          choice('library', 'library', 'My documents') +
           choice('sample', 'reset', 'Open example') +
           choice('print', 'print', 'Print or save as PDF'),
       )
@@ -1277,7 +1335,7 @@ async function download(word = false) {
         }),
     ])
     paginate()
-    const name = data.name + (cover ? ' – ' + t('Cover letter') : '')
+    const name = data.name + (cover && !standalone() ? ' – ' + t('Cover letter') : '')
     if ('exportWord' in module) await module.exportWord(name, data.design)
     else await module.exportPdf(name)
     toast(word ? 'Your editable Word file is ready.' : 'Your PDF is ready.')

@@ -71,7 +71,10 @@ test.describe('Compact example', () => {
       await expect(chooser.locator('.start-note')).toContainText(
         lang === 'en' ? 'no example text or photo' : 'tidak berisi teks atau foto contoh',
       )
-      await expect(chooser.locator('.start-options button')).toHaveCount(3)
+      await expect(chooser.locator('.start-options button')).toHaveCount(4)
+      await expect(chooser.locator('[data-action=start-freelance]')).toHaveAccessibleName(
+        lang === 'en' ? /^Freelancer\b/ : /^Pekerja lepas\b/,
+      )
       await expect(chooser.locator('.start-files button')).toHaveCount(2)
       for (const button of await chooser.getByRole('button').all()) {
         await expect(button).toBeInViewport({ ratio: 1 })

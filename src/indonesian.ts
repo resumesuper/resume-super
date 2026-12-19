@@ -11,10 +11,8 @@ const id: Record<string, string> = {
   ...imports,
   ...library,
   Page: 'Halaman',
-  'My Resume': 'CV Saya',
   'Free Resume Builder & PDF Editor | ResumeSuper': 'Pembuat CV dan Editor PDF Gratis | ResumeSuper',
   'ResumeSuper home': 'Beranda ResumeSuper',
-  'My resumes': 'Daftar CV',
   'Rename resume': 'Ganti nama CV',
   'Opening…': 'Membuka…',
   'Start yours': 'Buat CV',
@@ -56,9 +54,7 @@ const id: Record<string, string> = {
   'Choose language': 'Pilih bahasa',
   'This changes the editor and new section headings. Your existing text stays the same.':
     'Bahasa editor dan judul bagian baru akan berubah. Teks yang sudah ada tetap sama.',
-  Example: 'Contoh',
   Close: 'Tutup',
-  Cancel: 'Batal',
   Apply: 'Terapkan',
   'Save name': 'Simpan nama',
   'Resume name': 'Nama CV',
@@ -83,11 +79,12 @@ const id: Record<string, string> = {
   'Start with a blank resume': 'Mulai dengan CV kosong',
   'Dismiss tip': 'Tutup tips',
   'Add section': 'Tambah bagian',
-  'Cover letter': 'Surat lamaran',
   'Back to resume': 'Kembali ke CV',
   'Review cover letter': 'Periksa surat lamaran',
   'Cover letter preview': 'Pratinjau surat lamaran',
   'Editable cover letter': 'Surat lamaran yang dapat diedit',
+  'This letter has its own contact details and design.':
+    'Surat ini memiliki informasi kontak dan desain tersendiri.',
   'Personal details and design are shared with your resume. Download each document separately.':
     'Data diri dan desain mengikuti CV. Unduh setiap dokumen secara terpisah.',
   Date: 'Tanggal',
@@ -106,7 +103,6 @@ const id: Record<string, string> = {
     'Jelaskan minat Anda pada posisi ini. Ceritakan pencapaian yang relevan dan manfaatnya bagi tim.',
   'Thank the reader and sign with your name.': 'Ucapkan terima kasih, lalu tuliskan nama Anda.',
   Template: 'Templat',
-  'Change template': 'Ganti templat',
   'Page size': 'Ukuran kertas',
   'Accent color': 'Warna aksen',
   'Font family': 'Jenis huruf',
@@ -117,7 +113,6 @@ const id: Record<string, string> = {
   'Line spacing': 'Jarak baris',
   'Letter spacing': 'Jarak huruf',
   Auto: 'Otomatis',
-  'Profile photo': 'Foto profil',
   Profile: 'Profil',
   'Reset design': 'Atur ulang desain',
   Ocean: 'Biru laut',
@@ -383,7 +378,6 @@ const id: Record<string, string> = {
     'Ekspor belum berhasil. Draf Anda tetap ada. Coba lagi atau gunakan pratinjau cetak peramban.',
   'Could not create the Word file. Your draft is safe. Try again or choose PDF.':
     'Gagal membuat dokumen Word. Draf Anda aman. Coba lagi atau pilih PDF.',
-  'Try again': 'Coba lagi',
   'Retry download': 'Unduh ulang',
   'Word export': 'Ekspor Word',
   'Use browser PDF export': 'Simpan PDF melalui peramban',
@@ -402,19 +396,30 @@ export function message(text: string): string {
     return (
       label(text.slice(0, -' Your library is unchanged.'.length)) + ' ' + label('Your library is unchanged.')
     )
-  const bulk = /^This file contains (\d+) saved resumes?, including any in Trash\. (.*)$/.exec(text)
+  // Local migration and storage warnings can appear together on the dashboard.
+  if (text.startsWith('Browser settings prevented') || text.startsWith('Your original draft is still'))
+    return text
+      .split(/ (?=Local saving is unavailable\.|Some local (?:documents|resumes) could not be read\.)/)
+      .map(label)
+      .join(' ')
+  const bulk = /^This file contains (\d+) saved documents?, including any in Trash\.(?: (.+))?$/.exec(text)
   if (bulk)
-    return (
-      label('This file contains') +
-      ' ' +
-      bulk[1] +
-      ' ' +
-      label('saved resumes, including any in Trash.') +
-      ' ' +
-      label(bulk[2])
-    )
-  const restore = /^Restore (\d+) (resumes? as separate copies\..*)$/.exec(text)
-  if (restore) return label('Restore') + ' ' + restore[1] + ' ' + label(restore[2])
+    return [
+      label('This file contains'),
+      bulk[1],
+      label('saved documents, including any in Trash.'),
+      label(bulk[2] ?? ''),
+    ]
+      .filter(Boolean)
+      .join(' ')
+  const restore =
+    /^Restore (\d+) documents? as separate copies\. No existing document will be replaced\.$/.exec(text)
+  if (restore)
+    return [
+      label('Restore'),
+      restore[1],
+      label('documents as separate copies. No existing document will be replaced.'),
+    ].join(' ')
   if (text.startsWith('Write your ')) {
     const name = text.slice(11)
     const heading = ['Summary', 'Skills', 'Languages', 'Custom Section'].find(
@@ -439,6 +444,7 @@ export function message(text: string): string {
   if (text.includes(' · ') || text.startsWith('· '))
     return text
       .replace(/^Example · /, 'Contoh · ')
+      .replaceAll('· Cover letter', '· Surat lamaran')
       .replaceAll('· Same name', '· Nama sama')
       .replaceAll('· Trash', '· Sampah')
       .replaceAll('· Example', '· Contoh')
