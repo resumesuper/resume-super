@@ -455,6 +455,7 @@ function chooseTemplate() {
     (cover && !standalone()
       ? '<p>Try another design on your letter. A matching resume will change too.</p>'
       : '<p>Try a design on your own text before applying it.</p>') +
+      `<button class="ui-button" data-action="style-studio">${icon('design')}Template studio</button>` +
       gallery(data.design.template, false, cover),
   )
   renderPreviews($('.template-browser'))
@@ -973,6 +974,26 @@ document.addEventListener('click', (e) => {
       const target = $(action === 'fonts' ? '#font-family' : '[data-action=paper][aria-pressed=true]', panel)
       target.focus({ preventScroll: true })
       target.scrollIntoView({ block: 'center' })
+      break
+    }
+    case 'style-studio': {
+      modal('Template studio', '<p role="status">Opening…</p>')
+      const status = $('p', dialog)
+      void import('./studio')
+        .then(({ showStudio }) => {
+          if (!dialog.open || !status.isConnected) return
+          showStudio(dialog, data, {
+            letter: cover,
+            restore: chooseTemplate,
+            finish: (styled) => {
+              dialog.close()
+              update(() => (data.design = styled.design))
+            },
+          })
+        })
+        .catch(() => {
+          if (dialog.open && status.isConnected) chooseTemplate()
+        })
       break
     }
     case 'templates':

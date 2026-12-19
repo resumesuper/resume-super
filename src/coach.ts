@@ -1,15 +1,17 @@
 import { $, escape, icon } from './ui'
 import { writingHint } from './writing'
 import { t } from './locale'
+import { forRole, say } from './professions'
 import './coach.css'
 
 type Example = [field: string, verbs: string, before: string, after: string, prompt: string]
-type Occupation = { match: RegExp; en: Example; id: Example }
+type Occupation = { field?: string; roles?: string[]; match: RegExp; en: Example; id: Example }
 
 // One small, original before/after pair per field. These examples never go
 // through the editable field registry, history, document model or exporter.
 const occupations: Occupation[] = [
   {
+    field: 'Early career & community',
     match: /student|intern\b|volunteer|event|mahasiswa|pelajar|magang|relawan|acara/i,
     en: [
       'Student projects and volunteering',
@@ -27,6 +29,7 @@ const occupations: Occupation[] = [
     ],
   },
   {
+    field: 'Sales & marketing',
     match: /retail|cashier|store|shop|sales|kasir|toko|ritel|penjual/i,
     en: [
       'Retail and sales',
@@ -44,6 +47,7 @@ const occupations: Occupation[] = [
     ],
   },
   {
+    roles: ['customer'],
     match: /support|service|reception|call cent|pelanggan|resepsionis/i,
     en: [
       'Customer service',
@@ -61,6 +65,7 @@ const occupations: Occupation[] = [
     ],
   },
   {
+    roles: ['admin'],
     match: /admin|assistant|coordinator|office|sekretaris|asisten|kantor|koordinator/i,
     en: [
       'Administration',
@@ -78,6 +83,7 @@ const occupations: Occupation[] = [
     ],
   },
   {
+    field: 'Hospitality & service',
     match: /hotel|server|kitchen|cook|barista|restaurant|hospitality|restoran|pelayan|dapur|koki/i,
     en: [
       'Hospitality and food service',
@@ -95,6 +101,7 @@ const occupations: Occupation[] = [
     ],
   },
   {
+    field: 'Education & research',
     match: /teacher|educat|tutor|trainer|guru|pengajar|pendidik|pelatih/i,
     en: [
       'Teaching and training',
@@ -112,6 +119,7 @@ const occupations: Occupation[] = [
     ],
   },
   {
+    field: 'Healthcare',
     match: /nurs|clinic|health|caregiver|medical|perawat|klinik|kesehatan|medis/i,
     en: [
       'Healthcare and care work',
@@ -129,6 +137,8 @@ const occupations: Occupation[] = [
     ],
   },
   {
+    field: 'Design & media',
+    roles: ['marketing', 'social', 'design-graduate'],
     match: /design|marketing|content|social media|creative|desain|pemasaran|konten|media sosial/i,
     en: [
       'Design and marketing',
@@ -146,6 +156,81 @@ const occupations: Occupation[] = [
     ],
   },
   {
+    field: 'Law',
+    match: /lawyer|attorney|legal|compliance|counsel|hukum|pengacara|advokat|kepatuhan/i,
+    en: [
+      'Law and compliance',
+      'Reviewed, researched, summarized, drafted',
+      'Helped with legal research.',
+      'Compared court decisions on rental deposits and summarized the differences for a legal clinic.',
+      'What did you review and who used your findings? Leave out client details.',
+    ],
+    id: [
+      'Hukum dan kepatuhan',
+      'Meninjau, meneliti, merangkum, menyusun',
+      'Membantu riset hukum.',
+      'Membandingkan putusan pengadilan tentang uang jaminan sewa dan merangkum perbedaannya untuk klinik hukum.',
+      'Apa yang Anda tinjau dan siapa yang menggunakan hasilnya? Jangan sertakan data klien.',
+    ],
+  },
+  {
+    field: 'Finance',
+    match: /financ|accountant|accounting|bookkeep|audit|bank|keuangan|akuntan|pembukuan/i,
+    en: [
+      'Finance and accounting',
+      'Reconciled, verified, calculated, flagged',
+      'Worked on invoices.',
+      'Matched supplier invoices to purchase orders and flagged duplicate charges before payment.',
+      'Which records did you check? What did you catch or confirm?',
+    ],
+    id: [
+      'Keuangan dan akuntansi',
+      'Mencocokkan, memeriksa, menghitung, menandai',
+      'Mengurus faktur.',
+      'Mencocokkan faktur pemasok dengan pesanan pembelian dan menandai tagihan ganda sebelum pembayaran.',
+      'Catatan apa yang Anda periksa? Apa yang Anda temukan atau pastikan?',
+    ],
+  },
+  {
+    field: 'Engineering & trades',
+    match:
+      /civil eng|mechanic|electrician|architect|construction|technician|sipil|mekanik|teknisi|arsitek|konstruksi/i,
+    en: [
+      'Engineering and trades',
+      'Measured, inspected, installed, tested',
+      'Helped with site checks.',
+      'Compared site measurements with the drawings and marked missing dimensions before installation.',
+      'What did you build, inspect or repair? How did you check the result?',
+    ],
+    id: [
+      'Teknik dan pertukangan',
+      'Mengukur, memeriksa, memasang, menguji',
+      'Membantu memeriksa lokasi.',
+      'Membandingkan hasil pengukuran di lapangan dengan gambar kerja dan menandai ukuran yang belum tercantum sebelum pemasangan.',
+      'Apa yang Anda buat, periksa, atau perbaiki? Bagaimana Anda mengecek hasilnya?',
+    ],
+  },
+  {
+    field: 'Business',
+    match:
+      /business|founder|managing director|project manag|product manag|human resources|bisnis|pemilik usaha|direktur|manajer|sdm/i,
+    en: [
+      'Business and management',
+      'Planned, led, coordinated, negotiated',
+      'Managed a project.',
+      'Coordinated hiring and training with store managers so the new branch could open on schedule.',
+      'Which decision or project did you lead? What changed for your team or customers?',
+    ],
+    id: [
+      'Bisnis dan manajemen',
+      'Merencanakan, memimpin, mengoordinasikan, menegosiasikan',
+      'Mengelola proyek.',
+      'Mengoordinasikan perekrutan dan pelatihan bersama manajer toko agar cabang baru bisa dibuka tepat waktu.',
+      'Keputusan atau proyek apa yang Anda pimpin? Apa dampaknya bagi tim atau pelanggan?',
+    ],
+  },
+  {
+    field: 'Technology',
     match: /developer|engineer|software|data|programmer|analyst|informatika|analis|pengembang/i,
     en: [
       'Software and data',
@@ -163,6 +248,7 @@ const occupations: Occupation[] = [
     ],
   },
   {
+    field: 'Operations',
     match: /logistics|warehouse|driver|delivery|gudang|pengemudi|logistik|pengiriman/i,
     en: [
       'Warehouse and logistics',
@@ -201,12 +287,20 @@ export function coach(root: HTMLElement, role: string, line: string) {
     </div>
   </div>`
   const select = $<HTMLSelectElement>('#occupation', root)
-  select.selectedIndex = Math.max(
-    0,
-    occupations.findIndex((job) => job.match.test(role)),
-  )
+  const profession = forRole(role)
+  // A precise role can cross field boundaries, e.g. a marketing specialist
+  // shares the design example, while a sales representative uses retail.
+  const suggested =
+    (profession &&
+      (occupations.find((job) => job.roles?.includes(profession.slug)) ??
+        occupations.find((job) => job.field === profession.field.en))) ??
+    occupations.find((job) => job.match.test(role)) ??
+    occupations[0]
+  select.selectedIndex = occupations.indexOf(suggested)
   const update = () => {
-    const [, verbs, before, after, prompt] = occupations[select.selectedIndex][lang]
+    const selected = occupations[select.selectedIndex]
+    const [, verbs, before, after, question] = selected[lang]
+    const prompt = profession && selected === suggested ? say(profession.ask, profession.tanya) : question
     $('#verb-list', root).innerHTML = `<h3>${t('Action verbs')}</h3><ul translate="no">${verbs
       .split(', ')
       .map((v) => `<li>${escape(v.charAt(0).toUpperCase() + v.slice(1))}</li>`)
