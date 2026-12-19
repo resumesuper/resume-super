@@ -7,6 +7,9 @@ export default defineConfig({
   ...base,
   outputDir: 'test-results/engines',
   testMatch: [
+    'studio.spec.ts',
+    'career-profile.spec.ts',
+    'interview.spec.ts',
     'workflows.spec.ts',
     'home-*.spec.ts',
     'dashboard*.spec.ts',

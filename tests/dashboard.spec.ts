@@ -40,7 +40,9 @@ test('a fresh editor opens My documents without demo content, file tools or addi
   await expect(page.locator('#dashboard')).not.toContainText('Olivia')
   const origin = new URL(page.url()).origin
   expect(requests.every((url) => url.startsWith(origin + '/'))).toBe(true)
-  expect(requests.join(' ')).not.toMatch(/sample\.jpg|\/previews\/|assets\/(?:pdf|word|importer)-/)
+  expect(requests.join(' ')).not.toMatch(
+    /sample\.jpg|\/previews\/|assets\/(?:pdf|word|importer|studio|professions|launch|interview|career-profile|profile-store)-/,
+  )
   const scripts = [...new Set(requests.filter((s) => s.endsWith('.js')))]
   expect(scripts.length).toBeGreaterThan(0)
   let size = 0

@@ -131,14 +131,16 @@ export function library(hooks: Hooks) {
             <img src="${guide(selected)}" alt="">
             <span><strong id="start-design">${design.name}</strong><span class="change-link">Change template</span></span>
           </button>
-          <button type="button" data-writing-help aria-haspopup="dialog">${icon('tip')}See examples</button>
+          <button type="button" data-action="guide" data-template="${selected}">${icon('tip')}Guide me</button>
+          <button type="button" data-action="studio" data-template="${selected}">${icon('design')}Template studio</button>
+          <button type="button" data-writing-help aria-haspopup="dialog">${icon('page')}See examples</button>
         </div>
         <div class="start-options" role="group" aria-labelledby="start-title" aria-describedby="start-tip">
           <h3 id="start-title">Choose your starting sections</h3>
           <p id="start-tip">You can rearrange the sections later.</p>
-          ${choice('start-first', 'school', 'First job', 'data-note="Education, projects and volunteering"')}
-          ${choice('start-work', 'work', 'Experienced', 'data-note="Work history and accomplishments"')}
-          ${choice('start-freelance', 'project', 'Freelancer', 'data-note="Projects, skills and client work"')}
+          ${choice('start-first', 'school', 'First job', 'data-note="Education and projects"')}
+          ${choice('start-work', 'work', 'Experienced', 'data-note="Work and achievements"')}
+          ${choice('start-freelance', 'project', 'Freelancer', 'data-note="Client projects and skills"')}
           ${choice('start-skip', 'page', 'Start with default sections')}
         </div>
       </div>
@@ -347,6 +349,11 @@ export function library(hooks: Hooks) {
   async function perform(action: string, el: HTMLElement) {
     const doc = listed.drafts.find((d) => d.id === el.dataset.doc)
     switch (action) {
+      case 'profile':
+      case 'studio':
+      case 'guide':
+        if (await ready()) await feature(action, el.dataset.template)
+        return
       case 'versions':
         if (await ready()) await (await import('./versions')).showVersions(session.draft, modal)
         return
@@ -623,10 +630,22 @@ export function library(hooks: Hooks) {
         choice('discard-edits', 'library', 'Discard and return to My documents'),
     )
   }
+  async function feature(action: string, template?: string, role?: string) {
+    const { launch } = await import('./launch')
+    await launch(
+      action,
+      { open, saveNew, task, toast, setup: newResume, refresh: () => showLibrary() },
+      template,
+      role,
+    )
+  }
   function run(action: string, el: HTMLElement) {
+    task(() => perform(action, el))
+  }
+  function task(work: () => Promise<void>) {
     if (busy) return
     setBusy(true)
-    void perform(action, el)
+    void work()
       .catch((error) => {
         modal(
           'Could not finish',
@@ -651,10 +670,12 @@ export function library(hooks: Hooks) {
     const last = requested
       ? live.find((d) => d.id === requested)
       : (live.find((d) => d.id === activeId && !d.sample) ?? live.find((d) => !d.sample))
+    const tool = ['studio', 'guide', 'profile'].find((key) => params.has(key))
     const setup = params.has('template') || params.has('start')
     const dashboard =
       location.pathname.startsWith('/dashboard') ||
       params.has('library') ||
+      tool ||
       setup ||
       params.has('import') ||
       params.has('restore')
@@ -666,6 +687,8 @@ export function library(hooks: Hooks) {
       await showLibrary({ collection })
       if (params.has('import')) hooks.importFile()
       else if (params.has('restore')) restoreDialog()
+      else if (tool)
+        task(() => feature(tool, params.get('template') ?? undefined, params.get('role') ?? undefined))
       else if (setup) newResume(params.get('template') || 'classic')
     } else open(last, false, !!history.state?.letter)
     if (warning && desk.hidden)

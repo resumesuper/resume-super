@@ -1,7 +1,7 @@
 import './industries.css'
 
 // These examples use the same fictional applications as the template gallery.
-// Only the layout ID travels to the editor.
+// Pass only catalog identifiers to the studio.
 export function industries(
   root: HTMLElement,
   language: 'en' | 'id',
@@ -11,6 +11,7 @@ export function industries(
   const examples = [
     {
       template: 'atlas',
+      slug: 'data-engineer',
       field: t('Technology', 'Teknologi'),
       icon: 'M5 4h14q2 0 2 2v10H3V6q0-2 2-2ZM2 19h20M10 8l-2 2 2 2m4-4 2 2-2 2',
       role: t('Data engineer', 'Insinyur data'),
@@ -21,6 +22,7 @@ export function industries(
     },
     {
       template: 'graduate',
+      slug: 'design-graduate',
       field: t('New graduates', 'Lulusan baru'),
       icon: 'M2 9l10-5 10 5-10 5L2 9ZM6 11v6q6 4 12 0v-6m4-2v7',
       role: t('Design graduate', 'Lulusan desain'),
@@ -31,6 +33,7 @@ export function industries(
     },
     {
       template: 'journal',
+      slug: 'bilingual',
       field: t('Education', 'Pendidikan'),
       icon: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
       role: t('Bilingual teacher', 'Guru bilingual'),
@@ -41,6 +44,7 @@ export function industries(
     },
     {
       template: 'compact',
+      slug: 'retail',
       field: t('Retail', 'Ritel'),
       icon: 'M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Zm6 0 1-6m5 6-1-6M5 13v7h14v-7m-9 7v-4h4v4',
       role: t('Retail manager', 'Manajer ritel'),
@@ -51,6 +55,7 @@ export function industries(
     },
     {
       template: 'signal',
+      slug: 'art-director',
       field: t('Arts & design', 'Seni & desain'),
       icon: 'M4 20 6 9l8-4 5 5-4 8-11 2Zm0 0 7-7m3-8 3-3 5 5-3 3m-7.5 1a1.5 1.5 0 1 0 .1 0Z',
       role: t('Art director', 'Pengarah seni'),
@@ -61,6 +66,7 @@ export function industries(
     },
     {
       template: 'ledger',
+      slug: 'financial-analyst',
       field: t('Finance', 'Keuangan'),
       icon: 'M4 4v16h17M8 16v-3m5 3V9m5 7V5',
       role: t('Financial analyst', 'Analis keuangan'),
@@ -71,6 +77,7 @@ export function industries(
     },
     {
       template: 'folio',
+      slug: 'housing',
       field: t('Law', 'Hukum'),
       icon: 'M12 3v17m-5 0h10M3 6h18M5 6l-3 8a4 4 0 0 0 6 0L5 6Zm14 0-3 8a4 4 0 0 0 6 0l-3-8ZM2 14h6m8 0h6',
       role: t('Housing attorney', 'Pengacara perumahan'),
@@ -81,6 +88,7 @@ export function industries(
     },
     {
       template: 'editorial',
+      slug: 'copy-editor',
       field: t('Publishing', 'Penerbitan'),
       icon: 'M18 7h3v11q0 2-2 2H5q-2 0-2-2V4h14v14q0 2 2 2M7 8h6m-6 4h6m-6 4h4',
       role: t('Copy editor', 'Penyunting naskah'),
@@ -91,6 +99,7 @@ export function industries(
     },
     {
       template: 'classic',
+      slug: 'community',
       field: t('Nonprofits', 'Nirlaba'),
       icon: 'M9 12a4 4 0 1 0 0-8 4 4 0 1 0 0 8ZM2 20a7 6 0 0 1 14 0m0-15a3.5 3.5 0 0 1 0 7m2 3a5 5 0 0 1 4 5',
       role: t('Community coordinator', 'Koordinator komunitas'),
@@ -153,13 +162,13 @@ export function industries(
       )
   }
   function choose(index: number) {
-    const { template, role, tip } = examples[index]
+    const { template, role, tip, slug } = examples[index]
     root.dataset.industry = template
     choices[index].checked = true
     select.value = template
     root.querySelector('h3')!.textContent = role
     root.querySelector('.industry-caption p')!.textContent = tip
-    root.querySelector('a')!.href = '/editor/?start=blank&template=' + template
+    root.querySelector('a')!.href = '/dashboard/?studio=1&role=' + slug + '&template=' + template
     preview.setAttribute('aria-label', t('Enlarge resume', 'Perbesar CV') + ', ' + role)
     preview.onclick = () => showTemplate(template)
     image.src = '/previews/' + template + '.webp'

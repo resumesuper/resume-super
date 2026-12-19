@@ -26,6 +26,7 @@ export function copies(root: HTMLElement, language: 'en' | 'id') {
     <div class="copy-views ui-tabs" role="group" aria-labelledby="copy-prompt">
       ${jobs.map((job) => `<button type="button" aria-controls="job-copy">${job}</button>`).join('')}
     </div>
+    <a class="ui-button profile-link" href="/dashboard/?profile=1">${t('Open my profile', 'Buka profil saya')}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
   <div class="exhibit">
     <div class="copy-doc">

@@ -968,3 +968,120 @@ dialog [data-action='trash'] {
     transform: translateX(3px);
   }
 }
+.desk-paths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: var(--s5);
+}
+.desk-paths button {
+  background: white;
+  border: 1px solid var(--ui-line);
+  border-radius: 16px;
+  color: var(--ui-text);
+  justify-content: flex-start;
+  text-align: left;
+  gap: 14px;
+  padding: 18px;
+  white-space: normal;
+  box-shadow: var(--ui-shadow);
+  line-height: 1.4;
+}
+.desk-paths button:hover {
+  background: #fafdff;
+  border-color: #90afe6;
+  box-shadow: 0 5px 15px #1f3a6412;
+}
+.desk-paths b {
+  display: block;
+  font: 700 17px/1.3 var(--ui-display);
+  letter-spacing: -0.02em;
+  color: var(--ui-ink);
+  margin-bottom: 3px;
+}
+.desk-paths span span {
+  font: 400 13px/1.4 var(--ui-font);
+  color: var(--ui-muted);
+}
+.desk-paths svg {
+  flex-shrink: 0;
+}
+.desk-paths svg:first-child {
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  border-radius: 14px;
+  background: var(--ui-tint);
+  color: var(--ui-blue);
+}
+.desk-paths [data-action='studio'] svg:first-child {
+  background: #f4eaff;
+  color: #753797;
+}
+.desk-paths [data-action='profile'] svg:first-child {
+  background: var(--ui-mint);
+  color: var(--ui-teal);
+}
+.desk-paths svg:last-child {
+  margin-left: auto;
+  width: 17px;
+  color: var(--ui-muted);
+}
+@media (max-width: 980px) {
+  .desk-paths button {
+    gap: 10px;
+    padding: 12px;
+  }
+  .desk-paths svg:last-child {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .desk-paths {
+    grid-template-columns: 1fr;
+    gap: 0;
+    background: white;
+    border: 1px solid var(--ui-line);
+    border-radius: 16px;
+  }
+  .desk-paths button {
+    border: none;
+    background: none;
+    box-shadow: none;
+    padding: 12px;
+    gap: 12px;
+  }
+  .desk-paths button + button {
+    border-top: 1px solid #e9eff5;
+  }
+  .desk-paths svg:last-child {
+    display: block;
+  }
+  .desk-paths b {
+    font-size: 16px;
+    margin: 0;
+  }
+  .desk-paths span span {
+    font-size: 12px;
+  }
+  .desk-paths svg:first-child {
+    width: 38px;
+    height: 38px;
+    padding: 9px;
+  }
+}
+
+.desk-name .desk-source {
+  color: var(--ui-teal);
+}
+@media (max-width: 740px) {
+  .desk-paths button {
+    border-radius: 0;
+  }
+  .desk-paths button:first-child {
+    border-radius: 16px 16px 0 0;
+  }
+  .desk-paths button:last-child {
+    border-radius: 0 0 16px 16px;
+  }
+}

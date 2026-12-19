@@ -712,7 +712,11 @@ dialog:has(.start-summary) h2 {
 }
 @media (max-width: 360px), (max-height: 625px) and (max-width: 620px) {
   dialog:has(.start-summary) {
-    padding: 12px 14px;
+    padding: 10px 14px;
+    max-height: calc(100dvh - 20px);
+  }
+  dialog:has(.start-summary) header {
+    margin-bottom: 8px;
   }
   .start-setup {
     gap: 8px;
@@ -1259,4 +1263,25 @@ dialog:has(.reading) {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.start-summary :is([data-action='studio'], [data-action='guide']) {
+  min-height: 44px;
+  gap: 6px;
+  padding-inline: 4px;
+}
+.start-summary :is([data-action='studio'], [data-action='guide']) svg {
+  width: 16px;
+  flex-shrink: 0;
+}
+[data-action='style-studio'] {
+  margin-bottom: 12px;
+}
+@media (max-width: 650px) {
+  .start-summary {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .start-summary :is([data-action='studio'], [data-action='guide']) svg {
+    display: none;
+  }
 }

@@ -83,7 +83,10 @@ test('industry choices stay separate from gallery filters, keep their layout acr
     await expect(choice).toBeChecked()
     const template = await choice.inputValue()
     await expect(preview.locator('img')).toHaveAttribute('src', '/previews/' + template + '.webp')
-    await expect(link).toHaveAttribute('href', '/editor/?start=blank&template=' + template)
+    await expect(link).toHaveAttribute(
+      'href',
+      new RegExp('/dashboard/\\?studio=1&role=[a-z-]+&template=' + template + '$'),
+    )
   }
   await choices.first().press('Space')
   await page.keyboard.press('ArrowDown')
@@ -97,15 +100,15 @@ test('industry choices stay separate from gallery filters, keep their layout acr
   await expect(dialog.locator('.zoom')).toHaveAttribute('aria-pressed', 'true')
   await page.keyboard.press('Escape')
   await expect(preview).toBeFocused()
-  await expect(page.locator('#gallery li:visible')).toHaveCount(4)
+  await expect(page.locator('#gallery li:visible')).toHaveCount(7)
   expect(await page.context().storageState({ indexedDB: true })).toEqual(before)
   await page.locator('#language').selectOption('id')
   await expect(section.getByRole('radio', { name: 'Keuangan' })).toBeChecked()
   await expect(section.locator('h3')).toHaveText('Analis keuangan')
   await page.locator('#language').selectOption('en')
   await link.press('Enter')
-  await expect(page.locator('#start-design')).toHaveText('Ledger')
-  await page.locator('[data-action=start-first]').click()
+  await expect(page.locator('.studio-caption')).toContainText('Financial analyst · Ledger')
+  await page.locator('.studio [data-finish]').click()
   await expect(page.locator('#resume')).toHaveAttribute('data-template', 'ledger')
   await expect(page.locator('.fullName')).toBeEmpty()
   await expect(page.locator('#resume')).not.toContainText('Grace')
@@ -167,7 +170,10 @@ test.describe('compact homepage navigation', () => {
     await expect(section.locator('h3')).toHaveText('Bilingual teacher')
     await page.setViewportSize({ width: 820, height: 900 })
     await expect(section.getByRole('radio', { name: 'Education' })).toBeChecked()
-    await expect(section.getByRole('link')).toHaveAttribute('href', '/editor/?start=blank&template=journal')
+    await expect(section.getByRole('link')).toHaveAttribute(
+      'href',
+      '/dashboard/?studio=1&role=bilingual&template=journal',
+    )
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
   })
 })

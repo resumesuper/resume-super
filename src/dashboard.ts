@@ -18,7 +18,29 @@ function start(letters: boolean, welcome = false) {
 <button class="ui-button${letters ? ' ui-primary desk-new' : ''}" data-action="new-letter">${icon('email')}New cover letter</button>${letters || welcome ? '' : `<button class="ui-button" data-action="import-file">${icon('upload')}Import PDF or Word</button>`}</div>`
 }
 
-function cards(drafts: Draft[], letters: boolean) {
+function paths() {
+  return `<div class="desk-paths">
+    ${(
+      [
+        ['guide', 'pencil', 'Guide me', 'Turn everyday work into a resume'],
+        ['studio', 'design', 'Template studio', 'Explore designs by profession'],
+        ['profile', 'profile', 'My profile', 'Tailor a copy for each job'],
+      ] as const
+    )
+      .map(
+        ([
+          action,
+          key,
+          title,
+          hint,
+        ]) => `<button data-action="${action}" aria-haspopup="dialog" aria-labelledby="path-${action}" aria-describedby="hint-${action}">
+    ${icon(key)}<span><b id="path-${action}">${title}</b><span id="hint-${action}">${hint}</span></span>${icon('next')}</button>`,
+      )
+      .join('')}
+  </div>`
+}
+
+function cards(drafts: Draft[], letters: boolean, profile?: string) {
   const dates = new Intl.DateTimeFormat(lang(), {
     month: 'short',
     day: 'numeric',
@@ -42,7 +64,7 @@ function cards(drafts: Draft[], letters: boolean) {
       return `<article class="doc-row" aria-labelledby="desk-doc-${index}">
       <button class="doc-main" data-action="${trashed ? 'recover' : asLetter ? 'open-letter' : 'open-doc'}" ${attrs}>
         <span class="desk-page" data-look="${design.id}"><span class="paper-thumb" aria-hidden="true" data-index="${index}"><img alt="" src="${guide(design.id, asLetter)}" loading="lazy"></span><span class="layout-badge">${asLetter ? (kind ? 'Cover letter' : 'Matching letter') : design.name}</span></span>
-        <span class="desk-name">${sample ? '<small>Example</small>' : ''}<b id="desk-doc-${index}" translate="no">${name}</b>
+        <span class="desk-name">${id === profile && !asLetter ? '<small class="desk-source">Source resume</small>' : ''}${sample ? '<small>Example</small>' : ''}<b id="desk-doc-${index}" translate="no">${name}</b>
           ${info && !sample && !needsReview ? `<span translate="no">${info}</span>` : ''}
           ${tags?.length ? `<span class="doc-tags" translate="no">${tags.map((tag) => `<em>${escape(tag)}</em>`).join('')}</span>` : ''}
           <time translate="no">${updatedAt <= 8640000000000000 ? dates.format(updatedAt) : '—'}</time>
@@ -66,9 +88,9 @@ export function disposeDashboard() {
   pages?.disconnect()
   resize = pages = undefined
 }
-function display(drafts: Draft[], letters: boolean) {
+function display(drafts: Draft[], letters: boolean, profile?: string) {
   const grid = $('.desk-grid')
-  grid.innerHTML = cards(drafts, letters)
+  grid.innerHTML = cards(drafts, letters, profile)
   // Avoid painting the whole library during search or on a narrow screen.
   pages?.disconnect()
   pages = new IntersectionObserver(
@@ -159,8 +181,8 @@ export function dashboard(
           ${start(letters, true)}
           <div class="welcome-files">${letters ? `<button class="ui-button ui-quiet" data-action="new">${icon('plus')}New resume</button>` : `<button class="ui-button ui-quiet" data-action="import-file">${icon('upload')}Import PDF or Word</button>`}${restore}</div>
         </div><img class="desk-art" src="${letters ? guide('letter') : '/desk.svg'}" alt="">
-      </div>${letters ? '' : starter()}`
-        : `<div class="desk-line desk-title"><h1 tabindex="-1">${title}</h1>${trash ? '' : start(letters)}</div>
+      </div>${letters ? '' : paths() + starter()}`
+        : `<div class="desk-line desk-title"><h1 tabindex="-1">${title}</h1>${trash ? '' : start(letters)}</div>${trash || letters ? '' : paths()}
         ${trash ? '<p>Open a document to restore it. Items stay here until you delete them permanently.</p>' : ''}
         ${
           visible.length === 1
@@ -210,7 +232,7 @@ export function dashboard(
     return
   }
   if (!visible.length) return
-  if (visible.length === 1) return display(visible, letters)
+  if (visible.length === 1) return display(visible, letters, snapshot?.profile)
   const picker = $<HTMLSelectElement>('#desk-tag')
   if (picker && tags.includes(tag)) picker.value = tag
   const input = $<HTMLInputElement>('#desk-search')
@@ -233,7 +255,7 @@ export function dashboard(
     if (order.value === 'name' || order.value === 'reverse')
       results.sort((a, b) => a.data.name.localeCompare(b.data.name, lang(), { numeric: true }))
     if (order.value === 'old' || order.value === 'reverse') results.reverse()
-    display(results, letters)
+    display(results, letters, snapshot?.profile)
     $('.desk-results').innerHTML = results.length
       ? `<span class="sr">Results</span><span class="sr"> ${results.length}</span>`
       : `<div class="desk-none">${icon('page')}No matching documents<button class="ui-button" type="button">Clear search</button></div>`

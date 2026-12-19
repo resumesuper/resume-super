@@ -711,3 +711,33 @@ details p {
 .pitch [data-continue]:not([hidden]) + .privacy {
   margin-top: 4px;
 }
+.home-guide {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  color: var(--ui-text);
+  font-size: 15px;
+  min-height: 44px;
+  margin-top: 6px;
+}
+.home-guide :is(strong, svg) {
+  color: var(--ui-blue);
+}
+.home-guide:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.studio-link {
+  display: flex;
+  width: fit-content;
+  margin: 24px auto 0;
+  white-space: normal;
+  text-align: center;
+}
+@media (max-width: 610px) {
+  .home-guide {
+    justify-content: center;
+    font-size: 14px;
+  }
+}
