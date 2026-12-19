@@ -1,5 +1,18 @@
 # ResumeSuper development handoff
 
+## Interface redesign
+
+At `aa39d90` the owner approved the desktop study of the dashboard, sorting, navigation, field focus and two-column editing. Use our lightweight design system throughout the existing app. Keep Vite, static HTML, CSS and TypeScript, local assets, old documents, keyboard access and the paper renderer. No framework migration or new dependencies.
+
+1. Establish shared spacing, typography, color, elevation, focus and motion rules. Keep UI defaults separate from resume typography.
+2. Build reusable controls for actions, icon buttons, tabs, forms, single-choice menus and dialogs. Support selected, hover, focus, disabled and error states, keyboard dismissal, touch and reduced motion.
+3. Apply them to My documents, including setup, empty and populated states, document types, layouts, filtering and sorting, recovery and Trash.
+4. Rework the workspace, design, help, review and download controls. Group sections by column, preserve drag and keyboard ordering, keep actions clear of focus rings, text and column boundaries. Keep controls out of output.
+5. Carry the same visual identity through the entire homepage tour, anchor menus, calls to action and footer. Keep the original illustrations, content and clean start paths.
+6. Have a reviewer outside each implementation inspect rendered states. Measure actual spacing, clipping, active states, keyboard and touch paths, English and Indonesian at narrow and wide widths. Compare script sizes and throttled timing with the last editor run. Verify PDF, printing, backups and migration. Run `npm run measure` and `npm run verify` sequentially and record actual results in [delivery](docs/product/DELIVERY.md).
+
+All earlier development briefs below provide context. Publication and release decisions remain deferred.
+
 ## Editor follow-up
 
 The [editor walkthrough and implementation plan](docs/product/EDITOR.md) follows the document work below. Keep the page central. A new writer should be able to change layouts, reuse a passage, write a letter, check the result and download the right document without leaving the editor.

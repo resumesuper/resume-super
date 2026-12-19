@@ -1,5 +1,13 @@
 # ResumeSuper product roadmap
 
+## Shared interface design
+
+The current priority is a consistent, accessible application from the first homepage visit through a second tailored application. Follow the [six-step brief](ULTRA.md#interface-redesign).
+
+- Share the visual foundation and interaction patterns across the homepage, dashboard, editor and dialogs. Use existing local fonts and build-time icons.
+- Fix ambiguous tab states, cramped form controls, the document sort menu, section labels and editing actions that cross column boundaries. Protect the applicant’s own typography and exported files.
+- Require independent visual review alongside geometry checks, both interface languages, keyboard and touch paths and a comparison with the 50,000-byte default startup script budget. See the [delivery record](docs/product/DELIVERY.md) for results and outstanding human checks.
+
 ## Editing on the page
 
 The [editor review](docs/product/EDITOR.md) led to direct design controls, writing and document shortcuts, a full-size **Edit details** button on phones, live personal previews, letter guidance, bullet reordering and duplication, coordinated styles, optional page numbers and photo visibility. The new download menu offers PDF, Word and plain text with a file name for each download. See [local results](docs/product/DELIVERY.md#editing-on-the-page).
