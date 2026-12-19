@@ -12,6 +12,8 @@ export default defineConfig({
     'dashboard*.spec.ts',
     'editor-writing.spec.ts',
     'workbench.spec.ts',
+    'page-controls.spec.ts',
+    'interface.spec.ts',
     'saved-content.spec.ts',
     'productivity.spec.ts',
     'review-tools.spec.ts',
