@@ -10,6 +10,8 @@ Start from `35155c5`. Deliver one local journey across the homepage, dashboard a
 
 Use the [shared interface guide](docs/product/DESIGN.md), English and Indonesian, keyboard, narrow screens and reduced motion. Load new work on demand. Check the 50,000 gzip byte default startup script budget. Run isolated browser flows, inspect rendered screenshots, run `npm run measure` and `npm run verify` sequentially, and record results and limits. No public launch, marketing, licensing or donations.
 
+Implemented locally in English and Indonesian. The 30 designs support 53 profession starts across 12 fields. See the [guided paths](README.md#three-ways-to-get-started), [automated evidence and limitations](docs/product/DELIVERY.md#three-flagship-experiences) and [applicant observation tasks](docs/product/VALIDATION.md#three-flagship-experiences). Suggestions use local wording rules. Public launch and any optional model integration remain outside this assignment.
+
 ## Interface redesign
 
 At `aa39d90` the owner approved the desktop study of the dashboard, sorting, navigation, field focus and two-column editing. Use our lightweight design system throughout the existing app. Keep Vite, static HTML, CSS and TypeScript, local assets, old documents, keyboard access and the paper renderer. No framework migration or new dependencies.

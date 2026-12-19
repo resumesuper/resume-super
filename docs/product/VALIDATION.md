@@ -2,6 +2,17 @@
 
 [Roadmap](../../ROADMAP.md) · [Milestones](MILESTONES.md) · **Proposed targets. Applicant sessions have not run.**
 
+## Three flagship experiences
+
+These are proposed observation tasks. No participant results have been collected. Use isolated profiles, fictional details and the applicant’s preferred language. Ask people to think aloud before giving help.
+
+1. **Informal work.** Give the participant a weekend food stall, a few tasks and no sales figures. Ask them to describe what they did and export a resume. Watch whether they notice the suggestion is optional. Have them correct one fact and check the final PDF. Record whether they understand when answers are saved.
+2. **Professional fit.** Try one of three roles, a law student, software engineer or graphic designer. Ask for a relevant starting structure, then a different design and typeface. Have them enlarge the page and enter their own information. Check whether they understand the difference between the profession and the visual design. Repeat using only a keyboard and on a physical phone when available.
+3. **Second application.** Ask them to choose a source resume, then make applications for a shop and a café. Use a posting with one relevant skill and one irrelevant word in common. Ask what the highlighted words mean. Leave out one bullet, create a matching letter and compare all three documents. Ask which one will change when they edit the source next.
+4. **Recovery.** Confirm the applicant can back up and restore the source resume. Observe whether they understand the local profile designation, what happens when a draft goes to Trash and why the job posting is gone. Check cancellation and a stale source in a second tab.
+
+Use [interview](../../tests/interview.spec.ts), [studio](../../tests/studio.spec.ts) and [profile](../../tests/career-profile.spec.ts) regressions for browser behavior. Keep measurements of unaided completion, comprehension and assistive technology separate.
+
 ## Interface checks
 
 Use a new, isolated profile with fictional documents. These checks complement the [editor observation guide](#editor-observation-guide) and the [shared styles](DESIGN.md).
