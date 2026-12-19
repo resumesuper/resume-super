@@ -1,5 +1,9 @@
 # ResumeSuper development handoff
 
+## My documents and cover letters
+
+Follow the [signed-in comparison and implementation plan](docs/product/DOCUMENTS.md). Make letters a first-class choice, show readable layouts and personal previews, and support finding and reusing work safely. Preserve the local-only data model, old backups, keyboard access, bilingual interface and startup budget.
+
 ## Dashboard development brief
 
 Starting at `846a3c7`, extend the homepage handoff into a personal [dashboard](http://127.0.0.1:5173/dashboard/). This assignment includes editor entry, navigation and template previews. Keep the existing homepage tour as a place to explore fictional examples. The phase five scope below is historical.

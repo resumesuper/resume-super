@@ -1,5 +1,9 @@
 # ResumeSuper product roadmap
 
+## My documents and cover letters
+
+Follow the [signed-in comparison and implementation plan](docs/product/DOCUMENTS.md). Make letters a first-class choice, show readable layouts and personal previews, and support finding and reusing work safely. Preserve the local-only data model, old backups, keyboard access, bilingual interface and startup budget.
+
 **19 December 2026 · Development first · Personal dashboard**
 
 [Current build and test results](docs/product/DELIVERY.md) · [Local homepage](http://127.0.0.1:5173/) · [My resumes](http://127.0.0.1:5173/dashboard/) · [Local editor](http://127.0.0.1:5173/editor/)
