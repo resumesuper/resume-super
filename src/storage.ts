@@ -5,6 +5,7 @@ export { makeDraft, decodeBackup, encodeBackup, MAX_BACKUP_BYTES, type Draft } f
 
 const legacyKey = 'resumesuper:draft:v1'
 const databaseName = 'resumesuper'
+export const profileKey = 'profile-id'
 const activeKey = 'active'
 const achievementRevision = 'achievement-revision'
 export const VERSION_LIMIT = 10
@@ -53,7 +54,7 @@ function openDatabase(): Promise<IDBDatabase> {
   })
 }
 
-function request<T>(r: IDBRequest<T>): Promise<T> {
+export function request<T>(r: IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
     r.onsuccess = () => resolve(r.result)
     r.onerror = () => reject(r.error)
@@ -62,7 +63,7 @@ function request<T>(r: IDBRequest<T>): Promise<T> {
 
 // Keep every revision check and write in one serializable transaction. Returning
 // from put() alone does not mean that the browser committed a write.
-async function transaction<T>(
+export async function transaction<T>(
   mode: IDBTransactionMode,
   run: (docs: IDBObjectStore, meta: IDBObjectStore) => Promise<T>,
 ): Promise<T> {
@@ -91,12 +92,12 @@ async function transaction<T>(
   }
 }
 
-async function current(docs: IDBObjectStore, id: string): Promise<Draft | undefined> {
+export async function current(docs: IDBObjectStore, id: string): Promise<Draft | undefined> {
   const value = await request(docs.get(id))
   return value === undefined ? undefined : validateDraft(value)
 }
 
-function sameRevision(actual: Draft | undefined, expected: Draft) {
+export function sameRevision(actual: Draft | undefined, expected: Draft) {
   if (actual ? actual.revision !== expected.revision : expected.revision !== 0)
     throw new ConflictError(actual)
 }
@@ -108,6 +109,8 @@ async function commitRevision(docs: IDBObjectStore, meta: IDBObjectStore, next: 
       await request(meta.delete(key))
     await request(meta.put(saved, ['version', saved.id, saved.revision]))
   }
+  if (next.trashed && (await request(meta.get(profileKey))) === next.id)
+    await request(meta.delete(profileKey))
   next.revision++
   next.updatedAt = Math.max(Date.now(), (saved?.updatedAt ?? 0) + 1)
   await request(docs.put(next))
@@ -243,13 +246,14 @@ export function deleteDraft(draft: Draft): Promise<void> {
   return transaction('readwrite', async (docs, meta) => {
     const saved = await current(docs, id)
     if (!saved || saved.revision !== revision) throw new ConflictError(saved)
+    if ((await request(meta.get(profileKey))) === id) await request(meta.delete(profileKey))
     await request(docs.delete(id))
     await request(meta.delete(versionRange(id)))
     if ((await request(meta.get(activeKey))) === id) await request(meta.delete(activeKey))
   })
 }
 
-type Snapshot = { drafts: Pick<Draft, 'id' | 'revision'>[]; achievements?: string }
+type Snapshot = { drafts: Pick<Draft, 'id' | 'revision'>[]; achievements?: string; profile?: string }
 
 export async function clearAll(expected: Snapshot, legacy: string | null): Promise<void> {
   await transaction('readwrite', async (docs, meta) => {
@@ -262,6 +266,7 @@ export async function clearAll(expected: Snapshot, legacy: string | null): Promi
         (row, i) => row.id !== expected.drafts[i].id || row.revision !== expected.drafts[i].revision,
       ) ||
       (await request(meta.get(achievementRevision))) !== expected.achievements ||
+      (await request(meta.get(profileKey))) !== expected.profile ||
       localStorage.getItem(legacyKey) !== legacy
     )
       throw new Error('Your library changed in another tab. Reopen My documents before clearing this device.')
@@ -295,6 +300,7 @@ export function readLibrary(): Promise<Library & { snapshot: Snapshot }> {
     const snapshot = {
       drafts: draftRows.map(({ id, revision }) => ({ id, revision })),
       achievements: await request(meta.get(achievementRevision)),
+      profile: await request(meta.get(profileKey)),
     }
     return { drafts, activeId, warning, snapshot }
   })

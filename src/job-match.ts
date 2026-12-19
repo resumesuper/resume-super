@@ -47,7 +47,7 @@ pemasaran digital|desain grafis|bahasa inggris|bahasa indonesia|koordinasi acara
 const token = /(?:ci\/cd|ui\/ux|ux\/ui)\b|\.?[\p{L}\p{N}][\p{L}\p{N}\p{M}]*(?:\.[\p{L}\p{N}]+)*(?:\+\+|#)?/giu
 
 type Term = { key: string; label: string }
-function* terms(text: string, description: boolean): Generator<Term> {
+export function* terms(text: string, description: boolean): Generator<Term> {
   // Keep punctuation in C++, C#, Node.js and .NET. Only whitespace or a
   // hyphen can connect phrase members, never separate resume fields.
   const clean = text
