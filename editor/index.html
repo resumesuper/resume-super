@@ -100,6 +100,16 @@
         <button id="download" class="btn primary" data-action="download" aria-label="Download PDF">
           <i data-icon="download"></i><span>Download PDF</span>
         </button>
+        <button
+          id="file-formats"
+          class="btn primary"
+          data-action="formats"
+          aria-haspopup="dialog"
+          title="More download options"
+          aria-label="More download options"
+        >
+          <i data-icon="next"></i>
+        </button>
       </div>
     </header>
     <div id="notice" role="alert" aria-atomic="true" hidden></div>
@@ -109,6 +119,7 @@
         <nav class="tabs" aria-label="Editor controls">
           <button data-action="content" aria-pressed="true"><i data-icon="content"></i>Content</button>
           <button data-action="design" aria-pressed="false"><i data-icon="design"></i>Design</button>
+          <button data-action="utilities" aria-pressed="false" aria-controls="companion" hidden>Tools</button>
         </nav>
         <div id="controls"></div>
         <div class="foot">
@@ -135,6 +146,13 @@
           <button class="mobile-tools" data-action="open-panel" aria-controls="sidebar" aria-expanded="false">
             <i data-icon="panel"></i>Tools
           </button>
+          <div class="design-links">
+            <button data-shortcut="templates" aria-haspopup="dialog">
+              <i data-icon="content"></i>Templates
+            </button>
+            <button data-shortcut="fonts"><i data-icon="font"></i>Fonts</button>
+            <button data-shortcut="layout"><i data-icon="settings"></i>Layout</button>
+          </div>
           <span class="page-info"><i data-icon="page"></i><span id="page-count">Page 1 of 1</span></span>
           <button class="review-btn" data-action="review"><i data-icon="review"></i>Review</button>
           <div class="zoom">
@@ -161,6 +179,12 @@
           ><small>Changes to contact details and design also update the resume.</small>
         </div>
         <div id="trial" hidden></div>
+        <div class="phone-start">
+          <button data-action="continue-writing"><i data-icon="pencil"></i><span>Edit details</span></button>
+          <button data-shortcut="templates" aria-haspopup="dialog">
+            <i data-icon="content"></i>Templates
+          </button>
+        </div>
         <div id="empty-preview" hidden>
           <p role="status">There’s nothing to preview yet. Empty fields stay out of your PDF.</p>
           <button class="btn primary" data-action="start-writing">
@@ -177,6 +201,24 @@
           <i data-icon="review"></i><span>Review resume</span>
         </button>
       </section>
+      <aside id="companion" aria-label="Writing tools">
+        <div class="companion-group">
+          <h2>Writing tools</h2>
+          <button data-shortcut="achievements"><i data-icon="library"></i>Saved content</button>
+          <button data-shortcut="job-match" class="resume-only"><i data-icon="work"></i>Compare a job</button>
+          <button data-shortcut="inspect" class="resume-only">
+            <i data-icon="review"></i>Readability and writing
+          </button>
+          <button data-shortcut="plain-text"><i data-icon="summary"></i>Text preview</button>
+        </div>
+        <div class="companion-group">
+          <h2>Manage</h2>
+          <button data-shortcut="tailor"><i data-icon="copy"></i><span>Tailor a copy</span></button>
+          <button data-shortcut="versions"><i data-icon="reset"></i>Version history</button>
+          <button data-shortcut="import-file"><i data-icon="upload"></i>Import PDF or Word</button>
+          <button data-shortcut="backup"><i data-icon="download"></i>Save a backup</button>
+        </div>
+      </aside>
     </main>
     <dialog aria-labelledby="dialog-title"></dialog>
     <div id="toast" role="status" hidden></div>

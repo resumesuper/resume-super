@@ -16,6 +16,7 @@ const icons = {
   download: lucide.Download,
   content: lucide.PanelsTopLeft,
   design: lucide.Palette,
+  font: lucide.Type,
   help: lucide.CircleHelp,
   more: lucide.Ellipsis,
   page: lucide.FileText,

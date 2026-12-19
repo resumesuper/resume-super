@@ -117,7 +117,7 @@ function compare(resume: Resume, text: string, role: string) {
   return selected
 }
 
-export function showJobMatch(resume: Resume, back: () => void): void {
+export function showJobMatch(resume: Resume, back: () => void, origin?: HTMLElement): void {
   if (document.getElementById('job-match')) return
   const id = document.documentElement.lang === 'id'
   const copy = (en: string, indonesian: string) => (id ? indonesian : en)
@@ -232,7 +232,8 @@ export function showJobMatch(resume: Resume, back: () => void): void {
     if (review) {
       back()
       $('dialog[open] [data-action=job-match]')?.focus()
-    } else trigger?.focus()
+    } else if (origin?.getClientRects().length) origin.focus()
+    else trigger?.focus()
   }
   const leave = () => dismiss()
   window.addEventListener('pagehide', leave)

@@ -148,7 +148,7 @@ test('reflows over multiple pages and keeps every long paragraph line', async ({
 
 test('phone viewport, tools sheet, scaled PDF and extra characters fallback', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.getByText('Tools', { exact: true }).click()
+  await page.getByRole('button', { name: 'Tools', exact: true }).click()
   await page.getByLabel('Hide Languages').click()
   await page.locator('#shade').click({ position: { x: 370, y: 620 } })
   const { texts } = await download(page)

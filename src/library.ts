@@ -523,7 +523,7 @@ export function library(hooks: Hooks) {
       case 'tailor':
       case 'copy':
         if ((doc || desk.hidden) && (await ready())) {
-          open(await copyDraft(doc ?? session.draft))
+          open(await copyDraft(doc ?? session.draft), false, action === 'tailor' && currentLetter)
           toast('Copy created. The original is unchanged.')
         }
         return

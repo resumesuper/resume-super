@@ -109,6 +109,15 @@ export function spliceLines(entry: Entry, index: number, count: number, ...lines
   entry.lines.splice(index, count, ...lines)
 }
 
+// Numeric keys move with their bullets. Title and other named runs stay in place.
+export function placeLine(entry: Entry, from: number, to: number, copy: boolean) {
+  const text = entry.lines[from]
+  const runs = entry.format?.[from]
+  if (!copy) spliceLines(entry, from, 1)
+  spliceLines(entry, to, 0, text)
+  if (runs) (entry.format ??= {})[to] = copy ? structuredClone(runs) : runs
+}
+
 export function splitLine(entry: Entry, index: number, start: number, end: number) {
   const line = entry.lines[index]
   const runs = entry.format?.[index] ?? []

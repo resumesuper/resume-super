@@ -10,6 +10,8 @@ export default defineConfig({
     'workflows.spec.ts',
     'home-*.spec.ts',
     'dashboard*.spec.ts',
+    'editor-writing.spec.ts',
+    'workbench.spec.ts',
     'saved-content.spec.ts',
     'productivity.spec.ts',
     'review-tools.spec.ts',

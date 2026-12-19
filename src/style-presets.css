@@ -1,0 +1,90 @@
+.style-presets {
+  margin-bottom: 20px;
+}
+.style-presets button {
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: #43536e;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.style-presets .looks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.style-presets .looks button {
+  position: relative;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--look) 8%, white), white 82%);
+}
+.style-presets .looks span {
+  color: var(--look);
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+.style-presets .looks svg {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  right: 0;
+  top: 0;
+  border-radius: 50%;
+  background: var(--look);
+  color: white;
+  padding: 2px;
+  stroke-width: 3;
+  visibility: hidden;
+}
+.style-presets .looks button:hover,
+.style-presets .looks [aria-pressed='true'] {
+  border-color: var(--look);
+  color: var(--look);
+}
+.style-presets .looks [aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px var(--look);
+}
+.style-presets [aria-pressed='true'] svg {
+  visibility: visible;
+}
+.style-presets .spacing-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-radius: 9px;
+  padding: 3px;
+  background: #f3f6fb;
+}
+.style-presets .spacing-choices button {
+  min-height: 36px;
+  padding: 4px 1px;
+  border-radius: 7px;
+}
+.style-presets .spacing-choices button:hover {
+  color: var(--blue);
+}
+.style-presets .spacing-choices [aria-pressed='true'] {
+  color: var(--blue);
+  font-weight: 600;
+  background: white;
+  box-shadow: 0 1px 4px #1f427626;
+}
+@media (pointer: coarse) {
+  .style-presets .spacing-choices button {
+    min-height: 44px;
+  }
+}
+@media (forced-colors: active) {
+  .style-presets button[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}

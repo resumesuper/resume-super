@@ -72,7 +72,8 @@ const letterLabels = {
 const letterKeys = Object.keys(letterLabels) as (keyof Letter)[]
 export function contents(data: Resume, sample = false, cover = false, standalone = false) {
   if (cover)
-    return `<button class="btn wide" data-action="letter">${icon('back')}${standalone ? 'My documents' : 'Back to resume'}</button><h2>Cover letter</h2>
+    return `<div id="hint"><span>${icon('tip')}</span><p id="guide-text" role="status">Select a field to edit it. Empty fields disappear in Preview and your PDF.</p>${tool('dismiss', 'x', 'Dismiss tip')}</div>
+    <button class="btn wide" data-action="letter">${icon('back')}${standalone ? 'My documents' : 'Back to resume'}</button><h2>Cover letter</h2>
     <p class="fine">${standalone ? 'This letter has its own contact details and design.' : 'Personal details and design are shared with your resume. Download each document separately.'}</p>
     ${letterKeys.map((key) => choice('letter-field', 'line', letterLabels[key], 'data-target="letter.' + key + '"')).join('')}`
 
@@ -114,7 +115,7 @@ export const colors = {
   Brick: '#a23a32',
   Ochre: '#84600b',
 }
-export function design(data: Resume, cover = false) {
+export function design(data: Resume, cover = false, shared = false) {
   const select = (key: DesignOption, label: string, id: string) =>
     `<label class="typeface">${label}<select id="${id}" data-design="${key}">
       <option value="">${key === 'portrait' ? 'Circle' : 'Template default'}</option>
@@ -137,11 +138,13 @@ export function design(data: Resume, cover = false) {
     `<label class="slider">${label}<output>${data.design[key] === undefined ? 'Auto' : data.design[key] + unit}</output>
       <input type="range" aria-label="${label}" data-setting="${key}" min="${min}" max="${max}" step="${step}" data-unit="${unit}" value="${data.design[key] ?? fallback}"></label>`
   const current = templates.find((t) => t.id === templateId(data.design.template))!
-  return `<h2>Template</h2>
+  return `${shared ? '<p class="shared-note">Changes to contact details and design also update the resume.</p>' : ''}<h2>Template</h2>
   <button class="active-design" data-action="templates"><span class="paper-thumb" aria-hidden="true" data-layout="${current.id}"><img src="${guide(current.id, cover)}" alt=""></span><span><b>${current.name}</b><small>Change template</small></span>${icon('next')}</button>
   ${current.id !== data.design.template ? '<p class="fine">Saved template unavailable. Showing Classic until you choose another.</p>' : ''}
+  <div id="presets"></div>
   <h2>Page size</h2>
   <div class="size-switch">${['a4', 'letter'].map((key) => `<button data-action="paper" data-paper="${key}" aria-pressed="${data.design.paper === key}">${key === 'a4' ? 'A4' : 'US Letter'}</button>`).join('')}</div>
+  <label class="design-switch"><input type="checkbox" data-setting="pageNumbers" ${data.design.pageNumbers ? 'checked' : ''}>Page numbers</label>
   <h2>Accent color</h2><div class="swatches">${Object.entries(colors)
     .map(
       ([name, color]) =>
@@ -160,6 +163,7 @@ export function design(data: Resume, cover = false) {
   ${slider('leading', 'Line spacing', 1.2, 1.7, 0.05, '×', 1.5)}${slider('tracking', 'Letter spacing', -0.02, 0.05, 0.005, ' em', 0)}
   ${select('portrait', 'Photo shape', 'portrait-shape')}
   <button class="btn wide" data-action="photo">${icon('photo')}Profile photo</button>
+  ${data.photo ? `<label class="design-switch"><input type="checkbox" data-setting="hidePhoto" ${data.design.hidePhoto ? 'checked' : ''}>Hide photo</label><p class="fine">Hidden photos stay in your editable backup.</p>` : ''}
   <button class="btn text-btn wide" data-action="reset-style">${icon('reset')}Reset design</button>`
 }
 
@@ -194,7 +198,7 @@ function personal(data: Resume) {
   const contacts = { email: 'Email', phone: 'Phone', address: 'City, State', website: 'Website' }
   return `<section data-id="profile" class="unit personal">
     <div class="identity">
-      <button class="portrait ${!data.photo ? 'empty' : ''}" data-action="photo" aria-label="Profile photo">${photo}</button>
+      ${data.design.hidePhoto ? '' : `<button class="portrait ${!data.photo ? 'empty' : ''}" data-action="photo" aria-label="Profile photo">${photo}</button>`}
       <div>${detail('fullName', 'Your name')}${detail('role', 'Job title')}</div>
     </div>
     <div class="contacts">${(Object.keys(contacts) as (keyof typeof contacts)[])

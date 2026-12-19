@@ -1,5 +1,5 @@
 import { defineConfig, normalizePath } from 'vite'
-import { editorIconSheet } from './src/editor-icons'
+import { editorIconSheet } from './src/editor-icons.ts'
 
 export default defineConfig({
   // These two routes share one application shell, including the file dialogs

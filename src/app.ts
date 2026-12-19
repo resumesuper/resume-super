@@ -1,7 +1,7 @@
 import './editor.css'
 import { desktopFormat } from './format'
 import { t, savedLanguage, setLanguage } from './locale'
-import { edited, marks, put, renderMarks, spliceLines, splitLine } from './marks'
+import { edited, marks, put, renderMarks, placeLine, spliceLines, splitLine } from './marks'
 import { installGuidance } from './guidance'
 import {
   createResume,
@@ -46,6 +46,7 @@ import { getTemplate, library } from './library'
 import { markBlank, prepareTemplate, isColumns, defaultColumn, templates } from './templates'
 import { guidance, reviewHtml, previewText } from './review'
 import './workspace.css'
+import './workbench.css'
 import { initTouch, editOnPhone } from './touch'
 import { readCaret, restoreCaret, type Caret } from './selection'
 
@@ -53,11 +54,28 @@ type EditorPosition = { cover: boolean; field: string; caret?: Caret; top: numbe
 let history = new History<EditorPosition>()
 const dialog = $<HTMLDialogElement>('dialog')
 const panel = $('#controls')
+const companion = $('#companion')
+const wide = matchMedia('(min-width: 1240px)')
+let tab: 'content' | 'design' | 'utilities' = 'content'
+function dockTools() {
+  if (wide.matches && tab === 'utilities') tab = 'content'
+  if (wide.matches) $('main').append(companion)
+  else panel.after(companion)
+  selectTab()
+}
+function selectTab() {
+  panel.hidden = tab === 'utilities'
+  companion.hidden = !wide.matches && !panel.hidden
+  btn('utilities').hidden = wide.matches
+  for (const item of all('.tabs button'))
+    item.setAttribute('aria-pressed', String(tab === item.dataset.action))
+}
+wide.addEventListener('change', dockTools)
 const photoInput = $<HTMLInputElement>('#photo-file')
 const btn = (action: string) => $<HTMLButtonElement>('[data-action="' + action + '"]')
 let data: Resume
-let designing = false,
-  preview = false,
+dockTools()
+let preview = false,
   exporting = false,
   tip = true
 let toastTimer = 0
@@ -146,7 +164,7 @@ const files = library({
     btn('undo').disabled = btn('redo').disabled = true
     if (preview) setPreview(false)
     setPanel(false)
-    designing = false
+    tab = 'content'
     draw()
     workspace.scrollTo(0, 0)
     resize()
@@ -173,8 +191,15 @@ function toast(message: string) {
 function standalone() {
   return files.session.draft.kind === 'letter'
 }
+function hasPhoto() {
+  return !!data.photo && !data.design.hidePhoto
+}
 function renderPreviews(scope: HTMLElement) {
-  if (!data.photo && !hasDetails()) return
+  if (!hasPhoto() && !hasDetails()) {
+    const host = $('.paper-thumb:has(.paper-preview)', scope)
+    if (host) host.innerHTML = `<img src="${guide(host.dataset.layout!, cover)}" alt="">`
+    return
+  }
   const doc = data
   void import('./paper-preview').then(
     ({ renderPaper }) => {
@@ -187,20 +212,58 @@ function renderPreviews(scope: HTMLElement) {
     },
   )
 }
+let proofTimer = 0
 function updateProof() {
+  clearTimeout(proofTimer)
+  const sample = $('.font-proof', panel)
+  if (!sample) return
+  sample.translate = false
+  sample.textContent = data.profile.fullName.trim() || t('Your name')
+  sample.style.fontFamily = getComputedStyle($('.fullName', resume)).fontFamily
   renderPreviews(panel)
-  $('.font-proof').style.fontFamily = getComputedStyle($('.fullName', resume)).fontFamily
 }
-function sidebar() {
+function presets(restore?: string) {
+  const host = $('#presets')
+  if (!host) return
+  void import('./style-presets').then(
+    ({ setupPresets }) => {
+      if (!host.isConnected) return
+      setupPresets(host, data.design, (patch) => {
+        if (files.busy || exporting || preview || dialog.open || !host.isConnected) return
+        const key = patch.font ? 'data-style-preset' : 'data-spacing-preset'
+        const value = $('[' + key + ']:focus', host)?.getAttribute(key)
+        history.checkpoint(data, position())
+        Object.assign(data.design, patch)
+        changed()
+        applyStyle(data.design)
+        paginate()
+        sidebar(value ? `[${key}="${value}"]` : undefined)
+      })
+      if (restore && document.activeElement === document.body)
+        $(restore, host)?.focus({ preventScroll: true })
+    },
+    () => {
+      /* Manual settings remain available offline. */
+    },
+  )
+}
+function sidebar(restore?: string) {
   document.body.classList.toggle('tip-dismissed', !tip)
-  panel.innerHTML = designing
-    ? design(data, cover)
-    : contents(data, files.session.draft.sample, cover, standalone())
-  if (designing) updateProof()
+  panel.innerHTML =
+    tab === 'design'
+      ? design(data, cover, cover && !standalone())
+      : contents(data, files.session.draft.sample, cover, standalone())
+  if (tab === 'design') {
+    updateProof()
+    presets(restore)
+  }
+  $('[data-shortcut="tailor"] span', companion).textContent = standalone()
+    ? 'Duplicate letter'
+    : 'Tailor a copy'
+  for (const button of all('.resume-only', companion)) button.hidden = cover
+  selectTab()
   if (!tip) $('#hint')?.remove()
-  btn('content').setAttribute('aria-pressed', String(!designing))
-  btn('design').setAttribute('aria-pressed', String(designing))
-  if (!designing && lastField) {
+  if (tab === 'content' && lastField) {
     const field = $('[data-field="' + CSS.escape(lastField) + '"]', resume)
     if (field) indicateField(field)
   }
@@ -227,10 +290,17 @@ function update(action: () => void, target?: string, origin = position()) {
   const parent = focused.closest<HTMLElement>('[data-id]')
   const entryId = parent && context(focused).record?.id
   const index = parent && data.sections.findIndex((s) => s.id === parent.dataset.id)
+  const previous = fields.get(lastField)
   history.checkpoint(data, origin)
   action()
   changed()
   draw()
+  // Array positions can be reused when an entry is moved or removed.
+  const current = fields.get(lastField)
+  if (previous && (current?.owner !== previous.owner || current.value !== previous.value)) {
+    lastField = ''
+    lastCaret = undefined
+  }
   if (target) return focusField(target)
   if (!currentAction || focused.isConnected) return
   if (parent && index !== null && index >= 0) {
@@ -265,7 +335,7 @@ function setPanel(open: boolean) {
   $('.bar').inert = open || !!trial
   $('#notice').inert = open || !!trial
   btn('open-panel').setAttribute('aria-expanded', String(open))
-  if (open) btn(designing ? 'design' : 'content').focus()
+  if (open) btn(tab).focus()
 }
 function closePanel() {
   setPanel(false)
@@ -289,7 +359,7 @@ function position(el = document.activeElement as HTMLElement | null): EditorPosi
 function restorePosition(origin: EditorPosition) {
   const field = $('[data-field="' + CSS.escape(origin.field) + '"]', resume)
   if (workspace.inert) {
-    if (!$('#sidebar').contains(document.activeElement)) btn(designing ? 'design' : 'content').focus()
+    if (!$('#sidebar').contains(document.activeElement)) btn(tab).focus()
   } else if (field) {
     field.focus({ preventScroll: true })
     if (origin.caret) restoreCaret(field, origin.caret)
@@ -314,6 +384,8 @@ function travel(redo: boolean) {
   if (preview || exporting) return
   const next = history.step(data, position(), redo)
   if (!next) return
+  lastField = ''
+  lastCaret = undefined
   cover = next.position.cover
   files.setLetter(cover)
   data = next.data
@@ -362,7 +434,7 @@ function setPreview(on: boolean) {
   if (on) previewOrigin = position()
   preview = on
   document.body.classList.toggle('previewing', on)
-  $('#empty-preview').hidden = !on || !!data.photo || hasDetails()
+  $('#empty-preview').hidden = !on || hasPhoto() || hasDetails()
   setPanel(false)
   resume.classList.toggle('preview', on)
   lockFields(on)
@@ -501,7 +573,7 @@ async function tryDesign(template?: string, direction?: string) {
     : ''
   // A new draft has no printable fields. Keep the illustration completely
   // outside the document, print styles, saved data and undo history.
-  const empty = template && !data.photo && !hasDetails()
+  const empty = template && !hasPhoto() && !hasDetails()
   if (empty)
     $('#paper').style.setProperty('--layout-sheet', `url("${guide(getTemplate(template).id, cover)}")`)
   const info = empty
@@ -532,7 +604,7 @@ function endTrial(apply: boolean) {
     paginate()
   }
   if (!restorePosition(previewOrigin)) {
-    const fallback = btn('open-panel').offsetWidth ? 'open-panel' : designing ? 'templates' : 'review'
+    const fallback = btn('open-panel').offsetWidth ? 'open-panel' : tab === 'design' ? 'templates' : 'review'
     btn(fallback).focus({ preventScroll: true })
   }
 }
@@ -551,7 +623,12 @@ resume.addEventListener('focusin', (event) => {
 
 function indicateField(el: HTMLElement) {
   const section = el.closest<HTMLElement>('[data-id]')?.dataset.id
-  $('.jump[aria-current]', panel)?.removeAttribute('aria-current')
+  $('[aria-current=location]', panel)?.removeAttribute('aria-current')
+  if (cover)
+    $('[data-action=letter-field][data-target="' + CSS.escape(el.dataset.field!) + '"]', panel)?.setAttribute(
+      'aria-current',
+      'location',
+    )
   if (section)
     $('.nav-row[data-id="' + CSS.escape(section) + '"] .jump', panel)?.setAttribute(
       'aria-current',
@@ -608,6 +685,10 @@ resume.addEventListener('input', (event) => {
   if (!text && !(event as InputEvent).isComposing) el.replaceChildren()
   markBlank(el)
   if (el.classList.contains('section-name')) sidebar()
+  else if (tab === 'design') {
+    clearTimeout(proofTimer)
+    proofTimer = window.setTimeout(updateProof, 120)
+  }
   changed()
   queueLayout()
 })
@@ -700,6 +781,17 @@ resume.addEventListener('beforeinput', (event) => {
 panel.addEventListener('change', (e) => {
   const control = e.target
   const style = data.design
+  if (control instanceof HTMLInputElement && control.dataset.setting) {
+    const key = control.dataset.setting
+    if (key === 'pageNumbers' || key === 'hidePhoto') {
+      update(() => {
+        if (control.checked) style[key] = true
+        else delete style[key]
+      })
+      $('input[data-setting="' + key + '"]', panel)?.focus({ preventScroll: true })
+    }
+    return
+  }
   if (control instanceof HTMLInputElement && control.id === 'section-icons') {
     history.checkpoint(data, position())
     if (control.checked) style.icons = true
@@ -719,14 +811,18 @@ panel.addEventListener('change', (e) => {
   changed()
   applyStyle(data.design)
   updateProof()
+  $('#presets')?.dispatchEvent(new Event('presets-sync'))
   queueLayout()
 })
 panel.addEventListener('input', (e) => {
   const input = e.target as HTMLInputElement
   const setting = input.dataset.setting as 'margin' | 'gap' | 'size' | 'leading' | 'tracking'
-  if (!setting) return
+  if (!setting || input.type !== 'range') return
+  clearTimeout(proofTimer)
+  proofTimer = window.setTimeout(updateProof, 120)
   history.checkpoint(data, position(), setting)
   data.design[setting] = input.valueAsNumber
+  $('#presets')?.dispatchEvent(new Event('presets-sync'))
   $('output', input.parentElement!).textContent = input.value + input.dataset.unit
   applyStyle(data.design)
   changed()
@@ -792,9 +888,9 @@ function move<T>(list: T[], from: number, to: number) {
 }
 
 document.addEventListener('click', (e) => {
-  const el = (e.target as HTMLElement).closest<HTMLElement>('[data-action]')
+  const el = (e.target as HTMLElement).closest<HTMLElement>('[data-action],[data-shortcut]')
   if (!el || exporting || !loaded || files.busy) return
-  const action = el.dataset.action!
+  const action = el.dataset.action ?? el.dataset.shortcut!
   if (dialog.open) dialog.close()
   if (el.closest('[data-id]')) active = context(el)
   const { id, section: s, index, record, at, line } = active || {}
@@ -841,7 +937,7 @@ document.addEventListener('click', (e) => {
       files.setLetter(cover)
       lastField = ''
       lastCaret = undefined
-      designing = false
+      tab = 'content'
       draw()
       workspace.scrollTo(0, 0)
       if (btn('open-panel').offsetWidth) btn(cover ? 'return-resume' : 'open-panel').focus()
@@ -851,6 +947,28 @@ document.addEventListener('click', (e) => {
     case 'letter-field':
       focusField(el.dataset.target!)
       break
+    case 'continue-writing': {
+      const editable = all('.field:not(.section-name)', resume).filter(
+        (field) => field.getClientRects().length,
+      )
+      const target =
+        editable.find((field) => field.dataset.field === lastField) ??
+        editable.find(
+          (field) => !field.textContent?.trim() && (!cover || field.dataset.field?.startsWith('letter.')),
+        ) ??
+        editable[0]
+      if (target) focusField(target.dataset.field!, false)
+      break
+    }
+    case 'fonts':
+    case 'layout': {
+      tab = 'design'
+      sidebar()
+      const target = $(action === 'fonts' ? '#font-family' : '[data-action=paper][aria-pressed=true]', panel)
+      target.focus({ preventScroll: true })
+      target.scrollIntoView({ block: 'center' })
+      break
+    }
     case 'templates':
       chooseTemplate()
       break
@@ -888,7 +1006,7 @@ document.addEventListener('click', (e) => {
       })
       break
     case 'inspect-design': {
-      designing = true
+      tab = 'design'
       sidebar()
       if (btn('open-panel').offsetWidth) setPanel(true)
       const key = el.dataset.target!
@@ -915,7 +1033,7 @@ document.addEventListener('click', (e) => {
     case 'job-match':
       loadTool('Compare a job description', async () => {
         const { showJobMatch } = await import('./job-match')
-        return () => showJobMatch(data, showReview)
+        return () => showJobMatch(data, showReview, el.dataset.shortcut ? el : undefined)
       })
       break
     case 'review-preview':
@@ -929,10 +1047,25 @@ document.addEventListener('click', (e) => {
     case 'plain-text':
       modal('Text order', previewText())
       break
+    case 'formats':
+      loadTool('Download options', async () => {
+        const { formats } = await import('./file-options')
+        return () => modal('Download options', formats(exportName(), !standalone() && !!data.letter))
+      })
+      break
+    case 'export-file': {
+      const format = el.dataset.format
+      if (format === 'download' || format === 'word' || format === 'txt') {
+        const name = $<HTMLInputElement>('#export-name', dialog).value.trim()
+        requestExport(format, name.replace(/\.(pdf|docx|txt)$/i, '').trim() || exportName())
+      }
+      break
+    }
+    case 'confirm-txt':
     case 'confirm-word':
     case 'confirm-download':
     case 'confirm-print':
-      finishExport(action === 'confirm-word' ? 'word' : action === 'confirm-print' ? 'print' : 'download')
+      finishExport(action.slice('confirm-'.length) as ExportMode, el.dataset.filename)
       break
     case 'retry-download': {
       const photo = $<HTMLImageElement>('.portrait img')
@@ -954,9 +1087,11 @@ document.addEventListener('click', (e) => {
       closePanel()
       break
     case 'content':
+    case 'utilities':
     case 'design':
-      designing = action === 'design'
+      tab = action
       sidebar()
+      panel.scrollTop = 0
       break
     case 'dismiss':
       tip = false
@@ -1003,7 +1138,13 @@ document.addEventListener('click', (e) => {
       update(() => (s.hidden = !s.hidden))
       toast((s.label || kinds[s.kind]) + (s.hidden ? ' hidden.' : ' shown.'))
       break
-    case 'section-menu':
+    case 'section-menu': {
+      const siblings = data.sections.filter(
+        (item) =>
+          !isColumns(data.design.template) ||
+          (item.column ?? defaultColumn(item.kind)) === (s.column ?? defaultColumn(s.kind)),
+      )
+      const rank = siblings.indexOf(s)
       modal(
         s.label || kinds[s.kind],
         (isColumns(data.design.template)
@@ -1014,8 +1155,17 @@ document.addEventListener('click', (e) => {
             )
           : '') +
           (!s.hidden && !isText(s.kind) ? choice('add-entry', 'plus', 'Add entry') : '') +
-          (index > 0 ? choice('up', 'up', 'Move up') : '') +
-          (index < data.sections.length - 1 ? choice('down', 'down', 'Move down') : '') +
+          (rank > 0
+            ? choice('up', 'up', 'Move up', 'data-to="' + data.sections.indexOf(siblings[rank - 1]) + '"')
+            : '') +
+          (rank < siblings.length - 1
+            ? choice(
+                'down',
+                'down',
+                'Move down',
+                'data-to="' + data.sections.indexOf(siblings[rank + 1]) + '"',
+              )
+            : '') +
           (s.hidden
             ? ''
             : s.entries
@@ -1034,12 +1184,13 @@ document.addEventListener('click', (e) => {
           choice('delete-section', 'delete', 'Remove section'),
       )
       break
+    }
     case 'switch-column':
       update(() => (s.column = (s.column ?? defaultColumn(s.kind)) === 'side' ? 'main' : 'side'))
       break
     case 'up':
     case 'down':
-      update(() => move(data.sections, index, index + (action === 'up' ? -1 : 1)))
+      update(() => move(data.sections, index, Number(el.dataset.to)))
       toast((s.label || kinds[s.kind]) + ' moved ' + action + '.')
       break
     case 'delete-section':
@@ -1095,9 +1246,23 @@ document.addEventListener('click', (e) => {
     case 'line-menu':
       modal(
         'Bullet',
-        choice('insert-line', 'plus', 'Add bullet below') + choice('delete-line', 'delete', 'Remove bullet'),
+        choice('insert-line', 'plus', 'Add bullet below') +
+          choice('duplicate-line', 'copy', 'Duplicate bullet') +
+          (line ? choice('line-up', 'up', 'Move up') : '') +
+          (line < record.lines.length - 1 ? choice('line-down', 'down', 'Move down') : '') +
+          choice('delete-line', 'delete', 'Remove bullet'),
       )
       break
+    case 'line-up':
+    case 'line-down':
+    case 'duplicate-line': {
+      const copy = action === 'duplicate-line'
+      if (copy && record.lines.length >= LIMITS.lines)
+        return toast('This entry has reached its bullet limit.')
+      const dest = action === 'line-up' ? line - 1 : line + 1
+      update(() => placeLine(record, line, dest, copy), id + '-' + at + '-' + dest)
+      break
+    }
     case 'add-line':
     case 'insert-line': {
       if (record.lines.length >= LIMITS.lines) return toast('This entry has reached its bullet limit.')
@@ -1107,6 +1272,8 @@ document.addEventListener('click', (e) => {
     }
     case 'delete-line':
       update(() => spliceLines(record, line, 1))
+      lastField = ''
+      lastCaret = undefined
       break
     case 'color':
       update(() => (data.design.color = el.dataset.color!))
@@ -1118,6 +1285,7 @@ document.addEventListener('click', (e) => {
             ...createResume(false).design,
             template: data.design.template,
             paper: data.design.paper,
+            ...(data.design.hidePhoto ? { hidePhoto: true } : {}),
           }),
       )
       break
@@ -1133,7 +1301,10 @@ document.addEventListener('click', (e) => {
       photoInput.click()
       break
     case 'delete-photo':
-      update(() => (data.photo = ''))
+      update(() => {
+        data.photo = ''
+        delete data.design.hidePhoto
+      })
       break
     case 'help':
       modal(
@@ -1213,7 +1384,10 @@ photoInput.addEventListener('change', async () => {
     pen.drawImage(img, (img.width - size) / 2, (img.height - size) / 2, size, size, 0, 0, 384, 384)
     img.close()
     if (current !== data || exporting || files.busy) return toast('Please choose the photo again.')
-    update(() => (data.photo = canvas.toDataURL('image/jpeg', 0.9)))
+    update(() => {
+      data.photo = canvas.toDataURL('image/jpeg', 0.9)
+      delete data.design.hidePhoto
+    })
   } catch {
     toast('Could not load this photo. Try another JPG, PNG or WebP.')
   }
@@ -1253,7 +1427,13 @@ panel.addEventListener('pointerdown', (e) => {
     if (dragging) {
       handle.onclick = (click) => click.stopPropagation()
       setTimeout(() => (handle.onclick = null), 0)
-      if (to !== from && end.type === 'pointerup') update(() => move(data.sections, from, to))
+      if (to !== from && end.type === 'pointerup')
+        update(() => {
+          const dest = data.sections[to]
+          if (isColumns(data.design.template))
+            data.sections[from].column = dest.column ?? defaultColumn(dest.kind)
+          move(data.sections, from, to)
+        })
     }
     dragging = false
   }
@@ -1272,7 +1452,11 @@ window.addEventListener('afterprint', () => {
 function hasDetails() {
   return all('.field:not(.section-name)', resume).some((field) => field.textContent?.trim())
 }
-function requestExport(mode: 'print' | 'download' | 'word') {
+type ExportMode = 'print' | 'download' | 'word' | 'txt'
+function exportName() {
+  return data.name + (cover && !standalone() ? ' – ' + t('Cover letter') : '')
+}
+function requestExport(mode: ExportMode, name = exportName()) {
   if (cover && !data.letter?.body.trim()) return toast('Write the letter body before exporting.')
   if (!hasDetails()) {
     toast('Add your details before exporting.')
@@ -1281,7 +1465,10 @@ function requestExport(mode: 'print' | 'download' | 'word') {
   const doc = files.session.draft
   if (doc.sample || doc.needsReview) {
     const original = createResume(true)
-    if ((cover || doc.needsReview || isEditedExample(data, original)) && includesExample(data, original)) {
+    if (
+      (cover || doc.needsReview || isEditedExample(data, original)) &&
+      includesExample(data.design.hidePhoto ? { ...data, photo: '' } : data, original)
+    ) {
       modal(
         'Check for sample details',
         '<p>This resume still contains example details. Check the photo, contact information and work history before sharing. You can also start a separate blank resume and keep these edits.</p>' +
@@ -1289,16 +1476,39 @@ function requestExport(mode: 'print' | 'download' | 'word') {
           choice('new', 'fresh', 'Start a clean resume') +
           choice('confirm-' + mode, 'check', mode === 'print' ? 'Continue to print' : 'Continue to download'),
       )
+      $('[data-action="confirm-' + mode + '"]', dialog).dataset.filename = name
       return
     }
   }
-  finishExport(mode)
+  finishExport(mode, name)
 }
-function finishExport(mode: 'print' | 'download' | 'word') {
+function finishExport(mode: ExportMode, name = exportName()) {
+  if (mode === 'txt') {
+    // Read complete visible fields in DOM order so a page break inside a
+    // paragraph never inserts a line break or breaks a word in the text file.
+    resume.classList.add('preview')
+    const text = all('.unit', resume)
+      .map((unit) =>
+        all('.field', unit)
+          .filter((field) => field.getClientRects().length)
+          .map((field) => field.textContent?.trim())
+          .filter(Boolean)
+          .join('   '),
+      )
+      .filter(Boolean)
+      .join('\n')
+    resume.classList.toggle('preview', preview)
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob([text + '\n'], { type: 'text/plain;charset=utf-8' }))
+    a.download = name.replace(/[/\\:*?"<>|]/g, '-') + '.txt'
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000)
+    return
+  }
   if (mode === 'print') {
     setPanel(false)
     window.print()
-  } else void download(mode === 'word')
+  } else void download(mode === 'word', name)
 }
 function exportMessage(error: unknown) {
   switch (error instanceof Error && error.message) {
@@ -1314,12 +1524,17 @@ function exportMessage(error: unknown) {
       return 'The exporter could not load everything it needs. Your draft is still here. Retry or use your browser’s print preview.'
   }
 }
-async function download(word = false) {
+async function download(word = false, name = exportName()) {
   exporting = true
   const button = btn('download')
-  const restoreFocus = document.activeElement === button
+  const restoreFocus =
+    document.activeElement === btn('formats')
+      ? btn('formats')
+      : document.activeElement === button
+        ? button
+        : undefined
   let recovery = ''
-  button.disabled = true
+  button.disabled = btn('formats').disabled = true
   button.setAttribute('aria-busy', 'true')
   button.innerHTML = icon('spinner') + '<span>Exporting…</span>'
   resume.classList.add('preview')
@@ -1335,7 +1550,6 @@ async function download(word = false) {
         }),
     ])
     paginate()
-    const name = data.name + (cover && !standalone() ? ' – ' + t('Cover letter') : '')
     if ('exportWord' in module) await module.exportWord(name, data.design)
     else await module.exportPdf(name)
     toast(word ? 'Your editable Word file is ready.' : 'Your PDF is ready.')
@@ -1362,10 +1576,10 @@ async function download(word = false) {
     $('main').inert = false
     paginate()
     exporting = false
-    button.disabled = false
+    button.disabled = btn('formats').disabled = false
     button.removeAttribute('aria-busy')
     button.innerHTML = icon('download') + '<span>Download PDF</span>'
-    if (restoreFocus || recovery) button.focus({ preventScroll: true })
+    if (restoreFocus || recovery) (restoreFocus ?? button).focus({ preventScroll: true })
     if (recovery) modal(word ? 'Word export' : 'Use browser PDF export', recovery)
   }
 }
