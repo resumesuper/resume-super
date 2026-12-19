@@ -249,15 +249,3 @@
     width: 14px;
   }
 }
-
-/* A tablet has room for the full page, but no hover affordance. */
-@media (min-width: 761px) and (hover: none) {
-  :is(.heading, .entry-head) > .inline-tools {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .inline-tools .icon-btn {
-    width: 29px;
-    height: 29px;
-  }
-}

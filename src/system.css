@@ -1,0 +1,233 @@
+/* App controls opt in. Never reset the measured resume or its print styles. */
+@layer reset, controls;
+
+:root {
+  --ui-ink: #152e47;
+  --ui-text: #30485f;
+  --ui-muted: #526981;
+  --ui-line: #d7e2ee;
+  --ui-surface: #fff;
+  --ui-canvas: #f2f7fb;
+  --ui-blue: #2055c6;
+  --ui-blue-hover: #1745a7;
+  --ui-tint: #e9f1ff;
+  --ui-teal: #006f65;
+  --ui-mint: #dff6f1;
+  --ui-danger: #b02c39;
+  --ui-focus: #2457c6;
+  --ui-shadow: 0 3px 14px #12375808, 0 1px 3px #12375809;
+  --ui-pop-shadow: 0 16px 44px -12px #14345338, 0 3px 9px #203f660d;
+  --ui-radius: 12px;
+  --ui-card: 20px;
+  --ui-fast: 160ms;
+  --ui-ease: cubic-bezier(0.2, 0.68, 0.3, 1);
+  --ui-font: Inter, system-ui, sans-serif;
+  --ui-display: 'DM Sans', var(--ui-font);
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+  --s12: 48px;
+  --s16: 64px;
+  --ui-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23334f74' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
+}
+
+@layer controls {
+  .ui-button,
+  .btn,
+  .ui-icon,
+  .ui-tabs button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s2);
+    min-height: 44px;
+    padding: 0 var(--s4);
+    background: var(--ui-surface);
+    color: var(--ui-ink);
+    border: 1px solid var(--ui-line);
+    border-radius: var(--ui-radius);
+    text-decoration: none;
+    font: 600 14px/1.35 var(--ui-font);
+    letter-spacing: -0.012em;
+    cursor: pointer;
+    transition:
+      background-color var(--ui-fast) var(--ui-ease),
+      color var(--ui-fast),
+      border-color var(--ui-fast),
+      box-shadow var(--ui-fast);
+  }
+  .ui-button,
+  .btn {
+    box-shadow: var(--ui-shadow);
+  }
+  .ui-button:hover,
+  .btn:hover,
+  .ui-icon:hover {
+    background: var(--ui-tint);
+    color: var(--ui-blue);
+  }
+  .ui-icon,
+  .ui-button.ui-quiet,
+  .ui-tabs button {
+    background: transparent;
+    border-color: transparent;
+    color: var(--ui-muted);
+    box-shadow: none;
+  }
+  .ui-icon {
+    width: 44px;
+    padding: 0;
+    flex: none;
+  }
+  .ui-button.ui-quiet:hover,
+  .ui-icon:hover,
+  .ui-tabs button:hover {
+    background: #eaf0f5;
+    color: var(--ui-ink);
+  }
+  .ui-tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--s1);
+  }
+  .ui-tabs button {
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 560;
+  }
+  .ui-tabs button[aria-pressed='true'],
+  .ui-button.ui-primary,
+  .btn.primary {
+    color: white;
+    border-color: var(--ui-blue);
+    background: var(--ui-blue);
+  }
+  .ui-button.ui-primary:hover,
+  .btn.primary:hover {
+    background: var(--ui-blue-hover);
+    border-color: var(--ui-blue-hover);
+  }
+  :is(.ui-button, .ui-tabs button, .ui-icon, .btn):disabled {
+    color: var(--ui-muted);
+    background: var(--ui-canvas);
+    border-color: var(--ui-line);
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  .ui-input {
+    background: white;
+    color: var(--ui-ink);
+    min-width: 0;
+    min-height: 44px;
+    font: 400 16px/1.45 var(--ui-font);
+    padding: 10px var(--s3);
+    border: 1px solid #b6c8db;
+    border-radius: var(--ui-radius);
+  }
+  .ui-input::placeholder {
+    color: var(--ui-muted);
+  }
+  :is(input, textarea, select)[aria-invalid='true'] {
+    border-color: var(--ui-danger);
+  }
+  :is(.ui-button, .ui-icon, .ui-tabs button, .btn, .ui-input):focus-visible {
+    outline: 3px solid var(--ui-focus);
+    outline-offset: 2px;
+  }
+}
+
+:where(#dashboard, #controls, dialog) select:not([multiple]):not([size]) {
+  appearance: none;
+}
+
+/* The picker stays a native single-choice control, including typeahead,
+   arrow keys and opt-in platform pickers on touch devices. */
+@media screen and (pointer: fine) {
+  @supports (appearance: base-select) and selector(::picker(select)) {
+    select:not([multiple]):not([size]),
+    select::picker(select) {
+      appearance: base-select;
+    }
+    select::picker-icon {
+      display: none;
+    }
+    #desk-sort::picker(select),
+    #desk-tag::picker(select) {
+      position-area: bottom span-left;
+    }
+
+    select::picker(select) {
+      box-sizing: border-box;
+      margin-block: var(--s2);
+      max-height: min(50dvh, 360px);
+      min-width: min(90vw, 220px);
+      width: max(anchor-size(width), min(220px, 90vw));
+      max-width: min(92vw, 390px);
+      overflow: auto;
+      overscroll-behavior: contain;
+      padding: 6px;
+      font: 500 14px/1.45 var(--ui-font);
+      text-align: left;
+      background: var(--ui-surface);
+      color: var(--ui-text);
+      border: 1px solid var(--ui-line);
+      border-radius: 16px;
+      box-shadow: var(--ui-pop-shadow);
+      position-area: bottom span-right;
+      position-try-fallbacks:
+        flip-inline,
+        flip-block,
+        flip-block flip-inline;
+    }
+    select option {
+      display: flex;
+      align-items: center;
+      gap: var(--s3);
+      padding: 10px var(--s3);
+      min-height: 44px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      border-radius: 10px;
+    }
+    select option::checkmark {
+      order: 1;
+      margin-inline-start: auto;
+      font-size: 16px;
+    }
+    select option:hover {
+      background: var(--ui-canvas);
+      color: var(--ui-ink);
+    }
+    select option:checked {
+      background: var(--ui-tint);
+      color: #164fb6;
+      font-weight: 620;
+    }
+    select option:focus-visible {
+      outline: 2px solid var(--ui-focus);
+      outline-offset: -2px;
+    }
+    select option:disabled {
+      color: var(--ui-muted);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ui-fast: 0s;
+  }
+}
+@media (forced-colors: active) {
+  .ui-tabs button[aria-pressed='true'],
+  select option:checked {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}

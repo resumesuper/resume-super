@@ -472,10 +472,6 @@
   .entry-head + .bullet {
     --lead: 5px;
   }
-  .main-column .inline-tools:not(.heading .inline-tools) {
-    left: auto;
-    right: -30px;
-  }
 }
 #resume[data-template='duo'] {
   .column-accent {

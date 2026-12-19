@@ -61,6 +61,33 @@ export function choice(action: string, graphic: Icon, label: string, attrs = '')
   return `<button class="choice" type="button" data-action="${action}" ${attrs}>${icon(graphic)}${escape(label)}${icon('next')}</button>`
 }
 
+function sectionRows(items: Section[]) {
+  return items
+    .map((s) => {
+      const title = s.label || kinds[s.kind]
+      return `<div class="nav-row ${s.hidden ? 'muted' : ''}" data-id="${escape(s.id)}">
+      ${tool('section-menu', 'grip', 'Move or manage ' + title, 'data-handle')}
+      <button class="jump" data-action="jump">${icon(s.kind)}<span translate="no">${escape(title)}</span></button>
+      ${tool('visibility', s.hidden ? 'hidden' : 'eye', (s.hidden ? 'Show ' : 'Hide ') + title)}
+    </div>`
+    })
+    .join('')
+}
+
+function sectionList(data: Resume) {
+  if (!isColumns(data.design.template)) return sectionRows(data.sections)
+  return ['main', 'side']
+    .map((column) => {
+      const items = data.sections.filter((s) => (s.column ?? defaultColumn(s.kind)) === column)
+      if (!items.length) return ''
+      return `<div class="column-group" role="group" aria-labelledby="${column}-title">
+      <h3 id="${column}-title">${column === 'main' ? 'Main column' : 'Side column'}</h3>
+      ${sectionRows(items)}
+    </div>`
+    })
+    .join('')
+}
+
 const letterLabels = {
   date: 'Date',
   recipient: 'Recipient and company',
@@ -85,19 +112,10 @@ export function contents(data: Resume, sample = false, cover = false, standalone
         <button class="jump" data-action="jump">${icon('profile')}<span>Personal Details</span></button>
         <span class="fixed" title="Personal details stay at the top">${icon('lock')}</span>
       </div>
-      ${data.sections
-        .map((s) => {
-          const title = s.label || kinds[s.kind]
-          return `<div class="nav-row ${s.hidden ? 'muted' : ''}" data-id="${escape(s.id)}">
-          ${tool('section-menu', 'grip', 'Move or manage ' + title, 'data-handle')}
-          <button class="jump" data-action="jump">${icon(s.kind)}<span translate="no">${escape(title)}</span>${isColumns(data.design.template) ? '<small>' + ((s.column ?? defaultColumn(s.kind)) === 'side' ? 'Side' : 'Main') + '</small>' : ''}</button>
-          ${tool('visibility', s.hidden ? 'hidden' : 'eye', (s.hidden ? 'Show ' : 'Hide ') + title)}
-        </div>`
-        })
-        .join('')}
+      ${sectionList(data)}
     </div>
-    <button class="add-section" data-action="add-section">${icon('plus')}Add section</button>
-    <button class="add-letter" data-action="letter">${icon('email')}Cover letter${icon('next')}</button>
+    <button class="add-section ui-button" data-action="add-section">${icon('plus')}Add section</button>
+    <button class="add-letter ui-button ui-quiet" data-action="letter">${icon('email')}Cover letter${icon('next')}</button>
     ${sample ? hint : ''}`
 }
 

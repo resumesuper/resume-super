@@ -1,0 +1,115 @@
+/* Paper coordinates are scaled together by the zoom control. Preview, PDF
+   and print use the whole column without reserving any of this space. */
+@media screen {
+  #resume:not(.preview) {
+    --paper-button: clamp(24px, var(--size) + 11px, 28px);
+    --paper-gap: clamp(7px, var(--margin) - 28px, var(--s3));
+
+    /* A halo creates space for the caret without moving the text. */
+    .paragraph .field:focus {
+      box-shadow:
+        0 0 0 3px #f5f8ff,
+        0 0 0 4.5px var(--ui-focus);
+    }
+
+    .inline-tools {
+      position: absolute;
+      z-index: 1;
+      display: flex;
+      top: min(50%, var(--s4));
+      transform: translateY(-50%);
+    }
+    .inline-tools .icon-btn {
+      width: var(--paper-button);
+      height: var(--paper-button);
+      color: var(--ui-text);
+      border-radius: 6px;
+      background: var(--ui-surface);
+    }
+    .inline-tools svg {
+      width: var(--s4);
+      height: var(--s4);
+    }
+
+    /* Reserve space once on the heading, including any icon or title band.
+       Long names then wrap before the buttons, even in the narrow lane. */
+    .heading {
+      --reserve: calc(var(--paper-button) + var(--s4));
+      padding-inline-end: var(--reserve);
+    }
+    .heading:has(.inline-tools button + button) {
+      --reserve: calc(2 * var(--paper-button) + var(--s4));
+    }
+    .heading-label {
+      max-width: 100%;
+    }
+    &[data-template='folio']:not([data-heading='underline']) .heading {
+      padding-inline-start: var(--reserve);
+    }
+    .heading .inline-tools {
+      right: 0;
+      top: min(50%, 100% - var(--paper-button) / 2, var(--s4));
+      padding: 2px;
+      gap: 2px;
+      background: var(--ui-surface);
+      border-radius: 10px;
+      box-shadow:
+        0 0 0 1px var(--ui-line),
+        0 2px 4px #1429540c;
+    }
+    .inline-tools [data-action='add-entry'] {
+      background: var(--ui-tint);
+      color: var(--ui-blue);
+    }
+
+    /* The transparent padding bridges the hover gap. Anchor actions in
+       the outside margin, away from the dividing line and the other lane. */
+    .record .inline-tools {
+      left: 100%;
+      padding-left: var(--paper-gap);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .main-column .record .inline-tools {
+      left: auto;
+      right: 100%;
+      padding: 0 var(--paper-gap) 0 0;
+    }
+    .record .inline-tools .icon-btn {
+      width: clamp(24px, var(--margin) - 16px, 30px);
+      height: clamp(24px, var(--margin) - 16px, 30px);
+      color: var(--ui-blue);
+      background: var(--ui-tint);
+      border: 1px solid var(--ui-line);
+      border-radius: var(--s2);
+    }
+    /* A stationary pointer must not give two adjacent bullets overlapping
+       controls while the keyboard moves through their action buttons. */
+    .record:not(:has(.inline-tools :focus-visible)) .unit:hover > .inline-tools,
+    .record:not(:has(.unit:hover)) .unit:focus-within > .inline-tools,
+    .record .inline-tools:focus-within {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .inline-tools:focus-within {
+      z-index: 2;
+    }
+    .inline-tools .icon-btn:is(:hover, :focus-visible) {
+      color: var(--ui-surface);
+      border-color: var(--ui-blue);
+      background: var(--ui-blue);
+    }
+    .inline-tools .icon-btn:focus-visible {
+      outline: 2px solid var(--ui-surface);
+      outline-offset: -3px;
+    }
+
+    /* A touch editor also offers unscaled menus for the active field. */
+    @media (hover: none), (max-width: 760px) {
+      .entry-head .inline-tools {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+  }
+}

@@ -1,10 +1,6 @@
 .identity > .portrait {
   order: 1;
 }
-.nav-row:has(.jump[aria-current='location']) {
-  background: #eef4ff;
-  box-shadow: inset 3px 0 #4165df;
-}
 .jump[aria-current='location'],
 .jump[aria-current='location'] svg {
   color: #1f47bd;
@@ -20,9 +16,9 @@
 .add-letter {
   color: #34476a;
   padding: 0 10px;
-  margin: 12px 0;
+  margin: var(--s2) 0;
   width: 100%;
-  min-height: 40px;
+  min-height: 44px;
   font-size: 13px;
   font-weight: 500;
   gap: 10px;
@@ -67,12 +63,6 @@
     font-size: inherit;
   }
 }
-.jump small {
-  color: #576787;
-  font-weight: 400;
-  font-size: 11px;
-  margin-left: auto;
-}
 .typeface {
   display: block;
   margin-bottom: 22px;
@@ -80,14 +70,9 @@
   font-weight: 500;
 }
 .typeface select {
-  font: inherit;
+  margin-top: var(--s2);
   width: 100%;
-  color: var(--ink);
-  background: white;
-  padding: 9px;
-  border: 1px solid #abb8cf;
-  border-radius: 8px;
-  margin-top: 8px;
+  font: inherit;
 }
 #resume.letter .paragraph {
   --lead: calc(var(--gap) * 0.72);

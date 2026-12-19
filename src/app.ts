@@ -47,6 +47,7 @@ import { markBlank, prepareTemplate, isColumns, defaultColumn, templates } from 
 import { guidance, reviewHtml, previewText } from './review'
 import './workspace.css'
 import './workbench.css'
+import './page-controls.css'
 import { initTouch, editOnPhone } from './touch'
 import { readCaret, restoreCaret, type Caret } from './selection'
 
@@ -75,6 +76,7 @@ const photoInput = $<HTMLInputElement>('#photo-file')
 const btn = (action: string) => $<HTMLButtonElement>('[data-action="' + action + '"]')
 let data: Resume
 dockTools()
+let cancelDrag: (() => void) | undefined
 let preview = false,
   exporting = false,
   tip = true
@@ -135,7 +137,7 @@ const files = library({
     insertPlainText(field, field.matches('.body') ? text : text.replace(/[\r\n]/g, ' '), true)
     field.scrollIntoView({ block: 'nearest' })
   },
-  canLeave: () => !exporting && !trial && !dragging && !$('#touch-editor'),
+  canLeave: () => !exporting && !trial && !cancelDrag && !$('#touch-editor'),
   leave() {
     setPanel(false)
     if (preview) setPreview(false)
@@ -248,6 +250,7 @@ function presets(restore?: string) {
   )
 }
 function sidebar(restore?: string) {
+  cancelDrag?.()
   document.body.classList.toggle('tip-dismissed', !tip)
   panel.innerHTML =
     tab === 'design'
@@ -318,7 +321,8 @@ function update(action: () => void, target?: string, origin = position()) {
       if (entry) match = $('[data-action="entry-menu"],[data-action="hide-entry"]', entry)
       match ??= $('.part[data-id="' + id + '"] [data-action="section-menu"]')
     }
-    ;(match ?? $('.nav-row[data-id="' + id + '"] .jump'))?.focus({ preventScroll: true })
+    const next = match ?? $('.nav-row[data-id="' + id + '"] .jump')
+    next?.focus({ preventScroll: !panel.contains(next) })
   } else {
     const key = ['color', 'paper'].find((k) => focused.dataset[k])
     const selector =
@@ -861,6 +865,8 @@ document.addEventListener('keydown', (e) => {
     return
   }
   if (e.key === 'Escape') {
+    if (CSS.supports('selector(select:open)') && document.querySelector('select:open')) return
+    if (cancelDrag) return cancelDrag()
     if (workspace.inert) closePanel()
     else if (preview) {
       setPreview(false)
@@ -1394,10 +1400,11 @@ photoInput.addEventListener('change', async () => {
   }
 })
 
-let dragging = false
 panel.addEventListener('pointerdown', (e) => {
   const handle = (e.target as HTMLElement).closest<HTMLElement>('[data-handle]')
-  if (!handle || e.button !== 0) return
+  if (!handle || e.button !== 0 || !e.isPrimary || cancelDrag || files.busy || exporting || trial) return
+  handle.onclick = null
+  let dragging = false
   const row = handle.closest<HTMLElement>('.nav-row')!
   const rows = all('.nav-row:not([data-id="profile"])', panel)
   const from = rows.indexOf(row)
@@ -1407,6 +1414,7 @@ panel.addEventListener('pointerdown', (e) => {
   handle.setPointerCapture(e.pointerId)
   const clear = () => rows.forEach((r) => r.classList.remove('before', 'after'))
   handle.onpointermove = (moveEvent) => {
+    if (moveEvent.pointerId !== e.pointerId) return
     const delta = moveEvent.clientY - y
     if (!dragging && Math.abs(delta) < 5) return
     dragging = true
@@ -1420,24 +1428,38 @@ panel.addEventListener('pointerdown', (e) => {
     )
     if (to !== from) rows[to].classList.add(to > from ? 'after' : 'before')
   }
-  handle.onpointerup = handle.onpointercancel = (end) => {
+  // A redraw (including Undo) can remove the captured element before pointerup.
+  const finish = (end?: PointerEvent) => {
+    if (end && end.pointerId !== e.pointerId) return
+    cancelDrag = undefined
+    handle.onpointerup = handle.onpointercancel = handle.onlostpointercapture = null
+    if (!end && handle.hasPointerCapture(e.pointerId)) handle.releasePointerCapture(e.pointerId)
     clear()
     row.classList.remove('drag')
     row.style.transform = ''
     handle.onpointermove = null
     if (dragging) {
-      handle.onclick = (click) => click.stopPropagation()
-      setTimeout(() => (handle.onclick = null), 0)
-      if (to !== from && end.type === 'pointerup')
+      // Escape can precede pointerup by an arbitrary time. Ignore the
+      // resulting pointer click but keep keyboard activation available.
+      handle.onclick = (click) => {
+        if (click.detail) click.stopPropagation()
+        handle.onclick = null
+      }
+      if (to !== from && end?.type === 'pointerup')
         update(() => {
-          const dest = data.sections[to]
+          // Rows follow the displayed columns. The draft keeps its original
+          // interleaved order so switching back to one column is reversible.
+          const source = context(row)
+          const dest = context(rows[to])
           if (isColumns(data.design.template))
-            data.sections[from].column = dest.column ?? defaultColumn(dest.kind)
-          move(data.sections, from, to)
+            source.section.column = dest.section.column ?? defaultColumn(dest.section.kind)
+          const insert = dest.index + Number(to > from) - Number(source.index < dest.index)
+          move(data.sections, source.index, insert)
         })
     }
-    dragging = false
   }
+  cancelDrag = () => finish()
+  handle.onpointerup = handle.onpointercancel = handle.onlostpointercapture = finish
 })
 
 window.addEventListener('beforeprint', () => {

@@ -5,18 +5,6 @@
   box-shadow: 0 1px 4px #182e5208;
   position: relative;
 }
-.bar .btn {
-  font-weight: 600;
-  border-radius: 10px;
-}
-.bar .btn.primary {
-  background: #284ede;
-  border-color: #264bd4;
-  box-shadow: 0 2px 4px #173aa51c;
-}
-.bar .btn.primary:hover {
-  background: #203ebe;
-}
 .draft-state,
 .welcome,
 .welcome-actions {
@@ -520,20 +508,20 @@ dialog:has(.start-summary) h2 {
 .start-setup {
   display: grid;
   grid-template-columns: minmax(170px, 32%) minmax(0, 1fr);
-  gap: 26px;
+  gap: var(--s6);
 }
 .start-summary {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: stretch;
-  background: #eef3ff;
-  border-radius: 14px;
+  background: var(--ui-tint);
+  border-radius: 16px;
   padding: 13px 9px 8px;
   gap: 2px;
 }
 .start-summary button {
-  color: #2148c4;
+  color: var(--ui-blue);
   font-size: 13px;
   font-weight: 600;
   border-radius: 9px;
@@ -558,7 +546,7 @@ dialog:has(.start-summary) h2 {
   margin-bottom: 3px;
 }
 .start-summary [data-writing-help] {
-  min-height: 38px;
+  min-height: 44px;
   color: #344b72;
 }
 .start-summary [data-writing-help] svg {
@@ -828,10 +816,6 @@ dialog:has(.reading) {
 .choice[data-action='purge'],
 .choice[data-action='forget'] {
   color: #ae3838;
-}
-#controls .jump span {
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 @media (max-width: 1100px) {
   .library-link span {
