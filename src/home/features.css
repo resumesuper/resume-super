@@ -1,24 +1,60 @@
+.by-industry {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: #00675d;
+  font-weight: 610;
+}
+.by-industry:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .browse {
   margin: 26px 0 8px;
 }
 .filters {
   display: flex;
-  gap: clamp(16px, 2.4vw, 34px);
-  align-items: center;
+  gap: 3px;
+  padding: 5px;
+  border: 1px solid #deeaec;
+  border-radius: 36px;
+  box-shadow: 0 3px 12px #1136530d;
 }
 .filters button {
   min-height: 44px;
-  font-size: 16px;
+  padding-inline: clamp(12px, 1.6vw, 24px);
   font-weight: 560;
-  color: #445f70;
-  border-bottom: 3px solid transparent;
-}
-.filters button[aria-pressed='true'] {
-  color: #006961;
-  border-color: #159782;
+  color: #344f63;
+  border-radius: 24px;
 }
 .filters button:hover {
-  color: #007368;
+  background: #e8faf6;
+  color: #005d54;
+}
+.filters button[aria-pressed='true'] {
+  color: #093941;
+  background: #92f0da;
+}
+.filters button:focus-visible {
+  outline-offset: 1px;
+}
+.browse .arrows button:enabled {
+  background: #123b53;
+  color: white;
+  border-color: #123b53;
+}
+.browse .arrows button:enabled:hover {
+  background: #007569;
+  border-color: #007569;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .filters button,
+  .arrows button {
+    transition:
+      color 0.2s,
+      border-color 0.2s,
+      background-color 0.2s;
+  }
 }
 
 .range {
@@ -28,14 +64,15 @@
   margin-right: 8px;
 }
 @media (max-width: 875px) {
-  .browse .filters {
-    gap: 18px;
-  }
   .filters button {
     font-size: 14px;
+    padding-inline: 10px;
   }
 }
 @media (max-width: 690px) {
+  .by-industry {
+    display: none;
+  }
   .browse {
     display: block;
     margin-top: 12px;
@@ -56,15 +93,15 @@
   }
   .filters {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: 0.84fr 1.1fr 1fr 1fr;
   }
   .browse .filters {
     gap: 2px;
   }
   .filters button {
-    height: 50px;
+    min-width: 0;
     font-size: clamp(12px, 3.3vw, 15px);
-    padding: 0 4px;
+    padding: 0 2px;
     text-wrap: balance;
   }
   #templates #gallery {
@@ -318,7 +355,7 @@
   }
   .cta .actions a:nth-child(2) {
     border: 1px solid #aadfea;
-    height: 50px;
+    min-width: 0;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

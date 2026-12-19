@@ -27,7 +27,15 @@
     <svg hidden aria-hidden="true" class="symbols">
       <defs>
         <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-7 7 7-7 7" /></symbol>
-        <symbol id="out" viewBox="0 0 24 24"><path d="m5 19 13-13M6 6h12v12" /></symbol>
+        <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" /></symbol>
+        <symbol id="archive" viewBox="0 0 24 24">
+          <path d="M2 7V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20" />
+        </symbol>
+        <symbol id="pen" viewBox="0 0 24 24">
+          <path
+            d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M9 15l1-4 9-9 3 3-9 9zM16 5l3 3"
+          />
+        </symbol>
         <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="3" /></symbol>
         <symbol id="check" viewBox="0 0 24 24">
           <path d="m12 2 9 4c0 10-4 13-9 16C7 19 3 16 3 6Z M8.5 11l3 3 5-5" />
@@ -53,10 +61,63 @@
         </button>
         <nav id="nav">
           <a href="#templates" data-id="Templat">Templates</a>
-          <a href="#how-it-works" data-id="Cara kerja">How it works</a>
-          <a href="#why" data-id="Fitur">Features</a>
-          <a href="#letters" data-id="Surat lamaran">Cover letters</a>
-          <a href="#faq" data-id="Tanya jawab">FAQ</a>
+          <a href="#industries" data-id="Contoh CV">Examples</a>
+          <div class="nav-group">
+            <button aria-expanded="false" aria-controls="feature-links">
+              <span data-id="Fitur">Features</span><svg aria-hidden="true"><use href="#chevron" /></svg>
+            </button>
+            <div id="feature-links" class="nav-panel" hidden>
+              <a href="#how-it-works"
+                ><svg aria-hidden="true"><use href="#pen" /></svg
+                ><span data-id="Coba buat CV">Try the builder</span></a
+              >
+              <a href="#fit"
+                ><svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M3 8V4h4m10 0h4v4M3 16v4h4m10 0h4v-4M8 10h8m-8 4h8" /></svg
+                ><span data-id="Atur halaman">Page fit</span></a
+              >
+              <a href="#writing"
+                ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8V4h16v4M12 4v16m-4 0h8" /></svg
+                ><span data-id="Panduan menulis">Writing help</span></a
+              >
+              <a href="#comparison"
+                ><svg aria-hidden="true" viewBox="0 0 24 24">
+                  <rect x="2" y="7" width="20" height="14" rx="3" />
+                  <path d="M8 7V3h8v4M3 13c6 2 12 2 18 0m-9 0v3" /></svg
+                ><span data-id="Cek lowongan">Job match</span></a
+              >
+              <a href="#review"
+                ><svg aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8 12 3 3 5-6" /></svg
+                ><span data-id="Periksa CV">Resume review</span></a
+              >
+              <a href="#letters"
+                ><svg aria-hidden="true" viewBox="0 0 24 24">
+                  <rect x="2" y="4" width="20" height="16" rx="3" />
+                  <path d="m3 6 9 7 9-7" /></svg
+                ><span data-id="Surat lamaran">Cover letters</span></a
+              >
+              <a href="#tools"
+                ><span data-id="Lihat semua fitur">Explore all features</span
+                ><svg aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+            </div>
+          </div>
+          <a href="#benefits" data-id="Kenapa ResumeSuper?">Why ResumeSuper?</a>
+          <a href="#free" data-id="Harga">Pricing</a>
+          <div class="nav-group">
+            <button aria-expanded="false" aria-controls="help-links">
+              <span data-id="Bantuan">Help</span><svg aria-hidden="true"><use href="#chevron" /></svg>
+            </button>
+            <div id="help-links" class="nav-panel" hidden>
+              <a href="#faq" data-id="Tanya jawab">Common questions</a>
+              <a href="#privacy" data-id="Privasi dan cadangan">Privacy and backups</a>
+              <a href="/editor/?library=1" data-id="Daftar CV">My resumes</a>
+              <a href="/editor/?restore=1" data-id="Pulihkan cadangan">Restore a backup</a>
+              <a href="#project" data-id="Tentang proyek ini">About the project</a>
+            </div>
+          </div>
           <label class="language">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="10" />
@@ -73,12 +134,13 @@
         </nav>
         <div class="right">
           <a href="/editor/" data-editor
-            ><span data-id="Buka editor">Open editor</span> <svg aria-hidden="true"><use href="#out" /></svg
-          ></a>
+            ><svg aria-hidden="true"><use href="#pen" /></svg
+            ><span data-id="Buka editor">Open editor</span></a
+          >
           <a href="/editor/" data-continue hidden
-            ><span data-id="Lanjutkan">Continue editing</span>
-            <svg aria-hidden="true"><use href="#out" /></svg
-          ></a>
+            ><svg aria-hidden="true"><use href="#archive" /></svg
+            ><span data-id="Lanjutkan">Continue editing</span></a
+          >
         </div>
       </header>
     </div>
@@ -165,16 +227,18 @@
       <section id="templates" class="shell block" aria-labelledby="style-title">
         <div class="section-nav">
           <h2 id="style-title" data-id="Templat CV">Resume templates</h2>
+          <a class="by-industry" href="#industries"
+            ><span data-id="Lihat contoh menurut bidang">See examples by industry</span
+            ><svg aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
         </div>
-        <p
-          data-id="Pilih tata letak dan sesuaikan huruf, warna, serta jarak. Ganti desain kapan saja tanpa mengetik ulang."
-        >
-          Choose a layout, then adjust the fonts, colors and spacing. Switch designs anytime without retyping.
+        <p data-id="Pilih templat gratis. Ganti font, warna, atau seluruh desain tanpa mengetik ulang.">
+          Choose a free layout. Change fonts, colors or the whole design without retyping.
         </p>
         <div class="section-nav browse">
           <div class="filters" role="group" aria-label="Filter templates" data-id-aria="Filter templat">
             <button aria-pressed="true" data-filter="all" data-id="Semua (12)">All (12)</button>
-            <button aria-pressed="false" data-filter="first" data-id="Pekerjaan pertama">First job</button>
+            <button aria-pressed="false" data-filter="first" data-id="Kerja pertama">First job</button>
             <button aria-pressed="false" data-filter="single" data-id="Satu kolom">One column</button>
             <button aria-pressed="false" data-filter="columns" data-id="Dua kolom">Two columns</button>
           </div>
@@ -224,6 +288,7 @@
           ></a>
         </dialog>
       </section>
+      <section id="benefits" class="shell" aria-labelledby="benefits-title"></section>
       <div class="practice">
         <svg class="ripples" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
           <use href="#current" />
@@ -232,64 +297,7 @@
         <section class="shell" id="how-it-works"></section>
       </div>
       <div id="why">
-        <ul class="tour-index shell" aria-label="Explore features" data-id-aria="Jelajahi fitur">
-          <li>
-            <a href="#customize"
-              ><svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M5 16 17 4a2.83 2.83 0 0 1 4 4L9 20l-6 1 2-5ZM14 7l4 4" /></svg
-              ><span data-id="Desain">Design</span></a
-            >
-          </li>
-          <li>
-            <a href="#writing"
-              ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8V4h16v4M12 4v16m-4 0h8" /></svg
-              ><span data-id="Penulisan">Writing</span></a
-            >
-          </li>
-          <li>
-            <a href="#fit"
-              ><svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M3 8V4h4m10 0h4v4M3 16v4h4m10 0h4v-4M8 10h8m-8 4h8" /></svg
-              ><span data-id="Jarak">Page fit</span></a
-            >
-          </li>
-          <li>
-            <a href="#review"
-              ><svg aria-hidden="true" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="9" />
-                <path d="m8 12 3 3 5-6" /></svg
-              ><span data-id="Periksa CV">Review</span></a
-            >
-          </li>
-          <li>
-            <a href="#comparison"
-              ><svg aria-hidden="true" viewBox="0 0 24 24">
-                <rect x="2" y="7" width="20" height="14" rx="3" />
-                <path d="M8 7V3h8v4M3 13c6 2 12 2 18 0m-9 0v3" /></svg
-              ><span data-id="Lowongan">Job match</span></a
-            >
-          </li>
-          <li>
-            <a href="#copies"
-              ><svg aria-hidden="true" viewBox="0 0 24 24">
-                <rect x="8" y="8" width="13" height="13" rx="2" />
-                <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2" /></svg
-              ><span data-id="Salinan CV">Resume copies</span></a
-            >
-          </li>
-          <li>
-            <a href="#privacy"
-              ><svg aria-hidden="true"><use href="#check" /></svg><span data-id="Privasi">Privacy</span></a
-            >
-          </li>
-          <li>
-            <a href="#free"
-              ><svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
-              ><span data-id="Format file">File formats</span></a
-            >
-          </li>
-        </ul>
+        <section id="tools" class="shell" aria-labelledby="tools-title"></section>
         <section id="customize" class="shell story" aria-labelledby="customize-title"></section>
         <section id="writing" class="shell story" aria-labelledby="writing-title"></section>
         <div class="finish-draft">
@@ -333,6 +341,7 @@
           </div>
         </section>
         <section id="copies" class="shell story" aria-labelledby="copies-title"></section>
+        <section id="industries" class="shell" aria-labelledby="industries-title"></section>
         <div class="ownership">
           <svg class="ripples" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
             <use href="#current" />
@@ -404,21 +413,51 @@
             </div>
           </section>
           <section id="free" class="shell story" aria-labelledby="free-title">
-            <div class="offer">
-              <h2 id="free-title" data-id="Unduh CV Anda gratis">Download your resume for free</h2>
-              <p
-                data-id="Pilih salah satu dari 12 templat, tambahkan halaman, dan buat surat lamaran. Anda bisa mengunduhnya kapan saja tanpa mendaftar, membayar, atau mendapat tanda air."
-              >
-                Choose any of the 12 templates, add extra pages and write a matching cover letter. Download as
-                often as you like, with no sign-up, fees or watermarks.
-              </p>
+            <div class="pricing">
+              <div class="offer">
+                <h2 id="free-title" data-id="Semua fitur gratis">Every feature is free</h2>
+                <p
+                  data-id="Buat CV tanpa akun atau kartu kredit. Unduh sesering yang Anda mau, tanpa tanda air atau biaya tambahan."
+                >
+                  Start without an account or a credit card. Download as often as you like, with no watermarks
+                  or extra charges.
+                </p>
+                <a href="#templates" class="primary"
+                  ><span data-id="Pilih templat">Choose a template</span
+                  ><svg aria-hidden="true"><use href="#arrow" /></svg
+                ></a>
+              </div>
+              <div class="receipt">
+                <ul>
+                  <li>
+                    <svg aria-hidden="true"><use href="#tick" /></svg
+                    ><span data-id="Semua 12 templat, font, dan warna"
+                      >All 12 templates, fonts and colors</span
+                    >
+                  </li>
+                  <li>
+                    <svg aria-hidden="true"><use href="#tick" /></svg
+                    ><span data-id="Halaman tambahan dan salinan CV"
+                      >Extra pages and copies for each job</span
+                    >
+                  </li>
+                  <li>
+                    <svg aria-hidden="true"><use href="#tick" /></svg
+                    ><span data-id="Surat lamaran yang serasi">Matching cover letters</span>
+                  </li>
+                  <li>
+                    <svg aria-hidden="true"><use href="#tick" /></svg
+                    ><span data-id="Unduhan PDF dan Word tanpa batas">Unlimited PDF and Word downloads</span>
+                  </li>
+                </ul>
+                <div><span data-id="Total biaya">Total cost</span><strong data-id="Rp0">$0</strong></div>
+              </div>
             </div>
             <div class="format-preview">
-              <h3 data-id="Format mana yang sebaiknya saya kirim?">Which file should I send?</h3>
               <div>
                 <span class="file-type" aria-hidden="true">PDF</span>
                 <div>
-                  <h4 data-id="PDF untuk melamar kerja">PDF for job applications</h4>
+                  <h3 data-id="PDF untuk melamar kerja">PDF for job applications</h3>
                   <p data-id="Pilih PDF agar font, kolom, dan tata letak halaman tetap sesuai desain Anda.">
                     Use PDF to keep your fonts, columns and page breaks in place.
                   </p>
@@ -427,7 +466,7 @@
               <div>
                 <span class="file-type" aria-hidden="true">DOCX</span>
                 <div>
-                  <h4 data-id="Word jika diminta">Word when requested</h4>
+                  <h3 data-id="Word jika diminta">Word when requested</h3>
                   <p
                     data-id="Jika perusahaan meminta file yang bisa diedit, kirim dokumen Word satu kolom (.docx)."
                   >
@@ -440,125 +479,139 @@
         </div>
       </div>
       <section id="faq" class="shell block" aria-labelledby="faq-title">
-        <h2 id="faq-title"><span data-id="Menggunakan">Using</span> <span>ResumeSuper</span></h2>
-        <div>
-          <details>
-            <summary data-id="Apakah ResumeSuper gratis tanpa akun?">
-              Can I use ResumeSuper for free without an account?
-            </summary>
-            <p
-              data-id="Bisa. Buat, edit, dan unduh CV serta surat lamaran langsung di peramban. Semua templat gratis dan Anda tidak perlu memasukkan data kartu."
-            >
-              Yes. You can create, edit and download resumes and cover letters in your browser. All templates
-              are free. You won’t be asked for a card.
-            </p>
-          </details>
-          <details>
-            <summary data-id="Bagaimana cara memasukkan CV yang sudah saya punya?">
-              How do I bring my existing resume into ResumeSuper?
-            </summary>
-            <p>
-              <a href="/editor/?import=1" data-id="Impor PDF atau Word (.docx)"
-                >Import a PDF or Word (.docx) file</a
-              ><span
-                data-id=" lalu periksa teksnya sebelum membuat CV baru. Pilih templat untuk mengatur desain. Tata letak dan foto dari file asli tidak ikut disalin. Hasil pindai tanpa teks tidak bisa dibaca."
+        <h2 id="faq-title" data-id="Tanya jawab seputar ResumeSuper">ResumeSuper FAQ</h2>
+        <div class="questions">
+          <div>
+            <details>
+              <summary data-id="Apakah ResumeSuper gratis tanpa akun?">
+                Can I start without an account?
+              </summary>
+              <p
+                data-id="Bisa. Buat, edit, dan unduh CV serta surat lamaran langsung di peramban. Semua templat gratis dan Anda tidak perlu memasukkan data kartu."
               >
-                and check the text before creating a new resume. Choose a template for the design. The
-                original layout and photos stay in your file. Image-only scans can’t be read.</span
+                Yes. You can create, edit and download resumes and cover letters in your browser. All
+                templates are free. You won’t be asked for a card.
+              </p>
+            </details>
+            <details>
+              <summary data-id="Bisakah saya mengimpor CV lama?">Can I import my existing resume?</summary>
+              <p>
+                <a href="/editor/?import=1" data-id="Impor PDF atau Word (.docx)"
+                  >Import a PDF or Word (.docx) file</a
+                ><span
+                  data-id=" lalu periksa teksnya sebelum membuat CV baru. Pilih templat untuk mengatur desain. Tata letak dan foto dari file asli tidak ikut disalin. Hasil pindai tanpa teks tidak bisa dibaca."
+                >
+                  and check the text before creating a new resume. Choose a template for the design. The
+                  original layout and photos stay in your file. Image-only scans can’t be read.</span
+                >
+              </p>
+            </details>
+            <details>
+              <summary data-id="Bagaimana cara membuka kembali CV saya?">Where are my saved resumes?</summary>
+              <p>
+                <span
+                  data-id="Buka situs ini di peramban dan perangkat yang sama. Pilih Lanjutkan untuk membuka draf terakhir atau buka "
+                  >Return in the same browser on the same device. Choose Continue editing for your last draft
+                  or open
+                </span>
+                <a href="/editor/?library=1" data-id="Daftar CV">My resumes</a
+                ><span
+                  data-id=" untuk memilih draf lain. Menghapus data situs atau menutup sesi pribadi bisa menghapus draf."
+                >
+                  to choose another one. Clearing site data or ending a private session can erase
+                  drafts.</span
+                >
+              </p>
+            </details>
+            <details>
+              <summary data-id="Bisakah saya mengganti templat?">Can I switch templates later?</summary>
+              <p
+                data-id="Bisa. Buka CV Anda, pilih Desain lalu Ganti templat. Pilih desain baru dan tekan Terapkan. Di ponsel, buka Alat terlebih dahulu."
               >
-            </p>
-          </details>
-          <details>
-            <summary data-id="Bagaimana cara membuka kembali CV saya?">
-              How do I get back to a resume I started?
-            </summary>
-            <p>
-              <span
-                data-id="Buka situs ini di peramban dan perangkat yang sama. Pilih Lanjutkan untuk membuka draf terakhir atau buka "
-                >Return in the same browser on the same device. Choose Continue editing for your last draft or
-                open
-              </span>
-              <a href="/editor/?library=1" data-id="Daftar CV">My resumes</a
-              ><span
-                data-id=" untuk memilih draf lain. Menghapus data situs atau menutup sesi pribadi bisa menghapus draf."
+                Yes. Open your resume, select Design, then Change template. Pick a layout and choose Apply. On
+                a phone, open Tools first.
+              </p>
+            </details>
+            <details>
+              <summary data-id="Bagaimana cara mengunduh PDF atau Word?">
+                How do I download PDF or Word?
+              </summary>
+              <p
+                data-id="Di editor, pilih Unduh PDF (PDF di ponsel). Untuk file .docx, pilih Periksa lalu Unduh dokumen Word. Unduh CV dan surat lamaran secara terpisah."
               >
-                to choose another one. Clearing site data or ending a private session can erase drafts.</span
+                In the editor, choose Download PDF (PDF on a phone). For a .docx file, open Review and choose
+                Download editable Word file. Download your resume and cover letter separately.
+              </p>
+            </details>
+          </div>
+          <button class="more-questions" aria-expanded="false" aria-controls="more-topics">
+            <span data-id="Lihat 5 pertanyaan lain">Show 5 more questions</span>
+            <span data-id="Tampilkan lebih sedikit">Show fewer questions</span>
+            <svg aria-hidden="true"><use href="#chevron" /></svg>
+          </button>
+          <div id="more-topics">
+            <details>
+              <summary data-id="Bagaimana cara memakai ulang kalimat?">
+                How can I reuse a line I wrote?
+              </summary>
+              <p
+                data-id="Pilih kalimatnya lalu buka Pencapaian tersimpan di menu tiga titik. Pilih “Simpan teks pilihan” dan beri nama. Di CV berikutnya, letakkan kursor di posisi yang dituju, buka Pencapaian tersimpan, lalu pilih Sisipkan."
               >
-            </p>
-          </details>
-          <details>
-            <summary data-id="Bisakah saya mengganti templat tanpa mengetik ulang?">
-              Can I change templates without retyping my resume?
-            </summary>
-            <p
-              data-id="Bisa. Buka CV Anda, pilih Desain lalu Ganti templat. Pilih desain baru dan tekan Terapkan. Di ponsel, buka Alat terlebih dahulu."
-            >
-              Yes. Open your resume, select Design, then Change template. Pick a layout and choose Apply. On a
-              phone, open Tools first.
-            </p>
-          </details>
-          <details>
-            <summary data-id="Bagaimana cara membuat salinan untuk lowongan lain?">
-              How do I make a copy for another job?
-            </summary>
-            <p
-              data-id="Buka CV Anda. Di bagian bawah panel alat, buka menu tiga titik dan pilih Sesuaikan salinan. Salinan langsung terbuka. Perubahan pada salinan tidak mengubah CV asli."
-            >
-              Open your resume. In the three-dot menu at the bottom of the tools panel, choose Tailor a copy.
-              The copy opens right away. You can edit it without changing the original.
-            </p>
-          </details>
-          <details>
-            <summary data-id="Bisakah saya memakai kembali satu kalimat di CV lain?">
-              Can I reuse a line in another resume?
-            </summary>
-            <p
-              data-id="Pilih kalimatnya lalu buka Pencapaian tersimpan di menu tiga titik. Pilih “Simpan teks pilihan” dan beri nama. Di CV berikutnya, letakkan kursor di posisi yang dituju, buka Pencapaian tersimpan, lalu pilih Sisipkan."
-            >
-              Select the text, then open Saved achievements in the three-dot menu. Choose “Save selected text”
-              and give it a name. In your next resume, place the cursor where you want the line, open Saved
-              achievements and choose Insert.
-            </p>
-          </details>
-          <details>
-            <summary data-id="Bisakah saya mengembalikan CV ke versi sebelumnya?">
-              Can I get an earlier version back?
-            </summary>
-            <p
-              data-id="Buka CV dan pilih Riwayat versi di menu tiga titik. Pilih versi tersimpan untuk melihatnya. Pilih Pulihkan versi ini untuk mengembalikan isi, desain, dan surat lamaran dari versi tersebut."
-            >
-              Open the resume and choose Version history in the three-dot menu. Select an earlier save to
-              preview it. Choose “Restore this version” to bring back the text, design and matching letter
-              from that save.
-            </p>
-          </details>
-          <details>
-            <summary data-id="Di mana tombol unduh PDF dan Word?">
-              Where are the PDF and Word downloads?
-            </summary>
-            <p
-              data-id="Di editor, pilih Unduh PDF (PDF di ponsel). Untuk file .docx, pilih Periksa lalu Unduh dokumen Word. Unduh CV dan surat lamaran secara terpisah."
-            >
-              In the editor, choose Download PDF (PDF on a phone). For a .docx file, open Review and choose
-              Download editable Word file. Download your resume and cover letter separately.
-            </p>
-          </details>
-          <details>
-            <summary data-id="Bisakah saya melanjutkan di perangkat lain?">
-              Can I keep editing on another device?
-            </summary>
-            <p>
-              <span
-                data-id="Draf tidak tersinkron secara otomatis. Di menu tiga titik, pilih Unduh cadangan yang bisa diedit. Pindahkan file .json secara aman ke perangkat lain, lalu "
-                >Drafts don’t sync automatically. In the three-dot menu, choose Download editable backup.
-                Transfer the .json file privately to your other device, then
-              </span>
-              <a href="/editor/?restore=1" data-id="pulihkan cadangan">restore the backup</a
-              ><span data-id=". Riwayat versi dan pencapaian tersimpan tetap di peramban asal."
-                >. Earlier versions and saved achievements stay in the original browser.</span
+                Select the text, then open Saved achievements in the three-dot menu. Choose “Save selected
+                text” and give it a name. In your next resume, place the cursor where you want the line, open
+                Saved achievements and choose Insert.
+              </p>
+            </details>
+            <details>
+              <summary data-id="Bisa kembali ke versi sebelumnya?">
+                Can I get an earlier version back?
+              </summary>
+              <p
+                data-id="Buka CV dan pilih Riwayat versi di menu tiga titik. Pilih versi tersimpan untuk melihatnya. Pilih Pulihkan versi ini untuk mengembalikan isi, desain, dan surat lamaran dari versi tersebut."
               >
-            </p>
-          </details>
+                Open the resume and choose Version history in the three-dot menu. Select an earlier save to
+                preview it. Choose “Restore this version” to bring back the text, design and matching letter
+                from that save.
+              </p>
+            </details>
+            <details>
+              <summary data-id="Bagaimana cara menyalin CV?">How do I make a copy for another job?</summary>
+              <p
+                data-id="Buka CV Anda. Di bagian bawah panel alat, buka menu tiga titik dan pilih Sesuaikan salinan. Salinan langsung terbuka. Perubahan pada salinan tidak mengubah CV asli."
+              >
+                Open your resume. In the three-dot menu at the bottom of the tools panel, choose Tailor a
+                copy. The copy opens right away. You can edit it without changing the original.
+              </p>
+            </details>
+            <details>
+              <summary data-id="Bisakah saya melanjutkan di perangkat lain?">
+                Can I edit on another device?
+              </summary>
+              <p>
+                <span
+                  data-id="Draf tidak tersinkron secara otomatis. Di menu tiga titik, pilih Unduh cadangan yang bisa diedit. Pindahkan file .json secara aman ke perangkat lain, lalu "
+                  >Drafts don’t sync automatically. In the three-dot menu, choose Download editable backup.
+                  Transfer the .json file privately to your other device, then
+                </span>
+                <a href="/editor/?restore=1" data-id="pulihkan cadangan">restore the backup</a
+                ><span data-id=". Riwayat versi dan pencapaian tersimpan tetap di peramban asal."
+                  >. Earlier versions and saved achievements stay in the original browser.</span
+                >
+              </p>
+            </details>
+            <details>
+              <summary data-id="Bagaimana cara memeriksa urutan teks PDF?">
+                Can I check how an ATS reads my PDF?
+              </summary>
+              <p
+                data-id="Di Periksa, buka Keterbacaan dan penulisan lalu pilih Uji urutan teks PDF. Pastikan jabatan, tanggal, dan pengalaman Anda terbaca berurutan. Hasil tiap sistem pelacakan pelamar (ATS) bisa berbeda."
+              >
+                In Review, open Readability and writing and choose Test PDF text order. Check that each job
+                title, date and description stay together. Applicant tracking systems (ATS) can interpret the
+                same file differently.
+              </p>
+            </details>
+          </div>
         </div>
       </section>
       <div class="closing">
@@ -584,12 +637,51 @@
         </div>
       </div>
     </main>
-    <footer class="shell">
-      <a class="brand" href="#top"
-        ><img src="/mark.svg" width="32" height="32" alt="" /><span>Resume<b>Super</b></span></a
-      ><a href="#top"
-        ><span data-id="Kembali ke atas">Back to top</span><svg aria-hidden="true"><use href="#arrow" /></svg
-      ></a>
+    <footer>
+      <div class="shell">
+        <div class="footer-links">
+          <div>
+            <a class="brand" href="#top"
+              ><img src="/mark.svg" width="36" height="36" alt="" /><span>Resume<b>Super</b></span></a
+            >
+            <p data-id="Buat CV dan surat lamaran secara gratis. Draf Anda tersimpan di peramban ini.">
+              A free resume and cover letter builder. Your drafts stay in this browser.
+            </p>
+          </div>
+          <div>
+            <h3 data-id="Buat CV">Build a resume</h3>
+            <a href="#templates" data-id="Templat CV">Resume templates</a>
+            <a href="#industries" data-id="Contoh menurut bidang">Industry examples</a>
+            <a href="#letters" data-id="Surat lamaran">Cover letters</a>
+            <a href="/editor/?import=1" data-id="Impor CV">Import a resume</a>
+          </div>
+          <div>
+            <h3 data-id="Bantuan">Help and tools</h3>
+            <a href="#tools" data-id="Jelajahi fitur">Explore features</a>
+            <a href="#privacy" data-id="Privasi dan cadangan">Privacy and backups</a>
+            <a href="/editor/?library=1" data-id="Daftar CV">My resumes</a>
+            <a href="#faq" data-id="Tanya jawab">Common questions</a>
+          </div>
+          <div id="project">
+            <h3 data-id="Proyek sumber terbuka">Open source</h3>
+            <p
+              data-id="Kami berencana membuka kode sumber ResumeSuper. Tautan ke kode dan lisensinya akan tersedia di sini setelah dirilis."
+            >
+              We plan to open source ResumeSuper. We’ll link to the code and its license here when they’re
+              published.
+            </p>
+          </div>
+        </div>
+        <div class="footer-base">
+          <a href="/third-party-notices.txt" data-id="Kredit perangkat lunak dan font"
+            >Software and font credits</a
+          >
+          <a href="#top"
+            ><span data-id="Kembali ke atas">Back to top</span
+            ><svg aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </div>
     </footer>
   </body>
 </html>

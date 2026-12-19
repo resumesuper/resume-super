@@ -1,3 +1,5 @@
+@import './navigation.css';
+
 @font-face {
   font-family: 'DM Sans';
   font-weight: 700;
@@ -26,39 +28,15 @@ body {
   width: min(88%, 1232px);
   margin: auto;
 }
-header,
-.hero,
-footer {
+.hero {
   display: flex;
-  align-items: center;
   justify-content: space-between;
 }
-.masthead {
-  position: sticky;
-  top: 0;
-  z-index: 3;
-  background: #fff;
-  border-bottom: 1px solid #bddaea82;
-}
-header {
-  position: relative;
-  height: 76px;
-  font-size: 15px;
-  font-weight: 500;
-}
-html {
-  scroll-padding-top: 78px;
-}
 .brand,
-.right,
-header a,
 .privacy,
-nav,
 .actions,
 .actions a,
-.language,
-.primary,
-footer a {
+.primary {
   display: flex;
   align-items: center;
 }
@@ -111,37 +89,6 @@ button {
 .skip:focus {
   transform: none;
 }
-nav a {
-  min-height: 44px;
-}
-nav a:hover,
-footer a:hover,
-.language:hover {
-  color: #006d65;
-}
-.language {
-  gap: 7px;
-  position: relative;
-  min-height: 44px;
-  padding: 0 4px;
-  margin-left: clamp(0px, 10vw - 108px, 55px);
-}
-.language svg:last-of-type {
-  width: 14px;
-}
-.language select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  opacity: 0;
-}
-.right {
-  min-width: 160px;
-  justify-content: end;
-}
-.right svg {
-  flex: none;
-}
 
 svg {
   stroke: currentColor;
@@ -152,24 +99,9 @@ svg {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-nav {
-  gap: clamp(16px, 2.3vw, 36px);
-  margin-left: auto;
-}
-.right {
-  margin-left: 16px;
-}
-
 .brand b {
   color: #097568;
   font-weight: inherit;
-}
-.right a {
-  border: 1.5px solid #188779;
-  color: #065e59;
-  padding: 12px 20px;
-  border-radius: 24px;
-  font-weight: 600;
 }
 .intro {
   overflow: hidden;
@@ -281,7 +213,8 @@ p {
 .actions .primary {
   gap: 20px;
   color: #0b3132;
-  background: #56e1bd;
+  background: linear-gradient(109deg, #69ecc4, #4fdfcd);
+  box-shadow: 0 5px 14px -8px #0b987b6e;
   border: 1px solid #4bd8b4;
 }
 .actions a:nth-child(2) {
@@ -291,7 +224,7 @@ p {
 }
 .primary:hover,
 .actions a.primary:hover {
-  background: #39cca8;
+  background: #45dabb;
 }
 .actions a:nth-child(2):hover {
   background: white;
@@ -304,11 +237,6 @@ p {
 }
 .privacy svg {
   color: #146f68;
-}
-@media (max-width: 1160px) {
-  header nav {
-    gap: 16px;
-  }
 }
 @media (forced-colors: active) {
   h1 span:last-child {
@@ -355,8 +283,7 @@ h2 {
 }
 .arrows button:enabled:hover,
 .close:hover,
-.menu:hover,
-.right a:hover {
+.menu:hover {
   background: #e5fbf5;
   border-color: #178473;
 }
@@ -384,12 +311,15 @@ h2 {
   flex-direction: column;
   align-items: start;
 }
+#gallery :is(button, a) {
+  scroll-margin-block: 9px;
+}
 #gallery button {
   width: 100%;
   position: relative;
-  border-radius: 12px;
+  border-radius: 18px;
   overflow: hidden;
-  padding: 6.5% 7%;
+  padding: 5.5%;
   background: radial-gradient(ellipse at 0 15%, #fff9, transparent 76%), #c3e1ee;
 }
 #gallery li:nth-child(3n + 2) button {
@@ -444,11 +374,17 @@ h3 {
 #gallery a {
   display: flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   margin-top: auto;
+  border-radius: 26px;
+  background: #e6f8f4;
+  padding: 0 19px;
 }
-#faq a:hover,
 #gallery a:hover {
+  background: #c6f2e6;
+  color: #004e49;
+}
+#faq a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -504,17 +440,6 @@ dialog p {
 dialog .primary {
   height: 48px;
 }
-#faq p {
-  font-size: 17px;
-}
-#faq {
-  display: grid;
-  grid-template-columns: 1fr 1.8fr;
-  gap: 6%;
-}
-#faq h2 {
-  max-width: 9em;
-}
 details {
   border-bottom: 1px solid #dce6e8;
 }
@@ -561,28 +486,19 @@ details p {
   padding: clamp(68px, 8vw, 105px) 0 clamp(50px, 6vw, 90px);
 }
 
-footer a {
-  min-height: 44px;
-}
-footer {
-  padding-block: 56px;
-}
-footer .brand {
-  font-size: 20px;
-}
-footer a:last-child {
-  font-size: 15px;
-  font-weight: 550;
-}
-footer svg {
-  transform: rotate(-90deg);
-}
 @media (prefers-reduced-motion: no-preference) {
   html,
   #gallery {
     scroll-behavior: smooth;
   }
+  :is(.primary, .by-industry, #gallery a, .browse-styles) svg {
+    transition: transform 0.22s;
+  }
+  :is(.primary, .by-industry, #gallery a, .browse-styles):hover svg {
+    transform: translateX(4px);
+  }
   #gallery img,
+  #gallery a,
   .primary,
   .actions a {
     transition:
@@ -597,9 +513,6 @@ footer svg {
 @media (max-width: 1160px) {
   .shell {
     width: 91%;
-  }
-  header {
-    font-size: 14px;
   }
   .actions {
     gap: 12px;
@@ -616,68 +529,7 @@ footer svg {
     flex-basis: calc((100% - 2 * var(--gap)) / 3);
   }
 }
-@media (min-width: 986px) {
-  header .menu {
-    display: none;
-  }
-}
 @media (max-width: 985px) {
-  header {
-    height: 70px;
-  }
-  header .menu {
-    display: grid;
-    order: 3;
-    border: 0;
-    background: none;
-    margin-right: 0;
-    font-size: 18px;
-  }
-  .right {
-    margin-left: auto;
-    min-width: auto;
-    margin-right: 12px;
-  }
-  nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    right: 0;
-    min-width: min(100%, 280px);
-    max-height: calc(100dvh - 75px);
-    overflow-y: auto;
-    background: white;
-    box-shadow: 0 16px 44px #14154922;
-    border-radius: 18px;
-    padding: 14px 22px;
-    gap: 2px;
-    font-size: 16px;
-  }
-  .menu[aria-expanded='true'] + nav {
-    display: grid;
-  }
-  nav a {
-    justify-content: start;
-  }
-  .language {
-    margin: 0;
-    padding: 0;
-  }
-  .language span {
-    display: none;
-  }
-  .language select {
-    position: static;
-    opacity: 1;
-    border: 0;
-    background: white;
-    min-height: 44px;
-    flex: 1;
-  }
-  .language svg:last-of-type {
-    display: none;
-  }
-
   .hero {
     gap: 3%;
   }
@@ -706,13 +558,6 @@ footer svg {
   .privacy {
     font-size: 13px;
   }
-  #faq {
-    display: block;
-  }
-  #faq h2 {
-    max-width: none;
-    margin-bottom: 18px;
-  }
 }
 @media (min-width: 786px) and (max-width: 860px) {
   .actions a {
@@ -723,9 +568,6 @@ footer svg {
   }
 }
 @media (max-width: 785px) {
-  header {
-    height: 70px;
-  }
   .brand {
     font-size: 19px;
     gap: 6px;
@@ -734,14 +576,6 @@ footer svg {
     width: 31px;
     height: 31px;
   }
-  .right {
-    margin-right: 6px;
-  }
-  .right a {
-    font-size: 13px;
-    padding: 10px;
-  }
-
   .hero {
     flex-direction: column;
     align-items: center;
@@ -799,15 +633,11 @@ footer svg {
   #gallery li {
     flex-basis: calc((100% - var(--gap)) / 2);
   }
-  #templates > p,
-  #faq p {
+  #templates > p {
     font-size: 16px;
   }
   .finish .primary {
     height: 52px;
-  }
-  footer {
-    padding-block: 34px;
   }
 }
 @media (max-width: 530px) {
@@ -843,12 +673,6 @@ footer svg {
   }
   dialog p {
     font-size: 14px;
-  }
-  footer .brand {
-    font-size: 16px;
-  }
-  footer a:last-child {
-    font-size: 13px;
   }
 }
 
@@ -890,41 +714,9 @@ footer svg {
     width: 28px;
     height: 28px;
   }
-  .right svg {
-    display: none;
-  }
-  .right a {
-    font-size: 12px;
-    padding: 10px 8px;
-  }
 }
 @media (max-width: 350px) {
   .brand {
     font-size: 16px;
-  }
-  .right {
-    margin-right: 0;
-  }
-  .right a {
-    max-width: 90px;
-    text-align: center;
-    line-height: 1.2;
-    padding: 6px;
-  }
-}
-#faq h2 span:last-child {
-  color: #007366;
-}
-@media (min-width: 986px) {
-  #faq h2 {
-    position: sticky;
-    top: 116px;
-    align-self: start;
-    font-size: clamp(36px, 3.65vw, 52px);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  #faq details[open] p {
-    animation: tour-lift 0.26s ease-out;
   }
 }

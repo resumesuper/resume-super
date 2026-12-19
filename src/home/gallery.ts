@@ -100,18 +100,20 @@ export function initGallery() {
   gallery.addEventListener('scroll', updateArrows)
   gallery.addEventListener('focusin', (event) => {
     const target = event.target as HTMLElement
-    if (target.matches(':focus-visible')) {
+    // Check after the browser has positioned the fragment and scrolled for Tab.
+    requestAnimationFrame(() => {
+      if (!target.matches(':focus-visible')) return
       const bounds = gallery.getBoundingClientRect()
       const card = target.closest('li')
       if (!card) return
       const rect = card.getBoundingClientRect()
-      const button = target.getBoundingClientRect()
+      const control = target.getBoundingClientRect()
       const obscured =
-        button.top < document.querySelector('header')!.getBoundingClientRect().bottom + 6 ||
-        button.bottom > innerHeight - 6
+        control.top < document.querySelector('header')!.getBoundingClientRect().bottom + 6 ||
+        control.bottom > innerHeight - 6
       if (obscured || rect.left < bounds.left || rect.right > bounds.right)
         target.scrollIntoView({ inline: 'start', block: 'nearest', behavior: 'instant' })
-    }
+    })
   })
   new ResizeObserver(updateArrows).observe(gallery)
   updateArrows()
@@ -188,13 +190,14 @@ export function initGallery() {
       advance(e.key === 'ArrowLeft' ? -1 : 1)
     }
   }
-  const hero = initHero((template) => {
+  function showTemplate(template: string) {
     paired = false
     choices = cards.map((_, i) => i)
     preview(templates.findIndex((item) => item.id === template))
     dialog.showModal()
-  })
-  return (language: 'en' | 'id') => {
+  }
+  const hero = initHero(showTemplate)
+  function display(language: 'en' | 'id') {
     hero(language)
     const id = language === 'id'
     cards.forEach((card, i) => {
@@ -206,6 +209,7 @@ export function initGallery() {
       card.querySelector('span')!.textContent = (id ? 'Pakai ' : 'Use ') + template.name
     })
   }
+  return { showTemplate, display }
 }
 
 function settle(element: HTMLElement) {

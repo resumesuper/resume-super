@@ -1,5 +1,9 @@
 import './features.css'
 import './waves.css'
+import './closing.css'
+import { industries } from './industries'
+import { why } from './why'
+import { tools } from './tools'
 import { waves } from './waves'
 import { tour } from './tour'
 import { templateId } from '../catalog'
@@ -21,23 +25,54 @@ function menu() {
   const button = document.querySelector<HTMLButtonElement>('.menu')!
   const nav = document.querySelector('nav')!
   const expanded = () => button.getAttribute('aria-expanded') === 'true'
-  const close = () => button.setAttribute('aria-expanded', 'false')
-  button.onclick = () => button.setAttribute('aria-expanded', String(!expanded()))
+  let active: HTMLButtonElement | undefined
+  const panel = (trigger: HTMLButtonElement) =>
+    document.getElementById(trigger.getAttribute('aria-controls')!)!
+  function collapse() {
+    if (!active) return
+    active.setAttribute('aria-expanded', 'false')
+    panel(active).hidden = true
+    active = undefined
+  }
+  function close() {
+    collapse()
+    button.setAttribute('aria-expanded', 'false')
+  }
+  button.onclick = () => {
+    if (expanded()) close()
+    else button.setAttribute('aria-expanded', 'true')
+  }
+  for (const trigger of nav.querySelectorAll<HTMLButtonElement>('button[aria-controls]')) {
+    trigger.onclick = () => {
+      const open = active !== trigger
+      collapse()
+      if (open) {
+        active = trigger
+        trigger.setAttribute('aria-expanded', 'true')
+        panel(trigger).hidden = false
+      }
+    }
+  }
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && expanded()) {
+    if (e.key !== 'Escape') return
+    if (active) {
+      active.focus()
+      collapse()
+    } else if (expanded()) {
       close()
       button.focus()
     }
   })
-  document.addEventListener('click', (e) => {
+  function dismiss(e: Event) {
     const target = e.target as Element
-    if (!button.contains(target) && (!nav.contains(target) || target.closest('a'))) close()
-  })
-  document.addEventListener('focusin', (e) => {
-    const target = e.target as Element
-    if (target !== button && !nav.contains(target)) close()
-  })
-  matchMedia('(max-width:985px)').addEventListener('change', close)
+    if (button.contains(target)) return
+    if (!nav.contains(target) || (e.type === 'click' && target.closest('a'))) close()
+    // Wait for a tap to finish before folding a menu above its target.
+    else if ((e.type === 'click' || !expanded()) && !active?.parentElement?.contains(target)) collapse()
+  }
+  document.addEventListener('click', dismiss)
+  document.addEventListener('focusin', dismiss)
+  matchMedia('(max-width:1030px)').addEventListener('change', close)
 }
 
 function languages() {
@@ -59,7 +94,10 @@ function languages() {
     document.title = id ? 'ResumeSuper · Pembuat CV gratis' : 'ResumeSuper · Free resume builder'
     document.querySelector('.language span')!.textContent = language.toUpperCase()
     labels.forEach((render) => render(id))
-    gallery(language)
+    gallery.display(language)
+    why(document.getElementById('benefits')!, language)
+    tools(document.getElementById('tools')!, language)
+    industries(document.getElementById('industries')!, language, gallery.showTemplate)
     initDemo(demo, language)
     tour(language)
     revealExamples()
@@ -101,7 +139,7 @@ function revealExamples() {
     { threshold: 0.24 },
   )
   for (const area of document.querySelectorAll(
-    '.exhibit, .papers, .demo-stage, #gallery, .fan, .custom-stage, .rewrite-pair, .vault, .format-preview, .fit-pages',
+    '.exhibit, .papers, .demo-stage, #gallery, .fan, .custom-stage, .rewrite-pair, .vault, .receipt, .fit-pages',
   ))
     observer.observe(area)
 }
@@ -140,6 +178,9 @@ const action = editorAction()
 if (action) location.replace('/editor/?' + action)
 else {
   menu()
+  const more = document.querySelector<HTMLButtonElement>('.more-questions')!
+  more.onclick = () =>
+    more.setAttribute('aria-expanded', String(more.getAttribute('aria-expanded') !== 'true'))
   languages()
   prepareFonts()
   waves()

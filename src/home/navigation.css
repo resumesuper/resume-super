@@ -1,0 +1,318 @@
+/* Let the sky show around the bar at the top. It floats above each
+   chapter as the visitor scrolls, without covering anchor destinations. */
+html {
+  --bar: 82px;
+  scroll-padding-top: calc(var(--bar) + 12px);
+}
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  height: var(--bar);
+  margin-bottom: calc(-1 * var(--bar));
+  padding-top: 14px;
+  pointer-events: none;
+}
+header.shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(96%, 1350px);
+  height: 100%;
+  padding: 0 11px 0 clamp(16px, 2vw, 30px);
+  border: 1px solid #fff;
+  background: white;
+  border-radius: 44px;
+  box-shadow:
+    0 4px 12px #1738570d,
+    0 10px 36px -12px #17406530,
+    0 0 0 1px #1645660d;
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 530;
+  letter-spacing: -0.018em;
+  pointer-events: auto;
+}
+.intro {
+  padding-top: var(--bar);
+}
+header a,
+nav,
+.language,
+.nav-group button {
+  display: flex;
+  align-items: center;
+}
+nav {
+  flex: 1;
+  margin: 0 14px 0 clamp(16px, 2.1vw, 36px);
+  justify-content: center;
+  gap: clamp(2px, 0.45vw, 8px);
+}
+nav a,
+.nav-group button,
+.language {
+  min-height: 44px;
+  padding-inline: clamp(7px, 0.78vw, 14px);
+  border-radius: 24px;
+  text-align: left;
+  white-space: nowrap;
+}
+.nav-group {
+  position: relative;
+}
+.nav-group button,
+.language {
+  gap: 6px;
+  letter-spacing: inherit;
+}
+.nav-group button svg,
+.language svg:last-of-type {
+  width: 16px;
+}
+.nav-group [aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+nav a:hover,
+.nav-group button:is(:hover, [aria-expanded='true']),
+.language:hover {
+  color: #005d57;
+  background: #e6faf5;
+}
+.nav-panel {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: calc(100% + 18px);
+  transform: translateX(-50%);
+  background: white;
+  box-shadow:
+    0 10px 42px -9px #133b6536,
+    0 1px 6px #143d560b;
+  border: 1px solid #dce9ed;
+  display: grid;
+  width: max-content;
+  gap: 4px;
+  border-radius: 22px;
+  padding: 10px;
+  max-height: calc(100dvh - var(--bar) - 18px);
+  overflow: auto;
+}
+.nav-panel a {
+  justify-content: flex-start;
+  padding: 8px 14px;
+  border-radius: 14px;
+  gap: 12px;
+}
+#feature-links {
+  grid-template-columns: auto auto;
+}
+#feature-links svg {
+  color: #006c64;
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.7;
+}
+#feature-links a:last-child {
+  grid-column: 1/-1;
+  justify-content: center;
+  margin-top: 4px;
+  background: linear-gradient(110deg, #e6faf5, #e7f4ff);
+  color: #09504f;
+  font-weight: 620;
+}
+#feature-links a:last-child:hover {
+  background: #c4f4e9;
+}
+.language {
+  position: relative;
+  font-size: 0.92em;
+}
+.language select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+}
+.right a {
+  min-height: 46px;
+  gap: 9px;
+  padding-inline: clamp(15px, 1.6vw, 24px);
+  font-weight: 620;
+  background: linear-gradient(110deg, #7bf0cc, #51e1ce);
+  color: #0c363b;
+  border-radius: 32px;
+  box-shadow:
+    inset 0 0 0 1px #1487691a,
+    0 2px 5px #19576a0a;
+  white-space: nowrap;
+}
+.right a:hover {
+  background: #48dfbd;
+  box-shadow: 0 4px 16px -4px #088a7354;
+}
+.right svg {
+  stroke-width: 1.8;
+  flex: none;
+}
+@media (min-width: 1031px) {
+  header .menu {
+    display: none;
+  }
+  @media (max-width: 1150px) {
+    nav {
+      gap: 2px;
+      margin-inline: 8px;
+    }
+    nav a,
+    .nav-group button,
+    .language {
+      padding-inline: 6px;
+    }
+    header .brand {
+      font-size: 21px;
+    }
+    .right a {
+      padding-inline: 12px;
+    }
+  }
+}
+@media (max-width: 1030px) {
+  html {
+    --bar: 72px;
+  }
+  .masthead {
+    padding-top: 10px;
+  }
+  header.shell {
+    padding-right: 7px;
+  }
+  header .menu {
+    display: grid;
+    order: 3;
+    border: 0;
+    background: none;
+    font-size: 18px;
+    margin-left: 5px;
+  }
+  .right {
+    margin-left: auto;
+  }
+  .right a {
+    min-height: 44px;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    width: min(100%, 328px);
+    max-height: calc(100dvh - var(--bar) - 16px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: white;
+    box-shadow: 0 16px 44px #14154922;
+    border: 1px solid #dde9ef;
+    border-radius: 22px;
+    padding: 10px;
+    margin: 0;
+    gap: 2px;
+    font-size: 16px;
+    justify-content: stretch;
+  }
+  .menu[aria-expanded='true'] + nav {
+    display: grid;
+  }
+  nav a,
+  .nav-group button,
+  .language {
+    padding-inline: 14px;
+    border-radius: 14px;
+    justify-content: flex-start;
+    white-space: normal;
+  }
+  .nav-group button {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .nav-panel {
+    position: static;
+    transform: none;
+    width: auto;
+    max-height: none;
+    border: 0;
+    padding: 4px;
+    box-shadow: none;
+    gap: 0;
+    background: #f4f9fb;
+    border-radius: 14px;
+    font-size: 15px;
+  }
+  #feature-links {
+    grid-template-columns: 1fr;
+  }
+  .language span,
+  .language svg:last-of-type {
+    display: none;
+  }
+  .language select {
+    position: static;
+    opacity: 1;
+    border: 0;
+    background: transparent;
+    min-height: 44px;
+    flex: 1;
+  }
+}
+@media (max-width: 530px) {
+  html {
+    --bar: 66px;
+  }
+  header.shell {
+    padding: 0 4px 0 12px;
+  }
+  .right a {
+    font-size: 13px;
+    padding-inline: 12px;
+    min-height: 40px;
+    gap: 6px;
+  }
+  header .menu {
+    margin-left: 1px;
+  }
+}
+@media (max-width: 425px) {
+  .right svg {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .right a {
+    font-size: 12px;
+    padding-inline: 7px;
+    white-space: normal;
+    max-width: 92px;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  nav a,
+  .right a,
+  .nav-group button,
+  .nav-group button svg,
+  .language {
+    transition:
+      transform 0.2s ease-out,
+      background-color 0.18s,
+      color 0.18s,
+      box-shadow 0.18s;
+  }
+  .nav-panel {
+    animation: unfold 0.19s ease-out;
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0.4;
+      translate: 0 -5px;
+    }
+  }
+}

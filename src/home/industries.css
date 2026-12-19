@@ -1,0 +1,221 @@
+#industries {
+  max-width: 1100px;
+  padding-block: clamp(36px, 4.25vw, 68px);
+}
+#industries > p {
+  font-size: clamp(16px, 1.32vw, 19px);
+  margin-top: 14px;
+  text-wrap: pretty;
+}
+.industry-browser {
+  display: grid;
+  grid-template-columns: minmax(235px, 32%) 1fr;
+  gap: clamp(24px, 3vw, 48px);
+  margin-top: clamp(24px, 2.6vw, 40px);
+}
+.industry-list,
+.industry-example {
+  border-radius: 22px;
+  border: 1px solid #dce9ef;
+  background: white;
+  box-shadow:
+    0 4px 10px #19374506,
+    0 14px 36px #1349680e;
+}
+.industry-list {
+  padding: 12px;
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 3px;
+}
+.industry-list label {
+  position: relative;
+  min-height: clamp(48px, 3.8vw, 54px);
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1vw, 16px);
+  padding: 6px clamp(12px, 1.4vw, 22px);
+  border-radius: 12px;
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 550;
+  letter-spacing: -0.016em;
+}
+.industry-list input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.industry-list label:has(:focus-visible) {
+  outline: 3px solid #1839b0;
+  outline-offset: 1px;
+}
+.industry-list svg {
+  flex: none;
+  color: #317084;
+  stroke-width: 1.75;
+}
+.industry-list svg:last-child {
+  margin-left: auto;
+  color: inherit;
+  opacity: 0;
+  translate: -6px;
+}
+.industry-list label:hover {
+  background: #edf8fb;
+}
+.industry-list label:has(:checked) {
+  background: linear-gradient(104deg, #acf5de, #d0f4f8);
+  color: #073f42;
+  font-weight: 660;
+}
+.industry-list label:has(:checked) svg {
+  color: inherit;
+  opacity: 1;
+  translate: 0;
+}
+.industry-picker.arrows {
+  display: none;
+}
+.industry-example {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+}
+.industry-page {
+  position: relative;
+  overflow: hidden;
+  cursor: zoom-in;
+  min-height: clamp(270px, 29vw, 380px);
+  background:
+    radial-gradient(ellipse at 90% 5%, #a0eedc, transparent 70%), linear-gradient(139deg, #daf6ff, #b4cefa);
+}
+.industry-page:focus-visible {
+  outline-offset: -5px;
+}
+.industry-page img {
+  position: absolute;
+  width: 89%;
+  height: auto;
+  top: 8%;
+  left: 5.5%;
+  border-radius: 8px;
+  box-shadow:
+    0 10px 36px #15345140,
+    0 1px 4px #32548712;
+}
+.industry-page svg {
+  position: absolute;
+  top: 5%;
+  right: 3%;
+  width: 46px;
+  height: 46px;
+  padding: 11px;
+  border-radius: 50%;
+  color: white;
+  background: #123c55;
+  box-shadow: 0 4px 16px #1132692b;
+}
+.industry-page:is(:hover, :focus-visible) svg {
+  background: #00685c;
+}
+.industry-caption {
+  position: relative;
+  background: white;
+  box-shadow: 0 -2px 14px #1a33480d;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: clamp(18px, 2vw, 28px);
+}
+.industry-caption > div {
+  flex: 1;
+}
+.industry-caption h3 {
+  margin: 0 0 7px;
+  font-size: clamp(20px, 1.7vw, 24px);
+}
+.industry-caption p {
+  /* Keep the picker and the page in place as the tip changes. */
+  min-height: 4.5em;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.industry-caption .primary {
+  flex: none;
+  gap: 12px;
+  height: auto;
+  padding: 14px 20px;
+}
+@media (max-width: 985px) {
+  .industry-caption {
+    flex-direction: column;
+    align-items: start;
+    gap: 14px;
+  }
+}
+@media (max-width: 760px) {
+  #industries {
+    max-width: 560px;
+  }
+  .industry-browser {
+    grid-template-columns: 100%;
+    gap: 16px;
+  }
+  .industry-list {
+    display: none;
+  }
+  .industry-picker.arrows {
+    display: flex;
+    gap: 7px;
+  }
+  .industry-picker button:first-child svg {
+    transform: rotate(180deg);
+  }
+  .industry-picker select {
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+    padding: 8px 12px;
+    border-radius: 26px;
+    border: 1px solid #8ad5ca;
+    background-color: #d4f8ef;
+    font-weight: 600;
+    color: #114a4b;
+  }
+  .industry-page {
+    min-height: clamp(205px, 64vw, 340px);
+  }
+  .industry-page svg {
+    width: 36px;
+    height: 36px;
+    padding: 9px;
+  }
+  .industry-caption .primary {
+    width: 100%;
+  }
+}
+@media (max-width: 380px) {
+  .industry-caption p {
+    min-height: 6em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .industry-list label,
+  .industry-list svg,
+  .industry-page svg,
+  .industry-page img {
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      translate 0.24s,
+      opacity 0.24s;
+  }
+  .industry-page:is(:hover, :focus-visible) img {
+    translate: 0 -6px;
+  }
+}

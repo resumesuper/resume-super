@@ -1,0 +1,343 @@
+#benefits {
+  display: grid;
+  grid-template-columns: 37% minmax(0, 1fr);
+  gap: 26px 5%;
+  align-items: center;
+  padding-block: clamp(20px, 2.5vw, 40px) clamp(28px, 4vw, 62px);
+}
+.benefit-guide {
+  align-self: end;
+}
+.benefit-guide > div {
+  position: relative;
+  padding-left: clamp(47px, 4.4vw, 63px);
+  margin-top: clamp(22px, 2.2vw, 32px);
+}
+.benefit-guide svg {
+  position: absolute;
+  left: 0;
+  top: -4px;
+  width: clamp(36px, 3.5vw, 48px);
+  height: auto;
+  padding: 8px;
+  background: linear-gradient(135deg, #e0faf6, #b7efdf);
+  color: #026e66;
+  stroke-width: 1.8;
+  border-radius: 32%;
+}
+.benefit-guide > div + div svg {
+  background: linear-gradient(135deg, #e6f5ff, #c5dafa);
+  color: #17528a;
+}
+.benefit-guide h3 {
+  font-size: clamp(19px, 1.55vw, 22px);
+  margin: 0 0 8px;
+  text-wrap: balance;
+}
+.benefit-guide p {
+  font-size: clamp(16px, 1.25vw, 18px);
+  text-wrap: pretty;
+}
+.benefit-import {
+  display: flex;
+  align-items: center;
+  align-self: start;
+  justify-self: start;
+  min-height: 48px;
+  padding: 10px 22px;
+  gap: 14px;
+  color: #075e58;
+  border: 1.5px solid #188779;
+  border-radius: 30px;
+  font-weight: 620;
+}
+.benefit-import:hover {
+  background: #e5fbf5;
+}
+.benefit-example {
+  grid-area: 1 / 2 / span 2;
+  container-type: inline-size;
+}
+.benefit-options {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px;
+  margin: auto;
+  border-radius: 38px;
+  background: #edf4f7;
+}
+.benefit-options button {
+  font-size: clamp(13px, 2.4cqw, 16px);
+  font-weight: 600;
+  min-height: 44px;
+  padding: 6px clamp(8px, 3cqw, 24px);
+  border-radius: 32px;
+  text-wrap: balance;
+}
+.benefit-options button:hover {
+  color: #00675c;
+}
+.benefit-options [aria-pressed='true'] {
+  background: white;
+  color: #00675c;
+  box-shadow: 0 2px 8px #12395826;
+}
+#benefit-pages {
+  --gutter: 7cqw;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin: 22px auto 18px;
+}
+#benefit-pages::before {
+  content: '';
+  z-index: -1;
+  position: absolute;
+  inset: -8% 0;
+  background:
+    linear-gradient(#fff9 1px, transparent 1px) center / 12% 20%,
+    linear-gradient(90deg, #fff9 1px, transparent 1px) center / 12% 20%,
+    radial-gradient(ellipse at 28% 58%, #b2cafa, transparent 63%),
+    radial-gradient(ellipse at 74% 48%, #78e5d1, transparent 63%);
+  mask-image: radial-gradient(ellipse closest-side, black 40%, transparent);
+}
+#benefit-pages > svg {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10cqw;
+  height: auto;
+  padding: 1.9cqw;
+  border-radius: 50%;
+  border: 1px solid white;
+  box-shadow: 0 4px 15px #113b6033;
+  background: linear-gradient(142deg, #efffff, #8aebd1);
+  color: #0b605d;
+  stroke-width: 1.7;
+}
+.benefit-example p {
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(14px, 2.3cqw, 16px);
+  min-height: 3.2em;
+}
+
+/* Keep all three sheets in the grid so the controls and caption stay put
+   when the formatted resume moves across to reveal the plain-text copy. */
+.benefit-sheet {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 12px;
+}
+.benefit-sheet > span {
+  text-align: center;
+  font-weight: 640;
+  color: #40586d;
+  font-size: clamp(15px, 2.6cqw, 19px);
+  letter-spacing: -0.02em;
+}
+.formatted > span {
+  color: #01695d;
+}
+.pdf-text {
+  grid-area: 1 / 2;
+}
+.formatted {
+  z-index: 1;
+  transform: translateX(calc(100% + var(--gutter)));
+}
+#benefits[data-reading='true'] .formatted {
+  transform: none;
+}
+#benefits[data-reading='true'] .by-hand,
+#benefits[data-reading='false'] .pdf-text {
+  visibility: hidden;
+  opacity: 0;
+}
+.benefit-paper {
+  --inset: 3.6cqw;
+  background: #fff;
+  border-radius: 1cqw;
+  box-shadow:
+    0 0 0 1px #21476f0b,
+    0 2px 6px #2744690e,
+    0 12px 32px -6px #21476f25;
+  padding: var(--inset);
+  font-size: 2.06cqw;
+  line-height: 1.45;
+  color: #294257;
+}
+.benefit-person b,
+.benefit-person span,
+.benefit-paper strong {
+  display: block;
+}
+.benefit-paper strong {
+  margin: 1em 0 0.45em;
+}
+.benefit-line + .benefit-job {
+  margin-top: 0.85em;
+}
+.by-hand .benefit-paper {
+  font:
+    2.38cqw/1.3 'Times New Roman',
+    serif;
+  color: #384757;
+}
+.by-hand .benefit-person {
+  text-align: center;
+}
+.by-hand .benefit-person b {
+  font-size: 1.3em;
+}
+.by-hand .benefit-paper strong {
+  text-decoration: underline;
+}
+.by-hand .benefit-job span {
+  margin-left: 1em;
+  white-space: nowrap;
+}
+.by-hand .benefit-line + .benefit-job span {
+  margin-left: 0.2em;
+}
+.formatted .benefit-paper {
+  padding-top: 0;
+}
+.formatted .benefit-person {
+  margin-inline: calc(-1 * var(--inset));
+  background: #145171;
+  border-radius: inherit;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+  padding: 1.35em var(--inset);
+  color: #adf4e4;
+  font-weight: 560;
+}
+.formatted .benefit-person b {
+  font-size: 1.86em;
+  line-height: 1.15;
+  letter-spacing: -0.046em;
+  color: white;
+}
+.formatted .benefit-person span {
+  margin-top: 0.36em;
+  font-size: 0.9em;
+  font-weight: 420;
+  color: white;
+}
+.formatted strong {
+  text-transform: uppercase;
+  font-size: 0.9em;
+  letter-spacing: 0.075em;
+  color: #006961;
+  border-bottom: 1px solid #b9dcd7;
+  padding-bottom: 0.3em;
+}
+.formatted .benefit-job {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.formatted .benefit-job span {
+  font-size: 0.91em;
+  font-weight: 540;
+  color: #006961;
+}
+.pdf-text :is(strong, b) {
+  font-weight: inherit;
+}
+.pdf-text .benefit-job {
+  width: fit-content;
+  background: #c2f5e8;
+  box-shadow:
+    0.25em 0 #c2f5e8,
+    -0.25em 0 #c2f5e8;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .benefit-sheet {
+    transition:
+      transform 0.46s cubic-bezier(0.28, 0.65, 0.24, 1),
+      visibility 0.28s,
+      opacity 0.28s ease-out;
+  }
+  .benefit-import svg {
+    transition: transform 0.2s ease-out;
+  }
+  .benefit-import:hover svg {
+    transform: translateX(4px);
+  }
+}
+@media (forced-colors: active) {
+  .benefit-options [aria-pressed='true'],
+  .benefit-paper {
+    border: 1px solid;
+  }
+}
+@media (max-width: 985px) {
+  #benefits {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 660px;
+  }
+  .benefit-example {
+    grid-area: auto;
+  }
+  .benefit-import {
+    justify-self: center;
+  }
+}
+@container (max-width: 509px) {
+  #benefit-pages {
+    --gutter: 32px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    max-width: 345px;
+  }
+  #benefit-pages > svg {
+    width: 42px;
+    padding: 8px;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .pdf-text {
+    grid-area: 2 / 1;
+  }
+  .formatted {
+    transform: translateY(calc(100% + var(--gutter)));
+  }
+  .benefit-sheet {
+    gap: 6px;
+  }
+  .benefit-sheet > span {
+    text-align: start;
+  }
+  .benefit-paper {
+    --inset: 16px;
+    font-size: 14px;
+  }
+  .by-hand .benefit-paper {
+    font-size: 16px;
+  }
+  .benefit-person span,
+  .benefit-line,
+  .benefit-paper strong:last-of-type,
+  .benefit-paper > div:last-child {
+    display: none;
+  }
+  .formatted .benefit-person {
+    padding-block: 0.66em;
+  }
+  .formatted .benefit-person b {
+    font-size: 1.4em;
+  }
+  .benefit-paper strong {
+    margin: 0.55em 0 0.2em;
+  }
+  .benefit-line + .benefit-job {
+    margin-top: 0.4em;
+  }
+}

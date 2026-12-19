@@ -121,7 +121,9 @@ test('the feature index reaches each example and every chapter has a heading', a
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#why')
   const titles = page.locator('main h1,main h2')
-  await expect(titles).toHaveCount(14) // The FAQ and its final call to action have separate titles.
+  await expect(titles).toHaveCount(17)
+  for (const section of await page.locator('main section').all())
+    await expect(section.locator('h1, h2')).toHaveCount(1)
   const index = page.locator('.tour-index a')
   await expect(index).toHaveCount(8)
   for (const link of await index.all()) {
@@ -220,11 +222,12 @@ test('file guidance and ResumeSuper help point to app actions without offering f
         'Import a PDF',
         'My resumes',
         'Change template',
-        'Tailor a copy',
+        'Download editable Word file',
         'Saved achievements',
         'Restore this version',
-        'Download editable Word file',
+        'Tailor a copy',
         'restore the backup',
+        'Test PDF text order',
       ],
     ],
     [
@@ -234,11 +237,12 @@ test('file guidance and ResumeSuper help point to app actions without offering f
         'Impor PDF',
         'Daftar CV',
         'Ganti templat',
-        'Sesuaikan salinan',
+        'Unduh dokumen Word',
         'Pencapaian tersimpan',
         'Pulihkan versi ini',
-        'Unduh dokumen Word',
+        'Sesuaikan salinan',
         'pulihkan cadangan',
+        'Uji urutan teks PDF',
       ],
     ],
   ] as const) {
