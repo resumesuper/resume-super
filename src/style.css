@@ -104,8 +104,9 @@ svg {
   color: var(--ui-teal);
   font-weight: inherit;
 }
+/* The editor wordmark uses the active interface font. Loading a template
+   typeface here would fetch it before the applicant has chosen that design. */
 .brand {
-  font-family: var(--ui-display);
   display: flex;
   align-items: center;
   gap: 9px;
