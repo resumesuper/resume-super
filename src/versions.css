@@ -45,8 +45,7 @@ dialog:has(.version-panel) {
 .version-current span {
   font-size: 12px;
 }
-.version-row + .version-row,
-.achievement-row {
+.version-row + .version-row {
   border-top: 1px solid var(--border);
 }
 .version-row:hover {
@@ -64,6 +63,7 @@ dialog:has(.version-panel) {
 }
 .version-meta,
 .version-style {
+  overflow-wrap: anywhere;
   display: block;
   margin-top: 5px;
   font-size: 12px;
@@ -112,11 +112,86 @@ dialog:has(.version-panel) {
   flex: 1 1 auto;
   padding: 6px 10px;
 }
-.version-panel .achievement-target {
-  margin: 12px 0;
+dialog:has(.saved-content) {
+  width: min(558px, calc(100% - 24px));
+}
+.saved-content .fine {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.content-empty {
+  text-align: center;
+  padding: 20px;
+  background: var(--pale);
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+.content-empty svg {
+  display: block;
+  margin: 0 auto 12px;
+  width: 32px;
+  height: 32px;
+  color: var(--blue);
+}
+.content-empty p {
+  max-width: 37ch;
+  margin: 6px auto 0;
+}
+.content-filters {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  gap: 8px;
+}
+.saved-content :is(input, select, textarea) {
+  font:
+    400 16px/1.5 Inter,
+    sans-serif;
+  min-height: 44px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #c7d1e1;
+  color: inherit;
+  padding: 9px 10px;
+  width: 100%;
+}
+.content-filters input {
+  min-width: 0;
+  flex: 2 1 210px;
+  margin: 0;
+}
+.content-filters select {
+  flex: 1 1 190px;
+  min-width: 0;
+}
+.content-count {
+  font-size: 12px;
+  margin: 16px 0 8px;
+  color: var(--slate);
 }
 .achievement-row {
-  padding: 16px 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.achievement-row + .achievement-row {
+  margin-top: 10px;
+}
+.content-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.content-heading span {
+  background: var(--pale);
+  color: #234693;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
 }
 .achievement-row .version-actions {
   justify-content: end;
@@ -124,12 +199,18 @@ dialog:has(.version-panel) {
 .achievement-row .btn {
   flex: 0 1 auto;
 }
+.achievement-row [data-delete-achievement] {
+  margin-right: auto;
+  width: 44px;
+  color: #aa2e38;
+}
 .achievement-text {
   white-space: pre-wrap;
-  margin: 6px 0;
+  margin: 8px 0 12px;
   line-height: 1.55;
   color: var(--slate);
 }
+.copy-feedback:empty,
 .achievement-status:empty {
   display: none;
 }
@@ -144,22 +225,25 @@ dialog:has(.version-panel) {
   display: block;
   font-weight: 600;
 }
-#achievement-form :is(input, textarea) {
-  font:
-    400 16px/1.5 Inter,
-    sans-serif;
+#achievement-form :is(select, textarea) {
+  display: block;
+  margin: 6px 0 18px;
 }
 #achievement-form textarea {
-  display: block;
   resize: vertical;
-  padding: 10px;
-  width: 100%;
-  border: 1px solid #c7d1e1;
-  border-radius: 7px;
-  margin: 6px 0 18px;
-  color: inherit;
 }
-.version-panel :is(textarea, [tabindex], summary):focus-visible {
+.version-panel :is(select, textarea, [tabindex], summary):focus-visible {
   outline: 3px solid #234693;
   outline-offset: 2px;
+}
+@media (max-width: 390px) {
+  .achievement-row {
+    padding: 10px;
+  }
+  .achievement-row .btn {
+    padding-inline: 8px;
+  }
+  .achievement-row .btn:not([data-delete-achievement]) svg {
+    display: none;
+  }
 }

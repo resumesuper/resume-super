@@ -21,33 +21,59 @@ export const id: Record<string, string> = {
   Back: 'Kembali',
   'Restore this version': 'Pulihkan versi ini',
   'Saved achievements': 'Pencapaian tersimpan',
+  'Saved content': 'Konten tersimpan',
+  'Unable to open saved content. Check browser storage and try again.':
+    'Konten tersimpan tidak bisa dibuka. Periksa penyimpanan peramban lalu coba lagi.',
+  Achievements: 'Pencapaian',
   'Replace selected text': 'Ganti teks yang dipilih',
   'Insert at the cursor': 'Sisipkan di posisi kursor',
-  'Select a field on your resume first to insert saved text.':
-    'Pilih kolom di CV terlebih dahulu untuk menyisipkan teks yang disimpan.',
+  'Select a field in the editor to insert saved text.':
+    'Pilih kolom di editor untuk menyisipkan teks tersimpan.',
   Delete: 'Hapus',
   Insert: 'Sisipkan',
   'Save selected text': 'Simpan teks pilihan',
   'Save field text': 'Simpan isi kolom',
-  'New achievement': 'Pencapaian baru',
-  'Save a result or accomplishment here to reuse it across resumes.':
-    'Simpan hasil atau pencapaian di sini untuk digunakan kembali di CV lain.',
-  'Saved achievements stay in this browser and are separate from your resume backups.':
-    'Pencapaian disimpan di peramban ini dan terpisah dari cadangan CV.',
+  'Add text': 'Tambah teks',
+  'Keep your best wording handy': 'Gunakan kembali tulisan terbaik Anda',
+  'Save a summary, a skill or a paragraph from a cover letter to use in another application.':
+    'Simpan ringkasan, keahlian, atau paragraf surat lamaran untuk digunakan dalam lamaran lain.',
+  'Search saved content': 'Cari konten tersimpan',
+  'Search by name or text': 'Cari nama atau teks',
+  'Filter by category': 'Saring menurut kategori',
+  'All categories': 'Semua kategori',
+  'No matching text': 'Tidak ada teks yang cocok',
+  'Clear filters': 'Hapus filter',
+  'Saved content stays in this browser and is separate from resume backups.':
+    'Konten tersimpan hanya ada di peramban ini dan terpisah dari cadangan CV.',
+  'Copy text': 'Salin teks',
+  'Text copied.': 'Teks disalin.',
+  'Copying is blocked. Use your device’s Copy command.':
+    'Penyalinan diblokir. Gunakan perintah Salin di perangkat Anda.',
   'The field changed. Select it again before inserting.':
     'Isi kolom berubah. Pilih kembali sebelum menyisipkan teks.',
   'Achievement name': 'Nama pencapaian',
   'Achievement text': 'Teks pencapaian',
+  Category: 'Kategori',
+  Name: 'Nama',
+  Text: 'Teks',
   Cancel: 'Batal',
   'Save achievement': 'Simpan pencapaian',
+  'Save text': 'Simpan teks',
   'Choose a shorter passage.': 'Pilih teks yang lebih pendek.',
-  'Enter a name and achievement text.': 'Masukkan nama dan teks pencapaian.',
+  'Enter a name and text.': 'Masukkan nama dan teks.',
   'Achievement saved.': 'Pencapaian disimpan.',
+  'Text saved.': 'Teks disimpan.',
   'Unable to save. Keep a copy of your text and try again.':
     'Gagal menyimpan. Salin teks Anda dan coba lagi.',
   'Delete achievement?': 'Hapus pencapaian?',
-  'Text already inserted in resumes stays there.': 'Teks yang sudah disisipkan di CV tetap ada.',
+  'Delete saved text?': 'Hapus teks tersimpan?',
+  'Text already inserted in resumes and cover letters stays there.':
+    'Teks yang sudah disisipkan di CV dan surat lamaran tetap ada.',
   'Delete achievement': 'Hapus pencapaian',
+  'Delete text': 'Hapus teks',
   'Achievement deleted.': 'Pencapaian dihapus.',
+  'Text deleted.': 'Teks dihapus.',
+  'Saved content changed in another tab. Close and reopen to refresh.':
+    'Konten tersimpan berubah di tab lain. Tutup lalu buka kembali untuk melihat perubahan.',
   'Unable to delete. Try again.': 'Gagal menghapus. Coba lagi.',
 }

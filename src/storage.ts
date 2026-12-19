@@ -17,7 +17,9 @@ const versionRange = (id: string) =>
 export class ConflictError extends Error {
   constructor(public current?: Draft) {
     super(
-      current ? 'This resume has newer changes in another tab.' : 'This resume was removed in another tab.',
+      current
+        ? 'This document has newer changes in another tab.'
+        : 'This document was removed in another tab.',
     )
     this.name = 'ConflictError'
   }
@@ -146,7 +148,17 @@ export function restoreVersion({ id, revision }: Draft, selected: number): Promi
   })
 }
 
-export type Achievement = { id: string; name: string; text: string; createdAt: number }
+// Older entries have no category. Keep their keys and the same revision
+// marker so a pending Clear device confirmation covers every kind of text.
+export type ContentCategory =
+  'achievement' | 'summary' | 'work' | 'project' | 'skills' | 'education' | 'letter'
+export type Achievement = {
+  id: string
+  name: string
+  text: string
+  createdAt: number
+  category?: ContentCategory
+}
 const achievementKey = (id: string) => ['achievement', id]
 
 export function listAchievements(): Promise<Achievement[]> {
@@ -157,20 +169,35 @@ export function listAchievements(): Promise<Achievement[]> {
   })
 }
 
-export function saveAchievement(name: string, text: string): Promise<Achievement> {
+export function saveAchievement(
+  name: string,
+  text: string,
+  category: ContentCategory = 'achievement',
+): Promise<Achievement> {
   return transaction('readwrite', async (_, meta) => {
     if (!name.trim() || name.length > 80 || !text.trim() || text.length > LIMITS.line)
       throw new Error('Check the name and achievement text.')
-    const item = { id: crypto.randomUUID(), createdAt: Date.now(), name: name.trim(), text }
+    const item = { id: crypto.randomUUID(), createdAt: Date.now(), name: name.trim(), text, category }
     await request(meta.add(item, achievementKey(item.id)))
     await request(meta.put(crypto.randomUUID(), achievementRevision))
     return item
   })
 }
 
-export function deleteAchievement(id: string): Promise<void> {
+export function deleteAchievement(expected: Achievement): Promise<void> {
   return transaction('readwrite', async (_, meta) => {
-    await request(meta.delete(achievementKey(id)))
+    const key = achievementKey(expected.id)
+    const saved: Achievement | undefined = await request(meta.get(key))
+    if (
+      !saved ||
+      saved.id !== expected.id ||
+      saved.createdAt !== expected.createdAt ||
+      saved.name !== expected.name ||
+      saved.text !== expected.text ||
+      saved.category !== expected.category
+    )
+      throw new ConflictError()
+    await request(meta.delete(key))
     await request(meta.put(crypto.randomUUID(), achievementRevision))
   })
 }
@@ -237,7 +264,7 @@ export async function clearAll(expected: Snapshot, legacy: string | null): Promi
       (await request(meta.get(achievementRevision))) !== expected.achievements ||
       localStorage.getItem(legacyKey) !== legacy
     )
-      throw new Error('Your library changed in another tab. Reopen My resumes before clearing this device.')
+      throw new Error('Your library changed in another tab. Reopen My documents before clearing this device.')
     await request(docs.clear())
     await request(meta.clear())
   })
@@ -260,7 +287,7 @@ export function readLibrary(): Promise<Library & { snapshot: Snapshot }> {
         drafts.push(validateDraft(row))
       } catch {
         warning =
-          'Some local resumes could not be read. Their data is still stored. Try updating ResumeSuper before clearing site data.'
+          'Some local documents could not be read. Their data is still stored. Try updating ResumeSuper before clearing site data.'
       }
     }
     drafts.sort((a, b) => b.updatedAt - a.updatedAt)

@@ -52,7 +52,7 @@ function toolbar(get: () => SelectionEdit | undefined) {
   bar.innerHTML = `<button type="button" aria-label="Bold" title="Bold (Ctrl/⌘ B)"><b>B</b></button>
   <button type="button" aria-label="Italic" title="Italic (Ctrl/⌘ I)"><em>I</em></button>
   <button type="button" aria-label="Edit link" title="Edit link (Ctrl/⌘ K)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 15l6-6M11 6l2-2a5 5 0 0 1 7 7l-3 3M13 18l-2 2a5 5 0 0 1-7-7l3-3"/></svg></button>
-  <button type="button" data-action="achievements" aria-label="Saved achievements" title="Saved achievements">${icon('library')}</button>`
+  <button type="button" data-action="achievements" aria-label="Saved content" title="Saved content">${icon('library')}</button>`
   bar.onmousedown = (e) => e.preventDefault()
   const actions: Effect[] = ['bold', 'italic', 'href']
   const buttons = bar.querySelectorAll('button')
