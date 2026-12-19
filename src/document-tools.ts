@@ -9,7 +9,7 @@ export function letterPicker(drafts: Draft[]) {
   return (
     `<div class="letter-start"><img src="${guide('letter')}" alt="">
   <div><h3>Standalone letter</h3><p>Write a letter with its own contact details and design.</p>
-  <button class="btn primary" data-action="blank-letter">${icon('plus')}Start a blank letter</button></div></div>` +
+  <button class="ui-button ui-primary" data-action="blank-letter">${icon('plus')}Start a blank letter</button></div></div>` +
     (resumes.length
       ? `<h3>Match a resume</h3><p>Share contact details and design. If a letter already exists, it will open for editing.</p>` +
         resumes
@@ -71,7 +71,7 @@ export function editTags(doc: Draft, drafts: Draft[]) {
   return `<form data-doc="${escape(doc.id)}" data-submit="save-tags">
   <p id="tags-tip">Separate tags with commas. Use up to 8 tags, each up to 30 characters.</p>
   <input id="rename-input" aria-label="Tags" aria-describedby="tags-tip" autocomplete="off" value="${escape(doc.tags?.join(', ') ?? '')}">
-  <div class="known-tags">${[...labels].map((label) => `<button type="button" translate="no">${escape(label)}</button>`).join('')}</div>
+  <div class="known-tags">${[...labels].map((label) => `<button class="ui-button" type="button" translate="no">${escape(label)}</button>`).join('')}</div>
   <button class="btn primary wide">Save tags</button></form>`
 }
 export function tagInput() {
@@ -116,8 +116,8 @@ export function inspectLayout(id: string, order: string[]) {
     $('small', dialog).textContent = `${index + 1} / ${list.length}`
   }
   $('.layout-inspector').innerHTML =
-    `<div><button class="btn" aria-label="Previous template">${icon('back')}</button>
-  <div aria-live="polite"><b></b> <small></small></div><button class="btn" aria-label="Next template">${icon('next')}</button></div>
+    `<div><button class="ui-icon" aria-label="Previous template">${icon('back')}</button>
+  <div aria-live="polite"><b></b> <small></small></div><button class="ui-icon" aria-label="Next template">${icon('next')}</button></div>
   <img alt=""><p></p><button class="btn primary wide" data-action="select-template">Use this template</button>`
   const [prev, next] = document.querySelectorAll<HTMLButtonElement>('.layout-inspector > div button')
   prev.onclick = () => {

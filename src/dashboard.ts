@@ -14,8 +14,8 @@ const layouts = [
 ]
 export type View = 'all' | 'resumes' | 'letters'
 function start(letters: boolean, welcome = false) {
-  return `<div class="desk-actions">${letters ? '' : `<button class="desk-new" data-action="new">${icon('plus')}New resume</button>`}
-<button class="${letters ? 'desk-new' : ''}" data-action="new-letter">${icon('email')}New cover letter</button>${letters || welcome ? '' : `<button data-action="import-file">${icon('upload')}Import PDF or Word</button>`}</div>`
+  return `<div class="desk-actions">${letters ? '' : `<button class="ui-button ui-primary desk-new" data-action="new">${icon('plus')}New resume</button>`}
+<button class="ui-button${letters ? ' ui-primary desk-new' : ''}" data-action="new-letter">${icon('email')}New cover letter</button>${letters || welcome ? '' : `<button class="ui-button" data-action="import-file">${icon('upload')}Import PDF or Word</button>`}</div>`
 }
 
 function cards(drafts: Draft[], letters: boolean) {
@@ -51,9 +51,9 @@ function cards(drafts: Draft[], letters: boolean) {
       </button>
       <div class="desk-row-actions">${
         trashed
-          ? `<button data-action="permanent" aria-describedby="desk-doc-${index}" ${attrs}>${icon('delete')}Delete permanently</button>`
-          : `${kind ? `<button data-action="copy" aria-describedby="desk-doc-${index}" ${attrs}>${icon('copy')}Duplicate</button>` : letters ? `<button data-action="open-doc" aria-describedby="desk-doc-${index}" ${attrs}>${icon('page')}Open resume</button>` : `<button data-action="open-letter" aria-describedby="desk-doc-${index}" ${attrs}>${icon('email')}${letter ? 'Cover letter' : 'Add cover letter'}</button>`}
-        <button data-action="doc-actions" aria-describedby="desk-doc-${index}" aria-haspopup="dialog" ${attrs}>${icon('more')}More</button>`
+          ? `<button class="ui-button ui-quiet" data-action="permanent" aria-describedby="desk-doc-${index}" ${attrs}>${icon('delete')}Delete permanently</button>`
+          : `${kind ? `<button class="ui-button ui-quiet" data-action="copy" aria-describedby="desk-doc-${index}" ${attrs}>${icon('copy')}Duplicate</button>` : letters ? `<button class="ui-button ui-quiet" data-action="open-doc" aria-describedby="desk-doc-${index}" ${attrs}>${icon('page')}Open resume</button>` : `<button class="ui-button ui-quiet" data-action="open-letter" aria-describedby="desk-doc-${index}" ${attrs}>${icon('email')}${letter ? 'Cover letter' : 'Add cover letter'}</button>`}
+        <button class="ui-button ui-quiet" data-action="doc-actions" aria-describedby="desk-doc-${index}" aria-haspopup="dialog" ${attrs}>${icon('more')}More</button>`
       }</div></article>`
     })
     .join('')
@@ -97,10 +97,10 @@ function display(drafts: Draft[], letters: boolean) {
 function starter() {
   return `<section class="desk-templates" aria-labelledby="desk-layouts">
     <div class="desk-line"><h2 id="desk-layouts">Start with a template</h2>
-      <div class="desk-scroll"><button data-scroll="earlier" aria-label="Previous layouts">${icon('back')}</button>
-      <button data-scroll="later" aria-label="Next layouts">${icon('next')}</button></div>
+      <div class="desk-scroll"><button class="ui-icon" data-scroll="earlier" aria-label="Previous layouts">${icon('back')}</button>
+      <button class="ui-icon" data-scroll="later" aria-label="Next layouts">${icon('next')}</button></div>
     </div>
-    <div class="layout-filter"><button aria-pressed="true" data-columns="all">All templates</button><button aria-pressed="false" data-columns="one">One column</button><button aria-pressed="false" data-columns="two">Two columns</button></div>
+    <div class="layout-filter ui-tabs" role="group" aria-labelledby="desk-layouts"><button aria-pressed="true" data-columns="all">All templates</button><button aria-pressed="false" data-columns="one">One column</button><button aria-pressed="false" data-columns="two">Two columns</button></div>
     <div class="desk-rail"></div></section>`
 }
 function layoutTiles(columns: string) {
@@ -113,7 +113,7 @@ function layoutTiles(columns: string) {
         description,
       }) => `<div class="desk-layout"><button data-action="select-template" data-template="${id}" aria-label="Start with ${name}" aria-description="${escape(description)}">
         <span data-look="${id}"><img loading="lazy" src="${guide(id)}" alt=""></span><b>${name}${icon('next')}</b>
-    </button><button data-action="inspect-layout" data-layout="${id}" aria-label="Preview ${name}" aria-haspopup="dialog">${icon('fit')}</button></div>`,
+    </button><button class="ui-icon" data-action="inspect-layout" data-layout="${id}" aria-label="Preview ${name}" aria-haspopup="dialog">${icon('fit')}</button></div>`,
     )
     .join('')
 }
@@ -135,21 +135,21 @@ export function dashboard(
   const tag = $<HTMLSelectElement>('#desk-tag')?.value || ''
   const title = trash ? 'Trash' : letters ? 'Cover letters' : view === 'resumes' ? 'Resumes' : 'My documents'
   const empty = !visible.length && !trash
-  const restore = `<button data-action="restore">${icon('reset')}Restore backup</button>`
+  const restore = `<button class="ui-button ui-quiet" data-action="restore">${icon('reset')}Restore backup</button>`
   const search = $<HTMLInputElement>('#desk-search')?.value || ''
   const sort = $<HTMLSelectElement>('#desk-sort')?.value || 'recent'
   root.innerHTML = `<div class="desk-nav"><div class="desk-width">
-    <a href="/" aria-label="ResumeSuper home"><img src="/mark.svg" width="34" height="34" alt="">ResumeSuper</a>
+    <a href="/" aria-label="ResumeSuper home"><img src="/mark.svg" width="34" height="34" alt=""><span translate="no">Resume<b>Super</b></span></a>
     <nav aria-label="Documents">
-      <button data-action="library" ${trash ? '' : 'aria-current="page"'}>${icon('library')}My documents</button>
-      <button data-action="saved-content" aria-haspopup="dialog">${icon('project')}Saved content</button>
-      <button data-action="trashed" ${trash ? 'aria-current="page"' : ''}>${icon('delete')}Trash${count ? `<span>${count}</span>` : ''}</button>
+      <button class="ui-button ui-quiet" data-action="library" ${trash ? '' : 'aria-current="page"'}>${icon('library')}My documents</button>
+      <button class="ui-button ui-quiet" data-action="saved-content" aria-haspopup="dialog">${icon('project')}Saved content</button>
+      <button class="ui-button ui-quiet" data-action="trashed" ${trash ? 'aria-current="page"' : ''}>${icon('delete')}Trash${count ? `<span>${count}</span>` : ''}</button>
     </nav>
-    <button data-action="language" aria-label="Language">${icon('website')}<span>${lang().toUpperCase()}</span></button>
+    <button class="ui-button ui-quiet" data-action="language" aria-label="Language">${icon('website')}<span>${lang().toUpperCase()}</span></button>
   </div></div>
   <div class="desk-width desk-body">
-    ${trash ? '' : `<div class="desk-views" role="group" aria-label="Document type">${(['all', 'resumes', 'letters'] as const).map((tab) => `<button data-action="document-view" data-view="${tab}" aria-pressed="${tab === view}">${tab === 'all' ? 'All' : tab === 'letters' ? 'Cover letters' : 'Resumes'}</button>`).join('')}</div>`}
-    ${warning ? `<div class="desk-alert" role="alert">${icon('warning')}<div>${escape(warning)}</div>${legacy ? '<button data-action="legacy">Save original Phase 1 file</button>' : ''}<button data-action="library">Try again</button></div>` : ''}
+    ${trash ? '' : `<div class="desk-views ui-tabs" role="group" aria-label="Document type">${(['all', 'resumes', 'letters'] as const).map((tab) => `<button data-action="document-view" data-view="${tab}" aria-pressed="${tab === view}">${tab === 'all' ? 'All' : tab === 'letters' ? 'Cover letters' : 'Resumes'}</button>`).join('')}</div>`}
+    ${warning ? `<div class="desk-alert" role="alert">${icon('warning')}<div>${escape(warning)}</div>${legacy ? '<button class="ui-button ui-quiet" data-action="legacy">Save original Phase 1 file</button>' : ''}<button class="ui-button ui-quiet" data-action="library">Try again</button></div>` : ''}
     ${
       empty
         ? `<div class="desk-welcome empty-list">
@@ -157,7 +157,7 @@ export function dashboard(
           <h1 tabindex="-1">${letters ? 'Write a cover letter' : warning ? title : count ? 'Start a new resume' : 'Create your first resume'}</h1>
           <p>${letters ? (!hasResumes ? 'Start a letter on its own. You can add a matching letter to any resume you create later.' : 'Start with a blank letter or match a resume you’ve already written. You can download each one separately.') : count ? 'Your previous work is in Trash. You can restore it at any time.' : 'Start with a blank page or bring your own file. You can change the design as you write.'}</p>
           ${start(letters, true)}
-          <div class="welcome-files">${letters ? `<button data-action="new">${icon('plus')}New resume</button>` : `<button data-action="import-file">${icon('upload')}Import PDF or Word</button>`}${restore}</div>
+          <div class="welcome-files">${letters ? `<button class="ui-button ui-quiet" data-action="new">${icon('plus')}New resume</button>` : `<button class="ui-button ui-quiet" data-action="import-file">${icon('upload')}Import PDF or Word</button>`}${restore}</div>
         </div><img class="desk-art" src="${letters ? guide('letter') : '/desk.svg'}" alt="">
       </div>${letters ? '' : starter()}`
         : `<div class="desk-line desk-title"><h1 tabindex="-1">${title}</h1>${trash ? '' : start(letters)}</div>
@@ -168,15 +168,15 @@ export function dashboard(
             : visible.length
               ? `<div class="desk-tools"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="desk-search" type="search" placeholder="Search by title, name, job or tag" aria-label="Search documents" autocomplete="off"></label>
           ${tags.length ? `<select id="desk-tag" aria-label="Filter by tag"><option value="">All tags</option>${tags.map((tag) => `<option translate="no" value="${escape(tag)}">${escape(tag)}</option>`).join('')}</select>` : ''}
-          <select id="desk-sort"  aria-label="Sort documents"><option value="recent">Last edited</option><option value="name">Title A–Z</option><option value="reverse">Title Z–A</option><option value="old">Oldest first</option></select></div>
+          <select id="desk-sort" aria-label="Sort documents"><option value="recent">Last edited</option><option value="name">Title A–Z</option><option value="reverse">Title Z–A</option><option value="old">Oldest first</option></select></div>
           <div class="desk-results" role="status"></div><div class="desk-grid"></div>`
-              : '<div class="desk-none empty-list">Trash is empty.<button data-action="library">Back to documents</button></div>'
+              : `<div class="desk-none empty-list">${icon('delete')}Trash is empty.<button class="ui-button" data-action="library">Back to documents</button></div>`
         }`
     }
     <div class="desk-footer"><div>${icon('lock')}<span>${snapshot ? 'Stored in this browser. Back up your work before clearing site data or changing devices.' : 'Local saving is unavailable. Download an editable backup before leaving.'}</span></div>
-      ${drafts.length && snapshot ? `<button data-action="all-backups">${icon('download')}${warning ? 'Back up readable documents' : 'Back up all'}</button>` : ''}
+      ${drafts.length && snapshot ? `<button class="ui-button ui-quiet" data-action="all-backups">${icon('download')}${warning ? 'Back up readable documents' : 'Back up all'}</button>` : ''}
       ${empty ? '' : restore}
-      ${snapshot && (drafts.length || warning || snapshot.achievements) ? '<button data-action="clear-local">Clear device</button>' : ''}
+      ${snapshot && (drafts.length || warning || snapshot.achievements) ? '<button class="ui-button ui-quiet" data-action="clear-local">Clear device</button>' : ''}
     </div>
   </div>`
   document.title = t(title) + ' | ResumeSuper'
@@ -236,7 +236,7 @@ export function dashboard(
     display(results, letters)
     $('.desk-results').innerHTML = results.length
       ? `<span class="sr">Results</span><span class="sr"> ${results.length}</span>`
-      : '<div class="desk-none">No matching documents<button type="button">Clear search</button></div>'
+      : `<div class="desk-none">${icon('page')}No matching documents<button class="ui-button" type="button">Clear search</button></div>`
     if (!results.length)
       $('.desk-none button').onclick = () => {
         input.value = ''
