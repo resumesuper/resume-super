@@ -73,8 +73,17 @@ test('page and photo choices are reversible, persist and leave a blank resume em
   await action(page, 'design')
   await numbering.press('Space')
   await expect(page.locator('.page-number')).toHaveCount(0)
-  await page.locator('input[data-setting=hidePhoto]').press('Space')
-  await expect(photo).toHaveAttribute('src', data.photo)
+  await page.locator('#photo-file').setInputFiles({
+    name: 'replacement.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from(data.photo.split(',')[1], 'base64'),
+  })
+  await expect(page.locator('#toast')).toContainText('Photo replaced')
+  await expect(photo).toHaveCount(0)
+  const hidden = page.locator('input[data-setting=hidePhoto]')
+  await expect(hidden).toBeChecked()
+  await hidden.press('Space')
+  await expect(photo).toHaveAttribute('src', /^data:image\/jpeg;/)
 })
 
 test('numbered resume and matching letter retain page order and omit hidden photos in all exports', async ({

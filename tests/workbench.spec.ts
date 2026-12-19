@@ -96,6 +96,36 @@ test('plain text keeps visible words together and files use the chosen name with
   await expect(page.locator('#file-formats')).toBeFocused()
 })
 
+test('failed exports keep the chosen file name when retrying or switching formats', async ({ page }) => {
+  await start(page)
+  await page.locator('.fullName').fill('Dana Brooks')
+  for (const [format, retry, extension] of [
+    ['download', 'retry-download', 'pdf'],
+    ['word', 'word', 'docx'],
+    ['word', 'download', 'pdf'],
+  ]) {
+    // Fail a single save after the file has been built. The next click must
+    // really download a file, without leaking the draft title into its name.
+    await page.evaluate(() => {
+      const click = HTMLAnchorElement.prototype.click
+      HTMLAnchorElement.prototype.click = function () {
+        HTMLAnchorElement.prototype.click = click
+        throw new Error('Simulated save failure')
+      }
+    })
+    await page.locator('#file-formats').click()
+    await page.locator('#export-name').fill('Teaching application')
+    await page.locator('[data-format="' + format + '"]').click()
+    const recovery = page.locator('dialog[open] [data-action="' + retry + '"]')
+    await expect(recovery).toBeVisible()
+    const pending = page.waitForEvent('download')
+    await recovery.click()
+    expect((await pending).suggestedFilename()).toBe('Teaching application.' + extension)
+    await expect(page.locator('#file-formats')).toBeEnabled()
+    await expect(page.locator('#doc-title')).toHaveText('My Resume')
+  }
+})
+
 test('the export menu keeps blank and example protection and preserves the file name through confirmation', async ({
   page,
 }) => {

@@ -22,6 +22,8 @@ const id: Record<string, string> = {
   Layout: 'Tata letak',
   'Hide photo': 'Sembunyikan foto',
   'Photo hidden': 'Foto disembunyikan',
+  'Photo replaced. It stays hidden until you show it in Design.':
+    'Foto diganti. Foto tetap tersembunyi hingga Anda menampilkannya di Desain.',
   'Page numbers': 'Nomor halaman',
   'Hidden photos stay in your editable backup.':
     'Foto yang disembunyikan tetap ada di cadangan yang bisa diedit.',

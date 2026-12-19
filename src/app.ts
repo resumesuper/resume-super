@@ -1070,7 +1070,7 @@ document.addEventListener('click', (e) => {
     case 'retry-download': {
       const photo = $<HTMLImageElement>('.portrait img')
       if (photo && !photo.naturalWidth) photo.src = photo.src
-      void download()
+      void download(false, el.dataset.filename)
       break
     }
     case 'rename':
@@ -1357,7 +1357,7 @@ document.addEventListener('click', (e) => {
     case 'word':
     case 'print':
     case 'download':
-      requestExport(action)
+      requestExport(action, el.dataset.filename)
       break
     default:
       files.run(action, el)
@@ -1385,9 +1385,10 @@ photoInput.addEventListener('change', async () => {
     img.close()
     if (current !== data || exporting || files.busy) return toast('Please choose the photo again.')
     update(() => {
+      if (!data.photo) delete data.design.hidePhoto
       data.photo = canvas.toDataURL('image/jpeg', 0.9)
-      delete data.design.hidePhoto
     })
+    if (data.design.hidePhoto) toast('Photo replaced. It stays hidden until you show it in Design.')
   } catch {
     toast('Could not load this photo. Try another JPG, PNG or WebP.')
   }
@@ -1580,7 +1581,10 @@ async function download(word = false, name = exportName()) {
     button.removeAttribute('aria-busy')
     button.innerHTML = icon('download') + '<span>Download PDF</span>'
     if (restoreFocus || recovery) (restoreFocus ?? button).focus({ preventScroll: true })
-    if (recovery) modal(word ? 'Word export' : 'Use browser PDF export', recovery)
+    if (recovery) {
+      modal(word ? 'Word export' : 'Use browser PDF export', recovery)
+      for (const option of all('.choice', dialog)) option.dataset.filename = name
+    }
   }
 }
 resize()
