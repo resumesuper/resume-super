@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="id" fill="#344155" font-family="Inter, Arial, sans-serif">
+<rect width="210" height="297" fill="white"/>
+<text x="14" y="27" font-size="17.5" font-weight="700" fill="#16243b" letter-spacing="-.035em">Nama Anda</text>
+<text x="119" y="27" font-size="9" font-weight="600" fill="#495e76">Posisi tujuan</text>
+<text x="14" y="43" font-size="8" fill="#34445a">Email</text>
+<text x="48" y="43" font-size="8" fill="#34445a">Telepon</text>
+<text x="92" y="43" font-size="8" fill="#34445a">Kota</text>
+<text x="123" y="43" font-size="8" fill="#34445a">Situs web</text>
+<text x="14" y="69" font-size="9" fill="#40516a">Tanggal</text>
+<text x="14" y="86" font-size="9">Nama penerima dan perusahaan</text>
+<text x="14" y="106" font-size="10.5" font-weight="700" fill="#495e76">Lamaran untuk posisi [jabatan]</text>
+<text x="14" y="126" font-size="9">Dengan hormat,</text>
+<text x="14" y="145" font-size="9">Jelaskan mengapa Anda tertarik pada</text>
+<text x="14" y="158" font-size="9">posisi dan perusahaan ini.</text>
+<text x="14" y="177" font-size="9">Pilih satu keahlian yang dibutuhkan.</text>
+<text x="14" y="190" font-size="9">Berikan contoh penggunaannya dan</text>
+<text x="14" y="203" font-size="9">ceritakan hasil yang Anda capai.</text>
+<text x="14" y="222" font-size="9">Akhiri dengan ucapan terima kasih.</text>
+<text x="14" y="244" font-size="9">Hormat saya,</text>
+<text x="14" y="258" font-size="9" font-weight="600" fill="#16243b">Nama Anda</text>
+</svg>

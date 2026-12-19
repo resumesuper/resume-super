@@ -1,17 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" fill="none" stroke-linecap="round">
-  <path fill="white" d="M0 0h210v297H0z"/>
-  <path fill="#08678b" d="M15 15h4v34h-4z"/>
-  <path stroke="#17283f" stroke-width="10" d="M31 20h83"/>
-  <path stroke="#08678b" stroke-width="4.5" d="M28 33h50"/>
-  <path stroke="#9fb5c4" stroke-width="3" d="M34 45h39M91 45h28M137 45h20"/>
-  <path stroke="#08678b" stroke-width="4" d="M27 45h.1M84 45h.1M130 45h.1"/>
-  <path stroke="#8ebaca" stroke-width="1.5" d="M127 61v226"/>
-  <path fill="#08678b" d="M15 60h5v5h-5zM15 100h5v5h-5zM15 194h5v5h-5zM15 243h5v5h-5zM136 60h5v5h-5zM136 108h5v5h-5zM136 149h5v5h-5zM136 204h5v5h-5zM136 242h5v5h-5z"/>
-  <path stroke="#17283f" stroke-width="5" d="M27 62h35M27 102h58M27 196h34M27 245h43"/>
-  <path stroke="#08678b" stroke-width="5" d="M148 62h22M148 110h20M148 151h41M148 206h35M148 244h38"/>
-  <path stroke="#435c73" stroke-width="4" d="M17 114h55M17 155h45M17 208h47M17 257h54M138 163h46M138 183h38"/>
-  <path stroke="#478ba4" stroke-width="3" d="M17 122h34M17 163h39M17 216h40M17 265h45M138 171h22M138 191h24"/>
-  <path stroke="#8b9fb2" stroke-width="3" d="M90 114h26M90 155h26M90 208h26M90 257h26"/>
-  <path stroke="#b6c6d5" stroke-width="3" d="M17 73h95M17 80h99M17 87h68M25 131h89M25 138h75M25 146h86M25 172h90M25 179h83M25 225h89M25 232h55M138 73h52M138 80h49M138 87h55M138 94h34M138 121h54M138 128h52M138 135h27M138 217h55M138 224h43M138 255h46M138 262h21"/>
-  <path stroke="#08678b" stroke-width="3" d="M17 131h.1M17 138h.1M17 146h.1M17 172h.1M17 179h.1M17 225h.1M17 232h.1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="en" fill="#344155" font-family="Inter, Arial, sans-serif">
+<rect width="210" height="297" fill="white"/>
+<rect x="14" y="13" width="3" height="47" fill="#08678b"/>
+<text x="24" y="30" font-size="24" font-weight="700" fill="#16243b" font-family="'DM Sans', Arial, sans-serif" letter-spacing="-.035em">Your Name</text>
+<text x="24" y="45" font-size="11.4" font-weight="600" fill="#08678b" font-family="'DM Sans', Arial, sans-serif">Job title</text>
+<path transform="translate(24 52)" fill="none" stroke="#08678b" stroke-width=".8" stroke-linejoin="round" d="M.5 1.5h7v5h-7z M.5 1.5 4 4.3l3.5-2.8"/>
+<text x="35" y="59" font-size="8" fill="#34445a">Email</text>
+<path transform="translate(67 52)" fill="none" stroke="#08678b" stroke-width=".8" stroke-linejoin="round" d="M1 .6h1.7l.6 2-1 1q.6 1.4 2.1 2.1l1-1 2 .6V7q-2.1 1.2-5-1.5T1 .6Z"/>
+<text x="78" y="59" font-size="8" fill="#34445a">Phone</text>
+<path transform="translate(114 52)" fill="none" stroke="#08678b" stroke-width=".8" stroke-linejoin="round" d="M4 7.6Q1 4.6 1 3.4a3 3 0 0 1 6 0Q7 4.6 4 7.6ZM5 3.3a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/>
+<text x="125" y="59" font-size="8" fill="#34445a">City</text>
+<path transform="translate(152 52)" fill="none" stroke="#08678b" stroke-width=".8" stroke-linejoin="round" d="M.5 4a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0ZM4 .5Q1 4 4 7.5Q7 4 4 .5ZM.5 4h7"/>
+<text x="163" y="59" font-size="8" fill="#34445a">Website</text>
+<rect x="127" y="68" width="1" height="222" fill="#08678b" opacity="0.45"/>
+<rect x="14" y="76.5" width="5.5" height="5.5" fill="#08678b"/>
+<text x="23.5" y="83" font-size="9.7" font-weight="700" fill="#16243b" font-family="'DM Sans', Arial, sans-serif">Summary</text>
+<text x="14" y="99" font-size="8.2">Highlight your strengths</text>
+<text x="14" y="110.5" font-size="8.2">and the kind of work you</text>
+<text x="14" y="122" font-size="8.2">want to do next.</text>
+<rect x="14" y="138.5" width="5.5" height="5.5" fill="#08678b"/>
+<text x="23.5" y="145" font-size="9.7" font-weight="700" fill="#16243b" font-family="'DM Sans', Arial, sans-serif">Work Experience</text>
+<text x="14" y="161" font-size="9" font-weight="700" fill="#16243b" font-family="'DM Sans', Arial, sans-serif">Position</text>
+<text x="120" y="161" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Dates</text>
+<text x="14" y="173" font-size="8.5" font-weight="600" fill="#08678b">Company</text>
+<circle cx="15.5" cy="184" r="1.15" fill="#08678b"/>
+<text x="21" y="187" font-size="8.2">Show how you solved a</text>
+<text x="21" y="198.5" font-size="8.2">problem.</text>
+<circle cx="15.5" cy="209" r="1.15" fill="#08678b"/>
+<text x="21" y="212" font-size="8.2">Explain what changed as</text>
+<text x="21" y="223.5" font-size="8.2">a result.</text>
+<rect x="14" y="238.5" width="5.5" height="5.5" fill="#08678b"/>
+<text x="23.5" y="245" font-size="9.7" font-weight="700" fill="#16243b" font-family="'DM Sans', Arial, sans-serif">Education</text>
+<text x="14" y="261" font-size="9" font-weight="700" fill="#16243b" font-family="'DM Sans', Arial, sans-serif">Degree</text>
+<text x="120" y="261" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Year</text>
+<text x="14" y="273" font-size="8.5" font-weight="600" fill="#08678b">School</text>
+<rect x="134" y="76.5" width="5.5" height="5.5" fill="#08678b"/>
+<text x="143.5" y="83" font-size="9.7" font-weight="700" fill="#08678b" font-family="'DM Sans', Arial, sans-serif">Skills</text>
+<text x="134" y="99" font-size="8.2">List the tools</text>
+<text x="134" y="110.5" font-size="8.2">and skills you</text>
+<text x="134" y="122" font-size="8.2">use in this role.</text>
+<rect x="134" y="158.5" width="5.5" height="5.5" fill="#08678b"/>
+<text x="143.5" y="165" font-size="9.7" font-weight="700" fill="#08678b" font-family="'DM Sans', Arial, sans-serif">Languages</text>
+<text x="134" y="181" font-size="8.2">Include each</text>
+<text x="134" y="192.5" font-size="8.2">language and</text>
+<text x="134" y="204" font-size="8.2">your level.</text>
+<rect x="134" y="238.5" width="5.5" height="5.5" fill="#08678b"/>
+<text x="143.5" y="245" font-size="9.7" font-weight="700" fill="#08678b" font-family="'DM Sans', Arial, sans-serif">Training</text>
+<text x="134" y="261" font-size="9" font-weight="700" fill="#16243b" font-family="'DM Sans', Arial, sans-serif">Course title</text>
+<text x="134" y="273" font-size="8.2" font-weight="500" fill="#08678b">Provider</text>
 </svg>

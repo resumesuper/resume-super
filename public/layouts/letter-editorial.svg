@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="en" fill="#344155" font-family="Inter, Arial, sans-serif">
+<rect width="210" height="297" fill="white"/>
+<rect x="14" y="13" width="21" height="2" fill="#873969"/>
+<text x="14" y="36" font-size="22" font-weight="700" fill="#16243b" font-family="'Source Serif 4', Georgia, serif" letter-spacing="-.035em">Your Name</text>
+<text x="14" y="51" font-size="11.4" font-weight="500" fill="#873969">Job title</text>
+<text x="14" y="65" font-size="8" fill="#34445a">Email</text>
+<text x="48" y="65" font-size="8" fill="#34445a">Phone</text>
+<text x="86" y="65" font-size="8" fill="#34445a">City</text>
+<text x="115" y="65" font-size="8" fill="#34445a">Website</text>
+<text x="14" y="85" font-size="9" fill="#40516a">Date</text>
+<text x="14" y="102" font-size="9">Recipient and company</text>
+<text x="14" y="122" font-size="10.5" font-weight="700" fill="#873969">Application for [job title]</text>
+<text x="14" y="142" font-size="9">Dear Hiring Manager,</text>
+<text x="14" y="161" font-size="9">Explain why this role interests you and</text>
+<text x="14" y="174" font-size="9">what drew you to this company.</text>
+<text x="14" y="193" font-size="9">Choose one skill the job calls for. Give an</text>
+<text x="14" y="206" font-size="9">example of how you used it and what</text>
+<text x="14" y="219" font-size="9">changed as a result.</text>
+<text x="14" y="238" font-size="9">Thank the reader for their time.</text>
+<text x="14" y="260" font-size="9">Sincerely,</text>
+<text x="14" y="274" font-size="9" font-weight="600" fill="#16243b">Your Name</text>
+</svg>

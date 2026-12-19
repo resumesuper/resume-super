@@ -1,14 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" fill="none" stroke-linecap="round">
-  <path fill="white" d="M0 0h210v297H0z"/>
-  <path stroke="#1c3049" stroke-width="9" d="M20 20h75"/>
-  <path stroke="#08678b" stroke-width="4" d="M17 33h47"/>
-  <path stroke="#9fb5c4" stroke-width="3" d="M24 45h39M96 45h33M163 45h30"/>
-  <path stroke="#08678b" stroke-width="4" d="M17 45h.1M89 45h.1M156 45h.1"/>
-  <path stroke="#b5cdd8" stroke-width="1.4" d="M119 59v228"/>
-  <path stroke="#08678b" stroke-width="5.5" d="M18 62h39M18 113h60M18 211h46M130 62h24M130 121h41M130 155h57M130 211h42"/>
-  <path stroke="#405770" stroke-width="4" d="M17 126h53M17 171h43M17 224h58M17 245h44M130 168h53M130 190h40"/>
-  <path stroke="#478ba4" stroke-width="3" d="M83 126h26M83 171h26M83 224h26M83 245h26M130 176h21M130 198h25"/>
-  <path stroke="#97a9ba" stroke-width="3" d="M17 134h34M17 179h46M17 232h41M17 253h48"/>
-  <path stroke="#b6c6d5" stroke-width="3" d="M17 74h88M17 81h91M17 88h80M17 95h61M25 143h83M25 150h67M25 158h78M25 188h76M25 195h84M130 74h62M130 81h57M130 88h61M130 95h63M130 102h41M130 133h45M130 140h22M130 223h59M130 230h63M130 237h49M130 244h27"/>
-  <path stroke="#08678b" stroke-width="3" d="M17 143h.1M17 150h.1M17 158h.1M17 188h.1M17 195h.1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="en" fill="#344155" font-family="Inter, Arial, sans-serif">
+<rect width="210" height="297" fill="white"/>
+<text x="14" y="30" font-size="20" font-weight="700" fill="#16243b" font-family="'Source Serif 4', Georgia, serif" letter-spacing="-.035em">Your Name</text>
+<text x="14" y="45" font-size="11.4" font-weight="500" fill="#08678b">Job title</text>
+<path transform="translate(14 52)" fill="none" stroke="#08678b" stroke-width=".8" stroke-linejoin="round" d="M.5 1.5h7v5h-7z M.5 1.5 4 4.3l3.5-2.8"/>
+<text x="25" y="59" font-size="8" fill="#34445a">Email</text>
+<path transform="translate(60 52)" fill="none" stroke="#08678b" stroke-width=".8" stroke-linejoin="round" d="M1 .6h1.7l.6 2-1 1q.6 1.4 2.1 2.1l1-1 2 .6V7q-2.1 1.2-5-1.5T1 .6Z"/>
+<text x="71" y="59" font-size="8" fill="#34445a">Phone</text>
+<path transform="translate(110 52)" fill="none" stroke="#08678b" stroke-width=".8" stroke-linejoin="round" d="M4 7.6Q1 4.6 1 3.4a3 3 0 0 1 6 0Q7 4.6 4 7.6ZM5 3.3a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/>
+<text x="121" y="59" font-size="8" fill="#34445a">City</text>
+<path transform="translate(151 52)" fill="none" stroke="#08678b" stroke-width=".8" stroke-linejoin="round" d="M.5 4a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0ZM4 .5Q1 4 4 7.5Q7 4 4 .5ZM.5 4h7"/>
+<text x="162" y="59" font-size="8" fill="#34445a">Website</text>
+<rect x="118" y="68" width="0.65" height="222" fill="#08678b" opacity="0.28"/>
+<text x="14" y="83" font-size="10.8" font-weight="700" fill="#08678b" font-family="'Source Serif 4', Georgia, serif">Summary</text>
+<text x="14" y="99" font-size="8.2">Highlight your strengths</text>
+<text x="14" y="110.5" font-size="8.2">and the kind of work you</text>
+<text x="14" y="122" font-size="8.2">want to do next.</text>
+<text x="14" y="145" font-size="10.8" font-weight="700" fill="#08678b" font-family="'Source Serif 4', Georgia, serif">Experience</text>
+<text x="14" y="161" font-size="9" font-weight="700" fill="#16243b">Position</text>
+<text x="111" y="161" font-size="8" font-weight="500" fill="#08678b" text-anchor="end">Dates</text>
+<text x="14" y="173" font-size="8.5" font-weight="600" fill="#27364c">Company</text>
+<circle cx="15.5" cy="184" r="1.15" fill="#08678b"/>
+<text x="21" y="187" font-size="8.2">Show how you solved</text>
+<text x="21" y="198.5" font-size="8.2">a problem.</text>
+<circle cx="15.5" cy="209" r="1.15" fill="#08678b"/>
+<text x="21" y="212" font-size="8.2">Explain what changed</text>
+<text x="21" y="223.5" font-size="8.2">as a result.</text>
+<text x="14" y="245" font-size="10.8" font-weight="700" fill="#08678b" font-family="'Source Serif 4', Georgia, serif">Education</text>
+<text x="14" y="261" font-size="9" font-weight="700" fill="#16243b">Degree</text>
+<text x="111" y="261" font-size="8" font-weight="500" fill="#08678b" text-anchor="end">Year</text>
+<text x="14" y="273" font-size="8.5" font-weight="600" fill="#27364c">School</text>
+<text x="125" y="83" font-size="10.8" font-weight="700" fill="#08678b" font-family="'Source Serif 4', Georgia, serif">Skills</text>
+<text x="125" y="99" font-size="8.2">List the tools and</text>
+<text x="125" y="110.5" font-size="8.2">skills you use in</text>
+<text x="125" y="122" font-size="8.2">this role.</text>
+<text x="125" y="165" font-size="10.8" font-weight="700" fill="#08678b" font-family="'Source Serif 4', Georgia, serif">Languages</text>
+<text x="125" y="181" font-size="8.2">Include each</text>
+<text x="125" y="192.5" font-size="8.2">language and</text>
+<text x="125" y="204" font-size="8.2">your level.</text>
+<text x="125" y="245" font-size="10.8" font-weight="700" fill="#08678b" font-family="'Source Serif 4', Georgia, serif">Training</text>
+<text x="125" y="261" font-size="9" font-weight="700" fill="#16243b">Course title</text>
+<text x="125" y="273" font-size="8.2" font-weight="500" fill="#40516a">Provider</text>
 </svg>
