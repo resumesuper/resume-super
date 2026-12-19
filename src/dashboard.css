@@ -1,9 +1,4 @@
-@font-face {
-  font-family: 'DM Sans';
-  font-weight: 700;
-  src: url('@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff2');
-  font-display: swap;
-}
+/* Share the DM Sans faces from templates.css with the PDF preview. */
 #dashboard {
   --navy: #153447;
   --sea: #006f69;
