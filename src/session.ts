@@ -6,7 +6,20 @@ export type SaveState = 'sample' | 'saving' | 'saved' | 'conflict' | 'failed'
 // One writer owns the draft revision. A save always snapshots data so later
 // keystrokes cannot mutate an in-flight write, or be replaced by its result.
 export class Session {
-  draft!: Draft
+  private current?: Draft
+  get draft() {
+    if (!this.current) throw new Error('No open resume')
+    return this.current
+  }
+
+  detach() {
+    if (this.writing) throw new Error('A save is still running')
+    clearTimeout(this.timer)
+    this.dirty = false
+    this.current = undefined
+    this.state = 'sample'
+  }
+
   state: SaveState = 'sample'
   private timer = 0
   private writing?: Promise<void>
@@ -22,7 +35,7 @@ export class Session {
   attach(doc: Draft) {
     if (this.writing) throw new Error('A save is still running')
     clearTimeout(this.timer)
-    this.draft = doc
+    this.current = doc
     this.dirty = !doc.revision && !doc.sample
     this.report(doc.revision ? 'saved' : doc.sample ? 'sample' : 'failed')
     if (doc.revision) void setActive(doc.id).catch(() => {})

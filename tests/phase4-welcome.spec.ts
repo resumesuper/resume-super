@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test'
 
-test('a first visit offers file import next to a clean start and returns to the example on cancel', async ({
+test('the demo offers file import next to a clean start and returns to the example on cancel', async ({
   page,
   browserName,
 }) => {
-  await page.goto('/editor/')
+  await page.goto('/editor/?example=1')
   const start = page.locator('#example')
   const bringFile = page.locator('[data-action=import-start]')
   await expect(start).toBeVisible()
@@ -29,7 +29,7 @@ test('switching design controls keeps the example in place and field advice fits
   page,
 }) => {
   await page.setViewportSize({ width: 1152, height: 650 })
-  await page.goto('/editor/')
+  await page.goto('/editor/?example=1')
   await expect(page.locator('.welcome-note')).toHaveText('Free PDF. No account needed.')
   await page.evaluate(() => document.fonts.ready)
   const canvas = page.locator('#workspace')
@@ -55,7 +55,7 @@ test.describe('Compact example', () => {
   test('the Indonesian import shortcut stays available on Design and storage remains reachable after dismissing the tip', async ({
     page,
   }) => {
-    await page.goto('/editor/')
+    await page.goto('/editor/?example=1')
     const tools = page.locator('.mobile-tools')
     const close = page.locator('button[data-action=close-panel]')
     await tools.tap()

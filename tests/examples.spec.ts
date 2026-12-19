@@ -127,7 +127,7 @@ test('cover letter examples follow the selected field and language without chang
 test.describe('Phone writing help', () => {
   test.use({ viewport: { width: 320, height: 590 }, hasTouch: true, isMobile: true })
   test('examples leave unconfirmed field edits intact and Cancel discards them', async ({ page }) => {
-    await page.goto('/editor/')
+    await page.goto('/editor/?example=1')
     const help = page.getByRole('dialog', { name: 'Writing help' })
     await page.locator('.writing-trigger').tap()
     await expect(help).toContainText('Lena Soto')

@@ -76,7 +76,7 @@ test('an Indonesian applicant can follow Next through a first application and re
 test('phone editors can rename headings deliberately and retain unsaved text across rotation', async ({
   page,
 }) => {
-  await page.goto('/editor/')
+  await page.goto('/editor/?example=1')
   const work = page.locator('[data-kind=work].part')
   const heading = work.locator('.section-name')
   const editor = page.locator('#touch-editor')

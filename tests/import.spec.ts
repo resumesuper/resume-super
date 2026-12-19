@@ -71,8 +71,8 @@ test('DOCX review protects the original, preserves unfamiliar text and accepts c
     '<w:p><w:del><w:r><w:t>Deleted sentence</w:t></w:r></w:del><w:r><w:rPr><w:vanish/></w:rPr><w:t>Hidden sentence</w:t></w:r></w:p>',
   )
   for (const cancel of [true, false]) {
-    await page.locator('[data-action=library]').click()
-    const library = page.locator('dialog[open]')
+    if (cancel) await page.locator('[data-action=library]').click()
+    const library = page.locator('#dashboard')
     await expect(library.locator('.doc-row')).toHaveCount(1)
     const start = library.locator('[data-action=import-file]')
     await expect(start).toBeVisible()
@@ -82,7 +82,7 @@ test('DOCX review protects the original, preserves unfamiliar text and accepts c
     const review = page.locator('#import-review')
     await expect(review).toHaveValue(/Managed the desk/)
     await expect(review).not.toHaveValue(/Deleted|Hidden/)
-    await expect(page.locator('.fullName')).toHaveText('Keep Original')
+    await expect(library.locator('.doc-main')).toContainText('Keep Original')
     if (cancel) {
       await page.keyboard.press('Escape')
       await expect(page.locator('#import-dialog')).toHaveCount(0)
@@ -130,7 +130,7 @@ test('PDF imports selectable text across pages into editable education and langu
       pdf.addPage().drawText(block, { x: 40, y: 770, size: 12 })
     }
     await page.goto('/editor/?start=blank')
-    await page.locator('[data-action=import-file]').tap()
+    await page.locator('dialog[open] [data-action=import-file]').tap()
     await page.locator('#import-file').setInputFiles({
       name: 'application.pdf',
       mimeType: 'application/pdf',
@@ -158,7 +158,7 @@ test('scans, oversized or malformed Word archives and protected files fail witho
   page,
 }) => {
   await page.goto('/editor/?start=blank')
-  await page.locator('[data-action=import-file]').click()
+  await page.locator('dialog[open] [data-action=import-file]').click()
   const blank = await PDFDocument.create()
   blank.addPage().drawRectangle({ width: 200, height: 100 })
   const hostile = docx(['<!DOCTYPE secret [<!ENTITY x "no">]>'])
@@ -178,7 +178,8 @@ test('scans, oversized or malformed Word archives and protected files fail witho
     await choose(page, name, bytes)
     await expect(page.locator('#import-error')).toHaveText(error)
     await expect(page.locator('#import-confirm')).toHaveCount(0)
-    await expect(page.locator('.fullName')).toHaveText('Olivia Bennett')
+    await expect(page.locator('.fullName')).toHaveCount(0)
+    await expect(page.locator('#dashboard .empty-list')).toBeVisible()
   }
   await choose(page, 'Retry.docx', docx(['Unstructured text', 'Skills', 'Teamwork']))
   await page.locator('#import-map').uncheck()

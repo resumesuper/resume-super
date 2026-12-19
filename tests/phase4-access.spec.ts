@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 test.use({ viewport: { width: 320, height: 555 }, hasTouch: true })
 
 test('canceling a slow import cannot steal focus from a new phone draft', async ({ page }) => {
-  await page.goto('/editor/')
+  await page.goto('/editor/?example=1')
   const shortcut = page.locator('[data-action=import-start]')
   const editor = page.locator('#touch-editor')
   const name = editor.getByRole('textbox', { name: 'Your name' })

@@ -145,14 +145,12 @@ function revealExamples() {
 }
 
 function returning() {
-  const editor = document.querySelector<HTMLElement>('[data-editor]')!
   const resume = document.querySelector<HTMLElement>('[data-continue]')!
   let request = 0
   async function check() {
     const version = ++request
     const found = await hasDraft()
     if (version !== request) return
-    editor.hidden = found
     resume.hidden = !found
   }
   window.addEventListener('pageshow', check)

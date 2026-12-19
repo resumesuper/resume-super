@@ -140,12 +140,12 @@ export const escape = (text: string) =>
 export function gallery(id: string, start = false) {
   const current = templateId(id)
   return `<div class="template-browser">
-    <div class="template-sample" aria-hidden="true"><img src="/previews/${current}.webp" alt=""></div>
+    <div class="template-sample" aria-hidden="true"><img src="/layouts/${current}.svg" alt=""></div>
     <div class="template-grid">${templates
       .map(
         (t) =>
           `<button class="template-card" data-action="${start ? 'select-template' : 'try-template'}" data-template="${t.id}" aria-label="${start ? 'Choose' : 'Preview'} ${t.name}" aria-description="${escape(t.description)}" aria-pressed="${t.id === current}">
-        <img src="/previews/${t.id}.webp" alt="">
+        <img src="/layouts/${t.id}.svg" alt="">
         <span><b>${t.name}</b><small>${t.description}</small></span>
         ${icon(t.id === current ? 'check' : 'next')}</button>`,
       )
@@ -235,7 +235,7 @@ export function design(data: Resume, cover = false) {
       <input type="range" aria-label="${label}" data-setting="${key}" min="${min}" max="${max}" step="${step}" data-unit="${unit}" value="${data.design[key] ?? fallback}"></label>`
   const current = templates.find((t) => t.id === templateId(data.design.template))!
   return `<h2>Template</h2>
-  <button class="active-design" data-action="templates"><img src="/previews/${current.id}.webp" alt=""><span><b>${current.name}</b><small>Change template</small></span>${icon('next')}</button>
+  <button class="active-design" data-action="templates"><img src="/layouts/${current.id}.svg" alt=""><span><b>${current.name}</b><small>Change template</small></span>${icon('next')}</button>
   ${current.id !== data.design.template ? '<p class="fine">Saved template unavailable. Showing Classic until you choose another.</p>' : ''}
   <h2>Page size</h2>
   <div class="size-switch">${['a4', 'letter'].map((key) => `<button data-action="paper" data-paper="${key}" aria-pressed="${data.design.paper === key}">${key === 'a4' ? 'A4' : 'US Letter'}</button>`).join('')}</div>

@@ -97,9 +97,29 @@ const files = library({
     insertPlainText(field, field.matches('.body') ? text : text.replace(/[\r\n]/g, ' '), true)
     field.scrollIntoView({ block: 'nearest' })
   },
-  open(next, focus) {
-    cover = false
+  canLeave: () => !exporting && !trial && !dragging && !$('#touch-editor'),
+  leave() {
+    setPanel(false)
+    if (preview) setPreview(false)
+    data = createResume(false)
+    history = new History()
+    lastField = ''
+    active = context(resume)
+    lastCaret = beforeInput = undefined
+    fields.clear()
+    setters.clear()
+    resume.replaceChildren()
+    panel.replaceChildren()
+    $('#doc-title').textContent = ''
+    $('#notice').hidden = true
+    $('#toast').hidden = true
+    dialog.replaceChildren()
+    document.body.classList.remove('example-mode')
+  },
+  open(next, focus, letter) {
+    cover = !!letter
     data = next
+    active = context(resume)
     lastField = ''
     lastCaret = beforeInput = undefined
     history = new History()
@@ -109,7 +129,12 @@ const files = library({
     designing = false
     draw()
     workspace.scrollTo(0, 0)
+    resize()
     if (focus) focusField('fullName')
+    else if (letter) {
+      if (btn('return-resume').offsetWidth) btn('return-resume').focus()
+      else focusField('letter.date', false)
+    } else if (loaded) btn('preview').focus({ preventScroll: true })
   },
 })
 function changed() {
@@ -306,7 +331,7 @@ function chooseTemplate() {
     '<p>Try a design on your own text before applying it.</p>' + gallery(data.design.template),
   )
 }
-// Mouse and keyboard users can browse a larger example before trying a layout.
+// Mouse and keyboard users can browse a larger outline before trying a layout.
 function showSample(event: Event) {
   const card = (event.target as Element).closest('.template-card')
   if (!card) return
@@ -426,9 +451,9 @@ async function tryDesign(template?: string, direction?: string) {
   // outside the document, print styles, saved data and undo history.
   const empty = template && !cover && !data.photo && !hasDetails()
   if (empty)
-    $('#paper').style.setProperty('--example-sheet', `url("/previews/${getTemplate(template).id}.webp")`)
+    $('#paper').style.setProperty('--layout-sheet', `url("/layouts/${getTemplate(template).id}.svg")`)
   const info = empty
-    ? '<small>Example only. Your resume will stay blank.</small>'
+    ? '<small>Layout preview. Your resume will stay blank.</small>'
     : ` · ${originalPages} → ${pages} page${pages === 1 ? '' : 's'}${changes}${breakLabel}`
   banner.innerHTML = `<span role="status"><b>${label}</b>${info}</span>${compare}<button class="btn" data-action="cancel-design">Cancel</button><button class="btn primary" data-action="apply-design">Apply</button>`
   btn(direction ?? 'apply-design').focus({ preventScroll: true })
@@ -441,7 +466,7 @@ function endTrial(apply: boolean) {
   const current = trial
   if (!current) return
   trial = undefined
-  $('#paper').style.removeProperty('--example-sheet')
+  $('#paper').style.removeProperty('--layout-sheet')
   document.body.classList.remove('trying')
   $('#trial').hidden = true
   $('#trial').innerHTML = ''
@@ -657,6 +682,10 @@ dialog.addEventListener('click', (e) => {
 })
 dialog.addEventListener('submit', (e) => {
   e.preventDefault()
+  if (files.onDashboard) {
+    files.run('save-title', e.target as HTMLElement)
+    return
+  }
   const name = $<HTMLInputElement>('#rename-input').value.trim()
   if (name) {
     dialog.close()
@@ -666,7 +695,15 @@ dialog.addEventListener('submit', (e) => {
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Tab') $('#toast').hidden = true
-  if (!loaded || files.busy || document.querySelector('dialog[open]') || exporting || e.isComposing) return
+  if (
+    !loaded ||
+    files.onDashboard ||
+    files.busy ||
+    document.querySelector('dialog[open]') ||
+    exporting ||
+    e.isComposing
+  )
+    return
   if (trial) {
     if (e.key === 'Escape') endTrial(false)
     return
@@ -726,6 +763,7 @@ document.addEventListener('click', (e) => {
       void setLanguage(el.dataset.language === 'id' ? 'id' : 'en')
         .then(() => {
           // Keep the current draft and its undo history in this session.
+          if (files.onDashboard) return files.run('refresh-language', el)
           draw()
           resize()
           btn('language').focus()
@@ -1164,10 +1202,12 @@ panel.addEventListener('pointerdown', (e) => {
 })
 
 window.addEventListener('beforeprint', () => {
+  if (files.onDashboard) return
   resume.classList.add('preview')
   paginate(true)
 })
 window.addEventListener('afterprint', () => {
+  if (files.onDashboard) return
   resume.classList.toggle('preview', preview)
   paginate()
 })

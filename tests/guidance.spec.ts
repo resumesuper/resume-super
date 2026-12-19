@@ -73,7 +73,7 @@ test('repeated jobs have distinct labels and review targets, including after hid
 })
 
 test('review flags malformed contact fields and accepts a bare portfolio domain', async ({ page }) => {
-  await page.goto('/editor/')
+  await page.goto('/editor/?example=1')
   await page.locator('.website').fill('ftp://portfolio.example.com')
   await page.locator('.email').fill('sam@example..com')
   await page.locator('.phone').fill('ext.')
@@ -91,7 +91,7 @@ test('review flags malformed contact fields and accepts a bare portfolio domain'
 test('Design names each slider and Preview exposes reading text instead of editing controls', async ({
   page,
 }) => {
-  await page.goto('/editor/')
+  await page.goto('/editor/?example=1')
   const resume = page.getByRole('article', { name: 'Editable resume' })
   const title = resume.getByRole('textbox', { name: 'Position, Work Experience, entry 1' })
   await expect(title).toBeEditable()

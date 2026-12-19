@@ -8,9 +8,17 @@ import { preview } from 'vite'
 const viewport = { width: 390, height: 844 }
 const network = { offline: false, latency: 100, downloadThroughput: 500000, uploadThroughput: 125000 }
 const rate = 4
-const times = { homepage: [], ready: [], firstPdf: [], repeatPdf: [], edit: [] }
+const times = {
+  homepage: [],
+  dashboard: [],
+  exampleEditor: [],
+  firstField: [],
+  firstPdf: [],
+  repeatPdf: [],
+  edit: [],
+}
 
-async function run(browser, edits, home = false) {
+async function run(browser, edits, route = 'editor') {
   const context = await browser.newContext({ viewport, hasTouch: true, isMobile: true })
   try {
     const page = await context.newPage()
@@ -18,7 +26,24 @@ async function run(browser, edits, home = false) {
     await cdp.send('Network.enable')
     await cdp.send('Network.emulateNetworkConditions', network)
     await cdp.send('Emulation.setCPUThrottlingRate', { rate })
-    if (home) {
+    if (route === 'dashboard') {
+      await page.goto('http://127.0.0.1:4180/dashboard/', { waitUntil: 'commit' })
+      await page.locator('.desk-new').waitFor()
+      times.dashboard.push(
+        await page.evaluate(async () => {
+          await Promise.all([document.fonts.ready, document.querySelector('.desk-art').decode()])
+          await new Promise(requestAnimationFrame)
+          return Math.round(performance.now())
+        }),
+      )
+      await page.locator('.desk-new').tap()
+      const start = await page.evaluate(() => performance.now())
+      await page.locator('[data-action=start-work]').tap()
+      await page.locator('#touch-editor input').waitFor()
+      times.firstField.push(Math.round((await page.evaluate(() => performance.now())) - start))
+      return
+    }
+    if (route === 'home') {
       await page.goto('http://127.0.0.1:4180/', { waitUntil: 'commit' })
       times.homepage.push(
         await page.evaluate(async () => {
@@ -34,9 +59,9 @@ async function run(browser, edits, home = false) {
       )
       return
     }
-    await page.goto('http://127.0.0.1:4180/editor/', { waitUntil: 'commit' })
+    await page.goto('http://127.0.0.1:4180/editor/?example=1', { waitUntil: 'commit' })
     // Start time is navigationStart. Include opening storage and laying out the example.
-    times.ready.push(
+    times.exampleEditor.push(
       await page.evaluate(async () => {
         const frame = () => new Promise(requestAnimationFrame)
         while (!document.querySelector('#example:not([hidden])') || !document.querySelector('.fullName')) {
@@ -104,7 +129,8 @@ try {
   try {
     console.log({ browser: browser.version(), viewport, network, cpuSlowdown: rate })
     // Measure each entry in a separate cold context.
-    for (let i = 0; i < 5; i++) await run(browser, false, true)
+    for (let i = 0; i < 5; i++) await run(browser, false, 'home')
+    for (let i = 0; i < 5; i++) await run(browser, false, 'dashboard')
     for (let i = 0; i < 5; i++) await run(browser, i === 0)
     for (const [metric, values] of Object.entries(times)) {
       const sorted = [...values].sort((a, b) => a - b)

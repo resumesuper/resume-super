@@ -4,7 +4,7 @@ test('a retail applicant can type through contact and work details and revisit t
   page,
   browserName,
 }) => {
-  await page.goto('/editor/')
+  await page.goto('/editor/?example=1')
   await page.locator('#example').press('Enter')
   await page.locator('[data-action=start-work]').press('Enter')
   const key = (k: string) => page.keyboard.press(k)

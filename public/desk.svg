@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 328" fill="none">
+  <defs>
+    <linearGradient id="back" x2=".2" y2="1">
+      <stop stop-color="#5199f5"/><stop offset="1" stop-color="#173f9d"/>
+    </linearGradient>
+    <linearGradient id="front" x1=".22" y1="0" x2=".65" y2="1">
+      <stop stop-color="#89f6ec"/><stop offset=".42" stop-color="#53d7dc"/><stop offset="1" stop-color="#27a1cd"/>
+    </linearGradient>
+    <linearGradient id="page" x1=".1" y1="0" x2=".4" y2="1">
+      <stop stop-color="#fff"/><stop offset=".45" stop-color="#fafeff"/><stop offset="1" stop-color="#c2d8fb"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#bde8ff" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="wing" x2=".4" y2="1"><stop stop-color="#ffcc72"/><stop offset="1" stop-color="#fb8c55"/></linearGradient>
+    <filter id="blur" x="-.3" y="-2" width="1.6" height="5"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="lift" x="-.45" y="-.4" width="1.9" height="2"><feDropShadow dy="8" dx="0" stdDeviation="8" flood-color="#164ba1" flood-opacity=".22"/></filter>
+    <path id="star" d="M0-17Q2-2 15 0Q2 2 0 17Q-2 2-15 0Q-2-2 0-17"/>
+  </defs>
+  <path d="M14 175c45 57 100 17 72-10-28-27-77 58 84 71M315 186c101 18 164-54 107-54-30 0-28 51 14 48 42-3 38-57 6-87" stroke="#3979b9" stroke-width="2.2" stroke-dasharray="4 8" stroke-linecap="round"/>
+  <ellipse cx="256" cy="293" rx="128" ry="11" fill="#1b559c" opacity=".23" filter="url(#blur)"/>
+  <g transform="rotate(-6 236 180)">
+    <path d="M95 250 90 94a17 17 0 0 1 17-17h67q10 0 16 7l14 17h145a16 16 0 0 1 16 16l6 143a19 19 0 0 1-18 20H120q-25-1-25-30" fill="url(#back)" stroke="#2473dc" stroke-width="2"/>
+    <path d="M94 91q1-12 16-12h64q9 0 14 6l15 18h140" stroke="#9dc5ff" stroke-width="3" stroke-linecap="round"/>
+    <g transform="rotate(-8 219 163)" filter="url(#lift)">
+      <rect x="135" y="68" width="169" height="198" rx="9" fill="#e4f2ff"/>
+      <path d="M152 97h68m-68 19h56m-56 12h89m-89 12h42" stroke="#80b6ed" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(12 250 147)" filter="url(#lift)">
+      <rect x="169" y="33" width="175" height="212" rx="10" fill="url(#page)" stroke="white" stroke-width="2"/>
+      <path d="M191 61h78" stroke="#2265c8" stroke-width="10" stroke-linecap="round"/>
+      <path d="M189 80h49" stroke="#53bdbc" stroke-width="5" stroke-linecap="round"/>
+      <path d="M189 99h133" stroke="#d3e0f0" stroke-width="2"/>
+      <path d="M190 116h48M190 165h59" stroke="#5194d3" stroke-width="6" stroke-linecap="round"/>
+      <path d="M190 131h130m-130 10h99m-99 40h114m-114 10h130" stroke="#abc3df" stroke-width="5" stroke-linecap="round"/>
+      <path d="M314 54v30a10 10 0 1 1-20 0V37a14 14 0 1 1 28 0v27" stroke="#bcccec" stroke-width="4"/>
+      <path d="M314 54v30a10 10 0 1 1-20 0V37a14 14 0 1 1 28 0v-1" transform="translate(-2 -2)" stroke="#ffad4e" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <path d="M97 264l16-96q2-13 16-13h94q10 0 17 8l11 12h131q14 0 11 16l-19 76q-3 14-19 14H112q-18 0-15-17" fill="#1486c5" stroke="#2484c5" stroke-width="3"/>
+    <path d="M97 260l16-96q2-13 16-13h94q10 0 17 8l11 12h131q14 0 11 16l-19 76q-3 14-19 14H112q-18 0-15-17" fill="url(#front)" stroke="url(#edge)" stroke-width="2.4"/>
+    <path d="M150 185h44m-47 12h23" stroke="#fff" stroke-opacity=".9" stroke-width="5" stroke-linecap="round"/>
+    <g filter="url(#lift)" transform="translate(340 240)">
+      <circle r="45" fill="white"/><circle r="39" fill="#047e78"/>
+      <path d="m-17 0 10 11L17-12" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g filter="url(#lift)">
+    <path d="m385 76 96-43-44 71-17-24Z" fill="url(#wing)" stroke="#ffba5a" stroke-linejoin="round" stroke-width="2"/>
+    <path d="m420 80 61-47-54 57-10 11Z" fill="#d7663c"/>
+    <path d="m420 80-4-1 65-46Z" fill="#fff1bc"/>
+  </g>
+  <use href="#star" x="66" y="69" fill="#fff"/>
+  <use href="#star" x="424" y="229" fill="#fff"/>
+  <use href="#star" transform="translate(87 52) scale(.48)" fill="#217cba"/>
+  <use href="#star" transform="translate(442 209) scale(.5)" fill="#078b84"/>
+</svg>

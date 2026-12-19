@@ -170,7 +170,7 @@ const id: Record<string, string> = {
   'Choose a template': 'Pilih templat',
   'Previous template': 'Templat sebelumnya',
   'Next template': 'Templat berikutnya',
-  'Example only. Your resume will stay blank.': 'Hanya contoh. CV Anda tetap kosong.',
+  'Layout preview. Your resume will stay blank.': 'Pratinjau tata letak. CV Anda tetap kosong.',
   'Try a design on your own text before applying it.': 'Lihat desain dengan teks Anda sebelum menerapkannya.',
   'Preparing preview…': 'Menyiapkan pratinjau…',
   'Tighter spacing': 'Jarak lebih rapat',
@@ -451,6 +451,7 @@ export function message(text: string): string {
     .replace(/^Move (.*) to trash$/, 'Pindahkan $1 ke Sampah')
     .replace(/^Tailor a copy of /, 'Sesuaikan salinan ')
     .replace(/^Restore /, 'Pulihkan ')
+    .replace(/^Start with /, 'Mulai dengan ')
     .replace(/^Choose /, 'Pilih ')
     .replace(/^Preview /, 'Pratinjau ')
     .replace(/^Manage entry (\d+) in (.+)$/, (_, n, kind) => 'Kelola entri ' + n + ' di ' + label(kind))

@@ -1,6 +1,25 @@
 import { defineConfig } from 'vite'
 
 export default defineConfig({
+  // These two routes share one application shell, including the file dialogs
+  // and the session that must finish saving before the user changes views.
+  plugins: [
+    {
+      name: 'dashboard-entry',
+      enforce: 'post',
+      configureServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          req.url = req.url?.replace(/^\/dashboard(?:\/(?:index\.html)?)?(?=\?|$)/, '/editor/')
+          next()
+        })
+      },
+      generateBundle(_, bundle) {
+        const editor = bundle['editor/index.html']
+        if (editor?.type !== 'asset') this.error('Editor shell is missing')
+        this.emitFile({ type: 'asset', fileName: 'dashboard/index.html', source: editor.source })
+      },
+    },
+  ],
   // Pre-bundle document tools during development. Otherwise the
   // first export can trigger Vite's dependency discovery reload.
   optimizeDeps: { include: ['@pdf-lib/fontkit', 'pdf-lib', 'fflate', 'docx', 'pdfjs-dist'] },

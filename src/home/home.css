@@ -720,3 +720,19 @@ details p {
     font-size: 16px;
   }
 }
+
+.pitch [data-continue]:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  gap: 9px;
+  font-weight: 650;
+  color: #094da6;
+}
+.pitch [data-continue]:hover {
+  text-decoration: underline;
+}
+.pitch [data-continue]:not([hidden]) + .privacy {
+  margin-top: 4px;
+}

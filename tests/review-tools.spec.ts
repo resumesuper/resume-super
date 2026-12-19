@@ -15,7 +15,7 @@ async function inspect(page: Page) {
 test('Review distinguishes writing, structure and design advice and leads to the precise correction', async ({
   page,
 }) => {
-  await page.goto('/editor/')
+  await page.goto('/editor/?example=1')
   const work = page.locator('[data-kind=work]')
   const lines = work.locator('.bullet .body')
   await lines.nth(0).fill('Responsible for support.')
@@ -94,7 +94,7 @@ test('a personalized two-column PDF can be read back locally without downloading
 }) => {
   let downloads = 0
   page.on('download', () => downloads++)
-  await page.goto('/editor/')
+  await page.goto('/editor/?example=1')
   await page.locator('[data-kind=summary] .body').fill('Private project')
   await page.getByRole('button', { name: 'Hide Summary' }).click()
   await action(page, 'design')
@@ -151,7 +151,7 @@ test('Indonesian help reads unsaved phone edits, respects cancel and offers loca
 }) => {
   await page.setViewportSize({ width: 320, height: 590 })
   await page.addInitScript(() => localStorage.setItem('resumesuper:language', 'id'))
-  await page.goto('/editor/')
+  await page.goto('/editor/?example=1')
   const line = page.locator('.bullet .body').first()
   const original = await line.innerText()
   await line.click()

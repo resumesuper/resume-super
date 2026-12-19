@@ -257,7 +257,8 @@ test('file guidance and ResumeSuper help point to app actions without offering f
       await topic.locator('summary').press('Space')
       await expect(topic.locator('p')).toBeHidden()
     }
-    for (const action of ['import', 'library', 'restore']) {
+    await expect(faq.locator('a[href="/dashboard/"]')).toHaveCount(1)
+    for (const action of ['import', 'restore']) {
       await expect(faq.locator('a[href="/editor/?' + action + '=1"]')).toHaveCount(1)
     }
   }

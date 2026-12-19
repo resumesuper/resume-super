@@ -28,13 +28,18 @@ export async function hasDraft(): Promise<boolean> {
           const tx = db.transaction('drafts', 'readonly')
           tx.onabort = () => resolve(false)
           // There is no Trash index. Avoid copying the whole library and its
-          // photos into memory by stopping at the first live document.
+          // photos into memory by stopping at the first personal document.
           const request = tx.objectStore('drafts').openCursor()
           request.onsuccess = () => {
             const cursor = request.result
             if (!cursor) return resolve(false)
             const draft = cursor.value
-            if (draft?.formatVersion === 2 && draft.trashed === false && looksLikeResume(draft.data))
+            if (
+              draft?.formatVersion === 2 &&
+              draft.trashed === false &&
+              !draft.sample &&
+              looksLikeResume(draft.data)
+            )
               return resolve(true)
             cursor.continue()
           }

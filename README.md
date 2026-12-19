@@ -13,7 +13,7 @@ npm ci
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Open [ResumeSuper](http://127.0.0.1:5173/), [go straight to the editor](http://127.0.0.1:5173/editor/) or [start a new resume](http://127.0.0.1:5173/editor/?start=blank). Keep the same host and port to see previous drafts. The production preview on a different port has separate storage. Use an editable backup to move between them.
+Open [ResumeSuper](http://127.0.0.1:5173/), visit [My resumes](http://127.0.0.1:5173/dashboard/) or [start a new resume](http://127.0.0.1:5173/editor/?start=blank). Keep the same host and port to see previous drafts. The production preview on a different port has separate storage. Use an editable backup to move between them.
 
 ## Start from home
 
@@ -21,19 +21,25 @@ Open [ResumeSuper](http://127.0.0.1:5173/), [go straight to the editor](http://1
 - Browse [nine examples](http://127.0.0.1:5173/#industries) by field or career stage. Select one to see a writing tip. Click the page to enlarge it or choose **Use this layout** to start with blank fields.
 - [Why ResumeSuper?](http://127.0.0.1:5173/#benefits) shows how a template organizes two jobs. Switch to **PDF text order** to see how the same entries look as plain text. To check your own document, open **Review → Readability and writing → Test PDF text order** in the editor. Employer systems can read files differently.
 - **Import PDF or Word** opens the editor’s import dialog. Select a file and review the extracted text before saving. A JSON backup uses [Restore backup](http://127.0.0.1:5173/editor/?restore=1). Existing bookmarks for opening the library, starting, restoring, showing the example or choosing a template still work.
-- **Continue editing** reopens the last saved resume. The homepage checks for a draft without showing personal details. **Open editor** is available even when the browser cannot check storage.
+- **My resumes** in the header opens the dashboard. **Continue editing** below the start buttons reopens personal work when available. The homepage checks for a draft without showing personal details.
 - In [How it works](http://127.0.0.1:5173/#how-it-works), switch among three designs, edit the highlighted line, try a suggested rewrite and select **Preview resume**. Use **Back to editing** to make another change. Keep practice text fictional. Leaving the page clears practice edits. **Start with** opens the editor with only the chosen design.
 - Choose **Features → [Explore all features](http://127.0.0.1:5173/#tools)** to browse the eight illustrated shortcuts. Change Amina’s design, compare writing samples, fit Ravi’s resume on one page, remove a duplicate from Maya’s resume and compare two jobs for Olivia. In [Cover letters](http://127.0.0.1:5173/#letters), open Olivia’s example. Use the arrows to see both pages, zoom for detail and press Escape to return.
 - In [Resume copies](http://127.0.0.1:5173/#copies), compare Alex’s original with the versions for a café and a store. Only the copy changes. [Privacy](http://127.0.0.1:5173/#privacy) explains backups. [Pricing](http://127.0.0.1:5173/#free) lists what is free and helps you choose PDF or Word.
 - The **Help** menu links to [common questions](http://127.0.0.1:5173/#faq), saved resumes, backup recovery and [project information](http://127.0.0.1:5173/#project). On a phone, choose **Show 5 more questions** for topics such as recovering an earlier version or moving to another device.
 - Switch between English and Indonesian in the header or the phone menu. The editor uses the same language preference when the browser allows local storage. The gallery and industry preview documents remain in English.
 
+## My resumes
+
+- [My resumes](http://127.0.0.1:5173/dashboard/) shows only work saved in this browser. Choose a blank layout, import a text PDF or Word document, or restore a ResumeSuper JSON backup. Closing setup does not create a resume. The [editor](http://127.0.0.1:5173/editor/) opens available personal work or takes you to the dashboard.
+- With two or more resumes, search by title, name or job and sort by edit time or title. Select the page to open it. **Add cover letter** or **Cover letter** opens the letter paired with that particular resume. Choose **More** to rename, copy, download an editable backup or use Trash.
+- Choose **My resumes** or the folder icon in the editor to return. A pending save must finish first. Resolve a conflict or download an emergency backup if prompted. The [journey review](docs/product/JOURNEYS.md) covers the complete workflow.
+
 ## Make a resume
 
-1. Choose **Start yours** on the example or **My resumes → New resume**. Pick a first-job, experienced or default section order. A new draft has no example text or photo. If you already have a resume, choose **Import PDF or Word** on the welcome screen.
+1. Choose **My resumes → New resume** or select a template. Pick a first-job, experienced or default section order. A new draft has no example text or photo. If you already have a resume, choose **Import PDF or Word** on the dashboard.
 2. Click a field and type. Press Enter in a short field to move to the next detail. Tab also reaches buttons and headings. Press Enter in a bullet to split it. Select words for bold, italics and links, or use Ctrl or Command with B, I or K. Open **Writing help** or **Examples** for a sample resume and letter.
 3. **Content** highlights the section you’re editing. Select another to jump there. The eye changes visibility and the six-dot handle opens the section menu. **Add section** takes you to the first field, or the heading for a custom section. Undo and redo use Ctrl or Command with Z and Shift Z. This short-term history resets when switching drafts or reloading. Saved versions are available separately.
-4. Open **Design → Change template** to compare Classic, Compact, Graduate, Editorial, Studio, Folio, Signal, Ledger, Atlas, Journal, Duo and Rail. Use the arrows to try more layouts on your text. A blank draft shows a labeled example during comparison. **Apply** keeps the final choice in one undo step. **Cancel** restores the original. In Atlas, Journal, Duo and Rail, move sections between columns from the section menu.
+4. Open **Design → Change template** to compare Classic, Compact, Graduate, Editorial, Studio, Folio, Signal, Ledger, Atlas, Journal, Duo and Rail. Use the arrows to try more layouts on your text. A blank draft shows an anonymous outline during comparison. **Apply** keeps the final choice in one undo step. **Cancel** restores the original. In Atlas, Journal, Duo and Rail, move sections between columns from the section menu.
 5. **Review** links to likely mistakes and shows the expected text order. For multiple pages, **Try tighter spacing** shows the changed settings if they reduce the page count. Cancel the preview or undo an applied change in one step.
 6. **Preview** hides empty fields and controls. With the keyboard, Tab past the last editor control to **Review resume**, choose **Preview resume** and press Tab for **Download PDF**. Some scripts need your device’s fonts. If prompted, choose **Print or save as PDF** and check the result in print preview.
 
@@ -41,7 +47,7 @@ Open [ResumeSuper](http://127.0.0.1:5173/), [go straight to the editor](http://1
 
 **Design** includes four fonts, twelve accent colors, section heading styles and optional icons. Adjust size, spacing, margins and paper (A4 or US Letter). An optional photo can have a circular, rounded or square frame.
 
-You can download the example. If you edit it and recognizable example details remain, the editor asks you to check them before downloading or printing. **Start a clean resume** keeps the edited example separate. Always check the final document, especially when printing directly from a browser menu.
+To explore the [editable example](http://127.0.0.1:5173/editor/?example=1), choose **Document options → Open example**. You can download it. If you edit it and recognizable example details remain, the editor asks you to check them before downloading or printing. **Start a clean resume** keeps the edited example separate. Always check the final document, especially when printing directly from a browser menu.
 
 Select **EN** or **ID** at the foot of the sidebar (under **Tools** on a phone) to change the interface and default headings for new sections. Text already in a document stays as written.
 
@@ -66,7 +72,7 @@ These tools are optional. You can download at any time.
 
 The editor stores drafts in this browser’s IndexedDB. Clearing site data or losing the browser profile can remove them. There is no online copy or account recovery. People with access to this browser profile can see the drafts.
 
-- **My resumes** opens the library. Copy a resume for a new role or move it to Trash. Trash can be restored until permanently deleted. **Clear device** removes this editor’s local data after confirmation. It cannot remove downloaded files.
+- **My resumes** opens the dashboard. Select **More → Tailor a copy** to create a separate version or **More → Move to Trash** to set one aside. Open an item in Trash to recover it before permanent deletion. **Clear device** removes this editor’s local data after confirmation. It cannot remove downloaded files.
 - Use **Tailor a copy** on your master for each job. Copies get distinct names and their own editing history. Select the name to rename a copy. To bring back a hidden job, open its section menu and select **Show** beside its title.
 - Open the save indicator or **Document options → Version history** to inspect up to ten previous saves and restore one as a new revision. Permanent deletion removes that draft's saved versions. **Clear device** also removes saved achievements.
 - The save indicator and **Document options** offer an editable JSON backup. **Back up all** includes Trash. Backups include each draft's current text, styles, photo, hidden entries and paired letter. Earlier versions and the saved achievement library stay in this browser. Keep backups private and send only the intended PDF or Word file to employers. Files can contain up to 500 drafts and 20 MB of data.
@@ -76,7 +82,7 @@ The editor stores drafts in this browser’s IndexedDB. Clearing site data or lo
 
 ## Development
 
-Vite builds static HTML, CSS and TypeScript. No backend is required. The app uses self-hosted fonts and has no analytics. Document readers, PDF and Word generators and the editor’s Indonesian language pack load on demand. Vite builds two HTML entries at the same origin. Only the editor owns draft migration and writes.
+Vite builds static HTML, CSS and TypeScript. No backend is required. The app uses self-hosted fonts and has no analytics. Document readers, PDF and Word generators and the editor’s Indonesian language pack load on demand. Vite serves the homepage separately. The [Vite configuration](vite.config.ts) serves the same application shell at `/dashboard/` and `/editor/` in development and emits both static paths in production. They share migration, recovery and one editing session. Home checks for work without writing drafts.
 
 | Files | Responsibility |
 |---|---|
@@ -84,6 +90,7 @@ Vite builds static HTML, CSS and TypeScript. No backend is required. The app use
 | [Menus](src/home/navigation.css), [comparison](src/home/why.ts), [tool directory](src/home/tools.ts), [industries](src/home/industries.ts), [pricing and help](src/home/closing.css) | Homepage navigation, bilingual examples, free offer, FAQ and project information |
 | [Style selector](src/home/hero.ts), [waves](src/home/waves.ts), [feature tour](src/home/tour.ts), [design](src/home/customize.ts), [page fit](src/home/fit.ts), [copies](src/home/copies.ts) | Interactive homepage illustrations with fictional data and reduced-motion support |
 | [Catalog](src/catalog.ts), [gallery](src/home/gallery.ts), [practice and preview](src/home/demo.ts) | Shared template options, preview controls and an isolated three-step demonstration |
+| [Dashboard](src/dashboard.ts), [styles](src/dashboard.css), [anonymous layouts](public/layouts/) | First use, personal documents, search, sorting, Trash and local file actions |
 | [Editor](editor/index.html), [model](src/model.ts), [backup](src/backup.ts) | Document types, examples, history, backup validation and migration |
 | [storage](src/storage.ts), [session](src/session.ts), [library](src/library.ts), [versions](src/versions.ts) | IndexedDB transactions, revision checks, autosaving, recovery, saved achievements and library commands |
 | [app](src/app.ts), [ui](src/ui.ts), [touch](src/touch.ts), [review](src/review.ts), [selection](src/selection.ts) | Editing commands, controls, phone fields, review and caret restoration |
@@ -109,6 +116,6 @@ npm run verify
 
 `npm run verify` checks formatting, builds once with strict TypeScript checks, runs the main Playwright suite, then runs the portable workflows in WebKit and Firefox. Run `npm test` or `npm run test:engines` to repeat either suite separately. The main suite uses installed Chromium or the local Chrome channel. Set `BROWSER_CHANNEL=chrome` to select Chrome. The WebKit and Firefox runner honors `PLAYWRIGHT_BROWSERS_PATH` and can use the existing project cache in `tmp/browsers/`.
 
-Run `npm run measure` separately with port 4180 free. It builds both pages and measures five independent cold loads per entry, paired first and repeat editor exports, and 100 insertions on three pages in throttled desktop Chrome. See [the measurement conditions](docs/product/DELIVERY.md#performance).
+Run `npm run measure` separately with port 4180 free. It builds the app and measures five independent cold loads each for home, dashboard and the explicit editor example. It also measures time to the first field after choosing sections, paired exports and 100 insertions on three pages in throttled desktop Chrome. See [the measurement conditions](docs/product/DELIVERY.md#performance).
 
 With the development server on port 5173, `npm run previews` rebuilds the twelve gallery previews and matching sample letter from fictional data in an isolated profile. See [asset notes](ASSETS.md) for the sample portrait and font notices. The [original sample PDF](output/pdf/resume-super-sample.pdf) is the Phase 1 reference.

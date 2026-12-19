@@ -2,7 +2,7 @@ import { createResume, section, type Resume } from './model'
 import { includesExample, validateDraft } from './backup'
 import { t } from './locale'
 import type { Caret } from './selection'
-import { $, choice, escape, gallery, icon, tool } from './ui'
+import { $, choice, escape, gallery, icon } from './ui'
 import {
   clearAll,
   copyDraft,
@@ -29,7 +29,9 @@ type Hooks = {
   importFile: () => void
   modal: (title: string, html: string) => void
   toast: (message: string) => void
-  open: (data: Resume, focus?: boolean) => void
+  open: (data: Resume, focus?: boolean, letter?: boolean) => void
+  leave: () => void
+  canLeave: () => boolean
   target: () => { field: HTMLElement; caret?: Caret } | undefined
   insert: (field: HTMLElement, caret: Caret | undefined, text: string) => void
 }
@@ -63,32 +65,6 @@ function stateMessage(state: SaveState) {
     : ''
 }
 
-function documentRow(doc: Draft, active: boolean) {
-  const layout = getTemplate(doc.data.design.template)
-  const name = escape(doc.data.name)
-  const date = new Date(doc.updatedAt).toLocaleString(document.documentElement.lang, {
-    month: 'short',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-  })
-  const attrs = `data-doc="${escape(doc.id)}"`
-  return `<div class="doc-row">
-    <button class="doc-main" data-action="${doc.trashed ? 'recover' : 'open-doc'}" ${attrs}>
-      <img alt="" src="/previews/${layout.id}.webp" width="42" height="60">
-      <span><b translate="no">${name}</b><small>${doc.sample ? 'Example · ' : ''}${layout.name} · ${date}</small></span>
-      ${active ? icon('check') : ''}
-    </button>
-    ${
-      doc.trashed
-        ? tool('recover', 'reset', 'Restore ' + doc.data.name, attrs) +
-          tool('permanent', 'delete', 'Delete permanently', attrs)
-        : tool('copy', 'copy', 'Tailor a copy of ' + doc.data.name, attrs) +
-          tool('trash', 'delete', 'Move ' + doc.data.name + ' to trash', attrs)
-    }
-  </div>`
-}
-
 export function library(hooks: Hooks) {
   const { modal, toast } = hooks
   const session = new Session(stateMessage)
@@ -99,19 +75,42 @@ export function library(hooks: Hooks) {
     editor.setAttribute('aria-busy', String(value))
   }
   const file = $<HTMLInputElement>('#backup-file')
-  let listed: Awaited<ReturnType<typeof readLibrary>> = { drafts: [], snapshot: { drafts: [] } }
+  const desk = $('#dashboard')
+  let listed: Awaited<ReturnType<typeof initialize>> = { drafts: [] }
+  let trash = false
+  let navigating = false
+  let started = false
+  let currentPath = ''
+  let currentId: string | undefined
+  // Browser history stores only an internal key. Back must resolve a fresh,
+  // live revision, even if another tab has switched the active document.
+  function route(id?: string) {
+    const path = id ? '/editor/' : '/dashboard/'
+    const push = started && !navigating && currentPath !== path
+    history[push ? 'pushState' : 'replaceState']({ id }, '', path)
+    currentPath = path
+    currentId = id
+    document.body.classList.remove('opening')
+    desk.hidden = !!id
+    if (id) {
+      pending = []
+      desk.replaceChildren()
+      listed = { drafts: [] }
+      document.title = t('Free Resume Builder & PDF Editor | ResumeSuper')
+    }
+  }
   let legacyToClear: string | null = null
   let pending: Draft[] = []
   let selected = 'classic'
   let busy = false
-  let oldWarning = ''
 
-  const open = (doc: Draft, focus = false) => {
+  const open = (doc: Draft, focus = false, letter = false) => {
+    route(doc.id)
     setBusy(false)
     session.attach(doc)
     $('#example').hidden = !doc.sample
     document.body.classList.toggle('example-mode', doc.sample)
-    hooks.open(doc.data, focus)
+    hooks.open(doc.data, focus, letter)
   }
   function newResume(template = 'classic') {
     const design = getTemplate(template)
@@ -122,7 +121,7 @@ export function library(hooks: Hooks) {
       <div class="start-setup">
         <div class="start-summary">
           <button type="button" data-action="browse-start" aria-label="Change template" aria-describedby="start-design" aria-haspopup="dialog">
-            <img src="/previews/${selected}.webp" alt="">
+            <img src="/layouts/${selected}.svg" alt="">
             <span><strong id="start-design">${design.name}</strong><span class="change-link">Change template</span></span>
           </button>
           <button type="button" data-writing-help aria-haspopup="dialog">${icon('tip')}See examples</button>
@@ -239,32 +238,33 @@ export function library(hooks: Hooks) {
       if (busy) setBusy(false)
     }
   }
-  async function showLibrary(trash = false) {
-    if (!(await ready())) return
-    listed = await readLibrary()
-    const visible = listed.drafts.filter((d) => d.trashed === trash)
-    const count = listed.drafts.filter((d) => d.trashed).length
-    modal(
-      trash ? 'Trash' : 'My resumes',
-      `
-      <div class="doc-library">
-        ${listed.warning ? '<p>' + escape(listed.warning) + '</p>' : ''}
-        ${
-          trash
-            ? '<p>Open a resume to restore it. Items stay here until you delete them permanently.</p>'
-            : `<div class="doc-actions"><button class="btn primary" data-action="new">${icon('plus')} New resume</button>
-          <button class="btn" data-action="restore">${icon('upload')} Restore backup</button></div>
-          ${choice('import-file', 'upload', 'Import PDF or Word')}`
-        }
-        <div class="doc-list">${visible.map((d) => documentRow(d, d.id === session.draft.id)).join('') || '<p class="empty-list">' + (trash ? 'Trash is empty.' : 'Create your first resume or restore a backup from this device.') + '</p>'}</div>
-        <div class="doc-actions minor">
-          ${trash ? '<button data-action="library">Back to resumes</button>' : `<button data-action="trashed">${icon('delete')}Trash (${count})</button>`}
-          ${listed.drafts.length ? '<button data-action="all-backups">' + (listed.warning ? 'Back up readable resumes' : 'Back up all') + '</button>' : ''}
-          <button data-action="clear-local">Clear device</button>
-        </div>
-        <p class="fine">Stored in this browser on this device. Keep a backup to take your work elsewhere.</p>
-      </div>`,
-    )
+  type DashboardOptions = { trash?: boolean; collection?: typeof listed; focusId?: string; discard?: boolean }
+  async function showLibrary({
+    trash: bin = false,
+    collection: initial,
+    focusId,
+    discard = false,
+  }: DashboardOptions = {}) {
+    if (!discard && !(await ready())) return
+    const [{ dashboard }, collection] = await Promise.all([import('./dashboard'), initial ?? initialize()])
+    if (currentPath === '/editor/') {
+      session.detach()
+      hooks.leave()
+    }
+    const switching = desk.hidden || trash !== bin
+    if (switching) desk.replaceChildren()
+    trash = bin
+    listed = collection
+    pending = []
+    route()
+    dashboard(listed, trash, legacyBackup() !== null)
+    if (switching) desk.scrollTop = 0
+    if (!started) return
+    const target = focusId
+      ? desk.querySelector<HTMLElement>('.doc-main[data-doc="' + CSS.escape(focusId) + '"]')
+      : null
+    const focus = target ?? $('h1', desk)
+    focus.focus()
   }
   function backup(docs: Draft[], bulk: boolean, partial = false) {
     if (!docs.length) throw new Error('No readable resumes remain. Reopen My resumes to check your library.')
@@ -352,7 +352,7 @@ export function library(hooks: Hooks) {
         return
       case 'new':
       case 'blank':
-        newResume(session.draft.data.design.template)
+        newResume(desk.hidden ? session.draft.data.design.template : 'classic')
         return
       case 'sample':
         if (await ready()) open(makeDraft(createResume(true), true))
@@ -378,7 +378,7 @@ export function library(hooks: Hooks) {
       }
       case 'library':
       case 'trashed':
-        await showLibrary(action === 'trashed')
+        await showLibrary({ trash: action === 'trashed' })
         return
       case 'storage':
         storageInfo()
@@ -398,21 +398,47 @@ export function library(hooks: Hooks) {
         return discardPrompt()
       case 'review-latest':
         return reviewSaved()
-      case 'discard-to-example':
-        open(makeDraft(createResume(true), true))
-        return
+      case 'discard-edits':
+        return showLibrary({ discard: true })
       case 'confirm-latest':
         return reviewSaved(Number(el.dataset.revision))
+      case 'refresh-language':
+        await showLibrary({ trash, collection: listed })
+        $('[data-action=language]', desk).focus()
+        return
+      case 'doc-actions':
+        if (doc) modal('Resume options', (await import('./dashboard')).documentActions(doc))
+        return
+      case 'rename-doc':
+        if (doc) {
+          modal(
+            'Rename resume',
+            `<form data-doc="${escape(doc.id)}"><input id="rename-input" aria-label="Resume name" required maxlength="80" value="${escape(doc.data.name)}"><button class="btn primary wide">Save name</button></form>`,
+          )
+          $<HTMLInputElement>('#rename-input').select()
+        }
+        return
+      case 'save-title': {
+        const input = $<HTMLInputElement>('#rename-input')
+        const name = input.value.trim()
+        if (!doc || !name) return input.focus()
+        if (name !== doc.data.name) await saveDraft({ ...doc, data: { ...doc.data, name } })
+        $<HTMLDialogElement>('dialog').close()
+        return showLibrary({ focusId: doc.id })
+      }
+      case 'doc-backup':
+      case 'open-letter':
       case 'open-doc':
         if (doc && (await ready())) {
-          const current = (await listDrafts()).find((d) => d.id === doc.id && !d.trashed)
-          if (current) open(current)
-          else await showLibrary()
+          const current = doc.revision ? (await listDrafts()).find((d) => d.id === doc.id && !d.trashed) : doc
+          if (!current) return showLibrary()
+          if (action === 'doc-backup') backup([current], false)
+          else open(current, false, action === 'open-letter')
         }
         return
       case 'tailor':
       case 'copy':
-        if (await ready()) {
+        if ((doc || desk.hidden) && (await ready())) {
           open(await copyDraft(doc ?? session.draft))
           toast('Copy created. The original is unchanged.')
         }
@@ -432,13 +458,8 @@ export function library(hooks: Hooks) {
         }
         if (action === 'purge') await deleteDraft(doc)
         else await saveDraft({ ...doc, trashed: action === 'trash' })
-        if (doc.id === session.draft.id) {
-          const others = (await listDrafts())
-            .filter((d) => !d.trashed)
-            .sort((a, b) => b.updatedAt - a.updatedAt)
-          open(others[0] ?? makeDraft(createResume(true), true))
-        }
-        await showLibrary(action === 'purge')
+        await showLibrary({ trash: action === 'purge', focusId: action === 'recover' ? doc.id : undefined })
+        if (action === 'trash') toast('Moved to Trash.')
         return
       }
       case 'backup':
@@ -473,7 +494,7 @@ export function library(hooks: Hooks) {
         pending = []
         const first = saved.find((d) => !d.trashed)
         if (first) open(first)
-        else await showLibrary(true)
+        else await showLibrary({ trash: true })
         toast('Backup restored as separate copies.')
         return
       }
@@ -497,12 +518,12 @@ export function library(hooks: Hooks) {
         )
         return
       case 'forget':
+        if (!listed.snapshot) return
         await clearAll(listed.snapshot, legacyToClear)
         listed = { drafts: [], snapshot: { drafts: [] } }
         legacyToClear = null
         pending = []
-        oldWarning = ''
-        open(makeDraft(createResume(true), true))
+        await showLibrary()
         toast('Local data cleared.')
         return
     }
@@ -515,7 +536,7 @@ export function library(hooks: Hooks) {
         (session.draft.revision && session.state === 'failed'
           ? choice('review-latest', 'reset', 'Review saved version')
           : '') +
-        choice('discard-to-example', 'fresh', 'Discard and open example'),
+        choice('discard-edits', 'library', 'Discard and return to My resumes'),
     )
   }
   function run(action: string, el: HTMLElement) {
@@ -526,7 +547,9 @@ export function library(hooks: Hooks) {
         modal(
           'Could not finish',
           `<p>${escape(error instanceof ConflictError ? 'Another tab changed this resume. Reopen the library for the latest version.' : error instanceof Error ? error.message : 'Local storage is unavailable.')}</p>` +
-            choice('backup', 'download', 'Download current backup'),
+            (desk.hidden
+              ? choice('backup', 'download', 'Download current backup')
+              : choice('library', 'reset', 'Refresh resumes')),
         )
       })
       .finally(() => {
@@ -535,32 +558,89 @@ export function library(hooks: Hooks) {
   }
   async function start() {
     const params = new URLSearchParams(location.search)
-    const { drafts, activeId, warning } = await initialize().catch(() => ({
-      drafts: [] as Draft[],
-      activeId: '',
-      warning: 'Storage is unavailable. Use editable backups to keep your work.',
-    }))
-    oldWarning = warning || ''
-    const live = drafts.filter((d) => !d.trashed).sort((a, b) => b.updatedAt - a.updatedAt)
-    const last = live.find((d) => d.id === activeId) ?? live[0]
-    const initial = last && !params.has('example') ? last : makeDraft(createResume(true), true)
-    open(initial)
-    if (location.search) window.history.replaceState(null, '', location.pathname)
-    if (oldWarning)
+    const collection = await initialize()
+    const { drafts, activeId, warning } = collection
+    const live = drafts.filter((d) => !d.trashed)
+    const requested = history.state?.id
+    // Preserve a deliberately edited example on reload. A fresh visit should
+    // only resume personal work, even when the last active file was a demo.
+    const last = requested
+      ? live.find((d) => d.id === requested)
+      : (live.find((d) => d.id === activeId && !d.sample) ?? live.find((d) => !d.sample))
+    const setup = params.has('template') || params.has('start')
+    const dashboard =
+      location.pathname.startsWith('/dashboard') ||
+      params.has('library') ||
+      setup ||
+      params.has('import') ||
+      params.has('restore')
+    if (!dashboard && params.has('example')) open(makeDraft(createResume(true), true))
+    else if (dashboard || !last) {
+      await showLibrary({ collection })
+      if (params.has('import')) hooks.importFile()
+      else if (params.has('restore')) restoreDialog()
+      else if (setup) newResume(params.get('template') || 'classic')
+    } else open(last)
+    if (warning && desk.hidden)
       modal(
         'Check your saved work',
-        `<p>${escape(oldWarning)}</p>` + legacyAction() + choice('close', 'check', 'Continue editing'),
+        `<p>${escape(warning)}</p>` + legacyAction() + choice('close', 'check', 'Continue editing'),
       )
-    else if (params.has('import')) hooks.importFile()
-    else if (params.has('restore')) restoreDialog()
-    else if (params.has('library')) await showLibrary().catch(() => recovery())
-    else if (params.has('template') || params.has('start')) newResume(params.get('template') || 'classic')
+    started = true
   }
+
+  window.addEventListener('popstate', async (event) => {
+    const id = event.state?.id
+    const restore = () => history.pushState({ id: currentId }, '', currentPath)
+    if (!started) return
+    if (busy || !hooks.canLeave()) return restore()
+    // Dismiss transient tools through their own cancellation paths.
+    for (const dialog of [...document.querySelectorAll('dialog[open]')].reverse()) {
+      if (dialog.dispatchEvent(new Event('cancel', { cancelable: true })))
+        (dialog as HTMLDialogElement).close()
+    }
+    navigating = true
+    setBusy(true)
+    try {
+      if (!(await ready())) return restore()
+      const collection = await initialize()
+      const doc = collection.drafts.find((d) => d.id === id && !d.trashed)
+      if (doc) open(doc)
+      else await showLibrary({ collection })
+    } catch {
+      restore()
+      toast('Could not finish')
+    } finally {
+      navigating = false
+      setBusy(false)
+    }
+  })
+  // A restored tab can hold an old list. Never refresh through a dialog:
+  // its action must commit against the exact revisions the person reviewed.
+  async function refreshDashboard() {
+    const previous = listed
+    const available = () => started && !busy && !desk.hidden && !document.hidden && !$('dialog[open]')
+    if (!available()) return
+    const collection = await initialize()
+    if (
+      !available() ||
+      listed !== previous ||
+      (collection.warning === previous.warning &&
+        JSON.stringify(collection.snapshot) === JSON.stringify(previous.snapshot))
+    )
+      return
+    const focusId = (document.activeElement as HTMLElement)?.dataset.doc
+    await showLibrary({ collection, trash, focusId })
+  }
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) void refreshDashboard()
+  })
   window.addEventListener('pagehide', () => {
     if (session.unsaved) void session.flush()
   })
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && session.unsaved) void session.flush()
+    else if (!document.hidden) void refreshDashboard()
   })
   window.addEventListener('beforeunload', (e) => {
     if (!session.unsaved) return
@@ -573,6 +653,9 @@ export function library(hooks: Hooks) {
     start,
     run,
     importResume,
+    get onDashboard() {
+      return !desk.hidden
+    },
     get busy() {
       return busy
     },

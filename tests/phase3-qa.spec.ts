@@ -15,6 +15,7 @@ test.beforeEach(async ({ page }) => {
   })
   await page.goto('/editor/?start=blank')
   await page.locator('[data-action=start-work]').click()
+  await expect(page.locator('.fullName')).toBeFocused()
   await expect(page.locator('#example')).toBeHidden()
 })
 

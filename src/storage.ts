@@ -308,7 +308,7 @@ async function migrateOnce(json: string, draft: Draft) {
   if (localStorage.getItem(legacyKey) === json) localStorage.removeItem(legacyKey)
 }
 
-export async function initialize(): Promise<Library> {
+export async function initialize(): Promise<Library & { snapshot?: Snapshot }> {
   let raw: string | null = null
   let original: Draft | undefined
   const warnings: string[] = []
@@ -327,7 +327,7 @@ export async function initialize(): Promise<Library> {
       )
     }
   }
-  let result: Library
+  let result: Library & { snapshot?: Snapshot }
   try {
     result = await readLibrary()
   } catch {

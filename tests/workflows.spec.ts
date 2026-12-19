@@ -50,6 +50,7 @@ test('a tailored copy, fresh draft, trash, restore and deletion leave the origin
   await click(page, 'library')
   const rows = page.locator('.doc-row:visible')
   await expect(rows).toHaveCount(1)
+  await click(page, 'doc-actions')
   await click(page, 'copy')
   await expect(page.locator('#doc-title')).toHaveText('Summer internship – Copy')
   await page.locator('.role').fill('Operations intern')
@@ -61,7 +62,8 @@ test('a tailored copy, fresh draft, trash, restore and deletion leave the origin
   await expect(page.locator('.fullName')).toBeEmpty()
   await click(page, 'library')
   await expect(rows).toHaveCount(3)
-  await rows.filter({ hasText: 'Copy' }).locator('[data-action=trash]').click()
+  await rows.filter({ hasText: 'Copy' }).locator('[data-action=doc-actions]').click()
+  await click(page, 'trash')
   await expect(rows).toHaveCount(2)
   await click(page, 'all-backups')
   const saved = JSON.parse((await saveFile(page, 'save-json')).toString()).documents as Draft[]
@@ -72,13 +74,14 @@ test('a tailored copy, fresh draft, trash, restore and deletion leave the origin
   await expect(rows).toHaveCount(1)
   await click(page, 'recover')
   await expect(rows).toHaveCount(3)
-  await rows.filter({ hasText: 'Copy' }).locator('[data-action=trash]').click()
+  await rows.filter({ hasText: 'Copy' }).locator('[data-action=doc-actions]').click()
+  await click(page, 'trash')
   await expect(rows).toHaveCount(2)
   await click(page, 'trashed')
   await click(page, 'permanent')
   await click(page, 'purge')
   await expect(page.getByText('Trash is empty.')).toBeVisible()
-  await page.locator('dialog [data-action=library]').click()
+  await page.getByRole('button', { name: 'Back to resumes' }).click()
   await rows.filter({ hasText: 'Summer internship' }).locator('.doc-main').click()
   await expect(page.locator('.fullName')).toHaveText('Jordan Lee')
   await page.reload()
@@ -87,10 +90,11 @@ test('a tailored copy, fresh draft, trash, restore and deletion leave the origin
   await click(page, 'library')
   await click(page, 'clear-local')
   await click(page, 'forget')
-  await expect(page.locator('.fullName')).toHaveText('Olivia Bennett')
+  await expect(page.locator('#dashboard .empty-list')).toBeVisible()
+  await expect(page.locator('.fullName')).toHaveCount(0)
   await page.reload()
   await click(page, 'library')
-  await expect(page.getByText('Create your first resume or restore a backup from this device.')).toBeVisible()
+  await expect(page.getByText('Create your first resume')).toBeVisible()
 })
 
 test('legacy migration, separate restore, clean PDF and invalid file recovery work through the UI', async ({
@@ -114,7 +118,7 @@ test('legacy migration, separate restore, clean PDF and invalid file recovery wo
   await expect(page.locator('.fullName')).toHaveText('María Fernández')
   await click(page, 'library')
   await expect(page.locator('.doc-row')).toHaveCount(1)
-  await click(page, 'close')
+  await page.locator('.doc-main').click()
   const { doc, buffer } = await backup(page)
   expect(doc.needsReview).toBe(true)
   expect(doc.data.sections.at(-1)?.hidden).toBe(true)
@@ -180,8 +184,8 @@ test('another tab cannot silently overwrite an edit and both versions are recove
 test('when storage is disabled the user can edit, keep a backup and explicitly discard', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(window, 'indexedDB', { value: undefined }))
   await page.goto('/editor/')
-  await expect(page.getByText(/Local saving is unavailable/)).toBeVisible()
-  await page.getByText('Continue editing').click()
+  await expect(page.locator('.desk-alert').getByText(/Local saving is unavailable/)).toBeVisible()
+  await expect(page.locator('#dashboard .desk-alert')).toBeVisible()
   await click(page, 'new')
   await click(page, 'start-work')
   await expect(page.getByText('Keep your work safe')).toBeVisible()
@@ -196,14 +200,15 @@ test('when storage is disabled the user can edit, keep a backup and explicitly d
   await expect(page.locator('.fullName')).toHaveText('On device only')
   await page.locator('#notice button').click()
   await click(page, 'latest')
-  await click(page, 'discard-to-example')
-  await expect(page.locator('.fullName')).toHaveText('Olivia Bennett')
+  await click(page, 'discard-edits')
+  await expect(page.locator('#dashboard .empty-list')).toBeVisible()
+  await expect(page.locator('.fullName')).toHaveCount(0)
 })
 
 test('hidden sections and jobs stay out of preview, reading order and PDF across reload', async ({
   page,
 }) => {
-  await page.goto('/editor/')
+  await page.goto('/editor/?example=1')
   const hide = page.getByRole('button', { name: 'Hide Skills', exact: true })
   await hide.focus()
   await hide.press('Enter')
@@ -239,7 +244,7 @@ test('hidden sections and jobs stay out of preview, reading order and PDF across
 test('changing an example identity prompts for review before app print and direct export', async ({
   page,
 }) => {
-  await page.goto('/editor/')
+  await page.goto('/editor/?example=1')
   await page.locator('.email').fill('applicant@example.org')
   await click(page, 'options')
   await click(page, 'print')
@@ -254,7 +259,7 @@ test('changing an example identity prompts for review before app print and direc
 test('role and bullet edits alone flag remaining example details, including after reopening', async ({
   page,
 }) => {
-  await page.goto('/editor/')
+  await page.goto('/editor/?example=1')
   await page.locator('.role').fill('Customer service assistant')
   await click(page, 'download')
   await expect(page.getByText('Check for sample details')).toBeVisible()
@@ -343,8 +348,8 @@ test('two tailored applications and their master survive Trash and a full move t
     expect(docs).toHaveLength(3)
     return { buffer, docs, byName: Object.fromEntries(docs.map((d) => [d.data.name, d.data])) }
   }
-  await page.goto('/editor/')
-  await page.locator('#example').click()
+  await page.goto('/dashboard/')
+  await click(page, 'new')
   await click(page, 'start-first')
   await page.locator('.fullName').fill('Sam Rivera')
   await page.locator('.role').fill(master)
@@ -366,7 +371,8 @@ test('two tailored applications and their master survive Trash and a full move t
   const original = (await backup(page)).doc
   for (const [i, role] of roles.entries()) {
     await click(page, 'library')
-    await row(page, master).locator('[data-action=copy]').click()
+    await row(page, master).locator('[data-action=doc-actions]').click()
+    await click(page, 'copy')
     await expect(page.locator('#doc-title')).toHaveText(master + ' – Copy')
     await expect(page.locator('[data-action=undo]')).toBeDisabled()
     await rename(role)
@@ -400,7 +406,8 @@ test('two tailored applications and their master survive Trash and a full move t
     })
   }
   await click(page, 'library')
-  await row(page, roles[0]).locator('[data-action=trash]').click()
+  await row(page, roles[0]).locator('[data-action=doc-actions]').click()
+  await click(page, 'trash')
   await expect(page.locator('.doc-row')).toHaveCount(2)
   await click(page, 'trashed')
   await row(page, roles[0]).locator('.doc-main').click()

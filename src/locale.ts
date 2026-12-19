@@ -43,7 +43,8 @@ export async function setLanguage(language: 'en' | 'id') {
   translate = next
   document.documentElement.lang = language
   document.title = t('Free Resume Builder & PDF Editor | ResumeSuper')
-  document.querySelector('[data-action=language] span')!.textContent = language.toUpperCase()
+  for (const tag of document.querySelectorAll('[data-action=language] span'))
+    tag.textContent = language.toUpperCase()
   visit(document.body)
   if (translate) {
     observer = new MutationObserver((records) => {

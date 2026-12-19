@@ -327,20 +327,22 @@ export function installGuidance(get: () => Resume) {
   })
   function open(start: boolean) {
     const data = get()
-    if (!data || $('#writing-help')) return
+    if ($('#writing-help')) return
+    if (start) return showHelp(student, false, '')
+    if (!data) return
     const sheet = $('#touch-editor')
     const field = sheet ? $('[data-field="' + CSS.escape(sheet.dataset.field!) + '"]', $('#resume')) : last
-    const current = !start && field?.isConnected ? field : undefined
+    const current = field?.isConnected ? field : undefined
     const order = data.sections.find(
       (section) => !section.hidden && ['work', 'school', 'project'].includes(section.kind),
     )
     const useWork =
       current?.closest('[data-kind="work"]') ||
-      (!start && !document.body.classList.contains('example-mode') && order?.kind === 'work')
+      (!document.body.classList.contains('example-mode') && order?.kind === 'work')
     showHelp(
       useWork ? experienced : student,
-      !start && $('#resume').classList.contains('letter'),
-      start ? '' : data.profile.role,
+      $('#resume').classList.contains('letter'),
+      data.profile.role,
       current,
     )
   }

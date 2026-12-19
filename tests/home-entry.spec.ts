@@ -40,11 +40,12 @@ for (const format of ['pdf', 'docx'] as const) {
       await (await chooser).setFiles(file)
       const review = page.locator('#import-review')
       await expect(review).toHaveValue(/Blair Stone[\s\S]*Planning and scheduling/)
-      await expect(page.locator('.fullName')).toHaveText('Morgan Fields')
+      await expect(page.locator('.doc-row')).toHaveCount(1)
+      await expect(page.locator('.fullName')).toHaveCount(0)
       if (cancel) {
         await page.locator('#import-cancel').click()
         await expect(page.locator('#import-dialog')).toBeHidden()
-        await page.locator('[data-action=library]:visible').first().click()
+        await expect(page.locator('#dashboard')).toBeVisible()
         await expect(page.locator('.doc-row')).toHaveCount(1)
       } else {
         await review.fill((await review.inputValue()).replace('Planning', 'Budgeting'))
@@ -73,7 +74,7 @@ test('old root bookmarks reach the requested editor action without forwarding un
     )
     await page.goto('/?' + query + '&extra=ignored', { waitUntil: 'commit' })
     expect(new URL((await request).url()).search).toBe('?' + expected)
-    await expect(page).toHaveURL(/\/editor\/$/)
+    await expect(page).toHaveURL(query === 'example=1' ? /\/editor\/$/ : /\/dashboard\/$/)
   }
   await bookmark('example=1')
   await expect(page.locator('.fullName')).toHaveText('Olivia Bennett')

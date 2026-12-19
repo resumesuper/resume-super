@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
   page.on('console', (log) => {
     if (log.type() === 'warning') console.warn(log.text())
   })
-  await page.goto('/editor/')
+  await page.goto('/editor/?example=1')
   await page.locator('.fullName').waitFor()
   await page.evaluate(() => document.fonts.ready)
 })

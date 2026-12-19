@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" fill="none" stroke-linecap="round">
+  <path fill="white" d="M0 0h210v297H0z"/>
+  <path fill="#e7efff" d="M8 8h194v53H8z"/>
+  <path stroke="#2c58c7" stroke-width="10" d="M20 23h87"/>
+  <path stroke="#19273c" stroke-width="4.5" d="M17 36h55"/>
+  <path stroke="#6184d8" stroke-width="3" d="M24 49h38M164 49h29"/>
+  <path stroke="#94a6c4" stroke-width="3" d="M82 49h24M126 49h18"/>
+  <path stroke="#2c58c7" stroke-width="4" d="M17 49h.1M75 49h.1M119 49h.1M157 49h.1"/>
+  <path stroke="#2c58c7" stroke-width="3" d="M17 74h11M17 111h11M17 200h11M17 237h11M17 265h11"/>
+  <path stroke="#19273c" stroke-width="5.5" d="M37 74h41M37 111h62M37 200h43M37 237h22M37 265h45"/>
+  <path stroke="#435977" stroke-width="4" d="M17 124h68M17 161h49M17 213h69"/>
+  <path stroke="#6184d8" stroke-width="3" d="M17 132h37M17 169h42M17 221h52"/>
+  <path stroke="#94a6c4" stroke-width="3" d="M160 124h33M160 161h33M160 213h33"/>
+  <path stroke="#b9c6d8" stroke-width="3" d="M17 86h172M17 93h158M25 141h161M25 148h144M25 178h147M25 185h119M17 249h159M17 277h68"/>
+  <path stroke="#2c58c7" stroke-width="3" d="M17 141h.1M17 148h.1M17 178h.1M17 185h.1"/>
+</svg>

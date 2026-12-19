@@ -285,8 +285,7 @@ body.trying .actions {
   color: var(--ink);
 }
 .active-design img,
-.start-summary img,
-.doc-main img {
+.start-summary img {
   width: 44px;
   aspect-ratio: 794/1123;
   height: auto;
@@ -297,7 +296,6 @@ body.trying .actions {
   flex-shrink: 0;
 }
 .active-design small,
-.doc-main small,
 .template-card small,
 .issue small {
   display: block;
@@ -467,7 +465,7 @@ dialog:has(.template-grid) header {
 }
 @media screen {
   body.trying .sheet:first-child {
-    background: white var(--example-sheet, none) center top / contain no-repeat;
+    background: white var(--layout-sheet, none) center top / contain no-repeat;
   }
 }
 #trial .compare-design {
@@ -810,78 +808,8 @@ dialog:has(.start-summary) h2 {
 .backup-list {
   padding-left: 28px;
 }
-dialog:has(.reading),
-dialog:has(.doc-library) {
+dialog:has(.reading) {
   width: min(600px, calc(100% - 28px));
-}
-.doc-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.doc-actions.minor {
-  gap: 18px;
-  color: #455b85;
-  font-size: 13px;
-}
-.doc-actions.minor button {
-  min-height: 32px;
-}
-.doc-actions.minor button:last-child {
-  margin-left: auto;
-  color: #995356;
-}
-.doc-actions.minor svg {
-  width: 15px;
-}
-.doc-actions.minor button:hover {
-  text-decoration: underline;
-}
-.doc-list {
-  margin: 19px 0 14px;
-  border-block: 1px solid var(--border);
-  max-height: 45dvh;
-  overflow: auto;
-}
-.empty-list {
-  padding: 20px 2px 10px;
-}
-.doc-row {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 10px 3px;
-}
-.doc-row + .doc-row {
-  border-top: 1px solid var(--border);
-}
-.doc-main {
-  justify-content: start;
-  min-width: 0;
-  gap: 16px;
-  flex: 1;
-  text-align: left;
-  padding: 4px;
-  border-radius: 6px;
-}
-.doc-main b {
-  font-weight: 600;
-  overflow-wrap: anywhere;
-  white-space: normal;
-}
-.doc-main small {
-  line-height: 1.4;
-}
-.doc-main:hover,
-.doc-main svg {
-  color: var(--blue);
-}
-.doc-main img {
-  width: 38px;
-}
-.doc-main svg {
-  margin-left: auto;
 }
 .choice[data-action='purge'],
 .choice[data-action='forget'] {
@@ -1009,19 +937,6 @@ dialog:has(.doc-library) {
   #trial .btn.primary {
     min-width: 0;
   }
-  .doc-row {
-    gap: 0;
-  }
-  .doc-main {
-    gap: 9px;
-  }
-  .doc-main small {
-    font-size: 11px;
-  }
-  .doc-actions.minor {
-    font-size: 12px;
-    gap: 10px;
-  }
 }
 @media (min-width: 541px) and (max-width: 580px) {
   .example-mode .brand {
@@ -1085,11 +1000,6 @@ dialog:has(.doc-library) {
   }
   .tools .icon-btn {
     width: 30px;
-  }
-  .doc-actions .btn {
-    font-size: 12px;
-    padding: 0 7px;
-    gap: 6px;
   }
   dialog {
     padding: 17px;

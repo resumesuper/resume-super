@@ -9,6 +9,7 @@ export default defineConfig({
   testMatch: [
     'workflows.spec.ts',
     'home-*.spec.ts',
+    'dashboard*.spec.ts',
     'productivity.spec.ts',
     'review-tools.spec.ts',
     'phase4-design.spec.ts',

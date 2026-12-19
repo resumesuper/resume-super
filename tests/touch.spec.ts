@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
   page.on('pageerror', (error) => {
     throw error
   })
-  await page.goto('/editor/')
+  await page.goto('/editor/?example=1')
   await page.locator('.fullName').waitFor()
   await page.evaluate(() => document.fonts.ready)
 })

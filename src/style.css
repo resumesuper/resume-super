@@ -1099,3 +1099,9 @@ dialog input {
     display: none !important;
   }
 }
+
+/* Neither route paints a draft before the local collection is ready. */
+body.opening > :is(.bar, main),
+body:has(#dashboard:not([hidden])) > :is(.bar, main, #notice) {
+  display: none !important;
+}
