@@ -27,17 +27,20 @@ Our primary audience is a first-time or occasional applicant who is unsure what 
 
 ## Phase five · Homepage and visual identity
 
-The [local homepage](http://127.0.0.1:5173/) connects the [phase five brief](ULTRA.md#phase-five-development-brief) to the editor. The first design used a tilted sheet and floating decorations. Owner feedback prompted a new layout with an upright document, a working template chooser and a blue-to-mint gradient. The [thirteen-section tour](ULTRA.md#phase-five-development-brief) now shows different applicants and gives each tool a working example. The opening view uses plain style names. The writing advice appears with the practice field. This refinement uses the existing editor as delivered. The next product question is whether first-time users recognize the clean start, import and return paths in five seconds. See the [observation protocol](docs/product/VALIDATION.md#homepage-observation-guide).
+The [local homepage](http://127.0.0.1:5173/) connects the [phase five brief](ULTRA.md#phase-five-development-brief) to the editor. The first design used a tilted sheet and floating decorations. Owner feedback prompted a new layout with an upright document, a working template chooser and a blue-to-mint gradient. The [expanded tour](ULTRA.md#phase-five-development-brief) now includes a formatting comparison, eight illustrated feature links, industry examples and a zero-cost summary. The floating header and compact FAQ give visitors shortcuts to the tools they need. The opening view uses plain style names. The writing advice appears with the practice field. This refinement uses the existing editor as delivered. The next product question is whether first-time users recognize the clean start, import and return paths in five seconds. See the [observation protocol](docs/product/VALIDATION.md#homepage-observation-guide).
 
 | Area | Acceptance check |
 |---|---|
 | First visit | A clean start and import are visible. Return visits offer a private shortcut. |
-| Templates | All twelve designs have large previews and direct starts. Filters and paging work together. |
+| Navigation | Open Features and Help by keyboard or touch. Dismiss with Escape. Jump directly to examples, pricing or the FAQ. Keep the language and private return actions visible. |
+| Templates and examples | All twelve designs have large previews and direct starts. Filters and paging work together. Browse nine applications by field or career stage. Enlarge one and start with the same layout and empty fields. |
+| Why ResumeSuper | Compare the same job history before and after formatting. Show what the PDF text order check can reveal. Avoid promises about screening results. |
 | How it works | Choose a design, improve a line and preview the result in place. Starting a resume brings over only the layout. |
 | Design and writing | Try all four fonts, twelve colors and one or two columns. Compare the draft and improved line in five fields. |
 | Fit, review and job comparison | Fit an example on one page and undo. Remove a duplicate and recheck. Switch between two job postings and highlight different terms. |
 | Letters and saved work | Enlarge both documents. Compare the order of experience on the original resume and two job applications. Keep the original visible. |
-| Privacy, free downloads and FAQ | Explain browser storage, backup and transfer. Help people choose between PDF and Word without downloading a fictional resume. Answer practical questions with the controls in the app. Repeat the start and import actions. |
+| Privacy and pricing | Explain browser storage, backup and transfer. Show the included features and zero total. Help people choose between PDF and Word without downloading a fictional resume. |
+| Help and project information | Answer ten questions in two columns, with five visible initially on phones. Repeat the start and import actions. Link to local tools and credits. Reserve space for the planned source release and license. |
 | Quality | Check both languages, keyboard, touch, reduced motion, responsiveness, speed, draft continuity and local-only requests. |
 
 Phase six remains applicant validation and release preparation. Phase seven requires explicit approval for a public release.

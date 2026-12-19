@@ -2,7 +2,7 @@
 
 ## Current handoff
 
-Phase five started at `0ecbf23` and passed local engineering verification for the thirteen-section homepage at `abd74c5`. The [local homepage](http://127.0.0.1:5173/) and [editor](http://127.0.0.1:5173/editor/) now share one origin. Keep both HTML entries and existing bookmarked actions working. The latest revision is confined to the homepage. Keep the opening style choices familiar and put writing guidance next to the practice field. Preserve gallery filters, the interactive feature tour and the paired letter preview. Leave the editor unchanged during homepage work. Public deployment, SEO, marketing, outreach, donations, licensing and release decisions remain deferred. The [delivery record](docs/product/DELIVERY.md) covers current and earlier checks. Follow the [roadmap](ROADMAP.md) and the brief below.
+Phase five started at `0ecbf23`. Commit `304220f` expands the thirteen-section tour at `abd74c5` with a PDF comparison, industry examples and a clear free offer. The [local homepage](http://127.0.0.1:5173/) and [editor](http://127.0.0.1:5173/editor/) now share one origin. Keep both HTML entries and existing bookmarked actions working. The latest revision is confined to the homepage. Keep the opening style choices familiar and put writing guidance next to the practice field. Preserve gallery filters, the interactive feature tour and the paired letter preview. Leave the editor unchanged during homepage work. Public deployment, SEO, marketing, outreach, donations, licensing and release decisions remain deferred. The [delivery record](docs/product/DELIVERY.md) covers current and earlier checks. Follow the [roadmap](ROADMAP.md) and the brief below.
 
 For phase six, prepare to use the [homepage observation guide](docs/product/VALIDATION.md#homepage-observation-guide) and applicant tasks A–C. Distinguish the [direct editor baseline](docs/product/VALIDATION.md#phase-four-observation-guide), first impressions and timed homepage tasks. The five scripted walkthroughs used fictional applications. Real applicants, on-screen keyboards on physical phones, screen readers and release gates still need independent evidence. No outreach or publication is authorized.
 
@@ -14,21 +14,28 @@ Protect the first application, second copy and browser transfer as the editor ev
 
 Build a welcoming, original homepage for people who have never written a resume. Show what the existing tools do through fictional examples. Keep changes to the homepage, its tests and documentation. Compare visual concepts, inspect the integrated design at phone and desktop sizes, and refine the result. Keep the existing editor accessible directly and preserve its performance, privacy and data formats.
 
-The owner approved a thirteen-section refinement. Keep this order.
+The owner’s follow-up to the thirteen-section tour asks for clearer navigation, practical comparisons, examples by field, visible pricing and a shorter FAQ. Use the supplied screenshots for design direction. Keep the artwork and copy original and the examples specific to this app.
 
-1. Open on a stack of different fictional applications. Offer Modern, Bold and Simple with a pause control and a larger preview. Keep the preview and both start links in sync.
-2. Show all twelve templates in a filterable gallery.
-3. Let visitors edit Jamie’s practice line, preview it in place and return to editing.
-4. Let visitors change the type, color and layout of Amina’s resume.
-5. Compare drafts with specific examples from several occupations.
-6. Show Ravi’s skills moving from page two to page one and back.
-7. Let visitors remove a repeated bullet from Maya’s resume and check it again.
-8. Compare Olivia’s skills against either of two job postings.
-9. Open a matching resume and cover letter.
-10. Compare Alex’s original resume with the copy for a café or store. Highlight what moves into first place.
-11. Show where drafts live and how to move a private backup.
-12. Explain free pages and downloads. Help people choose a file format. Keep downloads of personal documents inside the editor.
-13. Answer questions about using ResumeSuper, including saved lines and earlier versions. Use actual control names. Repeat the clean start and import actions.
+Keep a floating header with direct access to templates, examples, the comparison and pricing. Features and Help should open by click, touch or keyboard. Keep the language and return controls easy to find. Use these sections in order.
+
+1. Open on a stack of fictional applications. Offer Modern, Bold and Simple with a pause control and a larger preview. Keep both start links in sync.
+2. Show all twelve templates with filters, paging, zoom and clean starts.
+3. Show Nina’s two jobs before and after formatting. Compare the finished layout with an illustration of its PDF text order. Explain what the actual check in Review does and why results can vary across applicant tracking systems.
+4. Let visitors edit Jamie’s practice line, preview it in place and return to editing.
+5. Introduce eight tools with original illustrations and links to their examples.
+6. Let visitors change the type, color and layout of Amina’s resume.
+7. Compare drafts with specific examples from several occupations.
+8. Show Ravi’s skills moving from page two to page one and back.
+9. Let visitors remove a repeated bullet from Maya’s resume and check it again.
+10. Compare Olivia’s skills against either of two job postings.
+11. Open a matching resume and cover letter.
+12. Compare Alex’s original resume with the copy for a café or store. Highlight what moves into first place.
+13. Browse nine examples by field or career stage. Pair each with a writing tip, an enlarged preview and a way to start with the layout alone.
+14. Show where drafts live and how to move a private backup.
+15. Make the zero price explicit for templates, extra pages, copies, letters and downloads. Help people choose PDF or Word. Keep actual downloads inside the editor.
+16. Answer ten practical questions using real control names. Use two independent columns on desktop and reveal the second group on demand on phones. Repeat the clean start and import actions.
+
+Group useful links and credits in the footer. Describe open source as planned until the owner publishes the code and chooses a license. Keep those future links out of the live navigation until they have real destinations.
 
 Keep wave motion subtle, tied to native scrolling and separate from reading and input. Disable automatic motion for reduced-motion preferences. Never use real drafts to populate examples.
 

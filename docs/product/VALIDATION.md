@@ -56,6 +56,9 @@ Use the local homepage for phase five observations when the owner authorizes ses
 6. Ask which skill is missing from the illustrated application and what the review caught. Watch whether the visitor can find both documents in the matching letter preview. Record what they expect the tool to change automatically. Include people who prefer reduced motion.
 7. Ask someone to stop on a style and explain which layout they expect to start with. Observe whether the rotation or background waves interrupt reading. Ask them to change the font, fit the two-page sample on one page and undo.
 8. Switch between the café and retail examples. Ask which resume changed and why. Ask when they would choose PDF or Word. Observe whether they can use the FAQ to find an earlier version and transfer a draft privately.
+9. Ask someone to find a resume for a field they recognize and explain why the example highlights that detail. Ask what they expect **Use this layout** to carry into the editor. Watch how they find another example on a phone.
+10. Show the two views of Nina’s resume. Ask what changed, what the text order check can tell them and whether it guarantees an employer will accept their file. Record any mistaken assumptions about automated screening.
+11. Ask how much a second page, a cover letter and a second download would cost. Ask where the source code is available. Check that the visitor understands both the free offer and the planned release status.
 
 Run timed tasks A–C with a separate group starting at the homepage. Include navigation time. Keep direct-editor results separate. The browser regression suite cannot establish recognition, confidence or unaided completion.
 

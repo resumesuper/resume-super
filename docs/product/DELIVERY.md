@@ -23,6 +23,27 @@ These responsibilities describe how work is divided during development sessions.
 
 The [brief](../../ULTRA.md#phase-five-development-brief) and [roadmap](../../ROADMAP.md#phase-five--homepage-and-visual-identity) started at `0ecbf23` with planning commit `059fbd8`. Implementation `87b42ab` connects [the homepage](http://127.0.0.1:5173/) and [the editor](http://127.0.0.1:5173/editor/). The browser workflows are in `cd2adcc`. Both pages keep the original origin. No schema or draft conversion was required.
 
+### Homepage navigation, value and examples
+
+In `304220f`, the homepage shows what is free, what a resume builder handles for the applicant and how a finished resume can look in their field. The editor, shared template catalog, storage and file generators are unchanged. The owner’s screenshots informed the information hierarchy. All new illustrations and examples are original.
+
+| Area | What to check |
+|---|---|
+| Navigation and templates | A floating header links to templates, examples, the comparison and pricing. Features and Help open with keyboard or touch. Test Escape, outside clicks, switching menus on a phone, language and returning to a saved draft. |
+| Why ResumeSuper | Compare the same two bakery jobs before and after formatting. Switch to the illustrative PDF text view and find **Test PDF text order** in the editor’s Review menu. The example explains selectable text and ordering. It does not use a third-party applicant tracking system, predict screening or load the PDF reader. |
+| Tool directory | Eight illustrated links lead to the design, writing, fit, review, job comparison, copy, backup and file format examples. |
+| Examples | Use the nine field and career-stage choices, enlarge the selected resume, and close the preview with focus restored. Keep gallery filters and personal data intact. Switch languages and start a blank Ledger resume from Finance. The writing tips and controls are bilingual. The full-page gallery artwork is in English. |
+| Free offer | Show a total of $0 or Rp0 for all twelve designs, extra pages, copies, cover letters and downloads. Explain PDF and editable Word separately. |
+| Help and project | Ten app questions fit in two columns. Phones show five questions first with a button for the other five. The footer links to usable features and third-party credits. Repository and license details are explicitly pending. |
+
+**Review and fixes.** The comparison, feature illustrations and industry browser were developed separately. QA flagged a tap that could move off its target when the feature menu collapsed. The integrated menu waits until the tap finishes. In a 320 × 590 WebKit check, about 86% of the first template was visible when tabbing into the gallery. The gallery now checks placement on the next animation frame and reserves space for the focus ring. Five repeats each in WebKit and Firefox passed for all 24 gallery controls. Chrome passed the same flow.
+
+**Visual checks.** Reviewed wide and narrow Chrome captures and the recorded 1440 × 900 walkthrough. The final recording included the header, template filters, comparison, example editor, illustrated shortcuts, industry previews, free offer, FAQ and footer. It recorded no backward scroll jumps over four pixels and no animations still running at the end. A separate layout check covered 45 widths from 320 to 1440 CSS pixels in English and Indonesian, including both header actions. The checked content fit without page overflow or overlapping controls. The gallery remains horizontally scrollable by design.
+
+**Verification.** At `304220f`, `npm run measure` and `npm run verify` passed in sequence. The latter checked formatting, strict TypeScript, the production build and **314 browser test executions**. Chrome passed 172 cases, WebKit 71 and Firefox 71. Each engine ran 38 homepage cases. The Chrome suite included 72 PDF and print comparisons. The [performance sample](#performance) measured 790 ms median homepage readiness and 20,379 gzip bytes of initial JavaScript.
+
+**Limits.** These are isolated browser checks with fictional applications. Applicant sessions, physical devices, real screen readers, native Safari and Edge, fluent Indonesian review and publication remain open. The [observation guide](VALIDATION.md#homepage-observation-guide) includes the new comparisons, industry choices, pricing and project status.
+
 ### Thirteen-section homepage
 
 The tour began in `134152b`. After the owner found the activity log and application names confusing, `fb7012b` replaced them with two visible resumes. The download section now answers which file to send. The homepage offers an inline practice preview and never downloads a fictional application. The measurement script waits for the new preview control. The editor, template catalog, file generators for personal resumes and storage are unchanged.
@@ -167,22 +188,22 @@ The direct PDF path uses bundled Latin fonts. Other scripts depend on local prin
 
 ## Performance
 
-Tested the production build on an Apple M3 Pro Mac (Mac15,6), macOS 26.6.2, Node 22.17.0 and headless Chrome 159.0.8154.110. Initial JavaScript totals **14,203 gzip bytes for the homepage** and **44,360 for the editor**. Each total includes the 1,045-byte shared catalog and is below 50,000 bytes. The earlier homepage measured 8,374 bytes. The earlier editor measured 43,797 bytes in phase four, 42,666 in phase three, 40,360 in phase two and 28,926 before that. Vite reports a large on-demand PDF and font chunk (507 KB gzip). The reader, PDF worker, Word generator and the editor’s review, job comparison and writing tools load only when needed.
+Tested the production build on an Apple M3 Pro Mac (Mac15,6), macOS 26.6.2, Node 22.17.0 and headless Chrome 159.0.8154.110. Initial JavaScript totals **20,379 gzip bytes for the homepage** and **44,360 for the editor**. Each total includes the 1,045-byte shared catalog and is below 50,000 bytes. The previous tour measured 14,203 bytes and the first homepage measured 8,374 bytes. The earlier editor measured 43,797 bytes in phase four, 42,666 in phase three, 40,360 in phase two and 28,926 before that. Vite reports a large on-demand PDF and font chunk (507 KB gzip). The reader, PDF worker, Word generator and the editor’s review, job comparison and writing tools load only when needed.
 
 Run `npm run measure` for the [throttled lab sample](../../scripts/measure.mjs). It uses a fresh browser context for each navigation, a 390 × 844 CSS pixel viewport, fourfold CPU slowdown, 100 ms network latency, 4 Mbps down and 1 Mbps up. Homepage readiness includes the initialized practice controls, decoded featured image, fonts and next frame. Editor readiness includes the example fields, start button, fonts and next frame. PDF times run from invoking the download to a completed local file. Both exports use the same three-page input in each context.
 
 Times below are in milliseconds. Each pair gives the median followed by the maximum for loads and downloads, or the 95th percentile for edits.
 
-| Lab check | Samples | Earlier median | Phase two | Phase three | Phase four | Phase five | Homepage refinement |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Cold homepage readiness | 5 | — | — | — | — | 623 / 634 | 738 / 747 |
-| Cold editor readiness | 5 | 476 | 497 / 504 | 522 / 533 | 521 / 613 | 552 / 555 | 567 / 594 |
-| First PDF including module and fonts | 5 | 1,804 | 1,781 / 1,799 | 1,804 / 1,816 | 1,776 / 1,843 | 1,832 / 1,837 | 2,024 / 2,051 |
-| Repeat PDF | 5 | 337 | 320 / 326 | 337 / 345 | 324 / 349 | 353 / 368 | 550 / 590 |
-| Synthetic insertion to next frame, throttled | 100 | 19.3 | 19 / 20.7 | 18.8 / 20.1 | 19.6 / 21 | 20.7 / 21.8 | 37.1 / 38.8 |
-| Synthetic insertion to next frame, unthrottled desktop suite | 100 | 18.7 | 19 / 19.8 | 19.6 / 20.9 | 19.9 / 21.4 | 18.7 / 20.7 | 36.7 / 38.7 |
+| Lab check | Samples | Earlier median | Phase two | Phase three | Phase four | Phase five | Homepage refinement | Current homepage at `304220f` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Cold homepage readiness | 5 | — | — | — | — | 623 / 634 | 738 / 747 | 790 / 798 |
+| Cold editor readiness | 5 | 476 | 497 / 504 | 522 / 533 | 521 / 613 | 552 / 555 | 567 / 594 | 551 / 588 |
+| First PDF including module and fonts | 5 | 1,804 | 1,781 / 1,799 | 1,804 / 1,816 | 1,776 / 1,843 | 1,832 / 1,837 | 2,024 / 2,051 | 1,809 / 1,858 |
+| Repeat PDF | 5 | 337 | 320 / 326 | 337 / 345 | 324 / 349 | 353 / 368 | 550 / 590 | 343 / 353 |
+| Synthetic insertion to next frame, throttled | 100 | 19.3 | 19 / 20.7 | 18.8 / 20.1 | 19.6 / 21 | 20.7 / 21.8 | 37.1 / 38.8 | 20 / 22.2 |
+| Synthetic insertion to next frame, unthrottled desktop suite | 100 | 18.7 | 19 / 19.8 | 19.6 / 20.9 | 19.9 / 21.4 | 18.7 / 20.7 | 36.7 / 38.7 | 19.2 / 19.9 |
 
-Throttled results fall below the proposed 2.5 s readiness and 50 ms input targets in this setup. The synthetic edits exercise on-page insertion and pagination. The editor source is unchanged. The initial bundles now share the template catalog. Insertion and PDF generation took longer in this session than in the earlier phase five run. The measurements do not establish the cause. Physical phone performance, soft keyboard timing and end-to-end user interaction latency remain unmeasured.
+The homepage median increased by 52 ms relative to the previous tour. Throttled results remain under the proposed 2.5 s readiness and 50 ms input targets in this setup. The synthetic edits exercise on-page insertion and pagination. The unchanged editor also shows variation across runs. Physical phone performance, soft keyboard timing and end-to-end user interaction latency remain unmeasured.
 
 ## Recovery and rollback
 
