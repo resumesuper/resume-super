@@ -1,5 +1,17 @@
 # ResumeSuper product roadmap
 
+## Three flagship experiences
+
+The [development brief](ULTRA.md#three-flagship-experiences) connects three things a person should be able to do in one visit.
+
+| Goal | What to build | How to check |
+|---|---|---|
+| Turn ordinary experience into a resume | Guided questions, live page and editable suggestions based on the applicant’s own answers | A first-time applicant can describe family work, revise a line and export only what they approved. |
+| Find a design for a particular role | 30 layouts, 50 profession starts across 12 fields, personal previews and style controls | A designer, developer and law student can each find relevant sections and writing help, then change the look independently. |
+| Reuse a private profile | A reusable master, local job comparison, selective inclusion and independent applications | Apply to two roles. Confirm neither copy changes the source or includes discarded details, and check a stale profile in a second tab. |
+
+Use the [delivery record](docs/product/DELIVERY.md) for evidence and open usability checks. A general job tracker, public profiles, paid services and launch activities remain outside this work.
+
 ## Shared interface design
 
 The [six-step redesign](ULTRA.md#interface-redesign) is implemented locally. The [interface guide](docs/product/DESIGN.md) records shared control behavior. The next product check is whether people can find, edit and reuse their own work without help, particularly on a small screen.

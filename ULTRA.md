@@ -1,5 +1,15 @@
 # ResumeSuper development handoff
 
+## Three flagship experiences
+
+Start from `35155c5`. Deliver one local journey across the homepage, dashboard and editor, with all three entry points available independently. Keep the fast blank start, import, letters, twelve existing templates and all saved work compatible.
+
+1. **Guide me.** Ask for facts in plain language, including informal work, projects, volunteering and study. Build a live page as answers arrive. Offer editable, optional wording without inventing employers, numbers or accomplishments. Back, skip and cancel must be safe. Create a draft only on approval.
+2. **Template studio.** Expand to 30 distinct designs and at least 50 profession starts across 12 fields. Carry the chosen profession into section suggestions and writing help. Keep visual style independent of profession. Let people try fonts, color and layout against their own content. Use original examples only outside personal drafts. Preserve export quality across paper sizes, long content and letters.
+3. **My profile.** Let the applicant choose or build an editable master, then select experience and achievements for a new role. Support optional local job comparison and preview, styling and independent applications. Keep the master intact and respect concurrent edits, hidden fields, sample warnings, Trash, recovery and portable backups. Never send answers or job descriptions to a service or put them in a link.
+
+Use the [shared interface guide](docs/product/DESIGN.md), English and Indonesian, keyboard, narrow screens and reduced motion. Load new work on demand. Check the 50,000 gzip byte default startup script budget. Run isolated browser flows, inspect rendered screenshots, run `npm run measure` and `npm run verify` sequentially, and record results and limits. No public launch, marketing, licensing or donations.
+
 ## Interface redesign
 
 At `aa39d90` the owner approved the desktop study of the dashboard, sorting, navigation, field focus and two-column editing. Use our lightweight design system throughout the existing app. Keep Vite, static HTML, CSS and TypeScript, local assets, old documents, keyboard access and the paper renderer. No framework migration or new dependencies.
