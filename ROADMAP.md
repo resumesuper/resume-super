@@ -1,14 +1,20 @@
 # ResumeSuper product roadmap
 
+## Editing on the page
+
+The [editor review](docs/product/EDITOR.md) led to direct design controls, writing and document shortcuts, a full-size **Edit details** button on phones, live personal previews, letter guidance, bullet reordering and duplication, coordinated styles, optional page numbers and photo visibility. The new download menu offers PDF, Word and plain text with a file name for each download. See [local results](docs/product/DELIVERY.md#editing-on-the-page).
+
+The next usability check is whether a first-time applicant can find the tools, adapt a copy, remove a photo from the outgoing document and choose the right file for an application form. Use the [editor observation guide](docs/product/VALIDATION.md#editor-observation-guide) before considering more controls.
+
 ## My documents and cover letters
 
 The [signed-in comparison and implementation plan](docs/product/DOCUMENTS.md) informed the new document views, [cover letters](http://127.0.0.1:5173/dashboard/?letters), bilingual guides, personal previews, tags and Saved content. Next, observe whether first-time applicants can tell which details a matching letter shares before they change them.
 
-**19 December 2026 · Development first · Personal dashboard**
+**19 December 2026 · Development first · Document editor**
 
 [Current build and test results](docs/product/DELIVERY.md) · [Local homepage](http://127.0.0.1:5173/) · [My documents](http://127.0.0.1:5173/dashboard/) · [Local editor](http://127.0.0.1:5173/editor/)
 
-The local dashboard organizes resumes, letters, copies and backups. The editor includes twelve layouts, guided writing, PDF and Word tools and recovery. The bilingual homepage provides clean starts, local import, saved work and an interactive practice page. Applicant sessions and physical device checks remain open. SEO, marketing, donations and deployment are paused.
+The local dashboard organizes resumes, letters, copies and backups. The editor includes twelve layouts, guided writing and draft recovery. It exports PDF, Word and plain text files. The bilingual homepage provides clean starts, local import, saved work and an interactive practice page. Applicant sessions and physical device checks remain open. SEO, marketing, donations and deployment are paused.
 
 [Product research](docs/product/RESEARCH.md) · [Milestones and acceptance criteria](docs/product/MILESTONES.md) · [M2 implementation backlog](docs/product/M2.md) · [Usability and launch checks](docs/product/VALIDATION.md)
 

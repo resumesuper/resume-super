@@ -2,6 +2,18 @@
 
 The UI/UX review covered `846a3c7` and informed the dashboard in `4113cc0`. The table links each goal to related automated checks. It also includes questions that require observation with applicants. See [delivery](DELIVERY.md) for executed checks and [validation](VALIDATION.md) for proposed applicant sessions.
 
+## Editing on the page
+
+The [editor walkthrough](EDITOR.md) informed the following checks. The [observation guide](VALIDATION.md#editor-observation-guide) covers the remaining usability questions.
+
+| Goal | Check | Coverage |
+|---|---|---|
+| Continue writing on a small screen | Open a saved draft and use **Edit details**. Confirm the larger field editor opens. Find the same writing tools at phone, laptop and desktop widths. | [Workspace](../../tests/workbench.spec.ts) |
+| Change the appearance | Open **Design**, change the name on the page, check the thumbnail and try a preset. Adjust an individual setting, undo and reload. | [Writing](../../tests/editor-writing.spec.ts), [workspace](../../tests/workbench.spec.ts) |
+| Tailor safely | Move a formatted bullet, duplicate it, undo, reload and check the original link. Reorder one column. Remove an entry and check that saved text cannot go into its neighbor by mistake. | [Writing](../../tests/editor-writing.spec.ts) |
+| Make a second letter | Check the shared settings message, follow the field guide and tailor a copy. Confirm that the letter stays open and its original survives in a backup. | [Writing](../../tests/editor-writing.spec.ts), [letters](../../tests/productivity.spec.ts) |
+| Send the intended file | Hide a photo, enable page numbers, inspect print, PDF and Word, then open the backup. Download the resume as text and check that its letter and hidden sections stay out. Try a different name and retry after a failed export. | [Page numbers and photos](../../tests/numbering.spec.ts), [downloads](../../tests/workbench.spec.ts) |
+
 ## Document and letter review
 
 The [signed-in review](DOCUMENTS.md) identified four gaps in the earlier dashboard. Follow these routes in addition to the original tasks below.

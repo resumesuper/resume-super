@@ -62,6 +62,18 @@ Use the local homepage for phase five observations when the owner authorizes ses
 
 Run timed tasks A–C with a separate group starting at the homepage. Include navigation time. Keep direct-editor results separate. The browser regression suite cannot establish recognition, confidence or unaided completion.
 
+## Editor observation guide
+
+Use a fictional resume and a matching letter. Keep this session separate from the timed homepage tasks. Let each applicant find the controls without naming them.
+
+1. Resume an unfinished application on a small screen. Add an email address, then return to the last field. Record any attempts to zoom or tap tiny text and any focus covered by the keyboard.
+2. Move a linked achievement to the top, compare two designs and undo one change. Ask what else changed on the page.
+3. Prepare a copy of the letter for another job. Ask which personal details are shared. Check that the original has its old wording.
+4. Keep the portrait for later but leave it out of this application. Number the pages and choose a file name a recruiter should see. Ask for both a file to send and text to paste into a form.
+5. Move the work to a different browser using a backup. Ask which file contains the hidden photo and what the applicant would send to an employer.
+
+Record first choices, corrections, confusion and any assistance. Repeat the core tasks using a keyboard and a screen reader. Record device and browser separately from any emulation results.
+
 ## Dashboard observation guide
 
 Use fresh profiles with fictional data in separate sessions from the homepage and historical editor baselines. Record the entry point, language and actual device. These are proposed observations.

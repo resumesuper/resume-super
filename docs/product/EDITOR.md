@@ -18,6 +18,15 @@ On the [Novorésumé dashboard](https://novoresume.com/editor-v2), I opened Edit
 5. Preserve one-click PDF and make Word, plain text, printing and backups findable. Keep exports scoped to visible work in the active document. Preserve sample and empty-document checks.
 6. Verify exports, reflow, storage and history in isolated browsers with fictional work. Inspect narrow and wide layouts and run the startup and regression gates sequentially.
 
+## Local implementation
+
+The [journey checks](JOURNEYS.md#editing-on-the-page) connect each change to its regression coverage. The [delivery record](DELIVERY.md#editing-on-the-page) tracks the measured results. Use the [local dashboard](http://127.0.0.1:5173/dashboard/) to choose a resume or letter.
+
+- At 1240 CSS pixels and wider, the writing and document controls sit on the right. A smaller workspace puts them on the **Tools** tab. The page stays visible on laptops. The phone keeps large **Edit details** and **Templates** buttons near the top.
+- The template preview reflects the current draft. Presets combine existing colors and fonts or spacing and margins. Individual controls remain available. Reordering affects the current column unless the user moves the section to another column.
+- The PDF button still downloads in one step. Its arrow opens file choices and a name for this download. Plain text reads visible fields in order with no photo, page numbers or formatting. PDF and Word include optional page numbers. Hidden photos remain in local data and editable backups.
+- A matching letter shares its resume’s profile and design. Tailoring the pair while writing the letter opens the new copy at its letter. An independent letter has its own details.
+
 ## Scope
 
 The editor remains free and local. We use the existing writing examples, text-order and job comparisons instead of sending an application to an external checker. The plan keeps free-form dates and document language independent. It does not add automatic generation, country-based rewriting, or a screening score. Avoid claims about untested employer systems.

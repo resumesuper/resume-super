@@ -2,7 +2,7 @@
 
 [Development handoff](ULTRA.md) · [Current build and checks](docs/product/DELIVERY.md) · [Product roadmap](ROADMAP.md) · [Research](docs/product/RESEARCH.md) · [Usability protocol](docs/product/VALIDATION.md)
 
-ResumeSuper is a local-first resume editor under development. Choose from twelve designs and write directly on the page. Create a cover letter on its own or match it to a resume. Download either document as a selectable PDF or an editable Word file. There is no account, export fee, page quota or watermark. The public release, license choice and donation setup are pending.
+ResumeSuper is a local-first resume editor under development. Choose from twelve designs and write directly on the page. Create a cover letter on its own or match it to a resume. Download either document as a selectable PDF, editable Word file or plain text. There is no account, export fee, page quota or watermark. The public release, license choice and donation setup are pending.
 
 ## Run the editor
 
@@ -33,21 +33,25 @@ Open [ResumeSuper](http://127.0.0.1:5173/), visit [My documents](http://127.0.0.
 - [My documents](http://127.0.0.1:5173/dashboard/) shows only work saved in this browser. Choose a blank layout, import a text PDF or Word document, or restore a ResumeSuper JSON backup. Closing setup does not create a resume. The [editor](http://127.0.0.1:5173/editor/) opens available personal work or takes you to the dashboard.
 - Select **All**, **Resumes** or **Cover letters**. The **All** view groups matching letters with their resumes. With two or more documents in a view, search by title, name, role, subject or tag and sort by date or title. Choose **More → Edit tags** to label an application. You can add up to eight comma-separated tags of 30 characters each.
 - Select **New cover letter → Start a blank letter** to write without creating a resume. Or choose a resume under **Match a resume** to share its contact details, photo and design. A resume can have one matching letter. Selecting that resume again reopens its letter. Use [Cover letters](http://127.0.0.1:5173/dashboard/?letters) to find both kinds.
-- From a matching letter choose **More → Save letter as a separate copy** to give it its own contact details, design and history. A standalone copy leaves the original pair intact. Backups, tags and Trash apply to both parts of a pair. Only the active page type goes into a PDF or Word download.
+- From a matching letter choose **More → Save letter as a separate copy** to give it its own contact details, design and history. A standalone copy leaves the original pair intact. Backups, tags and Trash apply to both parts of a pair. Only the active document goes into a PDF, Word or plain text download.
 - Choose **My documents** or the folder icon in the editor to return. A pending save must finish first. Resolve a conflict or download an emergency backup if prompted. The [journey review](docs/product/JOURNEYS.md) covers the complete workflow.
 
 ## Make a resume
 
 1. Choose **My documents → New resume** or select a template. Pick First job, Experienced, Freelancer or the default section order. A new draft has no example text or photo. If you already have a resume, choose **Import PDF or Word** on the dashboard.
-2. Click a field and type. Press Enter in a short field to move to the next detail. Tab also reaches buttons and headings. Press Enter in a bullet to split it. Select words for bold, italics and links, or use Ctrl or Command with B, I or K. Open **Writing help** or **Examples** for a sample resume and letter.
+2. Click a field and type. Press Enter in a short field to move to the next detail. Tab also reaches buttons and headings. Press Enter in a bullet to split it. Its menu lets you move it up or down and duplicate it with its links and formatting. Select words for bold, italics and links, or use Ctrl or Command with B, I or K. Open **Writing help** or **Examples** for a sample resume and letter.
 3. **Content** highlights the section you’re editing. Select another to jump there. The eye changes visibility and the six-dot handle opens the section menu. **Add section** takes you to the first field, or the heading for a custom section. Undo and redo use Ctrl or Command with Z and Shift Z. This short-term history resets when switching drafts or reloading. Saved versions are available separately.
 4. Open **Design → Change template** to compare Classic, Compact, Graduate, Editorial, Studio, Folio, Signal, Ledger, Atlas, Journal, Duo and Rail. Use the arrows to try more layouts on your text. Empty pages show writing prompts in the selected language. Use the expand button on a dashboard layout to read it before you start. When you have entered text, thumbnails show an approximation of your first page. Use Preview for actual page breaks. **Apply** keeps the final choice in one undo step. **Cancel** restores the original. In Atlas, Journal, Duo and Rail, move sections between columns from the section menu.
 5. **Review** links to likely mistakes and shows the expected text order. For multiple pages, **Try tighter spacing** shows the changed settings if they reduce the page count. Cancel the preview or undo an applied change in one step.
 6. **Preview** hides empty fields and controls. With the keyboard, Tab past the last editor control to **Review resume**, choose **Preview resume** and press Tab for **Download PDF**. Some scripts need your device’s fonts. If prompted, choose **Print or save as PDF** and check the result in print preview.
 
-**On a phone**, tap a field to open the larger editor. **Next** and the back arrow save the current field and skip section headings. Tap a heading directly to rename it. **Cancel** discards the current edit. Tap **Done** and check the save indicator before leaving. A browser may skip the warning about unconfirmed changes, especially when closing an app.
+On a wide screen, use **Templates**, **Fonts** and **Layout** above the page. The writing and document tools beside the page let you compare a job, find saved text, tailor a copy or inspect earlier versions. In a smaller window, look for the **Tools** tab next to **Design**.
 
-**Design** includes four fonts, twelve accent colors, section heading styles and optional icons. Adjust size, spacing, margins and paper (A4 or US Letter). An optional photo can have a circular, rounded or square frame.
+**On a phone**, tap **Edit details** to open a large input or tap a specific field. **Templates** lets you compare designs directly. Open **Tools** for the sidebar. **Next** and the back arrow save the current field and skip section headings. Tap a heading directly to rename it. **Cancel** discards the current edit. Tap **Done** and check the save indicator before leaving. A browser may skip the warning about unconfirmed changes, especially when closing an app.
+
+**Design** lets you try four font and color combinations and three spacing presets. Each change takes one undo step. You can also choose among four fonts, twelve accent colors, heading styles and optional icons. Adjust size, margins and paper (A4 or US Letter). Photos can use a circular, rounded or square frame. **Page numbers** adds the current and total pages to PDF, print and Word. A number can change where the text breaks, so check Preview.
+
+**Hide photo** keeps the image for later and removes it from the page, personal thumbnails and outgoing documents. You can still use **Profile photo** to replace or remove it. Replacing a hidden photo keeps the new image hidden. A hidden photo is still in your editable backup.
 
 To explore the [editable example](http://127.0.0.1:5173/editor/?example=1), choose **Document options → Open example**. You can download it. If you edit it and recognizable example details remain, the editor asks you to check them before downloading or printing. **Start a clean resume** keeps the edited example separate. Always check the final document, especially when printing directly from a browser menu.
 
@@ -68,7 +72,8 @@ These tools are optional. You can download at any time.
 - Choose a text PDF or DOCX up to 8 MB and 80,000 characters. PDFs can have up to 30 pages. Scans need text recognition first. Password-protected documents and legacy `.doc` files are unsupported. Only the main Word document body is read.
 - **Saved content** on the dashboard lets you add, search, filter, copy and remove reusable text. In the editor, select text or place the cursor in a field, then open **Document options → Saved content**. Save the selection or choose **Insert** to reuse an entry. You can undo the insertion. Removing saved text leaves inserted copies alone.
 - **Content → Cover letter** uses the same profile, photo, design and paper as the resume. A profile change affects both. Letter paragraphs use the full width. Choose **Back to resume** to return. Each download contains only the document you are viewing.
-- **Review** and **Document options** offer **Download editable Word file**. Word uses native single-column text, bullets and links with common fonts. Page breaks can change. Use PDF for the designed layout and JSON to continue editing in ResumeSuper.
+- Choose **Download PDF** to keep the layout. The arrow next to it opens **More download options**. Enter a file name for this download without changing the draft title. **Word** uses editable single-column text, bullets and links with common fonts. Page breaks can change. **Plain text** keeps visible words and link labels in reading order for application forms. Images, page numbers and link destinations are omitted.
+- **Download editable backup** saves a private JSON file for ResumeSuper. It can include both the resume and its letter, hidden entries and photos. Keep this file for recovery.
 
 ## Keep and recover drafts
 
@@ -86,7 +91,7 @@ The editor stores drafts in this browser’s IndexedDB. Clearing site data or lo
 
 Regenerate the English and Indonesian resume and letter guides with `node --experimental-strip-types scripts/layout-guides.mjs` using the project Node version and installed dependencies. The [generator](scripts/layout-guides.mjs) reads the design catalog and bundled fonts. It does not read any draft data.
 
-Vite builds static HTML, CSS and TypeScript. No backend is required. The app uses self-hosted fonts and has no analytics. Document readers, PDF and Word generators and the editor’s Indonesian language pack load on demand. Vite serves the homepage separately. The [Vite configuration](vite.config.ts) serves the same application shell at `/dashboard/` and `/editor/` in development and emits both static paths in production. They share migration, recovery and one editing session. Home checks for work without writing drafts.
+Vite builds static HTML, CSS and TypeScript. No backend is required. The app uses self-hosted fonts and has no analytics. The [editor icons](src/editor-icons.ts) are included in the editor and dashboard HTML. Document readers, style presets, download options, PDF and Word generators and the editor’s Indonesian language pack load on demand. Vite serves the homepage separately. The [Vite configuration](vite.config.ts) serves the same application shell at `/dashboard/` and `/editor/` in development and emits both static paths in production. They share migration, recovery and one editing session. Home checks for work without writing drafts.
 
 | Files | Responsibility |
 |---|---|
@@ -98,11 +103,12 @@ Vite builds static HTML, CSS and TypeScript. No backend is required. The app use
 | [Editor](editor/index.html), [model](src/model.ts), [backup](src/backup.ts) | Document types, examples, history, backup validation and migration |
 | [storage](src/storage.ts), [session](src/session.ts), [library](src/library.ts), [versions](src/versions.ts) | IndexedDB transactions, revision checks, autosaving, recovery, saved achievements and library commands |
 | [app](src/app.ts), [ui](src/ui.ts), [touch](src/touch.ts), [review](src/review.ts), [selection](src/selection.ts) | Editing commands, controls, phone fields, review and caret restoration |
+| [Workspace styles](src/workbench.css), [style presets](src/style-presets.ts), [file options](src/file-options.ts), [icons](src/editor-icons.ts) | Responsive controls, coordinated styles, export choices and static SVG paths |
 | [marks](src/marks.ts), [format](src/format.ts), [locale](src/locale.ts) | Formatting ranges, selection tools and interface language |
 | [guidance](src/guidance.ts), [coach](src/coach.ts), [writing](src/writing.ts) | Full examples, suggestions for specific occupations and bullet feedback |
 | [inspection](src/inspection.ts), [check-pdf](src/check-pdf.ts), [job-match](src/job-match.ts) | Optional readability checks, PDF text comparison and local job comparison |
 | [templates](src/templates.ts), [layout](src/layout.ts), [pdf](src/pdf.ts), [word](src/word.ts) | Template definitions, measured page breaks, reading order, PDF and editable Word generation |
-| [importer](src/importer.ts), [reader](src/read-file.ts), [mapping](src/map-resume.ts) | Local file handling, review and conversion to a new resume |
+| [importer](src/importer.ts), [review after file selection](src/import-review.ts), [reader](src/read-file.ts), [mapping](src/map-resume.ts) | Local file handling, review and conversion to a new resume |
 
 ## Verify changes
 

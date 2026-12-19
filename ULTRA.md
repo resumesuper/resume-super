@@ -1,5 +1,14 @@
 # ResumeSuper development handoff
 
+## Editor follow-up
+
+The [editor walkthrough and implementation plan](docs/product/EDITOR.md) follows the document work below. Keep the page central. A new writer should be able to change layouts, reuse a passage, write a letter, check the result and download the right document without leaving the editor.
+
+- Keep the **Tools** tab and the wide-screen writing controls equivalent. Test keyboard focus, phone editing and both interface languages. Preserve a clean start and keep examples opt-in.
+- Preview the writer’s own details when available. Preserve formatting and links when moving bullets. Check both columns and make style changes easy to undo.
+- Test the visible content of each file. Keep a hidden photo out of previews and outgoing files while retaining the image in the editable backup. Check numbered pages in print, PDF and Word.
+- See [editor journeys](docs/product/JOURNEYS.md#editing-on-the-page) for coverage and [delivery](docs/product/DELIVERY.md#editing-on-the-page) for local results and limitations. Applicant observations and physical device sessions remain open.
+
 ## My documents and cover letters
 
 Follow the [signed-in comparison and implementation plan](docs/product/DOCUMENTS.md). Make letters a first-class choice, show readable layouts and personal previews, and support finding and reusing work safely. Preserve the local-only data model, old backups, keyboard access, bilingual interface and startup budget.

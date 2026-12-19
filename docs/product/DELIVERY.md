@@ -19,6 +19,37 @@ The near-term goal is for a new applicant to finish a correct PDF and safely reu
 
 These responsibilities describe how work is divided during development sessions. The local app has no background agent service.
 
+## Editing on the page
+
+The [signed-in review and scope](EDITOR.md) describe the competitor controls inspected, without recording personal documents or inferring results from unavailable services. The [editor journeys](JOURNEYS.md#editing-on-the-page) map the changes to regression tests.
+
+| Area | Implementation and limits |
+|---|---|
+| Workspace | `68e527c` adds direct design controls, a wide-screen area for writing and managing drafts and a **Tools** tab in smaller windows. Phones get **Edit details** and **Templates**. A matching letter explains which changes it shares and stays open when the pair is copied. |
+| Editing | The design thumbnail and font sample follow the writer’s edits. Four font and color presets and three spacing presets work with manual changes and undo. Bullets keep emphasis and links when moved or duplicated. Section moves respect the current column. A deleted entry cannot redirect a saved passage into its neighbor. |
+| Output | `cd3fc6f` adds optional page numbers, selectable in PDF, printed below the text and represented by page fields in Word. **Hide photo** affects both parts of a matching pair. The image remains in the draft and editable JSON backup. The optional settings are validated without changing IndexedDB v2. Older builds can reject JSON containing the new fields. |
+| File choices | The arrow next to PDF offers a file name for PDF, Word or plain text. Only the active document’s visible words go into the TXT file. It omits formatting, page numbers and link destinations. Backups and printing are separate choices. `95593c1` preserves the chosen name on retry or fallback and keeps replacement photos hidden when the original was hidden. |
+
+**Local review.** Used isolated browser profiles with fictional applicants. Reviewed desktop and phone-sized screenshots and swept 28 widths from 320 to 1600 CSS pixels across five states (editing, Design, file options, a letter and the example) and both languages. The 280 combinations produced no remaining toolbar or button overflow flags in the measured controls with a two-pixel tolerance. This review led to the laptop Tools tab, a single-line Indonesian page count and a larger phone Review target. A keyboard test exposed a disabled menu after Word export. The fix restores both download buttons. The tests now also exercise simulated failures during file saving, a copied letter that stays open and a hidden photo replacement.
+
+**Performance.** At `95593c1`, `npm run measure` used Chrome 159 with a 390 × 844 touch viewport, 4× CPU throttling, 100 ms latency and 500,000 bytes/s down. Five samples per action, except for typing, gave these local results.
+
+| Action | Median | p95 |
+|---|---:|---:|
+| Homepage | 777 ms | 791 ms |
+| Empty dashboard with fonts and artwork | 942 ms | 946 ms |
+| Example editor | 532 ms | 541 ms |
+| Starting sections to first phone input | 141 ms | 161 ms |
+| First three-page PDF | 1,799 ms | 1,815 ms |
+| Repeat PDF | 342 ms | 347 ms |
+| Edit and paginate, 100 edits | 20.3 ms | 22 ms |
+
+`8e09397` moves the editor’s icon paths into an inert HTML template and defers file parsing until selection. The default editor and catalog total 42,065 gzip bytes of JavaScript. The cold English dashboard adds 4,314 for a total of 46,379 against the 50,000-byte budget. These are script sizes, excluding HTML, styles and fonts. Personal thumbnails load 1,743 additional gzip bytes. The separate Indonesian language pack adds 21,747 when selected, including when restored from a prior visit.
+
+**Verification.** At `95593c1`, `npm run measure` and `npm run verify` passed sequentially. Verification covered formatting, strict TypeScript, the production build and **417 browser checks** (209 Chrome, 104 WebKit and 104 Firefox). The build still reports large deferred PDF chunks. An earlier run identified a test that navigated away from the letter after making a copy. It now asserts that the letter remains open with all 86 lines before editing the copy and checking both documents in the backup. Separate targeted Chrome checks passed for the hidden photo, long matching letter and retry paths. The retry check also passed in WebKit and Firefox.
+
+These are local browser measurements. Physical phone keyboards, screen readers, human applicant sessions and employer screening systems remain unverified. The [editor observation guide](VALIDATION.md#editor-observation-guide) describes the remaining usability work. No competitor file was uploaded or downloaded and no public service was deployed.
+
 ## My documents and cover letters
 
 The [signed-in walkthrough and plan](DOCUMENTS.md) record the controls observed and what stayed untested. Changes are local. The dashboard and editor share the [development origin](http://127.0.0.1:5173/dashboard/). The homepage links directly to the [letter view](http://127.0.0.1:5173/dashboard/?letters).
