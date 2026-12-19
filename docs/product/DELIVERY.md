@@ -2,7 +2,7 @@
 
 [Roadmap](../../ROADMAP.md) · [M2 acceptance criteria](M2.md) · [Test protocol](VALIDATION.md)
 
-**19 December 2026 · Local development build**
+**20 December 2026 · Local development build**
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
@@ -18,6 +18,51 @@ The near-term goal is for a new applicant to finish a correct PDF and safely reu
 | Quality review | Reproduce errors with fictional data, record browser coverage and rerun affected workflows. |
 
 These responsibilities describe how work is divided during development sessions. The local app has no background agent service.
+
+## Three flagship experiences
+
+The [brief](../../ULTRA.md#three-flagship-experiences) began at `35155c5`. The integrated build is `6242ae4`. [Local entry points and instructions](../../README.md#three-ways-to-get-started) cover English and Indonesian.
+
+| Path | Implementation | Boundary |
+|---|---|---|
+| Guide me | `bb02465` asks about a goal, informal or paid experience, projects, volunteering, education, skills and contact details. The live preview follows edits. The applicant can compare wording, revisit facts and approve the finished page. | Rules combine the applicant’s own details. Setting, scope and results can prompt different follow-ups. No model, posting or service is needed. Wording can miss nuance. An unfinished interview is discarded when closed. |
+| Template studio | `9bca94a` and `bb02465` bring the catalog to 30 designs, with 19 single-column and 11 two-column layouts. Each has English and Indonesian resume and letter guides. The 53 professions cover 12 fields with suggested headings, writing questions and an initial design. | Choosing a profession starts a new document. Styling existing work preserves its text, hidden sections and order. The enlarged first page approximates the layout. The editor calculates actual page breaks. |
+| My profile | `fa9f231` uses a local reference to a regular resume. Choose jobs, achievements and individual skills, review shared phrases with a posting, try another design and optionally start a fresh matching letter. | Shared terms can miss synonyms. Job text stays in memory. Existing hidden content, previous letters, tags and history stay out of the new copy. The letter starts with a subject and recipient when supplied. |
+| Connections | `6242ae4` links all three tools from home and the dashboard. The setup dialog offers guidance and the studio. Profession choices follow the applicant into writing help. | Only catalog identifiers travel in example links. No personal details are placed in a URL. Blank creation, import, existing drafts and standalone letters remain available. |
+
+**Storage and recovery**
+
+The existing metadata store holds the source ID. Choosing it leaves the document revision and backup format unchanged. Creating an application compares both the ID and the source revision inside the write transaction. An edit, switch or removal in another tab blocks a stale copy. An approved new profile that cannot be linked follows normal new-document recovery. Moving the source to Trash unlinks it. Restoring from Trash or a portable backup requires choosing the source again. Clearing the device also checks for intervening profile changes. People with access to this browser profile can read saved drafts.
+
+**Browser review**
+
+Isolated fictional sessions exercised the dashboard, new-document setup, profession filtering, live page, enlarged view, personal styling, guided answers, optional wording and selecting content for another job. Screenshot review included 320, 360, 820 and 1360 CSS pixel widths. The review identified clipped controls on compact setup, an obscured font label and loss of studio selections on Back. The fixes shorten labels, reserve picker space and keep the studio state. Automated regressions also cover corrected facts, a shared example city, a real second browser tab, mobile editing, stale sources and the final PDF text. All 18 additional gallery examples rendered as one page apiece.
+
+**Performance of the three paths**
+
+`npm run measure` used isolated Chrome 159 with a 390 × 844 touch viewport, 4× CPU throttling, 100 ms latency and 500,000 bytes/s download. Each navigation and export uses five samples. Editing uses 100 changes. With five samples the reported p95 is the slowest. The expanded studio preview received one more adjustment after this timing run. Default startup does not open that preview.
+
+| Task | Previous median | Current median | Current p95 |
+|---|---:|---:|---:|
+| Homepage | 773 ms | 821 ms | 826 ms |
+| Empty dashboard | 937 ms | 933 ms | 936 ms |
+| Example editor | 533 ms | 550 ms | 568 ms |
+| Section choice to first phone field | 179 ms | 172 ms | 176 ms |
+| First three-page PDF | 1,788 ms | 1,792 ms | 1,804 ms |
+| Repeat PDF | 345 ms | 350 ms | 358 ms |
+| Edit and paginate | 20.1 ms | 19.8 ms | 21.0 ms |
+
+Default gzip JavaScript in the verification build totals 21,973 bytes for home, 43,636 bytes for the example editor and 48,253 bytes for the empty dashboard. This includes the shared modules on each path. The empty dashboard has 1,747 bytes of headroom. PDF generation, optional tools, the editor’s Indonesian language pack and populated personal previews add separate downloads. A session with those features can exceed the default budget. The large PDF bundle warning remains. Homepage and example editor median loads increased by 48 ms and 17 ms respectively in these lab samples.
+
+**Verification of the three paths**
+
+`npm run verify` passed formatting, type checking, production build and 510 browser tests. Chromium passed 252, WebKit 129 and Firefox 129. Chromium compared PDF downloads with browser print output across 180 combinations of 30 designs, two paper sizes and three resume lengths. The measurements above came from a separate `npm run measure` run.
+
+An additional isolated Chrome walkthrough used a family food stall as a first job. It found zero saved drafts before approval, then created independent cashier and stock assistant applications with different skills, layouts and matching letter recipients. Editing the copies preserved the source and the other application. A marker from the job description stayed out of browser storage. The default pages loaded the script totals above. The walkthrough detected no external requests or page errors.
+
+The same one-off script exported 60 short standalone letters across all 30 designs and both paper sizes. The first run timed out waiting six seconds for the fifth download. With a ten-second wait and diagnostics, two full reruns passed without application changes. The final pass checked one page per file, both dimensions, extracted applicant and body text and text bounds. The cause of the first timeout is unconfirmed.
+
+The [applicant tasks](VALIDATION.md#three-flagship-experiences) still need people and physical devices. No participant sessions, physical phones, assistive technology or physical printing are claimed.
 
 ## Shared interface design
 

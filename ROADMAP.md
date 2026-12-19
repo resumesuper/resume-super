@@ -30,11 +30,11 @@ The next usability check is whether a first-time applicant can find the tools, a
 
 The [signed-in comparison and implementation plan](docs/product/DOCUMENTS.md) informed the new document views, [cover letters](http://127.0.0.1:5173/dashboard/?letters), bilingual guides, personal previews, tags and Saved content. Next, observe whether first-time applicants can tell which details a matching letter shares before they change them.
 
-**19 December 2026 · Development first · Document editor**
+**20 December 2026 · Development first · Guided writing and applications**
 
 [Current build and test results](docs/product/DELIVERY.md) · [Local homepage](http://127.0.0.1:5173/) · [My documents](http://127.0.0.1:5173/dashboard/) · [Local editor](http://127.0.0.1:5173/editor/)
 
-The local dashboard organizes resumes, letters, copies and backups. The editor includes twelve layouts, guided writing and draft recovery. It exports PDF, Word and plain text files. The bilingual homepage provides clean starts, local import, saved work and an interactive practice page. Applicant sessions and physical device checks remain open. SEO, marketing, donations and deployment are paused.
+The local dashboard organizes resumes, letters, copies and backups. The editor includes 30 layouts, guided writing and draft recovery. It exports PDF, Word and plain text files. The bilingual homepage provides clean starts, local import, saved work and an interactive practice page. Applicant sessions and physical device checks remain open. SEO, marketing, donations and deployment are paused.
 
 [Product research](docs/product/RESEARCH.md) · [Milestones and acceptance criteria](docs/product/MILESTONES.md) · [M2 implementation backlog](docs/product/M2.md) · [Usability and launch checks](docs/product/VALIDATION.md)
 
@@ -61,7 +61,7 @@ The collection dialog has become [My documents](http://127.0.0.1:5173/dashboard/
 
 | Goal | Acceptance check |
 |---|---|
-| Start privately | No fictional identity or seeded draft in setup, design selection or blank trials. First use offers both document types, PDF or Word import and backup restore. Inspect all twelve guides before creating a draft. |
+| Start privately | No fictional identity or seeded draft in setup, design selection or blank trials. First use offers both document types, PDF or Word import and backup restore. Inspect all 30 guides before creating a draft. |
 | Find the right draft | Find documents by type, tag, subject or name. Sort in either direction. Compare designs with personal text. |
 | Write a letter | Start independently or from a resume. Explain shared fields on both screen sizes. Copy a letter independently without copying the resume sections. |
 | Reuse wording | Save and find text by topic, copy or insert it deliberately, and undo an insertion. Keep this collection separate from document backups. |
@@ -76,7 +76,7 @@ The [local homepage](http://127.0.0.1:5173/) connects the [phase five brief](ULT
 |---|---|
 | First visit | A clean start and import are visible. Return visits offer a private shortcut. |
 | Navigation | Open Features and Help by keyboard or touch. Dismiss with Escape. Jump directly to examples, pricing or the FAQ. Keep the language and private return actions visible. |
-| Templates and examples | All twelve designs have large previews and direct starts. Filters and paging work together. Browse nine applications by field or career stage. Enlarge one and start with the same layout and empty fields. |
+| Templates and examples | All 30 designs have large previews and direct starts. Filters and paging work together. Browse nine applications by field or career stage. Enlarge one and start with the same layout and empty fields. |
 | Why ResumeSuper | Compare the same job history before and after formatting. Show what the PDF text order check can reveal. Avoid promises about screening results. |
 | How it works | Choose a design, improve a line and preview the result in place. Starting a resume brings over only the layout. |
 | Design and writing | Try all four fonts, twelve colors and one or two columns. Compare the draft and improved line in five fields. |
@@ -132,7 +132,7 @@ Keep existing drafts readable, protect originals on import and keep file process
 
 The first screen names the product, shows the result and explains what stays on this device. Novorésumé is a reference for ease of use. ResumeSuper uses its own layouts, illustrations, examples and copy. Assess both languages separately.
 
-- **Show a result people can imagine making.** Modern shows Olivia in Rail, Bold shows Nico in Signal and Simple shows Maya in Classic. Choosing a style pauses automatic changes and selects that starting template. The gallery includes all twelve designs, a larger view and zoom.
+- **Show a result people can imagine making.** Modern shows Olivia in Rail, Bold shows Nico in Signal and Simple shows Maya in Classic. Choosing a style pauses automatic changes and selects that starting template. The gallery includes all 30 designs, a larger view and zoom.
 - **Explain existing tools visually.** Give each demonstration a relevant example. Use Jamie’s volunteer work for practice and Alex’s work history for copies. Keep Olivia’s job comparison and matching letter together. Let the background waves settle when scrolling stops. Keep meaning intact with motion disabled.
 - **Give one clear next step.** Emphasize **Create my resume**. Offer **Import PDF or Word** alongside it. A returning visitor can continue on this device without putting a name, photo or document in public HTML. Starting fresh must leave existing work intact.
 - **Remove uncertainty before the first click.** Say that downloading is free, no account is required and drafts stay in this browser. Show how the page changes when someone edits a line. Keep template browsing optional and advanced settings inside the editor.
