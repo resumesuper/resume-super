@@ -26,7 +26,16 @@ export type Draft = {
   trashed: boolean
   sample: boolean
   needsReview?: boolean
+  kind?: 'letter'
+  tags?: string[]
   data: Resume
+}
+
+export function hasLetter(doc: Draft) {
+  return (
+    doc.kind === 'letter' ||
+    (!!doc.data.letter && Object.values(doc.data.letter).some((value) => value.trim()))
+  )
 }
 
 export function makeDraft(data: Resume, sample = false): Draft {
@@ -258,11 +267,19 @@ function resume(value: unknown, legacy: boolean): Resume {
 }
 
 export function validateDraft(value: unknown): Draft {
-  const d = fields(value, 'formatVersion id revision createdAt updatedAt trashed sample needsReview data')
+  const d = fields(
+    value,
+    'formatVersion id revision createdAt updatedAt trashed sample needsReview kind tags data',
+  )
   check(
     d.formatVersion === version,
     'This document version is unsupported. Try a newer version of ResumeSuper.',
   )
+  const data = resume(d.data, false)
+  check(d.kind === undefined || (d.kind === 'letter' && data.letter && !data.sections.length))
+  const tags = d.tags === undefined ? [] : list(d.tags, 8).map((tag) => text(tag, 30))
+  check(tags.every((tag) => tag && tag === tag.trim() && !/[,\r\n]/.test(tag)))
+  check(new Set(tags.map((tag) => tag.toLowerCase())).size === tags.length)
   return {
     formatVersion: version,
     id: id(d.id),
@@ -272,7 +289,9 @@ export function validateDraft(value: unknown): Draft {
     trashed: flag(d.trashed),
     sample: flag(d.sample),
     ...(d.needsReview === undefined ? {} : { needsReview: flag(d.needsReview) }),
-    data: resume(d.data, false),
+    ...(d.kind === 'letter' ? { kind: d.kind } : {}),
+    ...(tags.length ? { tags } : {}),
+    data,
   }
 }
 
@@ -303,6 +322,8 @@ export function encodeBackup(docs: Draft[]): string {
 export function asNewDocument(draft: Draft): Draft {
   const fresh = makeDraft(draft.data, draft.sample)
   fresh.trashed = draft.trashed
+  if (draft.kind) fresh.kind = draft.kind
+  if (draft.tags) fresh.tags = [...draft.tags]
   if (draft.needsReview) fresh.needsReview = true
   return fresh
 }

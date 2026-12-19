@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { createResume, emptyLetter } from '../src/model'
-import { encodeBackup, makeDraft, type Draft } from '../src/backup'
+import { decodeBackup, encodeBackup, makeDraft, type Draft } from '../src/backup'
 import { legacyCases } from './fixtures/m1'
 
 test.beforeEach(({ page }) => {
@@ -224,4 +224,40 @@ test.describe('phone achievements', () => {
     await expect(page.locator('body')).not.toContainText(/Olivia Bennett|Sam Rivera/)
     expect(await metadata(page)).toEqual([])
   })
+})
+
+test('v2 accepts old resumes and standalone letters while rejecting malformed document metadata', () => {
+  const original = makeDraft(createResume(false))
+  expect(decodeBackup(encodeBackup([original]))[0].data).toEqual(original.data)
+  const standalone: Draft = {
+    ...original,
+    kind: 'letter',
+    tags: ['Retail', 'June'],
+    data: { ...original.data, sections: [], letter: emptyLetter() },
+  }
+  const [restored] = decodeBackup(encodeBackup([standalone]))
+  expect(restored).toMatchObject({
+    kind: 'letter',
+    tags: ['Retail', 'June'],
+    data: { sections: [], letter: emptyLetter() },
+  })
+  expect(restored.id).not.toBe(original.id)
+  for (const invalid of [
+    { kind: 'unknown' },
+    { kind: 'letter' },
+    { kind: 'letter', data: { ...original.data, letter: emptyLetter() } },
+    { tags: 1 },
+    { tags: [''] },
+    { tags: ['Arts', 'arts'] },
+    { tags: ['Sales, leads'] },
+    { tags: ['a'.repeat(31)] },
+    { tags: Array.from({ length: 9 }, (_, i) => String(i)) },
+  ]) {
+    const json = JSON.stringify({
+      format: 'resumesuper',
+      version: 2,
+      documents: [standalone, { ...original, ...invalid }],
+    })
+    expect(() => decodeBackup(json)).toThrow()
+  }
 })
