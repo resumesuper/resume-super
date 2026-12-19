@@ -56,7 +56,7 @@
         <a class="brand" href="#top"
           ><img src="/mark.svg" width="38" height="38" alt="" /><span>Resume<b>Super</b></span></a
         >
-        <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu">
+        <button class="menu ui-icon" aria-controls="nav" aria-expanded="false" aria-label="Menu">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
         </button>
         <nav id="nav">
@@ -133,7 +133,7 @@
           </label>
         </nav>
         <div class="right">
-          <a href="/dashboard/" data-editor
+          <a class="ui-button" href="/dashboard/" data-editor
             ><svg aria-hidden="true"><use href="#archive" /></svg
             ><span data-id="Dokumen saya">My documents</span></a
           >
@@ -171,11 +171,14 @@
               </li>
             </ul>
             <div class="actions">
-              <a class="primary" id="create" href="/editor/?start=blank&amp;template=rail"
+              <a
+                class="primary ui-button ui-primary"
+                id="create"
+                href="/editor/?start=blank&amp;template=rail"
                 ><span data-id="Buat CV saya">Create my resume</span>
                 <svg aria-hidden="true"><use href="#arrow" /></svg
               ></a>
-              <a href="/editor/?import=1"
+              <a class="ui-button" href="/editor/?import=1"
                 ><svg aria-hidden="true" viewBox="0 0 24 24">
                   <path d="M12 16V3m-6 6 6-6 6 6M3 15v4q0 2 2 2h14q2 0 2-2v-4" /></svg
                 ><span data-id="Impor PDF atau Word">Import PDF or Word</span></a
@@ -206,7 +209,7 @@
                 ><svg><use href="#zoom" /></svg
               ></span>
             </div>
-            <div class="style-picker">
+            <div class="style-picker ui-tabs">
               <button class="rotation" aria-label="Pause examples" type="button">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M8 6v12m8-12v12" stroke-width="3.5" />
@@ -236,7 +239,12 @@
           Choose a free layout. Change fonts, colors or the whole design without retyping.
         </p>
         <div class="section-nav browse">
-          <div class="filters" role="group" aria-label="Filter templates" data-id-aria="Filter templat">
+          <div
+            class="filters ui-tabs"
+            role="group"
+            aria-label="Filter templates"
+            data-id-aria="Filter templat"
+          >
             <button aria-pressed="true" data-filter="all" data-id="Semua (12)">All (12)</button>
             <button aria-pressed="false" data-filter="first" data-id="Kerja pertama">First job</button>
             <button aria-pressed="false" data-filter="single" data-id="Satu kolom">One column</button>
@@ -244,10 +252,15 @@
           </div>
           <div class="arrows">
             <span class="range" aria-live="polite"></span>
-            <button aria-label="Previous templates" data-id-aria="Templat sebelumnya" data-previous>
+            <button
+              class="ui-icon"
+              aria-label="Previous templates"
+              data-id-aria="Templat sebelumnya"
+              data-previous
+            >
               <svg aria-hidden="true"><use href="#arrow" /></svg>
             </button>
-            <button aria-label="Next templates" data-id-aria="Templat berikutnya" data-next>
+            <button class="ui-icon" aria-label="Next templates" data-id-aria="Templat berikutnya" data-next>
               <svg aria-hidden="true"><use href="#arrow" /></svg>
             </button>
           </div>
@@ -256,24 +269,34 @@
         <dialog id="preview" aria-labelledby="template-name" aria-describedby="description">
           <div class="section-nav">
             <div class="arrows">
-              <button aria-label="Previous design" data-id-aria="Desain sebelumnya" data-previous>
+              <button
+                class="ui-icon"
+                aria-label="Previous design"
+                data-id-aria="Desain sebelumnya"
+                data-previous
+              >
                 <svg aria-hidden="true"><use href="#arrow" /></svg>
               </button>
-              <button aria-label="Next design" data-id-aria="Desain berikutnya" data-next>
+              <button class="ui-icon" aria-label="Next design" data-id-aria="Desain berikutnya" data-next>
                 <svg aria-hidden="true"><use href="#arrow" /></svg>
               </button>
             </div>
             <h3 id="template-name" aria-live="polite"></h3>
             <div class="arrows">
               <button
-                class="zoom"
+                class="zoom ui-icon"
                 aria-pressed="false"
                 aria-label="Enlarge page"
                 data-id-aria="Perbesar halaman"
               >
                 <svg aria-hidden="true"><use href="#zoom" /></svg>
               </button>
-              <button class="close" autofocus aria-label="Close preview" data-id-aria="Tutup pratinjau">
+              <button
+                class="close ui-icon"
+                autofocus
+                aria-label="Close preview"
+                data-id-aria="Tutup pratinjau"
+              >
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></svg>
               </button>
             </div>
@@ -282,7 +305,7 @@
             <img alt="" width="794" height="1123" />
           </div>
           <p id="description"></p>
-          <a class="primary" href="/editor/"
+          <a class="primary ui-button ui-primary" href="/editor/"
             ><span data-id="Gunakan templat ini">Use this template</span
             ><svg aria-hidden="true"><use href="#arrow" /></svg
           ></a>
@@ -324,7 +347,7 @@
               <p data-id="Unduh keduanya secara terpisah dalam format PDF atau Word.">
                 Download each document separately as a PDF or Word file.
               </p>
-              <a class="primary" href="/dashboard/?letters" data-id="Buka surat lamaran"
+              <a class="primary ui-button ui-primary" href="/dashboard/?letters" data-id="Buka surat lamaran"
                 >Open cover letters</a
               >
               <button class="read-pair" aria-haspopup="dialog">
@@ -427,7 +450,7 @@
                   Start without an account or a credit card. Download as often as you like, with no watermarks
                   or extra charges.
                 </p>
-                <a href="#templates" class="primary"
+                <a href="#templates" class="primary ui-button ui-primary"
                   ><span data-id="Pilih templat">Choose a template</span
                   ><svg aria-hidden="true"><use href="#arrow" /></svg
                 ></a>
@@ -627,11 +650,13 @@
               Start fresh or bring the text from a PDF or Word file.
             </p>
             <div class="actions">
-              <a class="primary" href="/editor/?start=blank"
+              <a class="primary ui-button ui-primary" href="/editor/?start=blank"
                 ><span data-id="Buat CV saya">Create my resume</span>
                 <svg aria-hidden="true"><use href="#arrow" /></svg
               ></a>
-              <a href="/editor/?import=1"><span data-id="Impor CV saya">Import my resume</span></a>
+              <a class="ui-button" href="/editor/?import=1"
+                ><span data-id="Impor CV saya">Import my resume</span></a
+              >
             </div>
           </div>
           <div class="fan" aria-hidden="true">

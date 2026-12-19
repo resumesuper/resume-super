@@ -56,7 +56,7 @@ function writing(root: HTMLElement, t: Translate) {
   ]
   root.innerHTML = `<h2 id="writing-title">${t('Write with confidence', 'Menulis dengan percaya diri')}</h2>
     <p>${t('See how one specific detail can make a stronger point. Explore examples for ten fields in the editor.', 'Lihat bagaimana satu detail memperjelas pengalaman Anda. Temukan contoh untuk sepuluh bidang di editor.')}</p>
-    <div role="group" class="fields" aria-label="${t('Writing examples by field', 'Contoh penulisan menurut bidang')}">
+    <div role="group" class="fields ui-tabs" aria-label="${t('Writing examples by field', 'Contoh penulisan menurut bidang')}">
       ${roles.map(([label]) => `<button type="button">${label}</button>`).join('')}
     </div>
     <div class="rewrite-pair" aria-live="polite" aria-atomic="true">
@@ -123,7 +123,7 @@ function review(root: HTMLElement, t: Translate) {
       <div class="messages" aria-live="polite" aria-atomic="true">
         ${steps.map(([title, details]) => `<div><strong>${title}</strong><span>${details}</span></div>`).join('')}
       </div>
-      <button type="button"></button>
+      <button type="button" class="ui-button"></button>
     </div>
   </div>`
   const messages = root.querySelectorAll('.messages > div')
@@ -170,7 +170,7 @@ function comparison(root: HTMLElement, t: Translate) {
   ]
   root.innerHTML = `<h2 id="comparison-title">${t('Tailor it to every job', 'Sesuaikan CV untuk setiap lowongan')}</h2>
     <p>${t('Compare a job posting with your resume. See which words appear in both, then decide what’s worth adding from your own experience.', 'Bandingkan lowongan dengan CV Anda. Lihat kata yang muncul di keduanya, lalu tambahkan detail yang sesuai dengan pengalaman Anda.')}</p>
-    <div class="employers" role="group" aria-label="${t('Sample job posting', 'Contoh lowongan')}">
+    <div class="employers ui-tabs" role="group" aria-label="${t('Sample job posting', 'Contoh lowongan')}">
       ${postings.map(({ company }) => `<button type="button">${company}</button>`).join('')}
     </div>
     <div class="exhibit match" aria-live="polite" aria-atomic="true"></div>`

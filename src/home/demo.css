@@ -4,7 +4,7 @@
   align-items: center;
   column-gap: clamp(34px, 7vw, 112px);
   padding-block: clamp(60px, 8vw, 108px);
-  color: #1b3344;
+  color: var(--ui-ink);
 }
 @media (min-width: 876px) {
   #how-it-works {
@@ -61,7 +61,7 @@
 }
 .demo-guide p {
   margin: 0;
-  color: #455e6c;
+  color: var(--ui-text);
   font-size: 17px;
   line-height: 1.56;
 }
@@ -83,7 +83,7 @@
   min-height: 44px;
   margin-left: 66px;
   text-decoration: none;
-  color: #00675c;
+  color: var(--ui-teal);
   font-weight: 650;
 }
 [data-demo-start]:hover,
@@ -100,35 +100,12 @@
   font-size: 14px;
   line-height: 1.45;
 }
-.demo-stage button {
-  border: 0;
-  font-family: inherit;
-  font-size: inherit;
-  color: inherit;
-  background: none;
-  font-weight: 650;
-  cursor: pointer;
-}
 .demo-controls {
-  display: flex;
   justify-self: center;
-  border-radius: 14px;
-  background: #ffffff94;
-  padding: 4px;
+  flex-wrap: nowrap;
 }
 .demo-controls button {
-  min-height: 44px;
   padding-inline: clamp(12px, 1.5vw, 22px);
-  border-radius: 10px;
-  color: #1e3e50;
-}
-.demo-controls button:hover {
-  color: #00675c;
-}
-.demo-controls [aria-pressed='true'] {
-  background: white;
-  color: #00675c;
-  box-shadow: 0 2px 7px #26285519;
 }
 [data-demo-paper] {
   padding: 30px;
@@ -259,11 +236,8 @@
   padding: 11px 38px 11px 12px;
   min-height: calc(2.9em + 24px);
   max-height: 13em;
-  border-radius: 9px;
-  border: 1px solid #3d968e;
-  background: #f4fffb;
+  background: var(--ui-canvas);
   font: inherit;
-  color: #272849;
 }
 .demo-edit label {
   color: #13615c;
@@ -283,7 +257,8 @@
 .demo-writing button {
   min-height: 44px;
   padding: 0;
-  color: #00675c;
+  color: var(--ui-teal);
+  font-weight: 620;
 }
 .demo-export {
   display: flex;
@@ -299,18 +274,6 @@
 }
 .demo-export button {
   width: 196px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: #1e374a;
-  padding-inline: 18px;
-  min-height: 46px;
-  border-radius: 26px;
-  color: white;
-}
-.demo-export button:hover {
-  background: #2d5760;
 }
 [data-demo-status] {
   position: absolute;
@@ -343,10 +306,6 @@
       transform: translateY(4px);
     }
   }
-}
-#how-it-works :is(button, a, textarea):focus-visible {
-  outline: 3px solid #1839b0;
-  outline-offset: 3px;
 }
 @media (max-width: 875px) {
   #how-it-works {

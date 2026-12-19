@@ -38,7 +38,7 @@
   gap: 6px;
   min-height: 46px;
   cursor: pointer;
-  color: #344d60;
+  color: var(--ui-text);
 }
 .custom-options input {
   position: absolute;
@@ -79,19 +79,19 @@
 }
 .custom-fonts label,
 .custom-layouts label {
-  border-radius: 11px;
-  border: 1px solid #c4d5e1;
+  border-radius: var(--ui-radius);
+  border: 1px solid var(--ui-line);
 }
 .custom-fonts label:hover,
 .custom-layouts label:hover {
-  border-color: #208574;
+  border-color: var(--ui-blue);
 }
 .custom-fonts label:has(:checked),
 .custom-layouts label:has(:checked) {
-  border-color: #087767;
-  box-shadow: inset 0 0 0 1px #087767;
-  background: #e1fbf3;
-  color: #075c51;
+  border-color: var(--ui-blue);
+  box-shadow: inset 0 0 0 1px var(--ui-blue);
+  background: var(--ui-tint);
+  color: var(--ui-blue-hover);
 }
 .custom-options .custom-colors {
   grid-template-columns: repeat(6, 1fr);
@@ -120,7 +120,7 @@
     0 0 0 4px var(--swatch);
 }
 .custom-options label:has(:focus-visible) {
-  outline: 3px solid #1839b0;
+  outline: 3px solid var(--ui-focus);
   outline-offset: 2px;
 }
 @media (forced-colors: active) {

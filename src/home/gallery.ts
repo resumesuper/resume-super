@@ -34,7 +34,7 @@ export function initGallery() {
     item.innerHTML = `<button aria-haspopup="dialog"><img width="794" height="1123" alt="">
        <svg aria-hidden="true"><use href="#zoom"/></svg></button>
        <h3>${name}</h3><p></p>
-       <a href="/editor/?template=${id}"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>`
+       <a class="ui-button" href="/editor/?template=${id}"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>`
     item.querySelector('button')!.onclick = () => {
       paired = false
       choices = filtered

@@ -10,31 +10,15 @@
   text-wrap: pretty;
 }
 #copy-prompt {
-  color: #284357;
+  color: var(--ui-text);
   font-weight: 570;
 }
 .copy-views {
-  display: flex;
   width: fit-content;
-  margin-top: 14px;
-  padding: 4px;
-  border-radius: 28px;
-  background: #eaf4f7;
+  margin-top: var(--s3);
 }
 .copy-views button {
-  border-radius: 24px;
-  padding: 8px clamp(18px, 1.9vw, 28px);
-  min-height: 44px;
-  font-size: clamp(15px, 1.22vw, 17px);
-  font-weight: 600;
-}
-.copy-views button:hover {
-  color: #00584b;
-  background: #ceedec;
-}
-.copy-views [aria-pressed='true'] {
-  color: white;
-  background: #123e58;
+  padding: var(--s2) clamp(16px, 1.7vw, 24px);
 }
 #copies .exhibit {
   display: grid;
@@ -127,11 +111,6 @@
   }
   #copies .arrived #job-copy li:first-child {
     animation: pick-job 0.42s ease-out;
-  }
-  .copy-views button {
-    transition:
-      color 0.22s,
-      background-color 0.22s;
   }
   @keyframes pick-job {
     from {

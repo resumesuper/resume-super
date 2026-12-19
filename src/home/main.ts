@@ -55,6 +55,7 @@ function menu() {
   }
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return
+    if (CSS.supports('selector(select:open)') && document.querySelector('select:open')) return
     if (active) {
       active.focus()
       collapse()

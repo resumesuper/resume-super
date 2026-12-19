@@ -54,7 +54,7 @@
   place-items: center;
   right: 3%;
   bottom: 10%;
-  background: #18384f;
+  background: var(--ui-ink);
   color: white;
   width: 40px;
   height: 40px;
@@ -62,50 +62,27 @@
   pointer-events: none;
 }
 .deck:has(.featured:is(:hover, :focus-visible)) .magnifier {
-  background: #00685c;
+  background: var(--ui-blue);
   transform: scale(1.06);
 }
 .style-picker {
-  display: flex;
-  align-items: center;
-  border: 1px solid #ddeaf1;
-  padding: 6px;
-  border-radius: 40px;
-  gap: 2px;
   margin-top: -28px;
   position: relative;
   z-index: 2;
-  background: white;
-  box-shadow:
-    0 4px 9px #203f5010,
-    0 14px 34px #12385f22;
-  font-size: clamp(14px, 1.18vw, 17px);
-  font-weight: 600;
-  color: #29435b;
+  box-shadow: var(--ui-pop-shadow);
+  flex-wrap: nowrap;
 }
 .style-picker button {
-  min-height: 44px;
-  border-radius: 25px;
-  padding: 0 clamp(12px, 1.28vw, 21px);
-}
-.style-picker :focus-visible {
-  outline-offset: 1px;
-}
-.style-picker button:hover {
-  background: #e8f6f6;
-}
-.style-picker [aria-pressed='true'] {
-  color: #fff;
-  background: #113954;
+  font-size: clamp(14px, 1.15vw, 16px);
+  padding-inline: clamp(12px, 1.28vw, 20px);
 }
 .style-picker .rotation {
   padding: 0;
   width: 44px;
   display: grid;
   place-items: center;
-  background: #e5faf4;
-  color: #00675e;
-  margin-right: 4px;
+  background: var(--ui-mint);
+  color: var(--ui-teal);
 }
 .style-picker .rotation:hover {
   background: #bbf8e6;
@@ -118,7 +95,7 @@
   display: inline-flex;
   font-size: 15px;
   gap: 10px;
-  color: #00645d;
+  color: var(--ui-teal);
   z-index: 2;
   margin-top: 10px;
   min-height: 44px;
@@ -136,7 +113,6 @@
       box-shadow 0.6s,
       filter 0.6s;
   }
-  .style-picker button,
   .magnifier {
     transition:
       background-color 0.28s,
@@ -174,12 +150,9 @@
   }
 }
 @media (max-width: 390px) {
-  .style-picker {
-    font-size: 13px;
-    padding: 4px;
-  }
   .style-picker button {
-    padding: 0 11px;
+    font-size: 13px;
+    padding: 0 9px;
   }
   .magnifier {
     bottom: 14%;

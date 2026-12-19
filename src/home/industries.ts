@@ -117,11 +117,11 @@ export function industries(
           .join('')}
       </div>
       <div class="industry-picker arrows">
-        <button type="button" aria-label="${t('Previous example', 'Contoh sebelumnya')}"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" class="ui-icon" aria-label="${t('Previous example', 'Contoh sebelumnya')}"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
         <select aria-label="${industry}">
           ${examples.map(({ field, template }) => `<option value="${template}">${field}</option>`).join('')}
         </select>
-        <button type="button" aria-label="${t('Next example', 'Contoh berikutnya')}"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" class="ui-icon" aria-label="${t('Next example', 'Contoh berikutnya')}"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
       <div class="industry-example">
         <button class="industry-page" type="button" aria-haspopup="dialog">
@@ -130,7 +130,7 @@ export function industries(
         </button>
         <div class="industry-caption">
           <div aria-live="polite" aria-atomic="true"><h3></h3><p></p></div>
-          <a class="primary">${t('Use this layout', 'Pakai tata letak ini')}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="primary ui-button ui-primary">${t('Use this layout', 'Pakai tata letak ini')}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
     </div>`

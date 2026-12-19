@@ -36,13 +36,7 @@
 }
 .offer .primary {
   width: fit-content;
-  background: #123b53;
-  border-color: #123b53;
-  color: white;
-  margin-top: 26px;
-}
-.offer .primary:hover {
-  background: #005f59;
+  margin-top: var(--s6);
 }
 .receipt {
   font-size: clamp(16px, 1.28vw, 19px);
@@ -145,9 +139,9 @@
   gap: 10px;
 }
 .questions details {
-  border: 1px solid #e2ecf0;
-  border-radius: 15px;
-  background: #f7fafb;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  background: var(--ui-canvas);
 }
 .questions summary {
   border-radius: inherit;
@@ -171,9 +165,9 @@
   transform: translateY(3px) rotate(225deg);
 }
 .questions details:is(:hover, [open]) {
-  background: #fff;
-  border-color: #b5e2d8;
-  box-shadow: 0 6px 21px #0c3c5f0c;
+  background: var(--ui-surface);
+  border-color: var(--ui-teal);
+  box-shadow: var(--ui-shadow);
 }
 .questions p {
   margin: 0;
@@ -181,8 +175,8 @@
   font-size: 16px;
 }
 footer {
-  background: #f5fafc;
-  color: #385367;
+  background: var(--ui-canvas);
+  color: var(--ui-text);
 }
 .footer-links {
   display: grid;
@@ -199,7 +193,7 @@ footer h3 {
 }
 footer h3,
 footer .brand {
-  color: #162f44;
+  color: var(--ui-ink);
 }
 footer .brand {
   margin: -6px 0 13px;
@@ -210,7 +204,7 @@ footer a {
   display: flex;
   width: fit-content;
   align-items: center;
-  min-height: 36px;
+  min-height: 44px;
   font-weight: 500;
 }
 footer a:hover {
@@ -322,9 +316,6 @@ footer a:hover {
   .questions p {
     padding-inline: 15px;
   }
-  .questions details {
-    border-radius: 12px;
-  }
   .receipt {
     font-size: 15px;
   }
@@ -350,9 +341,6 @@ footer a:hover {
   .footer-links > div:first-child,
   #project {
     grid-column: 1/-1;
-  }
-  footer a {
-    min-height: 42px;
   }
   footer h3 {
     font-size: 16px;

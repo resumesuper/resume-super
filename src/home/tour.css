@@ -21,25 +21,9 @@
 }
 .fields,
 .employers {
-  display: flex;
   justify-content: center;
-  margin: 26px auto 0;
-  flex-wrap: wrap;
-  font-size: clamp(15px, 1.25vw, 18px);
-  font-weight: 570;
-}
-.fields {
-  gap: 4px 24px;
-}
-.fields button {
-  min-height: 44px;
-  color: #435c70;
-  border-bottom: 3px solid transparent;
-}
-.fields button:hover,
-.fields [aria-pressed='true'] {
-  color: #007266;
-  border-color: #0b9987;
+  width: fit-content;
+  margin: var(--s6) auto 0;
 }
 .rewrite-pair {
   margin: clamp(26px, 3vw, 45px) auto 0;
@@ -183,19 +167,8 @@
 .correction button {
   justify-self: start;
   grid-column: 2;
-  color: #0d3541;
-  background: white;
-  border-radius: 25px;
-  font-size: 0.9em;
-  font-weight: 625;
-  min-height: 44px;
-  padding: 10px 18px;
 }
-.correction button:hover {
-  background: #b9ffea;
-}
-.correction :focus-visible,
-.employers :focus-visible {
+.correction :focus-visible {
   outline-color: #fff;
 }
 /* Stack statuses to reserve the height of the longest translation. */
@@ -252,25 +225,10 @@
   color: #e4f3ff;
 }
 .employers {
-  width: fit-content;
-  border: 1px solid #b2d6ef7d;
-  padding: 4px;
-  border-radius: 36px;
-  background: #102d489e;
   flex-wrap: nowrap;
 }
 .employers button {
-  border-radius: 30px;
-  line-height: 1.24;
-  min-height: 46px;
-  padding: 7px 22px;
-}
-.employers button:hover {
-  background: #235a74;
-}
-.employers [aria-pressed='true'] {
-  color: #10363b;
-  background: #8ef3d4;
+  padding: var(--s2) var(--s5);
 }
 .match {
   margin-top: 38px;
@@ -519,9 +477,6 @@ svg.vault-shield {
   .identity {
     gap: 12px;
   }
-  .fields {
-    gap: 4px 18px;
-  }
 }
 @media (max-width: 800px) {
   #comparison {
@@ -547,12 +502,9 @@ svg.vault-shield {
     border-left: 2px dashed #adfcea;
     border-top: none;
   }
-  .employers {
-    font-size: 14px;
-    margin-top: 22px;
-  }
   .employers button {
-    padding: 7px 13px;
+    font-size: 14px;
+    padding: var(--s2) var(--s3);
   }
   .match-row {
     font-size: 1em;
@@ -603,9 +555,16 @@ svg.vault-shield {
 }
 @media (max-width: 540px) {
   .fields {
-    gap: 2px 16px;
-    font-size: 14px;
-    margin-top: 16px;
+    margin-top: var(--s4);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .fields button {
+    padding-inline: var(--s2);
+  }
+  .fields button:first-child {
+    grid-column: 1 / -1;
   }
   #writing > p,
   .review-copy p,
@@ -666,10 +625,7 @@ svg.vault-shield {
       translate: 0 13px;
     }
   }
-  .fields button,
-  .employers button,
-  .correction,
-  .correction button {
+  .correction {
     transition:
       background-color 0.25s,
       border-color 0.25s,

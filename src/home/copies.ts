@@ -23,7 +23,7 @@ export function copies(root: HTMLElement, language: 'en' | 'id') {
     <h2 id="copies-title">${t('Apply for another job without starting over', 'Lamar pekerjaan lain tanpa mulai dari awal')}</h2>
     <p>${t('Make a copy and move your most relevant experience to the top. Your original stays the same.', 'Buat salinan dan pindahkan pengalaman yang paling relevan ke urutan teratas. CV asli Anda tetap sama.')}</p>
     <p id="copy-prompt">${t('Compare Alex’s applications', 'Bandingkan CV yang Alex kirim')}</p>
-    <div class="copy-views" role="group" aria-labelledby="copy-prompt">
+    <div class="copy-views ui-tabs" role="group" aria-labelledby="copy-prompt">
       ${jobs.map((job) => `<button type="button" aria-controls="job-copy">${job}</button>`).join('')}
     </div>
   </div>

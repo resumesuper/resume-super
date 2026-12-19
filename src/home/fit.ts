@@ -9,7 +9,7 @@ export function fit(root: HTMLElement, language: 'en' | 'id') {
       'Hanya beberapa baris di halaman kedua? Coba rapatkan spasi pada CV Ravi agar semua isinya muat tanpa menghapus satu kata pun.',
     )}</p>
     <div class="fit-controls">
-      <button type="button" class="fit-toggle">
+      <button type="button" class="fit-toggle ui-button ui-primary">
         <svg aria-hidden="true" viewBox="0 0 24 24">
           <path d="M4 12h16M12 1v7m-4-4 4 4 4-4M12 23v-7m-4 4 4-4 4 4"/>
           <path d="M3 4v7h7M3 11l5-5a8 8 0 1 1-1 12"/>

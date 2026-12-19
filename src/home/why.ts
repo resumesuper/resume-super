@@ -45,7 +45,7 @@ export function why(root: HTMLElement, language: 'en' | 'id') {
       </div>
     </div>
     <div class="benefit-example">
-      <div class="benefit-options" role="group" aria-label="${t('Compare resume examples', 'Bandingkan contoh CV')}">
+      <div class="benefit-options ui-tabs" role="group" aria-label="${t('Compare resume examples', 'Bandingkan contoh CV')}">
         <button type="button" aria-controls="benefit-pages">${t('Before &amp; after', 'Sebelum &amp; sesudah')}</button>
         <button type="button" aria-controls="benefit-pages">${t('PDF text order', 'Urutan teks PDF')}</button>
       </div>
@@ -60,7 +60,7 @@ export function why(root: HTMLElement, language: 'en' | 'id') {
       </div>
       <p role="status"></p>
     </div>
-    <a class="benefit-import" href="/editor/?import=1">
+    <a class="benefit-import ui-button" href="/editor/?import=1">
       ${t('Import an existing resume', 'Impor CV Anda')}
       <svg aria-hidden="true"><use href="#arrow"/></svg>
     </a>`

@@ -15,18 +15,16 @@
 }
 .industry-list,
 .industry-example {
-  border-radius: 22px;
-  border: 1px solid #dce9ef;
-  background: white;
-  box-shadow:
-    0 4px 10px #19374506,
-    0 14px 36px #1349680e;
+  border-radius: var(--ui-card);
+  border: 1px solid var(--ui-line);
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow);
 }
 .industry-list {
   padding: 12px;
   display: grid;
   grid-auto-rows: 1fr;
-  gap: 3px;
+  gap: var(--s1);
 }
 .industry-list label {
   position: relative;
@@ -35,7 +33,7 @@
   align-items: center;
   gap: clamp(10px, 1vw, 16px);
   padding: 6px clamp(12px, 1.4vw, 22px);
-  border-radius: 12px;
+  border-radius: var(--ui-radius);
   font-size: clamp(16px, 1.3vw, 19px);
   font-weight: 550;
   letter-spacing: -0.016em;
@@ -50,12 +48,12 @@
   cursor: pointer;
 }
 .industry-list label:has(:focus-visible) {
-  outline: 3px solid #1839b0;
+  outline: 3px solid var(--ui-focus);
   outline-offset: 1px;
 }
 .industry-list svg {
   flex: none;
-  color: #317084;
+  color: var(--ui-muted);
   stroke-width: 1.75;
 }
 .industry-list svg:last-child {
@@ -65,11 +63,11 @@
   translate: -6px;
 }
 .industry-list label:hover {
-  background: #edf8fb;
+  background: var(--ui-canvas);
 }
 .industry-list label:has(:checked) {
-  background: linear-gradient(104deg, #acf5de, #d0f4f8);
-  color: #073f42;
+  background: var(--ui-tint);
+  color: var(--ui-blue-hover);
   font-weight: 660;
 }
 .industry-list label:has(:checked) svg {
@@ -116,11 +114,11 @@
   padding: 11px;
   border-radius: 50%;
   color: white;
-  background: #123c55;
+  background: var(--ui-ink);
   box-shadow: 0 4px 16px #1132692b;
 }
 .industry-page:is(:hover, :focus-visible) svg {
-  background: #00685c;
+  background: var(--ui-blue);
 }
 .industry-caption {
   position: relative;
@@ -179,13 +177,14 @@
   .industry-picker select {
     flex: 1;
     min-width: 0;
-    min-height: 46px;
-    padding: 8px 12px;
-    border-radius: 26px;
-    border: 1px solid #8ad5ca;
-    background-color: #d4f8ef;
+    min-height: 44px;
+    appearance: none;
+    align-items: center;
+    background: var(--ui-surface) var(--ui-chevron) right 10px center / 20px no-repeat;
+    padding: var(--s2) var(--s8) var(--s2) var(--s3);
+    border-radius: var(--ui-radius);
+    border: 1px solid var(--ui-line);
     font-weight: 600;
-    color: #114a4b;
   }
   .industry-page {
     min-height: clamp(205px, 64vw, 340px);

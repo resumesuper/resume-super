@@ -50,7 +50,7 @@ export function initDemo(root: HTMLElement, language: 'en' | 'id') {
       <ol>${steps.map(([title, text], n) => `<li><span aria-hidden="true">${n + 1}</span><div><h3>${title}</h3><p>${text}</p></div></li>`).join('')}</ol>
     </div>
     <div class="demo-stage">
-      <div class="demo-controls" role="group" aria-label="${copy('Example design', 'Desain contoh')}">
+      <div class="demo-controls ui-tabs" role="group" aria-label="${copy('Example design', 'Desain contoh')}">
         ${layouts.map((name, n) => `<button type="button" data-demo-design="${name.toLowerCase()}" aria-pressed="${n === 0}">${name}</button>`).join('')}
       </div>
       <article id="practice-page" data-demo-paper data-template="classic" aria-label="${copy('Sample resume', 'Contoh CV')}">
@@ -65,7 +65,7 @@ export function initDemo(root: HTMLElement, language: 'en' | 'id') {
           <div class="demo-entry">
             <div class="demo-edit">
               <label for="demo-line"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4Zm10-10 4 4"/></svg></label>
-              <textarea id="demo-line" data-demo-line rows="2" maxlength="160" aria-label="${copy('Edit this sample bullet', 'Edit poin contoh ini')}" aria-describedby="demo-tip demo-privacy" autocomplete="off" autocapitalize="off" spellcheck="false">${original}</textarea>
+              <textarea class="ui-input" id="demo-line" data-demo-line rows="2" maxlength="160" aria-label="${copy('Edit this sample bullet', 'Edit poin contoh ini')}" aria-describedby="demo-tip demo-privacy" autocomplete="off" autocapitalize="off" spellcheck="false">${original}</textarea>
             </div>
             <div class="demo-writing">
               <span id="demo-tip">${tip}</span>
@@ -81,7 +81,7 @@ export function initDemo(root: HTMLElement, language: 'en' | 'id') {
       </article>
       <div class="demo-export">
         <span id="demo-privacy">${copy('Practice only. Your edits here aren’t saved.', 'Hanya latihan. Perubahan di sini tidak disimpan.')}</span>
-        <button type="button" data-demo-toggle aria-controls="practice-page">
+        <button type="button" class="ui-button ui-primary" data-demo-toggle aria-controls="practice-page">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></svg>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
           <span></span>

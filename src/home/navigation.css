@@ -1,7 +1,7 @@
 /* Let the sky show around the bar at the top. It floats above each
    chapter as the visitor scrolls, without covering anchor destinations. */
 html {
-  --bar: 82px;
+  --bar: 84px;
   scroll-padding-top: calc(var(--bar) + 12px);
 }
 .masthead {
@@ -10,7 +10,7 @@ html {
   z-index: 4;
   height: var(--bar);
   margin-bottom: calc(-1 * var(--bar));
-  padding-top: 14px;
+  padding-top: var(--s4);
   pointer-events: none;
 }
 header.shell {
@@ -19,16 +19,14 @@ header.shell {
   align-items: center;
   width: min(96%, 1350px);
   height: 100%;
-  padding: 0 11px 0 clamp(16px, 2vw, 30px);
-  border: 1px solid #fff;
-  background: white;
-  border-radius: 44px;
+  padding: 0 var(--s3) 0 clamp(16px, 2vw, 28px);
+  background: var(--ui-surface);
+  border-radius: var(--ui-card);
   box-shadow:
-    0 4px 12px #1738570d,
-    0 10px 36px -12px #17406530,
+    var(--ui-shadow),
     0 0 0 1px #1645660d;
   font-size: clamp(14px, 1.1vw, 16px);
-  font-weight: 530;
+  font-weight: 560;
   letter-spacing: -0.018em;
   pointer-events: auto;
 }
@@ -53,7 +51,7 @@ nav a,
 .language {
   min-height: 44px;
   padding-inline: clamp(7px, 0.78vw, 14px);
-  border-radius: 24px;
+  border-radius: var(--ui-radius);
   text-align: left;
   white-space: nowrap;
 }
@@ -75,8 +73,8 @@ nav a,
 nav a:hover,
 .nav-group button:is(:hover, [aria-expanded='true']),
 .language:hover {
-  color: #005d57;
-  background: #e6faf5;
+  color: var(--ui-blue-hover);
+  background: var(--ui-tint);
 }
 .nav-panel {
   position: absolute;
@@ -84,30 +82,28 @@ nav a:hover,
   left: 50%;
   top: calc(100% + 18px);
   transform: translateX(-50%);
-  background: white;
-  box-shadow:
-    0 10px 42px -9px #133b6536,
-    0 1px 6px #143d560b;
-  border: 1px solid #dce9ed;
+  background: var(--ui-surface);
+  box-shadow: var(--ui-pop-shadow);
+  border: 1px solid var(--ui-line);
   display: grid;
   width: max-content;
   gap: 4px;
-  border-radius: 22px;
-  padding: 10px;
+  border-radius: var(--ui-card);
+  padding: var(--s2);
   max-height: calc(100dvh - var(--bar) - 18px);
   overflow: auto;
 }
 .nav-panel a {
   justify-content: flex-start;
-  padding: 8px 14px;
-  border-radius: 14px;
-  gap: 12px;
+  padding: var(--s2) var(--s4);
+  border-radius: var(--ui-radius);
+  gap: var(--s3);
 }
 #feature-links {
   grid-template-columns: auto auto;
 }
 #feature-links svg {
-  color: #006c64;
+  color: var(--ui-teal);
   width: 20px;
   height: 20px;
   stroke-width: 1.7;
@@ -116,8 +112,8 @@ nav a:hover,
   grid-column: 1/-1;
   justify-content: center;
   margin-top: 4px;
-  background: linear-gradient(110deg, #e6faf5, #e7f4ff);
-  color: #09504f;
+  background: var(--ui-mint);
+  color: var(--ui-teal);
   font-weight: 620;
 }
 #feature-links a:last-child:hover {
@@ -134,21 +130,16 @@ nav a:hover,
   opacity: 0;
 }
 .right a {
-  min-height: 46px;
-  gap: 9px;
-  padding-inline: clamp(15px, 1.6vw, 24px);
-  font-weight: 620;
-  background: linear-gradient(110deg, #7bf0cc, #51e1ce);
-  color: #0c363b;
-  border-radius: 32px;
-  box-shadow:
-    inset 0 0 0 1px #1487691a,
-    0 2px 5px #19576a0a;
+  gap: var(--s2);
+  padding-inline: clamp(16px, 1.5vw, 24px);
+  background: var(--ui-tint);
+  color: var(--ui-blue-hover);
+  border-color: transparent;
   white-space: nowrap;
 }
 .right a:hover {
-  background: #48dfbd;
-  box-shadow: 0 4px 16px -4px #088a7354;
+  background: var(--ui-blue);
+  color: white;
 }
 .right svg {
   stroke-width: 1.8;
@@ -184,21 +175,24 @@ nav a:hover,
     padding-top: 10px;
   }
   header.shell {
-    padding-right: 7px;
+    padding-right: var(--s2);
   }
   header .menu {
     display: grid;
     order: 3;
     border: 0;
-    background: none;
     font-size: 18px;
-    margin-left: 5px;
+    margin-left: var(--s2);
+  }
+  header .menu[aria-expanded='true'] {
+    background: var(--ui-tint);
+    color: var(--ui-blue);
+  }
+  header .menu:focus-visible {
+    outline-offset: 1px;
   }
   .right {
     margin-left: auto;
-  }
-  .right a {
-    min-height: 44px;
   }
   nav {
     display: none;
@@ -209,11 +203,11 @@ nav a:hover,
     max-height: calc(100dvh - var(--bar) - 16px);
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: white;
-    box-shadow: 0 16px 44px #14154922;
-    border: 1px solid #dde9ef;
-    border-radius: 22px;
-    padding: 10px;
+    background: var(--ui-surface);
+    box-shadow: var(--ui-pop-shadow);
+    border: 1px solid var(--ui-line);
+    border-radius: var(--ui-card);
+    padding: var(--s2);
     margin: 0;
     gap: 2px;
     font-size: 16px;
@@ -225,8 +219,8 @@ nav a:hover,
   nav a,
   .nav-group button,
   .language {
-    padding-inline: 14px;
-    border-radius: 14px;
+    padding-inline: var(--s4);
+    border-radius: var(--ui-radius);
     justify-content: flex-start;
     white-space: normal;
   }
@@ -243,8 +237,8 @@ nav a:hover,
     padding: 4px;
     box-shadow: none;
     gap: 0;
-    background: #f4f9fb;
-    border-radius: 14px;
+    background: var(--ui-canvas);
+    border-radius: var(--ui-radius);
     font-size: 15px;
   }
   #feature-links {
@@ -254,11 +248,17 @@ nav a:hover,
   .language svg:last-of-type {
     display: none;
   }
+  .language select:focus-visible {
+    outline: none;
+  }
   .language select {
     position: static;
     opacity: 1;
     border: 0;
-    background: transparent;
+    align-items: center;
+    appearance: none;
+    background: var(--ui-chevron) right center / 20px no-repeat;
+    padding-right: var(--s6);
     min-height: 44px;
     flex: 1;
   }
@@ -273,11 +273,7 @@ nav a:hover,
   .right a {
     font-size: 13px;
     padding-inline: 12px;
-    min-height: 40px;
     gap: 6px;
-  }
-  header .menu {
-    margin-left: 1px;
   }
 }
 @media (max-width: 425px) {
@@ -288,10 +284,10 @@ nav a:hover,
 @media (max-width: 360px) {
   .right a {
     font-size: 12px;
-    padding-inline: 7px;
-    white-space: normal;
-    max-width: 92px;
-    text-align: center;
+    padding: var(--s1) 6px;
+  }
+  header .menu {
+    margin-left: 6px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -306,8 +302,9 @@ nav a:hover,
       color 0.18s,
       box-shadow 0.18s;
   }
-  .nav-panel {
-    animation: unfold 0.19s ease-out;
+  .nav-panel,
+  .menu[aria-expanded='true'] + nav {
+    animation: unfold var(--ui-fast) var(--ui-ease);
   }
   @keyframes unfold {
     from {
