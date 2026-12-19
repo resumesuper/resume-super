@@ -19,7 +19,39 @@ The near-term goal is for a new applicant to finish a correct PDF and safely reu
 
 These responsibilities describe how work is divided during development sessions. The local app has no background agent service.
 
+## My documents and cover letters
+
+The [signed-in walkthrough and plan](DOCUMENTS.md) record the controls observed and what stayed untested. Changes are local. The dashboard and editor share the [development origin](http://127.0.0.1:5173/dashboard/). The homepage links directly to the [letter view](http://127.0.0.1:5173/dashboard/?letters).
+
+| Area | Implementation and limits |
+|---|---|
+| Layouts | `4a7b15c` adds 48 guides for twelve resume designs, their matching letters and two languages. The dashboard offers one- and two-column filters and an enlarged view. With text, `75df93d` renders local first-page thumbnails for the design picker and personal cards. These are approximations. Use the editor preview to check pagination and the exported PDF for final output. |
+| Letters | Start independently without creating a resume. A matching letter shares details, photo and design with one resume. A separate copy retains the letter, profile and styling and excludes resume sections. Back and Forward preserve the active document type and check the live draft. |
+| Find and reuse work | The **All** view groups each matching pair. The **Cover letters** view includes matching and independent letters. Search by title, name, role, subject or tag. Filter by tag and sort by date or title. `0aaa38b` adds seven Saved content categories with search, copy, deliberate insertion, undo and stale deletion protection. Existing uncategorized entries remain under Achievements. |
+| Storage | `846694f` preserves the v2 database and reads previous backups. Optional `kind` and `tags` are validated and travel with copies and JSON. Older builds can reject those new fields. Back up with the current build. Saved content and version history remain local and separate from document backups. |
+| Interaction | Freelancer puts projects first. Matching letters explain shared changes on narrow screens. Changes to the current typeface also update a name sample. `3f54815` defers writing examples until requested. |
+
+**Local review.** Reviewed Chromium screenshots from the homepage through both types of letters, personal documents, tags, Saved content and the design picker. A width sweep of 114 combinations across two languages and three collection sizes found no page overflow or clipped buttons at 19 widths from 320 to 1440 CSS pixels. Further visual review caught a small letter illustration overlapping the instructions on a phone. The corrected layout has a regression check at five narrow widths. The setup checks require all four section choices and both file controls to fit at 320 × 590 in English and Indonesian. A blocked clipboard in Firefox exposed trouble leaving the selected passage on touch. The fallback now selects a read-only text field. Three targeted runs per engine passed in Firefox and WebKit.
+
+**Performance.** At `75df93d`, `npm run measure` used Chrome 159, a 390 × 844 touch viewport, 4× CPU throttling, 100 ms network latency and 500,000 bytes/s down. Five samples gave the following timings. The cold dashboard's initial scripts total 47,617 gzip bytes against the 50,000-byte budget.
+
+| Action | Median | p95 |
+|---|---:|---:|
+| Homepage | 788 ms | 790 ms |
+| Empty dashboard with fonts and artwork | 943 ms | 953 ms |
+| Example editor | 524 ms | 527 ms |
+| Starting sections to first phone input | 139 ms | 149 ms |
+| First PDF | 1,775 ms | 1,793 ms |
+| Repeat PDF | 337 ms | 353 ms |
+| Edit and paginate, 100 edits | 20.4 ms | 22.1 ms |
+
+**Verification.** At `a61ab16`, `npm run verify` passed formatting, type checking, the production build and all 381 browser checks (195 Chrome, 93 WebKit and 93 Firefox). The new journeys include reading standalone letter text from PDF and Word exports, preserving the original when copying a matching letter and recovering a letter after a failed save. An earlier run found a 78-pixel difference in a short-screen scroll check. The test now waits for the paper to fit the resized workspace before recording the starting position. Eight isolated repeats passed with the same five-pixel tolerance.
+
+These are local browser measurements. Real applicant sessions, physical phones, hardware keyboards on those devices, screen readers and employer screening systems remain unverified. See the [observation guide](VALIDATION.md#dashboard-observation-guide) and the [journey checks](JOURNEYS.md#document-and-letter-review).
+
 ## Personal dashboard
+
+The following results describe the previous dashboard before the My documents update.
 
 [My resumes](http://127.0.0.1:5173/dashboard/) connects the homepage and editor on the existing local origin. The [research](RESEARCH.md#dashboard-follow-up) and [UI/UX journey review](JOURNEYS.md) in `541956c` cover thirteen goals from exploration through recovery. Implementation and regression tests are in `4113cc0` with the Firefox export fix in `89f02ad`. The IndexedDB version, portable backup format and Phase 1 fixtures are unchanged.
 

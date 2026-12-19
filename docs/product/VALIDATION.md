@@ -66,10 +66,12 @@ Run timed tasks A–C with a separate group starting at the homepage. Include na
 
 Use fresh profiles with fictional data in separate sessions from the homepage and historical editor baselines. Record the entry point, language and actual device. These are proposed observations.
 
-1. Open [My resumes](http://127.0.0.1:5173/dashboard/) for five seconds. Ask where to start, import or recover work and what will be inside a chosen design. Observe whether the empty layouts communicate that only the design carries over.
-2. Start A using any layout. Ask the applicant to cancel setup once and explain whether anything was saved. Check whether typing the first name and returning to My resumes are discoverable on both devices.
+1. Open [My documents](http://127.0.0.1:5173/dashboard/) for five seconds. Ask where to start, import or recover work and what will be inside a chosen design. Observe whether the empty layouts communicate that only the design carries over.
+2. Start A using any layout. Ask the applicant to cancel setup once and explain whether anything was saved. Check whether typing the first name and returning to My documents are discoverable on both devices.
 3. After task B, add several similarly named fictional drafts. Ask for a specific one and its matching cover letter. Watch how they search, distinguish versions, rename, reopen, recover a trashed copy and choose the right file to send.
 4. Complete C. Ask where the files live and which data a backup carries. Separately simulate a storage warning and observe whether the applicant can save a recovery file before leaving. Use the [journey matrix](JOURNEYS.md) to record any additional confusion.
+5. In a separate clean profile ask for a letter without a resume. Then request a matching pair and an independent copy of its letter. Before editing contact details ask which documents the applicant expects to change. Check whether the shared design and backup relationship make sense.
+6. Watch an applicant save a paragraph for later, find it by category and reuse it in another draft. Ask them to find a tagged application and explain which work is included in a backup.
 
 ## Phase four observation guide
 

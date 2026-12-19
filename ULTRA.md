@@ -8,14 +8,14 @@ Follow the [signed-in comparison and implementation plan](docs/product/DOCUMENTS
 
 Starting at `846a3c7`, extend the homepage handoff into a personal [dashboard](http://127.0.0.1:5173/dashboard/). This assignment includes editor entry, navigation and template previews. Keep the existing homepage tour as a place to explore fictional examples. The phase five scope below is historical.
 
-1. Review the [research](docs/product/RESEARCH.md#dashboard-follow-up) and [full journey](docs/product/JOURNEYS.md). Make My resumes a destination from both home and editor, with separate first visit, saved work, search, Trash and recovery states.
+1. Review the [research](docs/product/RESEARCH.md#dashboard-follow-up) and [full journey](docs/product/JOURNEYS.md). Make My documents a destination from both home and editor, with separate first visit, saved work, search, Trash and recovery states.
 2. Use neutral layouts throughout setup, design and blank trials. No example appears automatically. Preserve old bookmarks, opt-in examples and existing work. Canceling a setup must never create a draft.
 3. Open the selected resume or its matching letter, rename and tailor safely, and find, back up, restore or remove documents. Finish pending writes before navigation. Validate revisions on every destructive action.
 4. Check phone and desktop layouts, keyboard, both languages, blocked storage, browser history, sample isolation and actual output. Run measure and verify sequentially. Maintain the initial script budget and record limitations before any applicant sessions.
 
 ## Current handoff
 
-[Home](http://127.0.0.1:5173/), [My resumes](http://127.0.0.1:5173/dashboard/) and the [editor](http://127.0.0.1:5173/editor/) use the original development origin. A fresh editor visit opens the dashboard. Keep the homepage’s illustrative gallery separate from the twelve anonymous personal layouts. A template or start bookmark opens setup on the dashboard. The editor may open a saved example only on explicit selection or reloading that work. Leave prior drafts intact.
+[Home](http://127.0.0.1:5173/), [My documents](http://127.0.0.1:5173/dashboard/) and the [editor](http://127.0.0.1:5173/editor/) use the original development origin. A fresh editor visit opens the dashboard. Keep the homepage’s illustrative gallery separate from the localized guides for all twelve resume and letter designs. A template or start bookmark opens setup on the dashboard. The editor may open a saved example only on explicit selection or reloading that work. Leave prior drafts intact.
 
 The [delivery record](docs/product/DELIVERY.md) covers current and earlier checks. Follow the [roadmap](ROADMAP.md), [journey audit](docs/product/JOURNEYS.md) and [dashboard observation guide](docs/product/VALIDATION.md#dashboard-observation-guide). Public deployment, SEO, marketing, outreach, donations, licensing and release decisions remain deferred.
 
@@ -23,7 +23,7 @@ For phase six, prepare to use the [homepage observation guide](docs/product/VALI
 
 Keep comparisons temporary, writing suggestions optional and old documents readable. Recheck browser Back after leaving an open comparison, delayed file tools after cancellation and concurrent changes during recovery. The [editor guide](README.md#tailor-and-check-a-resume) gives the steps.
 
-Protect the first application, second copy and browser transfer as the editor evolves. Run the twelve-design, two-paper, three-length matrix. Check the resume and letter separately, including Word reflow, formatted links, language switching, import review, previous versions and saved achievements. Treat the original brief below as historical context.
+Protect the first application, second copy and browser transfer as the editor evolves. Run the twelve-design, two-paper, three-length matrix. Check the resume and letter separately, including Word reflow, formatted links, language switching, import review, previous versions and categorized saved content. Treat the original brief below as historical context.
 
 ## Phase five development brief
 

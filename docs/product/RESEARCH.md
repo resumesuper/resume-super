@@ -1,5 +1,9 @@
 # Design research for ResumeSuper
 
+## Signed-in document review
+
+The [document review and plan](DOCUMENTS.md) records direct observations of the dashboard, reusable content, template gallery and editor controls. It separates visible controls from features exercised in ResumeSuper. Keep personal document text, identifiers, screenshots and account details out of the project.
+
 [Roadmap](../../ROADMAP.md) · Reviewed 18 December 2026
 
 I inspected the signed-in document lists and editor controls in Novorésumé and Reactive Resume, then checked their public help and product pages. I did not create, change, import or export a competitor document. The observations cover visible interactions. They do not establish which product people complete faster. No private resume content is included here.

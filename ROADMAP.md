@@ -2,11 +2,11 @@
 
 ## My documents and cover letters
 
-Follow the [signed-in comparison and implementation plan](docs/product/DOCUMENTS.md). Make letters a first-class choice, show readable layouts and personal previews, and support finding and reusing work safely. Preserve the local-only data model, old backups, keyboard access, bilingual interface and startup budget.
+The [signed-in comparison and implementation plan](docs/product/DOCUMENTS.md) informed the new document views, [cover letters](http://127.0.0.1:5173/dashboard/?letters), bilingual guides, personal previews, tags and Saved content. Next, observe whether first-time applicants can tell which details a matching letter shares before they change them.
 
 **19 December 2026 · Development first · Personal dashboard**
 
-[Current build and test results](docs/product/DELIVERY.md) · [Local homepage](http://127.0.0.1:5173/) · [My resumes](http://127.0.0.1:5173/dashboard/) · [Local editor](http://127.0.0.1:5173/editor/)
+[Current build and test results](docs/product/DELIVERY.md) · [Local homepage](http://127.0.0.1:5173/) · [My documents](http://127.0.0.1:5173/dashboard/) · [Local editor](http://127.0.0.1:5173/editor/)
 
 The local dashboard organizes resumes, letters, copies and backups. The editor includes twelve layouts, guided writing, PDF and Word tools and recovery. The bilingual homepage provides clean starts, local import, saved work and an interactive practice page. Applicant sessions and physical device checks remain open. SEO, marketing, donations and deployment are paused.
 
@@ -22,8 +22,8 @@ Our primary audience is a first-time or occasional applicant who is unsure what 
 
 ## The experience we want
 
-1. **Start.** Show realistic examples on the homepage. Give the applicant a personal dashboard with anonymous layout choices, file import and backup restoration. Returning visitors can continue their last draft in one click.
-2. **Choose a starting order.** Offer “First job”, “Experienced” or “Start with default sections”. First job puts education and projects above work history. This is one optional choice, reversible later.
+1. **Start.** Show realistic examples on the homepage. Give the applicant a personal dashboard with readable layout guides, file import and backup restoration. Returning visitors can continue their last draft in one click.
+2. **Choose a starting order.** Offer “First job”, “Experienced”, “Freelancer” or “Start with default sections”. First job puts education and projects above work history. This is one optional choice, reversible later.
 3. **Write on the page.** Click or tap the name, heading or bullet. Examples sit beside empty fields. Keep advanced options behind Design. Never seed a real draft with someone else's claims or photo.
 4. **Make it fit.** Show what moves to page two when trying a different look. Let the user keep two pages, reduce spacing within readable limits, or cancel. Preserve every word.
 5. **Review and download.** A short, optional check links directly to fixes. Preview hides empty content. Download produces selectable text in reading order. Keep an editable backup available separately.
@@ -31,12 +31,14 @@ Our primary audience is a first-time or occasional applicant who is unsure what 
 
 ## Personal dashboard · Before applicant validation
 
-The collection dialog has become [My resumes](http://127.0.0.1:5173/dashboard/). The [dashboard brief](ULTRA.md#dashboard-development-brief) and [journey map](docs/product/JOURNEYS.md) cover entry through recovery.
+The collection dialog has become [My documents](http://127.0.0.1:5173/dashboard/). The [dashboard brief](ULTRA.md#dashboard-development-brief) and [journey map](docs/product/JOURNEYS.md) cover entry through recovery.
 
 | Goal | Acceptance check |
 |---|---|
-| Start privately | No fictional identity or seeded draft in setup, design selection or blank trials. First use offers a new resume, PDF or Word import and backup restore. |
-| Find the right draft | Search and sort local resumes. Open a specific document or its matching letter, rename it, make a separate copy and return after saving. |
+| Start privately | No fictional identity or seeded draft in setup, design selection or blank trials. First use offers both document types, PDF or Word import and backup restore. Inspect all twelve guides before creating a draft. |
+| Find the right draft | Find documents by type, tag, subject or name. Sort in either direction. Compare designs with personal text. |
+| Write a letter | Start independently or from a resume. Explain shared fields on both screen sizes. Copy a letter independently without copying the resume sections. |
+| Reuse wording | Save and find text by topic, copy or insert it deliberately, and undo an insertion. Keep this collection separate from document backups. |
 | Keep work safe | Confirm permanent actions. Recover from Trash, blocked writes, concurrent changes and old backups. Browser history must never reopen deleted content. |
 | Validate the whole journey | Exercise clean starts, existing examples, touch, keyboards, both languages, export and return visits. Keep independent user studies open. |
 
