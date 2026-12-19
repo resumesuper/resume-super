@@ -2,6 +2,10 @@
 
 The UI/UX review covered `846a3c7` and informed the dashboard in `4113cc0`. The table links each goal to related automated checks. It also includes questions that require observation with applicants. See [delivery](DELIVERY.md) for executed checks and [validation](VALIDATION.md) for proposed applicant sessions.
 
+## Using the shared interface
+
+Follow the [interface checks](VALIDATION.md#interface-checks) across the entire journey. Start with a keyboard on the homepage, choose a design, create a blank document and reopen it from the dashboard. Check the active view before and after filtering. In a two-column resume, move a section by keyboard and by dragging. Compare the focused editing state with the exported file. Repeat on a small screen with the larger field editor. The [interface guide](DESIGN.md) describes the expected behavior.
+
 ## Editing on the page
 
 The [editor walkthrough](EDITOR.md) informed the following checks. The [observation guide](VALIDATION.md#editor-observation-guide) covers the remaining usability questions.

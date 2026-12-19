@@ -95,6 +95,7 @@ Vite builds static HTML, CSS and TypeScript. No backend is required. The app use
 
 | Files | Responsibility |
 |---|---|
+| [Interface guide](docs/product/DESIGN.md), [shared styles](src/system.css), [page controls](src/page-controls.css) | Visual conventions, controls, focus and the boundary between editing and printed content |
 | [Homepage](index.html), [feature illustrations](src/home/features.css), [navigation](src/home/main.ts), [return visits](src/home/returning.ts) | First visit, language choice, legacy entry links and read-only draft detection |
 | [Menus](src/home/navigation.css), [comparison](src/home/why.ts), [tool directory](src/home/tools.ts), [industries](src/home/industries.ts), [pricing and help](src/home/closing.css) | Homepage navigation, bilingual examples, free offer, FAQ and project information |
 | [Style selector](src/home/hero.ts), [waves](src/home/waves.ts), [feature tour](src/home/tour.ts), [design](src/home/customize.ts), [page fit](src/home/fit.ts), [copies](src/home/copies.ts) | Interactive homepage illustrations with fictional data and reduced-motion support |

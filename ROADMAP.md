@@ -2,11 +2,11 @@
 
 ## Shared interface design
 
-The current priority is a consistent, accessible application from the first homepage visit through a second tailored application. Follow the [six-step brief](ULTRA.md#interface-redesign).
+The [six-step redesign](ULTRA.md#interface-redesign) is implemented locally. The [interface guide](docs/product/DESIGN.md) records shared control behavior. The next product check is whether people can find, edit and reuse their own work without help, particularly on a small screen.
 
-- Share the visual foundation and interaction patterns across the homepage, dashboard, editor and dialogs. Use existing local fonts and build-time icons.
-- Fix ambiguous tab states, cramped form controls, the document sort menu, section labels and editing actions that cross column boundaries. Protect the applicant’s own typography and exported files.
-- Require independent visual review alongside geometry checks, both interface languages, keyboard and touch paths and a comparison with the 50,000-byte default startup script budget. See the [delivery record](docs/product/DELIVERY.md) for results and outstanding human checks.
+- The homepage, dashboard, editor and dialogs use the same visual system, local fonts and build-time icons.
+- The dashboard distinguishes selection from hover and gives sorting and filtering more space. Editor navigation groups sections by column. Paper controls stay clear of focused text and adjacent columns.
+- Keep the [interface checks](docs/product/VALIDATION.md#interface-checks) and 50,000-byte default JavaScript budget in future changes. See the [delivery record](docs/product/DELIVERY.md#shared-interface-design) for measurements and remaining human checks.
 
 ## Editing on the page
 

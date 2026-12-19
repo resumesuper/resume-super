@@ -19,6 +19,54 @@ The near-term goal is for a new applicant to finish a correct PDF and safely reu
 
 These responsibilities describe how work is divided during development sessions. The local app has no background agent service.
 
+## Shared interface design
+
+The [six-step brief](../../ULTRA.md#interface-redesign) and [interface guide](DESIGN.md) cover this local revision. The UI uses existing CSS, TypeScript, local fonts and icons. There is no new runtime dependency, storage migration or file format change.
+
+| Area | Result |
+|---|---|
+| Foundation and controls | `8a18dae` provides shared spacing, type, elevation, focus, motion and control states. CSS enhances native single-choice popups for fine pointers on supported browsers. Touch and unsupported browsers keep the platform picker. |
+| My documents | `ea3f29b` separates the active and hovered views. Setup, template guides, document and letter actions, filters, backups and Trash share the same controls. The tag and sort fields stack through 380px so both Indonesian labels fit. |
+| Editing | `8a18dae` groups the navigation by visible column, keeps the action buttons within their own headings and moves entry and bullet actions to the outer margin. The same section ID follows a drag, keyboard move or undo. Interrupting a drag releases the handle. Preview, print and file generation remain separate from screen controls. |
+| Homepage | `ba73c1c` updates the header, tour, examples, actions, previews, language control and closing sections. Escape dismisses the open picker before its surrounding menu or editor panel. |
+| Review | `e9e2770` adds cross-browser checks for grouping, drag cancellation, long names, keyboard sorting, picker dismissal and editing controls. An independent agent reviewed desktop and phone-sized captures of the implemented design. A second agent reviewed drag cancellation, focus and print isolation. |
+
+The first full run detected that the editor wordmark fetched DM Sans before the applicant selected a template that uses it. `60a72e1` keeps the editor wordmark on the existing interface font. The original no-early-font assertions remain in place.
+
+**Browser evidence**
+
+Screenshots used isolated profiles and fictional documents. Chrome and WebKit rendered the styled sort popup. Firefox retained its native popup, which the headless screenshot did not capture. Its keyboard path was tested with typeahead. The checks include the five originally reported layout problems, all twelve designs and English and Indonesian labels.
+
+**Performance**
+
+At `60a72e1`, `npm run measure` used Chrome 159 at 390 × 844 with touch emulation, 4× CPU throttling, 100 ms latency and 500,000 bytes/s down. Each entry started in a cold browser context. The earlier figures come from the [previous editor run](#editing-on-the-page). These timings include only local lab observations.
+
+| Task | Previous median | Current median | Current p95 |
+|---|---:|---:|---:|
+| Homepage | 777 ms | 773 ms | 783 ms |
+| Empty dashboard with fonts and artwork | 942 ms | 937 ms | 942 ms |
+| Example editor | 532 ms | 533 ms | 540 ms |
+| Starting sections to first phone field | 141 ms | 179 ms | 188 ms |
+| First three-page PDF | 1,799 ms | 1,788 ms | 1,799 ms |
+| Repeat PDF | 342 ms | 345 ms | 358 ms |
+| Edit and paginate | 20.3 ms | 20.1 ms | 21.6 ms |
+
+Editing used 100 changes. Each other row uses five samples, so p95 is the slowest observation. The tap to first field was 38 ms slower at the median. Monitor this path on a phone with a software keyboard. The five-run differences do not establish a speedup.
+
+| Default initial JavaScript | Before, gzip bytes | After, gzip bytes |
+|---|---:|---:|
+| Homepage | 20,372 | 20,452 |
+| Example editor | 42,065 | 42,316 |
+| Empty dashboard | 46,379 | 46,707 |
+
+Totals include the shared catalog. The dashboard has 3,293 bytes left under the default 50,000-byte budget. HTML, CSS and fonts are separate. Personal previews add 1,743 gzip bytes. The Indonesian translation module adds 21,751 bytes when selected or restored, so a returning Indonesian session can exceed the default budget. Large PDF chunks still generate a build warning and load on demand.
+
+**Verification**
+
+At `60a72e1`, `npm run measure` and `npm run verify` passed sequentially. The three targeted personalization tests passed with the original font request check. The full run passed formatting, strict TypeScript, a production build and **444 browser checks** (218 Chrome, 113 WebKit and 113 Firefox). Coverage includes the existing import, migration, storage recovery, PDF text order, print, Word and backup checks. The final editor sweep measured 28 widths from 320 through 1600 CSS pixels in each language across editing, Design, download options, a letter and the example. None of the 280 combinations flagged overflow in the measured controls with a two-pixel tolerance.
+
+See the [interface checks](VALIDATION.md#interface-checks) for the remaining hands-on review. Physical devices, assistive technology and real applicant sessions remain unverified. Publishing, SEO, marketing, donations and outreach remain deferred.
+
 ## Editing on the page
 
 The [signed-in review and scope](EDITOR.md) describe the competitor controls inspected, without recording personal documents or inferring results from unavailable services. The [editor journeys](JOURNEYS.md#editing-on-the-page) map the changes to regression tests.

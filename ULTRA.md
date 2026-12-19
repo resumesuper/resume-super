@@ -11,7 +11,7 @@ At `aa39d90` the owner approved the desktop study of the dashboard, sorting, nav
 5. Carry the same visual identity through the entire homepage tour, anchor menus, calls to action and footer. Keep the original illustrations, content and clean start paths.
 6. Have a reviewer outside each implementation inspect rendered states. Measure actual spacing, clipping, active states, keyboard and touch paths, English and Indonesian at narrow and wide widths. Compare script sizes and throttled timing with the last editor run. Verify PDF, printing, backups and migration. Run `npm run measure` and `npm run verify` sequentially and record actual results in [delivery](docs/product/DELIVERY.md).
 
-All earlier development briefs below provide context. Publication and release decisions remain deferred.
+The six steps are implemented locally. Follow the [interface guide](docs/product/DESIGN.md) for changes and see [results and remaining checks](docs/product/DELIVERY.md#shared-interface-design). All earlier development briefs below provide context. Publication and release decisions remain deferred.
 
 ## Editor follow-up
 
