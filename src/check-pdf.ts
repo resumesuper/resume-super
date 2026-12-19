@@ -1,5 +1,5 @@
 import { paginate, resume, visiblePageText, workspace } from './layout'
-import { $, choice, escape } from './ui'
+import { $, all, choice, escape } from './ui'
 import { buildPdf } from './pdf'
 import { ImportError, readFile } from './read-file'
 import { t } from './locale'
@@ -32,8 +32,10 @@ export async function checkPdf(signal: AbortSignal) {
         }),
     ])
     signal.throwIfAborted()
-    expected = visiblePageText().join('\n')
-    if (!expected.trim()) return '<p>Add your details before testing the PDF.</p>'
+    const content = visiblePageText()
+    if (!content.some((text) => text.trim())) return '<p>Add your details before testing the PDF.</p>'
+    const numbers = all('.page-number', resume)
+    expected = content.map((text, i) => text + (numbers[i]?.textContent ?? '')).join('\n')
     bytes = await buildPdf('Resume')
   } finally {
     if (!signal.aborted) restore()

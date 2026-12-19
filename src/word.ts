@@ -5,6 +5,8 @@ import {
   TextRun,
   ExternalHyperlink,
   ImageRun,
+  Footer,
+  PageNumber,
   HeadingLevel,
   AlignmentType,
   type ParagraphChild,
@@ -12,7 +14,7 @@ import {
 import { safeLink } from './marks'
 import type { Resume } from './model'
 import { all } from './ui'
-import { resume } from './layout'
+import { footerSpace, resume } from './layout'
 import { portraitPng } from './templates'
 
 function color(style: CSSStyleDeclaration) {
@@ -64,6 +66,26 @@ function portrait() {
   })
 }
 
+// Word may wrap the editable text onto a different number of pages.
+function pageNumbers() {
+  return new Footer({
+    children: [
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        spacing: { before: 0, after: 0 },
+        children: [
+          new TextRun({
+            children: [PageNumber.CURRENT, ' / ', PageNumber.TOTAL_PAGES],
+            font: 'Arial',
+            color: '465470',
+            size: 17,
+          }),
+        ],
+      }),
+    ],
+  })
+}
+
 export async function exportWord(name: string, design: Resume['design']) {
   const paragraphs: Paragraph[] = []
   const photo = portrait()
@@ -112,14 +134,22 @@ export async function exportWord(name: string, design: Resume['design']) {
     )
   }
   const margin = design.margin * 15
+  const bottom = design.pageNumbers ? Math.max(margin, footerSpace * 15) : margin
   const doc = new Document({
     creator: 'ResumeSuper',
     title: name,
     sections: [
       {
+        footers: design.pageNumbers ? { default: pageNumbers() } : undefined,
         properties: {
           page: {
-            margin: { top: margin, left: margin, right: margin, bottom: margin },
+            margin: {
+              top: margin,
+              left: margin,
+              right: margin,
+              bottom,
+              footer: design.pageNumbers ? 360 : undefined,
+            },
             size:
               design.paper === 'letter' ? { width: 12240, height: 15840 } : { width: 11906, height: 16838 },
           },

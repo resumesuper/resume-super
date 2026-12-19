@@ -44,7 +44,10 @@ function styleDetails(design: Resume['design']) {
     design.font && designOptions.font[design.font],
     design.heading && t(designOptions.heading[design.heading]),
     design.icons && t('Section icons'),
-    design.portrait && t(design.portrait === 'square' ? 'Square photo' : 'Rounded photo'),
+    design.pageNumbers && t('Page numbers'),
+    design.hidePhoto
+      ? t('Photo hidden')
+      : design.portrait && t(design.portrait === 'square' ? 'Square photo' : 'Rounded photo'),
   ]
     .filter(Boolean)
     .join(' · ')
@@ -114,9 +117,10 @@ function preview(data: Resume, label = 'Version preview') {
     .join('')
   const letter = paragraphs ? '<h4>Cover letter</h4>' + paragraphs : ''
   const radius = data.design.portrait === 'square' ? '0' : data.design.portrait === 'rounded' ? '16%' : '50%'
-  const photo = data.photo
-    ? `<img alt="Profile photo" width="48" height="48" style="border-radius:${radius}" src="${escape(data.photo)}">`
-    : ''
+  const photo =
+    data.photo && !data.design.hidePhoto
+      ? `<img alt="Profile photo" width="48" height="48" style="border-radius:${radius}" src="${escape(data.photo)}">`
+      : ''
   return `<div class="version-page" role="region" aria-label="${escape(label)}" tabindex="0" style="border-top-color:${data.design.color}">
     ${photo}<strong translate="no">${escape(fullName)}</strong><div translate="no">${escape(role)}</div>
     <div translate="no">${details}</div>${sections}

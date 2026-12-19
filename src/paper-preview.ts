@@ -56,7 +56,7 @@ function profile(data: Resume) {
   if (name.childElementCount) identity.append(name)
   // Backups permit embedded raster photos and a legacy sample path. The
   // latter must never cause a request from a dashboard or template card.
-  if (/^data:image\/(jpeg|png|webp);base64,/.test(data.photo)) {
+  if (!data.design.hidePhoto && /^data:image\/(jpeg|png|webp);base64,/.test(data.photo)) {
     const image = new Image()
     image.className = 'paper-photo'
     image.alt = ''

@@ -160,7 +160,7 @@ function resume(value: unknown, legacy: boolean): Resume {
     data.design,
     legacy
       ? 'color size gap margin'
-      : 'color size gap margin template paper font leading tracking portrait heading icons',
+      : 'color size gap margin template paper font leading tracking portrait heading icons pageNumbers hidePhoto',
   )
   const color = text(style.color, 7)
   check(/^#[0-9a-f]{6}$/i.test(color))
@@ -256,6 +256,8 @@ function resume(value: unknown, legacy: boolean): Resume {
       ...(style.portrait ? { portrait: style.portrait } : {}),
       ...(style.heading ? { heading: style.heading } : {}),
       ...(style.icons === undefined ? {} : { icons: flag(style.icons) }),
+      ...(style.pageNumbers === undefined ? {} : { pageNumbers: flag(style.pageNumbers) }),
+      ...(style.hidePhoto === undefined ? {} : { hidePhoto: flag(style.hidePhoto) }),
       ...(style.leading === undefined ? {} : { leading: range(style.leading, 1.2, 1.7) }),
       ...(style.tracking === undefined ? {} : { tracking: range(style.tracking, -0.02, 0.05) }),
       size: integer(style.size, 13, 18),

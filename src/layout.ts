@@ -10,6 +10,8 @@ export const paperSizes = {
   letter: { width: 816, height: 1056 },
 }
 const pageGap = 26
+// Leave the number below the text even at the smallest supported margin.
+export const footerSpace = 48
 export let WIDTH = paperSizes.a4.width
 export let HEIGHT = paperSizes.a4.height
 export let STEP = HEIGHT + pageGap
@@ -81,6 +83,7 @@ export function applyStyle(design: Resume['design']) {
   resume.dataset.portrait = design.portrait ?? ''
   resume.dataset.heading = design.heading ?? ''
   resume.toggleAttribute('data-icons', !!design.icons)
+  resume.toggleAttribute('data-page-numbers', !!design.pageNumbers)
   for (const key of ['tracking', 'leading'] as const) {
     const value = design[key]
     resume.toggleAttribute('data-' + key, value !== undefined)
@@ -236,7 +239,10 @@ export function paginate(print = false) {
   resume.removeAttribute('data-print')
   const step = print ? HEIGHT : STEP
   const margin = parseInt(resume.style.getPropertyValue('--margin'))
-  const usable = HEIGHT - margin * 2
+  const numbered =
+    resume.hasAttribute('data-page-numbers') &&
+    !!$('.field:not(.section-name, [data-blank]), .portrait img', resume)
+  const usable = HEIGHT - margin - (numbered ? Math.max(margin, footerSpace) : margin)
   const oldSplits = all('[data-split]', resume)
   let restore = oldSplits.length ? bookmark() : undefined
   if (printLinks.size) {
@@ -405,6 +411,26 @@ export function paginate(print = false) {
     }
   }
   for (const accent of accents) accent.remove()
+  // The paper backdrop disappears in print. Keep the numbers in the document,
+  // after all content in reading order and outside the editable fields.
+  const footer = $('.page-numbers', resume)
+  if (!numbered) footer?.remove()
+  else if (
+    footer?.childElementCount !== pages ||
+    footer.dataset.step !== String(step) ||
+    footer !== resume.lastElementChild
+  ) {
+    footer?.remove()
+    const labels = Array.from(
+      { length: pages },
+      (_, i) =>
+        `<span class="page-number" style="top:${i * step + HEIGHT - 39}px">${i + 1} / ${pages}</span>`,
+    ).join('')
+    resume.insertAdjacentHTML(
+      'beforeend',
+      `<div class="page-numbers" aria-hidden="true" translate="no" data-step="${step}">${labels}</div>`,
+    )
+  }
   const paper = $('#paper')
   const label = t('Page')
   if (

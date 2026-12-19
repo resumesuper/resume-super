@@ -59,6 +59,8 @@ export type Resume = Formatted & {
     portrait?: keyof typeof designOptions.portrait
     heading?: keyof typeof designOptions.heading
     icons?: boolean
+    pageNumbers?: boolean
+    hidePhoto?: boolean
     leading?: number
     tracking?: number
     template: string

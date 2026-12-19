@@ -26,7 +26,7 @@ function fontKey(style: CSSStyleDeclaration) {
 
 async function embedFonts(pdf: PDFDocument) {
   const required = new Set(
-    all('.field, .field :is(strong, em, a)', resume)
+    all('.field, .field :is(strong, em, a), .page-number', resume)
       .filter(
         (el) =>
           el.getClientRects().length &&
@@ -101,13 +101,13 @@ export async function buildPdf(name: string) {
   const images: Promise<void>[] = []
   // Walk the document in reading order. Keep text as Unicode PDF text, not a screenshot.
   for (const el of all(
-    '.field,.column-accent,.masthead,.rule,.dot,.contact svg,.portrait img,.heading-icon svg,[data-heading="band"] .heading-label',
+    '.field,.page-number,.column-accent,.masthead,.rule,.dot,.contact svg,.portrait img,.heading-icon svg,[data-heading="band"] .heading-label',
     resume,
   )) {
     const rect = el.getBoundingClientRect()
     if (!rect.width || !rect.height) continue
     const style = getComputedStyle(el)
-    if (el.classList.contains('field')) {
+    if (el.matches('.field, .page-number')) {
       if (!el.textContent) continue
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
       while (walker.nextNode()) {
