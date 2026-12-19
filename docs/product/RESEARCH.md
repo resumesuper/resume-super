@@ -4,6 +4,15 @@
 
 I inspected the signed-in document lists and editor controls in Novorésumé and Reactive Resume, then checked their public help and product pages. I did not create, change, import or export a competitor document. The observations cover visible interactions. They do not establish which product people complete faster. No private resume content is included here.
 
+## Dashboard follow-up
+
+The earlier editor review exposed a gap between the tour and personal work. A fresh editor opened a fictional draft underneath setup. Reusing public previews meant an applicant could see another person's identity while trying their own layout. The following review used public product documentation and our code. The [journey audit](JOURNEYS.md) maps the resulting decisions to checks throughout the app.
+
+- [Reactive Resume’s creation guide](https://docs.rxresu.me/guides/creating-your-first-resume) separates a blank document from an explicit sample. Keep examples in the public tour and on request. Make personal layout thumbnails anonymous and store nothing until a section order is chosen or an import is confirmed.
+- [Novorésumé’s document instructions](https://novoresume.com/career-blog/private-service-resume-and-cover-letter-guidelines) describe renaming and adding a matching letter from the document overview. Give each resume a direct way to reach its own letter and to rename it without opening the editor.
+- [Reactive Resume’s document guide](https://docs.rxresu.me/guides/managing-documents) covers finding and duplicating work. Prioritize finding an application by title or role, sorting and copying over folders or a job tracker.
+- [Carbon’s guidance on empty states](https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states) distinguishes first use, missing results and failure. Use a clear start action on an empty desk. Offer recovery when files are in Trash, search reset for a missing match and an explicit warning if the browser cannot read local work.
+
 ## What changes our decisions
 
 | Applicant task | Evidence | Decision for ResumeSuper |

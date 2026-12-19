@@ -1,8 +1,19 @@
 # ResumeSuper development handoff
 
+## Dashboard development brief
+
+Starting at `846a3c7`, extend the homepage handoff into a personal [dashboard](http://127.0.0.1:5173/dashboard/). This assignment includes editor entry, navigation and template previews. Keep the existing homepage tour as a place to explore fictional examples. The phase five scope below is historical.
+
+1. Review the [research](docs/product/RESEARCH.md#dashboard-follow-up) and [full journey](docs/product/JOURNEYS.md). Make My resumes a destination from both home and editor, with separate first visit, saved work, search, Trash and recovery states.
+2. Use neutral layouts throughout setup, design and blank trials. No example appears automatically. Preserve old bookmarks, opt-in examples and existing work. Canceling a setup must never create a draft.
+3. Open the selected resume or its matching letter, rename and tailor safely, and find, back up, restore or remove documents. Finish pending writes before navigation. Validate revisions on every destructive action.
+4. Check phone and desktop layouts, keyboard, both languages, blocked storage, browser history, sample isolation and actual output. Run measure and verify sequentially. Maintain the initial script budget and record limitations before any applicant sessions.
+
 ## Current handoff
 
-Phase five started at `0ecbf23`. Commit `304220f` expands the thirteen-section tour at `abd74c5` with a PDF comparison, industry examples and a clear free offer. The [local homepage](http://127.0.0.1:5173/) and [editor](http://127.0.0.1:5173/editor/) now share one origin. Keep both HTML entries and existing bookmarked actions working. The latest revision is confined to the homepage. Keep the opening style choices familiar and put writing guidance next to the practice field. Preserve gallery filters, the interactive feature tour and the paired letter preview. Leave the editor unchanged during homepage work. Public deployment, SEO, marketing, outreach, donations, licensing and release decisions remain deferred. The [delivery record](docs/product/DELIVERY.md) covers current and earlier checks. Follow the [roadmap](ROADMAP.md) and the brief below.
+[Home](http://127.0.0.1:5173/), [My resumes](http://127.0.0.1:5173/dashboard/) and the [editor](http://127.0.0.1:5173/editor/) use the original development origin. A fresh editor visit opens the dashboard. Keep the homepage’s illustrative gallery separate from the twelve anonymous personal layouts. A template or start bookmark opens setup on the dashboard. The editor may open a saved example only on explicit selection or reloading that work. Leave prior drafts intact.
+
+The [delivery record](docs/product/DELIVERY.md) covers current and earlier checks. Follow the [roadmap](ROADMAP.md), [journey audit](docs/product/JOURNEYS.md) and [dashboard observation guide](docs/product/VALIDATION.md#dashboard-observation-guide). Public deployment, SEO, marketing, outreach, donations, licensing and release decisions remain deferred.
 
 For phase six, prepare to use the [homepage observation guide](docs/product/VALIDATION.md#homepage-observation-guide) and applicant tasks A–C. Distinguish the [direct editor baseline](docs/product/VALIDATION.md#phase-four-observation-guide), first impressions and timed homepage tasks. The five scripted walkthroughs used fictional applications. Real applicants, on-screen keyboards on physical phones, screen readers and release gates still need independent evidence. No outreach or publication is authorized.
 

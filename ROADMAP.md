@@ -1,10 +1,10 @@
 # ResumeSuper product roadmap
 
-**19 December 2026 · Development first · Phase five verified locally**
+**19 December 2026 · Development first · Personal dashboard**
 
-[Current build and test results](docs/product/DELIVERY.md) · [Local homepage](http://127.0.0.1:5173/) · [Local editor](http://127.0.0.1:5173/editor/)
+[Current build and test results](docs/product/DELIVERY.md) · [Local homepage](http://127.0.0.1:5173/) · [My resumes](http://127.0.0.1:5173/dashboard/) · [Local editor](http://127.0.0.1:5173/editor/)
 
-The local editor includes twelve layouts, guided writing, PDF and Word tools, a matching cover letter, a local library and recovery. The bilingual homepage provides clean starts, local import, saved work and an interactive practice page. Applicant sessions and physical device checks remain open. SEO, marketing, donations and deployment are paused.
+The local dashboard organizes resumes, letters, copies and backups. The editor includes twelve layouts, guided writing, PDF and Word tools and recovery. The bilingual homepage provides clean starts, local import, saved work and an interactive practice page. Applicant sessions and physical device checks remain open. SEO, marketing, donations and deployment are paused.
 
 [Product research](docs/product/RESEARCH.md) · [Milestones and acceptance criteria](docs/product/MILESTONES.md) · [M2 implementation backlog](docs/product/M2.md) · [Usability and launch checks](docs/product/VALIDATION.md)
 
@@ -18,16 +18,27 @@ Our primary audience is a first-time or occasional applicant who is unsure what 
 
 ## The experience we want
 
-1. **Start.** Show a recommended template with a realistic preview, a way to browse alternatives and a way to open a saved backup. Returning visitors can continue their last draft in one click.
+1. **Start.** Show realistic examples on the homepage. Give the applicant a personal dashboard with anonymous layout choices, file import and backup restoration. Returning visitors can continue their last draft in one click.
 2. **Choose a starting order.** Offer “First job”, “Experienced” or “Start with default sections”. First job puts education and projects above work history. This is one optional choice, reversible later.
 3. **Write on the page.** Click or tap the name, heading or bullet. Examples sit beside empty fields. Keep advanced options behind Design. Never seed a real draft with someone else's claims or photo.
 4. **Make it fit.** Show what moves to page two when trying a different look. Let the user keep two pages, reduce spacing within readable limits, or cancel. Preserve every word.
 5. **Review and download.** A short, optional check links directly to fixes. Preview hides empty content. Download produces selectable text in reading order. Keep an editable backup available separately.
 6. **Apply again.** Duplicate a master, reuse relevant achievements, tailor a few lines and the accompanying letter, then export. Keep the original intact.
 
+## Personal dashboard · Before applicant validation
+
+The collection dialog has become [My resumes](http://127.0.0.1:5173/dashboard/). The [dashboard brief](ULTRA.md#dashboard-development-brief) and [journey map](docs/product/JOURNEYS.md) cover entry through recovery.
+
+| Goal | Acceptance check |
+|---|---|
+| Start privately | No fictional identity or seeded draft in setup, design selection or blank trials. First use offers a new resume, PDF or Word import and backup restore. |
+| Find the right draft | Search and sort local resumes. Open a specific document or its matching letter, rename it, make a separate copy and return after saving. |
+| Keep work safe | Confirm permanent actions. Recover from Trash, blocked writes, concurrent changes and old backups. Browser history must never reopen deleted content. |
+| Validate the whole journey | Exercise clean starts, existing examples, touch, keyboards, both languages, export and return visits. Keep independent user studies open. |
+
 ## Phase five · Homepage and visual identity
 
-The [local homepage](http://127.0.0.1:5173/) connects the [phase five brief](ULTRA.md#phase-five-development-brief) to the editor. The first design used a tilted sheet and floating decorations. Owner feedback prompted a new layout with an upright document, a working template chooser and a blue-to-mint gradient. The [expanded tour](ULTRA.md#phase-five-development-brief) now includes a formatting comparison, eight illustrated feature links, industry examples and a zero-cost summary. The floating header and compact FAQ give visitors shortcuts to the tools they need. The opening view uses plain style names. The writing advice appears with the practice field. This refinement uses the existing editor as delivered. The next product question is whether first-time users recognize the clean start, import and return paths in five seconds. See the [observation protocol](docs/product/VALIDATION.md#homepage-observation-guide).
+The [local homepage](http://127.0.0.1:5173/) connects the [phase five brief](ULTRA.md#phase-five-development-brief) to the editor. The first design used a tilted sheet and floating decorations. Owner feedback prompted a new layout with an upright document, a working template chooser and a blue-to-mint gradient. The [expanded tour](ULTRA.md#phase-five-development-brief) now includes a formatting comparison, eight illustrated feature links, industry examples and a zero-cost summary. The floating header and compact FAQ give visitors shortcuts to the tools they need. The opening view uses plain style names. The writing advice appears with the practice field. That homepage refinement used the editor as delivered. The next product question is whether first-time users recognize the clean start, import and return paths in five seconds. See the [observation protocol](docs/product/VALIDATION.md#homepage-observation-guide).
 
 | Area | Acceptance check |
 |---|---|

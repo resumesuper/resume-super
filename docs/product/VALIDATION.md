@@ -62,7 +62,18 @@ Use the local homepage for phase five observations when the owner authorizes ses
 
 Run timed tasks A–C with a separate group starting at the homepage. Include navigation time. Keep direct-editor results separate. The browser regression suite cannot establish recognition, confidence or unaided completion.
 
+## Dashboard observation guide
+
+Use fresh profiles with fictional data in separate sessions from the homepage and historical editor baselines. Record the entry point, language and actual device. These are proposed observations.
+
+1. Open [My resumes](http://127.0.0.1:5173/dashboard/) for five seconds. Ask where to start, import or recover work and what will be inside a chosen design. Observe whether the empty layouts communicate that only the design carries over.
+2. Start A using any layout. Ask the applicant to cancel setup once and explain whether anything was saved. Check whether typing the first name and returning to My resumes are discoverable on both devices.
+3. After task B, add several similarly named fictional drafts. Ask for a specific one and its matching cover letter. Watch how they search, distinguish versions, rename, reopen, recover a trashed copy and choose the right file to send.
+4. Complete C. Ask where the files live and which data a backup carries. Separately simulate a storage warning and observe whether the applicant can save a recovery file before leaving. Use the [journey matrix](JOURNEYS.md) to record any additional confusion.
+
 ## Phase four observation guide
+
+For this historical comparison only, use the [explicit example](http://127.0.0.1:5173/editor/?example=1). A clean visit to the editor now opens the dashboard. Record the two paths separately.
 
 Use this guide for future sessions. The local scripted walkthroughs are recorded in [development status](DELIVERY.md). No participants have been observed.
 
