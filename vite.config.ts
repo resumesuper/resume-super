@@ -1,4 +1,5 @@
-import { defineConfig } from 'vite'
+import { defineConfig, normalizePath } from 'vite'
+import { editorIconSheet } from './src/editor-icons'
 
 export default defineConfig({
   // These two routes share one application shell, including the file dialogs
@@ -7,6 +8,12 @@ export default defineConfig({
     {
       name: 'dashboard-entry',
       enforce: 'post',
+      transformIndexHtml(_html, { filename }) {
+        if (!normalizePath(filename).endsWith('/editor/index.html')) return
+        return [
+          { tag: 'template', attrs: { id: 'editor-icons' }, children: editorIconSheet(), injectTo: 'body' },
+        ]
+      },
       configureServer(server) {
         server.middlewares.use((req, _res, next) => {
           req.url = req.url?.replace(/^\/dashboard(?:\/(?:index\.html)?)?(?=\?|$)/, '/editor/')

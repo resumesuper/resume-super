@@ -1,60 +1,5 @@
 import { templates, templateId, isColumns, defaultColumn } from './templates'
-import {
-  createElement,
-  FileCheck2,
-  FolderOpen,
-  Upload,
-  Copy,
-  HandHeart,
-  Pencil,
-  CloudCheck,
-  Undo2,
-  Redo2,
-  Eye,
-  Download,
-  PanelsTopLeft,
-  Palette,
-  CircleHelp,
-  Ellipsis,
-  FileText,
-  Minus,
-  Plus,
-  Maximize,
-  PanelLeft,
-  GripVertical,
-  UserRound,
-  AlignLeft,
-  BriefcaseBusiness,
-  GraduationCap,
-  Shapes,
-  FolderClosed,
-  Award,
-  Languages,
-  Text,
-  LockKeyhole,
-  EyeOff,
-  Lightbulb,
-  Check,
-  X,
-  ChevronRight,
-  Mail,
-  Phone,
-  MapPin,
-  Globe,
-  ArrowUp,
-  ArrowDown,
-  Trash2,
-  ImagePlus,
-  Camera,
-  RotateCcw,
-  ListPlus,
-  ArrowLeft,
-  TriangleAlert,
-  Settings2,
-  Printer,
-  FilePlus2,
-  LoaderCircle,
-} from 'lucide'
+import type { Icon } from './editor-icons'
 import { marks, renderMarks, type Binding } from './marks'
 import {
   designOptions,
@@ -69,65 +14,18 @@ import {
   type Section,
 } from './model'
 
-const icons = {
-  library: FolderOpen,
-  copy: Copy,
-  upload: Upload,
-  review: FileCheck2,
-  volunteer: HandHeart,
-  pencil: Pencil,
-  saved: CloudCheck,
-  undo: Undo2,
-  redo: Redo2,
-  eye: Eye,
-  download: Download,
-  content: PanelsTopLeft,
-  design: Palette,
-  help: CircleHelp,
-  more: Ellipsis,
-  page: FileText,
-  minus: Minus,
-  plus: Plus,
-  fit: Maximize,
-  panel: PanelLeft,
-  grip: GripVertical,
-  profile: UserRound,
-  summary: AlignLeft,
-  work: BriefcaseBusiness,
-  school: GraduationCap,
-  skills: Shapes,
-  project: FolderClosed,
-  certificate: Award,
-  language: Languages,
-  custom: Text,
-  lock: LockKeyhole,
-  hidden: EyeOff,
-  tip: Lightbulb,
-  check: Check,
-  x: X,
-  next: ChevronRight,
-  email: Mail,
-  phone: Phone,
-  address: MapPin,
-  website: Globe,
-  up: ArrowUp,
-  down: ArrowDown,
-  delete: Trash2,
-  addPhoto: ImagePlus,
-  photo: Camera,
-  reset: RotateCcw,
-  line: ListPlus,
-  back: ArrowLeft,
-  warning: TriangleAlert,
-  settings: Settings2,
-  print: Printer,
-  fresh: FilePlus2,
-  spinner: LoaderCircle,
-}
-type Icon = keyof typeof icons
+// Export rasterizes each SVG in isolation, so copy the paths into the icon
+// instead of leaving a reference to a symbol elsewhere in the page.
 const graphics = new Map<Icon, string>()
 export function icon(key: Icon) {
-  if (!graphics.has(key)) graphics.set(key, createElement(icons[key], { 'aria-hidden': 'true' }).outerHTML)
+  if (!graphics.has(key)) {
+    const sheet = document.querySelector<HTMLTemplateElement>('#editor-icons')!
+    const paths = sheet.content.getElementById(key)!.innerHTML
+    graphics.set(
+      key,
+      `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`,
+    )
+  }
   return graphics.get(key)!
 }
 export const $ = <T extends HTMLElement = HTMLElement>(query: string, parent: ParentNode = document) =>
