@@ -1,8 +1,8 @@
 # From first visit to a second application
 
-**UI/UX review of `846a3c7` and dashboard acceptance plan.** This is a code review and a set of proposed checks. See [delivery](DELIVERY.md) for executed checks and [validation](VALIDATION.md) for proposed applicant sessions.
+The UI/UX review covered `846a3c7` and informed the dashboard in `4113cc0`. The table links each goal to related automated checks. It also includes questions that require observation with applicants. See [delivery](DELIVERY.md) for executed checks and [validation](VALIDATION.md) for proposed applicant sessions.
 
-## What needs to change first
+## What shaped the dashboard
 
 1. **Make My resumes a destination.** The old homepage sent people into an editor and put their collection behind a dialog. A first visit needs one clear way to start, plus import and backup recovery. Returning applicants need to recognize and open their own work. Use the document name, layout and edit time. Keep the homepage free of personal details.
 2. **Separate examples from personal work.** [Startup](../../src/library.ts) could open a fictional person behind the setup dialog. The [design picker](../../src/ui.ts) and [empty template trial](../../src/app.ts) also showed populated examples. Choosing a design should carry only the layout. Show its structure before typing and the applicant’s text once available. Preserve saved work that began as an example.
@@ -12,25 +12,29 @@ The [research notes](RESEARCH.md) explain the design choices. Keep examples avai
 
 **What belongs where?** The old Document options dialog mixed editing, file management and recovery in a single list. Group actions by what the person is working on. Put collection backups and Trash on the dashboard. Put copying and renaming beside each document. Keep writing help near a field, job comparison in Review and downloads beside the live preview. Label the editable backup separately so people know which file to send an employer.
 
+## What the dashboard review changed
+
+On a narrow phone screen, the row of actions under each document left Trash on its own line and the only clearly labeled way forward was to add a letter. Each card now says **Open resume**, separates the paired letter and groups less frequent actions under **More**. With a single draft the larger card takes the place of search and sorting. Those controls appear when there is a choice to make.
+
 ## Walk the whole journey
 
 Use a fresh, isolated profile and fictional facts. Repeat with an existing collection. These are success criteria for the dashboard and the features it connects.
 
-| Applicant goal | What to check |
-| --- | --- |
-| Explore | From the header, hero, gallery, practice page, industry examples, FAQ and footer, follow each action to its promised destination. Filters, enlargement, pause and Back preserve control. Practice edits stay on the homepage. |
-| Find my work | Open My resumes from home and the editor. Check an empty collection, one draft, many similar names and only trashed drafts. Show a clear way back from Trash. Honor old bookmarks and avoid repeating creation or import on refresh. |
-| Start from scratch | Try First job, Experienced and default sections. Change the layout or cancel before committing. Focus the name field on creation. Verify no example name, contact, job, photo or letter appears during setup, in the draft or in a download. |
-| Bring a file | Choose PDF or DOCX, correct extracted text, inspect field grouping and create a separate draft. Try a scan, an invalid file and cancel during reading. Keep the source and other drafts intact. |
-| Write and arrange | Enter contact details and bullets directly. Format a selection, add a link and ask for writing help. Add, rename, move, duplicate or hide content where supported. Reuse an achievement, undo and redo. Check that hidden details remain editable and stay out of exports. |
-| Change the look | Try all twelve designs with empty and populated drafts. Check columns, type, spacing, color, headings, icons, photo and both paper sizes. Explain page breaks. Compare tighter spacing, cancel, then apply and undo once. |
-| Check my work | Follow a Review suggestion to the right field. Check readability, preview the text order and compare it with extracted PDF text. Keep advice optional. Empty Preview should lead back to writing. |
-| Apply again | Tailor a separate copy, rename it and compare a job description against visible experience. Closing the comparison clears the posting. Reopen both drafts and confirm the original is unchanged. |
-| Write a letter | Open the paired letter. Make shared profile and design changes clear. Return to the resume and export each separately. |
-| Send a file | Preview without prompts. Use PDF for page layout and Word for editable text. Check links, page boundaries and reading order. For unsupported characters or a failed download, keep editing available and offer a fallback. |
-| Recover edits | Inspect an earlier version and restore it as a new revision. Interrupt a save from another tab. Review both versions, save a separate copy or download a backup before discarding changes. |
-| Move browsers | Explain local storage. Back up one draft or the collection including Trash. Warn that hidden content travels, while earlier versions and saved achievements stay behind. Review JSON before restoring separate copies, including duplicate names. |
-| Clean up | Move to Trash, restore, then check permanent deletion and device clearing with explicit confirmation. Distinguish unreadable or unavailable storage from an empty collection. Offer recovery of original legacy data and readable drafts. |
+| Applicant goal | What to check | Related tests |
+| --- | --- | --- |
+| Explore | From the header, hero, gallery, practice page, industry examples, FAQ and footer, follow each action to its promised destination. Filters, enlargement, pause and Back preserve control. Practice edits stay on the homepage. | [Tour](../../tests/home-discovery.spec.ts) · [Entry](../../tests/home-journey.spec.ts) |
+| Find my work | Open My resumes from home and the editor. Check an empty collection, one draft, many similar names and only trashed drafts. Show a clear way back from Trash. Honor old bookmarks and avoid repeating creation or import on refresh. | [Dashboard](../../tests/dashboard.spec.ts) · [Return visits](../../tests/home-returning.spec.ts) |
+| Start from scratch | Try First job, Experienced and default sections. Change the layout or cancel before committing. Focus the name field on creation. Verify no example name, contact, job, photo or letter appears during setup, in the draft or in a download. | [Keyboard and touch](../../tests/dashboard-access.spec.ts) · [Blank starts](../../tests/home-entry.spec.ts) |
+| Bring a file | Choose PDF or DOCX, correct extracted text, inspect field grouping and create a separate draft. Try a scan, an invalid file and cancel during reading. Keep the source and other drafts intact. | [Import](../../tests/import.spec.ts) |
+| Write and arrange | Enter contact details and bullets directly. Format a selection, add a link and ask for writing help. Add, rename, move, duplicate or hide content where supported. Reuse an achievement, undo and redo. Check that hidden details remain editable and stay out of exports. | [Editing](../../tests/editor.spec.ts) · [Formatting](../../tests/format.spec.ts) · [Writing help](../../tests/guidance.spec.ts) |
+| Change the look | Try all twelve designs with empty and populated drafts. Check columns, type, spacing, color, headings, icons, photo and both paper sizes. Explain page breaks. Compare tighter spacing, cancel, then apply and undo once. | [Design](../../tests/phase4-design.spec.ts) · [Style](../../tests/personalization.spec.ts) |
+| Check my work | Follow a Review suggestion to the right field. Check readability, preview the text order and compare it with extracted PDF text. Keep advice optional. Empty Preview should lead back to writing. | [Review](../../tests/review-tools.spec.ts) · [Reading order](../../tests/phase3-qa.spec.ts) |
+| Apply again | Tailor a separate copy, rename it and compare a job description against visible experience. Closing the comparison clears the posting. Reopen both drafts and confirm the original is unchanged. | [Copies](../../tests/workflows.spec.ts) · [Job comparison](../../tests/job-match.spec.ts) |
+| Write a letter | Open the paired letter. Make shared profile and design changes clear. Return to the resume and export each separately. | [Pairing](../../tests/dashboard.spec.ts) · [Letter export](../../tests/productivity.spec.ts) |
+| Send a file | Preview without prompts. Use PDF for page layout and Word for editable text. Check links, page boundaries and reading order. For unsupported characters or a failed download, keep editing available and offer a fallback. | [PDF and print](../../tests/templates.spec.ts) · [Word](../../tests/productivity.spec.ts) |
+| Recover edits | Inspect an earlier version and restore it as a new revision. Interrupt a save from another tab. Review both versions, save a separate copy or download a backup before discarding changes. | [Versions](../../tests/versions.spec.ts) · [Conflicts](../../tests/phase4-reliability.spec.ts) |
+| Move browsers | Explain local storage. Back up one draft or the collection including Trash. Warn that hidden content travels, while earlier versions and saved achievements stay behind. Review JSON before restoring separate copies, including duplicate names. | [Transfer](../../tests/workflows.spec.ts) · [Settings](../../tests/phase3-storage.spec.ts) |
+| Clean up | Move to Trash, restore, then check permanent deletion and device clearing with explicit confirmation. Distinguish unreadable or unavailable storage from an empty collection. Offer recovery of original legacy data and readable drafts. | [Trash](../../tests/dashboard.spec.ts) · [Local data](../../tests/storage.spec.ts) |
 
 ## Across every step
 

@@ -19,6 +19,25 @@ The near-term goal is for a new applicant to finish a correct PDF and safely reu
 
 These responsibilities describe how work is divided during development sessions. The local app has no background agent service.
 
+## Personal dashboard
+
+[My resumes](http://127.0.0.1:5173/dashboard/) connects the homepage and editor on the existing local origin. The [research](RESEARCH.md#dashboard-follow-up) and [UI/UX journey review](JOURNEYS.md) in `541956c` cover thirteen goals from exploration through recovery. Implementation and regression tests are in `4113cc0` with the Firefox export fix in `89f02ad`. The IndexedDB version, portable backup format and Phase 1 fixtures are unchanged.
+
+| Applicant goal | What changed |
+|---|---|
+| Start with my own details | Choose a blank layout, bring a PDF or DOCX, or restore a backup. All twelve layouts use original anonymous outlines in setup, design controls and empty trials. Canceling setup leaves no draft. Public examples remain in the homepage tour. The editor demo requires a deliberate choice. |
+| Return to work | My resumes is always available from home. Continue editing appears for personal work without revealing the applicant’s name on the homepage. A single resume has a prominent Open resume button. With multiple resumes, search by title, name or job and sort by title or edit time. |
+| Apply again | Open a document’s paired letter directly. More groups rename, tailoring a copy, editable backup and moving to Trash. Restore from Trash or confirm permanent deletion separately. Existing saved examples remain available with a label. |
+| Keep work safe | The editor finishes pending saves before switching. Back and Forward look up live drafts using an internal key outside the URL. The dashboard checks for changes when revisited. Conflicting actions require review. Storage failure and unreadable data get explicit recovery paths. |
+
+**Visual and interaction review.** Reviewed wide and narrow Chrome captures of setup, the editor and the dashboard. The UI/UX review led to fewer controls for one document, a visible Open resume action and separate cover letter access. A separate Chrome sweep checked the empty, single and multiple states in both languages at 19 widths from 320 to 1440 CSS pixels. All 114 combinations, including long names and 80-character titles, fit without page overflow or clipped button text. The template row scrolls horizontally. A 33-second scripted Chrome recording shows blank creation, entering fictional details, naming an application, tailoring a copy, changing its design and searching the two saved resumes.
+
+**Issues found during verification.** Two keyboard tests treated the hidden example banner as evidence that setup had finished. They now wait for focus in the name field. Both passed twice in focused reruns. A Firefox download from the Bold homepage choice exposed duplicate registrations of DM Sans 700. One face remained unloaded, so the PDF check correctly stopped export. Reusing the editor’s font registration fixed the check. The first-application test downloaded and read back the PDF in three consecutive Firefox runs.
+
+**Final verification.** At `89f02ad`, `npm run measure` and `npm run verify` passed in sequence. Verification covered formatting, TypeScript, the production build and **338 browser test executions**. Chrome passed 180, WebKit 79 and Firefox 79. All three engines covered eight dashboard scenarios, including keyboard navigation, touch, stale saves and permanent deletion after another tab restored a draft. The [performance sample](#performance) measured a 948 ms median cold start for My resumes and 158 ms from choosing sections to the phone input appearing.
+
+**Limits.** These checks use isolated profiles and fictional documents. Drafts remain in this browser. Moving devices requires an editable backup. See the [dashboard observation guide](VALIDATION.md#dashboard-observation-guide) for outstanding applicant, assistive technology and physical device checks.
+
 ## Phase five · Local homepage
 
 The [brief](../../ULTRA.md#phase-five-development-brief) and [roadmap](../../ROADMAP.md#phase-five--homepage-and-visual-identity) started at `0ecbf23` with planning commit `059fbd8`. Implementation `87b42ab` connects [the homepage](http://127.0.0.1:5173/) and [the editor](http://127.0.0.1:5173/editor/). The browser workflows are in `cd2adcc`. Both pages keep the original origin. No schema or draft conversion was required.
@@ -188,22 +207,24 @@ The direct PDF path uses bundled Latin fonts. Other scripts depend on local prin
 
 ## Performance
 
-Tested the production build on an Apple M3 Pro Mac (Mac15,6), macOS 26.6.2, Node 22.17.0 and headless Chrome 159.0.8154.110. Initial JavaScript totals **20,379 gzip bytes for the homepage** and **44,360 for the editor**. Each total includes the 1,045-byte shared catalog and is below 50,000 bytes. The previous tour measured 14,203 bytes and the first homepage measured 8,374 bytes. The earlier editor measured 43,797 bytes in phase four, 42,666 in phase three, 40,360 in phase two and 28,926 before that. Vite reports a large on-demand PDF and font chunk (507 KB gzip). The reader, PDF worker, Word generator and the editor’s review, job comparison and writing tools load only when needed.
+Tested the production build on an Apple M3 Pro Mac (Mac15,6), macOS 26.6.2, Node 22.17.0 and headless Chrome 159.0.8154.110. Cold JavaScript with the default English interface totals **20,372 gzip bytes for home**, **48,011 for My resumes** and **44,941 for an existing resume or the explicit example**. Each total includes the 1,045-byte shared catalog. The dashboard adds 3,070 bytes to the shared editor shell. All three fit the 50,000-byte target. The Indonesian language pack loads separately when selected. At `304220f` the homepage used 20,379 bytes and the editor used 44,360. Vite reports a large on-demand PDF and font chunk (507 KB gzip). The reader, PDF worker, Word generator and the editor’s review, job comparison and writing tools load only when needed.
 
-Run `npm run measure` for the [throttled lab sample](../../scripts/measure.mjs). It uses a fresh browser context for each navigation, a 390 × 844 CSS pixel viewport, fourfold CPU slowdown, 100 ms network latency, 4 Mbps down and 1 Mbps up. Homepage readiness includes the initialized practice controls, decoded featured image, fonts and next frame. Editor readiness includes the example fields, start button, fonts and next frame. PDF times run from invoking the download to a completed local file. Both exports use the same three-page input in each context.
+Run `npm run measure` for the [throttled lab sample](../../scripts/measure.mjs). It uses a fresh browser context for each navigation, a 390 × 844 CSS pixel viewport, fourfold CPU slowdown, 100 ms network latency, 4 Mbps down and 1 Mbps up. Homepage readiness includes the initialized practice controls, decoded featured image, fonts and next frame. Dashboard readiness includes the new resume button, decoded folder illustration, fonts and next frame. The first field measurement starts just before tapping Experienced and ends when the phone input is visible. Editor readiness uses the explicit example to preserve the historical comparison and includes the example fields, start button, fonts and next frame. PDF times run from invoking the download to a completed local file. Both exports use the same three-page input in each context.
 
 Times below are in milliseconds. Each pair gives the median followed by the maximum for loads and downloads, or the 95th percentile for edits.
 
-| Lab check | Samples | Earlier median | Phase two | Phase three | Phase four | Phase five | Homepage refinement | Current homepage at `304220f` |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Cold homepage readiness | 5 | — | — | — | — | 623 / 634 | 738 / 747 | 790 / 798 |
-| Cold editor readiness | 5 | 476 | 497 / 504 | 522 / 533 | 521 / 613 | 552 / 555 | 567 / 594 | 551 / 588 |
-| First PDF including module and fonts | 5 | 1,804 | 1,781 / 1,799 | 1,804 / 1,816 | 1,776 / 1,843 | 1,832 / 1,837 | 2,024 / 2,051 | 1,809 / 1,858 |
-| Repeat PDF | 5 | 337 | 320 / 326 | 337 / 345 | 324 / 349 | 353 / 368 | 550 / 590 | 343 / 353 |
-| Synthetic insertion to next frame, throttled | 100 | 19.3 | 19 / 20.7 | 18.8 / 20.1 | 19.6 / 21 | 20.7 / 21.8 | 37.1 / 38.8 | 20 / 22.2 |
-| Synthetic insertion to next frame, unthrottled desktop suite | 100 | 18.7 | 19 / 19.8 | 19.6 / 20.9 | 19.9 / 21.4 | 18.7 / 20.7 | 36.7 / 38.7 | 19.2 / 19.9 |
+| Lab check | Samples | Earlier median | Phase two | Phase three | Phase four | Phase five | Homepage refinement | Homepage at `304220f` | Dashboard at `89f02ad` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Cold homepage readiness | 5 | — | — | — | — | 623 / 634 | 738 / 747 | 790 / 798 | 779 / 786 |
+| Cold dashboard readiness | 5 | — | — | — | — | — | — | — | 948 / 953 |
+| Choose sections to first input | 5 | — | — | — | — | — | — | — | 158 / 163 |
+| Cold editor readiness | 5 | 476 | 497 / 504 | 522 / 533 | 521 / 613 | 552 / 555 | 567 / 594 | 551 / 588 | 537 / 550 |
+| First PDF including module and fonts | 5 | 1,804 | 1,781 / 1,799 | 1,804 / 1,816 | 1,776 / 1,843 | 1,832 / 1,837 | 2,024 / 2,051 | 1,809 / 1,858 | 1,866 / 1,885 |
+| Repeat PDF | 5 | 337 | 320 / 326 | 337 / 345 | 324 / 349 | 353 / 368 | 550 / 590 | 343 / 353 | 361 / 385 |
+| Synthetic insertion to next frame, throttled | 100 | 19.3 | 19 / 20.7 | 18.8 / 20.1 | 19.6 / 21 | 20.7 / 21.8 | 37.1 / 38.8 | 20 / 22.2 | 20.7 / 22.5 |
+| Synthetic insertion to next frame, unthrottled desktop suite | 100 | 18.7 | 19 / 19.8 | 19.6 / 20.9 | 19.9 / 21.4 | 18.7 / 20.7 | 36.7 / 38.7 | 19.2 / 19.9 | 18.4 / 19.9 |
 
-The homepage median increased by 52 ms relative to the previous tour. Throttled results remain under the proposed 2.5 s readiness and 50 ms input targets in this setup. The synthetic edits exercise on-page insertion and pagination. The unchanged editor also shows variation across runs. Physical phone performance, soft keyboard timing and end-to-end user interaction latency remain unmeasured.
+The measured entries meet the proposed 2.5 s readiness target. Synthetic edits exercise on-page insertion and pagination and meet the 50 ms target in this setup. Physical phone performance, soft keyboard timing and end-to-end user interaction latency remain unmeasured.
 
 ## Recovery and rollback
 
