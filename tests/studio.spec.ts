@@ -39,9 +39,9 @@ async function expectCardsVisible(page: Page) {
 }
 
 test('profession starts have unique localized titles, useful prompts and real layouts', () => {
-  expect(templates).toHaveLength(30)
-  expect(new Set(templates.map((t) => t.id)).size).toBe(30)
-  expect(professions.length).toBeGreaterThanOrEqual(50)
+  expect(templates).toHaveLength(40)
+  expect(new Set(templates.map((t) => t.id)).size).toBe(40)
+  expect(professions.length).toBeGreaterThanOrEqual(63)
   expect(new Set(professions.map((j) => j.field)).size).toBe(12)
   expect(new Set(professions.map((j) => j.slug)).size).toBe(professions.length)
   for (const job of professions) {
@@ -70,7 +70,7 @@ test('keyboard focus lands on a choice and browsing collections leaves the chose
   await expect(studio.locator('[data-mode=looks]')).toBeFocused()
   await page.keyboard.press('Enter')
   const collection = studio.getByRole('combobox', { name: 'Collection' })
-  await expect(studio.locator('[data-count]')).toHaveText('(30)')
+  await expect(studio.locator('[data-count]')).toHaveText('(40)')
   await expectCardsVisible(page)
   const cards = studio.locator('[data-style-id]')
   for (const group of collections) {
@@ -82,7 +82,7 @@ test('keyboard focus lands on a choice and browsing collections leaves the chose
     )
   }
   await collection.selectOption('two')
-  await expect(cards).toHaveCount(11)
+  await expect(cards).toHaveCount(15)
   await expect(cards.first()).toContainText('Two columns')
   await expect(studio.locator('.studio-caption')).toContainText('Classic')
   await expect(studio.locator('.studio-grid [tabindex="0"]')).toHaveCount(1)
@@ -100,7 +100,7 @@ test('keyboard focus lands on a choice and browsing collections leaves the chose
   await choice.press('Enter')
   await expect(choice.locator('svg')).toBeVisible()
   await collection.selectOption('one')
-  await expect(cards).toHaveCount(19)
+  await expect(cards).toHaveCount(25)
   await expect(studio.locator('.studio-caption')).toContainText('Atlas')
   await collection.selectOption('')
   await expect(choice).toHaveAttribute('aria-pressed', 'true')

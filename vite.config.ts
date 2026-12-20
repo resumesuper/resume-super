@@ -1,4 +1,6 @@
 import { defineConfig, normalizePath } from 'vite'
+import { templates } from './src/catalog.ts'
+import { creativeArt } from './src/creative-art.ts'
 import { editorIconSheet } from './src/editor-icons.ts'
 
 export default defineConfig({
@@ -10,7 +12,15 @@ export default defineConfig({
       enforce: 'post',
       transformIndexHtml(_html, { filename }) {
         if (!normalizePath(filename).endsWith('/editor/index.html')) return
+        // Inert, original SVG artwork. The active design clones only its own illustration.
+        const art = templates.flatMap(({ id }) => {
+          const children = creativeArt(id)
+          return children
+            ? [{ tag: 'template', attrs: { id: 'art-' + id }, children, injectTo: 'body' as const }]
+            : []
+        })
         return [
+          ...art,
           { tag: 'template', attrs: { id: 'editor-icons' }, children: editorIconSheet(), injectTo: 'body' },
         ]
       },

@@ -60,16 +60,35 @@ function color(css: string) {
   return rgb(r / 255, g / 255, b / 255)
 }
 
+// Only drawings and photos are rasterized. Set explicit dimensions and resolve
+// currentColor before taking an illustration out of the styled document.
 async function rasterize(el: HTMLElement, size: number) {
+  if (el.matches('.project-image')) {
+    const photo = el as HTMLImageElement
+    await photo.decode().catch(() => {
+      throw new Error('Project image unavailable')
+    })
+    const canvas = document.createElement('canvas')
+    canvas.width = 384
+    canvas.height = 256
+    canvas.getContext('2d')!.drawImage(photo, 0, 0, 384, 256)
+    return canvas.toDataURL('image/png')
+  }
   if (el instanceof HTMLImageElement) return portraitPng(el, size)
   const canvas = document.createElement('canvas')
-  canvas.width = canvas.height = size
+  const art = el.classList.contains('creative-art')
+  const rect = el.getBoundingClientRect()
+  canvas.width = art ? Math.ceil((3 * rect.width) / scale) : size
+  canvas.height = art ? Math.ceil((3 * rect.height) / scale) : size
   const ctx = canvas.getContext('2d')!
   const svg = el.cloneNode(true) as SVGElement
-  svg.setAttribute('stroke', getComputedStyle(el).color)
-  svg.setAttribute('stroke-width', '2')
-  svg.setAttribute('width', String(size))
-  svg.setAttribute('height', String(size))
+  if (art) svg.setAttribute('color', getComputedStyle(el).color)
+  else {
+    svg.setAttribute('stroke', getComputedStyle(el).color)
+    svg.setAttribute('stroke-width', '2')
+  }
+  svg.setAttribute('width', String(canvas.width))
+  svg.setAttribute('height', String(canvas.height))
   const image = new Image()
   image.src =
     'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg))
@@ -101,7 +120,7 @@ export async function buildPdf(name: string) {
   const images: Promise<void>[] = []
   // Walk the document in reading order. Keep text as Unicode PDF text, not a screenshot.
   for (const el of all(
-    '.field,.page-number,.column-accent,.masthead,.rule,.dot,.contact svg,.portrait img,.heading-icon svg,[data-heading="band"] .heading-label',
+    '.field,.page-number,.column-accent,.masthead,.creative-art,.project-image,.rule,.dot,.contact svg,.portrait img,.heading-icon svg,[data-heading="band"] .heading-label',
     resume,
   )) {
     const rect = el.getBoundingClientRect()
@@ -185,6 +204,12 @@ export async function buildPdf(name: string) {
           color: color(style.backgroundColor),
         })
       } else {
+        // Preserve paint order for artwork that sits beneath selectable text.
+        if (el.matches('.creative-art,.project-image')) {
+          const graphic = await pdf.embedPng(await rasterize(el, 0))
+          page.drawImage(graphic, { x, y, width, height })
+          continue
+        }
         images.push(
           rasterize(el, el instanceof HTMLImageElement ? 320 : 64)
             .then((image) => pdf.embedPng(image))

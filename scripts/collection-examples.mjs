@@ -1,6 +1,391 @@
 // Fictional gallery subjects. These records live outside the application so
 // an editor, a blank layout guide or an imported profile never sees them.
 export const collection = {
+  muse: {
+    profile: ['Lena Wu', 'Fashion Designer', 'New York, NY', 'lena.example.com'],
+    projects: [
+      [
+        'Sunday Market',
+        'Fern House',
+        '2025',
+        'Designed six linen separates for a summer collection sold in 14 boutiques.',
+        'Moved the waist ties and added hidden pockets after fittings with the sample team.',
+      ],
+      [
+        'Second Cut',
+        'Workshop No. 9',
+        '2024',
+        'Cut jackets from leftover denim and developed a reversible seam for the unlined sleeves.',
+      ],
+    ],
+    experience: [
+      [
+        'Womenswear Designer',
+        'Fern House',
+        '2022 – Present',
+        'Take two seasonal collections from fabric sourcing through final fittings each year.',
+        'Prepare technical drawings and review size sets with pattern cutters.',
+      ],
+      [
+        'Design Assistant',
+        'Pine Atelier',
+        '2020 – 2022',
+        'Tracked sample revisions for a line of knitwear and coordinated fittings.',
+      ],
+    ],
+    education: ['BFA in Fashion Design', 'East River College of Art', '2020'],
+    skills: 'Draping, pattern cutting, fabric sourcing, technical drawing, CLO, Illustrator',
+    details: { 'Selected press': 'Sunday Market appeared in Thread Journal, Issue 18.' },
+  },
+  mono: {
+    profile: ['Noah Tan', 'Brand Designer', 'Oakland, CA', 'tan.example.com'],
+    projects: [
+      [
+        'Open Late',
+        'North Pier Museum',
+        '2025',
+        'Built a modular identity for a monthly night program, from tickets to street banners.',
+      ],
+      [
+        'Port of Call',
+        'Bay Ferry Co.',
+        '2024',
+        'Redrew four route marks and tested the colors on printed timetables and dock signs.',
+      ],
+    ],
+    experience: [
+      [
+        'Brand Designer',
+        'Station North',
+        '2022 – Present',
+        'Lead identity projects for cultural institutions across the Bay Area.',
+        'Built a library of signage layouts for nine museum partners.',
+      ],
+      [
+        'Junior Designer',
+        'Typeset Studio',
+        '2020 – 2022',
+        'Prepared production files for packaging, labels and in-store signs.',
+      ],
+    ],
+    education: ['BA in Visual Communication', 'Lake Arts College', '2020'],
+    skills: 'Brand identity, typography, wayfinding, packaging, print production',
+    details: {
+      Tools: 'InDesign, Illustrator, Figma, Glyphs',
+      Teaching: 'Run a quarterly sign-painting workshop for local shop owners.',
+      'Selected press': 'The Civic Design Annual, 2025',
+      Languages: 'English and Mandarin',
+    },
+  },
+  bloom: {
+    profile: ['Iris Vega', 'Illustrator', 'Tucson, AZ', 'iris.example.com'],
+    projects: [
+      [
+        'A Garden After Dark',
+        'Juniper Books',
+        '2025',
+        'Painted 18 watercolor spreads for a picture book about nocturnal pollinators.',
+        'Worked with a botanist to match each moth to the flower it visits.',
+      ],
+      [
+        'Seeds of the Sonoran',
+        'Desert Field Society',
+        '2024',
+        'Drew a foldout field guide used by 26 schools on their spring nature walks.',
+      ],
+    ],
+    experience: [
+      [
+        'Independent Illustrator',
+        'Iris Vega Studio',
+        '2021 – Present',
+        'Create illustrated maps, book covers and field guides for publishers and parks.',
+        'Deliver sketches, color studies and layered artwork for print and digital editions.',
+      ],
+      [
+        'Studio Assistant',
+        'Copper Press',
+        '2019 – 2021',
+        'Separated colors and checked proofs for a series of screen-printed botanical posters.',
+      ],
+    ],
+    education: ['BFA in Illustration', 'Catalina School of Art', '2019'],
+    skills: 'Watercolor, gouache, scientific drawing, book layout, Procreate, Photoshop',
+    details: { Exhibitions: 'Night Flowers, solo show at Sandstone Gallery, 2025' },
+  },
+  frame: {
+    profile: ['Kai Reed', 'Editorial Photographer', 'Seattle, WA', 'kai.example.com'],
+    projects: [
+      [
+        'First Light',
+        'Sound Magazine',
+        '2025',
+        'Followed three crews through the winter fishing season for a 12-page photo essay.',
+      ],
+      [
+        'Shift Change',
+        'City Desk',
+        '2024',
+        'Made portraits of hospital night staff at sunrise across six Seattle neighborhoods.',
+      ],
+    ],
+    experience: [
+      [
+        'Freelance Photographer',
+        'Kai Reed Studio',
+        '2021 – Present',
+        'Plan locations and lighting with editors for 30 assignments each year.',
+        'Handle permissions, caption writing and delivery of final image sets.',
+      ],
+      [
+        'Photo Assistant',
+        'Rainier Weekly',
+        '2018 – 2021',
+        'Set up lights and processed contact sheets for the weekend magazine.',
+      ],
+    ],
+    education: ['BFA in Photography', 'Pacific Arts School', '2018'],
+    skills: 'Environmental portraits, location lighting, digital and medium format film',
+    details: {
+      Publications: 'Sound Magazine, City Desk, The Waterfront Review',
+      'Solo exhibition': 'Shift Change, Lantern Arts Center, 2025',
+      Tools: 'Capture One, Photo Mechanic, Lightroom',
+      Languages: 'English and Spanish',
+    },
+  },
+  neo: {
+    profile: ['Sam Ortiz', 'Type Designer', 'Austin, TX', 'sam.example.com'],
+    projects: [
+      [
+        'Block Party',
+        'Turntable Records',
+        '2025',
+        'Drew a condensed display face that fits long artist names on a seven-inch record sleeve.',
+        'Proofed the lettering at label size on a two-color press.',
+      ],
+      [
+        'Local Line',
+        'Central Transit',
+        '2024',
+        'Designed numerals for bus displays and tested legibility from across a four-lane street.',
+      ],
+    ],
+    experience: [
+      [
+        'Type Designer',
+        'Hot Metal Foundry',
+        '2022 – Present',
+        'Draw Latin characters and build variable fonts for music and publishing clients.',
+        'Expanded two families to support Vietnamese and Central European languages.',
+      ],
+      [
+        'Lettering Artist',
+        'Big Oak Signs',
+        '2019 – 2022',
+        'Painted storefronts and designed custom wordmarks for 34 independent businesses.',
+      ],
+    ],
+    education: ['BA in Graphic Design', 'Hill Country College', '2019'],
+    skills: 'Lettering, spacing, kerning, type engineering, Glyphs, RoboFont, Python',
+    details: { Teaching: 'Lead a monthly type critique at the Eastside Print Lab.' },
+  },
+  forma: {
+    profile: ['Ada Kim', 'Architect', 'Chicago, IL', 'ada.example.com'],
+    projects: [
+      [
+        'River Reading Room',
+        'North Bank Library',
+        '2025',
+        'Drew a timber extension with clerestory windows and seating for 48 readers.',
+        'Tested three window layouts with a daylight model.',
+      ],
+      [
+        'Courtyard Homes',
+        'Grove Housing Trust',
+        '2024',
+        'Developed unit plans and balcony details for 32 homes around a shared garden.',
+      ],
+    ],
+    experience: [
+      [
+        'Project Architect',
+        'East Line Office',
+        '2022 – Present',
+        'Coordinate engineering reviews and bid drawings for libraries and housing projects.',
+        'Lead weekly site walks and resolve contractor questions with the design team.',
+      ],
+      [
+        'Designer',
+        'Open Plan Studio',
+        '2019 – 2022',
+        'Built physical models and prepared permit sets for two school renovations.',
+      ],
+    ],
+    education: ['Master of Architecture', 'Prairie Institute', '2019'],
+    skills: 'Adaptive reuse, housing, daylight studies, construction documents',
+    details: {
+      License: 'Registered architect in Illinois since 2022',
+      Software: 'Revit, Rhino, Grasshopper, AutoCAD, InDesign',
+      Teaching: 'Guest critic for the housing studio at Prairie Institute',
+      Languages: 'English and Korean',
+    },
+  },
+  reel: {
+    profile: ['Jules Park', 'Film Editor', 'Los Angeles, CA', 'jules.example.com/reel'],
+    projectLabel: 'Selected credits',
+    projects: [
+      [
+        'The Last Crossing',
+        'Editor · Harbor Films',
+        '2025',
+        'Cut a 52-minute documentary from interviews and archive footage spanning four decades.',
+      ],
+      [
+        'Home Game',
+        'Episode editor · Red Kite TV',
+        '2024',
+        'Edited three episodes following a youth soccer team through its first season.',
+      ],
+      [
+        'Overnight',
+        'Assistant editor · Bell Street',
+        '2023',
+        'Synced multicamera rushes and prepared picture turnovers for sound and color.',
+      ],
+    ],
+    experience: [
+      [
+        'Freelance Editor',
+        'Documentary and television',
+        '2023 – Present',
+        'Shape story outlines with directors and run weekly screenings from rough cut to picture lock.',
+        'Deliver captioned masters and alternate cuts for broadcast.',
+      ],
+      [
+        'Assistant Editor',
+        'North Loop Pictures',
+        '2020 – 2023',
+        'Managed the shared media library for five documentary crews.',
+      ],
+    ],
+    education: ['BFA in Film Editing', 'Foothill Arts College', '2020'],
+    skills: 'Avid Media Composer, Premiere Pro, DaVinci Resolve, archival research, captioning',
+    details: {},
+  },
+  'canvas-pro': {
+    profile: ['Maya Ellis', 'Product Designer', 'San Diego, CA', 'maya.example.com'],
+    projects: [
+      [
+        'Tide Tables',
+        'Coast Club',
+        '2025',
+        'Designed a surf forecast that lets swimmers compare wave height with tide times.',
+        'Tested the chart with 12 ocean swimmers.',
+      ],
+      [
+        'Field Guide',
+        'Valley Parks',
+        '2024',
+        'Made a field guide that helps hikers identify native plants without a phone signal.',
+      ],
+    ],
+    experience: [
+      [
+        'Product Designer',
+        'Daybreak Studio',
+        '2022 – Present',
+        'Lead field interviews and prototype mapping tools with park rangers and visitors.',
+        'Built a shared library of 38 accessible mobile components.',
+      ],
+      [
+        'UX Designer',
+        'Mesa Lab',
+        '2020 – 2022',
+        'Tested walking directions with people using voice navigation.',
+      ],
+    ],
+    education: ['BA in Interaction Design', 'South Coast College', '2020'],
+    skills: 'Field research, prototyping, mobile design, accessibility testing',
+    details: {
+      Tools: 'Figma, Framer, Mapbox, HTML, CSS',
+      Workshops: 'Teach a monthly class on designing maps for low vision.',
+      Writing: 'Designing for Sunlight, Coast Design Review, 2025',
+      Languages: 'English and Spanish',
+    },
+  },
+  play: {
+    profile: ['Mila Costa', 'Motion Designer', 'Miami, FL', 'mila.example.com/reel'],
+    projects: [
+      [
+        'Bite Size',
+        'Orchard TV',
+        '2025',
+        'Animated a series of 12 short films that show children how fruit grows.',
+        'Built a reusable set of fruit characters so two animators could work in parallel.',
+      ],
+      [
+        'Turn It Up',
+        'South Beach Music Week',
+        '2024',
+        'Designed looping stage projections timed to the opening set of a live concert.',
+      ],
+    ],
+    experience: [
+      [
+        'Motion Designer',
+        'Bounce Studio',
+        '2022 – Present',
+        'Storyboard, illustrate and animate short sequences for television and live events.',
+        'Work with sound designers to match transitions to original scores.',
+      ],
+      [
+        'Animator',
+        'Kite House',
+        '2020 – 2022',
+        'Created title sequences for six episodes of a children’s science program.',
+      ],
+    ],
+    education: ['BFA in Animation', 'Atlantic Art College', '2020'],
+    skills: 'Storyboarding, 2D animation, character rigging, After Effects, Cinema 4D, Illustrator',
+    details: { Teaching: 'Lead an animation workshop for teens at the Coral Arts Center.' },
+  },
+  signature: {
+    profile: ['Alma Rosa', 'Copywriter', 'Portland, OR', 'alma.example.com'],
+    projects: [
+      [
+        'Letters from the Orchard',
+        'Fern Valley Farm',
+        '2025',
+        'Wrote a weekly harvest letter that brought 140 new subscribers to a farm box program.',
+      ],
+      [
+        'Between Stops',
+        'Rose City Rail',
+        '2024',
+        'Collected stories from passengers and turned them into a series of 24 station posters.',
+      ],
+    ],
+    experience: [
+      [
+        'Freelance Copywriter',
+        'Alma Rosa Studio',
+        '2021 – Present',
+        'Write launch campaigns, product pages and newsletters for independent businesses.',
+        'Interview founders and customers to build a practical voice guide for each brand.',
+      ],
+      [
+        'Staff Writer',
+        'Corner Magazine',
+        '2018 – 2021',
+        'Reported and wrote a monthly column on family-owned businesses across Oregon.',
+      ],
+    ],
+    education: ['BA in Journalism', 'Willamette College', '2018'],
+    skills: 'Interviews, long-form writing, brand voice, email campaigns, copy editing',
+    details: {
+      'Selected clients': 'Fern Valley Farm, Rose City Rail, Bench Press Books, Little Light Hotel',
+    },
+  },
   counsel: {
     profile: ['Elena Ramos', 'Employment Lawyer', 'Oakland, CA'],
     summary:
@@ -119,14 +504,19 @@ export const collection = {
   },
   focus: {
     profile: ['Nora Okafor', 'Documentary Photographer', 'Baltimore, MD', 'nora.example.com'],
-    summary:
-      'I photograph the people and places behind the regional food supply. My assignments range from one-day portraits for newspapers to long-term documentary work.',
+    projects: [
+      [
+        'Field Notes',
+        'North Street Gallery',
+        '2025',
+        'Photographed a full year of harvests at six family farms for an exhibition in Baltimore.',
+      ],
+    ],
     experience: [
       [
         'Independent Photographer',
         'Nora Studio',
         '2020 – Present',
-        'Photographed a year of harvests at six family farms for the Field Notes exhibition.',
         'Delivered 18 photo essays for regional publications on fishing, farming and food access.',
         'Work with editors on captions, permissions and accessible image descriptions.',
       ],
@@ -142,14 +532,19 @@ export const collection = {
     skills:
       'Editorial portraits, documentary series, location lighting, color correction, Capture One, Lightroom',
     details: {
-      'Selected exhibition': 'Field Notes, North Street Gallery, Baltimore, 2025',
       Residency: 'Tidewater Documentary Arts Residency, 2024',
     },
   },
   poster: {
     profile: ['Max Lima', 'Graphic Designer', 'Brooklyn, NY', 'max.example.com'],
-    summary:
-      'I create visual identities and printed matter for arts organizations, music venues and independent publishers. I take projects from the first sketch to the print check.',
+    projects: [
+      [
+        'After Hours',
+        'Brooklyn Gallery Walk',
+        '2025',
+        'Designed a two-color poster series for a citywide program of late-night gallery openings.',
+      ],
+    ],
     experience: [
       [
         'Graphic Designer',
@@ -169,13 +564,18 @@ export const collection = {
     ],
     education: ['BFA in Graphic Design', 'Metropolitan Arts College', '2020'],
     skills: 'Typography, brand identity, risograph printing, packaging, InDesign, Illustrator, Photoshop',
-    details: {
-      'Selected project':
-        'After Hours, a two-color poster series for a citywide program of late-night gallery openings.',
-    },
+    details: {},
   },
   canvas: {
     profile: ['Sofia Park', 'UX Designer', 'Portland, OR', 'sofia.example.com'],
+    projects: [
+      [
+        'Reserve a room',
+        'Open Shelf',
+        '2025',
+        'Designed a booking calendar that shows which meeting rooms have step-free access.',
+      ],
+    ],
     summary:
       'I design online services for public libraries. I work with patrons and branch staff to test ideas before a developer writes code.',
     experience: [
@@ -198,7 +598,6 @@ export const collection = {
     education: ['BA in Interaction Design', 'Pacific Arts School', '2020'],
     skills: 'User interviews, journey mapping, usability testing, interface design, prototyping',
     details: {
-      'Selected work': 'Reserve a room\nA booking calendar that shows which spaces are accessible.',
       Tools: 'Figma, FigJam, HTML, CSS, VoiceOver',
       Workshops: 'I host a monthly critique for early-career designers.',
       Languages: 'English and Korean',
@@ -437,8 +836,15 @@ export const collection = {
   },
   horizon: {
     profile: ['Lara Reed', 'Marketing Specialist', 'Nashville, TN', 'lara.example.com'],
-    summary:
-      'I plan email and local advertising campaigns for independent music venues. I use ticket sales and audience surveys to decide which shows need more support.',
+    projectLabel: 'Selected campaign',
+    projects: [
+      [
+        'Neighborhood Nights',
+        'Broadway Hall',
+        '2025',
+        'Planned a concert series that brought 760 first-time visitors to the venue in one summer.',
+      ],
+    ],
     experience: [
       [
         'Marketing Specialist',
@@ -458,10 +864,7 @@ export const collection = {
     ],
     education: ['BA in Communications', 'Cumberland Arts College', '2019'],
     skills: 'Email marketing, campaign planning, copywriting, audience surveys, Mailchimp, Google Analytics',
-    details: {
-      'Selected campaign':
-        'Neighborhood Nights, a series that brought 760 first-time visitors to the venue in one summer.',
-    },
+    details: {},
   },
   dispatch: {
     profile: ['Luis Herrera', 'Logistics Coordinator', 'Phoenix, AZ'],

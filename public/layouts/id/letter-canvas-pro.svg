@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="id" fill="#344155" font-family="'DM Sans', Arial, sans-serif">
+<rect width="210" height="297" fill="white"/>
+<rect x="0" y="0" width="210" height="69" fill="#4935be"/>
+<svg x="137" y="10" width="64" height="46" color="#4935be" class="creative-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 168" fill="currentColor">
+    <g transform="translate(4 39) rotate(-16)">
+      <path fill="#ffc653" d="M0 0h97v134H0z"/>
+      <path fill="#ed6858" d="M0 0h24v24H0ZM24 24h24v24H24ZM0 48h24v24H0ZM24 72h24v24H24ZM0 96h24v24H0ZM48 0h24v24H48Z"/>
+    </g>
+    <g transform="translate(57 8) rotate(-2)">
+      <path fill="#fbbdcb" d="M0 0h98v140H0z"/>
+      <path fill="none" stroke="currentColor" stroke-width="12" d="M16 140V61a35 35 0 0 1 70 0v79m-49 0V58a13 13 0 1 1 26 0v82"/>
+    </g>
+    <g transform="translate(122 12) rotate(11)">
+      <path fill="white" d="M0 0h107v136H0z"/>
+      <path fill="#6fc8cd" d="M8 8h91v104H8z"/>
+      <circle fill="#ffd865" cx="67" cy="40" r="23"/>
+      <path fill="#ff7a60" d="M8 48q23 0 43 20t48 16v28H8Z"/>
+      <path fill="currentColor" d="M99 59C55 59 53 99 8 94v18h91Z"/>
+    </g></svg>
+<text x="14" y="29" font-size="20" font-weight="700" fill="white" letter-spacing="-.035em">Nama Anda</text>
+<text x="14" y="43" font-size="10.7" font-weight="500" fill="white">Posisi yang dilamar</text>
+<text x="14" y="58" font-size="7.7" fill="white">Email</text>
+<text x="39" y="58" font-size="7.7" fill="white">Telepon</text>
+<text x="73" y="58" font-size="7.7" fill="white">Kota</text>
+<text x="95" y="58" font-size="7.7" font-weight="700" fill="white">Portofolio</text>
+<text x="14" y="85" font-size="9" fill="#40516a">Tanggal</text>
+<text x="14" y="102" font-size="9">Nama penerima dan perusahaan</text>
+<text x="14" y="122" font-size="10.5" font-weight="700" fill="#4935be">Lamaran untuk posisi [jabatan]</text>
+<text x="14" y="142" font-size="9">Dengan hormat,</text>
+<text x="14" y="161" font-size="9">Jelaskan mengapa Anda tertarik pada</text>
+<text x="14" y="174" font-size="9">posisi dan perusahaan ini.</text>
+<text x="14" y="193" font-size="9">Pilih satu keahlian yang dibutuhkan. Berikan</text>
+<text x="14" y="206" font-size="9">contoh penggunaannya dan ceritakan hasil</text>
+<text x="14" y="219" font-size="9">yang Anda capai.</text>
+<text x="14" y="238" font-size="9">Akhiri dengan ucapan terima kasih.</text>
+<text x="14" y="260" font-size="9">Hormat saya,</text>
+<text x="14" y="274" font-size="9" font-weight="600" fill="#16243b">Nama Anda</text>
+</svg>

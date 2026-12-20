@@ -133,3 +133,40 @@
     padding-top: var(--margin);
   }
 }
+
+/* Canvas Pro shows a thumbnail only beside a project with a heading. */
+.project-media {
+  display: none;
+}
+#resume[data-template='canvas-pro'] .entry-head:not([data-stack]):has(.project-media),
+.paper-preview[data-layout='canvas-pro'] .paper-entry:has(.project-image) {
+  position: relative;
+  padding-inline-start: 98px;
+  min-height: 56px;
+}
+#resume[data-template='canvas-pro'] .entry-head:not([data-stack]) .project-media,
+.paper-preview[data-layout='canvas-pro'] .paper-entry .project-image {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 84px;
+  height: 56px;
+}
+#resume[data-template='canvas-pro']:not(.preview) .project-media:not(:has(img)) {
+  background: var(--ui-tint);
+  outline: 1px dashed var(--ui-muted);
+  color: var(--ui-blue);
+  border-radius: 6px;
+}
+#resume[data-template='canvas-pro'].preview .entry-head:not([data-stack]):has(.project-media:not(:has(img))) {
+  padding-inline-start: 0;
+  min-height: 0;
+  .project-media {
+    display: none;
+  }
+}
+#resume[data-standard] :is(.portrait, .contact svg),
+#resume[data-standard] .personal:not(:has(.field:not([data-blank]))) {
+  display: none;
+}

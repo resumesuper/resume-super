@@ -1,9 +1,26 @@
 // Rebuild the thumbnail guides with node --experimental-strip-types scripts/layout-guides.mjs.
-// Only the catalog and the prompts below feed these images. They never use a draft or example.
+// Add --creative to rebuild the new collection only. These guides use the catalog,
+// the editor's original illustrations and neutral prompts. No draft data is read.
 import { mkdir, writeFile } from 'node:fs/promises'
 import { readFileSync } from 'node:fs'
 import fontkit from '@pdf-lib/fontkit'
 import { templates, isColumns } from '../src/catalog.ts'
+import { creativeArt } from '../src/creative-art.ts'
+
+// The thumbnails exaggerate type and simplify spacing so the layout can be read
+// even in the small design picker. Keep each illustration inside its nameplate.
+const creative = {
+  muse: { face: 'serif', size: 26, paper: '#fbede8' },
+  mono: { face: 'inter', size: 24, art: [160, 10, 36, 36] },
+  bloom: { face: 'serif', size: 21, paper: '#f2f5e8', art: [135, 11, 75, 58] },
+  frame: { face: 'inter', size: 21, inverted: true, art: [142, 8, 55, 49] },
+  neo: { face: 'dm', size: 21, paper: '#fcdf33', art: [149, 10, 46, 46] },
+  forma: { face: 'lora', size: 22, art: [135, 8, 72, 48] },
+  reel: { face: 'dm', size: 22, art: [14, 6, 182, 6] },
+  'canvas-pro': { face: 'dm', size: 21, inverted: true, art: [137, 10, 64, 46] },
+  play: { face: 'dm', size: 22, paper: '#fff0dd', art: [137, 8, 70, 52] },
+  signature: { face: 'lora', size: 23, art: [68, 41, 74, 11] },
+}
 
 const collection = new Set([
   'counsel',
@@ -56,6 +73,13 @@ const en = {
   course: 'Course title',
   provider: 'Provider',
   projects: 'Projects',
+  selected: 'Selected work',
+  credits: 'Production credits',
+  production: 'Production',
+  contribution: 'Describe your contribution.',
+  reel: 'Link to a clip or your reel.',
+  portfolio: 'Portfolio',
+  client: 'Client',
   project: 'Project name',
   task: 'Explain what you made and why.',
   part: 'Describe your part in the project.',
@@ -101,6 +125,13 @@ const id = {
   course: 'Nama kursus',
   provider: 'Lembaga',
   projects: 'Proyek',
+  selected: 'Karya pilihan',
+  credits: 'Kredit produksi',
+  production: 'Produksi',
+  contribution: 'Jelaskan kontribusi Anda.',
+  reel: 'Tautkan cuplikan karya Anda.',
+  portfolio: 'Portofolio',
+  client: 'Klien',
   project: 'Nama proyek',
   task: 'Jelaskan karya Anda dan tujuannya.',
   part: 'Ceritakan peran Anda dalam proyek ini.',
@@ -152,11 +183,15 @@ function guide({ id: design, accent = '#2c58c7' }, t, language, letter = false) 
     right = 196
   const ink = '#16243b',
     muted = '#40516a'
-  const base = is('folio', 'counsel', 'thesis') ? 'serif' : is('signal', 'canvas', 'poster') ? 'dm' : 'inter'
-  const body = is('journal') ? 'serif' : base
-  const title = is('editorial')
+  const base = is('folio', 'counsel', 'thesis', 'signature')
     ? 'serif'
-    : is('journal', 'director')
+    : is('signal', 'canvas', 'poster', 'play', 'canvas-pro')
+      ? 'dm'
+      : 'inter'
+  const body = is('journal') ? 'serif' : base
+  const title = is('editorial', 'muse')
+    ? 'serif'
+    : is('journal', 'director', 'forma')
       ? 'lora'
       : is('atlas', 'stack', 'path', 'circuit')
         ? 'dm'
@@ -193,6 +228,145 @@ function guide({ id: design, accent = '#2c58c7' }, t, language, letter = false) 
     const color = is('classic', 'editorial', 'folio', 'compact') ? muted : accent
     svg.push(`<circle cx="${x + 1.5}" cy="${y - 3}" r="1.15" fill="${color}"/>`)
     return paragraph(x + 7, y, label, end - x - 7, columns || is('ledger') ? 8.2 : 8.6)
+  }
+
+  const italic = ' font-style="italic"'
+  function creativeHeader({ face, size, paper, art, inverted }) {
+    if (paper || inverted) bar(0, 0, 210, 69, inverted ? accent : paper)
+    if (art) {
+      const [x, y, w, h] = art
+      const figure = creativeArt(design)
+      const color = is('frame') ? 'white' : accent
+      if (!figure) throw Error('Missing artwork for ' + design)
+      svg.push(figure.replace('<svg ', `<svg x="${x}" y="${y}" width="${w}" height="${h}" color="${color}" `))
+    }
+    if (is('forma')) bar(left, 68, 182, 0.8)
+    const center = is('muse', 'signature')
+    const mid = center ? ' text-anchor="middle"' : ''
+    const x = center ? 105 : left
+    const main = inverted ? 'white' : is('mono') ? '#17181c' : is('muse') ? '#38272b' : accent
+    const value = is('muse') ? t.name.toUpperCase() : t.name
+    const available = center ? 176 : is('reel', 'mono') ? 138 : 115
+    const nameSize = Math.min(size, Math.floor(available / width(value, 1, face, 700)))
+    text(
+      x,
+      is('reel') ? 34 : is('signature') ? 25 : 29,
+      value,
+      nameSize,
+      is('muse', 'signature', 'forma', 'frame') ? 500 : 700,
+      main,
+      face,
+      mid + (is('signature') ? italic : ' letter-spacing="-.035em"'),
+    )
+    const caps = is('frame', 'signature')
+    text(
+      x,
+      is('reel') ? 48 : is('signature') ? 39 : 43,
+      caps ? t.role.toUpperCase() : t.role,
+      caps ? 8.7 : 10.7,
+      is('mono', 'neo', 'play') ? 700 : 500,
+      inverted ? 'white' : is('mono', 'muse') ? accent : ink,
+      is('muse') ? 'lora' : base,
+      mid + (is('muse') ? italic : caps ? ' letter-spacing=".07em"' : ''),
+    )
+    const contacts = [...t.contacts.slice(0, 3), t.portfolio]
+    const widths = contacts.map((word) => Math.ceil(width(word, 7.7, base, 500)))
+    const total = widths.reduce((a, b) => a + b, 0)
+    const gap = Math.min(15, Math.floor(((center || is('mono', 'reel') ? 175 : 117) - total) / 3))
+    let cursor = center ? 105 - (total + 3 * gap) / 2 : left
+    contacts.forEach((word, i) => {
+      text(
+        cursor,
+        is('reel', 'signature') ? 61 : 58,
+        word,
+        7.7,
+        i === 3 ? 700 : 400,
+        inverted ? 'white' : i === 3 ? accent : ink,
+      )
+      cursor += widths[i] + gap
+    })
+  }
+
+  function creativeResume() {
+    const divider = { mono: 130, frame: 134, forma: 132, 'canvas-pro': 137 }[design]
+    const end = columns ? divider - 7 : right
+    function label(y, caption, x = left, edge = end) {
+      const serif = is('signature', 'bloom')
+      const caps = is('muse', 'frame', 'neo', 'reel', 'forma')
+      const face = serif ? 'serif' : base
+      const value = caps ? caption.toUpperCase() : caption
+      const inset = is('play', 'forma') ? 11 : 0
+      const spacing = is('muse') ? 0.16 : is('neo') ? 0 : caps ? 0.07 : 0
+      const size = Math.min(
+        is('mono', 'canvas-pro', 'play') || serif ? 12 : is('frame', 'forma', 'muse') ? 9 : 10.5,
+        Math.floor((10 * (edge - x - inset)) / (width(value, 1, face, 700) + value.length * spacing)) / 10,
+      )
+      if (is('play'))
+        bar(x, y - 7, 7, 7, caption === t.skills ? '#e99429' : caption === t.experience ? '#3764c0' : accent)
+      if (is('forma')) bar(x, y - 4, 8, 1, '#c36137')
+      if (is('muse')) bar(x, y - 12, edge - x, 0.6, '#bc9898')
+      if (is('mono')) bar(x, y - 14, edge - x, 2, '#17181c')
+      if (is('frame')) bar(x, y - 12, edge - x, 0.8)
+      if (is('reel')) bar(x, y + 3, edge - x, 1)
+      if (is('neo') || serif) {
+        const after = x + Math.ceil(width(value, size, face, 700)) + (serif ? 13 : 7)
+        if (is('neo')) bar(after, y - 5, edge - after, 3)
+        else bar(after, y - 4, edge - after, 0.7, is('signature') ? '#bfc3d0' : '#b7cbae')
+      }
+      text(
+        is('muse') ? 105 : x + inset,
+        y,
+        value,
+        size,
+        serif ? 600 : 700,
+        is('play') ? '#222444' : accent,
+        face,
+        (is('muse') ? ' text-anchor="middle"' : '') +
+          (serif ? italic : spacing ? ` letter-spacing="${spacing}em"` : ''),
+      )
+    }
+    if (is('canvas-pro')) bar(divider, 69, 210 - divider, 228, accent, 0.07)
+    if (is('frame', 'forma')) bar(divider, 75, 0.7, 208, accent, 0.35)
+    label(90, is('reel') ? t.credits : t.selected)
+    const picture = is('canvas-pro')
+    if (picture)
+      svg.push(
+        `<g transform="translate(14 99)" fill="${accent}"><rect width="33" height="22" opacity=".13"/><path d="M2 20 11 9 16 15 23 6 31 20Z" opacity=".65"/><circle cx="8" cy="6" r="2.4"/></g>`,
+      )
+    entry(
+      106,
+      is('reel') ? t.production : t.project,
+      is('reel') ? t.position : t.client,
+      t.year,
+      end,
+      picture ? 52 : left,
+    )
+    const inset = is('reel') ? 56 : left
+    const y = bullet(inset, 132, is('reel') ? t.contribution : t.task, end)
+    bullet(inset, y + 1, is('reel') ? t.reel : t.part, end)
+    const workY = columns ? 201 : is('reel') ? 184 : 176
+    label(workY, t.experience)
+    entry(workY + 16, t.position, t.company, t.dates, end)
+    bullet(inset, workY + 42, t.impact, end)
+    if (columns) {
+      const side = divider + 7
+      label(90, t.skills, side, right)
+      paragraph(side, 106, t.abilities, right - side, 8.2)
+      label(184, t.education, side, right)
+      text(side, 200, t.shortDegree, 9, 700, ink)
+      text(side, 212, t.school, 8.5, 600, muted)
+      text(side, 224, t.year, 8, 400, muted)
+    } else {
+      label(258, t.skills)
+      paragraph(left, 274, t.abilities)
+    }
+  }
+
+  if (creative[design]) {
+    creativeHeader(creative[design])
+    if (letter) letterBody()
+    else creativeResume()
+    return [...svg, '</svg>', ''].join('\n')
   }
 
   // The nameplate and contact row follow the template even at thumbnail size.
@@ -266,7 +440,6 @@ function guide({ id: design, accent = '#2c58c7' }, t, language, letter = false) 
     name,
     anchor + ' letter-spacing="-.035em"',
   )
-  const italic = ' font-style="italic"'
   text(
     compact ? 119 : start,
     compact ? 27 : 45 + offset,
@@ -413,24 +586,24 @@ function guide({ id: design, accent = '#2c58c7' }, t, language, letter = false) 
     }
   }
 
-  function entry(y, label, organization, dates, end = right) {
-    const x = is('ledger') ? 56 : left
-    const dateFirst = is('ledger')
-    const emphasis = is('graduate') && [t.degree, t.project].includes(label)
+  function entry(y, label, organization, dates, end = right, start = left) {
+    const dateFirst = is('ledger', 'reel')
+    const x = dateFirst ? 56 : start
+    const emphasis = is('play') || (is('graduate') && [t.degree, t.project].includes(label))
     text(x, y, label, columns || compact ? 9 : 10, 700, emphasis ? accent : ink, title)
     text(
       dateFirst ? left : end,
-      y,
+      start > left ? y + 12 : y,
       dates,
       8,
-      is('ledger', 'signal') ? 700 : 500,
-      is('ledger', 'folio', 'journal', 'duo') ? accent : muted,
+      is('ledger', 'signal', 'reel', 'mono', 'play', 'neo') ? 700 : 500,
+      is('ledger', 'folio', 'journal', 'duo', 'reel', 'muse', 'signature', 'forma') ? accent : muted,
       base,
       dateFirst ? '' : ' text-anchor="end"',
     )
     const companyX = compact ? x + Math.ceil(width(label, 9, title, 700)) + 8 : x
     const companyY = compact ? y : y + 12
-    const color = is('studio', 'signal', 'atlas', 'compact') ? accent : '#27364c'
+    const color = is('studio', 'signal', 'atlas', 'compact', 'forma', 'canvas-pro') ? accent : '#27364c'
     text(companyX, companyY, organization, 8.5, 600, color, base, is('folio') ? italic : '')
     if (!compact && !columns) {
       const after = companyX + Math.ceil(width(organization, 8.5, base, 600)) + (is('folio') ? 10 : 4)
@@ -439,7 +612,7 @@ function guide({ id: design, accent = '#2c58c7' }, t, language, letter = false) 
   }
 
   // Letters share the resume's header but always use the whole page width.
-  if (letter) {
+  function letterBody() {
     const top = compact ? 69 : 85
     text(left, top, t.date, 9, 400, muted, body)
     text(left, top + 17, t.recipient, 9, 400, '#344155', body)
@@ -450,7 +623,9 @@ function guide({ id: design, accent = '#2c58c7' }, t, language, letter = false) 
     y = paragraph(left, y + 6, t.thanks, 182, 9, 13)
     text(left, y + 9, t.closing, 9, 400, '#344155', body)
     text(left, y + 23, t.name, 9, 600, ink, body)
-  } else if (is('graduate')) {
+  }
+  if (letter) letterBody()
+  else if (is('graduate')) {
     heading(81, t.education)
     entry(97, t.degree, t.school, t.year)
     heading(131, t.projects)
@@ -539,6 +714,7 @@ for (const [language, copy] of Object.entries({ en, id })) {
   const dir = new URL(language === 'en' ? '../public/layouts/' : '../public/layouts/id/', import.meta.url)
   await mkdir(dir, { recursive: true })
   for (const template of templates) {
+    if (process.argv.includes('--creative') && !creative[template.id]) continue
     if (process.argv.includes('--collection') && !collection.has(template.id)) continue
     await writeFile(new URL(template.id + '.svg', dir), guide(template, copy, language))
     const letter = template.id === 'classic' ? 'letter.svg' : `letter-${template.id}.svg`

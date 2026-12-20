@@ -1,10 +1,51 @@
 #templates {
   padding-top: clamp(20px, 2vw, 38px);
 }
+.gallery-intro {
+  scroll-margin-top: var(--s5);
+}
+.gallery-intro h2 .creative-intro,
+.gallery-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+.gallery-intro h2 svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+#templates:has([data-filter='creative'][aria-pressed='true']) .general-intro,
+#templates:not(:has([data-filter='creative'][aria-pressed='true'])) .creative-intro {
+  display: none;
+}
 .gallery-intro p {
   margin-top: var(--s3);
   font-size: clamp(16px, 1.35vw, 18px);
   text-wrap: pretty;
+}
+.gallery-intro a {
+  display: inline-block;
+  color: var(--ui-teal);
+  font-weight: 620;
+  text-decoration: underline;
+  text-decoration-color: #9bd9d0;
+  text-underline-offset: 4px;
+}
+.gallery-intro a:hover {
+  text-decoration-color: currentColor;
+}
+.gallery-actions {
+  flex: none;
+  gap: var(--s2);
+}
+.grid-toggle {
+  min-height: 48px;
+  font-size: 15px;
+}
+.grid-toggle[aria-expanded='false'] :is(span, path):last-child,
+.grid-toggle[aria-expanded='true'] :is(span, path):first-of-type {
+  display: none;
 }
 .gallery-intro .compare-trigger {
   flex: none;
@@ -25,6 +66,7 @@
   gap: var(--s4);
 }
 .filters svg,
+.grid-toggle svg,
 .compare-trigger svg {
   flex: none;
   width: 20px;
@@ -189,6 +231,33 @@
 #gallery a:hover {
   color: var(--ui-blue);
 }
+
+/* In the contact sheet view, keep the whole page visible and upright. */
+#gallery.expanded {
+  display: grid;
+  grid-template-columns: repeat(var(--across), minmax(0, 1fr));
+  overflow: visible;
+  scroll-snap-type: none;
+}
+#gallery.expanded .gallery-sheet {
+  aspect-ratio: auto;
+  padding-block: var(--s1) var(--s4);
+}
+#gallery.expanded li img {
+  transform: none;
+}
+#gallery.expanded button:is(:hover, :focus-visible) img {
+  transform: translateY(-4px);
+}
+.skip-grid {
+  position: fixed;
+}
+#templates:not(:has(#gallery.expanded)) :is(.skip-grid, .grid-return) {
+  display: none;
+}
+.grid-return svg {
+  rotate: -90deg;
+}
 .gallery-paths {
   display: flex;
   justify-content: center;
@@ -300,30 +369,29 @@
     flex: 1 1 auto;
   }
 }
+@media (max-width: 820px) {
+  .gallery-intro {
+    display: block;
+  }
+  .gallery-actions {
+    margin-top: var(--s3);
+  }
+}
 @media (max-width: 785px) {
   #gallery {
     --across: 2;
-  }
-  .gallery-intro {
-    align-items: flex-start;
-  }
-  .gallery-intro p {
-    max-width: 34ch;
   }
   .gallery-paths {
     margin-top: var(--s4);
   }
 }
 @media (max-width: 640px) {
-  .gallery-intro {
-    display: block;
-  }
-  .gallery-intro p {
-    max-width: none;
-  }
+  .grid-toggle,
   .gallery-intro .compare-trigger {
-    margin-top: var(--s3);
     min-height: 44px;
+    font-size: 14px;
+    gap: var(--s1);
+    padding-inline: 10px;
   }
   .gallery-layout {
     min-height: 44px;
@@ -382,12 +450,66 @@
     scroll-padding-inline-end: 4.5vw;
     padding-right: 4.5vw;
   }
+  #gallery.expanded {
+    --across: 2;
+    --gap: var(--s3);
+    padding-inline: 0;
+    margin-inline: 0;
+  }
+  #gallery.expanded li {
+    padding: var(--s3) var(--s2) 0;
+    border-radius: var(--ui-radius);
+  }
+  #gallery.expanded h3 {
+    font-size: 16px;
+    text-align: center;
+  }
+  #gallery.expanded p {
+    text-align: center;
+    margin: var(--s1) 0 var(--s2);
+    font-size: 12px;
+  }
+  #gallery.expanded :is(button, a) {
+    margin-inline: calc(-1 * var(--s2));
+  }
+  #gallery.expanded .gallery-sheet {
+    padding: var(--s1) var(--s2) var(--s3);
+  }
+  #gallery.expanded button::after {
+    bottom: 46px;
+    border-radius: var(--ui-radius) var(--ui-radius) 0 0;
+  }
+  #gallery.expanded button svg {
+    top: auto;
+    bottom: 52px;
+    right: var(--s1);
+    width: 28px;
+    height: 28px;
+    padding: 6px;
+  }
+  #gallery.expanded a {
+    min-height: 44px;
+    font-size: 13px;
+    padding-inline: var(--s1);
+    border-radius: 0 0 var(--ui-radius) var(--ui-radius);
+  }
+  #gallery.expanded a svg {
+    display: none;
+  }
   .gallery-paths {
     flex-direction: column;
     align-items: center;
   }
 }
 @media (max-width: 395px) {
+  .gallery-intro h2 .creative-intro {
+    font-size: clamp(25px, 8.1vw, 28px);
+    gap: var(--s2);
+  }
+  .grid-toggle,
+  .gallery-intro .compare-trigger {
+    padding-inline: var(--s2);
+  }
   .range {
     margin: 0;
     font-size: 13px;

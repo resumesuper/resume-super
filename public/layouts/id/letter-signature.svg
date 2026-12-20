@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="id" fill="#344155" font-family="'Source Serif 4', Georgia, serif">
+<rect width="210" height="297" fill="white"/>
+<svg x="68" y="41" width="74" height="11" color="#32406f" class="creative-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 42" fill="currentColor">
+    <path d="M0 28C33 17 87 10 142 16L142 17C82 14 41 22 0 28ZM153 21C218 17 245 11 300 16 245 15 200 24 153 22Z"/>
+    <path d="M64 35C115 27 154 2 131 2 108 2 79 37 108 37S178 5 173 5C166 5 140 38 154 38 166 38 185 10 182 10S182 38 225 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M98 29C97 19 113 7 123 5 114 10 104 18 98 29Zm72-21c-4 7-17 24-17 29-9-1 8-24 17-29Z"/></svg>
+<text x="105" y="25" font-size="23" font-weight="500" fill="#32406f" font-family="Lora, Georgia, serif" text-anchor="middle" font-style="italic">Nama Anda</text>
+<text x="105" y="39" font-size="8.7" font-weight="500" fill="#16243b" text-anchor="middle" letter-spacing=".07em">POSISI YANG DILAMAR</text>
+<text x="29.5" y="61" font-size="7.7" fill="#16243b">Email</text>
+<text x="66.5" y="61" font-size="7.7" fill="#16243b">Telepon</text>
+<text x="111.5" y="61" font-size="7.7" fill="#16243b">Kota</text>
+<text x="143.5" y="61" font-size="7.7" font-weight="700" fill="#32406f">Portofolio</text>
+<text x="14" y="85" font-size="9" fill="#40516a">Tanggal</text>
+<text x="14" y="102" font-size="9">Nama penerima dan perusahaan</text>
+<text x="14" y="122" font-size="10.5" font-weight="700" fill="#32406f">Lamaran untuk posisi [jabatan]</text>
+<text x="14" y="142" font-size="9">Dengan hormat,</text>
+<text x="14" y="161" font-size="9">Jelaskan mengapa Anda tertarik pada</text>
+<text x="14" y="174" font-size="9">posisi dan perusahaan ini.</text>
+<text x="14" y="193" font-size="9">Pilih satu keahlian yang dibutuhkan.</text>
+<text x="14" y="206" font-size="9">Berikan contoh penggunaannya dan</text>
+<text x="14" y="219" font-size="9">ceritakan hasil yang Anda capai.</text>
+<text x="14" y="238" font-size="9">Akhiri dengan ucapan terima kasih.</text>
+<text x="14" y="260" font-size="9">Hormat saya,</text>
+<text x="14" y="274" font-size="9" font-weight="600" fill="#16243b">Nama Anda</text>
+</svg>

@@ -1,7 +1,7 @@
 import './paper-preview.css'
 import { isColumns, templateId } from './catalog'
 import { designOptions, emptyLetter, isText, type Letter, type Mark, type Resume } from './model'
-import { defaultColumn } from './templates'
+import { defaultColumn, mountArt } from './templates'
 import { icon } from './ui'
 
 function part(name: string, parent?: HTMLElement) {
@@ -74,7 +74,7 @@ function profile(data: Resume) {
   return header
 }
 
-function sections(data: Resume, columns: boolean) {
+function sections(data: Resume, columns: boolean, portfolio: boolean) {
   const main = part('main')
   const side = part('side')
   const left = excerpt()
@@ -107,7 +107,16 @@ function sections(data: Resume, columns: boolean) {
         write(company, 'location', entry.location, entry.format?.location)
         if (job.childElementCount) head.append(job)
         if (company.childElementCount) head.append(company)
-        if (head.childElementCount) record.append(head)
+        if (head.childElementCount) {
+          if (portfolio && entry.image?.startsWith('data:image/')) {
+            const img = new Image(84, 56)
+            img.src = entry.image
+            img.className = 'project-image'
+            img.alt = ''
+            head.prepend(img)
+          }
+          record.append(head)
+        }
       }
       for (const [i, line] of entry.lines.entries()) {
         if (full()) break
@@ -147,7 +156,7 @@ function cover(data: Resume) {
 export function renderPaper(host: HTMLElement, data: Resume, template: string, letter = false): boolean {
   const layout = templateId(template)
   const header = profile(data)
-  const body = letter ? cover(data) : sections(data, isColumns(layout))
+  const body = letter ? cover(data) : sections(data, isColumns(layout), layout === 'canvas-pro')
   if (!header.childElementCount && !body.childElementCount) return false
 
   const { design } = data
@@ -172,7 +181,10 @@ export function renderPaper(host: HTMLElement, data: Resume, template: string, l
   if (design.font) page.style.setProperty('--face', '"' + designOptions.font[design.font] + '"')
   if (design.leading) page.style.setProperty('--leading', String(design.leading))
   if (design.tracking !== undefined) page.style.setProperty('--tracking', design.tracking + 'em')
-  if (header.childElementCount) page.append(header)
+  if (header.childElementCount) {
+    mountArt(header, layout)
+    page.append(header)
+  }
   if (body.childElementCount) page.append(body)
   viewport.append(page)
   svg.append(viewport)

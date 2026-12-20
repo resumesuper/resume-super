@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="en" fill="#344155" font-family="Inter, Arial, sans-serif">
+<rect width="210" height="297" fill="white"/>
+<rect x="0" y="0" width="210" height="69" fill="#18242e"/>
+<svg x="142" y="8" width="55" height="49" color="white" class="creative-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 164" fill="currentColor">
+    <g transform="translate(92 82)">
+      <g fill="none" stroke="currentColor">
+        <circle r="75" stroke-dasharray="1 4.89" stroke-width="5"/>
+        <circle r="67"/><circle r="61" opacity=".45"/>
+        <path stroke-width="3" d="M-88-54v-24h24M88 54v24H64"/>
+      </g>
+      <path transform="rotate(0)" d="M9 -56.3A57 57 0 0 1 52.2 -22.9H-10.3Z"/><path transform="rotate(60)" d="M9 -56.3A57 57 0 0 1 52.2 -22.9H-10.3Z"/><path transform="rotate(120)" d="M9 -56.3A57 57 0 0 1 52.2 -22.9H-10.3Z"/><path transform="rotate(180)" d="M9 -56.3A57 57 0 0 1 52.2 -22.9H-10.3Z"/><path transform="rotate(240)" d="M9 -56.3A57 57 0 0 1 52.2 -22.9H-10.3Z"/><path transform="rotate(300)" d="M9 -56.3A57 57 0 0 1 52.2 -22.9H-10.3Z"/>
+      <circle fill="#fb7149" r="8"/>
+    </g>
+    <circle fill="#fb7149" cx="177" cy="9" r="6"/></svg>
+<text x="14" y="29" font-size="21" font-weight="500" fill="white" letter-spacing="-.035em">Your Name</text>
+<text x="14" y="43" font-size="8.7" font-weight="500" fill="white" letter-spacing=".07em">JOB TITLE</text>
+<text x="14" y="58" font-size="7.7" fill="white">Email</text>
+<text x="43" y="58" font-size="7.7" fill="white">Phone</text>
+<text x="76" y="58" font-size="7.7" fill="white">City</text>
+<text x="100" y="58" font-size="7.7" font-weight="700" fill="white">Portfolio</text>
+<rect x="134" y="75" width="0.7" height="208" fill="#18242e" opacity="0.35"/>
+<rect x="14" y="78" width="113" height="0.8" fill="#18242e"/>
+<text x="14" y="90" font-size="9" font-weight="700" fill="#18242e" letter-spacing="0.07em">SELECTED WORK</text>
+<text x="14" y="106" font-size="9" font-weight="700" fill="#16243b">Project name</text>
+<text x="127" y="106" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Year</text>
+<text x="14" y="118" font-size="8.5" font-weight="600" fill="#27364c">Client</text>
+<circle cx="15.5" cy="129" r="1.15" fill="#18242e"/>
+<text x="21" y="132" font-size="8.2">Explain what you made</text>
+<text x="21" y="143.5" font-size="8.2">and why.</text>
+<circle cx="15.5" cy="153" r="1.15" fill="#18242e"/>
+<text x="21" y="156" font-size="8.2">Describe your part in the</text>
+<text x="21" y="167.5" font-size="8.2">project.</text>
+<rect x="14" y="189" width="113" height="0.8" fill="#18242e"/>
+<text x="14" y="201" font-size="9" font-weight="700" fill="#18242e" letter-spacing="0.07em">EXPERIENCE</text>
+<text x="14" y="217" font-size="9" font-weight="700" fill="#16243b">Position</text>
+<text x="127" y="217" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Dates</text>
+<text x="14" y="229" font-size="8.5" font-weight="600" fill="#27364c">Company</text>
+<circle cx="15.5" cy="240" r="1.15" fill="#18242e"/>
+<text x="21" y="243" font-size="8.2">Explain what changed as a</text>
+<text x="21" y="254.5" font-size="8.2">result.</text>
+<rect x="141" y="78" width="55" height="0.8" fill="#18242e"/>
+<text x="141" y="90" font-size="9" font-weight="700" fill="#18242e" letter-spacing="0.07em">SKILLS</text>
+<text x="141" y="106" font-size="8.2">List the tools</text>
+<text x="141" y="117.5" font-size="8.2">and skills you</text>
+<text x="141" y="129" font-size="8.2">use in this</text>
+<text x="141" y="140.5" font-size="8.2">role.</text>
+<rect x="141" y="172" width="55" height="0.8" fill="#18242e"/>
+<text x="141" y="184" font-size="8.4" font-weight="700" fill="#18242e" letter-spacing="0.07em">EDUCATION</text>
+<text x="141" y="200" font-size="9" font-weight="700" fill="#16243b">Degree</text>
+<text x="141" y="212" font-size="8.5" font-weight="600" fill="#40516a">School</text>
+<text x="141" y="224" font-size="8" fill="#40516a">Year</text>
+</svg>

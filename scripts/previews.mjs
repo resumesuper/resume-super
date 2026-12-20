@@ -21,13 +21,13 @@ try {
   // person's words, contact details and photo settings for every page.
   const comparing = process.argv.includes('--compare')
   const { Tools, Languages } = collection.canvas.details
-  const comparison = { ...collection.canvas, details: { Tools, Languages } }
-  const requested = comparing
-    ? designs
-    : process.argv.includes('--collection')
-      ? Object.keys(collection)
-      : process.argv.slice(2)
-  for (const id of [...designs, 'letter']) {
+  const comparison = { ...collection.canvas, projects: [], details: { Tools, Languages } }
+  const requested = process.argv.includes('--collection')
+    ? Object.keys(collection)
+    : process.argv.slice(2).filter((flag) => flag !== '--compare')
+  for (const id of requested)
+    if (!designs.includes(id) && id !== 'letter') throw new Error('Unknown preview: ' + id)
+  for (const id of comparing ? designs : [...designs, 'letter']) {
     if (requested.length && !requested.includes(id)) continue
     const example = comparing ? 'canvas' : id
     const subject = [id, example, comparing ? comparison : collection[example]]
@@ -58,6 +58,46 @@ try {
       function text(kind, line) {
         return section(kind, entry(kind, '', '', '', '', [line]))
       }
+      // The two small portfolio covers for Canvas Pro are original illustrations.
+      // This script only ever paints them into a fictional gallery example.
+      async function projectCover(index) {
+        const art =
+          index === 0
+            ? `<rect width="384" height="256" fill="#132b59"/>
+            <circle cx="293" cy="82" r="44" fill="#ffc66e"/>
+            <path d="M0 125Q74 165 179 115T384 132V256H0" fill="#367de1"/>
+            <path d="M0 174Q42 208 174 156T384 144V256H0" fill="#60ccdc"/>
+            <path d="M0 214Q60 241 183 191T384 176V256H0" fill="#1c58c1"/>
+            <g fill="none" stroke="#fff" stroke-width="3">
+              <path d="M0 210C88 184 143 218 231 149S339 128 384 139"/>
+              <path d="M233 150V256" stroke-dasharray="5 7"/>
+              <circle cx="233" cy="148" r="9" fill="#132b59"/>
+            </g>
+            <text x="23" y="59" font-family="sans-serif" font-weight="700" font-size="37" fill="#fff">Tides</text>`
+            : `<rect width="384" height="256" fill="#fff1d0"/>
+            <circle cx="315" cy="74" r="96" fill="#f3bb49"/>
+            <path d="M0 218Q128 108 384 184V256H0" fill="#96cf96"/>
+            <g fill="#14604e">
+              <path d="M204 256Q205 161 299 40Q215 189 217 256"/>
+              <path d="M244 176Q242 108 363 109Q346 160 244 176"/>
+              <path d="M223 218Q277 141 379 191Q296 250 223 218"/>
+              <path d="M259 128Q227 19 323 9Q320 78 259 128"/>
+              <path d="M229 161Q168 97 206 30Q259 85 229 161"/>
+              <path d="M212 225Q139 219 105 143Q200 132 212 225"/>
+            </g>
+            <text x="22" y="59" font-family="serif" font-weight="700" font-size="46" fill="#153f30">Field
+              <tspan x="22" dy="43">Guide</tspan>
+            </text>`
+        const canvas = document.createElement('canvas')
+        canvas.width = 384
+        canvas.height = 256
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="384" height="256">' + art + '</svg>'
+        const image = new Image()
+        image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
+        await image.decode()
+        canvas.getContext('2d').drawImage(image, 0, 0)
+        return canvas.toDataURL('image/jpeg', 0.95)
+      }
       if (sample) {
         profile(...sample.profile)
         const [degree, school, year] = sample.education
@@ -69,8 +109,19 @@ try {
           id === 'path'
             ? [education, section('project', work[0]), section('volunteer', work[1])]
             : [section('work', ...work), education]
+        const projects = []
+        for (const [title, client, year, ...lines] of sample.projects ?? []) {
+          const project = entry('project', title, client, '', year, lines)
+          const href = 'https://' + data.profile.website + '/' + title.toLowerCase().replaceAll(' ', '-')
+          project.format = { title: [{ start: 0, end: title.length, href }] }
+          if (id === 'canvas-pro') project.image = await projectCover(projects.length)
+          projects.push(project)
+        }
         data.sections = [
-          text('summary', sample.summary),
+          ...(projects.length
+            ? [{ ...section('project', ...projects), label: sample.projectLabel ?? 'Selected work' }]
+            : []),
+          ...(sample.summary ? [text('summary', sample.summary)] : []),
           ...history,
           text('skills', sample.skills),
           ...Object.entries(sample.details).map(([label, line]) => ({ ...text('custom', line), label })),
@@ -174,11 +225,14 @@ try {
         ]
       }
       if (id === 'editorial') {
-        profile('Leila Morgan', 'Copy Editor', 'Boston, MA')
+        profile('Leila Morgan', 'Copy Editor', 'Boston, MA', 'leila.example.com')
         data.sections = [
-          text(
-            'summary',
-            'I edit reported features, interviews and book reviews for print and online readers. My specialty is making complex science stories clear without losing the voice of the writer.',
+          section(
+            'project',
+            entry('project', 'Field Notes', 'Independent newsletter', '', '2022 – Present', [
+              'Publish a monthly interview with a local naturalist for 800 subscribers.',
+              'Edit science stories for print and online readers with no technical background.',
+            ]),
           ),
           section(
             'work',
@@ -196,18 +250,23 @@ try {
             'school',
             entry('school', 'BA in English Literature', 'East Bay College', 'Boston, MA', '2014 – 2018'),
           ),
-          section(
-            'project',
-            entry('project', 'Field Notes', 'Independent newsletter', '', '2022 – Present', [
-              'Publish a monthly interview with a local naturalist for 800 subscribers.',
-            ]),
-          ),
           text('skills', 'Copy editing, fact checking, proofreading, Chicago style, InDesign, WordPress'),
         ]
       }
       if (id === 'duo') {
         profile('Tomás Reyes', 'Product Designer', 'San Francisco, CA', 'reyes.example.com')
         data.sections[4] = text('language', 'Spanish, English')
+      }
+      if (id === 'studio' || id === 'duo') {
+        const project =
+          id === 'studio'
+            ? entry('project', 'Project views', 'Linear', '', '2025', [
+                'Designed a weekly planning view with keyboard shortcuts and saved filters for product teams.',
+              ])
+            : entry('project', 'Shared workspaces', 'Linear', '', '2024', [
+                'Tested a new team setup flow with ten engineers, then cut the number of steps from seven to four.',
+              ])
+        data.sections[0] = { ...section('project', project), label: 'Selected work' }
       }
       if (id === 'rail') {
         data.profile.role = 'Communication Design Graduate'
@@ -283,9 +342,11 @@ try {
       if (id === 'signal') {
         profile('Nico Vega', 'Art Director', 'Austin, TX', 'vega.example.com')
         data.sections = [
-          text(
-            'summary',
-            'I build visual identities for music festivals and independent labels. My work ranges from album covers and tour posters to stage projections.',
+          section(
+            'project',
+            entry('project', 'After Hours', 'City Sound Week', '', '2025', [
+              'Paired six musicians with screen printers for a series of limited edition posters.',
+            ]),
           ),
           section(
             'work',
@@ -297,12 +358,6 @@ try {
             entry('work', 'Graphic Designer', 'Wild Peach Records', 'Austin, TX', '2019 – 2022', [
               'Designed vinyl sleeves and digital artwork for 32 releases.',
               'Built a poster kit that touring bands could adapt for each venue.',
-            ]),
-          ),
-          section(
-            'project',
-            entry('project', 'After Hours', 'City Sound Week', '', '2025', [
-              'Paired six musicians with screen printers for a series of limited edition posters.',
             ]),
           ),
           section(

@@ -1,0 +1,916 @@
+/* All geometry is shared by editable pages and read-only paper previews.
+   Measured header fills, section rules and artwork have their own PDF layer. */
+.creative-art {
+  position: absolute;
+  height: auto;
+  color: var(--accent);
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+}
+.personal[data-stack] .creative-art {
+  display: none;
+}
+:is(.personal, .paper-profile):has(> .creative-art) {
+  isolation: isolate;
+}
+
+/* Reserve space for the artwork even with a short name. Long links wrap
+   inside the text lane instead of disappearing behind the illustration. */
+:is(#resume, .paper-preview):is(
+  [data-template='bloom'],
+  [data-layout='bloom'],
+  [data-template='frame'],
+  [data-layout='frame'],
+  [data-template='neo'],
+  [data-layout='neo'],
+  [data-template='forma'],
+  [data-layout='forma'],
+  [data-template='canvas-pro'],
+  [data-layout='canvas-pro'],
+  [data-template='play'],
+  [data-layout='play']
+) {
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    min-height: var(--intro-height);
+    padding-right: var(--art-reserve);
+    padding-bottom: 24px;
+  }
+  .identity,
+  .paper-identity {
+    justify-content: start;
+    gap: 16px;
+  }
+  .portrait,
+  .portrait img,
+  .paper-photo {
+    width: 74px;
+    height: 74px;
+  }
+  .contacts,
+  .paper-contacts {
+    margin-top: 14px;
+    justify-content: start;
+    gap: 4px 20px;
+    > * {
+      max-width: 100%;
+    }
+  }
+  .role,
+  .paper-role {
+    font-size: 1.24em;
+    margin-top: 5px;
+  }
+  .contact svg,
+  .paper-contacts svg {
+    display: none;
+  }
+  .fullName,
+  .paper-name {
+    line-height: 1.05;
+  }
+}
+
+/* Full-width mastheads start at the paper edge, outside the text margin.
+   An exceptionally long header is split without the artwork or fill. */
+:is(#resume, .paper-preview):is(
+  [data-template='muse'],
+  [data-layout='muse'],
+  [data-template='bloom'],
+  [data-layout='bloom'],
+  [data-template='frame'],
+  [data-layout='frame'],
+  [data-template='neo'],
+  [data-layout='neo'],
+  [data-template='canvas-pro'],
+  [data-layout='canvas-pro'],
+  [data-template='play'],
+  [data-layout='play']
+) {
+  .personal,
+  .paper-profile {
+    isolation: isolate;
+  }
+  .personal:where(:not([data-stack])) .masthead,
+  .paper-profile::before {
+    display: block;
+    position: absolute;
+    inset: calc(-1 * var(--margin)) calc(-1 * var(--margin)) 0;
+    z-index: -2;
+    background: var(--intro-fill, var(--accent));
+  }
+}
+
+/* Inverted mastheads match the chosen ink. Keep typing, hints and field
+   focus legible even if a saved accent is very pale. */
+:is(#resume, .paper-preview):is(
+  [data-template='frame'],
+  [data-layout='frame'],
+  [data-template='canvas-pro'],
+  [data-layout='canvas-pro']
+) {
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    --reverse: white;
+    @supports (color: contrast-color(red)) {
+      --reverse: contrast-color(var(--accent));
+    }
+    .field,
+    .field:empty::before,
+    .field a[href],
+    .paper-name,
+    .paper-role,
+    .paper-link,
+    .paper-contacts {
+      color: var(--reverse);
+    }
+    @media screen {
+      .field[contenteditable='plaintext-only']:is(:hover, :focus) {
+        --reverse: white;
+        background: #16253d;
+        box-shadow: 0 0 0 3px #16253d;
+      }
+      .field[contenteditable='plaintext-only']:focus {
+        outline: 2px solid white;
+        outline-offset: 3px;
+      }
+    }
+  }
+}
+
+/* Muse. A restrained fashion masthead with a centered byline. */
+:is(#resume, .paper-preview):is([data-template='muse'], [data-layout='muse']) {
+  --intro-fill: #fbede8;
+  --spacing: 0.88;
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    padding-bottom: 24px;
+  }
+  .identity,
+  .paper-identity,
+  .contacts,
+  .paper-contacts {
+    justify-content: center;
+    text-align: center;
+  }
+  .contacts,
+  .paper-contacts {
+    gap: 6px 24px;
+    margin-top: 15px;
+  }
+  .contact svg,
+  .paper-contacts svg {
+    display: none;
+  }
+  .fullName,
+  .paper-name,
+  .title,
+  .paper-title {
+    font-family: var(--face, 'Source Serif 4'), Georgia, serif;
+    font-weight: 500;
+    color: #38272b;
+  }
+  .fullName,
+  .paper-name {
+    font-size: 4.15em;
+    text-transform: uppercase;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+  .role,
+  .paper-role {
+    font-family: var(--face, Lora), Georgia, serif;
+    font-size: 1.42em;
+    font-style: italic;
+    letter-spacing: 0;
+  }
+  .heading,
+  .paper-heading {
+    --lead: calc(var(--gap) * 0.88);
+    flex-direction: column;
+    gap: 7px;
+  }
+  .rule,
+  .paper-heading::after {
+    display: block;
+    order: -1;
+    flex: none;
+    width: 100%;
+    background: #bc9898;
+  }
+  .section-name,
+  .paper-heading {
+    font-size: 0.92em;
+    letter-spacing: 0.22em;
+  }
+  .title,
+  .paper-title {
+    font-size: 1.3em;
+    line-height: 1.25;
+  }
+  .dates,
+  .paper-dates {
+    color: var(--accent);
+  }
+}
+
+/* Mono. Swiss grid, quarter circles and modular horizontal rules. */
+:is(#resume, .paper-preview):is([data-template='mono'], [data-layout='mono']) {
+  --split: 64fr 36fr;
+  --gutter: 40px;
+  --divider: 0px;
+  .columns {
+    grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
+  }
+  .column-accent {
+    display: none;
+  }
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    padding-right: 146px;
+    min-height: 128px;
+  }
+  .creative-art {
+    top: 0;
+    right: 0;
+    width: 126px;
+  }
+  .fullName,
+  .paper-name {
+    color: #17181c;
+    font-size: 4.35em;
+    line-height: 1.06;
+    letter-spacing: -0.065em;
+  }
+  .role,
+  .paper-role {
+    font-weight: 700;
+    font-size: 1.5em;
+    line-height: 1.18;
+    letter-spacing: -0.045em;
+  }
+  .contact svg,
+  .paper-contacts svg {
+    display: none;
+  }
+  .contacts,
+  .paper-contacts {
+    justify-content: start;
+    gap: 4px 18px;
+    > * {
+      max-width: 100%;
+    }
+  }
+  .heading,
+  .paper-heading {
+    flex-direction: column;
+    align-items: start;
+    gap: 5px;
+  }
+  .rule,
+  .paper-heading::after {
+    order: -1;
+    flex: none;
+    width: 100%;
+    height: 5px;
+    background: #17181c;
+  }
+  .section-name,
+  .paper-heading {
+    font-size: 1.5em;
+    letter-spacing: -0.045em;
+    text-transform: none;
+  }
+  .title,
+  .paper-title {
+    color: #17181c;
+  }
+  .dates,
+  .paper-dates {
+    font-weight: 700;
+  }
+}
+
+/* Bloom. A screen-printed garden beside the name and a soft italic byline. */
+:is(#resume, .paper-preview):is([data-template='bloom'], [data-layout='bloom']) {
+  --intro-fill: #f2f5e8;
+  --intro-height: calc(220px - var(--margin));
+  --art-reserve: calc(283px - var(--margin));
+  --spacing: 0.88;
+  .creative-art {
+    width: 273px;
+    bottom: 0;
+    right: calc(-1 * var(--margin));
+  }
+  .fullName,
+  .paper-name,
+  .section-name,
+  .paper-heading {
+    font-family: var(--face, 'Source Serif 4'), Georgia, serif;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: -0.033em;
+  }
+  .fullName,
+  .paper-name {
+    font-size: 3.58em;
+  }
+  .role,
+  .paper-role {
+    color: #273730;
+  }
+  .heading,
+  .paper-heading {
+    --lead: calc(var(--gap) * 0.88);
+  }
+  .section-name,
+  .paper-heading {
+    text-transform: none;
+    font-style: italic;
+    line-height: 1.22;
+    font-size: 1.5em;
+  }
+  .rule,
+  .paper-heading::after {
+    background: #b7cbae;
+  }
+  .title,
+  .paper-title {
+    color: #273730;
+  }
+  .bullet .dot {
+    background: var(--accent);
+  }
+  .subtitle,
+  .paper-subtitle {
+    color: var(--accent);
+  }
+}
+
+/* Frame. A contact sheet in reverse with a six-blade lens. */
+:is(#resume, .paper-preview):is([data-template='frame'], [data-layout='frame']) {
+  --intro-height: calc(205px - var(--margin));
+  --art-reserve: 190px;
+  --split: 66fr 34fr;
+  --gutter: 44px;
+  --divider: 1px;
+  --tint: 40%;
+  .columns {
+    grid-template-columns: minmax(0, 66fr) minmax(0, 34fr);
+    gap: var(--gutter);
+  }
+  .column-accent {
+    width: 1px;
+    opacity: 0.4;
+  }
+  .creative-art {
+    width: 176px;
+    top: calc(24px - var(--margin));
+    right: 0;
+    color: var(--reverse);
+  }
+  .fullName,
+  .paper-name {
+    font-size: 3.28em;
+    letter-spacing: -0.026em;
+    font-weight: 500;
+  }
+  .role,
+  .paper-role,
+  .dates,
+  .paper-dates {
+    font-size: 0.9em;
+    font-weight: 600;
+    letter-spacing: 0.095em;
+  }
+  .role,
+  .paper-role {
+    text-transform: uppercase;
+    margin-top: 10px;
+  }
+  .heading,
+  .paper-heading {
+    gap: 9px;
+    flex-direction: column;
+    align-items: start;
+  }
+  .rule,
+  .paper-heading::after {
+    order: -1;
+    width: 100%;
+    height: 2px;
+    flex: none;
+    background: var(--accent);
+  }
+  .section-name,
+  .paper-heading {
+    font-size: 0.91em;
+    letter-spacing: 0.16em;
+  }
+  .title,
+  .paper-title {
+    font-weight: 600;
+    font-size: 1.17em;
+  }
+}
+
+/* Neo. A loud, two-ink nameplate and heavy type slabs. */
+:is(#resume, .paper-preview):is([data-template='neo'], [data-layout='neo']) {
+  --intro-fill: #fcdf33;
+  --intro-height: calc(214px - var(--margin));
+  --art-reserve: 166px;
+  --spacing: 0.84;
+  .creative-art {
+    width: 150px;
+    right: 0;
+    top: calc(32px - var(--margin));
+    color: #151515;
+  }
+  .fullName,
+  .paper-name,
+  .section-name,
+  .paper-heading,
+  .title,
+  .paper-title {
+    font-family: var(--face, 'DM Sans'), Arial, sans-serif;
+  }
+  .personal:where(:not([data-stack])) .field,
+  .paper-name,
+  .paper-role,
+  .paper-contacts,
+  .title,
+  .paper-title,
+  .dates,
+  .paper-dates {
+    color: #171717;
+  }
+  .fullName,
+  .paper-name {
+    font-size: 4.1em;
+    letter-spacing: -0.065em;
+    line-height: 1.02;
+  }
+  .role,
+  .paper-role {
+    font-weight: 700;
+    font-size: 1.52em;
+    letter-spacing: -0.043em;
+  }
+  .heading,
+  .paper-heading {
+    gap: 11px;
+    --lead: calc(var(--gap) * 0.84);
+  }
+  .section-name,
+  .paper-heading {
+    font-size: 1.48em;
+    letter-spacing: -0.045em;
+    line-height: 1.16;
+  }
+  .rule,
+  .paper-heading::after {
+    background: var(--accent);
+    height: 8px;
+  }
+  .title,
+  .paper-title {
+    font-size: 1.22em;
+  }
+  .dates,
+  .paper-dates {
+    font-weight: 700;
+  }
+}
+
+/* Forma. The pavilion drawing echoes the two measured lanes below it. */
+:is(#resume, .paper-preview):is([data-template='forma'], [data-layout='forma']) {
+  --intro-height: calc(208px - var(--margin));
+  --art-reserve: 260px;
+  --split: 65fr 35fr;
+  --gutter: 46px;
+  --divider: 1px;
+  --tint: 30%;
+  .columns {
+    grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+    gap: var(--gutter);
+  }
+  .column-accent {
+    width: 1px;
+    opacity: 0.3;
+  }
+  .creative-art {
+    width: 239px;
+    top: calc(40px - var(--margin));
+    right: 0;
+  }
+  .personal:where(:not([data-stack])) .masthead,
+  .paper-profile::before {
+    display: block;
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+  }
+  .fullName,
+  .paper-name,
+  .title,
+  .paper-title {
+    font:
+      500 3.32em / 1.05 var(--face, Lora),
+      Georgia,
+      serif;
+    color: var(--accent);
+    letter-spacing: -0.044em;
+  }
+  .role,
+  .paper-role {
+    color: #313739;
+    font-size: 1.1em;
+    letter-spacing: 0.03em;
+  }
+  .title,
+  .paper-title {
+    color: #16263d;
+    font-size: 1.18em;
+    line-height: 1.32;
+    letter-spacing: -0.018em;
+  }
+  .heading,
+  .paper-heading {
+    gap: 11px;
+  }
+  .rule,
+  .paper-heading::after {
+    background: #c36137;
+    width: 30px;
+    height: 2px;
+    flex: none;
+    order: -1;
+  }
+  .section-name,
+  .paper-heading {
+    font-size: 0.91em;
+    letter-spacing: 0.135em;
+  }
+  .dates,
+  .paper-dates,
+  .subtitle,
+  .paper-subtitle {
+    font-weight: 500;
+    color: var(--accent);
+  }
+}
+
+/* Reel. An inset slate and a left-hand date track for production credits.
+   Keep entries without dates flush with the other full-width sections. */
+:is(#resume, .paper-preview):is([data-template='reel'], [data-layout='reel']) {
+  --spacing: 0.8;
+  --entry-gap: 7px;
+  --record-gap: 13px;
+  --bullet-gap: 5px;
+  --line: 1.41;
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    padding-top: 22px;
+  }
+  .creative-art {
+    width: 100%;
+    left: 0;
+    top: -16px;
+  }
+  .fullName,
+  .paper-name {
+    font-family: var(--face, 'DM Sans'), Arial, sans-serif;
+    color: var(--accent);
+    font-size: 3.19em;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+  .role,
+  .paper-role {
+    color: #303039;
+    font-size: 1.25em;
+    letter-spacing: 0.02em;
+    margin-top: 2px;
+  }
+  .contacts,
+  .paper-contacts {
+    margin-top: 12px;
+    gap: 6px 20px;
+    justify-content: start;
+  }
+  .website,
+  .paper-website {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .heading,
+  .paper-heading {
+    --lead: calc(var(--gap) * 0.8);
+    flex-direction: column;
+    align-items: start;
+    gap: 4px;
+  }
+  .rule,
+  .paper-heading::after {
+    width: 100%;
+    flex: none;
+    height: 3px;
+    background: var(--accent);
+  }
+  .section-name,
+  .paper-heading {
+    font-size: 1.04em;
+    letter-spacing: 0.12em;
+  }
+  .part:has(.dates),
+  .paper-section:has(.paper-dates) {
+    --year: 22%;
+  }
+  &.preview .part:not(:has(.dates:not([data-blank]))) {
+    --year: 0%;
+  }
+  .entry-head,
+  .plain {
+    --lead: 7px;
+  }
+  .record + .record .entry-head {
+    --lead: 13px;
+  }
+  .entry-head:where(:not([data-stack])),
+  .paper-entry {
+    .job,
+    .paper-job {
+      display: grid;
+      grid-template-columns: var(--year, 0%) minmax(0, 1fr);
+      gap: 0;
+    }
+    .title,
+    .paper-title {
+      grid-area: 1/2;
+    }
+    .dates,
+    .paper-dates {
+      grid-area: 1/1;
+      max-width: 100%;
+      text-align: left;
+      padding-right: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .company,
+    .paper-company {
+      margin-left: var(--year, 0%);
+      margin-top: 1px;
+    }
+  }
+  .entry-head + .bullet {
+    --lead: 5px;
+  }
+  .bullet {
+    padding-left: var(--year, 0%);
+  }
+  .paper-bullet {
+    margin-left: var(--year, 0%);
+  }
+  .paragraph {
+    line-height: 1.41;
+  }
+  .bullet .dot {
+    background: var(--accent);
+  }
+}
+
+/* Canvas Pro. Stacked prints and a wash for secondary information. */
+:is(#resume, .paper-preview):is([data-template='canvas-pro'], [data-layout='canvas-pro']) {
+  --intro-height: calc(219px - var(--margin));
+  --art-reserve: 230px;
+  --split: 68fr 32fr;
+  --gutter: 44px;
+  --divider: 100%;
+  --tint: 8%;
+  .columns {
+    grid-template-columns: minmax(0, 68fr) minmax(0, 32fr);
+    gap: var(--gutter);
+  }
+  .column-accent {
+    right: 0;
+    opacity: 0.08;
+  }
+  .paper-columns > .paper-side {
+    margin-right: calc(-1 * var(--margin));
+    padding-right: var(--margin);
+  }
+  .creative-art {
+    width: 223px;
+    top: calc(31px - var(--margin));
+    right: -6px;
+  }
+  .fullName,
+  .paper-name,
+  .section-name,
+  .paper-heading,
+  .title,
+  .paper-title {
+    font-family: var(--face, 'DM Sans'), Arial, sans-serif;
+  }
+  .fullName,
+  .paper-name {
+    font-size: 3.72em;
+    letter-spacing: -0.054em;
+  }
+  .website,
+  .paper-website {
+    font-weight: 700;
+  }
+  .section-name,
+  .paper-heading {
+    font-size: 1.35em;
+    text-transform: none;
+    letter-spacing: -0.03em;
+  }
+  .rule,
+  .paper-heading::after {
+    display: none;
+  }
+  [data-kind='project'] :is(.title, .paper-title) {
+    font-size: 1.25em;
+    line-height: 1.23;
+  }
+  .subtitle,
+  .paper-subtitle {
+    color: var(--accent);
+  }
+}
+
+/* Play. Paper shapes, punchy section markers and rounded type. */
+:is(#resume, .paper-preview):is([data-template='play'], [data-layout='play']) {
+  --intro-fill: #fff0dd;
+  --intro-height: calc(235px - var(--margin));
+  --art-reserve: calc(285px - var(--margin));
+  --spacing: 0.83;
+  .creative-art {
+    width: 257px;
+    top: calc(25px - var(--margin));
+    right: calc(12px - var(--margin));
+  }
+  .field,
+  .paper-page {
+    font-family: var(--face, 'DM Sans'), Arial, sans-serif;
+  }
+  .fullName,
+  .paper-name {
+    font-size: 3.9em;
+    letter-spacing: -0.058em;
+    color: var(--accent);
+  }
+  .role,
+  .paper-role {
+    font-size: 1.44em;
+    font-weight: 700;
+    color: #232440;
+  }
+  .heading,
+  .paper-heading {
+    --lead: calc(var(--gap) * 0.83);
+    gap: 10px;
+    justify-content: start;
+  }
+  .section-name,
+  .paper-heading {
+    text-transform: none;
+    font-size: 1.52em;
+    letter-spacing: -0.041em;
+    line-height: 1.2;
+    color: #222444;
+  }
+  .rule,
+  .paper-heading::after {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    order: -1;
+    background: var(--accent);
+  }
+  &:where(:not([data-heading='underline'])) :where(:nth-child(3n + 2 of .part, .paper-section)) {
+    .rule,
+    .paper-heading::after {
+      background: #3764c0;
+    }
+  }
+  &:where(:not([data-heading='underline'])) :where(:nth-child(3n of .part, .paper-section)) {
+    .rule,
+    .paper-heading::after {
+      background: #e99429;
+    }
+  }
+  .title,
+  .paper-title {
+    color: var(--accent);
+  }
+  .dates,
+  .paper-dates {
+    font-weight: 700;
+  }
+  .bullet .dot {
+    background: var(--accent);
+  }
+}
+
+/* Signature. An engraved flourish between the byline and contact strip. */
+:is(#resume, .paper-preview):is([data-template='signature'], [data-layout='signature']) {
+  --spacing: 0.79;
+  --line: 1.42;
+  --entry-gap: 7px;
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+  .identity,
+  .paper-identity,
+  .contacts,
+  .paper-contacts {
+    justify-content: center;
+    text-align: center;
+    gap: 6px 22px;
+  }
+  .identity,
+  .paper-identity {
+    grid-row: 1;
+  }
+  .creative-art {
+    position: relative;
+    grid-row: 2;
+    justify-self: center;
+    width: 280px;
+  }
+  .contacts,
+  .paper-contacts {
+    grid-row: 3;
+    margin-top: 0;
+  }
+  .contact svg,
+  .paper-contacts svg {
+    display: none;
+  }
+  .field,
+  .paper-page {
+    font-family: var(--face, 'Source Serif 4'), Georgia, serif;
+  }
+  .fullName,
+  .paper-name {
+    font-family: var(--face, Lora), Georgia, serif;
+    color: var(--accent);
+    font-size: 3.48em;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.19;
+  }
+  .role,
+  .paper-role {
+    margin-top: 7px;
+    color: #30353c;
+    font-size: 1.02em;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .heading,
+  .paper-heading {
+    --lead: calc(var(--gap) * 0.79);
+  }
+  .rule,
+  .paper-heading::after {
+    background: #bfc3d0;
+  }
+  .section-name,
+  .paper-heading {
+    font-style: italic;
+    font-size: 1.48em;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 600;
+  }
+  .entry-head,
+  .plain {
+    --lead: 7px;
+  }
+  .dates,
+  .paper-dates {
+    color: var(--accent);
+    font-size: 1em;
+    font-style: italic;
+  }
+  .title,
+  .paper-title {
+    font-size: 1.18em;
+  }
+  .paragraph {
+    line-height: 1.42;
+    letter-spacing: 0;
+  }
+  .bullet .dot {
+    background: var(--accent);
+  }
+}

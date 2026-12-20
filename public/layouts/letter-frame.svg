@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="en" fill="#344155" font-family="Inter, Arial, sans-serif">
+<rect width="210" height="297" fill="white"/>
+<rect x="0" y="0" width="210" height="69" fill="#18242e"/>
+<svg x="142" y="8" width="55" height="49" color="white" class="creative-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 164" fill="currentColor">
+    <g transform="translate(92 82)">
+      <g fill="none" stroke="currentColor">
+        <circle r="75" stroke-dasharray="1 4.89" stroke-width="5"/>
+        <circle r="67"/><circle r="61" opacity=".45"/>
+        <path stroke-width="3" d="M-88-54v-24h24M88 54v24H64"/>
+      </g>
+      <path transform="rotate(0)" d="M9 -56.3A57 57 0 0 1 52.2 -22.9H-10.3Z"/><path transform="rotate(60)" d="M9 -56.3A57 57 0 0 1 52.2 -22.9H-10.3Z"/><path transform="rotate(120)" d="M9 -56.3A57 57 0 0 1 52.2 -22.9H-10.3Z"/><path transform="rotate(180)" d="M9 -56.3A57 57 0 0 1 52.2 -22.9H-10.3Z"/><path transform="rotate(240)" d="M9 -56.3A57 57 0 0 1 52.2 -22.9H-10.3Z"/><path transform="rotate(300)" d="M9 -56.3A57 57 0 0 1 52.2 -22.9H-10.3Z"/>
+      <circle fill="#fb7149" r="8"/>
+    </g>
+    <circle fill="#fb7149" cx="177" cy="9" r="6"/></svg>
+<text x="14" y="29" font-size="21" font-weight="500" fill="white" letter-spacing="-.035em">Your Name</text>
+<text x="14" y="43" font-size="8.7" font-weight="500" fill="white" letter-spacing=".07em">JOB TITLE</text>
+<text x="14" y="58" font-size="7.7" fill="white">Email</text>
+<text x="43" y="58" font-size="7.7" fill="white">Phone</text>
+<text x="76" y="58" font-size="7.7" fill="white">City</text>
+<text x="100" y="58" font-size="7.7" font-weight="700" fill="white">Portfolio</text>
+<text x="14" y="85" font-size="9" fill="#40516a">Date</text>
+<text x="14" y="102" font-size="9">Recipient and company</text>
+<text x="14" y="122" font-size="10.5" font-weight="700" fill="#18242e">Application for [job title]</text>
+<text x="14" y="142" font-size="9">Dear Hiring Manager,</text>
+<text x="14" y="161" font-size="9">Explain why this role interests you and</text>
+<text x="14" y="174" font-size="9">what drew you to this company.</text>
+<text x="14" y="193" font-size="9">Choose one skill the job calls for. Give an</text>
+<text x="14" y="206" font-size="9">example of how you used it and what</text>
+<text x="14" y="219" font-size="9">changed as a result.</text>
+<text x="14" y="238" font-size="9">Thank the reader for their time.</text>
+<text x="14" y="260" font-size="9">Sincerely,</text>
+<text x="14" y="274" font-size="9" font-weight="600" fill="#16243b">Your Name</text>
+</svg>

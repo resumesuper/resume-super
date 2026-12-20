@@ -7,6 +7,16 @@ import './gallery.css'
 
 // Short cues sit next to the paper. The full design notes are in the preview.
 const cues: Record<string, [string, string]> = {
+  muse: ['Fashion design', 'Desain busana'],
+  mono: ['Brand identity', 'Identitas merek'],
+  bloom: ['Illustration', 'Ilustrasi'],
+  frame: ['Editorial photography', 'Fotografi editorial'],
+  neo: ['Type design', 'Desain huruf'],
+  forma: ['Architecture', 'Arsitektur'],
+  reel: ['Film credits', 'Kredit film'],
+  'canvas-pro': ['Project images', 'Gambar proyek'],
+  play: ['Motion design', 'Desain gerak'],
+  signature: ['Copywriting', 'Penulisan iklan'],
   studio: ['Portrait and portfolio', 'Foto dan portofolio'],
   director: ['Leadership roles', 'Posisi pimpinan'],
   poster: ['Graphic design', 'Desain grafis'],
@@ -88,6 +98,7 @@ export function initGallery() {
   let filtered = indices
   let choices = filtered
   const layout = document.querySelector<HTMLSelectElement>('.gallery-layout')!
+  const grid = document.querySelector<HTMLButtonElement>('.grid-toggle')!
   const groups = document.querySelector<HTMLElement>('.filters')!
   const all = groups.querySelector('button')!
   let selected = all
@@ -111,18 +122,22 @@ export function initGallery() {
   const pageSize = (width: number) => Math.max(1, Math.round(gallery.clientWidth / width))
   const step = () => interval() * pageSize(interval())
   function updateArrows() {
+    const count = filtered.length
+    if (gallery.classList.contains('expanded') || count === 1) {
+      previous.hidden = next.hidden = true
+      range.textContent =
+        document.documentElement.lang === 'id'
+          ? count + ' templat'
+          : count + (count === 1 ? ' template' : ' templates')
+      return
+    }
     const width = interval()
     if (!width) return
     const first = position(width)
     const last = Math.min(first + pageSize(width), filtered.length)
     const single = first + 1 === last
-    const label =
-      filtered.length === 1
-        ? document.documentElement.lang === 'id'
-          ? '1 templat'
-          : '1 template'
-        : (single ? last : first + 1 + '–' + last) + ' / ' + filtered.length
-    previous.hidden = next.hidden = filtered.length === 1
+    const label = (single ? last : first + 1 + '–' + last) + ' / ' + filtered.length
+    previous.hidden = next.hidden = false
     if (range.textContent !== label) range.textContent = label
     previous.disabled = gallery.scrollLeft <= 2
     next.disabled = gallery.scrollWidth - gallery.clientWidth - gallery.scrollLeft <= 2
@@ -141,12 +156,35 @@ export function initGallery() {
     updateArrows()
     settle(gallery)
   }
-  for (const button of filters) button.onclick = () => filter(button)
-  layout.onchange = () => filter(selected)
-  document.querySelector<HTMLAnchorElement>('.browse-styles')!.onclick = () => {
-    layout.value = 'all'
-    filter(all)
+  grid.onclick = () => {
+    const expanded = gallery.classList.toggle('expanded')
+    grid.setAttribute('aria-expanded', String(expanded))
+    gallery.scrollTo({ left: 0, behavior: 'instant' })
+    updateArrows()
+    settle(gallery)
   }
+  const creative = filters.find((f) => f.dataset.filter === 'creative')!
+  for (const button of filters)
+    button.onclick = () => {
+      filter(button)
+      // A copied Creative Collection link opens the collection directly.
+      // Filter choices do not add navigation steps to the browser history.
+      if (button === creative || location.hash === '#creative')
+        history.replaceState(history.state, '', button === creative ? '#creative' : '#templates')
+    }
+  layout.onchange = () => filter(selected)
+  function followCollection() {
+    if (location.hash !== '#templates' && location.hash !== '#creative') return
+    layout.value = 'all'
+    filter(location.hash === '#creative' ? creative : all)
+  }
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#creative"],a[href="#templates"]'))
+    link.onclick = () => {
+      // A second visit to the same fragment doesn't fire hashchange.
+      if (link.hash === location.hash) followCollection()
+    }
+  window.addEventListener('hashchange', followCollection)
+  followCollection()
   previous.onclick = () => gallery.scrollBy({ left: -step() })
   next.onclick = () => gallery.scrollBy({ left: step() })
   function compareFrom(i: number, options: number[]) {

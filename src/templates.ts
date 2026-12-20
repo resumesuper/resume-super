@@ -3,6 +3,7 @@ import './templates.css'
 import './more-templates.css'
 import './column-templates.css'
 import './collection.css'
+import './creative.css'
 import './template-options.css'
 
 import { isColumns } from './catalog'
@@ -79,5 +80,33 @@ export function prepareTemplate(data: Resume) {
   const kinds = new Map(data.sections.map((section) => [section.id, section.kind]))
   for (const el of root.querySelectorAll<HTMLElement>('.part')) {
     el.dataset.kind = kinds.get(el.dataset.id!) ?? 'custom'
+  }
+}
+
+export function mountArt(profile: Element | null, layout: string) {
+  if (!profile) return
+  const art = document.querySelector<HTMLTemplateElement>('#art-' + layout)
+  const old = profile.querySelector('.creative-art')
+  if (old?.getAttribute('data-art') === layout) return
+  old?.remove()
+  if (!art) return
+  const graphic = art.content.firstElementChild!.cloneNode(true) as SVGElement
+  graphic.setAttribute('data-art', layout)
+  profile.insertBefore(graphic, profile.querySelector('.identity') ?? profile.firstChild)
+}
+
+// The application version is a rendering choice, never a saved edit.
+export function standardDesign({ paper, pageNumbers }: Resume['design']): Resume['design'] {
+  return {
+    template: 'classic',
+    paper,
+    pageNumbers,
+    hidePhoto: true,
+    font: 'inter',
+    heading: 'plain',
+    color: '#19293c',
+    size: 15,
+    gap: 22,
+    margin: 52,
   }
 }

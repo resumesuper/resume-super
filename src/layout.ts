@@ -1,6 +1,6 @@
 import { $, all } from './ui'
 import type { Resume } from './model'
-import { arrangeSections, isColumns, templateId } from './templates'
+import { arrangeSections, isColumns, mountArt, templateId } from './templates'
 import { readCaret, restoreCaret } from './selection'
 import { t } from './locale'
 
@@ -78,6 +78,7 @@ export function applyStyle(design: Resume['design']) {
     bounds.removeAttribute('data-pages')
   }
   resume.dataset.template = templateId(design.template)
+  mountArt(resume.querySelector('.personal'), resume.dataset.template)
   resume.toggleAttribute('data-lanes', isColumns(resume.dataset.template))
   arrangeSections(resume, resume.classList.contains('letter') ? '' : resume.dataset.template)
   resume.dataset.font = design.font ?? ''
@@ -380,7 +381,7 @@ export function paginate(print = false) {
     )
     pages = Math.max(main.page, side.page) + 1
     // Avoid painting a blank sidebar or divider on continuation pages.
-    lastShadePage = ['rail', 'pulse'].includes(resume.dataset.template!)
+    lastShadePage = ['rail', 'pulse', 'canvas-pro'].includes(resume.dataset.template!)
       ? side.page
       : Math.min(main.page, side.page)
     firstShade = header.page * step + header.used + margin + 10

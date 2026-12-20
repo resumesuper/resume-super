@@ -176,6 +176,66 @@ export const templates = [
     name: 'Host',
     description: 'A welcoming serif title and centered sections for hospitality.',
   },
+  {
+    id: 'muse',
+    name: 'Muse',
+    accent: '#85364b',
+    description: 'A fashion masthead, delicate rules and a generous serif title.',
+  },
+  {
+    id: 'mono',
+    name: 'Mono',
+    accent: '#ce311e',
+    description: 'A Swiss grid with large type and a separate skills column.',
+  },
+  {
+    id: 'bloom',
+    name: 'Bloom',
+    accent: '#24634d',
+    description: 'Botanical illustrations frame a soft, expressive introduction.',
+  },
+  {
+    id: 'frame',
+    name: 'Frame',
+    accent: '#18242e',
+    description: 'A camera lens and two columns for photographers and filmmakers.',
+  },
+  {
+    id: 'neo',
+    name: 'Neo',
+    accent: '#19191b',
+    description: 'A high-contrast poster with bold type and graphic shapes.',
+  },
+  {
+    id: 'forma',
+    name: 'Forma',
+    accent: '#26567a',
+    description: 'Architectural linework and a precise two-column grid.',
+  },
+  {
+    id: 'reel',
+    name: 'Reel',
+    accent: '#25232a',
+    description: 'A clapperboard and aligned dates for production credits.',
+  },
+  {
+    id: 'canvas-pro',
+    name: 'Canvas Pro',
+    accent: '#4935be',
+    description: 'A portfolio with optional project images and a skills sidebar.',
+  },
+  {
+    id: 'play',
+    name: 'Play',
+    accent: '#a72b52',
+    description: 'Geometric shapes and rounded type for a playful first impression.',
+  },
+  {
+    id: 'signature',
+    name: 'Signature',
+    accent: '#32406f',
+    description: 'A hand-drawn flourish and an elegant italic name.',
+  },
 ]
 
 export function templateId(name: string) {
@@ -195,5 +255,9 @@ export function isColumns(template: string) {
     'thesis',
     'field',
     'dispatch',
+    'mono',
+    'frame',
+    'forma',
+    'canvas-pro',
   ].includes(template)
 }

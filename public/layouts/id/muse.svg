@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="id" fill="#344155" font-family="Inter, Arial, sans-serif">
+<rect width="210" height="297" fill="white"/>
+<rect x="0" y="0" width="210" height="69" fill="#fbede8"/>
+<text x="105" y="29" font-size="26" font-weight="500" fill="#38272b" font-family="'Source Serif 4', Georgia, serif" text-anchor="middle" letter-spacing="-.035em">NAMA ANDA</text>
+<text x="105" y="43" font-size="10.7" font-weight="500" fill="#85364b" font-family="Lora, Georgia, serif" text-anchor="middle" font-style="italic">Posisi yang dilamar</text>
+<text x="31" y="58" font-size="7.7" fill="#16243b">Email</text>
+<text x="66" y="58" font-size="7.7" fill="#16243b">Telepon</text>
+<text x="111" y="58" font-size="7.7" fill="#16243b">Kota</text>
+<text x="143" y="58" font-size="7.7" font-weight="700" fill="#85364b">Portofolio</text>
+<rect x="14" y="78" width="182" height="0.6" fill="#bc9898"/>
+<text x="105" y="90" font-size="9" font-weight="700" fill="#85364b" text-anchor="middle" letter-spacing="0.16em">KARYA PILIHAN</text>
+<text x="14" y="106" font-size="10" font-weight="700" fill="#16243b" font-family="'Source Serif 4', Georgia, serif">Nama proyek</text>
+<text x="196" y="106" font-size="8" font-weight="500" fill="#85364b" text-anchor="end">Tahun</text>
+<text x="14" y="118" font-size="8.5" font-weight="600" fill="#27364c">Klien</text>
+<text x="39" y="118" font-size="8.5" fill="#40516a">·  Lokasi</text>
+<circle cx="15.5" cy="129" r="1.15" fill="#85364b"/>
+<text x="21" y="132" font-size="8.6">Jelaskan karya Anda dan tujuannya.</text>
+<circle cx="15.5" cy="141.5" r="1.15" fill="#85364b"/>
+<text x="21" y="144.5" font-size="8.6">Ceritakan peran Anda dalam proyek ini.</text>
+<rect x="14" y="164" width="182" height="0.6" fill="#bc9898"/>
+<text x="105" y="176" font-size="9" font-weight="700" fill="#85364b" text-anchor="middle" letter-spacing="0.16em">PENGALAMAN</text>
+<text x="14" y="192" font-size="10" font-weight="700" fill="#16243b" font-family="'Source Serif 4', Georgia, serif">Jabatan</text>
+<text x="196" y="192" font-size="8" font-weight="500" fill="#85364b" text-anchor="end">Periode</text>
+<text x="14" y="204" font-size="8.5" font-weight="600" fill="#27364c">Perusahaan</text>
+<text x="67" y="204" font-size="8.5" fill="#40516a">·  Lokasi</text>
+<circle cx="15.5" cy="215" r="1.15" fill="#85364b"/>
+<text x="21" y="218" font-size="8.6">Jelaskan hasil yang Anda capai.</text>
+<rect x="14" y="246" width="182" height="0.6" fill="#bc9898"/>
+<text x="105" y="258" font-size="9" font-weight="700" fill="#85364b" text-anchor="middle" letter-spacing="0.16em">KEAHLIAN</text>
+<text x="14" y="274" font-size="8.6">Sebutkan keahlian dan alat yang relevan.</text>
+</svg>

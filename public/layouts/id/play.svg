@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="id" fill="#344155" font-family="'DM Sans', Arial, sans-serif">
+<rect width="210" height="297" fill="white"/>
+<rect x="0" y="0" width="210" height="69" fill="#fff0dd"/>
+<svg x="137" y="8" width="70" height="52" color="#a72b52" class="creative-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 202" fill="currentColor">
+    <path fill="#3266cd" d="M9 152q0-82 74-82 67 0 67 82h-34q0-49-35-49-38 0-38 49Z"/>
+    <path fill="#f393aa" d="M46 160c42-52 52 29 85-6s48 18 79-10l11 21c-55 43-55-14-79 11s-60-19-78 4Z"/>
+    <path fill="#f5ad29" d="M117 54a54 54 0 1 1 108 0Z"/>
+    <path fill="currentColor" d="M161 55h45v61h-45z"/>
+    <circle fill="#31756c" cx="221" cy="106" r="48"/>
+    <path fill="#fcf3ca" d="M194 114q27-41 55 0-27 38-55 0Z"/>
+    <circle fill="currentColor" cx="220" cy="113" r="14"/>
+    <path fill="#f56840" d="m56 52-33 9 9-21L5 26l30-2L39 1l19 20L81 4l-5 25 30 6-28 10 6 19Z"/>
+    <circle fill="#ef6544" cx="88" cy="131" r="17"/>
+    <path fill="#303444" d="m239 183 33-13-18 32z"/></svg>
+<text x="14" y="29" font-size="20" font-weight="700" fill="#a72b52" letter-spacing="-.035em">Nama Anda</text>
+<text x="14" y="43" font-size="10.7" font-weight="700" fill="#16243b">Posisi yang dilamar</text>
+<text x="14" y="58" font-size="7.7" fill="#16243b">Email</text>
+<text x="39" y="58" font-size="7.7" fill="#16243b">Telepon</text>
+<text x="73" y="58" font-size="7.7" fill="#16243b">Kota</text>
+<text x="95" y="58" font-size="7.7" font-weight="700" fill="#a72b52">Portofolio</text>
+<rect x="14" y="83" width="7" height="7" fill="#a72b52"/>
+<text x="25" y="90" font-size="12" font-weight="700" fill="#222444">Karya pilihan</text>
+<text x="14" y="106" font-size="10" font-weight="700" fill="#a72b52">Nama proyek</text>
+<text x="196" y="106" font-size="8" font-weight="700" fill="#40516a" text-anchor="end">Tahun</text>
+<text x="14" y="118" font-size="8.5" font-weight="600" fill="#27364c">Klien</text>
+<text x="38" y="118" font-size="8.5" fill="#40516a">·  Lokasi</text>
+<circle cx="15.5" cy="129" r="1.15" fill="#a72b52"/>
+<text x="21" y="132" font-size="8.6">Jelaskan karya Anda dan tujuannya.</text>
+<circle cx="15.5" cy="141.5" r="1.15" fill="#a72b52"/>
+<text x="21" y="144.5" font-size="8.6">Ceritakan peran Anda dalam proyek ini.</text>
+<rect x="14" y="169" width="7" height="7" fill="#3764c0"/>
+<text x="25" y="176" font-size="12" font-weight="700" fill="#222444">Pengalaman</text>
+<text x="14" y="192" font-size="10" font-weight="700" fill="#a72b52">Jabatan</text>
+<text x="196" y="192" font-size="8" font-weight="700" fill="#40516a" text-anchor="end">Periode</text>
+<text x="14" y="204" font-size="8.5" font-weight="600" fill="#27364c">Perusahaan</text>
+<text x="66" y="204" font-size="8.5" fill="#40516a">·  Lokasi</text>
+<circle cx="15.5" cy="215" r="1.15" fill="#a72b52"/>
+<text x="21" y="218" font-size="8.6">Jelaskan hasil yang Anda capai.</text>
+<rect x="14" y="251" width="7" height="7" fill="#e99429"/>
+<text x="25" y="258" font-size="12" font-weight="700" fill="#222444">Keahlian</text>
+<text x="14" y="274" font-size="8.6">Sebutkan keahlian dan alat yang relevan.</text>
+</svg>

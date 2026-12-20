@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="en" fill="#344155" font-family="'DM Sans', Arial, sans-serif">
+<rect width="210" height="297" fill="white"/>
+<rect x="0" y="0" width="210" height="69" fill="#4935be"/>
+<svg x="137" y="10" width="64" height="46" color="#4935be" class="creative-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 168" fill="currentColor">
+    <g transform="translate(4 39) rotate(-16)">
+      <path fill="#ffc653" d="M0 0h97v134H0z"/>
+      <path fill="#ed6858" d="M0 0h24v24H0ZM24 24h24v24H24ZM0 48h24v24H0ZM24 72h24v24H24ZM0 96h24v24H0ZM48 0h24v24H48Z"/>
+    </g>
+    <g transform="translate(57 8) rotate(-2)">
+      <path fill="#fbbdcb" d="M0 0h98v140H0z"/>
+      <path fill="none" stroke="currentColor" stroke-width="12" d="M16 140V61a35 35 0 0 1 70 0v79m-49 0V58a13 13 0 1 1 26 0v82"/>
+    </g>
+    <g transform="translate(122 12) rotate(11)">
+      <path fill="white" d="M0 0h107v136H0z"/>
+      <path fill="#6fc8cd" d="M8 8h91v104H8z"/>
+      <circle fill="#ffd865" cx="67" cy="40" r="23"/>
+      <path fill="#ff7a60" d="M8 48q23 0 43 20t48 16v28H8Z"/>
+      <path fill="currentColor" d="M99 59C55 59 53 99 8 94v18h91Z"/>
+    </g></svg>
+<text x="14" y="29" font-size="21" font-weight="700" fill="white" letter-spacing="-.035em">Your Name</text>
+<text x="14" y="43" font-size="10.7" font-weight="500" fill="white">Job title</text>
+<text x="14" y="58" font-size="7.7" fill="white">Email</text>
+<text x="43" y="58" font-size="7.7" fill="white">Phone</text>
+<text x="75" y="58" font-size="7.7" fill="white">City</text>
+<text x="100" y="58" font-size="7.7" font-weight="700" fill="white">Portfolio</text>
+<rect x="137" y="69" width="73" height="228" fill="#4935be" opacity="0.07"/>
+<text x="14" y="90" font-size="12" font-weight="700" fill="#4935be">Selected work</text>
+<g transform="translate(14 99)" fill="#4935be"><rect width="33" height="22" opacity=".13"/><path d="M2 20 11 9 16 15 23 6 31 20Z" opacity=".65"/><circle cx="8" cy="6" r="2.4"/></g>
+<text x="52" y="106" font-size="9" font-weight="700" fill="#16243b">Project name</text>
+<text x="130" y="118" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Year</text>
+<text x="52" y="118" font-size="8.5" font-weight="600" fill="#4935be">Client</text>
+<circle cx="15.5" cy="129" r="1.15" fill="#4935be"/>
+<text x="21" y="132" font-size="8.2">Explain what you made and</text>
+<text x="21" y="143.5" font-size="8.2">why.</text>
+<circle cx="15.5" cy="153" r="1.15" fill="#4935be"/>
+<text x="21" y="156" font-size="8.2">Describe your part in the</text>
+<text x="21" y="167.5" font-size="8.2">project.</text>
+<text x="14" y="201" font-size="12" font-weight="700" fill="#4935be">Experience</text>
+<text x="14" y="217" font-size="9" font-weight="700" fill="#16243b">Position</text>
+<text x="130" y="217" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Dates</text>
+<text x="14" y="229" font-size="8.5" font-weight="600" fill="#4935be">Company</text>
+<circle cx="15.5" cy="240" r="1.15" fill="#4935be"/>
+<text x="21" y="243" font-size="8.2">Explain what changed as a</text>
+<text x="21" y="254.5" font-size="8.2">result.</text>
+<text x="144" y="90" font-size="12" font-weight="700" fill="#4935be">Skills</text>
+<text x="144" y="106" font-size="8.2">List the tools</text>
+<text x="144" y="117.5" font-size="8.2">and skills you</text>
+<text x="144" y="129" font-size="8.2">use in this</text>
+<text x="144" y="140.5" font-size="8.2">role.</text>
+<text x="144" y="184" font-size="10.4" font-weight="700" fill="#4935be">Education</text>
+<text x="144" y="200" font-size="9" font-weight="700" fill="#16243b">Degree</text>
+<text x="144" y="212" font-size="8.5" font-weight="600" fill="#40516a">School</text>
+<text x="144" y="224" font-size="8" fill="#40516a">Year</text>
+</svg>

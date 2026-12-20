@@ -235,26 +235,61 @@
               <button data-layout="classic" aria-pressed="false" data-id="Simpel">Simple</button>
             </div>
             <a class="browse-styles" href="#templates"
-              ><span data-id="Lihat semua 30 templat">See all 30 templates</span
+              ><span data-id="Lihat semua 40 templat">See all 40 templates</span
               ><svg aria-hidden="true"><use href="#arrow" /></svg
             ></a>
           </div>
         </div>
       </section>
       <section id="templates" class="shell block" aria-labelledby="style-title">
-        <div class="section-nav gallery-intro">
+        <div id="creative" class="section-nav gallery-intro">
           <div>
-            <h2 id="style-title" data-id="Templat CV">Resume templates</h2>
-            <p data-id="Semua 30 desain gratis. Ganti tanpa mengetik ulang.">
-              All 30 designs are free. Switch templates anytime without retyping.
+            <h2 id="style-title">
+              <span class="general-intro" data-id="Templat CV">Resume templates</span>
+              <span class="creative-intro">
+                <svg aria-hidden="true" viewBox="0 0 48 48">
+                  <g stroke="none" transform="translate(24 24)">
+                    <ellipse cy="-12" rx="6" ry="12" fill="#ec745c" />
+                    <ellipse cy="-12" rx="6" ry="12" fill="#f3a238" transform="rotate(45)" />
+                    <ellipse cy="-12" rx="6" ry="12" fill="#f1c84c" transform="rotate(90)" />
+                    <ellipse cy="-12" rx="6" ry="12" fill="#53b697" transform="rotate(135)" />
+                    <ellipse cy="-12" rx="6" ry="12" fill="#288ba9" transform="rotate(180)" />
+                    <ellipse cy="-12" rx="6" ry="12" fill="#4e66d8" transform="rotate(225)" />
+                    <ellipse cy="-12" rx="6" ry="12" fill="#885cbf" transform="rotate(270)" />
+                    <ellipse cy="-12" rx="6" ry="12" fill="#c94482" transform="rotate(315)" />
+                    <circle r="6" fill="#142c49" />
+                  </g>
+                </svg>
+                <span data-id="Koleksi Kreatif">Creative Collection</span>
+              </span>
+            </h2>
+            <p class="general-intro">
+              <span data-id="Semua 40 desain gratis.">All 40 designs are free.</span>
+              <a href="#creative" data-id="Jelajahi Koleksi Kreatif">Explore the Creative Collection</a>
+            </p>
+            <p
+              class="creative-intro"
+              data-id="Pilih PDF kreatif untuk portofolio atau PDF standar satu kolom untuk portal kerja."
+            >
+              Choose a Creative PDF for your portfolio or a single-column Standard PDF for job sites.
             </p>
           </div>
-          <button type="button" class="ui-button compare-trigger" aria-haspopup="dialog">
-            <svg aria-hidden="true"><use href="#split" /></svg>
-            <span data-id="Bandingkan desain">Compare designs</span>
-          </button>
+          <div class="gallery-actions">
+            <button type="button" class="ui-button grid-toggle" aria-expanded="false" aria-controls="gallery">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+                <path d="M2 5h8v14H2zM14 5h8v14h-8z" />
+              </svg>
+              <span data-id="Galeri">Grid view</span>
+              <span data-id="Satu baris">One row</span>
+            </button>
+            <button type="button" class="ui-button compare-trigger" aria-haspopup="dialog">
+              <svg aria-hidden="true"><use href="#split" /></svg>
+              <span data-id="Bandingkan desain">Compare designs</span>
+            </button>
+          </div>
         </div>
-        <div class="browse">
+        <div class="browse" id="gallery-filters">
           <div
             class="filters ui-tabs"
             role="group"
@@ -267,7 +302,12 @@
               ><span data-id="Semua">All</span>
             </button>
           </div>
-          <select class="ui-input gallery-layout" aria-label="Columns" data-id-aria="Kolom">
+          <select
+            class="ui-input gallery-layout"
+            aria-label="Columns"
+            data-id-aria="Kolom"
+            autocomplete="off"
+          >
             <option value="all" data-id="Tata letak">All layouts</option>
             <option value="single" data-id="Satu kolom">One column</option>
             <option value="columns" data-id="Dua kolom">Two columns</option>
@@ -287,8 +327,13 @@
             </button>
           </div>
         </div>
+        <a class="skip skip-grid" href="#gallery-paths" data-id="Lewati galeri">Skip template gallery</a>
         <ul id="gallery"></ul>
-        <div class="gallery-paths">
+        <div class="gallery-paths" id="gallery-paths">
+          <a class="ui-button grid-return" href="#gallery-filters">
+            <svg aria-hidden="true"><use href="#arrow" /></svg>
+            <span data-id="Kembali ke filter">Back to filters</span>
+          </a>
           <a class="ui-button studio-link" href="/dashboard/?studio=1">
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <path d="M3 7h18v13H3zM8 7V4h8v3M3 12q9 3 18 0m-9 0v3" />
@@ -523,8 +568,8 @@
                 <ul>
                   <li>
                     <svg aria-hidden="true"><use href="#tick" /></svg
-                    ><span data-id="Semua 30 templat, font, dan warna"
-                      >All 30 templates, fonts and colors</span
+                    ><span data-id="Semua 40 templat, font, dan warna"
+                      >All 40 templates, fonts and colors</span
                     >
                   </li>
                   <li>
@@ -550,8 +595,11 @@
                 <span class="file-type" aria-hidden="true">PDF</span>
                 <div>
                   <h3 data-id="PDF untuk melamar kerja">PDF for job applications</h3>
-                  <p data-id="Pilih PDF agar font, kolom, dan tata letak halaman tetap sesuai desain Anda.">
-                    Use PDF to keep your fonts, columns and page breaks in place.
+                  <p
+                    data-id="PDF kreatif mempertahankan desain CV. PDF standar memakai teks yang sama dalam satu kolom tanpa foto atau gambar."
+                  >
+                    Creative PDF keeps your resume design. Standard PDF uses the same words in one column
+                    without photos or artwork.
                   </p>
                 </div>
               </div>
@@ -629,10 +677,11 @@
                 How do I download PDF or Word?
               </summary>
               <p
-                data-id="Di editor, pilih Unduh PDF (PDF di ponsel). Untuk file .docx, pilih Periksa lalu Unduh dokumen Word. Unduh CV dan surat lamaran secara terpisah."
+                data-id="Buka panah di samping Unduh PDF. Untuk CV, pilih PDF kreatif atau PDF standar satu kolom. Untuk .docx, buka Periksa lalu pilih Unduh dokumen Word. Unduh surat lamaran secara terpisah."
               >
-                In the editor, choose Download PDF (PDF on a phone). For a .docx file, open Review and choose
-                Download editable Word file. Download your resume and cover letter separately.
+                Open the arrow beside Download PDF. For a resume, choose Creative PDF or single-column
+                Standard PDF. For .docx, open Review and choose Download editable Word file. Download your
+                cover letter separately.
               </p>
             </details>
           </div>
@@ -745,6 +794,7 @@
           <div>
             <h3 data-id="Buat CV">Build a resume</h3>
             <a href="#templates" data-id="Templat CV">Resume templates</a>
+            <a href="#creative" data-id="Koleksi Kreatif">Creative Collection</a>
             <a href="#industries" data-id="Contoh menurut bidang">Industry examples</a>
             <a href="#letters" data-id="Surat lamaran">Cover letters</a>
             <a href="/editor/?import=1" data-id="Impor CV">Import a resume</a>
