@@ -4,7 +4,7 @@
 
 **Decision · 20 December 2026.** Everyone gets the full local workflow. **Every live AI action requires a signed-in account.** Offer extra help where a writer gets stuck, with the existing action still visible. Signing in alone checks the allowance. It never starts generation, shares a document or changes a draft.
 
-The [local pilot](../../README.md#optional-ai-tools) uses a Google ID token and a shared allowance of three attempts per UTC day. Resume and letter contents, typed answers, search terms and files stay on-device. The writer can separately request a public Greenhouse lookup and choose an editable job excerpt for analysis. The [tracker](AI.md) records the tested features and remaining evaluation work. There is no public deployment.
+The [local pilot](../../README.md#optional-ai-tools) uses a Google ID token and a shared allowance of three attempts per UTC day. The only resume text eligible for inference is a single bullet that the writer reviews, can redact and explicitly agrees to share for one rewrite. A requirement from the posting is optional. A public Greenhouse lookup and job excerpt analysis are separate requests. Letter text, surrounding fields, typed answers, search terms and files stay on-device. See the [tracker](AI.md) for current status. There is no public deployment.
 
 ## What happened in the current app
 
@@ -32,13 +32,16 @@ This table describes the design goals for each surface. See the [feature tracker
 | My profile → Tailor a resume | Select visible items, compare pasted words locally, preview, change design, optionally pair a letter, create an independent copy. | **Analyze requirements** next to Find matches. Distinguish required and preferred items, then review possible evidence before changing any checkboxes. F02. |
 | More → Tailor a copy | Duplicate a document safely without supplying a vacancy. | Leave the quick copy action alone. Offer the same comparison in the new resume’s editor when the writer asks. |
 | Writing help → Action verbs and Review → Readability and writing | Use F1 or Examples on a phone. Read tips and examples or jump to the flagged field. | Reuse F01 beside **Your line**. A review flag opens the field. Only a separate request runs AI. |
-| Review → Compare a job description | Review terms on the visible resume. Closing clears the comparison. | Reuse F02 here. Point to supporting lines or an unresolved question. Offer a submission checklist in the same comparison. |
+| Review → Compare a job description | Review terms on the visible resume. Select a matching bullet with **Watch with Smart Fit** to keep checking it after closing. | Reuse F02 here. Offer **Rewrite with AI** on a matching bullet. Prefill the exact requirement and let the writer remove or edit it. F05 requires separate consent and uses a separate attempt. |
+| Bullet menu and Writing help | Edit the bullet directly, compare local examples or use action verbs. | Offer **Rewrite with AI** for one nonempty bullet. The phone sheet remains pending until Done. |
+| Review → Compare job postings | Paste two or three different listings. Check shared terms against their quoted wording. | Fully local for everyone. Clear text and results on exit. |
+| Review → Interview practice | Choose a visible bullet and rehearse the action and result, or try a short order exercise. | Fully local for everyone. Clear notes on close. No automatic claims. |
 | Saved content | Search and insert a chosen passage into the active field. | While comparing, let the writer look for related saved examples locally. Never search the library remotely or silently include an item. |
 | Cover letter → Letter body | Write from scratch, use an example or reuse saved text. A standalone letter has its own details. | **Plan with AI** offers a short outline. Choose an example locally and write the paragraph. F03. |
 | Import, design, preview and output | Review detected fields before creation. Try layouts and spacing, check PDF order and export the chosen file. | No AI during file handling. After import, ordinary Writing help is available. If shortening for page fit removes the last supporting line, reuse the active comparison to warn locally. Keep the warning outside the document and allow export. |
 | Versions, backups, Trash, conflicts and restore | Recover local work, check revisions and transfer a backup without an account. | No AI. Account changes never clear local drafts or authorize a restore or overwrite. |
 
-## Three pilot interactions
+## Five pilot interactions
 
 ### F01 · Ask a better question
 
@@ -59,13 +62,24 @@ Use a single analysis design in [My profile](../../src/career-profile.ts) and [e
 2. Show writers the exact job excerpt to send to Cloudflare. Use one confirmed request for requirements, quoted sources, related phrases and submission instructions. The resume, answers, saved text, contact fields and files stay local. Reject unverifiable quotations.
 3. Show “Order processing · Required” above “Cash handling · Preferred.” Suggest the WhatsApp line as **Possible evidence** on-device. Ask “What did you do after receiving an order?” The applicant chooses the line, dismisses it or edits their description. A negated phrase or a title alone cannot establish a skill.
 4. Show which evidence would disappear before filtering. Preserve the selection through **Choose design → Back**. An ordinary collapse or temporary preview can retain the comparison in memory. Closing the comparison, creating the copy or leaving the page clears it. Do not carry the post into the letter, files or a later editor session.
-5. In the editor, recheck evidence only while comparison is active. Use the latest visible content. After closing, let the applicant paste again. Never force another request to edit, preview or export.
+5. **Watch with Smart Fit** keeps only chosen requirements and exact examples with their formatting in memory after closing the comparison. Warn when the last selected example no longer matches its visible entry. Let the writer keep the edit, undo, or restore an extra line in the original visible entry. Clear checks on request or when leaving the document. Never block preview or export.
 
 ### F03 · Start a letter from one example
 
 In the existing [letter editor](../../src/ui.ts), keep the body editable and offer **Plan with AI**. The writer chooses a generic role category and a theme, such as customer service. Send only the selected catalog values and language after confirmation. Return prompts for an opening, an example and a close. For example, “Which customer request did you handle, and how did you follow up?”
 
 The writer may select one visible bullet from a paired resume on the device. A standalone letter starts without resume context. Neither flow sends the company, letter or bullet to the model. Preserve the existing body on dismissal. No generated assertions, automatic signature or send action.
+
+### F04 · Suggest existing professions
+
+Try local aliases in Template studio first. If there is no suitable match, let the writer choose a task, setting and language. Keep the typed search and title local. The signed-in suggestion can rank up to two existing arrangements. Let the writer decide whether to choose one. Preserve their title, design and ability to go back.
+
+### F05 · Review one rewrite
+
+1. Start with a nonempty bullet on the open resume. Show the exact plain text to share, a separately editable optional job requirement, and the language. A public posting lookup or analysis gives no permission to send a bullet. Do not attach other fields or link targets.
+2. Ask the writer to remove confidential details. Require a fresh checkbox and **Generate** for each attempt. Any input or language change clears consent. A failed or discarded response does not trigger another request.
+3. Show the original line beside an editable suggestion. Check responsibilities, quantities, tools and any redacted details. The writer can restore private details locally in **After**. Reattach only formatting with a clear destination and require approval for loss.
+4. **Keep original** discards the proposal. **Use rewrite** changes only the bound bullet. On phones, **Use in phone editor** changes the pending text, with **Done** or **Cancel** still available. Undo restores the committed line. Discard unapproved output when the session ends.
 
 ## Access and interruption rules
 
@@ -80,7 +94,7 @@ The writer may select one visible bullet from a paired resume on the device. A s
 
 **Implementation risk.** The shared [editor click handler](../../src/app.ts) closes an open dialog for generic actions. [Guide me](../../src/interview.ts) cleans up unsaved work on close. An authentication redirect or a replacement dialog could discard it. Keep sign-in separate from that handler. If the provider cannot preserve the screen, let the person continue locally. Never put unfinished answers or a job posting in a URL or persistent storage to resume sign-in.
 
-**Pilot allowance.** The four actions share three attempts per verified account per UTC day. A set of coaching questions, one job analysis and one letter outline would use all three. A failed model call still counts. Show the cost before each request. Opening help, viewing a returned alternative, undoing, local comparison and exporting cost zero. See [capacity scenarios](AI-RESEARCH.md#how-much-fits-for-free) before setting any public allowance.
+**Pilot allowance.** The five actions share three attempts per verified account per UTC day. An analysis and two rewrite attempts would use all three. A failed model call still counts. Show the cost before each request. Opening help, viewing a returned alternative, undoing, local comparison and exporting cost zero. See [capacity scenarios](AI-RESEARCH.md#how-much-fits-for-free) before setting any public allowance.
 
 ## Verification protocol
 

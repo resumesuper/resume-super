@@ -2,6 +2,17 @@
 
 [Roadmap](../../ROADMAP.md) · [Milestones](MILESTONES.md) · **Proposed targets. Applicant sessions have not run.**
 
+## One-bullet rewriting and local review
+
+Use fresh browser profiles and fictional data. Run in English and Indonesian. Use a simulated response to test a misleading suggestion without spending an attempt. Record what the person actually notices before explaining the controls.
+
+1. Give the applicant “I helped check 24 orders every morning at Harbor Supplies.” Ask them to tailor a copy for an order processing role and keep the employer private. Before generation, ask which details leave the browser. Confirm they can remove the business name, change a requirement, renew consent and cancel without changing the original.
+2. Show a proposal that incorrectly says “Managed 30 orders.” Check whether the person catches both the responsibility and the number. Ask them to correct or reject it, accept a truthful version and undo it. Repeat on a phone with Done and Cancel.
+3. Without an account, compare two postings with different requirements. Watch one supporting example in Smart Fit, shorten it and decide whether to keep the edit. Try restoring the original as a separate line. Confirm the applicant can export in either state.
+4. Practice explaining that example and try the fictional order exercise. Ask what the applicant would call the exercise on a resume and where the practice notes are kept. Check that neither becomes a work claim.
+
+Record unsupported claims accepted, accidental disclosures, successful cancellations and recoveries, completion time and attempts used. Keep real applicant information out of fixtures and observations. See the [tracker](AI.md) and [current evidence](DELIVERY.md#bullet-rewriting-and-local-review).
+
 ## Specialized collections
 
 Use a fresh profile and fictional details. These tasks are for future observation.

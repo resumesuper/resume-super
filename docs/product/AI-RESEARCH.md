@@ -2,7 +2,7 @@
 
 [Feature tracker](AI.md) · [Guest and signed-in journeys](AI-FLOWS.md) · [Current development brief](../../ULTRA.md#three-flagship-experiences) · [Applicant tasks](VALIDATION.md#three-flagship-experiences)
 
-**Reviewed 20 December 2026.** This desk research and small local comparison used fictional text. See the [delivery record](DELIVERY.md#coaching-backend) for subsequent live model checks. Applicant sessions, paid services and commercial tests remain outside this research.
+**Reviewed 20 December 2026.** This desk research and small local comparison used fictional text. See the [delivery record](DELIVERY.md#bullet-rewriting-and-local-review) for the subsequent consented rewrite pilot and model checks. Applicant sessions, paid services and commercial tests remain outside this research.
 
 ## Why these features
 
@@ -56,7 +56,9 @@ These examples were selected to expose limits. They cannot estimate an accuracy 
 
 1. Ask for a short list of requirement types, alternatives and instructions, each with a verbatim quote from the selected excerpt. Treat the post as untrusted text. Give the model no tools or access to the editor.
 2. Check field types, length, allowed categories and source quotes locally. Render as plain text. A valid quote can still be misclassified. Let the applicant correct or ignore it. On malformed output, timeout or quota failure, return to the local comparison without a silent retry.
-3. Keep results in memory for the active comparison. Match visible content locally, let the writer approve each change and create a separate copy only on confirmation. Clear posting text and analysis on close or exit. Keep them out of URLs, logs, drafts, analytics and backups.
+3. Keep results in memory for the active comparison. Match visible content locally, let the writer approve each change and create a separate copy only on confirmation. Clear the posting and analysis on close. Smart Fit keeps explicitly watched quotations and examples in memory until the writer clears the checks or leaves the resume. Keep them out of URLs, logs, drafts, analytics and backups.
+
+**One-bullet rewrite pilot (F05).** The writer may separately consent to send one edited bullet and an optional role requirement. The model receives only these lines and language-specific instructions. Test whether applicants keep qualifiers, notice missing details and reject unsupported responsibility. Include unchanged strong bullets, misleading job requirements, negations, links, numbers and both languages. Track rejected useful outputs alongside invented claims. The small [live check](DELIVERY.md#bullet-rewriting-and-local-review) tests feasibility only.
 
 [Cloudflare documents](https://developers.cloudflare.com/workers-ai/platform/data-usage/) standard stateless inference, operational metadata, legal exceptions and storage when other features are enabled. A remote request still discloses the text. Prefer the direct Workers AI binding. Avoid content logging, prompt caches and stateful features. [AI Gateway logs](https://developers.cloudflare.com/ai-gateway/observability/logging/) default to enabled. Review provider settings and test with fictional markers before allowing any real use.
 
@@ -75,7 +77,7 @@ Use 8,000 Neurons as a **planning allowance** with 20% headroom. Estimated Neuro
 
 [IBM’s supported language list](https://huggingface.co/ibm-granite/granite-4.0-h-micro) includes English and omits Indonesian. [AI Singapore](https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT) includes Indonesian in post-training. Neither fact demonstrates extraction quality. Measure actual token use and accuracy in each language before choosing a model. A mix of models draws from the same pool. A longer answer, extra call or retry reduces reach.
 
-**H04 quota design.** The [pilot](../../backend/README.md#free-tier-controls) verifies the [Google account identifier](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) and shares three attempts per account per UTC day across all four AI features. A person can have multiple accounts. [Cloudflare rate limits are approximate](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/). One [SQLite-backed Durable Object](https://developers.cloudflare.com/durable-objects/platform/pricing/) limits total attempts to 800 per day. The ledger counts attempts, while the provider enforces the Free plan’s Neuron cutoff. Before a larger trial, measure costs per action and assess whether a separate reservation for the maximum Neurons is needed.
+**H04 quota design.** The [pilot](../../backend/README.md#free-tier-controls) verifies the [Google account identifier](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) and shares three attempts per account per UTC day across all five AI features. A person can have multiple accounts. [Cloudflare rate limits are approximate](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/). One [SQLite-backed Durable Object](https://developers.cloudflare.com/durable-objects/platform/pricing/) limits total attempts to 800 per day. The ledger counts attempts, while the provider enforces the Free plan’s Neuron cutoff. Before a larger trial, measure costs per action and assess whether a separate reservation for the maximum Neurons is needed.
 
 ## How to decide
 

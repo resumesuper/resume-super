@@ -2,15 +2,15 @@
 
 [Guest and signed-in journeys](AI-FLOWS.md) · [Research, costs and test cases](AI-RESEARCH.md) · [Roadmap](../../ROADMAP.md) · [Delivery](DELIVERY.md#ai-editor-integration)
 
-**20 December 2026 · Local pilot.** [Four AI actions](../../README.md#optional-ai-tools) run in the editor with a local Worker and remote inference on Workers Free. Only AI generation requires Google sign-in. Guests keep all designs, writing help, job comparison, manual letter planning, backups and exports. No public endpoint or billing was enabled.
+**20 December 2026 · Local pilot.** [Five AI actions](../../README.md#optional-ai-tools) run in the editor with a local Worker and remote inference on Workers Free. Only AI generation requires Google sign-in. Guests keep all designs, writing help, job comparison, practice, manual letter planning, backups and exports. No public endpoint or billing was enabled.
 
 ## What to try first
 
 **Help applicants find experience they can explain, then check that it survived the final edit.** Start with a shared follow-up in Guide me and Writing help. Pair it with a safer selection preview in My profile.
 
-**How to read the tracker.** F01–F04 are the four signed-in actions. A01–A08 cover local features and experiments. H01–H05 cover permissions and infrastructure. **Pilot** means the code is available locally. It makes no claim of improved applicant outcomes. See [measurements and limitations](DELIVERY.md#ai-editor-integration).
+**How to read the tracker.** F01–F05 are signed-in actions. A01–A08 cover local features and experiments. H01–H06 cover accounts, permissions and infrastructure. **Pilot** means the code is available locally. Most applicant outcomes remain untested. See [measurements and limitations](DELIVERY.md#bullet-rewriting-and-local-review).
 
-The evaluation target is a first-time applicant tailoring a copy for an order desk. The last row depends on the unfinished part of A04.
+The evaluation target is a first-time applicant tailoring a copy for an order desk. The writer chooses which examples Smart Fit should watch.
 
 | What the applicant sees | What ResumeSuper does |
 |---|---|
@@ -27,7 +27,7 @@ Use the ID in issues and commits. Link results in the last column. **Next** mean
 
 ### Signed-in additions
 
-One verified account has three attempts per UTC day shared across the four actions. The Worker also limits total reservations to 800 per UTC day. [Access and interruption rules](AI-FLOWS.md#access-and-interruption-rules) apply to every entry.
+One verified account has three attempts per UTC day shared across all five actions. The Worker also limits total reservations to 800 per UTC day. [Access and interruption rules](AI-FLOWS.md#access-and-interruption-rules) apply to every entry.
 
 | ID | Status | Where it helps | Evidence needed to close |
 |---|---|---|---|
@@ -35,6 +35,7 @@ One verified account has three attempts per UTC day shared across the four actio
 | F02 | Pilot | **My profile and Review** · Analyze a reviewed excerpt for requirements, related phrases and submission directions. Find possible evidence on the device. | [Comparison tests](../../tests/ai-tailor.spec.ts) cover scoped roles, the bilingual order example, exclusions, approval and undo. The held-out accuracy comparison is open. |
 | F03 | Pilot | **Cover letter** · Plan an opening, a real example and a close. A matching resume can provide a private reminder. | [Letter tests](../../tests/ai-letter.spec.ts) cover the two document types, preserving local notes, append, undo, exhaustion and errors. |
 | F04 | Pilot | **Template studio** · After local aliases fail, ask for one or two related section arrangements. | [Studio tests](../../tests/ai-studio.spec.ts) cover both languages, title and design preservation, Back and stale results. Test whether these outperform search alone. |
+| F05 | Pilot | **Rewrite one bullet** · Review and redact one line and an optional requirement, consent for one generation, then compare, edit and accept or discard. | [Editor tests](../../tests/ai-rewrite.spec.ts) cover consent, the job comparison route, linked text, phone edits and undo. [Worker tests](../../backend/tests/rewrite.test.mjs) check common factual changes. Measure missed claims and rejected useful suggestions in both languages. |
 
 ### Local tasks for everyone
 
@@ -43,11 +44,11 @@ One verified account has three attempts per UTC day shared across the four actio
 | A01 | Pilot | **Read the right role.** Select a labeled role or highlight one passage. | Bilingual rules group explicit conditions. | Test additional job boards, unlabeled roles and conflicting wording. |
 | A02 | Pilot | **Find evidence across languages.** Confirm or dismiss a possible supporting line. | Reviewed English–Indonesian phrases and positive visible lines. | Expand coverage only after checking false matches. |
 | A03 | Pilot | **Ask one missing question.** Use Pick a question in either writing surface. | Eight reviewed task prompts work without an account. | Compare the questions with F01 in applicant sessions. |
-| A04 | In progress | **Check what the copy lost.** Preview exclusions before Keep only matches. Keep individual lines or undo filtering. | Local profile selection and preview. | Tracking the last piece of evidence through manual shortening or page fitting remains open. |
+| A04 | Pilot | **Check what the copy lost.** Review exclusions in My profile. In the editor, watch selected examples with Smart Fit. | Warn on the last changed or hidden exact example for a requirement. Restore as a separate bullet or keep editing. | [Tests](../../tests/ai-fit.spec.ts) cover two examples, formatting, undo, private storage, print and reload. Check how writers interpret a wording change that preserves the meaning. |
 | A05 | Pilot | **Catch submission instructions.** Show a quoted application instruction beside other requirements. | Local patterns and optional analysis recognize common deadlines, file types and submission directions. | Check more ambiguous examples and omissions. No automatic submission. |
-| A06 | Later | **Prepare for a follow-up.** Pick one accepted claim and practice explaining the action and result. | Reuse A03 questions and the approved line on the device. Test after A04. | The question points to the exact claim. No recorded audio, scripted answer, hiring score or live interview assistance. Keep only if users can explain the example more clearly. |
-| A07 | Later | **Compare opportunities.** Compare two or three selected postings and find one transferable example worth developing. | Reuse A01–A02 in memory. Count each role once. Each new hosted analysis would consume its own allowance. | Show which postings mention a skill and which call it optional. Closing clears the postings. No claim about the wider job market. |
-| A08 | Later | **Build a work sample.** If they lack an example, let them reconcile six fictional orders and write a handover note. | After A03, offer a reviewed [exercise](AI-RESEARCH.md#when-there-is-no-example-yet) drafted by Workers AI. | The applicant can explain their own result. Never add a claim for opening the exercise. Label completed work as a personal project. |
+| A06 | Pilot | **Interview practice.** Pick a visible claim and rehearse what happened. | Local prompts and temporary notes per example. No audio or rating. | [Tests](../../tests/ai-practice.spec.ts) cover private notes, hidden content and closing. Observe whether applicants can explain the example more clearly. |
+| A07 | Pilot | **Compare job postings.** Find common requirements in two or three listings and a possible example. | Group exact wording and reviewed bilingual topic matches in memory. Count each posting once. | [Tests](../../tests/ai-opportunities.spec.ts) cover quotations, optional and conflicting requirements and duplicates. Check more roles for false matches. |
+| A08 | Pilot | **Build a work sample.** Reconcile six fictional orders and write a handover note. | One hand-written exercise in Interview practice with local checks. Label any completed work as a personal project. | [Tests](../../tests/ai-practice.spec.ts) cover corrections and clearing. Check that applicants can explain their results. Never add a claim automatically. |
 
 **Next evaluation** · Compare A03 and F01, then run the [fictional trial](AI-RESEARCH.md#how-to-decide) against the local and signed-in comparison tools. Keep the simpler option when generation adds no useful detail.
 
@@ -57,11 +58,12 @@ The link workflow is **paste a supported public job URL → check the extracted 
 
 | ID | Status | Decision or feature | Evidence needed to close |
 |---|---|---|---|
-| H01 | Pilot | The writer can confirm category choices, look up a public Greenhouse job or send a job excerpt for analysis. | Each action has a separate confirmation. A login alone authorizes no inference. Drafts, answers and saved writing stay local. |
+| H01 | Pilot | The writer can confirm category choices, look up a public Greenhouse job, analyze a job excerpt or share one bullet and optional requirement. | Each action needs separate confirmation. F05 adds a per-request consent box. No inference on login. Other fields, private notes and attachments stay local. |
 | H02 | Pilot | **Job URL import** · Read a public Greenhouse listing by board and ID. | [Import checks](../../tests/ai-import.spec.ts) cover the fixed host, dropped tracking data, inert preview and explicit replacement. Unsupported links fall back to paste. |
 | H03 | Pilot | **One hosted analysis** · Label up to six passages in a selected job excerpt. | The Worker resolves quotes from source IDs. A correct quote can still have the wrong label. [Further evaluation](AI-RESEARCH.md#how-to-decide) remains open. |
 | H04 | Pilot | **Require sign-in for every AI action.** Verify the Google token and reserve an attempt before inference. | [Checks](DELIVERY.md#ai-editor-integration) cover a real login and local quota, mocked cross-tab reset, request failures and rejected credentials. Verify incognito, switching accounts and public traffic before rollout. |
 | H05 | Later | **Sustainability.** Compare optional hosted capacity with support for self-hosted deployments. | Record observed repeat use, cost per completed application and an explicit owner decision before proposing a paid trial. See [commercial questions](AI-RESEARCH.md#commercial-questions-for-later). |
+| H06 | Later | **Direct sign-in.** Make Google sign-in, allowance and sign-out discoverable outside the individual AI controls. | Check that people can find it without opening an AI task, still understand where drafts live and can continue as guests. Signing in uses no generation. |
 
 ## Earlier ideas and decisions
 
@@ -72,7 +74,7 @@ Keep this list for triage. An entry here does not imply a new screen or a promis
 | D01 | AI Interview Me, Career Translator and writing assistant | **Fold into A02–A03.** Guide me already collects facts. Test a specific follow-up before adding freeform generation. |
 | D02 | Recruiter’s view, proof of work and skill gaps | **Fold into A02.** Point to evidence and uncertainties. External work samples need a separate privacy review. Never predict a hiring outcome. |
 | D03 | Smart Fit and version comparison | **Fold into A04.** Preserve the existing layout controls. Compare the content that matters for this role. |
-| D04 | Generated cover letter or full-resume rewrite | **Park.** Requires sending personal facts to generate bespoke text remotely. Existing letters and editing remain local. |
+| D04 | Generated cover letter or full-resume rewrite | **Park.** F05 permits only a single reviewed bullet. Keep the rest of the document and all letters local. |
 | D05 | Market intelligence, learning roadmap and career simulator | **Narrow to A07 and A08.** Compare selected roles and suggest one practice project. A few postings cannot establish market demand or a career forecast. |
 | D06 | GitHub import | **Park.** A repository alone cannot establish individual contributions. Revisit if applicants struggle to describe projects in A03. |
 | D07 | Anonymous feedback copy | **Local candidate.** Test manual redaction and preview if applicants want to share drafts. Removing names alone leaves identifying details. |

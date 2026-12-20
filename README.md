@@ -39,7 +39,7 @@ The interview uses short rules and follow-up questions in English and Indonesian
 
 ## Optional AI tools
 
-The [local Worker](backend/README.md#local-worker-with-real-ai) supports four actions in English and Indonesian. Start the Worker on `http://127.0.0.1:18787` and open the [editor](http://127.0.0.1:5173/). Open an AI control, sign in with Google, check the inputs and select **Generate**. Signing in checks your remaining allowance. All four actions share three attempts per Google account per UTC day. Failed generations can consume an attempt.
+The [local Worker](backend/README.md#local-worker-with-real-ai) supports five actions in English and Indonesian. Start the Worker on `http://127.0.0.1:18787` and open the [editor](http://127.0.0.1:5173/). Open an AI control, sign in with Google, check the inputs and select **Generate**. Signing in checks your remaining allowance. All five actions share three attempts per Google account per UTC day. Failed generations can consume an attempt.
 
 | Where | What to try | What goes to Workers AI |
 |---|---|---|
@@ -47,10 +47,19 @@ The [local Worker](backend/README.md#local-worker-with-real-ai) supports four ac
 | **My profile → Find matches** or **Review → Compare a job description** | **Analyze requirements with AI** labels up to six quoted passages. Compare possible evidence locally. Review exclusions before filtering a copy and use **Undo filter** if needed. | The editable job excerpt and language |
 | **Cover letter → Plan your letter** | **Plan with AI** suggests opening, example and closing questions. A paired resume can supply a private reminder. Only your approved paragraphs are appended. | Field of work, task and language |
 | **Template studio → Profession** | When a search has no matches, **Suggest professions with AI** offers up to two related section arrangements. The search, title and chosen design stay in place. | Task, setting and language |
+| **Bullet menu → Rewrite with AI**, **Writing help** or a matching bullet in **Review → Compare a job description** | Edit the text to share, check the consent box and choose **Generate**. Compare **Before** and **After**, edit the suggestion and choose **Use rewrite** or **Keep original**. | One reviewed bullet, optional job requirement and language |
+
+**Before rewriting**, remove names, links, contact details and anything confidential from both fields. Changing either field or the language clears consent. The original stays in the editor until you approve. Check any details you removed for privacy, the facts, numbers and who did the work. If the wording loses links or formatting you must approve that too. Undo restores the original. From the phone editing sheet, finish with **Done** or discard with **Cancel**.
 
 **Import Greenhouse link** is a separate, optional network request. **Load job** contacts the public [Greenhouse Job Board API](https://docs.greenhouse.io/job-board.html) with the board and job ID. Tracking parameters are dropped. Check the editable preview before replacing your text. Paste works for unsupported links. Importing uses no AI allowance.
 
-For long postings, highlight the relevant text and choose **Use selected text**. Remove names, contact details, links and private notes from the AI preview. Only send public job text you are allowed to share. Questions, labels and evidence suggestions may be wrong. No AI action uploads your document, search query, answers or files. The app does not apply for jobs. Sign out inside an AI control to clear the session. Local drafts remain available to anyone using that browser profile.
+For long postings, highlight the relevant text and choose **Use selected text**. Send only public job text you have permission to share. The editor sends no other resume fields, files, answers or search history with these requests. Sign out inside an AI control to clear the session. Local drafts remain available to anyone using that browser profile.
+
+**Review without an account** works on this device.
+
+- In **Compare a job description**, choose **Watch with Smart Fit** on a supporting bullet. Smart Fit warns if the last chosen example for that quote changes or disappears. Keep the edit or restore a separate bullet. It checks exact wording and keeps the selected quotes and lines in memory until you clear them or leave the resume.
+- **Compare job postings** shows wording shared by two or three listings and a possible example from your resume.
+- **Interview practice** lets you rehearse a visible bullet or reconcile six fictional orders and write a handover note. Closing the tool clears your notes. It adds nothing to your resume.
 
 ## My documents
 

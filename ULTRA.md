@@ -2,9 +2,9 @@
 
 ## Optional AI pilot
 
-The [four AI actions](README.md#optional-ai-tools) are integrated into local development. The earlier briefs below describe the offline baseline. Preserve that path for guests and when the Worker is unavailable. Signing in with Google only checks the allowance. Generation needs a separate confirmation each time.
+The [five AI actions](README.md#optional-ai-tools) are integrated into local development. The earlier briefs below describe the offline baseline. Preserve that path for guests and when the Worker is unavailable. Signing in with Google only checks the allowance. Generation needs a separate confirmation each time.
 
-Keep resume data, letters, answers, files and searches local. The approved exceptions for job postings are an explicit public Greenhouse lookup by board and job ID, and a separately reviewed excerpt when the writer selects **Generate**. A lookup alone never sends the posting to AI. Keep private credentials outside the checkout and the [Worker](backend/README.md) on the dedicated Free account. See the [feature tracker](docs/product/AI.md) and [verification record](docs/product/DELIVERY.md#ai-editor-integration) before extending the pilot. Public hosting, payments and release remain on hold.
+Keep documents, files, answers, private notes and searches local. Only **Rewrite with AI** may share one editable bullet and optional requirement after the writer explicitly consents to that request. Keep the Before/After comparison and approval local. A separate job analysis may send a reviewed posting excerpt. An explicit public Greenhouse lookup sends the board and job ID and never starts inference. Keep private credentials outside the checkout and the [Worker](backend/README.md) on the dedicated Free account. See the [tracker](docs/product/AI.md) and [verification record](docs/product/DELIVERY.md#bullet-rewriting-and-local-review) before extending the pilot. Public hosting, payments and release remain on hold.
 
 ## Specialized collections
 

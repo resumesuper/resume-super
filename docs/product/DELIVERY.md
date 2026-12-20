@@ -79,9 +79,38 @@ Reviewed desktop and narrow Chrome captures from 320 to 1440 CSS pixels in isola
 
 Default initial JavaScript measured 24,153 gzip bytes on the homepage, 43,685 in the example editor and 48,302 on the empty dashboard. Compared with the previous [flagship results](#three-flagship-experiences), the homepage added 2,180 bytes. The empty dashboard has 1,698 bytes left under the shared 50,000-byte limit. These totals exclude images, CSS, fonts and optional modules such as the Indonesian editor translations. The build still warns about the on-demand PDF bundle size.
 
+## Bullet rewriting and local review
+
+**20 December 2026 · Local pilot.** The [tracker](AI.md) now includes five signed-in actions. F05 is the only action that accepts resume text. Public hosting, paid inference and a standalone account control remain deferred.
+
+**Rewrite one bullet.** Open the bullet menu, Writing help or a matching example in Review. The [editor](../../src/ai-rewrite.ts) previews the plain text and optional requirement, accepts redactions and requires fresh consent after any change or submission. Only the reviewed fields, language and consent flag go in the request body. The [Worker](../../backend/src/rewrite.ts) supplies the language-specific instructions and passes the two text values to the model. The writer compares the original with an editable proposal and chooses whether to use it. Uniquely matched phrases can keep their formatting. Ambiguous formatting or link loss needs separate approval. The phone sheet still offers Done and Cancel. Unapproved proposals are discarded on sign-out or expiry.
+
+**Local tools for guests and signed-in writers**
+
+- **A04 · Smart Fit.** In a job comparison, explicitly watch a requirement and one or more supporting bullets. After closing, exact matching checks the original visible entries. A wording change can trigger a warning even when the meaning survives. Keep the edit or restore a separate marked bullet to a visible entry with space. Clear the checks at any time. Leaving the document discards them.
+- **A06 and A08 · Interview practice.** Review a real example privately or work through six fictional order rows, including a duplicate and a quantity mismatch. The hand-written exercise and notes stay in memory, with no claims added or scores saved.
+- **A07 · Compare job postings.** Compare two or three distinct postings locally. Check up to eight overlaps using the original wording and one possible example. The rules cover a small bilingual vocabulary, skip passages above 360 characters and can miss or mislabel requirements.
+
+**Live model checks.** Four fictional cases used the Worker’s prompt builder and response validator with Granite on the dedicated Workers Free account. Early trials exposed a dropped spreadsheet detail and overstated responsibility. After revising the bilingual examples and checks, all four final outputs passed. For example, “I was responsible for checking 24 orders every morning and recording changes in a spreadsheet.” became “Checked 24 orders each morning and recorded changes in a spreadsheet.”
+
+| Final fictional example | Elapsed seconds | Neurons |
+|---|---:|---:|
+| English · daily checks on 24 orders | 1.633 | 0.509 |
+| Indonesian · daily checks on 24 orders | 1.342 | 0.725 |
+| English · helping with checkout tests | 1.176 | 0.516 |
+| Indonesian · answering product questions | 2.155 | 0.651 |
+
+The earlier real login had already consumed its three daily attempts. These were direct model checks, separate from the editor tests with simulated sign-in and responses. The local development server served the editor and the Worker accepted browser preflights and denied unsigned POSTs for all five routes. No personal documents or company credentials were used. The tests cannot establish accuracy or capacity in public use. The writer still needs to check the proposal for omitted details or unsupported claims.
+
+**Verification.** The backend at `0b6a9b8` passed all 43 checks, including consent, authorization, duplicate request IDs, rejection of invalid results and shared quotas. The [rewrite](../../tests/ai-rewrite.spec.ts) and [Smart Fit](../../tests/ai-fit.spec.ts) checks cover the exact payload, edited and canceled requests, losing formatting, undo, pending phone edits, two examples, print and reload. [Postings](../../tests/ai-opportunities.spec.ts) and [practice](../../tests/ai-practice.spec.ts) cover bilingual requirements, duplicates, hidden examples, private notes, corrected answers and page exit.
+
+The final `npm run verify` for `2ad2fa8` passed formatting, type checking, the production build and all 719 browser checks across Chrome (359), WebKit (180) and Firefox (180). The first full run had one WebKit timeout opening Review in Indonesian. The comparison test now waits for the document before using the keyboard. All three posting tests passed ten consecutive times on WebKit before the clean full rerun. Visual checks used isolated Chrome profiles and fictional examples, including a replay of the 24-order suggestion on desktop and a 320 × 590 viewport. Vite still reports large deferred chunks.
+
+**Size and timing.** Separate cold Chrome contexts loaded 31,551 gzip bytes of initial JavaScript on the homepage, 49,825 on the dashboard and 44,778 in the example editor. All remained below 50,000. Five throttled runs at 390 × 844 with a 4× CPU slowdown produced median times of 878 ms for home, 986 ms for the dashboard, 612 ms for the editor and 188 ms to the first field after starting. First and repeat three-page PDFs took 1,816 and 379 ms. The 95th percentile of 100 edits was 24.8 ms. Physical devices, applicant sessions, a live signed-in rewrite and a larger held-out factual review remain open.
+
 ## AI editor integration
 
-[Four optional actions](../../README.md#optional-ai-tools) are available locally in English and Indonesian. The [tracker](AI.md) distinguishes what can be tried today from the remaining applicant studies. Editing, applying a design, creating copies and exporting work without a Worker or an account.
+The initial integration offered [four optional actions](../../README.md#optional-ai-tools) locally in English and Indonesian. The [tracker](AI.md) distinguishes what can be tried today from the remaining applicant studies. Editing, applying a design, creating copies and exporting work without a Worker or an account.
 
 - **F01 · Coaching.** Guide me and Writing help share a choice of eight local prompts and a signed-in request for two questions. Answers stay on the device. In the editor, review a detail before appending it and undo the change in one step.
 - **F02 · Tailoring.** My profile and Review accept a pasted posting or a separately requested public Greenhouse lookup. Choose one role or highlight a passage. The local comparison and the AI preview are separate. Generate sends only the reviewed excerpt and language. The Worker resolves quoted lines from the source. The browser suggests possible supporting lines, including a small English–Indonesian vocabulary. My profile previews exclusions and offers an undo before creating a copy.
@@ -113,7 +142,7 @@ An early job analysis treated a role heading as a requirement and missed a submi
 
 ## Coaching backend
 
-The initial [optional Worker](../../backend/README.md) at `df5d611` used its own package and lockfile. That version verified a Google ID token per request, read the remaining allowance and accepted a catalog topic, setting and language for two follow-up questions. The same SQLite Durable Object now limits all four actions together.
+The initial [optional Worker](../../backend/README.md) at `df5d611` used its own package and lockfile. That version verified a Google ID token per request, read the remaining allowance and accepted a catalog topic, setting and language for two follow-up questions. The same SQLite Durable Object now limits all five actions together.
 
 **Live sign-in and inference.** A temporary local page at the approved development origin used Google Sign-In and the [local Worker](../../backend/README.md#local-worker-with-real-ai) on a separate Workers Free account. A guest quota read returned 401. Sign-in returned three attempts. A deliberate English request returned two questions and left two attempts. Repeating its ID returned 409 with two left. An Indonesian request left one. Restarting the Worker and signing in again still showed one. The third request returned two complete Indonesian questions and zero remaining. A new fourth request returned 429 with `account_limit`. The test page was removed. No editor data was read, no documents were sent and no public route was deployed.
 
