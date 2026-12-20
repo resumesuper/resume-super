@@ -16,6 +16,20 @@ The command checks formatting, generates binding types, runs strict TypeScript, 
 
 Use the tests for offline development. A [real Workers AI binding](https://developers.cloudflare.com/workers-ai/configuration/bindings/) uses remote inference even during local development. Running a normal Wrangler development server with that binding can consume the active account’s allowance.
 
+## Local Worker with real AI
+
+For an authorized test on macOS or Linux, first confirm the dedicated account is still on Workers Free. From `backend/`, use `npm run dev:live`. The [launcher](scripts/live.mjs) starts a local Worker on `http://127.0.0.1:18787`. Only the AI binding runs remotely. SQLite reservations and the rate limiter run locally. A restart reuses the local SQLite state. Separate machines have independent counters.
+
+The launcher requires a private `~/.config/resumesuper/` directory with mode `0700`. The following paths are relative to that directory. Keep each file at mode `0600` and outside the checkout.
+
+| Private path | Contents |
+|---|---|
+| `account.json` | A JSON object with one `account_id` string containing the verified Free account ID. |
+| `.config/.wrangler/config/resumesuper.toml` | A [Wrangler OAuth profile](https://developers.cloudflare.com/workers/wrangler/profiles/) named `resumesuper`, authorized for that account alone. Have Wrangler create and refresh it using the private directory as its home and its `.config` subdirectory as the XDG configuration home. |
+| `dev/.dev.vars` | The Google web client ID, random quota secret and local enable switch described below, one assignment per line. |
+
+The launcher passes a clean environment to Wrangler and rebuilds the local configuration in `runtime/`. It does not check billing status. Confirm the active profile is `resumesuper`, AI is remote, and the ledger and rate limit are local. Stop if these differ. No public routes are needed. The editor does not load Google or expose an AI button. A browser test client must use the approved origin and the contract below.
+
 ## Browser contract
 
 A future client should load sign-in only when the user requests AI. Preserve unsaved input, preview the categories and ask for confirmation before sending a request. [The guest journey](../docs/product/AI-FLOWS.md#access-and-interruption-rules) remains available after any failure. Opening help, signing in or moving to the next step must never trigger inference.
@@ -43,13 +57,13 @@ An example response contains two fictional questions.
 
 ```json
 {
-  "questions": ["How did you check an order?", "What happened after you received it?"],
+  "questions": ["What did you do after receiving an order?", "How did you check the order?"],
   "remaining": 2,
   "resetAt": "2026-12-21T00:00:00.000Z"
 }
 ```
 
-Display a question as text. Always allow dismissal. The model never receives the bearer token, account identifier, IP, free text, resume, answers, job post, URL or files. The server constructs fixed messages from the catalog. Output checks reject malformed or duplicate questions, markup and common requests for private details. They cannot guarantee accuracy, language or appropriateness. Keep the applicant’s answer local and require approval before editing a document.
+Display a question as text. Always allow dismissal. The model input excludes the bearer token, account identifier, IP, free text, resume, answers, job post, URL and files. The server constructs fixed messages from the catalog. The `family` setting refers to helping a family business. [Structured output](https://developers.cloudflare.com/workers-ai/features/json-mode/) asks for two questions with language-specific openings. The Worker validates the returned text independently, rejecting malformed or duplicate questions, markup and common requests for private details. These checks cannot guarantee accuracy, language or appropriateness. Keep the applicant’s answer local and require approval before editing a document.
 
 | Status | Client action |
 |---|---|
@@ -67,7 +81,7 @@ Sign-out and account switching must clear the in-memory credential and outstandi
 - One [SQLite Durable Object](https://developers.cloudflare.com/durable-objects/platform/pricing/) coordinates each UTC day. The transaction checks the request key, three attempts per Google account and 800 total attempts, then inserts one reservation. A second account still draws from the shared allowance. An unavailable ledger blocks inference.
 - Each record contains a sequence, a daily keyed digest of the Google subject and a UUID. A midnight alarm schedules deletion. A stale object rejects new reservations. Avoid planned key rotation during a day, as it changes account identifiers. A retry after midnight is a new attempt.
 - Each reservation permits a single fixed [Granite model](https://developers.cloudflare.com/workers-ai/models/granite-4.0-h-micro/) call, under 600 bytes of serialized prompt messages and up to 192 output tokens. The model deadline is ten seconds. Model errors, timeouts and rejected output still count. There are no automatic retries or paid fallbacks.
-- The 800-attempt ceiling counts requests. Actual Neuron use still needs measurement. Usage elsewhere on an account can exhaust the allowance earlier. [Workers Free](https://developers.cloudflare.com/workers-ai/platform/pricing/) provides the provider-side cutoff. A paid plan can charge overages. Never rely on this counter to prevent billing on a paid account.
+- The 800-attempt ceiling counts requests. [Two measured examples](../docs/product/DELIVERY.md#coaching-backend) used less than one Neuron each. Longer answers and other usage on an account can exhaust the allowance earlier. [Workers Free](https://developers.cloudflare.com/workers-ai/platform/pricing/) provides the provider-side cutoff. A paid plan can charge overages. Never rely on this counter to prevent billing on a paid account.
 
 ## Before any hosted pilot
 

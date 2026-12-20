@@ -2,7 +2,7 @@
 
 [Guest and signed-in journeys](AI-FLOWS.md) · [Research, costs and test cases](AI-RESEARCH.md) · [Roadmap](../../ROADMAP.md) · [Delivery](DELIVERY.md#guest-flow-audit)
 
-**20 December 2026 · Access decided.** Live AI is for signed-in users only. Guests retain [Guide me, Template studio and My profile](../../README.md#three-ways-to-get-started), writing help, job comparison, all documents, recovery and exports. The [isolated backend](../../backend/README.md) exercises Google token checks, usage limits and coaching with fictional fixtures. Editor integration, live inference and billing remain off. The [local-only brief](../../ULTRA.md#three-flagship-experiences) still applies.
+**20 December 2026 · Local backend tested.** Live AI is for signed-in users only. Guests retain [Guide me, Template studio and My profile](../../README.md#three-ways-to-get-started), writing help, job comparison, all documents, recovery and exports. The [isolated backend](../../backend/README.md) passed a local Google sign-in and Workers AI check on the Free plan with fixed examples. The editor remains local. No public endpoint or billing was enabled.
 
 ## What to try first
 
@@ -31,7 +31,7 @@ All four depend on H04 and approval of the inputs in H01. [Access and interrupti
 
 | ID | Status | Where it helps | Evidence needed to close |
 |---|---|---|---|
-| F01 | In progress | **Guide me and Writing help** · Ask one targeted question when a contribution is unclear. Reuse A03. | [Local API checks](DELIVERY.md#coaching-backend) cover the choice of topic, setting and language. Compare actual question quality with A03 and verify that canceled sign-in preserves edits before enabling the feature. |
+| F01 | In progress | **Guide me and Writing help** · Ask one targeted question when a contribution is unclear. Reuse A03. | [Live backend checks](DELIVERY.md#coaching-backend) returned English and Indonesian questions. Compare their usefulness with A03 and verify that canceled sign-in preserves edits before enabling the feature. |
 | F02 | Next | **My profile and Review** · Use H03 to separate required and preferred items and suggest related phrases. Reuse A01–A05. | The [order desk example](AI-FLOWS.md#what-happened-in-the-current-app) offers the omitted line for confirmation. No silent selection or removal. One call covers the active comparison. |
 | F03 | Later | **Cover letter** · Provide an outline at the blank body, with one example selected locally. | Paired and standalone letters preserve their original text. No remote access to contact details, resume or letter body. |
 | F04 | Later | **Template studio** · If aliases fail, offer up to two related profession starts based on chosen task categories. | Beat local search on unfamiliar roles. Use catalog entries only, explain each option and preserve the chosen design and title. Never send the search string. |
@@ -60,7 +60,7 @@ The link workflow is **paste a supported public job URL → check the extracted 
 | H01 | Decision | Decide independently on sending generic catalog choices, fetching public job links and analyzing selected posting text. | Record each permitted input and the privacy wording. A login never grants consent. No uploads of resumes, answers or saved writing. |
 | H02 | Decision | **Job URL import** after H01 retrieval approval. Start with one documented board. Retrieval itself uses no AI. | A public Greenhouse role previews correctly. Unsupported, expired, private and malformed links fall back safely. No candidate data, tracking parameters or uploads. |
 | H03 | Decision | **One hosted analysis** after H01 inference approval and H04. Extract role, requirements and submission instructions together. | Beat A01/A05 on the same evaluation in each supported language. Verify quotations, measure actual usage and test failures. Reordering and previewing the same result use zero additional calls. |
-| H04 | In progress | **Require sign-in for every AI action.** The pilot checks Google ID tokens and reserves up to three attempts per account per UTC day. | [Local API checks](DELIVERY.md#coaching-backend) cover token rejection, concurrent requests, duplicates, exhaustion and UTC boundaries. Verify sign-out, account changes, incognito and actual costs before rollout. |
+| H04 | In progress | **Require sign-in for every AI action.** The pilot checks Google ID tokens and reserves up to three attempts per account per UTC day. | [Live backend checks](DELIVERY.md#coaching-backend) cover sign-in, a duplicate, a restart and rejection of attempt four. Verify sign-out, account changes, incognito and usage at scale before rollout. |
 | H05 | Later | **Sustainability.** Compare optional hosted capacity with support for self-hosted deployments. | Record observed repeat use, cost per completed application and an explicit owner decision before proposing a paid trial. See [commercial questions](AI-RESEARCH.md#commercial-questions-for-later). |
 
 ## Earlier ideas and decisions

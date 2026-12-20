@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { coachingMessages, parseCoaching, parseQuestions } from '../src/coaching.ts'
+import {
+  coachingMessages,
+  parseCoaching,
+  parseQuestions,
+  questionFormat,
+  readCoachingResult,
+} from '../src/coaching.ts'
 
 const sample = { topic: 'orders', setting: 'family', language: 'en' }
 
@@ -12,9 +18,9 @@ test('only the three previewed catalog choices become a prompt', () => {
   assert.equal(system.role, 'system')
   assert.match(system.content, /Assume no facts/)
   assert.equal(user.role, 'user')
-  assert.match(user.content, /English.*taking orders.*helping family/)
+  assert.match(user.content, /English.*helping a family business.*taking orders/)
   const study = parseCoaching({ topic: 'teamwork', setting: 'study', language: 'id' })
-  assert.match(coachingMessages(study)[1].content, /Indonesian.*sharing tasks.*class assignment/)
+  assert.match(coachingMessages(study)[1].content, /Bahasa Indonesia.*tugas kelas.*pembagian tugas/)
 })
 
 test('all combinations produce one fixed, bounded pair of messages', () => {
@@ -55,9 +61,58 @@ test('reject free text, nested values, inherited names and extra fields', () => 
   }
 })
 
-const english = ['Which orders did you handle?', 'How did you check a customer’s order?']
-const indonesian = ['Apa tugas Anda dalam kelompok?', 'Bagaimana Anda membagi tugas sehari-hari?']
+const english = ['What did you do after taking an order?', 'How did you check a customer’s order?']
+const indonesian = ['Apa yang Anda lakukan dalam kelompok?', 'Bagaimana Anda membagi tugas sehari-hari?']
 const pair = (first) => JSON.stringify([first, english[1]])
+
+test('read a complete Granite chat choice or a single text response through the same validator', () => {
+  const content = JSON.stringify(english)
+  const message = { role: 'assistant', content, refusal: null, function_call: null }
+  const choice = { finish_reason: 'stop', message }
+  const result = { choices: [choice], usage: { prompt_tokens: 97, completion_tokens: 32 } }
+  assert.deepEqual(readCoachingResult(result, 'en'), english)
+  assert.deepEqual(readCoachingResult({ response: content }, 'en'), english)
+  assert.equal(readCoachingResult(result, 'id'), null)
+  for (const invalid of [
+    null,
+    {},
+    { choices: [null] },
+    { choices: [choice, choice] },
+    { ...result, response: content },
+    { response: content, tool_calls: [] },
+    { choices: [{ ...choice, finish_reason: 'length' }] },
+    { choices: [{ ...choice, message: null }] },
+  ])
+    assert.equal(readCoachingResult(invalid, 'en'), null)
+  for (const override of [
+    { role: 'user' },
+    { refusal: 'declined' },
+    { tool_calls: [{}] },
+    { function_call: {} },
+    { content: english },
+    { content: content + '.' },
+    { content: 'Just one question?' },
+    { content: pair('What did you do with the address?') },
+    { content: pair('What did you do with ' + 'a'.repeat(130) + '?') },
+  ]) {
+    assert.equal(
+      readCoachingResult({ choices: [{ ...choice, message: { ...message, ...override } }] }, 'en'),
+      null,
+    )
+  }
+})
+
+test('require the Indonesian question openings in both the schema and validated result', () => {
+  const { prefixItems } = questionFormat('id').json_schema
+  for (const [index, rule] of prefixItems.entries()) {
+    assert.match(indonesian[index], new RegExp(rule.pattern))
+    assert.doesNotMatch('Pertanyaan 1: ' + indonesian[index], new RegExp(rule.pattern))
+  }
+  const response = JSON.stringify(indonesian)
+  assert.deepEqual(readCoachingResult({ response }, 'id'), indonesian)
+  assert.equal(readCoachingResult({ response }, 'en'), null)
+  assert.equal(readCoachingResult({ response: JSON.stringify([...indonesian].reverse()) }, 'id'), null)
+})
 
 test('accept plain English and Indonesian questions, including length boundaries', () => {
   for (const questions of [english, indonesian, ['How are you?', `How ${'a'.repeat(135)}?`]]) {

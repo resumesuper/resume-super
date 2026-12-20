@@ -79,7 +79,7 @@ Use 8,000 Neurons as a **planning allowance** with 20% headroom. Estimated Neuro
 
 ## How to decide
 
-These checks are proposed. Live model and applicant trials have yet to run.
+The [live coaching checks](DELIVERY.md#coaching-backend) used only catalog choices. The following job analysis and applicant trials have yet to run.
 
 1. **Fictional trial.** Create 12 unseen role scenarios in both languages, including informal work, a career change, multiple roles, alternative qualifications, mixed languages, negations and conflicting instructions. Have two reviewers label source lines and acceptable evidence independently, then resolve disagreements. Hold these cases out of prompt writing.
 2. **Compare fairly.** Run today's matcher, hand-written local prompts and reviewed model suggestions on the same 24 cases. If authorized later, add hosted extraction. Record correct labels, useful extra evidence, false suggestions, omitted instructions, time, calls, failures and retries by language. Require zero automatic additions, invented personal claims, hidden-content disclosures or role mix-ups. Adopt a more complex approach only if it finds more useful matches without increasing false suggestions in either language.

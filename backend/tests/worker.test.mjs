@@ -16,7 +16,7 @@ assert.equal(error, undefined)
 const origin = config.vars.APP_ORIGIN
 const client = '123-demo.apps.googleusercontent.com'
 const body = { language: 'en', setting: 'family', topic: 'orders' }
-const questions = ['How did you check an order?', 'What happened after you received it?']
+const questions = ['What did you do after receiving an order?', 'How did you check an order?']
 const { privateKey, publicKey } = await generateKeyPair('RS256')
 const jwk = { ...(await exportJWK(publicKey)), alg: 'RS256', kid: 'mock' }
 
@@ -106,7 +106,14 @@ async function sandbox(t, { enabled = 'true', limit, quotaSecret = 'test'.repeat
                 calls.push(await request.json())
                 const output = outputs.shift()
                 if (output === null) return new Response(null, { status: 503 })
-                return Response.json({ response: output ?? JSON.stringify(questions) })
+                return Response.json({
+                  choices: [
+                    {
+                      finish_reason: 'stop',
+                      message: { role: 'assistant', content: output ?? JSON.stringify(questions) },
+                    },
+                  ],
+                })
               },
             },
           },
@@ -227,6 +234,17 @@ test('concurrent tabs share one quota, one retry key and an isolated model input
   assert.equal(calls.length, 1)
   assert.equal(calls[0].model, '@cf/ibm-granite/granite-4.0-h-micro')
   assert.equal(calls[0].input.max_tokens, 192)
+  const format = calls[0].input.response_format
+  assert.equal(format.type, 'json_schema')
+  assert.equal(format.json_schema.type, 'array')
+  assert.equal(format.json_schema.minItems, 2)
+  assert.equal(format.json_schema.maxItems, 2)
+  for (const [index, q] of questions.entries()) {
+    const pattern = new RegExp(format.json_schema.prefixItems[index].pattern)
+    assert.match(q, pattern)
+    assert.doesNotMatch(q.replace('?', '.'), pattern)
+    assert.doesNotMatch(questions[1 - index], pattern)
+  }
   assert.equal(calls[0].timed, true)
   assert.doesNotMatch(JSON.stringify(calls), /first-account|googleusercontent|Bearer|@gmail/)
   assert.ok(!JSON.stringify(calls).includes(key))

@@ -1,5 +1,11 @@
 import { readLimited } from './body.ts'
-import { coachingMessages, parseCoaching, parseQuestions, type Coaching } from './coaching.ts'
+import {
+  coachingMessages,
+  parseCoaching,
+  questionFormat,
+  readCoachingResult,
+  type Coaching,
+} from './coaching.ts'
 import { accountKey, verifyGoogle } from './identity.ts'
 import { budgetDay, isRequestId } from './usage.ts'
 
@@ -109,12 +115,13 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
         model,
         {
           messages: coachingMessages(attempt.input),
+          response_format: questionFormat(attempt.input.language),
           max_tokens: 192,
-          temperature: 0.3,
+          temperature: 0.1,
         },
         { signal: AbortSignal.timeout(10_000) },
       )
-      const questions = parseQuestions(result.response)
+      const questions = readCoachingResult(result, attempt.input.language)
       if (questions) return reply(200, { questions, remaining, resetAt })
     } catch {
       // Provider errors can contain request details. Do not forward or log them.
