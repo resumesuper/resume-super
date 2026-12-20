@@ -14,6 +14,7 @@ import {
   type Coaching,
 } from './coaching.ts'
 import { analyze } from './analyze.ts'
+import { rewrite } from './rewrite.ts'
 
 export type Action = {
   messages: { role: 'system' | 'user'; content: string }[]
@@ -252,6 +253,7 @@ function professions(input: Coaching): Action {
 // Decode and bound the input before reserving a slot. The reader is used
 // after inference only, and is never passed to the provider.
 export function prepareAction(path: string, value: unknown): Action | null {
+  if (path === '/v1/rewrite') return rewrite(value)
   if (path === '/v1/letter') return letter(value)
   if (path === '/v1/analyze') return analyze(value)
   const input = parseCoaching(value)

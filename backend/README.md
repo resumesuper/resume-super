@@ -1,6 +1,6 @@
 # ResumeSuper AI API
 
-This optional Worker supports the [four local pilot features](../README.md#optional-ai-tools). It verifies a Google ID token and reserves a shared daily attempt before calling Workers AI. The editor, draft storage, exports and manual alternatives work without it. There is no public route or automatic inference.
+This optional Worker supports the [five local pilot features](../README.md#optional-ai-tools). It verifies a Google ID token and reserves a shared daily attempt before calling Workers AI. The editor, draft storage, exports and manual alternatives work without it. There is no public route or automatic inference.
 
 ## Verify locally
 
@@ -45,6 +45,7 @@ All routes in the table expect `Authorization: Bearer <Google ID token>`. The Wo
 | `POST /v1/analyze` | Classify up to six passages in one previewed job excerpt and suggest related terms. | One attempt |
 | `POST /v1/letter` | Return three planning questions for a field and task. | One attempt |
 | `POST /v1/professions` | Rank up to two existing section arrangements and return reviewed reasons. | One attempt |
+| `POST /v1/rewrite` | Suggest a light edit of one reviewed bullet. Return `rewrite` with the allowance fields. | One attempt |
 
 Send the configured origin, JSON content type and a fresh UUIDv4 in `Idempotency-Key` per deliberate POST. Keep the same key when determining whether an attempt was received. The coaching and profession routes take the same three catalog fields. The letter route replaces `setting` with `category`. These three routes have a 256-byte body limit.
 
@@ -61,7 +62,20 @@ Send the configured origin, JSON content type and a fresh UUIDv4 in `Idempotency
 
 Job analysis accepts only `language` and `excerpt`. The JSON body is limited to 8,192 bytes. The excerpt is limited to 2,200 UTF-16 units, 4,096 UTF-8 bytes and 80 source segments. The Worker rejects common contact details, links, markup and invisible controls. These checks cannot identify all personal data. Review the excerpt before sending. Quotes are taken from the previewed text by source ID. Explicit submission directions may be restored from that text when the model omits them. The browser looks for evidence in visible resume lines locally. The Worker never fetches a URL.
 
-An example response contains two fictional questions.
+Rewriting accepts exactly four fields in up to 4,096 JSON bytes. The required `bullet` and optional context in `requirement` must be trimmed, single lines of at most 600 and 500 UTF-16 units respectively. Send an empty string when there is no requirement. The editor must show the actual inputs, ask the writer to remove sensitive information and obtain new consent for each submission. The Worker rejects a missing or false flag before reservation. The flag alone cannot prove that a client showed a consent screen.
+
+```json
+{
+  "language": "en",
+  "bullet": "I helped with testing the checkout page and wrote bug reports for the team.",
+  "requirement": "Test checkout changes.",
+  "consent": true
+}
+```
+
+The model sees just the two text values and instructions in the chosen language. The validator rejects common contact details, instructions embedded in text, malformed output, unchanged wording and some changes to quantities, negations, responsibilities and tools. It can miss inaccurate claims and reject valid improvements. Compare the original against the suggestion, allow manual correction, and require approval before applying it.
+
+An example coaching response contains two fictional questions.
 
 ```json
 {
@@ -71,7 +85,7 @@ An example response contains two fictional questions.
 }
 ```
 
-Display generated content as text. The model input excludes the bearer token, account identifier, IP, resume, answers, URL and files. Only job analysis accepts free text. The `family` setting refers to helping a family business. [Structured output](https://developers.cloudflare.com/workers-ai/features/json-mode/) requests a bounded response per action. The Worker also checks the response independently. Validation cannot guarantee accuracy, language or appropriateness. Keep the applicant’s answer local and require approval before editing a document.
+Display generated content as text. Only job analysis and rewriting accept free text. The model input excludes the bearer token, account identifier, IP, surrounding resume, answer fields, link targets and files. The `family` setting refers to helping a family business. [Structured output](https://developers.cloudflare.com/workers-ai/features/json-mode/) requests a bounded response per action. The Worker also checks the response independently. Validation cannot guarantee accuracy, language or appropriateness.
 
 | Status | Client action |
 |---|---|
@@ -88,7 +102,7 @@ Sign-out and account switching must clear the in-memory credential and outstandi
 - A regional rate limiter allows approximately 30 requests per minute for a daily keyed network identifier. [Rate limits are approximate](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/). The spending decision is made separately.
 - One [SQLite Durable Object](https://developers.cloudflare.com/durable-objects/platform/pricing/) coordinates each UTC day. The transaction checks the request key, three attempts per Google account and 800 total attempts, then inserts one reservation. A second account still draws from the shared allowance. An unavailable ledger blocks inference.
 - Each record contains a sequence, a daily keyed digest of the Google subject and a UUID. A midnight alarm schedules deletion. A stale object rejects new reservations. Avoid planned key rotation during a day, as it changes account identifiers. A retry after midnight is a new attempt.
-- Each reservation permits a single fixed [Granite model](https://developers.cloudflare.com/workers-ai/models/granite-4.0-h-micro/) call. Output limits are 96 tokens for professions, 192 for coaching and letters, and 320 for analysis. The model deadline is ten seconds. Model errors, timeouts and rejected output still count. There are no automatic retries or paid fallbacks.
+- Each reservation permits a single fixed [Granite model](https://developers.cloudflare.com/workers-ai/models/granite-4.0-h-micro/) call. Output limits are 96 tokens for professions, 192 for coaching and letters, 256 for rewrites and 320 for analysis. The model deadline is ten seconds. Model errors, timeouts and rejected output still count. There are no automatic retries or paid fallbacks.
 - The 800-attempt ceiling counts requests. [Two measured examples](../docs/product/DELIVERY.md#coaching-backend) used less than one Neuron each. Longer answers and other usage on an account can exhaust the allowance earlier. [Workers Free](https://developers.cloudflare.com/workers-ai/platform/pricing/) provides the provider-side cutoff. A paid plan can charge overages. Never rely on this counter to prevent billing on a paid account.
 
 ## Before any hosted pilot

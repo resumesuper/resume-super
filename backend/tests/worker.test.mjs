@@ -303,6 +303,50 @@ test('all AI actions require authentication and share one reservation budget acr
   assert.doesNotMatch(JSON.stringify(calls), /one-account|Bearer|googleusercontent|@gmail/)
 })
 
+test('rewrite checks consent before reserving, then shares daily and duplicate limits with other actions', async (t) => {
+  const { send, status, calls, outputs } = await sandbox(t)
+  const token = await credential('fictional-editor')
+  const path = '/v1/rewrite'
+  const fields = { bullet: 'I recorded 15 orders.', requirement: 'Order entry', language: 'en' }
+  const data = JSON.stringify({ ...fields, consent: true })
+  const headers = { 'Idempotency-Key': randomUUID() }
+  assert.equal((await send(null, { path, data })).status, 401)
+  assert.equal((await send(await credential('wrong', 'wrong-app'), { path, data })).status, 401)
+  for (const invalid of [
+    JSON.stringify(fields),
+    JSON.stringify({ ...fields, consent: false }),
+    JSON.stringify({ ...fields, consent: true, resume: 'private' }),
+    data.padEnd(4097),
+  ]) {
+    assert.equal((await send(token, { path, data: invalid, headers })).status, 400)
+  }
+  assert.equal((await status(token)).data.remaining, 3)
+  assert.equal(calls.length, 0)
+  const rewrite = 'Recorded 15 orders.'
+  outputs.push(JSON.stringify({ rewrite }))
+  const ok = await send(token, { path, data: data.padEnd(4096), headers })
+  assert.equal(ok.status, 200)
+  assert.equal(ok.data.rewrite, rewrite)
+  assert.equal(ok.data.remaining, 2)
+  assert.deepEqual(JSON.parse(calls[0].input.messages[1].content), {
+    bullet: fields.bullet,
+    requirement: fields.requirement,
+  })
+  assert.doesNotMatch(JSON.stringify(calls), /fictional-editor|Bearer|googleusercontent|consent/)
+  assert.equal((await send(token, { headers })).status, 409)
+  assert.equal((await send(token, { path, data, headers })).status, 409)
+  assert.equal(calls.length, 1)
+  outputs.push(JSON.stringify({ rewrite: 'Recorded 99 orders.' }))
+  const rejected = await send(token, { path, data })
+  assert.equal(rejected.status, 503)
+  assert.equal(rejected.data.error, 'ai_unavailable')
+  assert.equal(rejected.data.remaining, 1)
+  assert.doesNotMatch(JSON.stringify(rejected.data), /99|orders/)
+  assert.equal((await send(token)).data.remaining, 0)
+  assert.equal((await send(token, { path, data })).status, 429)
+  assert.equal(calls.length, 3)
+})
+
 test('malformed model responses never reach the writer or trigger a retry', async (t) => {
   const { send, outputs, calls, status } = await sandbox(t)
   outputs.push('["<script>untrusted</script>"]')

@@ -10,6 +10,7 @@ const routes = new Map([
   ['/v1/letter', 'POST'],
   ['/v1/professions', 'POST'],
   ['/v1/analyze', 'POST'],
+  ['/v1/rewrite', 'POST'],
 ])
 const allowedHeaders = ['authorization', 'content-type', 'idempotency-key']
 
@@ -86,7 +87,7 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
       )
         return error(415, 'json_required')
       try {
-        const limit = url.pathname === '/v1/analyze' ? 8192 : 256
+        const limit = url.pathname === '/v1/analyze' ? 8192 : url.pathname === '/v1/rewrite' ? 4096 : 256
         const body = await readLimited(request, limit, AbortSignal.timeout(5000))
         const action = prepareAction(url.pathname, JSON.parse(body))
         if (!action) return error(400, 'invalid_input')

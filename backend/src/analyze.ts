@@ -25,7 +25,7 @@ function checkLevel(quote: string, level: string) {
 
 // The writer reviews an excerpt, never a URL or an application. Reject
 // recognizable contact information in addition to the browser's checks.
-function validExcerpt(text: unknown): text is string {
+export function validExcerpt(text: unknown): text is string {
   return (
     typeof text === 'string' &&
     text.length <= 2200 &&
