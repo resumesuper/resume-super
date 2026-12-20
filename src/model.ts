@@ -21,6 +21,7 @@ export const emptyLetter = (): Letter => ({
 export type Entry = Formatted & {
   id: string
   hidden?: boolean
+  image?: string
   title: string
   subtitle: string
   location: string

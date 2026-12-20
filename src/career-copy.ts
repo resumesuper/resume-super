@@ -10,6 +10,7 @@ export type Destination = {
   company: string
   letter: boolean
   photo: boolean
+  projectImages?: boolean
   fallbackName: string
 }
 
@@ -74,11 +75,12 @@ function selectedLine(source: Entry, { index, parts }: Line) {
   return { value, runs: kept }
 }
 
-function selectedRecord({ source, heading, lines }: RecordChoice): Entry[] {
+function selectedRecord({ source, heading, lines }: RecordChoice, projectImages: boolean): Entry[] {
   if (heading && !heading.included) return []
   const format: Record<string, Mark[]> = {}
   const entry: Entry = { id: source.id, title: '', subtitle: '', dates: '', location: '', lines: [] }
   if (heading) {
+    if (projectImages && source.image) entry.image = source.image
     for (const field of ['title', 'subtitle', 'dates', 'location'] as const) {
       entry[field] = source[field]
       if (source.format?.[field]) format[field] = source.format[field]
@@ -97,7 +99,7 @@ function selectedRecord({ source, heading, lines }: RecordChoice): Entry[] {
 export function applicationCopy(
   data: Resume,
   selections: Selection[],
-  { role, company, photo, letter, fallbackName }: Destination,
+  { role, company, photo, projectImages, letter, fallbackName }: Destination,
 ): Resume {
   const format = Object.fromEntries(
     Object.entries(data.format ?? {}).filter(
@@ -112,7 +114,9 @@ export function applicationCopy(
     photo: photo && !data.design.hidePhoto && data.photo.startsWith('data:') ? data.photo : '',
     design: { ...data.design },
     sections: selections.flatMap(({ source, records }) => {
-      const entries = records.flatMap(selectedRecord)
+      const entries = records.flatMap((record) =>
+        selectedRecord(record, !!projectImages && data.design.template === 'canvas-pro'),
+      )
       return entries.length ? [{ ...source, entries }] : []
     }),
     ...(letter ? { letter: { ...emptyLetter(), subject: role, recipient: company } } : {}),

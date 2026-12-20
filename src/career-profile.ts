@@ -127,6 +127,9 @@ export function careerProfile(
     root.className = 'career career-compose'
     const data = source.data
     const groups = profileSelection(data)
+    const hasImages =
+      data.design.template === 'canvas-pro' &&
+      groups.some((g) => g.records.some((r) => r.heading && r.source.image))
     const hasPhoto = !data.design.hidePhoto && data.photo.startsWith('data:')
     root.innerHTML = `${title(say('Tailor a resume', 'Sesuaikan CV'))}
       <div class="career-columns">
@@ -143,6 +146,7 @@ export function careerProfile(
           </div>
           <label class="career-choice"><input type="checkbox" data-letter>${say('Add a matching cover letter', 'Tambahkan surat lamaran senada')}</label>
           <small data-letter-note></small>
+          ${hasImages ? `<label class="career-choice"><input type="checkbox" data-project-images>${say('Include project images', 'Sertakan gambar proyek')}</label>` : ''}
           ${hasPhoto ? `<label class="career-choice"><input type="checkbox" checked data-photo>${say('Include my photo', 'Sertakan foto saya')}</label>` : ''}
           ${
             groups.length
@@ -193,6 +197,7 @@ export function careerProfile(
     const initialRole = role.value
     const company = $<HTMLInputElement>('[data-company]', root)
     const letter = $<HTMLInputElement>('[data-letter]', root)
+    const images = $<HTMLInputElement>('[data-project-images]', root)
     const photo = $<HTMLInputElement>('[data-photo]', root)
     const resumeTab = $('[data-resume-tab]', root)
     const letterTab = $('[data-letter-tab]', root)
@@ -207,6 +212,7 @@ export function careerProfile(
         role: role.value === initialRole ? data.profile.role : role.value.trim(),
         company: company.value.trim(),
         photo: !!photo?.checked,
+        projectImages: !!images?.checked,
         letter: letter.checked,
         fallbackName: say('Resume copy', 'Salinan CV'),
       })
@@ -245,6 +251,7 @@ export function careerProfile(
     }
     if (groups.length) choices(root, groups, update)
     role.oninput = company.oninput = letter.onchange = update
+    if (images) images.onchange = update
     if (photo) photo.onchange = update
     resumeTab.onclick = () => {
       letterView = false

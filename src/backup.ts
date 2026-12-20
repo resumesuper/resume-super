@@ -185,11 +185,15 @@ function resume(value: unknown, legacy: boolean): Resume {
     ids.add(key)
     return key
   }
-  function entry(raw: unknown): Entry {
+  function entry(raw: unknown, project: boolean): Entry {
     const e = fields(
       raw,
-      legacy ? 'title subtitle location dates lines' : 'id hidden title subtitle location dates lines format',
+      legacy
+        ? 'title subtitle location dates lines'
+        : 'id hidden title subtitle location dates lines format' + (project ? ' image' : ''),
     )
+    if (e.image !== undefined)
+      check(typeof e.image === 'string' && e.image.startsWith('data:image/') && e.image.length <= 256 * 1024)
     const lines = list(e.lines, LIMITS.lines).map((line) => text(line, LIMITS.line))
     const details = {
       title: text(e.title),
@@ -200,6 +204,7 @@ function resume(value: unknown, legacy: boolean): Resume {
     return {
       id: legacy ? crypto.randomUUID() : unique(e.id),
       ...(e.hidden === undefined ? {} : { hidden: flag(e.hidden) }),
+      ...(e.image === undefined ? {} : { image: photo(e.image) }),
       ...details,
       lines,
       ...format(e.format, { ...details, ...Object.fromEntries(lines.entries()) }),
@@ -219,7 +224,7 @@ function resume(value: unknown, legacy: boolean): Resume {
       ...(s.column ? { column: s.column } : {}),
       ...format(s.format, { label: text(s.label) }),
       hidden: flag(s.hidden),
-      entries: list(s.entries, LIMITS.entries, 1).map(entry),
+      entries: list(s.entries, LIMITS.entries, 1).map((item) => entry(item, s.kind === 'project')),
     }
   }
   // A heading and an entry field share the same editor lookup table. A
