@@ -52,6 +52,16 @@ Reviewed desktop and narrow Chrome captures from 320 to 1440 CSS pixels in isola
 
 Default initial JavaScript measured 24,153 gzip bytes on the homepage, 43,685 in the example editor and 48,302 on the empty dashboard. Compared with the previous [flagship results](#three-flagship-experiences), the homepage added 2,180 bytes. The empty dashboard has 1,698 bytes left under the shared 50,000-byte limit. These totals exclude images, CSS, fonts and optional modules such as the Indonesian editor translations. The build still warns about the on-demand PDF bundle size.
 
+## Coaching backend
+
+The [optional Worker](../../backend/README.md) has a separate package and lockfile on `codex/ai-backend` from `c22bbe3`. The editor has no dependency on the backend. The pilot verifies a Google ID token per request, reads the remaining allowance and accepts only a catalog topic, setting and language for two follow-up questions. A SQLite Durable Object limits reservations to three per account and 800 overall per UTC day. A failed model attempt still counts. These are pilot request limits. Actual model usage and output quality have yet to be measured.
+
+In `backend/`, `npm run verify` passed formatting, generated Worker types, strict TypeScript and 25 tests. The suite used local signing keys and a simulated AI binding. The Worker ran in Miniflare with SQLite, including concurrent duplicate requests, account exhaustion, three accounts competing for the final shared slot, a failed ledger and rejected model output. The tests exercised all 80 catalog combinations. No personal drafts, hosted AI calls or deployments were involved.
+
+A second run after a fresh, offline lockfile install passed the same 25 checks on Node 22.24.0. The root `npm run verify` passed formatting, TypeScript, the production build and 557 browser checks (277 main, 140 WebKit and 140 Firefox) on a separate copy of `c22bbe3`. Only the scratch Playwright port changed to 14180 to avoid the other checkout. The existing PDF bundle size warning remains. No editor or frontend dependencies changed.
+
+Browser sign-in, multi-tab logout, quality in both languages, live quotas and the [input decision](AI.md#hosted-services-and-decisions) remain open. A signed token stays valid until expiry or the one-hour age limit. Client code must discard it on sign-out. No provider credentials belong in this repository.
+
 ## Guest flow audit
 
 The [journey audit](AI-FLOWS.md) maps the guest experience and four proposed additions in the [tracker](AI.md). Every future live AI action requires sign-in. The identity provider, input permissions and allowance remain open. This review changed documentation only. No authentication, model calls or billing were added.

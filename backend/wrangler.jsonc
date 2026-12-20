@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "resumesuper-ai",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-16",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "vars": { "APP_ORIGIN": "http://127.0.0.1:5173" },
+  "secrets": { "required": ["GOOGLE_CLIENT_ID", "QUOTA_SECRET", "ENABLE_COACHING"] },
+  "ai": { "binding": "AI" },
+  "durable_objects": {
+    "bindings": [{ "name": "BUDGET", "class_name": "DailyBudget" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DailyBudget"] }],
+  "ratelimits": [{ "name": "BURST", "namespace_id": "10482", "simple": { "limit": 30, "period": 60 } }],
+}
