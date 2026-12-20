@@ -60,7 +60,7 @@ test('Creative deep link, full grid, and layout filters present the same collect
   await expect(grid.getByText('Canvas Pro', { exact: true })).toHaveCount(1)
   await page.locator('[data-filter=all]').press('Enter')
   await page.locator('.gallery-layout').selectOption('all')
-  await expect(grid.locator('li')).toHaveCount(40)
+  await expect(grid.locator('li')).toHaveCount(templates.length)
   await toggle.press('Enter')
   await expect(page.locator('.browse [data-next]')).toBeVisible()
 })
@@ -229,4 +229,66 @@ test('a matching letter has both PDF choices and never inherits the resume body'
   expect(creative.pictures).toBeGreaterThan(0)
   expect(standard.pictures).toBe(0)
   await expect(page.locator('#resume')).toHaveAttribute('data-template', 'bloom')
+})
+
+test('portfolio designs carry a project image across layout changes and omit it from standard copies', async ({
+  page,
+}) => {
+  test.setTimeout(60000)
+  await page.goto('/editor/?template=curator')
+  await action(page, 'start-skip').click()
+  const paper = page.locator('#resume')
+  const project = paper.locator('[data-kind=project]')
+  await paper.locator('.fullName').fill('Aruna Hart')
+  await project.locator('.title').fill('Tidal gardens')
+  await project.locator('.body').first().fill('Painted a mural with volunteers.')
+  await project.locator('.project-media').press('Enter')
+  await action(page, 'upload-project').click()
+  await page.locator('#photo-file').setInputFiles('public/previews/neo.webp')
+  const image = project.locator('.project-image')
+  await expect(image).toBeVisible()
+  const change = async (id: string) => {
+    await action(page, 'design').click()
+    await action(page, 'templates').click()
+    await page.locator('button[data-template=' + id + ']').press('Enter')
+    await action(page, 'apply-design').click()
+    await expect(paper).toHaveAttribute('data-template', id)
+  }
+  for (const { id } of templates.filter((t) => t.family === 'portfolio')) {
+    if (id !== 'curator') await change(id)
+    await expect(image).toBeVisible()
+    expect(
+      await image.evaluate((el) => {
+        const rect = el.getBoundingClientRect()
+        const title = el.closest('.entry-head')!.querySelector('.title')!.getBoundingClientRect()
+        return (
+          rect.right <= title.left + 1 ||
+          rect.left >= title.right - 1 ||
+          rect.bottom <= title.top + 1 ||
+          rect.top >= title.bottom - 1
+        )
+      }),
+      id,
+    ).toBe(true)
+    await openOptions(page)
+    const withArt = await readDownload(await save(page, 'download'))
+    expect(withArt.pictures, id).toBeGreaterThan(0)
+    expect(withArt.text).toContain('tidalgardens')
+  }
+  await openOptions(page)
+  const plain = await readDownload(await save(page, 'standard'))
+  expect(plain.pictures).toBe(0)
+  expect(plain.text).toContain('tidalgardens')
+  await change('classic')
+  await expect(image).toBeHidden()
+  await change('curator')
+  await expect(image).toBeVisible()
+  await project.locator('.title').fill('Tidal gardens ' + 'across the city '.repeat(170))
+  await expect(project.locator('.entry-head')).toHaveAttribute('data-stack', '')
+  await expect(image).toBeVisible()
+  await openOptions(page)
+  const split = await readDownload(await save(page, 'download'))
+  expect(split.pages).toBeGreaterThan(1)
+  expect(split.pictures).toBeGreaterThan(0)
+  expect(split.text).toContain('paintedamuralwithvolunteers.')
 })
