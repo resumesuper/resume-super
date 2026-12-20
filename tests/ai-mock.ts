@@ -1,0 +1,67 @@
+import { expect, type Page } from '@playwright/test'
+
+// Browser-only fixtures. No test identity or response is bundled into the app.
+export async function mockAI(
+  page: Page,
+  options: { remaining?: number; delay?: number; status?: number; expires?: number } = {},
+) {
+  const calls: Record<string, string>[] = []
+  let remaining = options.remaining ?? 3
+  await page.route('http://127.0.0.1:18787/v1/**', async (route) => {
+    const req = route.request()
+    const url = new URL(req.url())
+    const headers = {
+      'Access-Control-Allow-Origin': 'http://127.0.0.1:4180',
+      'Access-Control-Allow-Headers': 'Authorization, Idempotency-Key, Content-Type',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    }
+    if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers })
+    if (url.pathname === '/v1/sign-in') {
+      const iat = Math.floor(Date.now() / 1000)
+      const payload = Buffer.from(JSON.stringify({ iat, exp: iat + (options.expires ?? 3600) })).toString(
+        'base64url',
+      )
+      const body = `<button onclick="parent.postMessage({type:'google-id',credential:'fixture.${payload}.fake'},'http://127.0.0.1:4180')">Test Google sign-in</button><script>parent.postMessage({type:'google-ready'},'http://127.0.0.1:4180')</script>`
+      return route.fulfill({ contentType: 'text/html', body })
+    }
+    expect(req.headers().authorization).toMatch(/^Bearer fixture\./)
+    const resetAt = new Date(Date.now() + 86400000).toISOString()
+    if (req.method() === 'GET') return route.fulfill({ headers, json: { remaining, resetAt } })
+    expect(req.headers()['idempotency-key']).toMatch(/^[0-9a-f-]{36}$/)
+    const body = req.postDataJSON()
+    calls.push(body)
+    const results: Record<string, unknown> = {
+      coach: { questions: ['What did you do after receiving an order?', 'How did you check the order?'] },
+      letter: {
+        questions: [
+          'Why are you interested in the role?',
+          'How did you handle orders?',
+          'What would you contribute?',
+        ],
+      },
+      professions: {
+        suggestions: [
+          { id: 'barista', reason: 'Use this to highlight experience taking drink orders.' },
+          { id: 'sales', reason: 'Use this to highlight experience explaining products.' },
+        ],
+      },
+      analyze: {
+        requirements: [
+          { quote: body.excerpt?.split('\n').at(-1), level: 'required', phrase: 'order processing' },
+        ],
+      },
+    }
+    const response = results[url.pathname.slice(4)]
+    if (options.delay) await new Promise((resolve) => setTimeout(resolve, options.delay))
+    await route.fulfill({
+      headers,
+      status: options.status ?? 200,
+      json: { ...(response as object), remaining: --remaining, resetAt },
+    })
+  })
+  return calls
+}
+export async function signInAI(page: Page) {
+  await page.frameLocator('.ai-auth iframe').getByRole('button', { name: 'Test Google sign-in' }).click()
+  await expect(page.locator('.ai-auth iframe')).toHaveCount(0)
+}

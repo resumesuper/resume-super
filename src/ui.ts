@@ -88,7 +88,8 @@ export function contents(data: Resume, sample = false, cover = false, standalone
     return `<div id="hint"><span>${icon('tip')}</span><p id="guide-text" role="status">Select a field to edit it. Empty fields disappear in Preview and your PDF.</p>${tool('dismiss', 'x', 'Dismiss tip')}</div>
     <button class="btn wide" data-action="letter">${icon('back')}${standalone ? 'My documents' : 'Back to resume'}</button><h2>Cover letter</h2>
     <p class="fine">${standalone ? 'This letter has its own contact details and design.' : 'Personal details and design are shared with your resume. Download each document separately.'}</p>
-    ${letterKeys.map((key) => choice('letter-field', 'line', letterLabels[key], 'data-target="letter.' + key + '"')).join('')}`
+    ${letterKeys.map((key) => choice('letter-field', 'line', letterLabels[key], 'data-target="letter.' + key + '"')).join('')}
+    ${choice('letter-plan', 'pencil', 'Plan your letter')}`
 
   const hint = `<div id="hint"><span>${icon('tip')}</span><p><span id="guide-text" role="status">${sample ? 'Try editing this example, or start yours without the sample text or photo.' : 'Select a field to edit it. Empty fields disappear in Preview and your PDF.'}</span>${sample ? '<button data-action="blank">Start with a blank resume</button>' : '<small id="next-hint" hidden>Enter for the next field</small>'}</p>${tool('dismiss', 'x', 'Dismiss tip')}</div>`
   return `${sample ? '' : hint}<h2>Resume sections</h2>

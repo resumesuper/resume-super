@@ -1,0 +1,52 @@
+dialog:has(.ai-letter) {
+  width: min(560px, calc(100% - 24px));
+}
+.ai-letter {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ai-letter > label span {
+  font-weight: 400;
+  color: var(--ui-muted);
+}
+.ai-letter > label textarea.ui-input {
+  padding: 10px;
+  resize: vertical;
+  text-overflow: clip;
+}
+.ai-letter blockquote,
+.letter-approval {
+  border-radius: 12px;
+  background: var(--ui-canvas);
+  padding: 14px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.ai-letter p.letter-after {
+  max-height: 14em;
+  overflow: auto;
+  white-space: pre-wrap;
+  color: var(--ui-ink);
+  margin-top: 8px;
+}
+.ai-letter .ai-out ol {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+.ai-letter .ai-out li + li {
+  margin-top: 8px;
+}
+.ai-letter .ai-out button {
+  display: block;
+  color: var(--ui-blue);
+  font: 600 14px/1.5 var(--ui-font);
+  text-decoration: underline;
+  padding: 5px 0;
+}
+.ai-letter [data-append] {
+  justify-self: end;
+}
+.ai-letter [role='alert'] {
+  color: var(--ui-danger);
+}

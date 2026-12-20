@@ -86,6 +86,56 @@ dialog:has(> .studio) {
 .studio-filter input[type='search'] {
   margin: 0;
 }
+.studio-related:empty {
+  display: none;
+}
+/* Keep the profession list's roving focus separate from the optional form.
+   With no local results the short list and the form share one scroll area. */
+.studio-jobs:has(.studio-related:not(:empty)) {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 6px;
+  scrollbar-width: thin;
+  padding: 6px;
+  margin: -6px;
+}
+.studio-jobs:has(.studio-related:not(:empty)) .studio-roles {
+  flex: none;
+  overflow: visible;
+  padding: 6px 0 0;
+}
+.studio-related {
+  min-width: 0;
+  padding-bottom: var(--s5);
+}
+.studio-related [data-structure] {
+  width: 100%;
+  margin-top: var(--s2);
+  padding: var(--s3);
+  text-align: left;
+  justify-content: space-between;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.studio-related [data-structure] small {
+  display: block;
+  margin-top: var(--s1);
+  color: var(--ui-muted);
+  font: 400 13px/1.45 var(--ui-font);
+}
+.studio-related [data-structure][aria-pressed='false'] svg {
+  visibility: hidden;
+}
+.studio-related [data-structure][aria-pressed='true'] {
+  color: var(--ui-blue-hover);
+  border-color: var(--ui-blue);
+  background: var(--ui-tint);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio-jobs:has(.studio-related:not(:empty)) {
+    scroll-behavior: smooth;
+  }
+}
 .studio-roles,
 .studio-grid {
   overflow: auto;

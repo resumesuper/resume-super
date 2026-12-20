@@ -6,6 +6,7 @@ import { entry, section, type Entry, type Resume } from './model'
 import { renderPaper } from './paper-preview'
 import { $, escape, guide, icon } from './ui'
 import { mentionedSkills, original, setting, suggestBullet, type Facts } from './interview-writing'
+import { followUp } from './ai-coach'
 
 type Path = 'work' | 'project' | 'family' | 'volunteer'
 type Story = Facts & { path: Path; item: Entry; recheck?: boolean }
@@ -85,6 +86,7 @@ export function interview(
     review: 5,
   }
   let step: Step = 'goal'
+  let stopQuestions: (() => void) | undefined
   const paths = {
     work: say('A job or internship', 'Pekerjaan atau magang'),
     family: say('Helping family or a small business', 'Membantu keluarga atau usaha kecil'),
@@ -122,6 +124,7 @@ export function interview(
       : icon('eye') + say('Preview', 'Pratinjau')
   }
   function cleanup() {
+    stopQuestions?.()
     cancelAnimationFrame(frame)
     dialog.removeEventListener('close', cancel)
     root.remove()
@@ -450,7 +453,7 @@ export function interview(
               ),
           body: field(
             'context',
-            say('Who or when', 'Siapa atau kapan'),
+            say('Who, when or another detail', 'Siapa, kapan, atau detail lain'),
             story.context,
             (v) => fact('context', v),
             {
@@ -685,6 +688,8 @@ export function interview(
   }
 
   function show(destination: Step) {
+    stopQuestions?.()
+    stopQuestions = undefined
     step = destination
     if (step === 'review') editing = false
     buttons.length = 0
@@ -736,6 +741,11 @@ export function interview(
       event.preventDefault()
       event.stopPropagation()
       q.next()
+    }
+    if (step === 'context') {
+      const host = document.createElement('div')
+      $('.interview-scroll', form).append(host)
+      stopQuestions = followUp(host, story.path, $<HTMLInputElement>('#answer-context', form))
     }
     cancelAnimationFrame(frame)
     paint()

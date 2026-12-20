@@ -2,7 +2,10 @@ import { kinds, type Kind, type Letter, type Resume } from './model'
 import { writingHint } from './writing'
 import { guidance } from './field-guidance'
 import { readCaret, restoreCaret } from './selection'
-import { $, escape, icon } from './ui'
+import { $, escape, fields, icon } from './ui'
+import { LIMITS } from './backup'
+import { marks } from './marks'
+import { followUp } from './ai-coach'
 
 // Read-only examples have no draft IDs, save commands or editable fields.
 type Job = {
@@ -267,7 +270,52 @@ function showHelp(initial: Example, cover: boolean, role: string, field?: HTMLEl
   const current = field?.closest('.record')?.querySelector('.title')?.textContent
   const hint = writingHint(line)
   const content = $('.writing-content', dialog)
+  let stopQuestions: (() => void) | undefined
+  function clearQuestions() {
+    stopQuestions?.()
+    stopQuestions = undefined
+  }
+  // Work with the selected bullet only. Never send this line to the model.
+  const key = field?.dataset.field
+  const binding = key && fields.get(key)
+  const source = field?.textContent
+  const edit =
+    field && field.closest('.bullet') && binding
+      ? {
+          original: line,
+          limit: input?.maxLength ?? LIMITS.line,
+          phone: !!input,
+          draft: '',
+          current: () =>
+            dialog.open &&
+            field.isConnected &&
+            // WebKit reports isContentEditable=false behind a modal, even
+            // when the underlying editor is still in writing mode.
+            field.getAttribute('contenteditable') === 'plaintext-only' &&
+            !field.closest('[inert], #resume.preview') &&
+            fields.get(key!) === binding &&
+            field.textContent === source &&
+            (!input || (input.isConnected && input.value === line)),
+          append: (suffix: string) => {
+            dismiss()
+            if (input) {
+              // The touch sheet still owns Done, Cancel and pending formatting.
+              input.setRangeText(suffix, line.length, line.length, 'end')
+              input.dispatchEvent(new Event('input', { bubbles: true }))
+              return
+            }
+            field.focus({ preventScroll: true })
+            // Only append plain text. Existing marks keep exactly the same offsets.
+            field.append(suffix)
+            field.dispatchEvent(new CustomEvent('input', { bubbles: true, detail: marks(binding) }))
+            const end = line.length + suffix.length
+            restoreCaret(field, { anchor: end, focus: end })
+            field.scrollIntoView({ block: 'nearest' })
+          },
+        }
+      : undefined
   const choose = (example: Example) => {
+    clearQuestions()
     verbs.setAttribute('aria-pressed', 'false')
     first.setAttribute('aria-pressed', String(example === student))
     work.setAttribute('aria-pressed', String(example === experienced))
@@ -279,6 +327,8 @@ function showHelp(initial: Example, cover: boolean, role: string, field?: HTMLEl
   first.onclick = () => choose(student)
   work.onclick = () => choose(experienced)
   verbs.onclick = async () => {
+    if (verbs.getAttribute('aria-pressed') === 'true') return
+    clearQuestions()
     first.setAttribute('aria-pressed', 'false')
     work.setAttribute('aria-pressed', 'false')
     verbs.setAttribute('aria-pressed', 'true')
@@ -288,9 +338,19 @@ function showHelp(initial: Example, cover: boolean, role: string, field?: HTMLEl
       const { coach } = await import('./coach')
       if (dialog.open && loading.isConnected) {
         coach(content, current || role, line)
+        if (!cover) {
+          const host = document.createElement('div')
+          $('#coach-example', content).before(host)
+          const kind = field?.closest<HTMLElement>('.part')?.dataset.kind
+          const setting =
+            kind === 'school' ? 'study' : kind === 'project' || kind === 'volunteer' ? kind : 'work'
+          stopQuestions = followUp(host, setting, edit)
+        }
         content.scrollTop = 0
       }
     } catch {
+      if (!loading.isConnected) return
+      verbs.setAttribute('aria-pressed', 'false')
       loading.textContent = 'Could not load this tool. Close and try again.'
     }
   }
@@ -300,6 +360,7 @@ function showHelp(initial: Example, cover: boolean, role: string, field?: HTMLEl
   // The native close event runs later and can move the caret after the
   // applicant has already resumed typing. Restore it during dismissal.
   function dismiss() {
+    clearQuestions()
     dialog.close()
     dialog.remove()
     if (input) input.focus({ preventScroll: true })

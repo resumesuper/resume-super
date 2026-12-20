@@ -1,5 +1,6 @@
 import { isText, kinds, type Resume } from './model'
 import { $, icon } from './ui'
+import { negated, tailor } from './ai-tailor'
 import './job-match.css'
 
 // Keep ordinary recruiting language out of the short list. Both languages
@@ -94,6 +95,7 @@ function compare(resume: Resume, text: string, role: string) {
     .sort((a, b) => b.count - a.count || Number(highlighted(b)) - Number(highlighted(a)))
     .slice(0, 24)
   function scan(value: string, where: string) {
+    if (negated(value)) return
     for (const { key } of terms(value, false)) {
       const match = candidates.get(key)
       if (match) match.source ??= where
@@ -133,15 +135,19 @@ export function showJobMatch(resume: Resume, back: () => void, origin?: HTMLElem
     <label for="job-description">${copy('Job description', 'Deskripsi pekerjaan')}</label>
     <textarea id="job-description" rows="5" spellcheck="false" autocomplete="off" autocorrect="off"
       aria-describedby="job-privacy job-error" placeholder="${copy('Paste the duties and requirements here', 'Tempel tugas dan persyaratan di sini')}"></textarea>
-    <p id="job-privacy">${icon('lock')}${copy('Compared on this device. Closing this window clears the text.', 'Perbandingan dilakukan di perangkat ini. Teks dihapus saat jendela ini ditutup.')}</p>
+    <p id="job-privacy">${icon('lock')}${copy('Compare one role on this device. Closing clears the posting.', 'Bandingkan satu posisi di perangkat ini. Teks dihapus saat ditutup.')}</p>
+    <div data-job-import></div>
+    <div data-job-scope></div>
     <div class="job-actions">
       <button type="button" class="btn primary" id="job-compare">${copy('Compare', 'Bandingkan')}</button>
       <button type="button" class="btn text-btn" id="job-back">${icon('back')}${copy('Back to review', 'Kembali ke pemeriksaan')}</button>
     </div>
     <p role="alert" id="job-error"></p>
+    <div data-job-ai></div>
     <section id="job-results" aria-labelledby="job-summary" hidden>
       <h3 id="job-summary" tabindex="-1"></h3>
-      <p>${copy('We look for up to 24 terms in your job title and visible entries, prioritizing repeated words and skill phrases. Different wording may be missed.', 'Kami mencari hingga 24 istilah dalam posisi yang dilamar dan entri yang terlihat. Kata yang sering muncul dan frasa keterampilan diutamakan. Kata lain yang bermakna sama bisa terlewat.')}</p>
+      <p>${copy('The count covers up to 24 terms in your job title and visible entries. A shared word alone cannot confirm experience.', 'Jumlah ini mencakup hingga 24 istilah dalam posisi dan entri yang terlihat. Kata yang sama belum tentu menunjukkan pengalaman.')}</p>
+      <div data-job-local></div>
       <h4>${copy('Not found in your resume', 'Belum ditemukan di CV')}</h4>
       <p>${copy('Only add a skill if you can describe how you used it.', 'Tambahkan keterampilan hanya jika Anda dapat menjelaskan cara menggunakannya.')}</p>
       <ul id="job-missing"></ul>
@@ -155,6 +161,15 @@ export function showJobMatch(resume: Resume, back: () => void, origin?: HTMLElem
   const found = $('#job-found', dialog)
   const missing = $('#job-missing', dialog)
   const warning = $('[role=alert]', dialog)
+  const tools = tailor(dialog, input, {
+    terms,
+    reset,
+    lines: () =>
+      resume.sections
+        .filter((section) => !section.hidden)
+        .flatMap((section) => section.entries.filter((entry) => !entry.hidden))
+        .flatMap((entry) => entry.lines.map((text) => ({ text }))),
+  })
   function reset() {
     results.hidden = true
     summary.textContent = warning.textContent = ''
@@ -164,9 +179,15 @@ export function showJobMatch(resume: Resume, back: () => void, origin?: HTMLElem
   }
   function run() {
     reset()
-    const text = input.value.trim()
-    const terms = text.length <= 30_000 ? compare(resume, text, copy('Job title', 'Posisi yang dilamar')) : []
-    if (!terms.length) {
+    const text = tools.inScope()
+    if (!text && tools.chooseRole()) {
+      warning.textContent = copy('Choose one role to compare.', 'Pilih satu posisi untuk dibandingkan.')
+      tools.chooseRole()?.focus()
+      return
+    }
+    const selected =
+      text.length <= 30_000 ? compare(resume, text, copy('Job title', 'Posisi yang dilamar')) : []
+    if (!selected.length) {
       warning.textContent =
         text.length > 30_000
           ? copy(
@@ -181,7 +202,8 @@ export function showJobMatch(resume: Resume, back: () => void, origin?: HTMLElem
       input.focus()
       return
     }
-    for (const term of terms) {
+    tools.compare()
+    for (const term of selected) {
       const item = document.createElement('li')
       const label = document.createElement('b')
       label.textContent = term.label
@@ -195,8 +217,8 @@ export function showJobMatch(resume: Resume, back: () => void, origin?: HTMLElem
     }
     const count = found.childElementCount
     summary.textContent = id
-      ? `${count} istilah ditemukan · ${terms.length - count} belum ditemukan`
-      : `${count} found · ${terms.length - count} not found`
+      ? `${count} istilah ditemukan · ${selected.length - count} belum ditemukan`
+      : `${count} found · ${selected.length - count} not found`
     for (const list of [found, missing]) {
       if (list.childElementCount) continue
       const empty = document.createElement('li')
@@ -210,7 +232,6 @@ export function showJobMatch(resume: Resume, back: () => void, origin?: HTMLElem
     summary.focus()
     results.scrollIntoView({ block: 'nearest' })
   }
-  input.oninput = reset
   input.onkeydown = (event) => {
     if (!event.isComposing && event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
       event.preventDefault()
@@ -225,8 +246,7 @@ export function showJobMatch(resume: Resume, back: () => void, origin?: HTMLElem
   // Clear both the posting and result fragments before the page freezes.
   function dismiss(review = false) {
     window.removeEventListener('pagehide', leave)
-    input.value = ''
-    reset()
+    tools.clear()
     dialog.close()
     dialog.remove()
     if (review) back()
@@ -244,5 +264,6 @@ export function showJobMatch(resume: Resume, back: () => void, origin?: HTMLElem
   }
   document.body.append(dialog)
   dialog.showModal()
+  tools.attach()
   input.focus()
 }

@@ -5,6 +5,7 @@ import { kinds, type Resume } from './model'
 import { t } from './locale'
 import { $, escape, icon } from './ui'
 import { terms } from './job-match'
+import { negated, tailor } from './ai-tailor'
 import { renderPaper } from './paper-preview'
 import { applicationCopy, profileSelection, type Selection } from './career-copy'
 import './career-profile.css'
@@ -34,12 +35,25 @@ export function careerProfile(
   const resumes = drafts.filter(canBeProfile)
   const master = resumes.find((d) => d.id === masterId)
   let active: HTMLElement
+  let comparison: ReturnType<typeof tailor> | undefined
+  let openingStudio = false
+  function leave() {
+    comparison?.clear()
+    if (dialog.contains(active)) dialog.close()
+  }
 
   // Discard job text on dismissal, including Escape. A queued close from
   // the previous view may arrive after this dialog has already reopened.
   function cleanup() {
     if (dialog.open && dialog.contains(active)) return
+    if (openingStudio) {
+      openingStudio = false
+      active.remove()
+      return
+    }
     dialog.removeEventListener('close', cleanup)
+    window.removeEventListener('pagehide', leave)
+    comparison?.clear()
     active.remove()
   }
 
@@ -154,14 +168,22 @@ export function careerProfile(
               ? `<details class="career-match">
             <summary>${icon('tip')}${say('Find matches in a job posting', 'Cari kecocokan dengan lowongan')}${icon('down')}</summary>
             <label>${say('Paste the job description', 'Tempel deskripsi pekerjaan')}
-              <textarea class="ui-input" autocomplete="off" spellcheck="false" rows="4" maxlength="20000"></textarea>
+              <textarea class="ui-input" autocomplete="off" autocorrect="off" spellcheck="false" rows="4"></textarea>
             </label>
-            <small>${say('Checked on this device. The posting is never saved.', 'Diperiksa di perangkat ini. Teks lowongan tidak disimpan.')}</small>
+            <small>${say('Find matches for one role on this device. The posting is never saved.', 'Cari kecocokan untuk satu posisi di perangkat ini. Teks lowongan tidak disimpan.')}</small>
+            <div data-job-import></div>
+            <div data-job-scope></div>
             <div class="career-match-buttons">
               <button class="ui-button" type="button" data-find>${say('Find matches', 'Cari kecocokan')}</button>
-              <button class="ui-button ui-primary" type="button" data-only hidden>${say('Keep only matches', 'Pilih yang cocok saja')}</button>
             </div>
-            <p role="status"></p>
+            <div data-job-ai></div>
+            <p role="status" data-job-status></p>
+            <div data-job-local></div>
+            <div data-exclusions></div>
+            <div class="career-match-buttons">
+              <button class="ui-button ui-primary" type="button" data-only hidden>${say('Keep only matches', 'Pilih yang cocok saja')}</button>
+              <button class="ui-button" type="button" data-undo-filter hidden>${say('Undo filter', 'Urungkan filter')}</button>
+            </div>
           </details>
           <div class="career-select">
             <h3>${say('What to include', 'Pilih isi CV')}</h3>
@@ -187,12 +209,19 @@ export function careerProfile(
         <button type="button" class="ui-button" data-design>${icon('design')}${say('Choose design', 'Pilih desain')}</button>
         <button type="button" class="ui-button ui-primary" data-copy>${icon('copy')}${say('Create copy', 'Buat salinan')}</button>
       </div>`
-    const restore = () => show(root)
+    const restore = () => {
+      openingStudio = false
+      show(root)
+      comparison?.attach()
+    }
     $('[data-edit]', root).onclick = () => {
       dialog.close()
       actions.edit(source.id)
     }
-    $('[data-switch]', root).onclick = () => picker(restore)
+    $('[data-switch]', root).onclick = () => {
+      comparison?.detach()
+      picker(restore)
+    }
 
     const role = $<HTMLInputElement>('[data-role]', root)
     const initialRole = role.value
@@ -250,7 +279,10 @@ export function careerProfile(
               `${next.sections.length} dari ${groups.length} bagian`,
             )
     }
-    if (groups.length) choices(root, groups, update)
+    if (groups.length) {
+      comparison = choices(root, groups, update)
+      window.addEventListener('pagehide', leave)
+    }
     role.oninput = company.oninput = letter.onchange = update
     if (images) images.onchange = update
     if (photo) photo.onchange = update
@@ -272,6 +304,8 @@ export function careerProfile(
       )
     }
     design.onclick = () => {
+      openingStudio = true
+      comparison?.detach()
       dialog.close()
       actions.studio(source, structuredClone(result()), () => {
         restore()
@@ -296,6 +330,16 @@ function choices(root: HTMLElement, groups: Selection[], update: () => void) {
   const host = $('[data-groups]', root)
   const rows: { item: Item; parent?: Item; box: HTMLInputElement; badge: HTMLElement }[] = []
   const sections: { box: HTMLInputElement; items: Item[] }[] = []
+  const headings = new Set<Item>()
+  const matches = new Set<Item>()
+  const keep = new Set<Item>()
+  const description = $<HTMLTextAreaElement>('textarea', root)
+  const status = $('[data-job-status]', root)
+  const only = $('[data-only]', root)
+  const undo = $('[data-undo-filter]', root)
+  const exclusions = $('[data-exclusions]', root)
+  let previous: Set<Item> | undefined
+  let compared = false
 
   function sync() {
     for (const { item, box } of rows) box.checked = item.included
@@ -303,6 +347,7 @@ function choices(root: HTMLElement, groups: Selection[], update: () => void) {
       box.checked = items.every((item) => item.included)
       box.indeterminate = !box.checked && items.some((item) => item.included)
     }
+    renderFilter()
     update()
   }
 
@@ -333,6 +378,7 @@ function choices(root: HTMLElement, groups: Selection[], update: () => void) {
       const entry = document.createElement('div')
       entry.className = 'career-entry'
       if (heading) {
+        headings.add(heading)
         const select = row(entry, heading)
         select.parentElement!.classList.add('career-heading')
         items.push(heading)
@@ -361,26 +407,123 @@ function choices(root: HTMLElement, groups: Selection[], update: () => void) {
     host.append(group)
   }
 
-  const matches = new Set<Item>()
-  const description = $<HTMLTextAreaElement>('textarea', root)
-  const status = $('.career-match [role=status]', root)
-  const only = $('[data-only]', root)
+  function planned() {
+    const items = new Set<Item>()
+    for (const { item, parent } of rows) {
+      if (!item.included || (!matches.has(item) && !keep.has(item))) continue
+      items.add(item)
+      if (parent) items.add(parent)
+    }
+    return items
+  }
+
+  function retain(line: { text: string }) {
+    const row = rows.find(({ item }) => item === line)
+    if (!row) return
+    row.item.included = true
+    if (row.parent) row.parent.included = true
+    keep.add(row.item)
+    sync()
+  }
+
+  function renderFilter() {
+    exclusions.replaceChildren()
+    undo.hidden = !previous
+    const next = planned()
+    const omitted = rows.filter(({ item }) => item.included && !next.has(item))
+    only.hidden = !compared || !next.size || !omitted.length
+    if (only.hidden) return
+    const card = document.createElement('div')
+    card.className = 'tailor-plan'
+    card.innerHTML =
+      '<strong>' +
+      say(
+        `Filtering will leave out ${omitted.length} ${omitted.length === 1 ? 'item' : 'items'}`,
+        `${omitted.length} item akan dikecualikan dari salinan`,
+      ) +
+      '</strong>'
+    const list = document.createElement('div')
+    const more = document.createElement('button')
+    more.type = 'button'
+    more.className = 'ui-button ui-quiet'
+    more.textContent = say('Show all exclusions', 'Lihat semua pengecualian')
+    const show = (limit: number) => {
+      for (const { item } of omitted.slice(list.childElementCount, limit)) {
+        const entry = document.createElement('div')
+        entry.setAttribute('role', 'group')
+        entry.setAttribute('aria-label', item.text)
+        entry.innerHTML =
+          '<span>' +
+          escape(item.text) +
+          '</span><button type="button" class="ui-button">' +
+          say('Keep', 'Sertakan') +
+          '</button>'
+        $('button', entry).onclick = () => {
+          retain(item)
+          const target = exclusions.querySelector('button') ?? (only.hidden ? $('[data-find]', root) : only)
+          target.focus()
+        }
+        list.append(entry)
+      }
+    }
+    show(3)
+    card.append(list)
+    if (omitted.length > 3) {
+      more.onclick = () => {
+        show(omitted.length)
+        more.remove()
+        list.querySelectorAll('button')[3]?.focus()
+      }
+      card.append(more)
+    }
+    exclusions.append(card)
+  }
+
   function clear() {
+    if (!compared && !keep.size && !status.textContent) return
+    compared = false
+    previous = undefined
+    undo.hidden = true
+    exclusions.replaceChildren()
     only.hidden = true
     status.textContent = ''
     matches.clear()
+    keep.clear()
     for (const { badge } of rows) {
       badge.hidden = true
       badge.textContent = ''
     }
   }
-  description.oninput = () => {
-    if (status.textContent) clear()
-  }
+  const comparison = tailor(root, description, {
+    terms,
+    reset: clear,
+    lines: () => rows.map(({ item }) => item).filter((item) => !headings.has(item)),
+    keep: retain,
+  })
   $('[data-find]', root).onclick = () => {
-    clear()
-    const wanted = new Set(Array.from(terms(description.value, true), (term) => term.key))
+    const excerpt = comparison.inScope()
+    if (!excerpt) {
+      const selector = comparison.chooseRole()
+      status.textContent = selector
+        ? say('Choose one role to compare.', 'Pilih satu posisi untuk dibandingkan.')
+        : say('Paste a job description first.', 'Tempel deskripsi pekerjaan terlebih dahulu.')
+      const target = selector ?? description
+      target.focus()
+      return
+    }
+    if (excerpt.length > 30_000) {
+      status.textContent = say(
+        'Highlight a passage of up to 30,000 characters.',
+        'Sorot kutipan hingga 30.000 karakter.',
+      )
+      description.focus()
+      return
+    }
+    comparison.compare()
+    compared = true
+    const wanted = new Set(Array.from(terms(excerpt, true), (term) => term.key))
     for (const { item, badge } of rows) {
+      if (negated(item.text)) continue
       for (const term of terms(item.text, false)) {
         if (!wanted.has(term.key)) continue
         matches.add(item)
@@ -389,33 +532,42 @@ function choices(root: HTMLElement, groups: Selection[], update: () => void) {
         break
       }
     }
-    only.hidden = !matches.size
+    renderFilter()
     status.textContent = matches.size
       ? say(
           `Shared words in ${matches.size} items. Review the highlights below before choosing.`,
           `Ada kata yang sama di ${matches.size} item. Periksa hasil di bawah sebelum memilih.`,
         )
-      : description.value.trim()
-        ? say(
-            'No shared keywords found. Pick the most relevant items yourself.',
-            'Tidak ada kata kunci yang sama. Pilih sendiri item yang paling relevan.',
-          )
-        : say('Paste a job description first.', 'Tempel deskripsi pekerjaan terlebih dahulu.')
+      : say(
+          'No shared keywords found. Pick the most relevant items yourself.',
+          'Tidak ada kata kunci yang sama. Pilih sendiri item yang paling relevan.',
+        )
   }
   only.onclick = () => {
-    for (const { item, parent } of rows) {
-      item.included = matches.has(item)
-      if (parent && item.included) parent.included = true
-    }
+    const next = planned()
+    if (!next.size) return
+    previous = new Set(rows.filter(({ item }) => item.included).map(({ item }) => item))
+    for (const { item } of rows) item.included = next.has(item)
     sync()
     status.textContent = say(
       'Matching items selected. You can add anything else below.',
       'Item yang cocok dipilih. Anda bisa menambahkan item lain di bawah.',
     )
+    undo.focus()
+  }
+  undo.onclick = () => {
+    if (!previous) return
+    for (const { item } of rows) item.included = previous.has(item)
+    previous = undefined
+    sync()
+    status.textContent = say('Previous selection restored.', 'Pilihan sebelumnya dipulihkan.')
+    only.focus()
   }
   $('[data-all]', root).onclick = () => {
     for (const { item } of rows) item.included = true
+    previous = undefined
     sync()
     if (matches.size) status.textContent = say('All items selected.', 'Semua item dipilih.')
   }
+  return comparison
 }

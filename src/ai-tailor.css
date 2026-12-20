@@ -1,0 +1,121 @@
+[data-job-scope]:not(:empty),
+[data-job-import]:not(:empty),
+[data-job-ai]:not(:empty) {
+  margin-block: var(--s3);
+}
+[data-job-scope] .ui-input {
+  margin-top: var(--s1);
+  display: block;
+  width: 100%;
+}
+[data-job-scope] label,
+.tailor-results,
+.tailor-plan {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ui-ink);
+  overflow-wrap: anywhere;
+}
+[data-job-scope] > span {
+  display: block;
+  margin-bottom: var(--s2);
+  max-height: 6.5em;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+[data-job-scope] select {
+  max-width: 100%;
+}
+#tailor-hint:not([hidden]) {
+  display: block;
+  margin: var(--s2) 0;
+  color: var(--ui-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+#tailor-hint + button[hidden] {
+  display: none;
+}
+.tailor-results,
+.tailor-plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-block: var(--s4);
+}
+.tailor-card {
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-line);
+  padding: var(--s3);
+  margin-top: var(--s2);
+  display: grid;
+  gap: var(--s2);
+  grid-template-columns: minmax(0, 1fr);
+}
+.tailor-card > span {
+  background: var(--ui-canvas);
+  color: var(--ui-muted);
+  border-radius: 6px;
+  padding: 3px var(--s2);
+  font-size: 12px;
+  font-weight: 650;
+  justify-self: start;
+}
+.tailor-card[data-level='required'] > span {
+  color: var(--ui-blue-hover);
+  background: var(--ui-tint);
+}
+.tailor-card[data-level='preferred'] > span {
+  color: var(--ui-teal);
+  background: var(--ui-mint);
+}
+.tailor-card[data-level='instruction'] > span {
+  color: #805011;
+  background: #fff3dd;
+}
+.tailor-results small {
+  display: block;
+  color: var(--ui-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.tailor-line {
+  border-inline-start: 3px solid var(--ui-line);
+  padding-inline-start: var(--s3);
+  display: flex;
+  gap: var(--s1);
+  flex-wrap: wrap;
+}
+.tailor-line > div {
+  width: 100%;
+}
+.tailor-plan {
+  color: #71440b;
+  background: #fff7e9;
+  padding: var(--s3);
+  border-radius: var(--ui-radius);
+  gap: var(--s2);
+}
+.tailor-plan > div > div {
+  color: var(--ui-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  flex-wrap: wrap;
+  border-top: 1px solid #f1debd;
+  padding: var(--s1) 0;
+}
+.tailor-plan span {
+  flex: 1 1 108px;
+}
+.tailor-line .ui-button,
+.tailor-plan .ui-button {
+  padding: var(--s2) var(--s3);
+  border-radius: 9px;
+  font-size: 13px;
+  color: var(--ui-blue);
+}
+.career-match-buttons:has(> [data-only][hidden] + [data-undo-filter][hidden]) {
+  display: none;
+}

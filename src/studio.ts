@@ -7,6 +7,8 @@ import { t } from './locale'
 import { renderPaper } from './paper-preview'
 import { professions, say, starterSections, type Profession } from './professions'
 import { $, escape, guide, icon, projectPrompts } from './ui'
+import { coachFields } from './ai-catalog'
+import { mountAI } from './ai-panel'
 import './studio.css'
 
 type Options = {
@@ -24,9 +26,28 @@ const design = (id: string) => templates.find((x) => x.id === id) ?? templates[0
 const columnLabel = (two: boolean) =>
   two ? say('Two columns', 'Dua kolom') : say('One column', 'Satu kolom')
 
+// Resolve common alternate titles locally before offering a remote request.
+const aliases = new Map([
+  ['software developer', 'software-engineer'],
+  ['programmer', 'software-engineer'],
+  ['pengembang perangkat lunak', 'software-engineer'],
+  ['it help desk', 'support'],
+  ['human resources', 'hr'],
+  ['hrd', 'hr'],
+  ['customer support', 'customer'],
+  ['cs', 'customer'],
+  ['office assistant', 'admin'],
+  ['staf admin', 'admin'],
+])
+const searchKey = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/[-\s]+/g, ' ')
+    .trim()
+
 // Show instructional copy on a fresh page only. These objects never enter
 // editing, storage or export. Existing work uses the read-only paper renderer.
-export function outline(data: Resume, job?: Profession) {
+export function outline(data: Resume, job?: Profession, hints = job) {
   const preview = structuredClone(data)
   preview.profile = {
     ...preview.profile,
@@ -69,8 +90,8 @@ export function outline(data: Resume, job?: Profession) {
             )
           : s.kind === 'school'
             ? say('Include relevant coursework or honors.', 'Cantumkan mata kuliah atau penghargaan terkait.')
-            : s.kind === 'work' && job
-              ? prompt(job)
+            : s.kind === 'work' && hints
+              ? prompt(hints)
               : s.kind === 'language'
                 ? say('Languages you speak', 'Bahasa yang Anda kuasai')
                 : s.kind === 'certificate'
@@ -87,6 +108,10 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
   root.className = 'studio'
   root.translate = false
   let job = fresh ? professions.find((j) => j.slug === options.role) : undefined
+  // A related profession contributes only its section order and prompts.
+  // The writer's title, search, font, color and template remain independent.
+  let structure: Profession | undefined
+  let stopAI: (() => void) | undefined
   const style = { ...source.design, template: templateId(source.design.template) }
   // Keep the original within reach while trying different styles. Swapping
   // designs should never move the card under a pointer or keyboard focus.
@@ -121,6 +146,7 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
     ${fields.map((f, i) => `<option value="${i}">${named(f)}</option>`).join('')}</select>
     </div>
     <div class="studio-roles"></div>
+    <div class="studio-related"></div>
     </div>
     <div class="studio-looks">
       <div class="studio-personalize">
@@ -181,6 +207,8 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
   })
   const cleanup = () => {
     if (dialog.open && dialog.contains(root)) return
+    stopAI?.()
+    stopAI = undefined
     dialog.removeEventListener('close', cleanup)
     dialog.removeEventListener('cancel', cancel)
     resize.disconnect()
@@ -198,12 +226,14 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
   const collection = $<HTMLSelectElement>('[data-collection]', root)
   const face = $<HTMLSelectElement>('[data-face]', root)
   const roles = $('.studio-roles', root)
+  const related = $('.studio-related', root)
   const grid = $('.studio-grid', root)
   sheet.dataset.size = source.design.paper
   const paletteBox = $('.studio-palette', root)
   const result = (guided = false): Resume => {
-    if (!fresh || (guided && !job)) return { ...source, design: { ...style } }
-    if (!job) {
+    const start = structure ?? job
+    if (!fresh || (guided && !start)) return { ...source, design: { ...style } }
+    if (!start) {
       const family = design(style.template).family
       return {
         ...source,
@@ -214,9 +244,9 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
     return {
       ...source,
       design: { ...style },
-      name: named(job),
-      profile: { ...source.profile, role: named(job) },
-      sections: starterSections(job),
+      name: job ? named(job) : source.name,
+      profile: { ...source.profile, role: job ? named(job) : source.profile.role },
+      sections: starterSections(start),
     }
   }
   // Keep long lists a single Tab stop while preserving direct keyboard
@@ -276,20 +306,26 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
   function paint() {
     const d = design(style.template)
     const data = result()
-    if (!renderPaper(paper, fresh ? outline(data, job) : data, d.id, options.letter)) {
+    const start = structure ?? job
+    if (!renderPaper(paper, fresh ? outline(data, job, start) : data, d.id, options.letter)) {
       paper.innerHTML = `<img alt="" src="${guide(d.id, options.letter)}">`
     }
-    const note = job
+    const note = start
       ? data.sections.map((s) => s.label).join(' · ')
       : options.letter
         ? say('Cover letter preview', 'Pratinjau surat lamaran')
         : t(notes[d.id])
+    const title = structure
+      ? say(named(structure) + ' sections', 'Bagian ' + named(structure))
+      : job && named(job)
     $('.studio-caption', root).innerHTML =
-      `<b>${job ? escape(named(job)) + ' · ' : ''}${d.name}</b><span>${escape(note)}</span>`
+      `<b>${title ? escape(title) + ' · ' : ''}${d.name}</b><span>${escape(note)}</span>`
     for (const el of grid.querySelectorAll<HTMLElement>('button'))
       el.setAttribute('aria-pressed', String(el.dataset.styleId === d.id))
     for (const el of roles.querySelectorAll<HTMLElement>('button'))
-      el.setAttribute('aria-pressed', String(el.dataset.job === (job?.slug ?? '')))
+      el.setAttribute('aria-pressed', String(!structure && el.dataset.job === (job?.slug ?? '')))
+    for (const el of related.querySelectorAll<HTMLElement>('[data-structure]'))
+      el.setAttribute('aria-pressed', String(el.dataset.structure === structure?.slug))
     tabStop(grid, grid.querySelector<HTMLElement>('[aria-pressed=true]'))
     tabStop(roles, job ? roles.querySelector<HTMLElement>('[aria-pressed=true]') : null)
     for (const el of paletteBox.querySelectorAll<HTMLElement>('button'))
@@ -319,27 +355,63 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
     swatches()
     paint()
   }
+  function suggest() {
+    const id = document.documentElement.lang === 'id'
+    stopAI = mountAI(related, {
+      kind: 'professions',
+      id,
+      label: say('Suggest professions with AI', 'Cari saran profesi dengan AI'),
+      fields: coachFields(id),
+      onResult: ({ suggestions }, slot) => {
+        if (!Array.isArray(suggestions) || !suggestions.length || suggestions.length > 2)
+          throw new Error('Unexpected profession suggestions')
+        const seen = new Set<string>()
+        const choices = suggestions.map(({ id, reason }) => {
+          const match = professions.find((j) => j.slug === id)
+          if (!match || seen.has(id) || typeof reason !== 'string' || !reason.trim() || reason.length > 240)
+            throw new Error('Unexpected profession suggestion')
+          seen.add(id)
+          const label = say('Use ' + named(match) + ' sections', 'Gunakan bagian ' + named(match))
+          const order = starterSections(match)
+            .map((s) => s.label)
+            .join(' · ')
+          return `<button class="ui-button" type="button" data-structure="${match.slug}" aria-pressed="${structure === match}">
+            <span><b>${escape(label)}</b><small>${escape(reason)}</small><small>${escape(order)}</small></span>${icon('check')}</button>`
+        })
+        slot.innerHTML =
+          `<p>${say('Choose a section order. Your title and design stay the same.', 'Pilih urutan bagian. Judul dan desain Anda tetap sama.')}</p>` +
+          choices.join('')
+      },
+    })
+  }
   function fill() {
-    const q = input.value.trim().toLowerCase()
-    const jobs = professions.filter(
+    stopAI?.()
+    stopAI = undefined
+    const q = searchKey(input.value)
+    const alias = aliases.get(q)
+    const matches = professions.filter(
       (j) =>
-        (!filter.value || j.field === fields[Number(filter.value)]) &&
-        [j.en, j.id, j.field.en, j.field.id].some((name) => name.toLowerCase().includes(q)),
+        j.slug === alias || [j.en, j.id, j.field.en, j.field.id].some((name) => searchKey(name).includes(q)),
     )
+    const jobs = matches.filter((j) => !filter.value || j.field === fields[Number(filter.value)])
     roles.innerHTML =
       (jobs.length
         ? ''
-        : `<p>${say('No matches. Try another title or start with general sections.', 'Tidak ada hasil. Coba jabatan lain atau gunakan bagian umum.')}</p>`) +
+        : matches.length
+          ? `<p>${say('No matches in this field. Try All fields.', 'Tidak ada hasil di bidang ini. Coba Semua bidang.')}</p>`
+          : `<p>${say('No matches. Try another title or start with general sections.', 'Tidak ada hasil. Coba jabatan lain atau gunakan bagian umum.')}</p>`) +
       jobs
         .map(
-          (j) => `<button data-job="${j.slug}" aria-pressed="${job === j}">
+          (j) => `<button data-job="${j.slug}" aria-pressed="${!structure && job === j}">
       <img src="${guide(j.template)}" alt="" loading="lazy">
       <span><b>${named(j)}</b><small>${named(j.field)} · ${design(j.template).name}</small></span>${icon('check')}</button>`,
         )
         .join('') +
-      `<button data-job="" aria-pressed="${!job}">${icon('page')}${say('Use general sections', 'Gunakan bagian umum')}${icon('check')}</button>`
+      `<button data-job="" aria-pressed="${!structure && !job}">${icon('page')}${say('Use general sections', 'Gunakan bagian umum')}${icon('check')}</button>`
+    if (fresh && q && !matches.length) suggest()
     tabStop(roles, job ? roles.querySelector<HTMLElement>('[aria-pressed=true]') : null)
     roles.scrollTop = 0
+    $('.studio-jobs', root).scrollTop = 0
   }
   function scrollToChoice(area: HTMLElement) {
     const selected =
@@ -374,18 +446,25 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
         result(true),
         () => {
           attach()
+          if (input.value) fill()
           dialog.showModal()
           $('[data-guided]', root).focus()
         },
-        job ? prompt(job) : undefined,
+        structure ? prompt(structure) : job ? prompt(job) : undefined,
       )
     else if ('adjust' in cmd) {
       zoom(false)
       mode(false)
       $('[data-mode=looks]', root).focus()
     } else if (cmd.mode) mode(cmd.mode === 'jobs')
-    else if ('job' in cmd) {
+    else if (cmd.structure) {
+      structure = professions.find((j) => j.slug === cmd.structure)
+      paint()
+    } else if ('job' in cmd) {
+      const keepDesign = structure && !cmd.job
+      structure = undefined
       job = professions.find((j) => j.slug === cmd.job)
+      if (keepDesign) return paint()
       const id = job?.template ?? templateId(source.design.template)
       if (!grid.querySelector(`[data-style-id="${id}"]`)) {
         collection.value = ''

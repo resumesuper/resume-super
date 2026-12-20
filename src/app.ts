@@ -6,6 +6,7 @@ import { edited, marks, toggle, put, renderMarks, placeLine, spliceLines, splitL
 import { installGuidance } from './guidance'
 import {
   createResume,
+  emptyLetter,
   entry,
   History,
   isDesignChoice,
@@ -959,6 +960,25 @@ document.addEventListener('click', (e) => {
     case 'letter-field':
       focusField(el.dataset.target!)
       break
+    case 'letter-plan': {
+      const source = data
+      const body = source.letter?.body ?? ''
+      const current = () => cover && !preview && source === data && (data.letter?.body ?? '') === body
+      loadTool('Plan your letter', async () => {
+        const { planLetter } = await import('./ai-letter')
+        return () => {
+          if (!current()) return
+          modal('Plan your letter', '<div class="ai-letter" translate="no"></div>')
+          planLetter($('.ai-letter', dialog), source, standalone(), current, (text) => {
+            if (!current()) return
+            dialog.close()
+            update(() => ((data.letter ??= emptyLetter()).body = text))
+            focusField('letter.body', false)
+          })
+        }
+      })
+      break
+    }
     case 'continue-writing': {
       const editable = all('.field:not(.section-name)', resume).filter(
         (field) => field.getClientRects().length,

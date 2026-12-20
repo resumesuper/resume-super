@@ -9,6 +9,7 @@ import { id as imports } from './importer-id'
 
 const id: Record<string, string> = {
   ...inspection,
+  'Plan your letter': 'Rancang surat Anda',
   'Suggested sections': 'Bagian yang disarankan',
   'Stories and publications': 'Artikel dan publikasi',
   'Projects and tools': 'Proyek dan alat',

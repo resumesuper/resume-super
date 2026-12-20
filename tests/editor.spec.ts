@@ -296,11 +296,16 @@ test('first application can be completed with the keyboard alone', async ({ page
   await tabTo('[data-action=review-end]')
   await expect(page.locator('.review-end')).toBeInViewport({ ratio: 1 })
   await page.keyboard.press('Enter')
+  // Review loads on demand. Wait for its controls before counting Tab presses
+  // so they don't all land on the temporary loading dialog's Close button.
+  const review = page.getByRole('dialog', { name: 'Review your resume' })
+  await expect(review.locator('[data-action=plain-text]')).toBeVisible()
   await tabTo('[data-action=plain-text]')
   await page.keyboard.press('Enter')
   await expect(page.locator('.reading')).toContainText('Sam Rivera')
   await tabTo('[data-action=review-back]')
   await page.keyboard.press('Enter')
+  await expect(review.locator('[data-action=review-preview]')).toBeVisible()
   await tabTo('[data-action=review-preview]')
   await page.keyboard.press('Enter')
   await expect(page.locator('#resume')).toHaveClass(/preview/)

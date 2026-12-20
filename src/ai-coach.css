@@ -1,0 +1,94 @@
+.follow-up {
+  min-width: 0;
+  font-size: 14px;
+  color: var(--ui-text);
+}
+.interview-scroll .follow-up {
+  margin-top: var(--s3);
+}
+.coach-content .follow-up {
+  margin-bottom: var(--s3);
+}
+.follow-tools,
+.follow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1);
+}
+.follow-remote {
+  min-width: 0;
+  max-width: 100%;
+}
+.follow-remote:has(select, iframe, .follow-question) {
+  flex-basis: 100%;
+}
+.follow-up .follow-pick,
+.follow-actions .ui-button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  padding-inline: var(--s2);
+}
+.follow-pick svg {
+  color: var(--ui-teal);
+}
+.follow-pick[aria-expanded='true'] {
+  background: var(--ui-mint);
+  color: var(--ui-teal);
+}
+.follow-local,
+.follow-answer {
+  margin-top: var(--s2);
+  padding: var(--s4);
+  background: var(--ui-canvas);
+  border-radius: var(--ui-radius);
+}
+.coach-content :is(.follow-local, .follow-answer) {
+  background: var(--ui-surface);
+}
+.follow-up :is(.follow-local, .follow-answer) label {
+  display: block;
+  margin: 0 0 var(--s2);
+  font-weight: 600;
+}
+.follow-up .follow-local .ui-input,
+.follow-up .follow-answer textarea {
+  display: block;
+  width: 100%;
+  margin: 0;
+  resize: vertical;
+}
+.follow-up .follow-local .ui-input {
+  background: white var(--ui-chevron) no-repeat right var(--s3) center / 18px;
+  padding: var(--s2) var(--s10) var(--s2) var(--s3);
+}
+.follow-question {
+  margin-block: var(--s3);
+  font-weight: 600;
+  color: var(--ui-ink);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.follow-preview {
+  margin-top: var(--s3);
+}
+.follow-preview > div {
+  max-height: 12em;
+  overflow: auto;
+  margin: var(--s1) 0 var(--s3);
+  padding-left: var(--s3);
+  border-left: 3px solid var(--ui-teal);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
+.follow-preview small {
+  display: block;
+  margin-bottom: var(--s2);
+  font-size: 13px;
+}
+.follow-answer [role='alert'] {
+  color: var(--ui-danger);
+}

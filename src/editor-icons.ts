@@ -3,6 +3,8 @@
 import * as lucide from 'lucide'
 
 const icons = {
+  spark: lucide.Sparkles,
+  link: lucide.Link2,
   library: lucide.FolderOpen,
   copy: lucide.Copy,
   upload: lucide.Upload,
