@@ -36,7 +36,6 @@ dialog:has(.career-picker) {
 .career h2 {
   font-size: clamp(19px, 3vw, 23px);
   flex: 1;
-  outline: none;
 }
 .career h3 {
   font-size: 19px;

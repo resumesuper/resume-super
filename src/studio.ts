@@ -1,4 +1,5 @@
-import { templates, templateId } from './catalog'
+import { templates, templateId, isColumns } from './catalog'
+import { collections, galleryDesigns } from './template-collections'
 import { designOptions, isText, type Resume } from './model'
 import { t } from './locale'
 import { renderPaper } from './paper-preview'
@@ -14,10 +15,12 @@ type Options = {
   finish: (draft: Resume) => void
 }
 const fields = [...new Set(professions.map((job) => job.field))]
-const palette = ['#2055c6', '#006f65', '#8e395d', '#653d98', '#914924', '#172e46']
+const palette = ['#2c58c7', '#006f65', '#8e395d', '#653d98', '#914924', '#172e46']
 const named = (item: { en: string; id: string }) => say(item.en, item.id)
 const prompt = (job: Profession) => say(job.ask, job.tanya)
 const design = (id: string) => templates.find((x) => x.id === id) ?? templates[0]
+const columnLabel = (two: boolean) =>
+  two ? say('Two columns', 'Dua kolom') : say('One column', 'Satu kolom')
 
 // Show instructional copy on a fresh page only. These objects never enter
 // editing, storage or export. Existing work uses the read-only paper renderer.
@@ -77,18 +80,23 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
   root.translate = false
   let job = fresh ? professions.find((j) => j.slug === options.role) : undefined
   const style = { ...source.design, template: templateId(source.design.template) }
+  // Keep the original within reach while trying different styles. Swapping
+  // designs should never move the card under a pointer or keyboard focus.
+  const initial = design(job?.template ?? style.template)
+  const designs = [initial, ...galleryDesigns.filter((d) => d.id !== initial.id)]
   let customColor = !fresh
   const roleLabel = say('Profession', 'Profesi')
   const designLabel = say('Design', 'Desain')
   const heading = say('Template studio', 'Studio templat')
   const back = say('Back', 'Kembali')
   const fontLabel = say('Font', 'Huruf')
+  const colorLabel = say('Accent color', 'Warna aksen')
   const action = fresh
     ? say('Start writing', 'Mulai menulis')
     : options.letter === undefined
       ? say('Create application', 'Buat lamaran')
       : say('Apply design', 'Terapkan desain')
-  root.innerHTML = `<header>${options.restore ? `<button class="ui-icon" data-return aria-label="${back}">${icon('back')}</button>` : icon('design')}<h2 id="dialog-title" tabindex="-1">${heading}</h2>
+  root.innerHTML = `<header>${options.restore ? `<button class="ui-icon" data-return aria-label="${back}">${icon('back')}</button>` : icon('design')}<h2 id="dialog-title">${heading}</h2>
   <button class="ui-icon" data-close aria-label="${say('Close', 'Tutup')}">${icon('x')}</button></header>
   <div class="studio-main">
   <div class="studio-tools">
@@ -108,15 +116,21 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
     </div>
     <div class="studio-looks">
       <div class="studio-personalize">
-        <div class="studio-palette" role="group" aria-label="${say('Color', 'Warna')}"></div>
-        <select class="ui-input" aria-label="${fontLabel}" data-face>
+        <label><span>${say('Collection', 'Koleksi')} <span data-count></span></span>
+        <select class="ui-input" data-collection>
+          <option value="">${say('All designs', 'Semua desain')}</option>
+          ${collections.map((c) => `<option value="${c.id}">${say(c.en, c.idLabel)}</option>`).join('')}
+          ${options.letter ? '' : `<option value="one">${columnLabel(false)}</option><option value="two">${columnLabel(true)}</option>`}
+        </select></label>
+        <label>${fontLabel}<select class="ui-input" data-face>
           <option value="">${say('Default', 'Bawaan')}</option>
           ${Object.entries(designOptions.font)
             .map(([key, name]) => `<option value="${key}">${name}</option>`)
             .join('')}
-        </select>
+        </select></label>
       </div>
-      <div class="studio-grid">${templates.map((d) => `<button data-style-id="${d.id}"><img alt="" loading="lazy" src="${guide(d.id, options.letter)}"><span>${d.name}</span></button>`).join('')}</div>
+      <div class="studio-colors"><span>${colorLabel}</span><div class="studio-palette"></div></div>
+      <div class="studio-grid"></div>
     </div>
   </div>
   <div class="studio-stage">
@@ -173,6 +187,7 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
   }
   const input = $<HTMLInputElement>('input', root)
   const filter = $<HTMLSelectElement>('.studio-filter select', root)
+  const collection = $<HTMLSelectElement>('[data-collection]', root)
   const face = $<HTMLSelectElement>('[data-face]', root)
   const roles = $('.studio-roles', root)
   const grid = $('.studio-grid', root)
@@ -195,15 +210,22 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
     const target = chosen ?? items[0]
     for (const el of items) el.tabIndex = el === target ? 0 : -1
   }
-  for (const list of [roles, grid]) {
+  for (const [list, label] of [
+    [roles, roleLabel],
+    [grid, designLabel],
+    [paletteBox, colorLabel],
+  ] as const) {
     list.setAttribute('role', 'group')
-    list.setAttribute('aria-label', list === roles ? roleLabel : designLabel)
+    list.setAttribute('aria-label', label)
+    // A scrollable list can otherwise add its own, redundant Tab stop.
+    list.tabIndex = -1
     list.onkeydown = (event) => {
+      const stride = list === grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : 1
       const steps: Record<string, number> = {
         ArrowLeft: -1,
         ArrowRight: 1,
-        ArrowUp: list === grid ? -3 : -1,
-        ArrowDown: list === grid ? 3 : 1,
+        ArrowUp: -stride,
+        ArrowDown: stride,
         Home: -Infinity,
         End: Infinity,
       }
@@ -215,6 +237,25 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
       tabStop(list, next)
       next.focus()
     }
+  }
+  function showCollection() {
+    const group = collections.find((c) => c.id === collection.value)
+    const choices = group
+      ? group.templates.map(design)
+      : designs.filter((d) => !collection.value || isColumns(d.id) === (collection.value === 'two'))
+    $('[data-count]', root).textContent = `(${choices.length})`
+    grid.innerHTML = choices
+      .map(
+        (d) => `
+      <button data-style-id="${d.id}" aria-pressed="${style.template === d.id}" style="--studio-accent:${d.accent ?? '#2c58c7'}" ${options.letter ? '' : `aria-description="${escape(t(d.description))}"`}>
+        <span class="studio-sample"><img loading="lazy" alt="" src="${guide(d.id, options.letter)}"></span>
+        <span class="studio-card-name"><span><b>${d.name}</b>${options.letter ? '' : `<small>${columnLabel(isColumns(d.id))}</small>`}</span>${icon('check')}</span>
+      </button>`,
+      )
+      .join('')
+    tabStop(grid, grid.querySelector<HTMLElement>('[aria-pressed=true]'))
+    grid.scrollTop = 0
+    scrollToChoice(grid)
   }
   function paint() {
     const d = design(style.template)
@@ -237,6 +278,7 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
     tabStop(roles, job ? roles.querySelector<HTMLElement>('[aria-pressed=true]') : null)
     for (const el of paletteBox.querySelectorAll<HTMLElement>('button'))
       el.setAttribute('aria-pressed', String(el.dataset.swatch === style.color))
+    tabStop(paletteBox, paletteBox.querySelector<HTMLElement>('[aria-pressed=true]'))
   }
   const colorsByName = [
     say('Blue', 'Biru'),
@@ -284,8 +326,15 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
     roles.scrollTop = 0
   }
   function scrollToChoice(area: HTMLElement) {
-    const selected = area.querySelector<HTMLElement>('[aria-pressed=true]')
-    if (selected && (area !== roles || job)) area.scrollTop = selected.offsetTop - 4
+    const selected =
+      area.querySelector<HTMLElement>('button:focus') ??
+      (area === roles && !job ? null : area.querySelector<HTMLElement>('[aria-pressed=true]'))
+    if (
+      selected &&
+      (selected.offsetTop < area.scrollTop ||
+        selected.offsetTop + selected.offsetHeight > area.scrollTop + area.clientHeight)
+    )
+      area.scrollTop = selected.offsetTop - 6
   }
   function mode(jobs: boolean) {
     $('.studio-jobs', root).hidden = !jobs
@@ -321,7 +370,12 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
     } else if (cmd.mode) mode(cmd.mode === 'jobs')
     else if ('job' in cmd) {
       job = professions.find((j) => j.slug === cmd.job)
-      setDesign(job?.template ?? source.design.template)
+      const id = job?.template ?? templateId(source.design.template)
+      if (!grid.querySelector(`[data-style-id="${id}"]`)) {
+        collection.value = ''
+        showCollection()
+      }
+      setDesign(id)
     } else if (cmd.styleId) setDesign(cmd.styleId)
     else if (cmd.swatch) {
       style.color = cmd.swatch
@@ -330,6 +384,7 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
     }
   }
   input.oninput = filter.onchange = fill
+  collection.onchange = showCollection
   face.value = style.font ?? ''
   face.onchange = () => {
     if (face.value) style.font = face.value as Resume['design']['font']
@@ -337,13 +392,21 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
     paint()
   }
   attach()
+  showCollection()
   if (fresh) fill()
   if (job) setDesign(job.template)
   else {
     swatches()
     paint()
   }
-  if (!dialog.open) dialog.showModal()
   mode(fresh)
-  $('#dialog-title', root).focus({ preventScroll: true })
+  if (!dialog.open) dialog.showModal()
+  // The heading labels the dialog. Give keyboard users the active choice
+  // without summoning a phone keyboard before they choose to search.
+  const start = fresh
+    ? job
+      ? $('[aria-pressed=true]', roles)
+      : $('[data-mode=jobs]', root)
+    : $('[aria-pressed=true]', grid)
+  start.focus({ preventScroll: true })
 }

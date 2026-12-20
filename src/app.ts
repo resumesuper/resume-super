@@ -984,7 +984,10 @@ document.addEventListener('click', (e) => {
           if (!dialog.open || !status.isConnected) return
           showStudio(dialog, data, {
             letter: cover,
-            restore: chooseTemplate,
+            restore: () => {
+              chooseTemplate()
+              $('[data-action="style-studio"]', dialog).focus()
+            },
             finish: (styled) => {
               dialog.close()
               update(() => (data.design = styled.design))

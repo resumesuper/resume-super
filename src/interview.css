@@ -94,9 +94,6 @@ dialog:has(> .interview) {
   line-height: 1.15;
   text-wrap: balance;
 }
-.interview-scroll h3:focus {
-  outline: none;
-}
 .interview-scroll > p {
   margin: var(--s3) 0 var(--s6);
   color: var(--ui-muted);

@@ -265,7 +265,10 @@ export function careerProfile(
     }
     design.onclick = () => {
       dialog.close()
-      actions.studio(source, structuredClone(result()), restore)
+      actions.studio(source, structuredClone(result()), () => {
+        restore()
+        design.focus()
+      })
     }
     copy.onclick = () => {
       dialog.close()

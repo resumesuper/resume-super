@@ -687,9 +687,12 @@ export function library(hooks: Hooks) {
       await showLibrary({ collection })
       if (params.has('import')) hooks.importFile()
       else if (params.has('restore')) restoreDialog()
-      else if (tool)
+      else if (tool) {
+        // A direct link has no opener. Give the native dialog a useful
+        // return destination on the dashboard when dismissed with Escape.
+        desk.querySelector<HTMLElement>(`[data-action="${tool}"]`)?.focus({ preventScroll: true })
         task(() => feature(tool, params.get('template') ?? undefined, params.get('role') ?? undefined))
-      else if (setup) newResume(params.get('template') || 'classic')
+      } else if (setup) newResume(params.get('template') || 'classic')
     } else open(last, false, !!history.state?.letter)
     if (warning && desk.hidden)
       modal(

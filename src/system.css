@@ -37,6 +37,17 @@
 }
 
 @layer controls {
+  /* These labels receive programmatic focus so a screen reader announces the
+     new step. They are never Tab stops or interactive fields. */
+  dialog :is(h2, h3)[tabindex='-1']:not([contenteditable]):focus {
+    outline: none;
+  }
+  select.ui-input {
+    appearance: none;
+    background: var(--ui-surface) var(--ui-chevron) no-repeat right var(--s3) center / 18px;
+    padding-inline-end: var(--s10);
+    cursor: pointer;
+  }
   .ui-button,
   .btn,
   .ui-icon,

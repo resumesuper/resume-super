@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import { templates } from '../src/catalog'
+import { collections } from '../src/template-collections'
 import { professions, forRole } from '../src/professions'
 import type { Draft } from '../src/backup'
 
@@ -12,6 +13,30 @@ async function documents(page: Page) {
   return store?.records.map((row) => row.value as Draft) ?? []
 }
 const action = (page: Page, key: string) => page.locator(`[data-action="${key}"]:visible`).first()
+
+async function expectCardsVisible(page: Page) {
+  const samples = page.locator('.studio-grid button')
+  await expect
+    .poll(() =>
+      samples.evaluateAll(
+        (cards) =>
+          cards.length > 0 &&
+          cards.every((card) => {
+            const frame = card.getBoundingClientRect()
+            const sample = card.querySelector('.studio-sample')!.getBoundingClientRect()
+            const caption = card.querySelector('.studio-card-name')!.getBoundingClientRect()
+            return (
+              sample.width >= 116 &&
+              sample.height >= 76 &&
+              caption.height >= 40 &&
+              caption.bottom <= frame.bottom + 1 &&
+              sample.bottom <= caption.top + 1
+            )
+          }),
+      ),
+    )
+    .toBe(true)
+}
 
 test('profession starts have unique localized titles, useful prompts and real layouts', () => {
   expect(templates).toHaveLength(30)
@@ -27,6 +52,62 @@ test('profession starts have unique localized titles, useful prompts and real la
     expect(job.tanya).toMatch(/\?/)
     expect(job.field.order).toContain('work')
   }
+})
+
+test('keyboard focus lands on a choice and browsing collections leaves the chosen design intact', async ({
+  page,
+  browserName,
+}) => {
+  const tab = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab'
+  await page.goto('/dashboard/')
+  const launch = action(page, 'studio')
+  await launch.press('Enter')
+  const studio = page.getByRole('dialog', { name: 'Template studio' })
+  const mode = studio.locator('[data-mode=jobs]')
+  await expect(mode).toBeFocused()
+  await expect(studio.getByRole('heading')).not.toHaveAttribute('tabindex', /.+/)
+  await page.keyboard.press(tab)
+  await expect(studio.locator('[data-mode=looks]')).toBeFocused()
+  await page.keyboard.press('Enter')
+  const collection = studio.getByRole('combobox', { name: 'Collection' })
+  await expect(studio.locator('[data-count]')).toHaveText('(30)')
+  await expectCardsVisible(page)
+  const cards = studio.locator('[data-style-id]')
+  for (const group of collections) {
+    await collection.selectOption(group.id)
+    await expect(studio.locator('[data-count]')).toHaveText(`(${group.templates.length})`)
+    await expect(cards).toHaveCount(group.templates.length)
+    expect(await cards.evaluateAll((items) => items.map((item) => item.dataset.styleId))).toEqual(
+      group.templates,
+    )
+  }
+  await collection.selectOption('two')
+  await expect(cards).toHaveCount(11)
+  await expect(cards.first()).toContainText('Two columns')
+  await expect(studio.locator('.studio-caption')).toContainText('Classic')
+  await expect(studio.locator('.studio-grid [tabindex="0"]')).toHaveCount(1)
+  const palette = studio.getByRole('group', { name: 'Accent color' })
+  await expect(palette.locator('button[tabindex="0"]')).toHaveCount(1)
+  await palette.locator('[aria-pressed=true]').press('ArrowRight')
+  await expect(palette.getByRole('button', { name: 'Teal' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(palette.getByRole('button', { name: 'Teal' })).toHaveAttribute('aria-pressed', 'true')
+  await page.keyboard.press(tab)
+  // Firefox can give a scrollable grid its own stop.
+  if (await studio.locator('.studio-grid:focus').count()) await page.keyboard.press(tab)
+  await expect(cards.first()).toBeFocused()
+  const choice = studio.locator('[data-style-id=atlas]')
+  await choice.press('Enter')
+  await expect(choice.locator('svg')).toBeVisible()
+  await collection.selectOption('one')
+  await expect(cards).toHaveCount(19)
+  await expect(studio.locator('.studio-caption')).toContainText('Atlas')
+  await collection.selectOption('')
+  await expect(choice).toHaveAttribute('aria-pressed', 'true')
+  await expect(choice).toBeInViewport()
+  await page.keyboard.press('Escape')
+  await expect(launch).toBeFocused()
+  expect(await documents(page)).toHaveLength(0)
 })
 
 test('a law student can compare designs, return from guidance and start with only their own details', async ({
@@ -46,6 +127,7 @@ test('a law student can compare designs, return from guidance and start with onl
   await expect(studio.locator('.studio-caption')).toContainText('Legal experience')
   await studio.locator('[data-mode=looks]').press('Enter')
   await expect(studio.locator('[data-style-id]')).toHaveCount(templates.length)
+  await studio.locator('[data-collection]').selectOption('creative')
   await studio.locator('[data-style-id=poster]').press('Enter')
   await studio.locator('[data-face]').selectOption('lora')
   await studio.locator('[data-swatch="#006f65"]').click()
@@ -54,6 +136,8 @@ test('a law student can compare designs, return from guidance and start with onl
   const role = page.locator('.interview [name=role]')
   await expect(role).toHaveValue('Law student')
   await page.locator('.interview').getByRole('button', { name: 'Back', exact: true }).press('Enter')
+  await expect(studio.locator('[data-guided]')).toBeFocused()
+  await expect(studio.locator('[data-collection]')).toHaveValue('creative')
   await expect(studio.locator('[data-face]')).toHaveValue('lora')
   await expect(studio.locator('.studio-caption')).toContainText('Law student · Poster')
   expect(await documents(page)).toHaveLength(0)
@@ -82,6 +166,7 @@ test('a law student can compare designs, return from guidance and start with onl
 
 test('style changes on a personal resume preview cleanly, cancel and undo together', async ({ page }) => {
   await page.goto('/dashboard/?studio=1&role=graphic-designer')
+  await expect(page.locator('[data-job=graphic-designer]')).toBeFocused()
   await expect(page.locator('.studio-caption')).toContainText('Graphic designer · Poster')
   await page.locator('.studio [data-finish]').click()
   const name = page.locator('#resume .fullName')
@@ -90,6 +175,7 @@ test('style changes on a personal resume preview cleanly, cancel and undo togeth
   for (const apply of [false, true]) {
     await action(page, 'templates').click()
     await action(page, 'style-studio').click()
+    await expect(page.locator('[data-style-id=poster]')).toBeFocused()
     await expect(page.locator('.studio .paper-name')).toHaveText('Ari Sage')
     await page.locator('[data-style-id=canvas]').click()
     await page.locator('[data-face]').selectOption('dm')
@@ -107,6 +193,26 @@ test('style changes on a personal resume preview cleanly, cancel and undo togeth
   await expect(page.locator('.section-name').first()).toHaveText('Selected work')
 })
 
+test('letter designs use letter guides, skip column filters and return to their launcher', async ({
+  page,
+}) => {
+  await page.goto('/dashboard/')
+  await action(page, 'new-letter').click()
+  await action(page, 'blank-letter').click()
+  await page.locator('.tabs [data-action=design]').click()
+  await action(page, 'templates').click()
+  const launcher = action(page, 'style-studio')
+  await launcher.press('Enter')
+  await expect(page.locator('.studio [data-style-id=classic]')).toBeFocused()
+  await expect(page.locator('.studio [data-collection] option[value=two]')).toHaveCount(0)
+  await page.locator('.studio [data-collection]').selectOption('formal')
+  const design = page.locator('[data-style-id=counsel]')
+  await expect(design.locator('img')).toHaveAttribute('src', '/layouts/letter-counsel.svg')
+  await expect(design).not.toContainText('column')
+  await page.locator('.studio [data-return]').press('Enter')
+  await expect(launcher).toBeFocused()
+})
+
 test('profile styling creates an independent application without changing its source', async ({ page }) => {
   await page.goto('/dashboard/?profile=1')
   await page.locator('.career [data-blank]').click()
@@ -117,6 +223,10 @@ test('profile styling creates an independent application without changing its so
   await action(page, 'profile').click()
   await page.locator('.career [data-role]').fill('Events assistant')
   await page.locator('.career [data-design]').click()
+  await expect(page.locator('[data-style-id=classic]')).toBeFocused()
+  await page.locator('.studio [data-return]').press('Enter')
+  await expect(page.locator('.career [data-design]')).toBeFocused()
+  await page.keyboard.press('Enter')
   await page.locator('[data-style-id=host]').click()
   await page.locator('.studio [data-finish]').click()
   await expect(page.locator('#resume')).toHaveAttribute('data-template', 'host')
@@ -151,8 +261,21 @@ test('small screens can filter, use arrow keys, cancel and open a localized role
   await page.keyboard.press('Escape')
   await expect(studio.locator('.studio-tools')).toBeVisible()
   await studio.locator('[data-mode=looks]').click()
+  const collection = studio.getByRole('combobox', { name: 'Koleksi' })
+  await collection.selectOption({ label: 'Kreatif' })
+  await expectCardsVisible(page)
+  const cards = studio.locator('[data-style-id]')
+  await cards.first().press('ArrowDown')
+  await expect(cards.nth(2)).toBeFocused()
+  await expect(cards.nth(2)).toContainText('Satu kolom')
+  await page.setViewportSize({ width: 640, height: 620 })
+  await expect(cards.nth(2)).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  await expect(cards.nth(5)).toBeFocused()
+  await collection.selectOption('')
   for (const width of [320, 390, 699, 701, 820]) {
     await page.setViewportSize({ width, height: 620 })
+    await expectCardsVisible(page)
     expect(
       await studio.evaluate((el) =>
         [
@@ -164,6 +287,7 @@ test('small screens can filter, use arrow keys, cancel and open a localized role
   }
   await page.keyboard.press('Escape')
   await expect(studio).toHaveCount(0)
+  await expect(action(page, 'studio')).toBeFocused()
   expect(await documents(page)).toHaveLength(0)
   await page.goto('/dashboard/?studio=1&role=software-engineer')
   await studio.locator('[data-finish]').click()
