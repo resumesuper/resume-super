@@ -19,6 +19,20 @@ The near-term goal is for a new applicant to finish a correct PDF and safely reu
 
 These responsibilities describe how work is divided during development sessions. The local app has no background agent service.
 
+## Template selection and interface consistency
+
+At `574b020`, `7c9484c` and `b86d1c1` the homepage separates **Guide me** and **Continue editing** when a draft exists. Template studio opens with focus on a choice and restores focus to the launcher on return. The [shared controls](DESIGN.md#template-selection) cover select spacing and distinguish a static dialog title from an interactive field.
+
+The gallery and studio group the same 30 designs by purpose. Studio keeps the active design while browsing other collections. **Compare designs** uses one [fictional English example](../../ASSETS.md) across all 30 templates. The two images load on demand. A narrow screen shows one sheet at a time. Only the template choice goes into setup. The English and Indonesian controls both lead to the same blank start.
+
+Reviewed desktop and narrow Chrome captures from 320 to 1440 CSS pixels in isolated profiles. Fixed collapsing studio cards, a misleading first result in Technical and a redundant single-item range. The [gallery](../../tests/home-gallery.spec.ts), [returning draft](../../tests/home-returning.spec.ts) and [studio](../../tests/studio.spec.ts) checks cover keyboard return, touch, ordering, sizing, sample isolation and filter combinations.
+
+`npm run measure` used Chrome 159 at 390 × 844, 4× CPU slowdown, 100 ms latency and 500,000 bytes/s download. Five runs gave median times of 837 ms to the homepage including fonts and the front sheet, 952 ms to the empty dashboard, 556 ms to the example editor, 168 ms from choosing the work path to the first field, and 1,789 ms and 352 ms for first and repeat PDF export. The 100 edits took 19.1 ms median and 20.8 ms at p95. The homepage median was 16 ms higher than the previous five-run sample. These are lab results. Physical devices, screen readers and real applicants remain untested in this pass.
+
+`npm run verify` passed formatting, strict TypeScript, the production build and 528 browser checks (258 main, 135 WebKit and 135 Firefox). These included 180 PDF and print comparisons across 30 designs, three lengths and two paper sizes. A separate Chrome check decoded all 30 comparison images at 794 × 1123 pixels in each panel, verified their setup links and found no browser errors or unexpected requests.
+
+Default initial JavaScript measured 24,153 gzip bytes on the homepage, 43,685 in the example editor and 48,302 on the empty dashboard. Compared with the previous [flagship results](#three-flagship-experiences), the homepage added 2,180 bytes. The empty dashboard has 1,698 bytes left under the shared 50,000-byte limit. These totals exclude images, CSS, fonts and optional modules such as the Indonesian editor translations. The build still warns about the on-demand PDF bundle size.
+
 ## Guest flow audit
 
 The [journey audit](AI-FLOWS.md) maps the guest experience and four proposed additions in the [tracker](AI.md). Every future live AI action requires sign-in. The identity provider, input permissions and allowance remain open. This review changed documentation only. No authentication, model calls or billing were added.

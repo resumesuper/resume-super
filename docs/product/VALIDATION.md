@@ -22,6 +22,9 @@ Use a new, isolated profile with fictional documents. These checks complement th
 3. Use Rail and **First job**. Move Skills before Education by dragging, undo, then drag Volunteer Experience after Skills. Check both groups. Try Escape and Undo during a drag. Move a row by keyboard, switch its column, return through My documents and check the saved order. Test a long section name and short viewport.
 4. Check focused bullet outlines and plus and menu buttons in every template. At minimum margins, zoom out and try longer headings, bands and icons. Use the full-size phone editor to reach a bullet menu. Confirm the controls disappear in preview, PDF and print.
 5. Open a design picker in the narrow side panel. Escape should close the picker, then the panel on a second press. Repeat for the homepage language picker. Check that focus returns to the opener at each step.
+6. With a saved draft, locate **Guide me** and **Continue editing** on the homepage. Check the space between the two links and try both by keyboard. Filter templates by **First job** and **Two columns**. Compare that single result with a new design. Switch one template, then choose it. Confirm the example details stay out of setup. In Studio, filter the choices, select a new design, and use Back to return to the control that opened the studio.
+
+The [comparison checks](../../tests/home-gallery.spec.ts) also exercise the narrow bilingual controls and loading of the two comparison images.
 
 [Interface tests](../../tests/interface.spec.ts) and [page control tests](../../tests/page-controls.spec.ts) cover the key regressions in all three engines. Browser automation does not establish whether people discover these controls, whether a screen reader announces them correctly or how an on-screen keyboard changes the available phone viewport. Record those observations separately.
 

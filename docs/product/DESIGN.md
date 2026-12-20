@@ -19,6 +19,13 @@ Use the same controls from the first visit through export. The resume is a separ
 
 The common button target is 44 CSS pixels high. Compact toolbar icons have separate dimensions. Keep full-size alternatives available when a page is scaled down. Review the result with long text, a short viewport and a keyboard before changing density.
 
+## Template selection
+
+- **Spacing.** Give related links a flex or grid container with a shared gap and equal target heights. The [homepage links](../../src/home/hero.css) have a 44px minimum height and a divider when a draft is available. Use the same line height and icon size on both links. Verify the state after a draft is saved, in both languages.
+- **Focus.** Focus an actionable choice when opening Template studio. Returning from a nested view should restore the control that launched it. If a question or title must receive focus for announcement, use a static heading with `tabindex="-1"`. The shared rule applies only to non-editable headings. Keep keyboard outlines on interactive controls.
+- **Choice.** The [gallery](../../src/home/gallery.css) and [studio](../../src/studio.css) share [curated collections](../../src/template-collections.ts), a colored paper preview and short labels. Keep visual, keyboard and preview order aligned. Show the chosen style even when the current filter excludes it. The homepage uses fictional examples, while studio starts with neutral guides or the applicant’s own content.
+- **Comparison.** Hold content constant when comparing paper styles. On wide screens show both pages side by side. On narrow screens the selected name switches the full page and its corresponding start link together. Use `select.ui-input` for changing designs and retain platform options on touch.
+
 ## Editing and output
 
 - [Workspace](../../src/workbench.css) positions the toolbar, writing actions, document choices and responsive tools. [Dashboard styles](../../src/dashboard.css) own the document grid and template browsing. [Homepage styles](../../src/home/home.css) own the tour and illustrations.
