@@ -1,3 +1,4 @@
+import { portfolio } from './catalog'
 import { emptyLetter, isText, type Entry, type Mark, type Resume, type Section } from './model'
 
 type Choice = { included: boolean; text: string }
@@ -115,7 +116,7 @@ export function applicationCopy(
     design: { ...data.design },
     sections: selections.flatMap(({ source, records }) => {
       const entries = records.flatMap((record) =>
-        selectedRecord(record, !!projectImages && data.design.template === 'canvas-pro'),
+        selectedRecord(record, !!projectImages && portfolio(data.design.template)),
       )
       return entries.length ? [{ ...source, entries }] : []
     }),

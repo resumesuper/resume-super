@@ -543,3 +543,116 @@
     transition: none;
   }
 }
+
+#templates:not([data-field]) .field-intro,
+#templates[data-field] .general-intro {
+  display: none;
+}
+.specialties {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: var(--s5);
+}
+.specialties button {
+  --tone: #a54a45;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--tone) 7%, white);
+  color: var(--ui-ink);
+  min-height: 66px;
+  padding: 8px;
+  gap: 9px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  font-weight: 640;
+  font-size: clamp(14px, 1.12vw, 16px);
+  transition:
+    box-shadow 0.2s,
+    background 0.2s;
+}
+.specialties button:nth-child(2) {
+  --tone: #6843b8;
+}
+.specialties button:nth-child(3) {
+  --tone: #087864;
+}
+.specialties button:nth-child(4) {
+  --tone: #ae6722;
+}
+.specialties button:nth-child(5) {
+  --tone: #186aaa;
+}
+.specialties button:nth-child(6) {
+  --tone: #34488d;
+}
+.specialties svg {
+  width: 38px;
+  height: 38px;
+  fill: initial;
+  stroke: none;
+  flex: none;
+  transition: transform 0.2s;
+}
+.specialties button[aria-pressed='true'],
+.specialties button:hover {
+  box-shadow: 0 0 0 1px var(--tone);
+  border-color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 12%, white);
+}
+.specialties button:focus-visible {
+  outline: 3px solid var(--ui-blue);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .specialties button:hover svg {
+    transform: translateY(-2px) rotate(-4deg);
+  }
+}
+@media (max-width: 1160px) {
+  .specialties {
+    gap: 8px;
+  }
+  .specialties button {
+    flex-direction: column;
+    gap: 3px;
+  }
+}
+@media (max-width: 750px) {
+  .specialties {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .specialties button {
+    flex-direction: row;
+    gap: 6px;
+    padding: 7px 3px;
+    min-height: 51px;
+  }
+  .specialties svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+@media (max-width: 570px) {
+  .specialties {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .specialties button {
+    justify-content: flex-start;
+    padding-left: 10px;
+    min-height: 44px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 375px) {
+  .specialties button {
+    font-size: 12px;
+    padding-left: 5px;
+    gap: 4px;
+  }
+  .specialties svg {
+    width: 23px;
+    height: 23px;
+  }
+}

@@ -1,3 +1,6 @@
+import { art as press } from './editions/press-art.ts'
+import { art as study } from './editions/study-art.ts'
+import { art as stage } from './editions/stage-art.ts'
 // Standalone, ID-free marks can appear many times in a grid. Text and
 // portrait stay outside the artwork so they retain their own print geometry.
 function mark(box: string, paths: string) {
@@ -12,6 +15,9 @@ function radial(count: number, shape: string) {
 }
 
 const marks: Record<string, string> = {
+  ...press,
+  ...study,
+  ...stage,
   mono: mark(
     '120 120',
     `

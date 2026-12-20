@@ -40,20 +40,6 @@ export const guide = (id: string, cover = false) =>
   (document.documentElement.lang === 'id' ? 'id/' : '') +
   (cover ? (id === 'classic' ? 'letter' : 'letter-' + id) : id) +
   '.svg'
-export function gallery(id: string, start = false, cover = false) {
-  const current = templateId(id)
-  return `<div class="template-browser">
-    <div class="template-sample" aria-hidden="true"><span class="paper-thumb" data-layout="${current}"><img src="${guide(current, cover)}" alt=""></span></div>
-    <div class="template-grid">${templates
-      .map(
-        (t) =>
-          `<button class="template-card" data-action="${start ? 'select-template' : 'try-template'}" data-template="${t.id}" aria-label="${start ? 'Choose' : 'Preview'} ${t.name}" ${cover ? '' : `aria-description="${escape(t.description)}"`} aria-pressed="${t.id === current}">
-        <span class="paper-thumb" aria-hidden="true" data-layout="${t.id}"><img src="${guide(t.id, cover)}" alt=""></span>
-        <span><b>${t.name}</b>${cover ? '' : `<small>${t.description}</small>`}</span>
-        ${icon(t.id === current ? 'check' : 'next')}</button>`,
-      )
-      .join('')}</div></div>`
-}
 export function tool(action: string, graphic: Icon, title: string, attrs = '') {
   return `<button class="icon-btn" type="button" aria-label="${escape(title)}" title="${escape(title)}" data-action="${action}" ${attrs}>${icon(graphic)}</button>`
 }
@@ -226,36 +212,115 @@ function personal(data: Resume) {
     </section>`
 }
 
-function renderSection(s: Section) {
+// A renamed section reverts to the generic project hints. Switching
+// designs leaves these expectations intact, just like the section label.
+export const projectPrompts: Record<string, string[]> = Object.create(null)
+for (const [en, id, ...prompts] of [
+  ['Publications', 'Publikasi', 'Publication title', 'Journal or publisher', 'Authors'],
+  ['Credits', 'Kredit produksi', 'Production', 'Role or credit', 'Company or director'],
+  ['Selected stories', 'Artikel pilihan', 'Story title', 'Publication'],
+  ['Board service', 'Pengalaman dewan', 'Board role', 'Organization'],
+  ['Selected projects', 'Proyek pilihan', 'Project title', 'Client'],
+])
+  projectPrompts[en] = projectPrompts[id] = prompts
+
+function sectionLabels(s: Section) {
   const single = isText(s.kind)
   const label = s.label || kinds[s.kind]
-  const heading = field(s.id, s.label, kinds[s.kind], (v) => (s.label = v), 'section-name', s, 'label')
+  const prompts = s.kind === 'project' ? projectPrompts[label] : undefined
+  const hints = {
+    title:
+      prompts?.[0] ??
+      (s.kind === 'school' ? 'Degree' : s.kind === 'work' || s.kind === 'volunteer' ? 'Position' : 'Title'),
+    subtitle:
+      prompts?.[1] ?? (s.kind === 'school' ? 'School' : s.kind === 'work' ? 'Company' : 'Organization'),
+    location: prompts?.[2] ?? 'Location',
+    dates: 'Dates',
+  }
+  const body = single ? 'Write your ' + label.toLowerCase() : 'Add a highlight'
+  const context = (i: number) => label + ', entry ' + (i + 1)
+  return {
+    single,
+    label,
+    hints,
+    body,
+    add: 'Add entry to ' + label,
+    manage: 'Manage ' + label,
+    entry: (i: number) => 'Manage entry ' + (i + 1) + ' in ' + label,
+    detail: (hint: string, i: number) => hint + ', ' + context(i),
+    line: (i: number, j: number) => (single ? body : body + ', bullet ' + (j + 1) + ' in ' + context(i)),
+    bullet: (i: number, j: number) => 'Manage bullet ' + (j + 1) + ' in ' + context(i),
+  }
+}
+
+// Keep editable nodes, bindings and selection intact when a heading changes.
+export function refreshSectionLabels(heading: HTMLElement, s: Section) {
+  const part = heading.closest('.part')
+  if (!part || !s) return
+  const names = sectionLabels(s)
+  const button = (el: HTMLElement, title: string) => {
+    el.title = title
+    el.setAttribute('aria-label', title)
+  }
+  heading.setAttribute('aria-label', names.label)
+  button($('[data-action=section-menu]', part), names.manage)
+  if (!names.single) button($('[data-action=add-entry]', part), names.add)
+  for (const row of all('.record:not(.record-hidden)', part)) {
+    const i = Number(row.dataset.entry)
+    if (!names.single) {
+      button($('[data-action=entry-menu]', row), names.entry(i))
+      for (const [key, hint] of Object.entries(names.hints)) {
+        const el = $('.field.' + key, row)
+        el.dataset.hint = hint
+        el.setAttribute('aria-label', names.detail(hint, i))
+      }
+    }
+    for (const line of all('[data-line]', row)) {
+      const j = Number(line.dataset.line)
+      const el = $('.body', line)
+      el.dataset.hint = names.body
+      el.setAttribute('aria-label', names.line(i, j))
+      if (!names.single) button($('[data-action=line-menu]', line), names.bullet(i, j))
+    }
+  }
+}
+
+function renderSection(s: Section) {
+  const names = sectionLabels(s)
+  const { single, hints } = names
+  const heading = field(
+    s.id,
+    s.label,
+    kinds[s.kind],
+    (v) => (s.label = v),
+    'section-name',
+    s,
+    'label',
+    false,
+    names.label,
+  )
   return `<section data-id="${escape(s.id)}" class="part" ${s.column ? 'data-column="' + s.column + '"' : ''}>
     <div class="unit heading" data-keep>
       <div class="heading-label"><span class="heading-icon" aria-hidden="true">${icon(s.kind)}</span>${heading}</div><div class="rule"></div>
       <div class="inline-tools">
-        ${single ? '' : tool('add-entry', 'plus', 'Add entry to ' + label)}
-        ${tool('section-menu', 'more', 'Manage ' + label)}
+        ${single ? '' : tool('add-entry', 'plus', names.add)}
+        ${tool('section-menu', 'more', names.manage)}
       </div>
     </div>
     ${s.entries
       .map((item, i) => {
         const base = s.id + '-' + i + '-'
-        const context = kinds[s.kind] + ', entry ' + (i + 1)
-        const detail = (
-          key: keyof Omit<typeof item, 'lines' | 'hidden' | 'id' | 'format' | 'image'>,
-          hint: string,
-        ) =>
+        const detail = (key: keyof typeof hints) =>
           field(
             base + key,
             item[key],
-            hint,
+            hints[key],
             (v) => (item[key] = v),
             key,
             item,
             key,
             false,
-            hint + ', ' + context,
+            names.detail(hints[key], i),
           )
         if (item.hidden)
           return `<div class="record record-hidden unit" data-entry="${i}"><button class="unhide-entry" data-action="hide-entry">${icon('hidden')} Show ${escape(item.title || 'hidden entry')}</button></div>`
@@ -263,17 +328,17 @@ function renderSection(s: Section) {
           ? ''
           : `<div class="unit entry-head" ${item.lines.length ? 'data-keep' : ''}>
         ${s.kind === 'project' ? `<button type="button" class="project-media" data-action="project-media" aria-label="${item.image ? 'Project image' : 'Add project image'}">${item.image ? `<img class="project-image" alt="" width="84" height="56" src="${escape(item.image)}">` : icon('addPhoto')} </button>` : ''}
-        <div class="job">${detail('title', s.kind === 'school' ? 'Degree' : s.kind === 'work' || s.kind === 'volunteer' ? 'Position' : 'Title')}${detail('dates', 'Dates')}</div>
-        <div class="company">${detail('subtitle', s.kind === 'school' ? 'School' : s.kind === 'work' ? 'Company' : 'Organization')}<span class="dot"></span>${detail('location', 'Location')}</div>
-        <div class="inline-tools">${tool('entry-menu', 'more', 'Manage entry ' + (i + 1) + ' in ' + kinds[s.kind])}</div>
+        <div class="job">${detail('title')}${detail('dates')}</div>
+        <div class="company">${detail('subtitle')}<span class="dot"></span>${detail('location')}</div>
+        <div class="inline-tools">${tool('entry-menu', 'more', names.entry(i))}</div>
       </div>`
         return `<div class="record" data-entry="${i}">${start}${item.lines
           .map(
             (line, j) =>
               `<div class="unit paragraph ${single ? 'plain' : 'bullet'}" data-line="${j}">
           ${single ? '' : '<span class="dot"></span>'}
-          ${field(base + j, line, single ? 'Write your ' + label.toLowerCase() : 'Add a highlight', (v) => (item.lines[j] = v), 'body', item, String(j), true, single ? undefined : 'Add a highlight, bullet ' + (j + 1) + ' in ' + context)}
-          ${single ? '' : `<div class="inline-tools">${tool('line-menu', 'more', 'Manage bullet ' + (j + 1) + ' in ' + context)}</div>`}
+          ${field(base + j, line, names.body, (v) => (item.lines[j] = v), 'body', item, String(j), true, names.line(i, j))}
+          ${single ? '' : `<div class="inline-tools">${tool('line-menu', 'more', names.bullet(i, j))}</div>`}
         </div>`,
           )
           .join('')}</div>`

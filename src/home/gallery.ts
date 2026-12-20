@@ -1,3 +1,5 @@
+import { symbols as illustrations, introductions } from './specialties'
+import { notes, editions } from '../design-copy'
 import { descriptions } from '../template-id'
 import { initHero } from './hero'
 import { collections, galleryDesigns as templates } from '../template-collections'
@@ -7,6 +9,7 @@ import './gallery.css'
 
 // Short cues sit next to the paper. The full design notes are in the preview.
 const cues: Record<string, [string, string]> = {
+  ...Object.fromEntries(editions.map((t) => [t.id, [t.cue, t.cueId] as [string, string]])),
   muse: ['Fashion design', 'Desain busana'],
   mono: ['Brand identity', 'Identitas merek'],
   bloom: ['Illustration', 'Ilustrasi'],
@@ -102,14 +105,33 @@ export function initGallery() {
   const groups = document.querySelector<HTMLElement>('.filters')!
   const all = groups.querySelector('button')!
   let selected = all
+  const shelf = document.querySelector<HTMLElement>('.specialties')!
+  const section = document.querySelector<HTMLElement>('#templates')!
+  function intro() {
+    const key = selected.dataset.filter!
+    const copy = introductions[key]
+    section.toggleAttribute('data-field', !!copy)
+    if (!copy) return
+    const isID = document.documentElement.lang === 'id'
+    const group = collections.find((c) => c.id === key)!
+    section.querySelector('h2 .field-intro')!.textContent = isID
+      ? 'CV ' + group.idLabel
+      : group.en + (key === 'academic' || key === 'international' ? ' CVs' : ' resumes')
+    section.querySelector('p.field-intro')!.textContent = copy[isID ? 1 : 0]
+  }
   const filters = [
     all,
     ...collections.map(({ id, en, idLabel }) => {
       const button = document.createElement('button')
-      button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${symbols[id]}"/></svg><span data-id="${idLabel}">${en}</span>`
+      const art = illustrations[id]
+      const icon = art
+        ? `<svg aria-hidden="true" viewBox="0 0 44 44">${art}</svg>`
+        : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${symbols[id]}"/></svg>`
+      button.innerHTML = icon + `<span data-id="${idLabel}">${en}</span>`
       button.dataset.filter = id
       button.setAttribute('aria-pressed', 'false')
-      groups.append(button)
+      const row = art ? shelf : groups
+      row.append(button)
       return button
     }),
   ]
@@ -144,6 +166,7 @@ export function initGallery() {
   }
   function filter(button: HTMLButtonElement) {
     selected = button
+    intro()
     for (const control of filters) control.setAttribute('aria-pressed', String(control === button))
     const group = collections.find((c) => c.id === button.dataset.filter)
     // Keep the visible order, keyboard order and enlarged previews together.
@@ -163,24 +186,24 @@ export function initGallery() {
     updateArrows()
     settle(gallery)
   }
-  const creative = filters.find((f) => f.dataset.filter === 'creative')!
+  const linked = (id: string) => id === 'creative' || Object.hasOwn(illustrations, id)
   for (const button of filters)
     button.onclick = () => {
       filter(button)
-      // A copied Creative Collection link opens the collection directly.
-      // Filter choices do not add navigation steps to the browser history.
-      if (button === creative || location.hash === '#creative')
-        history.replaceState(history.state, '', button === creative ? '#creative' : '#templates')
+      const key = button.dataset.filter!
+      if (linked(key) || linked(location.hash.slice(1)))
+        history.replaceState(history.state, '', linked(key) ? '#' + key : '#templates')
     }
   layout.onchange = () => filter(selected)
   function followCollection() {
-    if (location.hash !== '#templates' && location.hash !== '#creative') return
+    const key = location.hash.slice(1)
+    if (key !== 'templates' && !linked(key)) return
     layout.value = 'all'
-    filter(location.hash === '#creative' ? creative : all)
+    filter(filters.find((button) => button.dataset.filter === key) ?? all)
+    if (illustrations[key]) section.scrollIntoView({ block: 'start', behavior: 'instant' })
   }
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="#creative"],a[href="#templates"]'))
     link.onclick = () => {
-      // A second visit to the same fragment doesn't fire hashchange.
       if (link.hash === location.hash) followCollection()
     }
   window.addEventListener('hashchange', followCollection)
@@ -262,7 +285,7 @@ export function initGallery() {
       title.textContent = name
       imageTag.alt = ''
       imageTag.src = image(current)
-      description.textContent = isID ? descriptions[id] : templates[current].description
+      description.textContent = isID ? descriptions[id] : notes[id]
       link.href = '/editor/?template=' + id
     }
     for (const direction of ['previous', 'next']) {
@@ -306,6 +329,7 @@ export function initGallery() {
   const hero = initHero(showTemplate)
   function display(language: 'en' | 'id') {
     hero(language)
+    intro()
     updateArrows()
     const id = language === 'id'
     cards.forEach((card, i) => {

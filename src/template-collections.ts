@@ -1,3 +1,4 @@
+import { families } from './specialty-filter'
 import { templates } from './catalog'
 
 // Mix visibly distinct designs in the first row. Keep the editor’s cycling order stable.
@@ -6,6 +7,12 @@ const order = [
   'director',
   'canvas-pro',
   'studio',
+  'gazette',
+  'kyoto',
+  'marquee',
+  'codex',
+  'summit',
+  'pigment',
   'neo',
   'forma',
   'muse',
@@ -33,6 +40,13 @@ function rank(id: string) {
 
 // Editorial groupings shared by the public gallery and the on-demand studio.
 // A design can suit several goals. None of the groups changes the applicant's text.
+export const specialities = families.map(([id, en, idLabel]) => ({
+  id,
+  en,
+  idLabel,
+  templates: templates.filter((t) => t.family === id).map((t) => t.id),
+}))
+
 export const collections = [
   {
     id: 'first',
@@ -90,4 +104,5 @@ export const collections = [
     idLabel: 'Teknis',
     templates: ['circuit', 'atlas', 'stack', 'field', 'dispatch', 'pulse', 'compact', 'thesis'],
   },
+  ...specialities,
 ]

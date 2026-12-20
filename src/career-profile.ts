@@ -1,3 +1,4 @@
+import { portfolio } from './catalog'
 import { type Draft } from './storage'
 import { canBeProfile } from './profile-store'
 import { kinds, type Resume } from './model'
@@ -128,7 +129,7 @@ export function careerProfile(
     const data = source.data
     const groups = profileSelection(data)
     const hasImages =
-      data.design.template === 'canvas-pro' &&
+      portfolio(data.design.template) &&
       groups.some((g) => g.records.some((r) => r.heading && r.source.image))
     const hasPhoto = !data.design.hidePhoto && data.photo.startsWith('data:')
     root.innerHTML = `${title(say('Tailor a resume', 'Sesuaikan CV'))}

@@ -3,7 +3,11 @@
 import { chromium } from '@playwright/test'
 import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
-import { collection } from './collection-examples.mjs'
+import { collection as base } from './collection-examples.mjs'
+import { examples as press } from './press-examples.mjs'
+import { examples as study } from './study-examples.mjs'
+import { examples as stage } from './stage-examples.mjs'
+const collection = { ...base, ...press, ...study, ...stage }
 const browser = await chromium.launch({
   channel: process.env.BROWSER_CHANNEL || (existsSync(chromium.executablePath()) ? undefined : 'chrome'),
 })
@@ -60,7 +64,7 @@ try {
       }
       // The two small portfolio covers for Canvas Pro are original illustrations.
       // This script only ever paints them into a fictional gallery example.
-      async function projectCover(index) {
+      async function projectCover(index, drawing) {
         const art =
           index === 0
             ? `<rect width="384" height="256" fill="#132b59"/>
@@ -91,7 +95,8 @@ try {
         const canvas = document.createElement('canvas')
         canvas.width = 384
         canvas.height = 256
-        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="384" height="256">' + art + '</svg>'
+        const svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" width="384" height="256">' + (drawing ?? art) + '</svg>'
         const image = new Image()
         image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
         await image.decode()
@@ -100,6 +105,7 @@ try {
       }
       if (sample) {
         profile(...sample.profile)
+        if (sample.phone !== undefined) data.profile.phone = sample.phone
         const [degree, school, year] = sample.education
         const education = section('school', entry('school', degree, school, '', year))
         const work = sample.experience.map(([role, company, dates, ...lines]) =>
@@ -114,7 +120,8 @@ try {
           const project = entry('project', title, client, '', year, lines)
           const href = 'https://' + data.profile.website + '/' + title.toLowerCase().replaceAll(' ', '-')
           project.format = { title: [{ start: 0, end: title.length, href }] }
-          if (id === 'canvas-pro') project.image = await projectCover(projects.length)
+          if (id === 'canvas-pro' || sample.images?.[projects.length])
+            project.image = await projectCover(projects.length, sample.images?.[projects.length])
           projects.push(project)
         }
         data.sections = [
@@ -126,6 +133,24 @@ try {
           text('skills', sample.skills),
           ...Object.entries(sample.details).map(([label, line]) => ({ ...text('custom', line), label })),
         ]
+        for (const part of data.sections) {
+          const label = sample[part.kind + 'Label']
+          if (label) part.label = label
+        }
+        const family = templates.find((t) => t.id === id)?.family
+        if (id === design && family) {
+          const order = {
+            academic: ['school', 'project', 'work'],
+            executive: ['summary', 'work', 'project', 'school'],
+            international: ['summary', 'language', 'work', 'school'],
+          }[family]
+          if (order)
+            data.sections.sort(
+              (a, b) =>
+                (order.includes(a.kind) ? order.indexOf(a.kind) : 20) -
+                (order.includes(b.kind) ? order.indexOf(b.kind) : 20),
+            )
+        }
       }
       if (id === 'compact') {
         profile('Ravi Patel', 'Retail Operations Manager', 'Portland, OR')

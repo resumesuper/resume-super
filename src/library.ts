@@ -1,8 +1,9 @@
+import { portfolio } from './catalog'
 import { createResume, section, type Resume } from './model'
 import { includesExample, validateDraft } from './backup'
 import { t } from './locale'
 import type { Caret } from './selection'
-import { $, choice, escape, gallery, guide, icon } from './ui'
+import { $, choice, escape, guide, icon } from './ui'
 import {
   clearAll,
   copyDraft,
@@ -119,6 +120,14 @@ export function library(hooks: Hooks) {
     document.body.classList.toggle('example-mode', doc.sample)
     hooks.open(doc.data, focus, letter)
   }
+  const suggested: Record<string, string> = {
+    editorial: 'Stories and publications',
+    portfolio: 'Projects and tools',
+    academic: 'Publications and research',
+    executive: 'Leadership and board roles',
+    international: 'Languages and qualifications',
+    entertainment: 'Credits and training',
+  }
   function newResume(template = 'classic') {
     const design = getTemplate(template)
     selected = design.id
@@ -138,10 +147,11 @@ export function library(hooks: Hooks) {
         <div class="start-options" role="group" aria-labelledby="start-title" aria-describedby="start-tip">
           <h3 id="start-title">Choose your starting sections</h3>
           <p id="start-tip">You can rearrange the sections later.</p>
+          ${design.family ? choice('start-skip', 'page', 'Suggested sections', `data-note="${suggested[design.family]}"`) : ''}
           ${choice('start-first', 'school', 'First job', 'data-note="Education and projects"')}
           ${choice('start-work', 'work', 'Experienced', 'data-note="Work and achievements"')}
           ${choice('start-freelance', 'project', 'Freelancer', 'data-note="Client projects and skills"')}
-          ${choice('start-skip', 'page', 'Start with default sections')}
+          ${design.family ? '' : choice('start-skip', 'page', 'Start with default sections')}
         </div>
       </div>
       <div class="start-files">
@@ -368,13 +378,19 @@ export function library(hooks: Hooks) {
         await (await import('./versions')).showAchievements(target, hooks)
         return
       }
-      case 'browse-start':
+      case 'browse-start': {
+        modal('Choose a starting template', '<p role="status">Opening…</p>')
+        const current = $('dialog[open] [role=status]')
+        const { gallery, filterPicker } = await import('./template-picker')
+        if (!current.isConnected || !current.closest('dialog[open]')) return
         modal(
           'Choose a starting template',
           '<p>Classic works for most resumes. Pick any design and change it later.</p>' +
             gallery(selected, true),
         )
+        filterPicker()
         return
+      }
       case 'select-template':
         newResume(el.dataset.template)
         return
@@ -399,9 +415,13 @@ export function library(hooks: Hooks) {
           data.sections = [section('project'), section('skills'), section('work'), section('summary')]
         if (action === 'start-work')
           data.sections = [section('work'), section('skills'), section('school'), section('summary')]
-        if (selected === 'canvas-pro' && !data.sections.some((s) => s.kind === 'project'))
+        if (portfolio(selected) && !data.sections.some((s) => s.kind === 'project'))
           data.sections.unshift(section('project'))
         for (const s of data.sections) s.label = t(s.label)
+        const family = getTemplate(selected).family
+        if (family && action === 'start-skip') {
+          data.sections = (await import('./specialty')).specialtySections(family)
+        }
         data.name = t('My Resume')
         const names = new Set((await listDrafts().catch(() => [])).map((d) => d.data.name))
         let i = 2

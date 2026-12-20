@@ -1,3 +1,4 @@
+import { familySelect } from './specialty-filter'
 import './dashboard.css'
 import { $, all, escape, guide, icon } from './ui'
 import { templates, isColumns } from './catalog'
@@ -122,18 +123,18 @@ function starter() {
       <div class="desk-scroll"><button class="ui-icon" data-scroll="earlier" aria-label="Previous layouts">${icon('back')}</button>
       <button class="ui-icon" data-scroll="later" aria-label="Next layouts">${icon('next')}</button></div>
     </div>
-    <div class="layout-filter ui-tabs" role="group" aria-labelledby="desk-layouts"><button aria-pressed="true" data-columns="all">All templates</button><button aria-pressed="false" data-columns="one">One column</button><button aria-pressed="false" data-columns="two">Two columns</button></div>
-    <div class="desk-rail"></div></section>`
+    <div class="layout-filters"><div class="layout-filter ui-tabs" role="group" aria-labelledby="desk-layouts"><button aria-pressed="true" data-columns="all">All templates</button><button aria-pressed="false" data-columns="one">One column</button><button aria-pressed="false" data-columns="two">Two columns</button></div>
+    ${familySelect()}</div><div class="desk-rail"></div></section>`
 }
-function layoutTiles(columns: string) {
+function layoutTiles(columns: string, family: string) {
   return layouts
+    .filter((item) => !family || item.family === family)
     .filter((item) => columns === 'all' || isColumns(item.id) === (columns === 'two'))
     .map(
       ({
         id,
         name,
-        description,
-      }) => `<div class="desk-layout"><button data-action="select-template" data-template="${id}" aria-label="Start with ${name}" aria-description="${escape(description)}">
+      }) => `<div class="desk-layout"><button data-action="select-template" data-template="${id}" aria-label="Start with ${name}" aria-description="${isColumns(id) ? 'Two columns' : 'One column'}">
         <span data-look="${id}"><img loading="lazy" src="${guide(id)}" alt=""></span><b>${name}${icon('next')}</b>
     </button><button class="ui-icon" data-action="inspect-layout" data-layout="${id}" aria-label="Preview ${name}" aria-haspopup="dialog">${icon('fit')}</button></div>`,
     )
@@ -212,15 +213,18 @@ export function dashboard(
     }
     rail.onscroll = edges
     prev.onclick = next.onclick = (e) => {
+      if (rail.children.length < 2) return
       const step =
         rail.children[1].getBoundingClientRect().left - rail.children[0].getBoundingClientRect().left
       rail.scrollBy({
         left: (e.currentTarget === prev ? -1 : 1) * Math.max(1, Math.floor(rail.clientWidth / step)) * step,
       })
     }
+    const families = $<HTMLSelectElement>('.family-select', root)
+    families.onchange = () => filter($('[data-columns][aria-pressed=true]', root))
     function filter(button: HTMLElement) {
       for (const child of all('[data-columns]')) child.setAttribute('aria-pressed', String(child === button))
-      rail.innerHTML = layoutTiles(button.dataset.columns!)
+      rail.innerHTML = layoutTiles(button.dataset.columns!, families.value)
       rail.scrollLeft = 0
       edges()
     }

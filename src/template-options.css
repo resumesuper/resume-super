@@ -119,7 +119,7 @@
   :is(.masthead, .contact svg, .rule, .dot) {
     display: none;
   }
-  :is(.field, .portrait) {
+  :is(.field, .portrait, .project-media) {
     margin-top: calc(8px + var(--break, 0px));
     max-width: 100%;
   }
@@ -134,18 +134,18 @@
   }
 }
 
-/* Canvas Pro shows a thumbnail only beside a project with a heading. */
+/* A portfolio layout shows a thumbnail only beside a project with a heading. */
 .project-media {
   display: none;
 }
-#resume[data-template='canvas-pro'] .entry-head:not([data-stack]):has(.project-media),
-.paper-preview[data-layout='canvas-pro'] .paper-entry:has(.project-image) {
+#resume[data-portfolio] .entry-head:not([data-stack]):has(.project-media),
+.paper-preview[data-portfolio] .paper-entry:has(.project-image) {
   position: relative;
   padding-inline-start: 98px;
   min-height: 56px;
 }
-#resume[data-template='canvas-pro'] .entry-head:not([data-stack]) .project-media,
-.paper-preview[data-layout='canvas-pro'] .paper-entry .project-image {
+#resume[data-portfolio] .entry-head:not([data-stack]) .project-media,
+.paper-preview[data-portfolio] .paper-entry .project-image {
   display: grid;
   place-items: center;
   position: absolute;
@@ -153,13 +153,20 @@
   width: 84px;
   height: 56px;
 }
-#resume[data-template='canvas-pro']:not(.preview) .project-media:not(:has(img)) {
+/* An oversized heading flows field by field. Keep its artwork in the
+   pagination pass as a separate block, like the portrait. */
+#resume[data-portfolio] .entry-head[data-stack] .project-media:has(img) {
+  display: block;
+  width: 84px;
+  height: 56px;
+}
+#resume[data-portfolio]:not(.preview) .project-media:not(:has(img)) {
   background: var(--ui-tint);
   outline: 1px dashed var(--ui-muted);
   color: var(--ui-blue);
   border-radius: 6px;
 }
-#resume[data-template='canvas-pro'].preview .entry-head:not([data-stack]):has(.project-media:not(:has(img))) {
+#resume[data-portfolio].preview .entry-head:not([data-stack]):has(.project-media:not(:has(img))) {
   padding-inline-start: 0;
   min-height: 0;
   .project-media {

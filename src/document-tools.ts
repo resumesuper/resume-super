@@ -1,3 +1,4 @@
+import { notes } from './design-copy'
 import { createResume, emptyLetter } from './model'
 import { hasLetter, makeDraft, type Draft } from './backup'
 import { $, choice, escape, guide, icon } from './ui'
@@ -111,7 +112,7 @@ export function inspectLayout(id: string, order: string[]) {
     const image = $<HTMLImageElement>('img', dialog)
     image.src = guide(item.id)
     $('b', dialog).textContent = item.name
-    $('p', dialog).textContent = item.description
+    $('p', dialog).textContent = notes[item.id]
     $('[data-action=select-template]', dialog).dataset.template = item.id
     $('small', dialog).textContent = `${index + 1} / ${list.length}`
   }
