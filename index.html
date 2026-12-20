@@ -40,6 +40,11 @@
         <symbol id="check" viewBox="0 0 24 24">
           <path d="m12 2 9 4c0 10-4 13-9 16C7 19 3 16 3 6Z M8.5 11l3 3 5-5" />
         </symbol>
+        <symbol id="split" viewBox="0 0 24 24">
+          <path
+            d="M9 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M15 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5M12 2v20M6 9h2M6 13h2M16 9h2M16 13h2"
+          />
+        </symbol>
         <symbol id="zoom" viewBox="0 0 24 24">
           <circle cx="10" cy="10" r="7" />
           <path d="m15 15 6 6M10 7v6M7 10h6" />
@@ -237,28 +242,36 @@
         </div>
       </section>
       <section id="templates" class="shell block" aria-labelledby="style-title">
-        <div class="section-nav">
-          <h2 id="style-title" data-id="Templat CV">Resume templates</h2>
-          <a class="by-industry" href="#industries"
-            ><span data-id="Lihat contoh menurut bidang">See examples by industry</span
-            ><svg aria-hidden="true"><use href="#arrow" /></svg
-          ></a>
+        <div class="section-nav gallery-intro">
+          <div>
+            <h2 id="style-title" data-id="Templat CV">Resume templates</h2>
+            <p data-id="Semua 30 desain gratis. Ganti tanpa mengetik ulang.">
+              All 30 designs are free. Switch templates anytime without retyping.
+            </p>
+          </div>
+          <button type="button" class="ui-button compare-trigger" aria-haspopup="dialog">
+            <svg aria-hidden="true"><use href="#split" /></svg>
+            <span data-id="Bandingkan desain">Compare designs</span>
+          </button>
         </div>
-        <p data-id="Pilih templat gratis. Ganti font, warna, atau seluruh desain tanpa mengetik ulang.">
-          Choose a free layout. Change fonts, colors or the whole design without retyping.
-        </p>
-        <div class="section-nav browse">
+        <div class="browse">
           <div
             class="filters ui-tabs"
             role="group"
-            aria-label="Filter templates"
-            data-id-aria="Filter templat"
+            aria-label="Template collections"
+            data-id-aria="Koleksi templat"
           >
-            <button aria-pressed="true" data-filter="all" data-id="Semua (30)">All (30)</button>
-            <button aria-pressed="false" data-filter="first" data-id="Kerja pertama">First job</button>
-            <button aria-pressed="false" data-filter="single" data-id="Satu kolom">One column</button>
-            <button aria-pressed="false" data-filter="columns" data-id="Dua kolom">Two columns</button>
+            <button aria-pressed="true" data-filter="all">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg
+              ><span data-id="Semua">All</span>
+            </button>
           </div>
+          <select class="ui-input gallery-layout" aria-label="Columns" data-id-aria="Kolom">
+            <option value="all" data-id="Tata letak">All layouts</option>
+            <option value="single" data-id="Satu kolom">One column</option>
+            <option value="columns" data-id="Dua kolom">Two columns</option>
+          </select>
           <div class="arrows">
             <span class="range" aria-live="polite"></span>
             <button
@@ -275,10 +288,18 @@
           </div>
         </div>
         <ul id="gallery"></ul>
-        <a class="ui-button studio-link" href="/dashboard/?studio=1"
-          ><span data-id="Temukan templat sesuai profesi">Find a template by profession</span
-          ><svg aria-hidden="true"><use href="#arrow" /></svg
-        ></a>
+        <div class="gallery-paths">
+          <a class="ui-button studio-link" href="/dashboard/?studio=1">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 7h18v13H3zM8 7V4h8v3M3 12q9 3 18 0m-9 0v3" />
+            </svg>
+            <span data-id="Cari templat sesuai profesi">Find a template by profession</span>
+          </a>
+          <a class="by-industry" href="#industries"
+            ><span data-id="Lihat contoh menurut bidang">See examples by industry</span>
+            <svg aria-hidden="true"><use href="#arrow" /></svg>
+          </a>
+        </div>
         <dialog id="preview" aria-labelledby="template-name" aria-describedby="description">
           <div class="section-nav">
             <div class="arrows">
@@ -318,10 +339,40 @@
             <img alt="" width="794" height="1123" />
           </div>
           <p id="description"></p>
-          <a class="primary ui-button ui-primary" href="/editor/"
-            ><span data-id="Gunakan templat ini">Use this template</span
-            ><svg aria-hidden="true"><use href="#arrow" /></svg
-          ></a>
+          <div class="preview-actions">
+            <button type="button" class="ui-button compare-trigger" aria-haspopup="dialog">
+              <svg aria-hidden="true"><use href="#split" /></svg>
+              <span data-id="Bandingkan desain">Compare designs</span>
+            </button>
+            <a class="primary ui-button ui-primary" href="/editor/"
+              ><span data-id="Gunakan templat ini">Use this template</span
+              ><svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </dialog>
+        <dialog id="template-pair" aria-labelledby="pair-heading" aria-describedby="pair-note">
+          <div class="section-nav">
+            <h3 id="pair-heading" data-id="Bandingkan desain">Compare designs</h3>
+            <button
+              type="button"
+              class="ui-icon"
+              aria-label="Close comparison"
+              data-id-aria="Tutup perbandingan"
+              autofocus
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></svg>
+            </button>
+          </div>
+          <p id="pair-note" data-id="Lihat CV yang sama di dua templat. Coba ganti salah satunya.">
+            One resume, two designs. Change either template to see how the same words fit.
+          </p>
+          <div
+            class="ui-tabs pair-switch"
+            role="group"
+            aria-label="Show template"
+            data-id-aria="Tampilkan templat"
+          ></div>
+          <div class="pair-pages"></div>
         </dialog>
       </section>
       <section id="benefits" class="shell" aria-labelledby="benefits-title"></section>

@@ -241,9 +241,6 @@ h2 {
 .block {
   padding-block: clamp(64px, 6vw, 94px);
 }
-#templates {
-  padding-top: clamp(20px, 2vw, 38px);
-}
 .section-nav,
 .arrows {
   display: flex;
@@ -279,92 +276,15 @@ h2 {
 [data-previous] svg {
   transform: rotate(180deg);
 }
-#templates > p {
-  font-size: 18px;
-  margin-top: 12px;
-}
-#gallery {
-  --gap: var(--s6);
-  display: flex;
-  list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  gap: var(--gap);
-  padding: 6px 6px 22px;
-  margin: 21px -6px -12px;
-  scroll-padding-inline: 6px;
-  scrollbar-color: #77cdbb #e8f4f5;
-  scrollbar-width: thin;
-}
-#gallery li {
-  flex: 0 0 calc((100% - 3 * var(--gap)) / 4);
-  scroll-snap-align: start;
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-}
-#gallery :is(button, a) {
-  scroll-margin-block: 9px;
-}
-#gallery button {
-  width: 100%;
-  position: relative;
-  border-radius: var(--ui-card);
-  overflow: hidden;
-  padding: 5.5%;
-  background: radial-gradient(ellipse at 0 15%, #fff9, transparent 76%), #c3e1ee;
-}
-#gallery li:nth-child(3n + 2) button {
-  background-color: #d3eee6;
-}
-#gallery li:nth-child(3n) button {
-  background-color: #f8e8d2;
-}
-#gallery li:nth-child(4) button {
-  background-color: #e6e7f2;
-}
-#gallery img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 3px;
-  box-shadow:
-    0 5px 13px #20276126,
-    0 2px 4px #2729430b;
-}
-#gallery svg {
-  width: 18px;
-  height: 18px;
-}
-#gallery button svg {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  background: white;
-  box-shadow: 0 3px 12px #23266326;
-  padding: 9px;
-  width: 38px;
-  height: 38px;
-  color: #0a746e;
-  border-radius: 50%;
-}
 h3 {
   font-size: 22px;
   margin: 20px 0 6px;
   font-weight: 690;
   letter-spacing: -0.036em;
 }
-#gallery p {
-  font-size: 15px;
-  margin-bottom: 14px;
-}
 #faq a {
   color: var(--ui-teal);
   font-weight: 630;
-}
-#gallery a {
-  margin-top: auto;
-  color: var(--ui-blue);
 }
 #faq a:hover {
   text-decoration: underline;
@@ -487,12 +407,6 @@ details p {
   :is(.primary, .by-industry, #gallery a, .browse-styles):hover svg {
     transform: translateX(4px);
   }
-  #gallery img {
-    transition: transform 0.22s var(--ui-ease);
-  }
-  #gallery button:is(:hover, :focus-visible) img {
-    transform: scale(1.04);
-  }
 }
 @media (max-width: 1160px) {
   .shell {
@@ -502,12 +416,6 @@ details p {
     font-size: 15px;
     padding: 0 14px;
     min-height: 48px;
-  }
-  #gallery {
-    --gap: 18px;
-  }
-  #gallery li {
-    flex-basis: calc((100% - 2 * var(--gap)) / 3);
   }
 }
 @media (max-width: 985px) {
@@ -607,31 +515,10 @@ details p {
   .block {
     padding-block: 52px;
   }
-  #gallery {
-    --gap: 16px;
-    margin-top: 20px;
-  }
-  #gallery li {
-    flex-basis: calc((100% - var(--gap)) / 2);
-  }
-  #templates > p {
-    font-size: 16px;
-  }
 }
 @media (max-width: 530px) {
-  #gallery li {
-    flex-basis: 80%;
-  }
-  #gallery {
-    margin-right: -4.5vw;
-    scroll-padding-inline-end: 4.5vw;
-    padding-right: 4.5vw;
-  }
   .arrows {
     gap: 6px;
-  }
-  #templates h2 {
-    font-size: clamp(21px, 6.5vw, 34px);
   }
   dialog {
     padding: var(--s4) var(--s3) var(--s3);
@@ -694,12 +581,4 @@ details p {
   .brand {
     font-size: 16px;
   }
-}
-
-.studio-link {
-  display: flex;
-  width: fit-content;
-  margin: 24px auto 0;
-  white-space: normal;
-  text-align: center;
 }

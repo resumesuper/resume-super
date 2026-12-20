@@ -1,25 +1,63 @@
 import { descriptions } from '../template-id'
 import { initHero } from './hero'
-import { isColumns, templates as catalog } from '../catalog'
+import { collections, galleryDesigns as templates } from '../template-collections'
+import { initComparison } from './compare'
+import { isColumns } from '../catalog'
+import './gallery.css'
 
-// Mix visibly distinct designs in the first row. Keep the editor’s cycling order stable.
-const order = ['graduate', 'signal', 'atlas', 'folio']
-const templates = [...catalog].sort((a, b) => rank(a.id) - rank(b.id))
-function rank(id: string) {
-  const position = order.indexOf(id)
-  return position < 0 ? order.length : position
+// Short cues sit next to the paper. The full design notes are in the preview.
+const cues: Record<string, [string, string]> = {
+  studio: ['Portrait and portfolio', 'Foto dan portofolio'],
+  director: ['Leadership roles', 'Posisi pimpinan'],
+  poster: ['Graphic design', 'Desain grafis'],
+  venture: ['Business highlights', 'Pencapaian bisnis'],
+  graduate: ['Education and projects', 'Pendidikan dan proyek'],
+  canvas: ['Creative projects', 'Proyek kreatif'],
+  circuit: ['IT certifications', 'Sertifikasi TI'],
+  folio: ['Formal applications', 'Lamaran formal'],
+  signal: ['Art direction', 'Pengarah seni'],
+  atlas: ['Technical skills', 'Keahlian teknis'],
+  focus: ['Photography', 'Fotografi'],
+  rail: ['Skills at a glance', 'Ringkasan keahlian'],
+  classic: ['Simple and versatile', 'Ringkas dan serbaguna'],
+  compact: ['Long work histories', 'Pengalaman panjang'],
+  editorial: ['Writing and editing', 'Penulisan dan penyuntingan'],
+  ledger: ['Career timeline', 'Linimasa karier'],
+  journal: ['Teaching and writing', 'Mengajar dan menulis'],
+  duo: ['Work and credentials', 'Pekerjaan dan kualifikasi'],
+  counsel: ['Legal experience', 'Pengalaman di bidang hukum'],
+  balance: ['Finance and accounting', 'Keuangan dan akuntansi'],
+  stack: ['Software projects', 'Proyek perangkat lunak'],
+  rounds: ['Clinical rotations', 'Rotasi klinis'],
+  pulse: ['Nursing credentials', 'Kualifikasi keperawatan'],
+  scholar: ['Teaching experience', 'Pengalaman mengajar'],
+  thesis: ['Research and publications', 'Riset dan publikasi'],
+  path: ['Internships', 'Magang'],
+  field: ['Engineering and trades', 'Teknik dan keterampilan'],
+  horizon: ['Sales and marketing', 'Penjualan dan pemasaran'],
+  dispatch: ['Operations and logistics', 'Operasional dan logistik'],
+  host: ['Hospitality roles', 'Bidang perhotelan'],
 }
-
+const symbols: Record<string, string> = {
+  first: 'M2 9l10-5 10 5-10 5L2 9ZM6 11v6q6 4 12 0v-6M22 9v7',
+  creative: 'M4 20 6 9l8-4 5 5-4 8-11 2Zm0 0 7-7m3-8 3-3 5 5-3 3m-7.5 1a1.5 1.5 0 1 0 .1 0Z',
+  formal: 'M3 7h18v13H3zM8 7V4h8v3M3 12q9 3 18 0m-9 0v3',
+  technical: 'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+}
 export function initGallery() {
   const gallery = document.querySelector<HTMLElement>('#gallery')!
   const dialog = document.querySelector<HTMLDialogElement>('#preview')!
   const previous = document.querySelector<HTMLButtonElement>('#templates [data-previous]')!
   const next = document.querySelector<HTMLButtonElement>('#templates [data-next]')!
-  const cards = templates.map(({ id, name }, index) => {
+  let compare: ReturnType<typeof initComparison> | undefined
+  const cards = templates.map(({ name, id, accent }, index) => {
     const item = document.createElement('li')
-    item.innerHTML = `<button aria-haspopup="dialog"><img width="794" height="1123" alt="">
-       <svg aria-hidden="true"><use href="#zoom"/></svg></button>
-       <h3>${name}</h3><p></p>
+    item.style.setProperty('--paper-ink', accent ?? '#2c58c7')
+    item.innerHTML = `<h3>${name}</h3><p></p>
+       <button aria-haspopup="dialog">
+         <span class="gallery-sheet"><img width="794" height="1123" alt=""></span>
+         <svg aria-hidden="true"><use href="#zoom"/></svg>
+       </button>
        <a class="ui-button" href="/editor/?template=${id}"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>`
     item.querySelector('button')!.onclick = () => {
       paired = false
@@ -46,43 +84,84 @@ export function initGallery() {
   cards.forEach((card) => observer.observe(card))
   const image = (i: number) => '/previews/' + templates[i].id + '.webp'
   const range = document.querySelector('.range')!
+  const indices = cards.map((_, i) => i)
+  let filtered = indices
+  let choices = filtered
+  const layout = document.querySelector<HTMLSelectElement>('.gallery-layout')!
+  const groups = document.querySelector<HTMLElement>('.filters')!
+  const all = groups.querySelector('button')!
+  let selected = all
+  const filters = [
+    all,
+    ...collections.map(({ id, en, idLabel }) => {
+      const button = document.createElement('button')
+      button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${symbols[id]}"/></svg><span data-id="${idLabel}">${en}</span>`
+      button.dataset.filter = id
+      button.setAttribute('aria-pressed', 'false')
+      groups.append(button)
+      return button
+    }),
+  ]
+  function interval() {
+    return filtered.length > 1
+      ? cards[filtered[1]].offsetLeft - cards[filtered[0]].offsetLeft
+      : gallery.clientWidth
+  }
+  const position = (width: number) => Math.max(0, Math.round(gallery.scrollLeft / width))
+  const pageSize = (width: number) => Math.max(1, Math.round(gallery.clientWidth / width))
+  const step = () => interval() * pageSize(interval())
   function updateArrows() {
     const width = interval()
-    const first = Math.max(0, Math.round(gallery.scrollLeft / width))
+    if (!width) return
+    const first = position(width)
     const last = Math.min(first + pageSize(width), filtered.length)
-    const label = first + 1 + '–' + last + ' / ' + filtered.length
+    const single = first + 1 === last
+    const label =
+      filtered.length === 1
+        ? document.documentElement.lang === 'id'
+          ? '1 templat'
+          : '1 template'
+        : (single ? last : first + 1 + '–' + last) + ' / ' + filtered.length
+    previous.hidden = next.hidden = filtered.length === 1
     if (range.textContent !== label) range.textContent = label
     previous.disabled = gallery.scrollLeft <= 2
     next.disabled = gallery.scrollWidth - gallery.clientWidth - gallery.scrollLeft <= 2
   }
-  let filtered = cards.map((_, i) => i)
-  let choices = filtered
-  const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]')
   function filter(button: HTMLButtonElement) {
+    selected = button
     for (const control of filters) control.setAttribute('aria-pressed', String(control === button))
-    const value = button.dataset.filter
-    filtered = []
-    cards.forEach((card, i) => {
-      const id = templates[i].id
-      const visible =
-        value === 'all' ||
-        (value === 'first'
-          ? ['graduate', 'classic', 'studio', 'rail', 'path', 'stack', 'host'].includes(id)
-          : isColumns(id) === (value === 'columns'))
-      card.hidden = !visible
-      if (visible) filtered.push(i)
-    })
+    const group = collections.find((c) => c.id === button.dataset.filter)
+    // Keep the visible order, keyboard order and enlarged previews together.
+    const order = group ? group.templates.map((id) => templates.findIndex((t) => t.id === id)) : indices
+    filtered = order.filter(
+      (i) => layout.value === 'all' || isColumns(templates[i].id) === (layout.value === 'columns'),
+    )
+    gallery.replaceChildren(...filtered.map((i) => cards[i]))
     gallery.scrollTo({ left: 0, behavior: 'instant' })
     updateArrows()
     settle(gallery)
   }
   for (const button of filters) button.onclick = () => filter(button)
-  document.querySelector<HTMLAnchorElement>('.browse-styles')!.onclick = () => filter(filters[0])
-  const interval = () => cards[filtered[1]].offsetLeft - cards[filtered[0]].offsetLeft
-  const pageSize = (width: number) => Math.max(1, Math.round(gallery.clientWidth / width))
-  const step = () => interval() * pageSize(interval())
+  layout.onchange = () => filter(selected)
+  document.querySelector<HTMLAnchorElement>('.browse-styles')!.onclick = () => {
+    layout.value = 'all'
+    filter(all)
+  }
   previous.onclick = () => gallery.scrollBy({ left: -step() })
   next.onclick = () => gallery.scrollBy({ left: step() })
+  function compareFrom(i: number, options: number[]) {
+    // Prefer a contrasting layout in the current selection. One result can
+    // still be compared with a design from the wider collection.
+    const pool = options.length > 1 ? options : indices
+    const start = pool.indexOf(i)
+    const rest = [...pool.slice(start + 1), ...pool.slice(0, start)]
+    const first = templates[i].id
+    const other = rest.find((j) => isColumns(first) !== isColumns(templates[j].id)) ?? rest[0]
+    compare ??= initComparison()
+    compare(first, templates[other].id)
+  }
+  document.querySelector<HTMLButtonElement>('.gallery-intro .compare-trigger')!.onclick = () =>
+    compareFrom(filtered[position(interval())] ?? filtered[0], filtered)
   gallery.addEventListener('scroll', updateArrows)
   gallery.addEventListener('focusin', (event) => {
     const target = event.target as HTMLElement
@@ -114,7 +193,10 @@ export function initGallery() {
   zoom.onclick = () => setZoom(!frame.classList.contains('zoomed'))
   let paired = false
   let current = 0
+  const comparePreview = dialog.querySelector<HTMLButtonElement>('.compare-trigger')!
+  comparePreview.onclick = () => compareFrom(current, choices)
   function preview(i: number) {
+    comparePreview.hidden = paired
     current = i
     const { id, name } = templates[current]
     setZoom(false)
@@ -142,11 +224,12 @@ export function initGallery() {
       title.textContent = name
       imageTag.alt = ''
       imageTag.src = image(current)
-      description.textContent = cards[current].querySelector('p')!.textContent
+      description.textContent = isID ? descriptions[id] : templates[current].description
       link.href = '/editor/?template=' + id
     }
     for (const direction of ['previous', 'next']) {
       const control = dialog.querySelector<HTMLButtonElement>('[data-' + direction + ']')!
+      control.hidden = choices.length === 1
       const previous = direction === 'previous'
       const label = paired ? (isID ? 'Dokumen' : 'document') : isID ? 'Desain' : 'design'
       control.setAttribute(
@@ -178,21 +261,22 @@ export function initGallery() {
   }
   function showTemplate(template: string) {
     paired = false
-    choices = cards.map((_, i) => i)
+    choices = indices
     preview(templates.findIndex((item) => item.id === template))
     dialog.showModal()
   }
   const hero = initHero(showTemplate)
   function display(language: 'en' | 'id') {
     hero(language)
+    updateArrows()
     const id = language === 'id'
     cards.forEach((card, i) => {
       const template = templates[i]
       card
         .querySelector('button')!
         .setAttribute('aria-label', (id ? 'Pratinjau ' : 'Preview ') + template.name)
-      card.querySelector('p')!.textContent = id ? descriptions[template.id] : template.description
-      card.querySelector('span')!.textContent = (id ? 'Pakai ' : 'Use ') + template.name
+      card.querySelector('p')!.textContent = cues[template.id][id ? 1 : 0]
+      card.querySelector('a span')!.textContent = (id ? 'Pakai ' : 'Use ') + template.name
     })
   }
   return { showTemplate, display }

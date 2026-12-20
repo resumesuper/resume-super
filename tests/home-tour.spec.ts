@@ -24,9 +24,10 @@ test('gallery filters, comparison, zoom and returning to all templates work toge
     ['first', 7],
     ['columns', templates.filter((t) => isColumns(t.id)).length],
   ] as const) {
-    const trigger = page.locator('[data-filter=' + filter + ']')
+    const trigger = page.locator(filter === 'first' ? '[data-filter=first]' : '[data-filter=all]')
     await trigger.press('Enter')
     await expect(trigger).toHaveAttribute('aria-pressed', 'true')
+    await page.locator('.gallery-layout').selectOption(filter === 'first' ? 'all' : filter)
     await expect(cards).toHaveCount(count)
     const names = await cards.locator('h3').allTextContents()
     await cards.first().getByRole('button').press('Enter')

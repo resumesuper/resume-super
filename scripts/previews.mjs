@@ -17,18 +17,28 @@ try {
   const designs = await page.evaluate(async () =>
     (await import('/src/templates.ts')).templates.map((t) => t.id),
   )
-  const requested = process.argv.includes('--collection') ? Object.keys(collection) : process.argv.slice(2)
+  // Change only the layout when comparing designs. Keep the same fictional
+  // person's words, contact details and photo settings for every page.
+  const comparing = process.argv.includes('--compare')
+  const { Tools, Languages } = collection.canvas.details
+  const comparison = { ...collection.canvas, details: { Tools, Languages } }
+  const requested = comparing
+    ? designs
+    : process.argv.includes('--collection')
+      ? Object.keys(collection)
+      : process.argv.slice(2)
   for (const id of [...designs, 'letter']) {
     if (requested.length && !requested.includes(id)) continue
-    const subject = [id, collection[id]]
-    await page.evaluate(async ([id, sample]) => {
+    const example = comparing ? 'canvas' : id
+    const subject = [id, example, comparing ? comparison : collection[example]]
+    await page.evaluate(async ([design, id, sample]) => {
       const { applyStyle, paginate } = await import('/src/layout.ts')
       const { createResume, section, entry } = await import('/src/model.ts')
       const { render } = await import('/src/ui.ts')
       const { prepareTemplate } = await import('/src/templates.ts')
       const data = createResume(true)
       const cover = id === 'letter'
-      data.design.template = cover ? 'rail' : id
+      data.design.template = cover ? 'rail' : design
       const { templates } = await import('/src/catalog.ts')
       data.design.color = templates.find((t) => t.id === data.design.template).accent ?? data.design.color
 
@@ -463,8 +473,9 @@ try {
     console.log(id, rect.width, rect.height, count)
     images.set(id, Buffer.from(payload, 'base64'))
   }
-  await mkdir('public/previews', { recursive: true })
-  for (const [id, img] of images) await writeFile('public/previews/' + id + '.webp', img)
+  const folder = comparing ? 'public/previews/compare' : 'public/previews'
+  await mkdir(folder, { recursive: true })
+  for (const [id, img] of images) await writeFile(folder + '/' + id + '.webp', img)
 } finally {
   await browser.close()
 }
