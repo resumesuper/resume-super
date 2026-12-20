@@ -1,11 +1,5 @@
 import { readLimited } from './body.ts'
-import {
-  coachingMessages,
-  parseCoaching,
-  questionFormat,
-  readCoachingResult,
-  type Coaching,
-} from './coaching.ts'
+import { prepareAction, type Action } from './actions.ts'
 import { accountKey, verifyGoogle } from './identity.ts'
 import { budgetDay, isRequestId } from './usage.ts'
 
@@ -13,11 +7,14 @@ const model = '@cf/ibm-granite/granite-4.0-h-micro'
 const routes = new Map([
   ['/v1/quota', 'GET'],
   ['/v1/coach', 'POST'],
+  ['/v1/letter', 'POST'],
+  ['/v1/professions', 'POST'],
+  ['/v1/analyze', 'POST'],
 ])
 const allowedHeaders = ['authorization', 'content-type', 'idempotency-key']
 
-// No cookies, ambient identity or OAuth redirects. A future client must explicitly
-// attach a fresh Google ID token from memory on every protected request.
+// No cookies, ambient identity or OAuth redirects. The client explicitly
+// attaches the Google ID token from memory on every protected request.
 export async function handleRequest(request: Request, env: Env): Promise<Response> {
   const headers = new Headers({
     'Cache-Control': 'no-store',
@@ -79,7 +76,7 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
       headers.set('Retry-After', '60')
       return error(429, 'slow_down')
     }
-    let attempt: { input: Coaching; id: string } | undefined
+    let attempt: { action: Action; id: string } | undefined
     if (method === 'POST') {
       const id = request.headers.get('Idempotency-Key')
       if (!isRequestId(id)) return error(400, 'request_id')
@@ -89,9 +86,11 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
       )
         return error(415, 'json_required')
       try {
-        const input = parseCoaching(JSON.parse(await readLimited(request, 256, AbortSignal.timeout(5000))))
-        if (!input) return error(400, 'invalid_input')
-        attempt = { id, input }
+        const limit = url.pathname === '/v1/analyze' ? 8192 : 256
+        const body = await readLimited(request, limit, AbortSignal.timeout(5000))
+        const action = prepareAction(url.pathname, JSON.parse(body))
+        if (!action) return error(400, 'invalid_input')
+        attempt = { id, action }
       } catch {
         return error(400, 'invalid_input')
       }
@@ -111,22 +110,18 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
 
     // A timeout may still consume provider quota. Never replay automatically.
     try {
-      const result = await env.AI.run(
-        model,
-        {
-          messages: coachingMessages(attempt.input),
-          response_format: questionFormat(attempt.input.language),
-          max_tokens: 192,
-          temperature: 0.1,
-        },
-        { signal: AbortSignal.timeout(10_000) },
-      )
-      const questions = readCoachingResult(result, attempt.input.language)
-      if (questions) return reply(200, { questions, remaining, resetAt })
+      const { read, ...input } = attempt.action
+      const result = await env.AI.run(model, input, { signal: AbortSignal.timeout(10_000) })
+      const output = read(result)
+      if (output) return reply(200, { ...output, remaining, resetAt })
     } catch {
       // Provider errors can contain request details. Do not forward or log them.
     }
-    return reply(503, { error: 'coaching_unavailable', remaining, resetAt })
+    return reply(503, {
+      error: url.pathname === '/v1/coach' ? 'coaching_unavailable' : 'ai_unavailable',
+      remaining,
+      resetAt,
+    })
   } catch {
     return error(503, 'unavailable')
   }

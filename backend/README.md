@@ -1,6 +1,6 @@
-# ResumeSuper coaching API
+# ResumeSuper AI API
 
-This optional Worker is the backend for [F01 and H04](../docs/product/AI.md). It verifies a Google ID token, checks two daily limits and asks for two follow-up questions about a chosen topic. The editor remains separate. There is no deployed route, login UI or automatic call from the editor.
+This optional Worker supports the [four local pilot features](../README.md#optional-ai-tools). It verifies a Google ID token and reserves a shared daily attempt before calling Workers AI. The editor, draft storage, exports and manual alternatives work without it. There is no public route or automatic inference.
 
 ## Verify locally
 
@@ -28,20 +28,25 @@ The launcher requires a private `~/.config/resumesuper/` directory with mode `07
 | `.config/.wrangler/config/resumesuper.toml` | A [Wrangler OAuth profile](https://developers.cloudflare.com/workers/wrangler/profiles/) named `resumesuper`, authorized for that account alone. Have Wrangler create and refresh it using the private directory as its home and its `.config` subdirectory as the XDG configuration home. |
 | `dev/.dev.vars` | The Google web client ID, random quota secret and local enable switch described below, one assignment per line. |
 
-The launcher passes a clean environment to Wrangler and rebuilds the local configuration in `runtime/`. It does not check billing status. Confirm the active profile is `resumesuper`, AI is remote, and the ledger and rate limit are local. Stop if these differ. No public routes are needed. The editor does not load Google or expose an AI button. A browser test client must use the approved origin and the contract below.
+The launcher passes a clean environment to Wrangler and rebuilds the local configuration in `runtime/`. It does not check billing status. Confirm the active profile is `resumesuper`, AI is remote, and the ledger and rate limit are local. Stop if these differ. No public routes are needed.
+
+Start [the editor](../README.md#run-the-editor) separately on `http://127.0.0.1:5173`. The sign-in button runs on the Worker origin `http://127.0.0.1:18787`, so the Google web client must allow that exact JavaScript origin. Keep its audience in testing mode. The Playwright preview on port 4180 uses intercepted fixtures. It has no live access to the development Worker.
 
 ## Browser contract
 
-A future client should load sign-in only when the user requests AI. Preserve unsaved input, preview the categories and ask for confirmation before sending a request. [The guest journey](../docs/product/AI-FLOWS.md#access-and-interruption-rules) remains available after any failure. Opening help, signing in or moving to the next step must never trigger inference.
+Opening an AI control embeds `GET /v1/sign-in` when the writer is signed out. This frame is restricted to the configured parent through a Content Security Policy. Google’s script runs on a separate origin from the document store. The frame passes its credential to the exact parent origin. The parent checks the frame window and origin before using it. The sign-in frame never runs inference. [The guest journey](../docs/product/AI-FLOWS.md#access-and-interruption-rules) remains available after a cancellation or failure.
 
-Both routes expect `Authorization: Bearer <Google ID token>`. The Worker verifies the signature against [Google’s public keys](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) and checks the issuer, intended client, subject, timestamps and authorized party if supplied. The Worker sends only a public key request to Google. Keep the credential in memory. Do not put it in URLs, browser storage, backups or logs.
+All routes in the table expect `Authorization: Bearer <Google ID token>`. The Worker verifies the signature against [Google’s public keys](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) and checks the issuer, intended client, subject, timestamps and authorized party if supplied. The Worker sends only a public key request to Google. Keep the credential in memory. Do not put it in URLs, browser storage, backups or logs.
 
 | Request | Purpose | Cost |
 |---|---|---|
 | `GET /v1/quota` | Return `remaining` and `resetAt` as a count and a UTC timestamp. | No inference |
 | `POST /v1/coach` | Return two plain questions and the same allowance fields. | One attempt after validation and reservation |
+| `POST /v1/analyze` | Classify up to six passages in one previewed job excerpt and suggest related terms. | One attempt |
+| `POST /v1/letter` | Return three planning questions for a field and task. | One attempt |
+| `POST /v1/professions` | Rank up to two existing section arrangements and return reviewed reasons. | One attempt |
 
-Send the configured origin, JSON content type and a fresh UUIDv4 in `Idempotency-Key` for each deliberate coaching request. Keep the same key when determining whether a previous attempt was received. The body is limited to 256 bytes. Only three catalog fields are accepted.
+Send the configured origin, JSON content type and a fresh UUIDv4 in `Idempotency-Key` per deliberate POST. Keep the same key when determining whether an attempt was received. The coaching and profession routes take the same three catalog fields. The letter route replaces `setting` with `category`. These three routes have a 256-byte body limit.
 
 ```json
 { "topic": "orders", "setting": "family", "language": "en" }
@@ -52,6 +57,9 @@ Send the configured origin, JSON content type and a fresh UUIDv4 in `Idempotency
 | `topic` | `orders`, `customers`, `inventory`, `records`, `teamwork`, `research`, `events`, `teaching` |
 | `setting` | `work`, `family`, `volunteer`, `project`, `study` |
 | `language` | `en`, `id` |
+| `category` | `tech`, `art`, `law`, `finance`, `health`, `teaching`, `business`, `sales`, `trades`, `service`, `operations`, `start` |
+
+Job analysis accepts only `language` and `excerpt`. The JSON body is limited to 8,192 bytes. The excerpt is limited to 2,200 UTF-16 units, 4,096 UTF-8 bytes and 80 source segments. The Worker rejects common contact details, links, markup and invisible controls. These checks cannot identify all personal data. Review the excerpt before sending. Quotes are taken from the previewed text by source ID. Explicit submission directions may be restored from that text when the model omits them. The browser looks for evidence in visible resume lines locally. The Worker never fetches a URL.
 
 An example response contains two fictional questions.
 
@@ -63,7 +71,7 @@ An example response contains two fictional questions.
 }
 ```
 
-Display a question as text. Always allow dismissal. The model input excludes the bearer token, account identifier, IP, free text, resume, answers, job post, URL and files. The server constructs fixed messages from the catalog. The `family` setting refers to helping a family business. [Structured output](https://developers.cloudflare.com/workers-ai/features/json-mode/) asks for two questions with language-specific openings. The Worker validates the returned text independently, rejecting malformed or duplicate questions, markup and common requests for private details. These checks cannot guarantee accuracy, language or appropriateness. Keep the applicant’s answer local and require approval before editing a document.
+Display generated content as text. The model input excludes the bearer token, account identifier, IP, resume, answers, URL and files. Only job analysis accepts free text. The `family` setting refers to helping a family business. [Structured output](https://developers.cloudflare.com/workers-ai/features/json-mode/) requests a bounded response per action. The Worker also checks the response independently. Validation cannot guarantee accuracy, language or appropriateness. Keep the applicant’s answer local and require approval before editing a document.
 
 | Status | Client action |
 |---|---|
@@ -80,12 +88,12 @@ Sign-out and account switching must clear the in-memory credential and outstandi
 - A regional rate limiter allows approximately 30 requests per minute for a daily keyed network identifier. [Rate limits are approximate](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/). The spending decision is made separately.
 - One [SQLite Durable Object](https://developers.cloudflare.com/durable-objects/platform/pricing/) coordinates each UTC day. The transaction checks the request key, three attempts per Google account and 800 total attempts, then inserts one reservation. A second account still draws from the shared allowance. An unavailable ledger blocks inference.
 - Each record contains a sequence, a daily keyed digest of the Google subject and a UUID. A midnight alarm schedules deletion. A stale object rejects new reservations. Avoid planned key rotation during a day, as it changes account identifiers. A retry after midnight is a new attempt.
-- Each reservation permits a single fixed [Granite model](https://developers.cloudflare.com/workers-ai/models/granite-4.0-h-micro/) call, under 600 bytes of serialized prompt messages and up to 192 output tokens. The model deadline is ten seconds. Model errors, timeouts and rejected output still count. There are no automatic retries or paid fallbacks.
+- Each reservation permits a single fixed [Granite model](https://developers.cloudflare.com/workers-ai/models/granite-4.0-h-micro/) call. Output limits are 96 tokens for professions, 192 for coaching and letters, and 320 for analysis. The model deadline is ten seconds. Model errors, timeouts and rejected output still count. There are no automatic retries or paid fallbacks.
 - The 800-attempt ceiling counts requests. [Two measured examples](../docs/product/DELIVERY.md#coaching-backend) used less than one Neuron each. Longer answers and other usage on an account can exhaust the allowance earlier. [Workers Free](https://developers.cloudflare.com/workers-ai/platform/pricing/) provides the provider-side cutoff. A paid plan can charge overages. Never rely on this counter to prevent billing on a paid account.
 
 ## Before any hosted pilot
 
 1. Use a dedicated personal Workers **Free** account. Check its plan and ID independently. Use a [separate account-scoped Wrangler profile](https://developers.cloudflare.com/workers/wrangler/profiles/) and pin the verified account ID in private configuration. An inherited Cloudflare API token can override a profile. Stop if there is an unexpected credential or account. The checked-in configuration has no routes, public preview, credentials or deploy script.
-2. Create a Google web client for the exact development origin, `http://127.0.0.1:5173`. Leave the project in testing mode. Only the public client ID is needed for ID-token verification. Never send a client secret to the browser.
+2. Keep sign-in on its own origin and allow the exact editor origin in the Worker. Configure the Google web client for the origin that renders the Google button. Only the public client ID is needed for ID-token verification. Never send a client secret to the browser.
 3. In the verified Worker environment, configure `GOOGLE_CLIENT_ID` and a unique random `QUOTA_SECRET` with at least 32 bytes of entropy encoded as a string. Keep `ENABLE_COACHING` absent or false until the input policy and deployment have been approved. Only the exact value `true` enables the API. Use [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/). Keep secrets out of Git, shell history and Vite variables.
 4. Test consent, account switching, burst behavior, UTC rollover and outages. Measure actual token use, CPU time and question quality in both languages with fictional data. Review request logging, redirects and abuse controls before any public endpoint. The [evaluation protocol](../docs/product/AI-RESEARCH.md#how-to-decide) covers the separate job analysis proposal.

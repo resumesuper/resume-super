@@ -1,5 +1,5 @@
 // Only catalog labels reach the model. The applicant's story stays in the editor.
-const topics = {
+export const topics = {
   orders: 'taking orders',
   customers: 'helping customers',
   inventory: 'checking stock',
@@ -16,7 +16,7 @@ const settings = {
   project: 'a school or personal project',
   study: 'a class assignment',
 }
-const topicsId: Record<keyof typeof topics, string> = {
+export const topicsId: Record<keyof typeof topics, string> = {
   orders: 'menerima pesanan',
   customers: 'melayani pelanggan',
   inventory: 'memeriksa stok',
@@ -44,7 +44,7 @@ export type Coaching = {
   language: keyof typeof openings
 }
 
-function known<T extends object>(catalog: T, key: unknown): key is keyof T {
+export function known<T extends object>(catalog: T, key: unknown): key is keyof T {
   return typeof key === 'string' && Object.hasOwn(catalog, key)
 }
 
@@ -64,6 +64,12 @@ export function parseCoaching(value: unknown): Coaching | null {
   return { topic, setting, language }
 }
 
+export function topicContext(input: Coaching) {
+  return input.language === 'id'
+    ? `Gunakan Bahasa Indonesia. Kegiatan: ${settingsId[input.setting]}. Topik: ${topicsId[input.topic]}.`
+    : `Write in English. Setting: ${settings[input.setting]}. Topic: ${topics[input.topic]}.`
+}
+
 export function coachingMessages(input: Coaching): { role: 'system' | 'user'; content: string }[] {
   if (input.language === 'id') {
     return [
@@ -77,7 +83,7 @@ export function coachingMessages(input: Coaching): { role: 'system' | 'user'; co
       },
       {
         role: 'user',
-        content: `Gunakan Bahasa Indonesia. Kegiatan: ${settingsId[input.setting]}. Topik: ${topicsId[input.topic]}.`,
+        content: topicContext(input),
       },
     ]
   }
@@ -92,7 +98,7 @@ export function coachingMessages(input: Coaching): { role: 'system' | 'user'; co
     },
     {
       role: 'user',
-      content: `Write in English. Setting: ${settings[input.setting]}. Topic: ${topics[input.topic]}.`,
+      content: topicContext(input),
     },
   ]
 }
@@ -100,13 +106,17 @@ export function coachingMessages(input: Coaching): { role: 'system' | 'user'; co
 // Let the model finish each word. A hard character limit in the generation
 // pattern can force the provider to insert a question mark mid-word.
 export function questionFormat(language: Coaching['language']) {
+  return formatQuestions(openings[language])
+}
+
+export function formatQuestions(starts: string[]) {
   return {
     type: 'json_schema',
     json_schema: {
       type: 'array',
-      minItems: 2,
-      maxItems: 2,
-      prefixItems: openings[language].map((start) => ({
+      minItems: starts.length,
+      maxItems: starts.length,
+      prefixItems: starts.map((start) => ({
         type: 'string',
         pattern: '^' + start + " [A-Za-z ,'-]+\\?$",
       })),
@@ -114,7 +124,7 @@ export function questionFormat(language: Coaching['language']) {
   }
 }
 
-// Accept plain questions only. Reject the whole response if either option fails.
+// Reject the whole response if even one question fails these checks.
 function question(value: unknown): value is string {
   return (
     typeof value === 'string' &&
@@ -128,22 +138,26 @@ function question(value: unknown): value is string {
   )
 }
 
-export function parseQuestions(raw: unknown): string[] | null {
-  if (typeof raw !== 'string' || raw.length > 1024) return null
-  let questions: unknown
+export function readArray(raw: unknown, maxItems: number, maxLength = 1024): unknown[] | null {
+  if (typeof raw !== 'string' || raw.length > maxLength) return null
   try {
-    questions = JSON.parse(raw)
+    const data: unknown = JSON.parse(raw)
+    return Array.isArray(data) && data.length > 0 && data.length <= maxItems ? data : null
   } catch {
     return null
   }
-  if (!Array.isArray(questions) || questions.length !== 2 || !questions.every(question)) return null
+}
+
+export function parseQuestions(raw: unknown, count = 2): string[] | null {
+  const questions = readArray(raw, count)
+  if (!questions || questions.length !== count || !questions.every(question)) return null
   const distinct = new Set(questions.map((q) => q.toLowerCase().replace(/[^a-z]/g, '')))
-  return distinct.size === 2 ? questions : null
+  return distinct.size === count ? questions : null
 }
 
 // Granite can return chat completions through the binding even when the
 // generated Worker types describe a single text response.
-function resultText(result: unknown): unknown {
+export function resultText(result: unknown): unknown {
   if (!result || typeof result !== 'object' || 'tool_calls' in result) return null
   if ('response' in result) return 'choices' in result ? null : result.response
   if (!('choices' in result) || !Array.isArray(result.choices) || result.choices.length !== 1) return null
@@ -161,7 +175,11 @@ function resultText(result: unknown): unknown {
 }
 
 export function readCoachingResult(result: unknown, language: Coaching['language']): string[] | null {
-  const pair = parseQuestions(resultText(result))
-  if (!pair || !openings[language].every((start, i) => pair[i]?.startsWith(start + ' '))) return null
-  return pair
+  return readQuestions(result, openings[language])
+}
+
+export function readQuestions(result: unknown, starts: string[]): string[] | null {
+  const questions = parseQuestions(resultText(result), starts.length)
+  if (!questions || !starts.every((start, i) => questions[i]?.startsWith(start + ' '))) return null
+  return questions
 }

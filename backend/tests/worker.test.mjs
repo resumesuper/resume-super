@@ -256,6 +256,53 @@ test('concurrent tabs share one quota, one retry key and an isolated model input
   assert.equal(calls.length, 3)
 })
 
+test('all AI actions require authentication and share one reservation budget across routes', async (t) => {
+  const { send, calls, outputs, status } = await sandbox(t)
+  const token = await credential('one-account')
+  const actions = [
+    [
+      '/v1/letter',
+      { language: 'en', category: 'service', topic: 'orders' },
+      ['Why are you drawn to this role?', 'How did you check orders?', 'What would you contribute?'],
+      'questions',
+    ],
+    ['/v1/professions', body, [{ id: 'barista', focus: 'A' }], 'suggestions'],
+    [
+      '/v1/analyze',
+      { language: 'en', excerpt: 'SQL required.' },
+      [{ source: '1', level: 'required', phrase: 'SQL' }],
+      'requirements',
+    ],
+  ]
+  const key = randomUUID()
+  for (const [i, [path, fields, output, property]] of actions.entries()) {
+    const data = JSON.stringify(fields)
+    assert.equal((await send(null, { path, data })).status, 401)
+    assert.equal(
+      (await send(token, { path, data: JSON.stringify({ ...fields, answer: 'private' }) })).status,
+      400,
+    )
+    const headers = { 'Idempotency-Key': key }
+    if (i > 0) assert.equal((await send(token, { path, data, headers })).status, 409)
+    outputs.push(JSON.stringify(output))
+    const result = await send(token, { path, data, headers: i === 0 ? headers : {} })
+    assert.equal(result.status, 200)
+    assert.equal(result.data.remaining, 2 - i)
+    assert.ok(result.data[property].length > 0)
+    assert.equal(calls.length, i + 1)
+    assert.deepEqual(Object.keys(calls[i].input).sort(), [
+      'max_tokens',
+      'messages',
+      'response_format',
+      'temperature',
+    ])
+  }
+  assert.equal((await send(token)).status, 429)
+  assert.equal((await status(token)).data.remaining, 0)
+  assert.equal(calls.length, 3)
+  assert.doesNotMatch(JSON.stringify(calls), /one-account|Bearer|googleusercontent|@gmail/)
+})
+
 test('malformed model responses never reach the writer or trigger a retry', async (t) => {
   const { send, outputs, calls, status } = await sandbox(t)
   outputs.push('["<script>untrusted</script>"]')
