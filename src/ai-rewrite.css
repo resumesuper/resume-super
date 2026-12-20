@@ -1,0 +1,101 @@
+.writing-rewrite.ui-button {
+  margin-bottom: var(--s2);
+  color: var(--ui-teal);
+  min-height: 42px;
+}
+.writing-rewrite svg {
+  width: 17px;
+  height: 17px;
+}
+#ai-rewrite {
+  width: min(630px, 95vw);
+  overscroll-behavior: contain;
+}
+#ai-rewrite header {
+  margin-bottom: 12px;
+}
+#ai-rewrite .ai-box {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+}
+#ai-rewrite [data-rewrite-request],
+#ai-rewrite .ai-out:not(:empty) {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+#ai-rewrite textarea.ui-input {
+  font-size: 16px;
+  min-height: 76px;
+  line-height: 1.45;
+  height: auto;
+}
+#ai-rewrite .ai-box:has(.ai-out:not(:empty)) :is([data-rewrite-request], .ai-fields, .ai-explain) {
+  display: none;
+}
+#ai-rewrite .rewrite-consent {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  background: var(--ui-mint);
+  border-radius: var(--ui-radius);
+  font-weight: 500;
+  line-height: 1.5;
+  align-items: flex-start;
+  cursor: pointer;
+}
+#ai-rewrite input[type='checkbox'] {
+  flex: none;
+  margin: 1px 0;
+  height: 18px;
+  width: 18px;
+  accent-color: var(--ui-teal);
+}
+#ai-rewrite [role='alert'] {
+  color: var(--ui-danger);
+}
+#ai-rewrite small {
+  color: var(--ui-muted);
+  text-align: right;
+  font-size: 12px;
+}
+.rewrite-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+  align-items: start;
+  gap: 12px;
+}
+.rewrite-pair section,
+#ai-rewrite .rewrite-pair label {
+  border-radius: var(--ui-radius);
+  padding: 12px;
+  background: var(--ui-canvas);
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+#ai-rewrite .rewrite-pair label {
+  background: var(--ui-mint);
+  color: var(--ui-teal);
+}
+.rewrite-pair [data-before] {
+  font: 400 16px/1.45 var(--ui-font);
+  white-space: pre-wrap;
+  max-height: 15em;
+  overflow: auto;
+}
+#ai-rewrite textarea[data-after] {
+  min-height: 9em;
+}
+@media (max-height: 600px) {
+  #ai-rewrite {
+    padding: 12px;
+  }
+}
+@media print {
+  #ai-rewrite {
+    display: none !important;
+  }
+}

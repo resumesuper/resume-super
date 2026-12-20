@@ -5,7 +5,7 @@ import './ai-tailor.css'
 
 type Level = 'required' | 'preferred' | 'instruction' | 'unclear' | 'alternative'
 type Requirement = { quote: string; level: Level; phrase?: string }
-type Evidence = { text: string }
+type Evidence = { text: string; actions?: (slot: HTMLElement, quote: string, confirm: () => void) => void }
 type Options = {
   lines: () => Evidence[]
   terms: (value: string, description: boolean) => Iterable<{ key: string }>
@@ -42,7 +42,7 @@ function roles(text: string) {
       }))
 }
 
-function localRequirements(text: string): Requirement[] {
+export function localRequirements(text: string, limit = 8): Requirement[] {
   const rows: Requirement[] = []
   let heading: Level = 'unclear'
   for (const line of text.split(/\n+|(?<=[.!?;])\s+|(?<=\b(?:required|preferred|wajib|diutamakan)),\s+/i)) {
@@ -78,19 +78,22 @@ function localRequirements(text: string): Requirement[] {
   return rows
     .filter(({ quote }) => quote.length <= 360)
     .sort((a, b) => order.indexOf(a.level) - order.indexOf(b.level))
-    .slice(0, 8)
+    .slice(0, limit)
 }
 
 // Related wording prompts a question only. It never changes a selection
 // unless the writer explicitly keeps the underlying line.
 const related = [
-  /\b(?:order processing|(?:take|took|taking|receive[ds]?|receiving|processed|process) (?:customer )?orders?|(?:menerima|mencatat|memproses|memasukkan|pemrosesan|pengolahan) pesanan)\b/i,
+  /\b(?:order processing|(?:take|took|taking|receive[ds]?|receiving|process(?:ed|ing)?|check(?:ed|ing)?|record(?:ed|ing)?) (?:\d+ )?(?:customer )?orders?|(?:menerima|mencatat|memproses|memasukkan|pemrosesan|pengolahan|memeriksa|mengecek) (?:\d+ )?pesanan)\b/i,
   /\b(?:cash handling|(?:handled|handling|accepted|took) (?:cash|payments?)|(?:menerima|menangani|memproses) (?:pembayaran|uang tunai)|kasir)\b/i,
   /\b(?:inventory (?:control|management)|stock control|(?:checked|counted) stock|(?:memeriksa|menghitung|mengelola|pengelolaan|manajemen) stok)\b/i,
   /\b(?:customer (?:service|support|care)|(?:helped|served|assisted) customers|(?:melayani|membantu|pelayanan|layanan|dukungan) pelanggan)\b/i,
   /\b(?:data entry|entered data|(?:input|entri|memasukkan) data)\b/i,
   /\b(?:event (?:planning|coordination)|(?:planned|organized) events?|(?:mengatur|merencanakan|perencanaan|koordinasi) acara)\b/i,
 ]
+export function relatedTopics(text: string) {
+  return related.flatMap((pattern, index) => (pattern.test(text) ? [index] : []))
+}
 const skip = new Set(
   'must mandatory essential have preferred optional desirable plus ability required before after always need needed additional only one wajib harus diutamakan mampu nilai tambah atau dan juga akan telah'.split(
     ' ',
@@ -110,6 +113,7 @@ function renderRequirements(slot: HTMLElement, rows: Requirement[], options: Opt
   const lines = options
     .lines()
     .filter((line) => line.text.trim() && !negated(line.text))
+    .sort((a, b) => Number(!!b.actions) - Number(!!a.actions))
     .map((line) => ({
       line,
       words: keys(line.text, false),
@@ -179,18 +183,25 @@ function renderRequirements(slot: HTMLElement, rows: Requirement[], options: Opt
         say('Dismiss', 'Abaikan') +
         '</button>'
       const [keep, dismiss] = example.querySelectorAll('button')
-      const finish = (message: string) => {
+      const finish = (message: string, confirmed = false) => {
         const result = document.createElement('small')
         result.tabIndex = -1
         result.textContent = message
-        example.replaceChildren(result)
+        if (confirmed && line.actions) {
+          keep.remove()
+          dismiss.remove()
+          example.firstElementChild!.replaceWith(result)
+        } else example.replaceChildren(result)
         result.focus()
       }
-      keep.onclick = () => {
+      const confirm = () => {
+        if (!keep.parentNode) return
         options.keep?.(line)
-        finish(say('Confirmed', 'Dikonfirmasi') + ' · ' + line.text)
+        finish(say('Confirmed', 'Dikonfirmasi') + ' · ' + line.text, true)
       }
+      keep.onclick = confirm
       dismiss.onclick = () => finish(say('Dismissed', 'Diabaikan'))
+      line.actions?.(example, row.quote, confirm)
       card.append(example)
     }
   }

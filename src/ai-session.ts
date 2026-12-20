@@ -1,8 +1,7 @@
+import { aiAvailable } from './ai-available'
+export { aiAvailable }
 // Never take an API origin from a URL, a draft or a message.
 export const api = 'http://127.0.0.1:18787'
-export const aiAvailable =
-  typeof location !== 'undefined' &&
-  ['http://127.0.0.1:5173', 'http://127.0.0.1:4180'].includes(location.origin)
 export type Balance = { remaining: number; resetAt: string }
 type Session = { token: string }
 let session: Session | undefined

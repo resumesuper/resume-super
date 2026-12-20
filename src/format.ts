@@ -149,6 +149,9 @@ export function desktopFormat(commit: (field: HTMLElement, caret: Caret, runs: M
   })
 }
 
+// Let a reviewed replacement carry forward unsaved formatting inside the
+// phone sheet. Done and Cancel still belong to the sheet.
+export const phoneMarks = new WeakMap<HTMLElement, () => Mark[]>()
 export function phoneFormat(control: HTMLInputElement | HTMLTextAreaElement, initial: Mark[]) {
   let runs = initial,
     old = control.value,
@@ -168,8 +171,8 @@ export function phoneFormat(control: HTMLInputElement | HTMLTextAreaElement, ini
     }
   })
   control.addEventListener('beforeinput', () => (before = selection()))
-  control.addEventListener('input', () => {
-    runs = edited(runs, old, control.value, before)
+  control.addEventListener('input', (event) => {
+    runs = event instanceof CustomEvent ? event.detail : edited(runs, old, control.value, before)
     old = control.value
     before = undefined
     refresh()
@@ -178,6 +181,7 @@ export function phoneFormat(control: HTMLInputElement | HTMLTextAreaElement, ini
   for (const event of ['select', 'keyup', 'selectionchange', 'pointerup', 'focus'])
     control.addEventListener(event, refresh)
   control.after(bar)
+  phoneMarks.set(control, () => runs)
   refresh()
   return () => runs
 }

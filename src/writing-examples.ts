@@ -6,6 +6,8 @@ import { $, escape, fields, icon } from './ui'
 import { LIMITS } from './backup'
 import { marks } from './marks'
 import { followUp } from './ai-coach'
+import { aiAvailable } from './ai-available'
+import { showRewrite } from './ai-rewrite'
 
 // Read-only examples have no draft IDs, save commands or editable fields.
 type Job = {
@@ -275,7 +277,7 @@ function showHelp(initial: Example, cover: boolean, role: string, field?: HTMLEl
     stopQuestions?.()
     stopQuestions = undefined
   }
-  // Work with the selected bullet only. Never send this line to the model.
+  // Coaching always stays separate from the explicit rewrite consent flow.
   const key = field?.dataset.field
   const binding = key && fields.get(key)
   const source = field?.textContent
@@ -314,6 +316,18 @@ function showHelp(initial: Example, cover: boolean, role: string, field?: HTMLEl
           },
         }
       : undefined
+  function rewriteOption() {
+    if (!aiAvailable || !edit || cover || !field || !line.trim()) return
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'ui-button ui-quiet writing-rewrite'
+    button.innerHTML =
+      icon('spark') + (document.documentElement.lang === 'id' ? 'Tulis ulang dengan AI' : 'Rewrite with AI')
+    button.onclick = () => {
+      if (edit.current()) showRewrite(field, '', input ?? undefined, dismiss)
+    }
+    content.prepend(button)
+  }
   const choose = (example: Example) => {
     clearQuestions()
     verbs.setAttribute('aria-pressed', 'false')
@@ -321,6 +335,7 @@ function showHelp(initial: Example, cover: boolean, role: string, field?: HTMLEl
     work.setAttribute('aria-pressed', String(example === experienced))
     const { html, quote } = advice(example, cover, field)
     content.innerHTML = html + paper(example, cover, quote)
+    rewriteOption()
     if (hint) $('.writing-tip p', content).textContent = hint
     content.scrollTop = 0
   }
@@ -338,6 +353,7 @@ function showHelp(initial: Example, cover: boolean, role: string, field?: HTMLEl
       const { coach } = await import('./coach')
       if (dialog.open && loading.isConnected) {
         coach(content, current || role, line)
+        rewriteOption()
         if (!cover) {
           const host = document.createElement('div')
           $('#coach-example', content).before(host)

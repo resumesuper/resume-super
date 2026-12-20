@@ -3,9 +3,9 @@ import { expect, type Page } from '@playwright/test'
 // Browser-only fixtures. No test identity or response is bundled into the app.
 export async function mockAI(
   page: Page,
-  options: { remaining?: number; delay?: number; status?: number; expires?: number } = {},
+  options: { remaining?: number; delay?: number; status?: number; expires?: number; rewrite?: string } = {},
 ) {
-  const calls: Record<string, string>[] = []
+  const calls: Record<string, string | boolean>[] = []
   let remaining = options.remaining ?? 3
   await page.route('http://127.0.0.1:18787/v1/**', async (route) => {
     const req = route.request()
@@ -31,6 +31,9 @@ export async function mockAI(
     const body = req.postDataJSON()
     calls.push(body)
     const results: Record<string, unknown> = {
+      rewrite: {
+        rewrite: options.rewrite ?? 'Checked orders each morning and recorded changes in a spreadsheet.',
+      },
       coach: { questions: ['What did you do after receiving an order?', 'How did you check the order?'] },
       letter: {
         questions: [

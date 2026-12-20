@@ -1,6 +1,10 @@
 import { isText, kinds, type Resume } from './model'
 import { $, icon } from './ui'
 import { negated, tailor } from './ai-tailor'
+import { aiAvailable } from './ai-available'
+import { showRewrite } from './ai-rewrite'
+import { watchEvidence } from './smart-fit'
+export { checkEvidence } from './smart-fit'
 import './job-match.css'
 
 // Keep ordinary recruiting language out of the short list. Both languages
@@ -119,7 +123,13 @@ function compare(resume: Resume, text: string, role: string) {
   return selected
 }
 
-export function showJobMatch(resume: Resume, back: () => void, origin?: HTMLElement): void {
+export function showJobMatch(
+  resume: Resume,
+  back: () => void,
+  origin: HTMLElement | undefined,
+  update: (fn: () => void) => void,
+  prepareEdit: () => void,
+): void {
   if (document.getElementById('job-match')) return
   const id = document.documentElement.lang === 'id'
   const copy = (en: string, indonesian: string) => (id ? indonesian : en)
@@ -135,7 +145,7 @@ export function showJobMatch(resume: Resume, back: () => void, origin?: HTMLElem
     <label for="job-description">${copy('Job description', 'Deskripsi pekerjaan')}</label>
     <textarea id="job-description" rows="5" spellcheck="false" autocomplete="off" autocorrect="off"
       aria-describedby="job-privacy job-error" placeholder="${copy('Paste the duties and requirements here', 'Tempel tugas dan persyaratan di sini')}"></textarea>
-    <p id="job-privacy">${icon('lock')}${copy('Compare one role on this device. Closing clears the posting.', 'Bandingkan satu posisi di perangkat ini. Teks dihapus saat ditutup.')}</p>
+    <p id="job-privacy">${icon('lock')}${copy('Closing clears the posting. Smart Fit keeps only the quotes and bullets you choose until you leave this resume.', 'Menutup perbandingan menghapus lowongan. Smart Fit menyimpan kutipan dan poin pilihan hanya sampai Anda menutup CV ini.')}</p>
     <div data-job-import></div>
     <div data-job-scope></div>
     <div class="job-actions">
@@ -165,10 +175,44 @@ export function showJobMatch(resume: Resume, back: () => void, origin?: HTMLElem
     terms,
     reset,
     lines: () =>
-      resume.sections
-        .filter((section) => !section.hidden)
-        .flatMap((section) => section.entries.filter((entry) => !entry.hidden))
-        .flatMap((entry) => entry.lines.map((text) => ({ text }))),
+      resume.sections.flatMap((section) =>
+        section.hidden
+          ? []
+          : section.entries.flatMap((entry, i) =>
+              entry.hidden
+                ? []
+                : entry.lines.map((text, j) => ({
+                    text,
+                    actions: isText(section.kind)
+                      ? undefined
+                      : (slot: HTMLElement, quote: string, confirm: () => void) => {
+                          const watch = document.createElement('button')
+                          watch.className = 'ui-button'
+                          watch.type = 'button'
+                          watch.textContent = copy('Watch with Smart Fit', 'Pantau dengan Smart Fit')
+                          watch.onclick = () => {
+                            watchEvidence(resume, update, quote, entry, j)
+                            confirm()
+                            watch.textContent = copy('Watching this bullet', 'Poin ini dipantau')
+                            watch.disabled = true
+                          }
+                          slot.append(watch)
+                          if (!aiAvailable) return
+                          const rewrite = document.createElement('button')
+                          rewrite.type = 'button'
+                          rewrite.className = 'ui-button'
+                          rewrite.textContent = copy('Rewrite with AI', 'Tulis ulang dengan AI')
+                          rewrite.onclick = () => {
+                            prepareEdit()
+                            const key = CSS.escape(section.id + '-' + i + '-' + j)
+                            const field = $('#resume [data-field="' + key + '"]')
+                            if (field?.textContent === text) showRewrite(field, quote, undefined, leave)
+                          }
+                          slot.append(rewrite)
+                        },
+                  })),
+            ),
+      ),
   })
   function reset() {
     results.hidden = true

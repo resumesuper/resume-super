@@ -94,6 +94,8 @@ export function reviewHtml(data: Resume, starts: string[], cover = false) {
       : `<div class="review-tools">
     ${choice('inspect', 'review', 'Readability and writing', 'data-note="Check headings, bullets, spacing and PDF text."')}
     ${choice('job-match', 'work', 'Compare a job description', 'data-note="See which terms appear in your resume."')}
+    ${choice('opportunities', 'copy', 'Compare job postings', 'data-note="Find skills shared by two or three jobs."')}
+    ${choice('practice', 'volunteer', 'Interview practice', 'data-note="Explain a bullet or try a work sample."')}
     </div>`
   }
   ${choice('plain-text', 'content', 'Check text order')}
@@ -101,6 +103,30 @@ export function reviewHtml(data: Resume, starts: string[], cover = false) {
   <p class="fine">Word uses a single column for easy editing. Page breaks and fonts may change.</p>
 
   <button class="btn primary wide" data-action="review-preview">${icon('eye')}${cover ? 'Preview cover letter' : 'Preview resume'}</button>`
+}
+
+export async function reviewTool(
+  action: string,
+  data: Resume,
+  back: () => void,
+  origin: HTMLElement,
+  update: (edit: () => void) => void,
+  watch: (check: (resume?: Resume) => void) => void,
+  prepareEdit: () => void,
+) {
+  if (action === 'practice') {
+    const { showPractice } = await import('./practice')
+    return () => showPractice(data, back)
+  }
+  if (action === 'opportunities') {
+    const { showOpportunities } = await import('./opportunities')
+    return () => showOpportunities(data, back)
+  }
+  const { showJobMatch, checkEvidence } = await import('./job-match')
+  return () => {
+    watch(checkEvidence)
+    showJobMatch(data, back, origin.dataset.shortcut ? origin : undefined, update, prepareEdit)
+  }
 }
 
 export function previewText() {

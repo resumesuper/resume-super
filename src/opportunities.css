@@ -1,0 +1,198 @@
+#opportunities {
+  width: min(720px, calc(100% - var(--s6)));
+  scroll-padding-block: var(--s4);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#opportunities header {
+  margin-bottom: var(--s2);
+}
+#opportunities h2,
+#opportunities h3 {
+  margin: 0;
+  line-height: 1.2;
+  font-family: var(--ui-display);
+  letter-spacing: -0.025em;
+}
+#opportunities h2 {
+  font-size: 22px;
+}
+#opportunities h3 {
+  font-size: 18px;
+}
+#opportunities p {
+  margin: var(--s2) 0 var(--s3);
+  color: var(--ui-muted);
+  font-size: 14px;
+}
+#opportunities button {
+  height: auto;
+  min-width: 0;
+  padding-block: var(--s2);
+  white-space: normal;
+}
+#opportunities header button {
+  flex: none;
+  border-radius: 50%;
+  background: var(--ui-canvas);
+}
+#opportunities .opportunity-inputs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--s3);
+  margin-top: var(--s4);
+}
+.opportunity-inputs label {
+  min-width: 0;
+  font-weight: 600;
+  font-size: 14px;
+}
+.opportunity-inputs textarea {
+  display: block;
+  margin-top: var(--s1);
+  width: 100%;
+  resize: vertical;
+}
+#opportunities #opportunity-privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s2);
+  font-size: 13px;
+}
+#opportunity-privacy svg {
+  width: 15px;
+  height: 20px;
+  flex: none;
+}
+#opportunities #opportunity-error {
+  color: var(--ui-danger);
+}
+#opportunity-error:empty,
+#opportunity-results:empty {
+  display: none;
+}
+.opportunity-actions {
+  display: flex;
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+#opportunities [data-return] {
+  margin-top: var(--s3);
+  padding-inline: 0;
+  color: var(--ui-blue);
+}
+#opportunity-results {
+  margin-top: var(--s4);
+  border-top: 1px solid var(--ui-line);
+  padding-top: var(--s4);
+  font-size: 14px;
+}
+#opportunity-results aside {
+  border-radius: var(--ui-radius);
+  background: var(--ui-mint);
+  color: var(--ui-text);
+  padding: var(--s4);
+  margin-bottom: var(--s3);
+}
+#opportunity-results aside strong {
+  color: var(--ui-teal);
+}
+#opportunity-results blockquote {
+  border-left: 3px solid var(--ui-teal);
+  padding-left: var(--s3);
+  margin: var(--s2) 0;
+}
+#opportunity-results details {
+  border-block-end: 1px solid var(--ui-line);
+}
+#opportunity-results summary {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(120px, 1fr) minmax(0, 2.3fr) 18px;
+  gap: var(--s2);
+  min-height: 54px;
+  padding: var(--s2) 0;
+  cursor: pointer;
+  list-style: none;
+}
+#opportunity-results summary:focus-visible {
+  outline: 3px solid var(--ui-focus);
+  outline-offset: 2px;
+}
+#opportunity-results summary::-webkit-details-marker {
+  display: none;
+}
+#opportunity-results summary svg {
+  width: 18px;
+  color: var(--ui-muted);
+}
+#opportunity-results details[open] summary svg {
+  transform: rotate(180deg);
+}
+#opportunity-results summary small {
+  display: block;
+  font-weight: 450;
+  color: var(--ui-muted);
+  font-size: 12px;
+}
+.opportunity-labels {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--s1);
+}
+.opportunity-labels span {
+  border-radius: 6px;
+  background: var(--ui-canvas);
+  color: var(--ui-muted);
+  font-size: 12px;
+  padding: var(--s1) var(--s2);
+}
+.opportunity-labels [data-level='required'] {
+  color: var(--ui-blue-hover);
+  background: var(--ui-tint);
+}
+.opportunity-labels [data-level='preferred'] {
+  color: var(--ui-teal);
+  background: var(--ui-mint);
+}
+.opportunity-labels :is([data-level='negative'], [data-level='mixed']) {
+  color: #774708;
+  background: #fff3dd;
+}
+.opportunity-source {
+  display: grid;
+  gap: var(--s1) var(--s3);
+  grid-template-columns: 95px minmax(0, 1fr);
+  margin: var(--s1) 0 var(--s3);
+  color: var(--ui-text);
+  font-size: 13px;
+}
+@media (max-width: 620px) {
+  #opportunities .opportunity-inputs {
+    grid-auto-flow: row;
+    gap: var(--s2);
+  }
+  .opportunity-inputs textarea {
+    height: 86px;
+  }
+  #opportunity-results summary {
+    grid-template-columns: minmax(0, 1fr) 18px;
+  }
+  #opportunity-results summary small {
+    display: inline;
+    margin-left: var(--s2);
+  }
+  #opportunity-results summary svg {
+    grid-area: 1 / 2;
+  }
+  .opportunity-labels {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .opportunity-source {
+    grid-template-columns: 100%;
+  }
+}

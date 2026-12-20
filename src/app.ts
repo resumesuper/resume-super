@@ -1,4 +1,5 @@
 import { portfolio } from './catalog'
+import { aiAvailable } from './ai-available'
 import './editor.css'
 import { desktopFormat, linkDialog } from './format'
 import { t, savedLanguage, setLanguage } from './locale'
@@ -77,6 +78,7 @@ wide.addEventListener('change', dockTools)
 const photoInput = $<HTMLInputElement>('#photo-file')
 const btn = (action: string) => $<HTMLButtonElement>('[data-action="' + action + '"]')
 let data: Resume
+let checkFit: ((resume?: Resume) => void) | undefined
 dockTools()
 let cancelDrag: (() => void) | undefined
 let preview = false,
@@ -141,6 +143,7 @@ const files = library({
   },
   canLeave: () => !exporting && !trial && !cancelDrag && !$('#touch-editor'),
   leave() {
+    checkFit?.()
     setPanel(false)
     if (preview) setPreview(false)
     data = createResume(false)
@@ -159,6 +162,7 @@ const files = library({
     document.body.classList.remove('example-mode')
   },
   open(next, focus, letter) {
+    checkFit?.()
     cover = !!letter
     data = next
     active = context(resume)
@@ -180,6 +184,7 @@ const files = library({
   },
 })
 function changed() {
+  checkFit?.(data)
   btn('undo').disabled = !history.past.length
   btn('redo').disabled = !history.future.length
   files.session.change(data)
@@ -468,7 +473,7 @@ function chooseTemplate(restore = false) {
     }
   })
 }
-function showReview(fromComparison = false) {
+function showReview(restore = '') {
   // Empty editor prompts can push real content onto a phantom extra page.
   const origin = position()
   const output = visiblePageText()
@@ -478,7 +483,7 @@ function showReview(fromComparison = false) {
     const { reviewHtml } = await import('./review')
     return () => {
       modal(title, reviewHtml(data, output.map(excerpt), cover))
-      if (fromComparison) $('[data-action=job-match]', dialog)?.focus()
+      if (restore) $('[data-action=' + restore + ']', dialog)?.focus()
     }
   })
 }
@@ -929,6 +934,7 @@ document.addEventListener('click', (e) => {
         .then(() => {
           // Keep the current draft and its undo history in this session.
           if (files.onDashboard) return files.run('refresh-language', el)
+          checkFit?.(data)
           draw()
           resize()
           btn('language').focus()
@@ -1082,10 +1088,23 @@ document.addEventListener('click', (e) => {
     case 'verify-pdf':
       void testPdf()
       break
+    case 'practice':
+    case 'opportunities':
     case 'job-match':
-      loadTool('Compare a job description', async () => {
-        const { showJobMatch } = await import('./job-match')
-        return () => showJobMatch(data, () => showReview(true), el.dataset.shortcut ? el : undefined)
+      loadTool(el.textContent!.trim(), async () => {
+        const { reviewTool } = await import('./review')
+        return reviewTool(
+          action,
+          data,
+          () => showReview(action),
+          el,
+          update,
+          (fn) => (checkFit = fn),
+          () => {
+            if (workspace.inert) closePanel()
+            if (preview) setPreview(false)
+          },
+        )
       })
       break
     case 'review-preview':
@@ -1349,12 +1368,21 @@ document.addEventListener('click', (e) => {
       modal(
         'Bullet',
         choice('insert-line', 'plus', 'Add bullet below') +
+          (aiAvailable && record.lines[line].trim() ? choice('rewrite', 'spark', 'Rewrite with AI') : '') +
           choice('duplicate-line', 'copy', 'Duplicate bullet') +
           (line ? choice('line-up', 'up', 'Move up') : '') +
           (line < record.lines.length - 1 ? choice('line-down', 'down', 'Move down') : '') +
           choice('delete-line', 'delete', 'Remove bullet'),
       )
       break
+    case 'rewrite': {
+      const field = $('[data-field="' + CSS.escape(id + '-' + at + '-' + line) + '"]', resume)
+      loadTool('Rewrite with AI', async () => {
+        const { showRewrite } = await import('./ai-rewrite')
+        return () => showRewrite(field)
+      })
+      break
+    }
     case 'line-up':
     case 'line-down':
     case 'duplicate-line': {

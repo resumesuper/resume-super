@@ -15,6 +15,7 @@ import { $, escape, icon } from './ui'
 import './ai-panel.css'
 
 type Results = {
+  rewrite: { rewrite: string }
   coach: { questions: string[] }
   letter: { questions: string[] }
   professions: { suggestions: { id: string; reason: string }[] }
@@ -32,6 +33,20 @@ type Options<K extends keyof Results> = {
   label: string
   fields: AIField[]
   excerpt?: () => string
+  // Rewriting opens its own dialog. The only request built from a resume
+  // needs an editable preview and fresh consent for this exact submission.
+  rewrite?: {
+    explain: string
+    prepare: (
+      host: HTMLElement,
+      changed: () => void,
+      update: () => void,
+    ) => {
+      read: () => { bullet: string; requirement: string; consent: true } | null
+      uncheck: () => void
+    }
+    close: () => void
+  }
   isCurrent?: () => boolean
   onResult: (data: Results[K], slot: HTMLElement) => void
 }
@@ -74,6 +89,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     const lifecycle = new AbortController()
     const signal = lifecycle.signal
     let operation: AbortController | undefined
+    let generatingRequest = false
     let timer = 0
     let balance: Balance | undefined
     let frame: HTMLIFrameElement | undefined
@@ -83,7 +99,8 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
       if (!signal.aborted) {
         const restore = root.contains(document.activeElement)
         pendingExcerpt = excerpt?.value
-        collapse(restore)
+        collapse(restore && !options.rewrite)
+        if (options.rewrite) return options.rewrite.close()
         if (!root.isConnected) return
         const notice = document.createElement('span')
         notice.className = 'ai-signed-out'
@@ -127,7 +144,8 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     ] as AIField[]
     const analyze = kind === 'analyze'
     box.innerHTML = `
-      <p class="ai-explain">${analyze ? t('Only the excerpt below and your language go to Cloudflare Workers AI. Remove personal details first.', 'Hanya kutipan di bawah dan bahasa yang dikirim ke Cloudflare Workers AI. Hapus data pribadi dahulu.') : t('Only these choices go to Cloudflare Workers AI. Your writing stays on this device.', 'Hanya pilihan ini yang dikirim ke Cloudflare Workers AI. Tulisan Anda tetap di perangkat ini.')}</p>
+      <p class="ai-explain">${options.rewrite ? escape(options.rewrite.explain) : analyze ? t('Only the excerpt below and your language go to Cloudflare Workers AI. Remove personal details first.', 'Hanya kutipan di bawah dan bahasa yang dikirim ke Cloudflare Workers AI. Hapus data pribadi dahulu.') : t('Only these choices go to Cloudflare Workers AI. Your writing stays on this device.', 'Hanya pilihan ini yang dikirim ke Cloudflare Workers AI. Tulisan Anda tetap di perangkat ini.')}</p>
+      ${options.rewrite ? '<div data-rewrite-request></div>' : ''}
       ${analyze ? `<label>${t('Job excerpt to send', 'Kutipan lowongan yang dikirim')}<textarea class="ui-input" rows="6" autocomplete="off" spellcheck="false"></textarea><small data-length></small></label>` : ''}
       <div class="ai-fields">${fields.map((field) => `<label>${escape(field.label)}<select class="ui-input" aria-label="${escape(field.label)}" data-choice="${field.key}">${field.options.map(([key, label]) => `<option value="${escape(key)}"${field.initial === key ? ' selected' : ''}>${escape(label)}</option>`).join('')}</select></label>`).join('')}</div>
       <div class="ai-auth"></div>
@@ -146,12 +164,22 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     const cancel = $<HTMLButtonElement>('[data-cancel]', box)
     const check = $<HTMLButtonElement>('[data-balance]', box)
     const logout = $<HTMLButtonElement>('[data-logout]', box)
-    const excerpt = box.querySelector('textarea')
+    const excerpt = analyze ? box.querySelector('textarea') : null
     if (excerpt) excerpt.value = pendingExcerpt ?? options.excerpt?.() ?? ''
     pendingExcerpt = undefined
     const selects = Array.from(box.querySelectorAll('select'))
+    const review = options.rewrite?.prepare($('[data-rewrite-request]', box), changed, update)
     function update() {
-      if (!live()) return
+      if (!live()) {
+        if (review && !signal.aborted && dialog?.open) {
+          run.disabled = true
+          status.textContent = t(
+            'This bullet changed. Reopen the rewrite tool.',
+            'Poin ini berubah. Buka kembali alat penulisan ulang.',
+          )
+        }
+        return
+      }
       const text = excerpt?.value.trim() ?? ''
       const invalid =
         !!excerpt &&
@@ -171,9 +199,10 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
               )
             : '')
       run.hidden = !balance || !signedIn() || balance.remaining === 0 || !!result.firstChild
-      run.disabled = invalid || !!operation
+      run.disabled = invalid || !!operation || (!!review && !review.read())
       check.hidden = !signedIn() || !!operation || (balance?.remaining !== 0 && !!balance)
       logout.hidden = !signedIn()
+      cancel.hidden = !!review && !!result.firstChild
       cancel.textContent = operation
         ? t('Cancel', 'Batal')
         : signedIn()
@@ -196,6 +225,16 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     }
     function failure(e: unknown) {
       const code = e instanceof APIError ? e.message : 'unavailable'
+      if (review && code === 'invalid_input')
+        return t(
+          'Check both lines for private details, links or instructions.',
+          'Periksa data pribadi, tautan, atau perintah pada kedua baris.',
+        )
+      if (review && code === 'ai_unavailable')
+        return t(
+          'No usable rewrite came back. Your original is unchanged. Check your allowance before retrying.',
+          'Tidak ada saran yang dapat digunakan. Teks asli tetap sama. Periksa kuota sebelum mencoba lagi.',
+        )
       if (code === 'invalid_input')
         return t(
           'Check the choices or shorten the job excerpt.',
@@ -224,6 +263,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
       const authRequest = kindOfRequest === 'login'
       if (generating && (run.disabled || run.hidden)) return
       const controller = new AbortController()
+      generatingRequest = generating
       operation = controller
       const timeout = window.setTimeout(() => controller.abort(), 18000)
       update()
@@ -236,7 +276,10 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
             selects.map((s) => [s.dataset.choice!, s.value]),
           )
           if (excerpt) input.excerpt = excerpt.value.trim()
-          const data = await generate(kind, input, controller.signal)
+          const submission = review?.read()
+          if (kind === 'rewrite' && !submission) throw new APIError('invalid_input')
+          review?.uncheck()
+          const data = await generate(kind, { ...input, ...submission }, controller.signal)
           if (!live() || operation !== controller) return
           balance = { remaining: data.remaining, resetAt: data.resetAt }
           options.onResult(data, result)
@@ -266,20 +309,21 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
       }
     }
     function changed() {
-      if (operation) {
+      review?.uncheck()
+      if (operation && generatingRequest) {
         operation.abort()
         operation = undefined
         balance = undefined
       }
       result.replaceChildren()
-      status.textContent = count()
+      if (!operation) status.textContent = count()
       update()
     }
     for (const select of selects) select.onchange = changed
     if (excerpt) excerpt.oninput = changed
     check.onclick = () => void perform('quota')
     run.onclick = () => void perform('generate')
-    cancel.onclick = () => collapse(true)
+    cancel.onclick = () => (options.rewrite ? options.rewrite.close() : collapse(true))
     logout.onclick = signOut
     root.querySelector('.ai-signed-out')?.remove()
     update()
@@ -324,5 +368,9 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     box.scrollIntoView({ block: 'nearest' })
   }
   trigger.onclick = () => (box.hidden ? open() : collapse(true))
+  if (options.rewrite) {
+    trigger.hidden = true
+    open()
+  }
   return dispose
 }

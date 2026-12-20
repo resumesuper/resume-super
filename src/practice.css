@@ -1,0 +1,157 @@
+#practice {
+  width: min(620px, calc(100vw - 24px));
+  max-width: none;
+  max-height: 92dvh;
+  color: var(--ui-text);
+  overflow-wrap: anywhere;
+  font: 400 14px/1.5 var(--ui-font);
+  scroll-padding-block: var(--s4);
+}
+#practice [hidden] {
+  display: none;
+}
+#practice header {
+  gap: var(--s2);
+  margin: 0 -6px var(--s2);
+}
+#practice h2 {
+  flex: 1;
+  color: var(--ui-ink);
+  line-height: 1.15;
+}
+#practice h3 {
+  color: var(--ui-ink);
+  font-size: 17px;
+  margin: 0 0 var(--s1);
+}
+#practice p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 var(--s3);
+}
+#practice #practice-privacy {
+  display: flex;
+  align-items: start;
+  gap: var(--s2);
+  font-size: 13px;
+  color: var(--ui-muted);
+}
+#practice svg {
+  width: 18px;
+  height: 20px;
+  flex: none;
+}
+#practice-privacy svg {
+  color: var(--ui-teal);
+}
+#practice button {
+  padding-block: 6px;
+  white-space: normal;
+}
+#practice .ui-tabs {
+  border-radius: var(--ui-radius);
+  background: var(--ui-canvas);
+  padding: var(--s1);
+  margin-bottom: var(--s4);
+}
+#practice .ui-tabs button {
+  flex: 1 1 0;
+  padding-inline: var(--s2);
+  font-size: 14px;
+}
+#practice label {
+  display: block;
+  color: var(--ui-ink);
+  font-weight: 600;
+}
+#practice label span {
+  font-weight: 400;
+  color: var(--ui-text);
+}
+#practice .ui-input {
+  display: block;
+  width: 100%;
+  margin-top: var(--s1);
+  text-overflow: ellipsis;
+}
+#practice textarea.ui-input {
+  resize: vertical;
+  margin-bottom: var(--s3);
+}
+#practice blockquote {
+  margin: var(--s3) 0 var(--s4);
+  padding: var(--s3) var(--s4);
+  background: var(--ui-canvas);
+  color: var(--ui-ink);
+  border-left: 3px solid var(--ui-teal);
+  border-radius: 0 var(--ui-radius) var(--ui-radius) 0;
+  font-weight: 500;
+}
+#practice blockquote,
+#practice .practice-answer p {
+  white-space: pre-wrap;
+  user-select: text;
+}
+#practice .practice-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+#practice .practice-answer b {
+  color: var(--ui-teal);
+}
+#practice ol {
+  margin: 0 0 var(--s3);
+  padding: 0;
+  list-style: none;
+}
+#practice li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 36%);
+  align-items: center;
+  gap: var(--s1) var(--s3);
+  border-block-start: 1px solid var(--ui-line);
+  padding-block: var(--s2);
+  font-variant-numeric: tabular-nums;
+}
+#practice li span {
+  display: block;
+  color: var(--ui-muted);
+  font-size: 13px;
+}
+#practice li select {
+  margin: 0;
+}
+#practice li small {
+  grid-column: 1 / -1;
+  font: 550 13px/1.5 var(--ui-font);
+  color: var(--ui-teal);
+}
+#practice li .practice-recheck,
+#practice [role='alert'] {
+  color: var(--ui-danger);
+}
+#practice li small:empty,
+#practice [role='alert']:empty {
+  display: none;
+}
+#practice :is([data-write], [data-project], [role='alert']) {
+  margin-top: var(--s4);
+}
+@media (max-width: 470px) {
+  #practice {
+    padding: var(--s4);
+  }
+  #practice li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #practice .practice-actions button {
+    flex: 1 1 100%;
+  }
+}
+@media print {
+  #practice {
+    display: none;
+  }
+}
