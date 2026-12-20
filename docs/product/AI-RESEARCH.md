@@ -1,6 +1,6 @@
 # AI Tailor research and evaluation
 
-[Feature tracker](AI.md) · [Current development brief](../../ULTRA.md#three-flagship-experiences) · [Applicant tasks](VALIDATION.md#three-flagship-experiences)
+[Feature tracker](AI.md) · [Guest and signed-in journeys](AI-FLOWS.md) · [Current development brief](../../ULTRA.md#three-flagship-experiences) · [Applicant tasks](VALIDATION.md#three-flagship-experiences)
 
 **Reviewed 20 December 2026.** This is desk research and a small local comparison using fictional text. No applicant sessions, live model calls, paid services or commercial tests took place.
 
@@ -44,7 +44,11 @@ These examples were selected to expose limits. They cannot estimate an accuracy 
 
 ## What could run on Cloudflare
 
+**Access decision.** H04 requires a verified session for every live AI action in the app. H01 separately controls what may leave the device. Signing in never authorizes a transfer. Test the [interruption rules](AI-FLOWS.md#access-and-interruption-rules) with simulated responses before connecting a service.
+
 **Within the current privacy commitment.** A maintainer could run Workers AI on original fictional role scenarios during development to propose short English and Indonesian phrase pairs, counterexamples and follow-up questions. For instance, ask the model to distinguish *receiving an order* from *processing a refund*. Have bilingual reviewers reject false equivalences and leading prompts. Compare each set with a small hand-written set before adoption. Serve only the reviewed text for the selected profession on demand. Keep a normal build possible without keys, models or network calls. This path spends no inference quota per visitor and makes no claim of live AI analysis.
+
+**If H01 permits generic choices.** For coaching (F01), a letter outline (F03) or a profession suggestion (F04), let the writer confirm a language and a few fixed categories. The server accepts only known values for the selected task. Keep names, typed titles, answers and document text on the device. Compare the results with reviewed local help on the same topics. Retire an AI action if the same static prompts work as well.
 
 **If H01 permits public link retrieval.** The [Greenhouse Job Board API](https://docs.greenhouse.io/job-board.html) exposes published job details via GET. Parse a supported board name and job ID locally. Show the destination and request only that listing from a fixed provider endpoint after approval. Ignore tracking parameters, refuse arbitrary destinations and redirects, and never use applicant credentials. Skip demographic fields and application submission. [Lever documents different constraints](https://github.com/lever/postings-api), including cross-origin access and unavailable custom questions. Confirm provider permissions and behavior before adding a source. Keep paste available even when a source fails.
 
@@ -71,7 +75,7 @@ Use 8,000 Neurons as a **planning allowance** with 20% headroom. Estimated Neuro
 
 [IBM’s supported language list](https://huggingface.co/ibm-granite/granite-4.0-h-micro) includes English and omits Indonesian. [AI Singapore](https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT) includes Indonesian in post-training. Neither fact demonstrates extraction quality. Measure actual token use and accuracy in each language before choosing a model. A mix of models draws from the same pool. A longer answer, extra call or retry reduces reach.
 
-**H04 quota design.** If approved, use a [server-verified Google account identifier](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) only for hosted AI. Three uses per account is a product proposal. A person can have multiple accounts. [Cloudflare rate limits are approximate](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/#strict-limits). For a strict ceiling, reserve the account slot and the maximum Neurons allowed for that call together before inference, for example in one [SQLite-backed Durable Object](https://developers.cloudflare.com/durable-objects/platform/pricing/). Bound input and output, deduplicate retries and keep only short-lived opaque identifiers and counters. Deny the hosted call if the counter is unavailable. Leave the editor and local tools independent of that service.
+**H04 quota design.** Verify the account on the server before every AI call. A [Google account identifier](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) and three uses per UTC day shared across all AI features are proposals. A person can have multiple accounts. [Cloudflare rate limits are approximate](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/#strict-limits). For a strict ceiling, reserve the account slot and the maximum Neurons allowed for that call together before inference, for example in one [SQLite-backed Durable Object](https://developers.cloudflare.com/durable-objects/platform/pricing/). Bound input and output, deduplicate retries and keep only short-lived opaque identifiers and counters. Deny the hosted call if the counter is unavailable. Leave the editor and local tools independent of that service.
 
 ## How to decide
 

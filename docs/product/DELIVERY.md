@@ -19,9 +19,19 @@ The near-term goal is for a new applicant to finish a correct PDF and safely reu
 
 These responsibilities describe how work is divided during development sessions. The local app has no background agent service.
 
+## Guest flow audit
+
+The [journey audit](AI-FLOWS.md) maps the guest experience and four proposed additions in the [tracker](AI.md). Every future live AI action requires sign-in. The identity provider, input permissions and allowance remain open. This review changed documentation only. No authentication, model calls or billing were added.
+
+In an isolated Chrome walkthrough of the working build, an English desktop session took a fictional stall helper from Guide me through writing help, job comparison, a tailored copy and a matching letter. **Keep only matches** kept cash handling and omitted the WhatsApp orders example. Restoring all items and returning from design selection preserved the comparison. Creating the copy left the source unchanged. PDF text extraction confirmed the resume and letter content. Canceling import and returning from the studio created no extra drafts. The walkthrough detected no external requests or job marker in checked storage snapshots or PDFs.
+
+A separate Indonesian touch session at 360 × 720 exercised the guided questions, suggested wording, preview and cancellation without creating a draft. These were browser checks with fictional data. Physical phones, real applicants and live sign-in interruptions remain untested.
+
+Documentation checks covered 26 unique tracker IDs, 42 local links, table consistency and four capacity calculations. To isolate concurrent interface work, `npm run verify` ran on a clean copy of `574b020`. Formatting, TypeScript, the production build and 513 browser checks passed (253 main, 130 WebKit and 130 Firefox). Vite warned that Node 22.9.0 falls below its supported 22.12+ range for Node 22.
+
 ## AI Tailor research
 
-The [proposal tracker](AI.md) and [research notes](AI-RESEARCH.md) record eight feature candidates and separate decisions about hosting, account limits and sustainability. The ten fictional word comparisons produced the same results at `9bca94a` and `6242ae4`. The matcher recognizes literal terms even in negated statements and can miss related English and Indonesian phrases. These examples establish a baseline for testing applicant-confirmed evidence.
+At `da31ca4`, the [proposal tracker](AI.md) and [research notes](AI-RESEARCH.md) recorded eight feature candidates and separate decisions about hosting, account limits and sustainability. The ten fictional word comparisons produced the same results at `9bca94a` and `6242ae4`. The matcher recognizes literal terms even in negated statements and can miss related English and Indonesian phrases. These examples establish a baseline for testing applicant-confirmed evidence.
 
 This is documentation only. Checks covered 22 unique tracker IDs, local links, table structure and four capacity calculations. `npm run verify` passed formatting, strict TypeScript, production build and 510 browser checks (252 main, 129 WebKit and 129 Firefox). Cloudflare capacity figures are estimates. No model calls, real applicant sessions, account integration, charges or changes to data handling took place.
 

@@ -1,0 +1,91 @@
+# Guest and signed-in journeys
+
+[Feature tracker](AI.md) · [Research and costs](AI-RESEARCH.md) · [Current app](../../README.md#three-ways-to-get-started) · [Delivery](DELIVERY.md#guest-flow-audit)
+
+**Decision · 20 December 2026.** Everyone gets the full local workflow. **Every live AI action requires a signed-in account.** Keep one set of screens. Offer extra help where a writer gets stuck, with the existing action still visible. Signing in alone never starts a request, shares a document or changes a draft.
+
+The app currently has no account or AI service. The signed-in column below is a design proposal. The [local-only brief](../../ULTRA.md#three-flagship-experiences) still protects answers, resumes and job descriptions. Identity provider, allowances, remote inputs and deployment need separate decisions.
+
+## What happened in the current app
+
+An isolated Chrome walkthrough used a fictional first-time applicant on a 1440 × 940 desktop and a separate Indonesian touch session at 360 × 720. These observations identify places to test, without establishing how real applicants behave.
+
+| Moment | Observation | Change worth testing |
+|---|---|---|
+| Guide me | “I helped at my parents’ food stall” already triggered “What did you handle yourself?” Adding WhatsApp orders produced usable wording. The Indonesian path also offered the original and revised wording. | Keep both choices free. Offer a more specific question only if the writer wants one. |
+| Writing help | The approved stall example appeared beside a campus-event example under **Action verbs**. | Start on a closer example when the writer has chosen a topic. Keep the existing field picker and reuse the confirmed topic in optional coaching. |
+| My profile | A vacancy required order processing and preferred cash handling. **Keep only matches** reduced three sections to one. It kept cash handling and excluded the WhatsApp work example. | For everyone, preview what would disappear before filtering. Ask whether taking orders supports the requirement. Do not assume it does. |
+| Template studio | Searching for “omnichannel order desk coordinator” offered general sections. Choosing Law student and returning from Guide me kept the studio open without creating a draft. | Preserve the fallback. Try local aliases before spending an AI use on role selection. |
+| Letter and export | The matching letter carried the company and role into an empty body. Resume and letter PDFs contained their respective fictional text. Canceling PDF import left the two drafts intact. | Offer help at the blank letter body. Keep import, file checks and export independent of AI. |
+
+## Where help belongs
+
+Each row starts with the route that stays available to **both** account states. Guests can finish without seeing a login dialog. A small optional **Sign in for AI help** link belongs inside the relevant help surface, away from Next, Create and Download. Hide the link entirely on installations without configured AI.
+
+| Existing surface | Guest and signed-in baseline | Optional signed-in addition |
+|---|---|---|
+| Home, setup and My documents | Start blank, import, start guided, try a profession, open existing work or return to editing. | No automatic AI. Put account controls outside **My profile**, which points to a local source resume. No “sync” or cloud recovery implication. |
+| Homepage examples and dashboard layout guides | Browse fictional applications, enlarge a resume or letter guide and choose a layout without creating a draft. | Keep browsing local. Carry a chosen profession into Guide me. Use F01 there only if requested. Never turn a sample applicant’s details into suggested personal claims. |
+| Guide me → Goal and Experience | Choose a role or skip. Describe paid work, family work, a project, volunteering or study. The live page follows the writer. | **Ask AI for a question** at the optional follow-up, after the writer has tried describing a task. Keep the six-part sequence and existing preview. See F01 below. |
+| Guide me → wording, Education, Skills, Contact and Review | Edit, use the local suggestion, keep original words, select mentioned skills and review before creating. A study-only start can skip experience. | Reuse a question about a class project if requested. No inferred skills, contact analysis, mandatory answer or automatic rewrite. |
+| Template studio → Profession | Search either language, choose general sections or pick a profession. Design choices remain independent. | **Explore related roles** only after unsuccessful search and only if local alias matching proves insufficient. Never offer this in design-only mode. F04. |
+| My profile → Tailor a resume | Select visible items, compare pasted words locally, preview, change design, optionally pair a letter, create an independent copy. | **Analyze requirements** next to Find matches. Distinguish required and preferred items, then review possible evidence before changing any checkboxes. F02. |
+| More → Tailor a copy | Duplicate a document safely without supplying a vacancy. | Leave the quick copy action alone. Offer the same comparison in the new resume’s editor when the writer asks. |
+| Writing help → Action verbs and Review → Readability and writing | Use F1 or Examples on a phone. Read tips and examples or jump to the flagged field. | Reuse F01 beside **Your line**. A review flag opens the field. Only a separate request runs AI. |
+| Review → Compare a job description | Review terms on the visible resume. Closing clears the comparison. | Reuse F02 here. Point to supporting lines or an unresolved question. Offer a submission checklist in the same comparison. |
+| Saved content | Search and insert a chosen passage into the active field. | While comparing, let the writer look for related saved examples locally. Never search the library remotely or silently include an item. |
+| Cover letter → Letter body | Write from scratch, use an example or reuse saved text. A standalone letter has its own details. | **Plan with AI** offers a short outline. Choose an example locally and write the paragraph. F03. |
+| Import, design, preview and output | Review detected fields before creation. Try layouts and spacing, check PDF order and export the chosen file. | No AI during file handling. After import, ordinary Writing help is available. If shortening for page fit removes the last supporting line, reuse the active comparison to warn locally. Keep the warning outside the document and allow export. |
+| Versions, backups, Trash, conflicts and restore | Recover local work, check revisions and transfer a backup without an account. | No AI. Account changes never clear local drafts or authorize a restore or overwrite. |
+
+## Three interactions to prototype
+
+### F01 · Ask a better question
+
+**First priority.** Use one coaching control in [Guide me](../../src/interview.ts) and [Writing help](../../src/writing-examples.ts). The first surface has the applicant’s story. The second already shows the current line. Neither needs a chat window.
+
+1. Keep the existing local question and editable field. If the writer requests help, let them choose a generic topic such as *Taking orders* and a setting such as *Family work*. Offer a skip or a different topic. The free-text job title and what they typed remain on the device.
+2. For a signed-in writer, preview the exact choices and output language. After confirmation, request a small set of questions in one call using only those approved catalog values. Choose one locally. **Another question** cycles through the same set without another request.
+3. For example, ask “What did you do when a customer changed an order?” or “Apa yang Anda lakukan saat pelanggan mengubah pesanan?” Provide **That didn’t happen** so the question never implies a fact. A study example could ask which part of a group assignment the student handled.
+4. Keep the answer editable on-device. Show the local wording preview. Preserve **Use my words**, manual edits, Skip and Back. In the editor, show the original alongside a proposed line, preserve links and emphasis, and apply only on approval in one undo step. In Guide me, save nothing until **Create resume**.
+
+Test this against a better hand-written occupation prompt. Keep the simpler option if live questions do not elicit additional truthful detail. Sign-in adds friction, so measure completion too.
+
+### F02 · Tailor without losing relevant experience
+
+Use a single analysis design in [My profile](../../src/career-profile.ts) and [editor comparison](../../src/job-match.ts). Their actions differ. My profile selects what enters a new application. Review checks the document already open.
+
+1. Preserve **Find matches** and **Compare** as local actions. If H01 permits public retrieval, let the applicant preview a supported job link, select one role and correct extracted text. Unsupported links fall back to paste. Fetching a link grants no AI permission.
+2. Only if H01 separately authorizes job text, show signed-in writers the exact excerpt to send to Cloudflare. Use one confirmed request for requirements, quoted sources, related phrases and submission instructions. The resume, answers, saved text, contact data and files stay local. Reject unsupported claims and unverifiable quotations.
+3. Show “Order processing · Required” above “Cash handling · Preferred.” Suggest the WhatsApp line as **Possible evidence** on-device. Ask “What did you do after receiving an order?” The applicant chooses the line, dismisses it or edits their description. A negated phrase or a title alone cannot establish a skill.
+4. Show which evidence would disappear before filtering. Preserve the selection through **Choose design → Back**. An ordinary collapse or temporary preview can retain the comparison in memory. Closing the comparison, creating the copy or leaving the page clears it. Do not carry the post into the letter, files or a later editor session.
+5. In the editor, recheck evidence only while comparison is active. Use the latest visible content. After closing, let the applicant paste again. Never force another request to edit, preview or export.
+
+### F03 · Start a letter from one example
+
+In the existing [letter editor](../../src/ui.ts), keep the body editable and offer **Plan with AI**. The writer chooses a generic role category and a theme, such as customer service. Send only the selected catalog values and language after confirmation. Return prompts for an opening, an example and a close. For example, “Which customer request did you handle, and how did you follow up?”
+
+The writer may select one visible bullet from a paired resume on the device. A standalone letter starts without resume context. Neither flow sends the company, letter or bullet to the model. Preserve the existing body on dismissal. No generated assertions, automatic signature or send action.
+
+## Access and interruption rules
+
+| State | Expected behavior |
+|---|---|
+| Guest asks for AI | Offer **Sign in** and **Continue without AI** inline. Preserve the same screen, answer, scroll position, selection, preview and keyboard focus on cancellation. No inference or allowance use. |
+| Sign-in succeeds | Return to the same step. Show the inputs, service, expected usage and remaining allowance. Require an explicit action before each new call. No automatic submission. |
+| Request arrives at the server | Verify the current session and permitted action before reserving quota or contacting the model. Reject missing, invalid or expired sessions even if the UI is bypassed. Keep provider credentials server-side. A local profile or a browser flag proves nothing about identity. |
+| Busy, offline, out of uses or service disabled | Keep all local controls usable. Explain the relevant limit or outage once beside the action. Show the reset time when known. No silent retries, paid fallback or login loop. |
+| Answer changes, document changes, user backs out or cancels | Cancel pending work and discard late results. Never replace newer writing. Recheck the active document, revision, field and selection before applying. Preserve unsaved phone input and the original local task. |
+| Sign-out, expiry or account switch | Drop pending and unaccepted AI output across tabs. Preserve accepted writing as ordinary local content. Keep local drafts and explain that they remain visible in this browser. Never show a previous account’s allowance or results. |
+
+**Implementation risk.** The shared [editor click handler](../../src/app.ts) closes an open dialog for generic actions. [Guide me](../../src/interview.ts) cleans up unsaved work on close. An authentication redirect or a replacement dialog could discard it. Keep sign-in separate from that handler. If the provider cannot preserve the screen, let the person continue locally. Never put unfinished answers or a job posting in a URL or persistent storage to resume sign-in.
+
+**Cost policy to test.** If the proposed three daily uses are adopted, share them across all AI actions on one verified account. One set of questions, one job analysis and one letter outline would use all three. Show the cost before each request. Opening help, viewing a returned alternative, undoing, local comparison and exporting cost zero. Deduplicate retries. Keep the backend spend cap even when a failed response is credited back. See [capacity scenarios](AI-RESEARCH.md#how-much-fits-for-free) before setting any public allowance.
+
+## How to verify a future implementation
+
+- Use fictional fixtures and a mock service first. Run each guest route with auth and AI endpoints blocked. Assert zero model calls, no login prompt on Next, no draft before approval, usable imports, editable letters and selectable PDFs.
+- Repeat with a valid, expired and switched account. Check direct unauthenticated requests, canceled login, repeated clicks, incognito, concurrent tabs and shared exhaustion. Confirm request bodies contain only previewed, permitted fields. Never log personal text.
+- While a response is delayed, change a line, cancel a phone edit, switch roles, close comparison or change the source elsewhere. Check focus, undo, links, hidden content, profile revision checks and no stale insertion.
+- Exercise desktop keyboard and narrow touch layouts in English and Indonesian. Compare matched-pair and standalone letters. Inspect drafts, backups, links, clipboard and exports for leaked prompts, unapproved claims or posting text. Keep optional code out of the initial 50,000 gzip bytes.
+- In a future [observed trial](VALIDATION.md#three-flagship-experiences), compare guest and assisted attempts on equivalent fictional tasks. Count completed applications, unsupported claims, recovered relevant examples, time and AI uses separately by language. A faster draft with invented details fails.

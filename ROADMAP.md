@@ -12,9 +12,9 @@ The [development brief](ULTRA.md#three-flagship-experiences) connects three thin
 
 Try [Guide me](http://127.0.0.1:5173/dashboard/?guide=1), [Template studio](http://127.0.0.1:5173/dashboard/?studio=1) or [My profile](http://127.0.0.1:5173/dashboard/?profile=1). The next product decision depends on whether first-time applicants understand the suggested wording, recognize their field and can explain which resume will change. Use the [observation tasks](docs/product/VALIDATION.md#three-flagship-experiences) and [delivery record](docs/product/DELIVERY.md#three-flagship-experiences). A general job tracker, public profiles, paid services and launch activities remain outside this work.
 
-## AI Tailor research
+## AI assistance within existing flows
 
-The [feature tracker](docs/product/AI.md) proposes a first experiment for My profile. Help applicants identify evidence for a job requirement and check whether the final copy still includes it. The [research and evaluation plan](docs/product/AI-RESEARCH.md) covers the existing matcher, bilingual trials, Cloudflare capacity and future commercial questions. Hosted analysis and sign-in remain undecided.
+The [journey audit](docs/product/AI-FLOWS.md) keeps the complete local workflow available to guests. Future AI actions require sign-in. First test a shared question in Guide me and Writing help, then review which experience survives job filtering in My profile. The [tracker](docs/product/AI.md) separates these experiments from approval of remote inputs, identity provider and quotas. See [research and costs](docs/product/AI-RESEARCH.md) for the bilingual evaluation plan. No hosted feature is active.
 
 ## Shared interface design
 
@@ -48,7 +48,7 @@ The local dashboard organizes resumes, letters, copies and backups. The editor i
 
 Our primary audience is a first-time or occasional applicant who is unsure what belongs on the page. A returning applicant who has a master resume is the second audience. Test both with people outside software and design. A career-management suite is outside the first release.
 
-**The commitment** is free and open-source software, no required account, no watermark, no paid templates or page quotas, and optional donations. Store drafts in the browser by default. Never require a donation, survey, email or sign-in to finish a download.
+**The commitment** is free and open-source software, no required account for local tools, no watermark, no paid templates or page quotas, and optional donations. Store drafts in the browser by default. Never require a donation, survey, email or sign-in to finish a download.
 
 ## The experience we want
 
