@@ -399,6 +399,8 @@ export function library(hooks: Hooks) {
           data.sections = [section('project'), section('skills'), section('work'), section('summary')]
         if (action === 'start-work')
           data.sections = [section('work'), section('skills'), section('school'), section('summary')]
+        if (selected === 'canvas-pro' && !data.sections.some((s) => s.kind === 'project'))
+          data.sections.unshift(section('project'))
         for (const s of data.sections) s.label = t(s.label)
         data.name = t('My Resume')
         const names = new Set((await listDrafts().catch(() => [])).map((d) => d.data.name))

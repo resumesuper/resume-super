@@ -1,7 +1,7 @@
 import './editor.css'
-import { desktopFormat } from './format'
+import { desktopFormat, linkDialog } from './format'
 import { t, savedLanguage, setLanguage } from './locale'
-import { edited, marks, put, renderMarks, placeLine, spliceLines, splitLine } from './marks'
+import { edited, marks, toggle, put, renderMarks, placeLine, spliceLines, splitLine } from './marks'
 import { installGuidance } from './guidance'
 import {
   createResume,
@@ -43,8 +43,8 @@ import {
 
 import { includesExample, isEditedExample, LIMITS } from './backup'
 import { getTemplate, library } from './library'
-import { markBlank, prepareTemplate, isColumns, defaultColumn, templates } from './templates'
-import { guidance, reviewHtml, previewText } from './review'
+import { markBlank, standardDesign, prepareTemplate, isColumns, defaultColumn, templates } from './templates'
+import { guidance } from './field-guidance'
 import './workspace.css'
 import './workbench.css'
 import './page-controls.css'
@@ -470,12 +470,19 @@ function showSample(event: Event) {
 }
 dialog.addEventListener('pointerover', showSample)
 dialog.addEventListener('focusin', showSample)
-function showReview() {
+function showReview(fromComparison = false) {
   // Empty editor prompts can push real content onto a phantom extra page.
   const origin = position()
   const output = visiblePageText()
   workspace.scrollTo(origin.left, origin.top)
-  modal(cover ? 'Review cover letter' : 'Review your resume', reviewHtml(data, output.map(excerpt), cover))
+  const title = cover ? 'Review cover letter' : 'Review your resume'
+  loadTool(title, async () => {
+    const { reviewHtml } = await import('./review')
+    return () => {
+      modal(title, reviewHtml(data, output.map(excerpt), cover))
+      if (fromComparison) $('[data-action=job-match]', dialog)?.focus()
+    }
+  })
 }
 
 // Keep optional tools out of the initial bundle. Closing the loading dialog
@@ -1063,7 +1070,7 @@ document.addEventListener('click', (e) => {
     case 'job-match':
       loadTool('Compare a job description', async () => {
         const { showJobMatch } = await import('./job-match')
-        return () => showJobMatch(data, showReview, el.dataset.shortcut ? el : undefined)
+        return () => showJobMatch(data, () => showReview(true), el.dataset.shortcut ? el : undefined)
       })
       break
     case 'review-preview':
@@ -1075,32 +1082,48 @@ document.addEventListener('click', (e) => {
       focusField(el.dataset.target!)
       break
     case 'plain-text':
-      modal('Text order', previewText())
+      loadTool('Text order', async () => {
+        const { previewText } = await import('./review')
+        return () => modal('Text order', previewText())
+      })
       break
     case 'formats':
       loadTool('Download options', async () => {
-        const { formats } = await import('./file-options')
-        return () => modal('Download options', formats(exportName(), !standalone() && !!data.letter))
+        const { formats, showPapers } = await import('./file-options')
+        return () => {
+          modal('Download options', formats(exportName(), !standalone() && !!data.letter))
+          showPapers(dialog, data, cover)
+        }
       })
       break
     case 'export-file': {
       const format = el.dataset.format
-      if (format === 'download' || format === 'word' || format === 'txt') {
+      if (format === 'download' || format === 'standard' || format === 'word' || format === 'txt') {
         const name = $<HTMLInputElement>('#export-name', dialog).value.trim()
-        requestExport(format, name.replace(/\.(pdf|docx|txt)$/i, '').trim() || exportName())
+        const stem = name.replace(/\.(pdf|docx|txt)$/i, '').trim() || exportName()
+        requestExport(
+          format,
+          format === 'standard' && stem === exportName() ? stem + ' – ' + t('Standard') : stem,
+        )
       }
       break
     }
     case 'confirm-txt':
     case 'confirm-word':
+    case 'confirm-standard':
     case 'confirm-download':
     case 'confirm-print':
+      if (el.dataset.standard) {
+        setPanel(false)
+        withStandardPrint()
+        break
+      }
       finishExport(action.slice('confirm-'.length) as ExportMode, el.dataset.filename)
       break
     case 'retry-download': {
       const photo = $<HTMLImageElement>('.portrait img')
       if (photo && !photo.naturalWidth) photo.src = photo.src
-      void download(false, el.dataset.filename)
+      void download(false, el.dataset.filename, !!el.dataset.standard)
       break
     }
     case 'rename':
@@ -1240,13 +1263,47 @@ document.addEventListener('click', (e) => {
     case 'entry-menu':
       modal(
         record.title || 'Entry',
-        choice('add-line', 'line', 'Add bullet') +
+        (s.kind === 'project'
+          ? choice('project-link', 'website', 'Link project title') +
+            (record.image || data.design.template === 'canvas-pro'
+              ? choice('project-media', 'addPhoto', record.image ? 'Project image' : 'Add project image')
+              : '')
+          : '') +
+          choice('add-line', 'line', 'Add bullet') +
           choice('duplicate-entry', 'copy', 'Duplicate entry') +
           choice('hide-entry', 'hidden', 'Hide entry') +
           (at ? choice('entry-up', 'up', 'Move up') : '') +
           (at < s.entries.length - 1 ? choice('entry-down', 'down', 'Move down') : '') +
           choice('delete-entry', 'delete', s.entries.length > 1 ? 'Remove entry' : 'Clear entry'),
       )
+      break
+    case 'project-link': {
+      if (!record.title.trim()) return toast('Add a project title before linking it.')
+      const binding = fields.get(id + '-' + at + '-title')!
+      const runs = marks(binding)
+      linkDialog(runs.find((r) => r.href)?.href ?? '', (href) => {
+        if (href !== undefined && fields.get(id + '-' + at + '-title') === binding)
+          update(
+            () => put(binding, toggle(runs, 0, record.title.length, 'href', href)),
+            id + '-' + at + '-title',
+          )
+      })
+      break
+    }
+    case 'project-media':
+      modal(
+        'Project image',
+        '<p>Canvas Pro includes this image beside your project heading. Other layouts and the standard PDF omit it. Use a JPG, PNG or WebP. The center is cropped to 3:2.</p>' +
+          choice('upload-project', 'addPhoto', record.image ? 'Replace image' : 'Add project image') +
+          (record.image ? choice('delete-project-image', 'delete', 'Remove image') : ''),
+      )
+      break
+    case 'delete-project-image':
+      update(() => delete record.image)
+      break
+    case 'upload-project':
+      projectUpload = record
+      photoInput.click()
       break
     case 'entry-up':
     case 'entry-down':
@@ -1328,6 +1385,7 @@ document.addEventListener('click', (e) => {
       )
       break
     case 'upload':
+      projectUpload = undefined
       photoInput.click()
       break
     case 'delete-photo':
@@ -1394,7 +1452,10 @@ document.addEventListener('click', (e) => {
   }
 })
 
+let projectUpload: import('./model').Entry | undefined
 photoInput.addEventListener('change', async () => {
+  const project = projectUpload
+  projectUpload = undefined
   const current = data
   const file = photoInput.files?.[0]
   if (!file) return
@@ -1405,15 +1466,34 @@ photoInput.addEventListener('change', async () => {
   }
   try {
     const img = await createImageBitmap(file)
-    const size = Math.min(img.width, img.height)
+    const ratio = project ? 1.5 : 1
+    const size = Math.min(img.width / ratio, img.height)
     const canvas = document.createElement('canvas')
-    canvas.width = canvas.height = 384
+    canvas.width = 384
+    canvas.height = 384 / ratio
     const pen = canvas.getContext('2d')!
     pen.fillStyle = 'white'
     pen.fillRect(0, 0, 384, 384)
-    pen.drawImage(img, (img.width - size) / 2, (img.height - size) / 2, size, size, 0, 0, 384, 384)
+    pen.drawImage(
+      img,
+      (img.width - size * ratio) / 2,
+      (img.height - size) / 2,
+      size * ratio,
+      size,
+      0,
+      0,
+      384,
+      canvas.height,
+    )
     img.close()
     if (current !== data || exporting || files.busy) return toast('Please choose the photo again.')
+    if (project) {
+      if (!data.sections.some((s) => s.entries.includes(project))) return
+      update(() => {
+        project.image = canvas.toDataURL('image/jpeg', 0.86)
+      })
+      return
+    }
     update(() => {
       if (!data.photo) delete data.design.hidePhoto
       data.photo = canvas.toDataURL('image/jpeg', 0.9)
@@ -1499,7 +1579,7 @@ window.addEventListener('afterprint', () => {
 function hasDetails() {
   return all('.field:not(.section-name)', resume).some((field) => field.textContent?.trim())
 }
-type ExportMode = 'print' | 'download' | 'word' | 'txt'
+type ExportMode = 'print' | 'download' | 'standard' | 'word' | 'txt'
 function exportName() {
   return data.name + (cover && !standalone() ? ' – ' + t('Cover letter') : '')
 }
@@ -1555,7 +1635,7 @@ function finishExport(mode: ExportMode, name = exportName()) {
   if (mode === 'print') {
     setPanel(false)
     window.print()
-  } else void download(mode === 'word', name)
+  } else void download(mode === 'word', name, mode === 'standard')
 }
 function exportMessage(error: unknown) {
   switch (error instanceof Error && error.message) {
@@ -1565,13 +1645,36 @@ function exportMessage(error: unknown) {
       return 'Some characters need fonts from your device. Choose Save as PDF in your browser and check the result.'
     case 'Font unavailable':
       return 'A font could not load. Retry when connected or check the fonts in your browser’s print preview.'
+    case 'Project image unavailable':
+      return 'A project image could not load. Replace it or choose Standard PDF.'
     case 'Photo unavailable':
       return 'The profile photo could not load. Try replacing or removing the photo before exporting.'
     default:
       return 'The exporter could not load everything it needs. Your draft is still here. Retry or use your browser’s print preview.'
   }
 }
-async function download(word = false, name = exportName()) {
+// Restyle the live page without rebuilding fields, changing the model, or
+// adding an undo step. Restore its geometry even on errors or canceled print.
+function standardPage() {
+  const { scrollTop, scrollLeft } = workspace
+  resume.dataset.standard = ''
+  applyStyle(standardDesign(data.design))
+  return () => {
+    delete resume.dataset.standard
+    applyStyle(data.design)
+    paginate()
+    workspace.scrollTo(scrollLeft, scrollTop)
+  }
+}
+function withStandardPrint() {
+  const undo = standardPage()
+  try {
+    window.print()
+  } finally {
+    undo()
+  }
+}
+async function download(word = false, name = exportName(), standard = false) {
   exporting = true
   const button = btn('download')
   const restoreFocus =
@@ -1586,15 +1689,21 @@ async function download(word = false, name = exportName()) {
   button.innerHTML = icon('spinner') + '<span>Exporting…</span>'
   resume.classList.add('preview')
   $('main').inert = true
+  let restore: (() => void) | undefined
   try {
+    if (standard) {
+      restore = standardPage()
+      paginate()
+    }
     const [module] = await Promise.all([
       word ? import('./word') : import('./pdf'),
       document.fonts.ready,
-      $<HTMLImageElement>('.portrait img')
-        ?.decode()
-        .catch(() => {
-          throw new Error('Photo unavailable')
-        }),
+      !standard &&
+        $<HTMLImageElement>('.portrait img')
+          ?.decode()
+          .catch(() => {
+            throw new Error('Photo unavailable')
+          }),
     ])
     paginate()
     if ('exportWord' in module) await module.exportWord(name, data.design)
@@ -1621,7 +1730,8 @@ async function download(word = false, name = exportName()) {
   } finally {
     resume.classList.toggle('preview', preview)
     $('main').inert = false
-    paginate()
+    if (restore) restore()
+    else paginate()
     exporting = false
     button.disabled = btn('formats').disabled = false
     button.removeAttribute('aria-busy')
@@ -1629,7 +1739,10 @@ async function download(word = false, name = exportName()) {
     if (restoreFocus || recovery) (restoreFocus ?? button).focus({ preventScroll: true })
     if (recovery) {
       modal(word ? 'Word export' : 'Use browser PDF export', recovery)
-      for (const option of all('.choice', dialog)) option.dataset.filename = name
+      for (const option of all('.choice', dialog)) {
+        option.dataset.filename = name
+        if (standard) option.dataset.standard = 'true'
+      }
     }
   }
 }

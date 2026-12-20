@@ -1,7 +1,7 @@
 import { LIMITS } from './backup'
 import { resume } from './layout'
 import { t } from './locale'
-import { guidance } from './review'
+import { guidance } from './field-guidance'
 import { marks } from './marks'
 import type { Mark } from './model'
 import { phoneFormat } from './format'

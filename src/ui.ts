@@ -159,6 +159,7 @@ export function design(data: Resume, cover = false, shared = false) {
   return `${shared ? '<p class="shared-note">Changes to contact details and design also update the resume.</p>' : ''}<h2>Template</h2>
   <button class="active-design" data-action="templates"><span class="paper-thumb" aria-hidden="true" data-layout="${current.id}"><img src="${guide(current.id, cover)}" alt=""></span><span><b>${current.name}</b><small>Change template</small></span>${icon('next')}</button>
   ${current.id !== data.design.template ? '<p class="fine">Saved template unavailable. Showing Classic until you choose another.</p>' : ''}
+  <button class="btn wide" data-shortcut="formats" aria-haspopup="dialog">${icon('download')}Creative or standard PDF</button>
   <div id="presets"></div>
   <h2>Page size</h2>
   <div class="size-switch">${['a4', 'letter'].map((key) => `<button data-action="paper" data-paper="${key}" aria-pressed="${data.design.paper === key}">${key === 'a4' ? 'A4' : 'US Letter'}</button>`).join('')}</div>
@@ -241,7 +242,10 @@ function renderSection(s: Section) {
       .map((item, i) => {
         const base = s.id + '-' + i + '-'
         const context = kinds[s.kind] + ', entry ' + (i + 1)
-        const detail = (key: keyof Omit<typeof item, 'lines' | 'hidden' | 'id' | 'format'>, hint: string) =>
+        const detail = (
+          key: keyof Omit<typeof item, 'lines' | 'hidden' | 'id' | 'format' | 'image'>,
+          hint: string,
+        ) =>
           field(
             base + key,
             item[key],
@@ -258,6 +262,7 @@ function renderSection(s: Section) {
         const start = single
           ? ''
           : `<div class="unit entry-head" ${item.lines.length ? 'data-keep' : ''}>
+        ${s.kind === 'project' ? `<button type="button" class="project-media" data-action="project-media" aria-label="${item.image ? 'Project image' : 'Add project image'}">${item.image ? `<img class="project-image" alt="" width="84" height="56" src="${escape(item.image)}">` : icon('addPhoto')} </button>` : ''}
         <div class="job">${detail('title', s.kind === 'school' ? 'Degree' : s.kind === 'work' || s.kind === 'volunteer' ? 'Position' : 'Title')}${detail('dates', 'Dates')}</div>
         <div class="company">${detail('subtitle', s.kind === 'school' ? 'School' : s.kind === 'work' ? 'Company' : 'Organization')}<span class="dot"></span>${detail('location', 'Location')}</div>
         <div class="inline-tools">${tool('entry-menu', 'more', 'Manage entry ' + (i + 1) + ' in ' + kinds[s.kind])}</div>

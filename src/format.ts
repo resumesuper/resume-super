@@ -3,7 +3,7 @@ import { covers, edited, marks, safeLink, toggle, type Effect } from './marks'
 import { readCaret, restoreCaret, type Caret } from './selection'
 import type { Mark } from './model'
 
-function linkDialog(current: string, done: (value?: string) => void) {
+export function linkDialog(current: string, done: (value?: string) => void) {
   const dialog = document.createElement('dialog')
   dialog.className = 'link-dialog'
   dialog.setAttribute('aria-labelledby', 'link-title')

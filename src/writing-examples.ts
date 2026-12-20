@@ -1,6 +1,6 @@
 import { kinds, type Kind, type Letter, type Resume } from './model'
 import { writingHint } from './writing'
-import { guidance } from './review'
+import { guidance } from './field-guidance'
 import { readCaret, restoreCaret } from './selection'
 import { $, escape, icon } from './ui'
 

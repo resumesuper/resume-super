@@ -272,6 +272,12 @@ body.trying .actions {
   background: #f8faff;
   color: var(--ink);
 }
+.active-design:has(+ [data-shortcut='formats']) {
+  margin-bottom: var(--s3);
+}
+#controls [data-shortcut='formats'] {
+  margin: 0 0 var(--s5);
+}
 .active-design .paper-thumb,
 .start-summary img {
   width: 44px;

@@ -229,10 +229,8 @@ export function showJobMatch(resume: Resume, back: () => void, origin?: HTMLElem
     reset()
     dialog.close()
     dialog.remove()
-    if (review) {
-      back()
-      $('dialog[open] [data-action=job-match]')?.focus()
-    } else if (origin?.getClientRects().length) origin.focus()
+    if (review) back()
+    else if (origin?.getClientRects().length) origin.focus()
     else trigger?.focus()
   }
   const leave = () => dismiss()

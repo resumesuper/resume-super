@@ -249,15 +249,15 @@
   .file-choices button:hover {
     background: #eff6ff;
   }
-  .file-choices button svg {
+  .file-choices button > svg {
     color: #32588c;
     flex-shrink: 0;
     width: 17px;
   }
-  .file-choices button svg:first-child {
+  .file-choices button > svg:first-child {
     width: 46px;
   }
-  .file-choices button svg:last-child {
+  .file-choices button > svg:last-child:not(:only-child) {
     margin-left: auto;
   }
   .file-choices button small {

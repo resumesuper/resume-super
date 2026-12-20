@@ -8,6 +8,23 @@ import { id as imports } from './importer-id'
 
 const id: Record<string, string> = {
   ...inspection,
+  'Creative or standard PDF': 'PDF kreatif atau standar',
+  'Creative PDF': 'PDF kreatif',
+  'Standard PDF': 'PDF standar',
+  Standard: 'Standar',
+  'Your current design, including any visible images.': 'Desain saat ini, termasuk gambar yang terlihat.',
+  'Same text and links in one column, without images.':
+    'Teks dan tautan yang sama dalam satu kolom, tanpa gambar.',
+  'Add project image': 'Tambah gambar proyek',
+  'Project image': 'Gambar proyek',
+  'Remove image': 'Hapus gambar',
+  'Replace image': 'Ganti gambar',
+  'Canvas Pro includes this image beside your project heading. Other layouts and the standard PDF omit it. Use a JPG, PNG or WebP. The center is cropped to 3:2.':
+    'Canvas Pro menampilkan gambar di samping judul proyek. Tata letak lain dan PDF standar tidak menyertakannya. Gunakan JPG, PNG, atau WebP. Bagian tengah dipotong dengan rasio 3:2.',
+  'A project image could not load. Replace it or choose Standard PDF.':
+    'Gambar proyek tidak bisa dimuat. Ganti gambar atau pilih PDF standar.',
+  'Link project title': 'Tautkan judul proyek',
+  'Add a project title before linking it.': 'Tambahkan judul proyek sebelum membuat tautan.',
   ...examples,
   ...versions,
   ...imports,
