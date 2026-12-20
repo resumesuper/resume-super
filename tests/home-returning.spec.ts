@@ -33,6 +33,41 @@ test('home can reopen a draft without displaying, sending or changing it', async
   await expect(page.locator('.fullName')).toHaveText(name)
 })
 
+test('guidance and returning to a draft have separate, aligned tap targets in both languages', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const guide = page.locator('.home-guide')
+  await expect(guide).toHaveAccessibleName('Unsure what to write? Guide me')
+  await expect(guide).toHaveAttribute('href', '/dashboard/?guide=1')
+  await expect(returning(page)).toBeHidden()
+  await savedDraft(page, 'Dara Lake')
+  await page.goto('/')
+  await expect(returning(page)).toBeVisible()
+  for (const language of ['en', 'id']) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.locator('#language').selectOption(language)
+    await expect(guide).toHaveAccessibleName(language === 'en' ? 'Guide me' : 'Pandu saya')
+    await expect(returning(page)).toHaveAccessibleName(language === 'en' ? 'Continue editing' : 'Lanjutkan')
+    for (const width of [1440, 820, 320]) {
+      await page.setViewportSize({ width, height: 800 })
+      const [help, resume] = await page.locator('.pitch-links a').evaluateAll(async (links) => {
+        await document.fonts.ready
+        return links.map((link) => {
+          const { top, left, right, height } = link.getBoundingClientRect()
+          return { top, left, right, height }
+        })
+      })
+      expect(help.height).toBeGreaterThanOrEqual(44)
+      expect(resume.height).toBe(help.height)
+      expect(resume.top).toBe(help.top)
+      expect(resume.left - help.right).toBeGreaterThanOrEqual(24)
+      expect(help.left).toBeGreaterThanOrEqual(0)
+      expect(resume.right).toBeLessThanOrEqual(width)
+    }
+  }
+})
+
 test('starting again from home retains both applications in the editable backup', async ({ page }) => {
   await savedDraft(page, 'Taylor Rivers')
   await page.goto('/')
