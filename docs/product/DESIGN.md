@@ -26,6 +26,12 @@ The common button target is 44 CSS pixels high. Compact toolbar icons have separ
 - **Choice.** The [gallery](../../src/home/gallery.css) and [studio](../../src/studio.css) share [curated collections](../../src/template-collections.ts), a colored paper preview and short labels. Keep visual, keyboard and preview order aligned. Show the chosen style even when the current filter excludes it. The homepage uses fictional examples, while studio starts with neutral guides or the applicant’s own content.
 - **Comparison.** Hold content constant when comparing paper styles. On wide screens show both pages side by side. On narrow screens the selected name switches the full page and its corresponding start link together. Use `select.ui-input` for changing designs and retain platform options on touch.
 
+## Creative layouts and PDF choices
+
+- **Gallery.** Keep the most distinctive designs at the start of the [Creative collection](../../src/template-collections.ts). Pair each with work suited to the field. Switching between the full grid and one row keeps the collection and column filter. Full-size comparison holds the content constant.
+- **Artwork.** Reserve space for each drawing. Keep the name, role, contact information and body as live text. Check custom accents, long names, hidden sections, both paper sizes and the second page before adding a layout. In Canvas Pro, a project image belongs to its heading. Keep the add-image control off the printed page.
+- **Export.** Show the applicant’s own content in the two [download choices](../../src/file-options.ts) when available. The previews illustrate style. The actual file determines page breaks. Keep Quick Download on the current design. The single-column style lasts only for export, including retries and print recovery.
+
 ## Editing and output
 
 - [Workspace](../../src/workbench.css) positions the toolbar, writing actions, document choices and responsive tools. [Dashboard styles](../../src/dashboard.css) own the document grid and template browsing. [Homepage styles](../../src/home/home.css) own the tour and illustrations.

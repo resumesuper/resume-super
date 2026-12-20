@@ -1,5 +1,16 @@
 # ResumeSuper development handoff
 
+## Creative Collection
+
+Starting from `c514f98`, make choosing a layout a reason to use ResumeSuper. Grow the gallery to 40 with ten original designs. Keep the existing 30 available with their original IDs and preserve all saved work.
+
+- **Design and discovery.** Muse, Mono, Bloom, Frame, Neo, Forma, Reel, Canvas Pro, Play and Signature span fashion, Swiss typography, illustration, photography, poster design, architecture, production credits, portfolio work, playful graphics and personal branding. Show realistic, work-led examples on the homepage and neutral guides or the applicant’s own words in setup and studio. Support English, Indonesian and both document types.
+- **Portfolio.** Give project work a visible place and make Canvas Pro project thumbnails optional, local, portable and reversible. Preserve links and hidden entries. Never copy sample art into a personal resume.
+- **Two PDF choices, one draft.** Keep the quick download for the chosen design. Offer a standard single-column resume from the same visible text and links, without pictures or decorative elements. Give matching and standalone letters the same choice. Respect paper size, filenames, sample review, print fallback and keyboard return. Leave the design, content, undo history and saved versions intact. Avoid screening guarantees.
+- **Acceptance.** Inspect the rendered collection. Exercise A4 and US Letter, short and long content, links, hidden details, failure paths, reload and backup. Check the 50,000-byte default JavaScript budget. Run `npm run measure` and `npm run verify` sequentially and record the actual [results](docs/product/DELIVERY.md#creative-collection). Keep all work local.
+
+Implemented locally. Open the [Creative Collection](http://127.0.0.1:5173/#creative) or the [project image guide](README.md#creative-collection). The [verification record](docs/product/DELIVERY.md#creative-collection) separates automated checks from pending applicant sessions.
+
 ## Three flagship experiences
 
 Start from `35155c5`. Deliver one local journey across the homepage, dashboard and editor, with all three entry points available independently. Keep the fast blank start, import, letters, twelve existing templates and all saved work compatible.
@@ -10,7 +21,7 @@ Start from `35155c5`. Deliver one local journey across the homepage, dashboard a
 
 Use the [shared interface guide](docs/product/DESIGN.md), English and Indonesian, keyboard, narrow screens and reduced motion. Load new work on demand. Check the 50,000 gzip byte default startup script budget. Run isolated browser flows, inspect rendered screenshots, run `npm run measure` and `npm run verify` sequentially, and record results and limits. No public launch, marketing, licensing or donations.
 
-Implemented locally in English and Indonesian. The 30 designs support 53 profession starts across 12 fields. See the [guided paths](README.md#three-ways-to-get-started), [automated evidence and limitations](docs/product/DELIVERY.md#three-flagship-experiences) and [applicant observation tasks](docs/product/VALIDATION.md#three-flagship-experiences). Suggestions use local wording rules. Public launch and any optional model integration remain outside this assignment.
+Implemented locally in English and Indonesian. The 40 designs support 63 profession starts across 12 fields. See the [guided paths](README.md#three-ways-to-get-started), [automated evidence and limitations](docs/product/DELIVERY.md#three-flagship-experiences) and [applicant observation tasks](docs/product/VALIDATION.md#three-flagship-experiences). Suggestions use local wording rules. Public launch and any optional model integration remain outside this assignment.
 
 ## Interface redesign
 
@@ -49,7 +60,7 @@ Starting at `846a3c7`, extend the homepage handoff into a personal [dashboard](h
 
 ## Current handoff
 
-[Home](http://127.0.0.1:5173/), [My documents](http://127.0.0.1:5173/dashboard/) and the [editor](http://127.0.0.1:5173/editor/) use the original development origin. A fresh editor visit opens the dashboard. Keep the homepage’s illustrative gallery separate from the localized guides for all 30 resume and letter designs. A template or start bookmark opens setup on the dashboard. The editor may open a saved example only on explicit selection or reloading that work. Leave prior drafts intact.
+[Home](http://127.0.0.1:5173/), [My documents](http://127.0.0.1:5173/dashboard/) and the [editor](http://127.0.0.1:5173/editor/) use the original development origin. A fresh editor visit opens the dashboard. Keep the homepage’s illustrative gallery separate from the localized guides for all 40 resume and letter designs. A template or start bookmark opens setup on the dashboard. The editor may open a saved example only on explicit selection or reloading that work. Leave prior drafts intact.
 
 The [delivery record](docs/product/DELIVERY.md) covers current and earlier checks. Follow the [roadmap](ROADMAP.md), [journey audit](docs/product/JOURNEYS.md) and [dashboard observation guide](docs/product/VALIDATION.md#dashboard-observation-guide). Public deployment, SEO, marketing, outreach, donations, licensing and release decisions remain deferred.
 
@@ -57,7 +68,7 @@ For phase six, prepare to use the [homepage observation guide](docs/product/VALI
 
 Keep comparisons temporary, writing suggestions optional and old documents readable. Recheck browser Back after leaving an open comparison, delayed file tools after cancellation and concurrent changes during recovery. The [editor guide](README.md#tailor-and-check-a-resume) gives the steps.
 
-Protect the first application, second copy and browser transfer as the editor evolves. Check all 30 designs with both paper sizes and three document lengths. Check the resume and letter separately, including Word reflow, formatted links, language switching, import review, previous versions and categorized saved content. Treat the original brief below as historical context.
+Protect the first application, second copy and browser transfer as the editor evolves. Check all 40 designs with both paper sizes and three document lengths. Check the resume and letter separately, including Word reflow, formatted links, language switching, import review, previous versions and categorized saved content. Treat the original brief below as historical context.
 
 ## Phase five development brief
 

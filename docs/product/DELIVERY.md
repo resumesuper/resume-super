@@ -19,11 +19,30 @@ The near-term goal is for a new applicant to finish a correct PDF and safely reu
 
 These responsibilities describe how work is divided during development sessions. The local app has no background agent service.
 
+## Creative Collection
+
+The [collection brief](../../ULTRA.md#creative-collection) builds on `c514f98`. Local commits `122e59f`, `b7fd383` and `3cced0c` cover project data, gallery and layout work, and paired outputs.
+
+- **Find a style.** The [gallery](http://127.0.0.1:5173/#templates) has 40 designs, 25 single-column and 15 two-column. [Creative](http://127.0.0.1:5173/#creative) has 18, including ten new designs. Grid view, column filters and comparison work across the collection. The 63 profession starts span 12 fields. The 160 localized guides cover resumes and letters in English and Indonesian. Gallery examples use fictional English content. Studio uses guides or the applicant’s own work.
+- **Show work.** Project titles can link to work samples. Canvas Pro can put a local 3∶2 thumbnail next to each project heading. Images stay in editable backups even when hidden by another layout. The career profile copies project images only with explicit selection. [Project tests](../../tests/project-media.spec.ts) cover data validation, round trips, hidden entries, opt-in copies and older drafts. Older builds may reject a backup with the new optional image field.
+- **Send a file.** Quick download keeps the current design. **Design → Creative or standard PDF** and the arrow beside **Download PDF** show both choices for a resume or letter. Standard PDF uses Classic with one column and omits pictures, decorative drawings and icons. It keeps the current paper size and page numbering. Reflow can change page breaks. The [export tests](../../tests/creative.spec.ts) check link destinations, hidden text, storage stability, retry, print fallback, a long Indonesian resume at a 320px viewport and separation of letter and resume content.
+- **Visual review.** Checked isolated browser captures of the gallery and chooser at desktop and phone widths. Corrected a rule that shrank the previews to icon size. Inspected the ten new designs with the same fictional applicant in downloaded PDFs and checked an image-free standard export from each. The [print comparison](../../tests/templates.spec.ts) exercises 240 combinations across all 40 designs, A4 and US Letter, and three lengths. It compares text, order and page breaks with browser output. It does not certify accessibility or employer screening results.
+
+On the final production build, an isolated Chrome audit measured **25,223 / 43,878 / 48,493 gzip bytes** of initially requested JavaScript on home, the example editor and the dashboard respectively. All three stayed under 50,000 bytes. Verified all 40 comparison images and start links in both positions. The existing large PDF dependency still triggers Vite’s chunk warning and loads on demand.
+
+`npm run measure` used Chrome 159 at 390 × 844 with 4× CPU slowdown, 100 ms latency and a 500,000 bytes/s download limit. In five local runs, medians were 818 ms for the homepage, 939 ms for the empty dashboard, 554 ms for the example editor, 178 ms to the first field after choosing a start, 1,795 ms for the first PDF and 351 ms for a repeat. The 95th percentile of 100 edits was 21.8 ms. These are simulated lab conditions.
+
+The first full run identified two regressions. Restored focus to **Compare a job description** after the deferred Review dialog opens and restored the exact Word command in the bilingual FAQ. The eight focused checks passed after the fixes.
+
+The final `npm run verify` passed formatting, strict TypeScript, production build and **557 automated checks** (277 in the main suite and 140 each in WebKit and Firefox). An additional isolated Chrome run used the same example on US Letter across all 40 templates. Each standard PDF had the same extracted text in the same order, one 612 × 792 point page and no image objects. Each export restored the original template. The separate Canvas Pro link test used an explicitly linked project title.
+
+[Applicant sessions](VALIDATION.md#creative-collection), physical devices, assistive technology sessions, commercial screening tools and physical printing remain untested. No publication or external service was added.
+
 ## Template selection and interface consistency
 
 At `574b020`, `7c9484c` and `b86d1c1` the homepage separates **Guide me** and **Continue editing** when a draft exists. Template studio opens with focus on a choice and restores focus to the launcher on return. The [shared controls](DESIGN.md#template-selection) cover select spacing and distinguish a static dialog title from an interactive field.
 
-The gallery and studio group the same 30 designs by purpose. Studio keeps the active design while browsing other collections. **Compare designs** uses one [fictional English example](../../ASSETS.md) across all 30 templates. The two images load on demand. A narrow screen shows one sheet at a time. Only the template choice goes into setup. The English and Indonesian controls both lead to the same blank start.
+At that milestone, the gallery and studio grouped the same 30 designs by purpose. Studio keeps the active design while browsing other collections. **Compare designs** uses one [fictional English example](../../ASSETS.md) across all 30 templates. The two images load on demand. A narrow screen shows one sheet at a time. Only the template choice goes into setup. The English and Indonesian controls both lead to the same blank start.
 
 Reviewed desktop and narrow Chrome captures from 320 to 1440 CSS pixels in isolated profiles. Fixed collapsing studio cards, a misleading first result in Technical and a redundant single-item range. The [gallery](../../tests/home-gallery.spec.ts), [returning draft](../../tests/home-returning.spec.ts) and [studio](../../tests/studio.spec.ts) checks cover keyboard return, touch, ordering, sizing, sample isolation and filter combinations.
 

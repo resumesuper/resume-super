@@ -2,6 +2,15 @@
 
 [Roadmap](../../ROADMAP.md) · [Milestones](MILESTONES.md) · **Proposed targets. Applicant sessions have not run.**
 
+## Creative Collection
+
+Use fictional material and ask for two applications, one for a design studio and one for an employer requesting a simple resume without images. These are proposed observations.
+
+1. Ask the person to choose a style for a project portfolio. Observe whether they can scan the collection, compare styles and identify which fields will be empty on start.
+2. In Canvas Pro, ask them to add a work sample and a link. Hide another project. Check the exported artwork, selectable text, link destination and absence of the hidden project.
+3. Ask for a second file with the same experience in one column. Observe whether they find the PDF choices unaided. Have them identify each file, inspect page breaks and reopen the original design.
+4. Repeat on a phone and with a keyboard. Record missteps and language, including confusion between an editable backup and the file to send. No ATS score or hiring outcome is implied.
+
 ## Three flagship experiences
 
 These are proposed observation tasks. No participant results have been collected. Use isolated profiles, fictional details and the applicant’s preferred language. Ask people to think aloud before giving help.
