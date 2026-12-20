@@ -6,11 +6,11 @@ The identity mark in `public/mark.svg` is original. The local homepage uses CSS 
 
 A single photorealistic square 1:1, high-quality natural professional headshot for a fictional senior product designer’s resume. A friendly woman about 32, medium lightly tanned skin, brown eyes, dark chestnut wavy shoulder length hair parted slightly off-center, genuine confident warm smile showing teeth, wearing a simple charcoal navy crewneck, tiny gold stud earrings. Front-facing looking directly into the lens, shoulders slightly turned. Head and upper shoulders only, top of hair fully in frame with a little headroom, face centered, whole head occupies roughly 72% of height. Softly lit by diffused daylight from left against a plain warm light dove-gray studio backdrop, editorial portrait photography, subtle skin texture, sharp eyes, believable natural hair. Neutral elegant understated professional look. This is a real-looking individual portrait, not a graphic. No border, no layout, no circle, no objects, no text.
 
-The [folder and paper plane](public/desk.svg) and [layout guides](public/layouts/) are original local vector artwork. The guides show instructional text and section headings for each of 40 designs in English and Indonesian, for resumes and letters. They contain no personal details. Generate them with [the layout script](scripts/layout-guides.mjs).
+The [folder and paper plane](public/desk.svg) and [layout guides](public/layouts/) are original local vector artwork. The guides show instructional text and section headings for each of 82 designs in English and Indonesian, for resumes and letters. They contain no personal details. [The layout script](scripts/layout-guides.mjs) draws the first 40. With the development server running, `node scripts/specialty-guides.mjs` measures the remaining 42 in the editor and generates both languages and both document types.
 
-The [homepage gallery](public/previews/) uses separate one-page examples. The 28 newest fictional examples live in [the collection script](scripts/collection-examples.mjs), outside the application. The [preview script](scripts/previews.mjs) uses an isolated local browser and checks for a single rendered page before writing the images.
+The [homepage gallery](public/previews/) uses separate one-page examples. The 28 examples added after the first twelve live in [the collection script](scripts/collection-examples.mjs), outside the application. The [preview script](scripts/previews.mjs) uses an isolated local browser and checks for a single rendered page before writing the images.
 
-The [comparison images](public/previews/compare/) show the same fictional designer, Sofia Park, in all 40 templates. The script uses her Canvas example with Tools and Languages as the two additional sections so it fits every single-page rendering. Run `npm run previews -- --compare` with the development server on port 5173. Only opening comparison requests these files.
+The [comparison images](public/previews/compare/) show the same fictional designer, Sofia Park, in all 82 templates. The script uses her Canvas example with Tools and Languages as the two additional sections so it fits every single-page rendering. Run `npm run previews -- --compare` with the development server on port 5173. Only opening comparison requests these files.
 
 ## Bundled assets
 
@@ -23,6 +23,12 @@ PDF.js and its local worker read PDF text. The Word importer uses fflate to read
 
 ## Creative Collection
 
-[Original illustrations](src/creative-art.ts) accompany nine layouts. Muse uses typography for its masthead. The build includes these drawings as inert templates on the document pages. The browser reuses them for the live page and personal previews. The [PDF renderer](src/pdf.ts) embeds the artwork separately from the selectable text. [Layout styles](src/creative.css) define each composition.
+[Original illustrations](src/creative-art.ts) accompany nine of the original Creative Collection layouts. Muse uses typography for its masthead. The build includes these drawings as inert templates on the document pages. The browser reuses them for the live page and personal previews. The [PDF renderer](src/pdf.ts) embeds the artwork separately from the selectable text. [Layout styles](src/creative.css) define each composition.
 
 The two fictional Canvas Pro project covers are drawn by the [preview script](scripts/previews.mjs) solely for the gallery. A personal thumbnail comes from a local file chosen by its author.
+
+## Specialized collections
+
+The six collection icons are [original inline SVGs](src/home/specialties.ts). The [editorial and portfolio](src/editions/press-art.ts), [academic and executive](src/editions/study-art.ts) and [international and entertainment](src/editions/stage-art.ts) modules contain the original document illustrations. Other layouts use type, spacing and rules.
+
+The matching fictional examples live in [press](scripts/press-examples.mjs), [study](scripts/study-examples.mjs) and [stage](scripts/stage-examples.mjs). The press examples include original miniature project covers. These scripts run during local generation. Their example entries are never inserted into new drafts. The guide and preview generators also accept individual design IDs to refresh just those files.

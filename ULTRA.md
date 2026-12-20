@@ -1,5 +1,15 @@
 # ResumeSuper development handoff
 
+## Specialized collections
+
+Extend the `c22bbe3` catalog from 40 to 82 designs. Build seven new layouts each for editorial work, portfolios, academic CVs, executives, international applications and entertainment credits. Create original compositions with distinct information hierarchy, professional examples and layouts for longer content. The geographic names identify visual influences. They do not claim government approval or a national standard.
+
+- **Find and try.** Give each new collection a direct route and responsive controls. Compare the same content. Keep the editor and dashboard neutral on first use. Provide English and Indonesian controls and layout guides for both document types.
+- **Write.** Let applicants begin with relevant sections such as publications, credits and board appointments. Offer optional project thumbnails across portfolio designs, with explicit inclusion in profile copies. Preserve existing drafts, links, hidden material, and all previous templates.
+- **Export and check.** Preserve both PDF styles, browser print, long text, links and section order. Keep per-route startup JavaScript below 50,000 bytes gzip and load optional work on demand. Run the [validation protocol](docs/product/VALIDATION.md), `npm run measure` and `npm run verify` sequentially. Record what was actually tested.
+
+The [delivery record](docs/product/DELIVERY.md#specialized-collections) and [browsing guide](README.md#choose-a-format-for-your-work) describe the implemented scope. Keep future additions subject to the same visual, content, export and performance checks. User observation remains open.
+
 ## Creative Collection
 
 Starting from `c514f98`, make choosing a layout a reason to use ResumeSuper. Grow the gallery to 40 with ten original designs. Keep the existing 30 available with their original IDs and preserve all saved work.
@@ -21,7 +31,7 @@ Start from `35155c5`. Deliver one local journey across the homepage, dashboard a
 
 Use the [shared interface guide](docs/product/DESIGN.md), English and Indonesian, keyboard, narrow screens and reduced motion. Load new work on demand. Check the 50,000 gzip byte default startup script budget. Run isolated browser flows, inspect rendered screenshots, run `npm run measure` and `npm run verify` sequentially, and record results and limits. No public launch, marketing, licensing or donations.
 
-Implemented locally in English and Indonesian. The 40 designs support 63 profession starts across 12 fields. See the [guided paths](README.md#three-ways-to-get-started), [automated evidence and limitations](docs/product/DELIVERY.md#three-flagship-experiences) and [applicant observation tasks](docs/product/VALIDATION.md#three-flagship-experiences). Suggestions use local wording rules. Public launch and any optional model integration remain outside this assignment.
+Implemented locally in English and Indonesian. The 82 designs support 63 profession starts across 12 fields. See the [guided paths](README.md#three-ways-to-get-started), [automated evidence and limitations](docs/product/DELIVERY.md#three-flagship-experiences) and [applicant observation tasks](docs/product/VALIDATION.md#three-flagship-experiences). Suggestions use local wording rules. Public launch and any optional model integration remain outside this assignment.
 
 ## Interface redesign
 
@@ -60,7 +70,7 @@ Starting at `846a3c7`, extend the homepage handoff into a personal [dashboard](h
 
 ## Current handoff
 
-[Home](http://127.0.0.1:5173/), [My documents](http://127.0.0.1:5173/dashboard/) and the [editor](http://127.0.0.1:5173/editor/) use the original development origin. A fresh editor visit opens the dashboard. Keep the homepage’s illustrative gallery separate from the localized guides for all 40 resume and letter designs. A template or start bookmark opens setup on the dashboard. The editor may open a saved example only on explicit selection or reloading that work. Leave prior drafts intact.
+[Home](http://127.0.0.1:5173/), [My documents](http://127.0.0.1:5173/dashboard/) and the [editor](http://127.0.0.1:5173/editor/) use the original development origin. A fresh editor visit opens the dashboard. Keep the homepage’s illustrative gallery separate from the localized guides for all 82 resume and letter designs. A template or start bookmark opens setup on the dashboard. The editor may open a saved example only on explicit selection or reloading that work. Leave prior drafts intact.
 
 The [delivery record](docs/product/DELIVERY.md) covers current and earlier checks. Follow the [roadmap](ROADMAP.md), [journey audit](docs/product/JOURNEYS.md) and [dashboard observation guide](docs/product/VALIDATION.md#dashboard-observation-guide). Public deployment, SEO, marketing, outreach, donations, licensing and release decisions remain deferred.
 
@@ -68,7 +78,7 @@ For phase six, prepare to use the [homepage observation guide](docs/product/VALI
 
 Keep comparisons temporary, writing suggestions optional and old documents readable. Recheck browser Back after leaving an open comparison, delayed file tools after cancellation and concurrent changes during recovery. The [editor guide](README.md#tailor-and-check-a-resume) gives the steps.
 
-Protect the first application, second copy and browser transfer as the editor evolves. Check all 40 designs with both paper sizes and three document lengths. Check the resume and letter separately, including Word reflow, formatted links, language switching, import review, previous versions and categorized saved content. Treat the original brief below as historical context.
+Protect the first application, second copy and browser transfer as the editor evolves. Check all 82 designs with both paper sizes and three document lengths. Check the resume and letter separately, including Word reflow, formatted links, language switching, import review, previous versions and categorized saved content. Treat the original brief below as historical context.
 
 ## Phase five development brief
 
