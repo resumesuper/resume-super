@@ -233,8 +233,24 @@
   background: var(--ui-surface);
   border-radius: 50%;
 }
-.layout-filter {
+.layout-filters {
   margin-top: var(--s4);
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  flex-wrap: wrap;
+}
+.layout-filters .family-select {
+  width: auto;
+  max-width: 100%;
+}
+@media (max-width: 570px) {
+  .layout-filters .family-select {
+    width: 100%;
+  }
+}
+.layout-filter {
+  margin: 0;
 }
 .desk-rail {
   display: grid;

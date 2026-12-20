@@ -2,7 +2,7 @@
 
 [Development handoff](ULTRA.md) · [Current build and checks](docs/product/DELIVERY.md) · [Product roadmap](ROADMAP.md) · [Research](docs/product/RESEARCH.md) · [Usability protocol](docs/product/VALIDATION.md)
 
-ResumeSuper is a local-first resume editor under development. Choose from 40 designs and write directly on the page. Create a cover letter on its own or match it to a resume. Download either document as a selectable PDF, editable Word file or plain text. There is no account, export fee, page quota or watermark. The public release, license choice and donation setup are pending.
+ResumeSuper is a local-first resume editor under development. Choose from 82 designs and write directly on the page. Create a cover letter on its own or match it to a resume. Download either document as a selectable PDF, editable Word file or plain text. There is no account, export fee, page quota or watermark. The public release, license choice and donation setup are pending.
 
 ## Run the editor
 
@@ -17,7 +17,7 @@ Open [ResumeSuper](http://127.0.0.1:5173/), visit [My documents](http://127.0.0.
 
 ## Start from home
 
-- Choose **Modern**, **Bold** or **Simple**, then **Create my resume**. Selecting a style pauses rotation. Click the front sheet to enlarge it. **See all 40 templates** opens the [gallery](http://127.0.0.1:5173/#templates). Browse **First job**, **Creative**, **Formal** or **Technical** and narrow any group to one or two columns. Choose a card for a full-page preview. Switch to **Grid view** to see all matches on one page.
+- Choose **Modern**, **Bold** or **Simple**, then **Create my resume**. Selecting a style pauses rotation. Click the front sheet to enlarge it. **See all 82 templates** opens the [gallery](http://127.0.0.1:5173/#templates). Browse **First job**, **Creative**, **Formal** or **Technical** and narrow any group to one or two columns. Choose a card for a full-page preview. Switch to **Grid view** to see all matches on one page.
 - **Compare designs** puts the same fictional resume in two templates. Change either name to try another design. On a narrow screen, tap the template names to switch between the two pages. From an enlarged preview, **Compare designs** includes the current design. **Use** opens setup with your chosen layout. The example text and portrait stay out of new drafts.
 - Browse [nine examples](http://127.0.0.1:5173/#industries) by field or career stage. Select one to see a writing tip. Click the page to enlarge it or choose **Use this layout** to review its profession and suggested sections in the studio. The example’s personal details stay on the homepage.
 - [Why ResumeSuper?](http://127.0.0.1:5173/#benefits) shows how a template organizes two jobs. Switch to **PDF text order** to see how the same entries look as plain text. To check your own document, open **Review → Readability and writing → Test PDF text order** in the editor. Employer systems can read files differently.
@@ -50,7 +50,7 @@ The interview uses short rules and follow-up questions in English and Indonesian
 1. Choose **My documents → New resume** or select a template. Pick First job, Experienced, Freelancer or the default section order. A new draft has no example text or photo. If you already have a resume, choose **Import PDF or Word** on the dashboard.
 2. Click a field and type. Press Enter in a short field to move to the next detail. Tab also reaches buttons and headings. Press Enter in a bullet to split it. Its menu lets you move it up or down and duplicate it with its links and formatting. Select words for bold, italics and links, or use Ctrl or Command with B, I or K. Open **Writing help** or **Examples** for a sample resume and letter.
 3. **Content** highlights the section you’re editing. Select another to jump there. The eye changes visibility and the six-dot handle opens the section menu. **Add section** takes you to the first field, or the heading for a custom section. Undo and redo use Ctrl or Command with Z and Shift Z. This short-term history resets when switching drafts or reloading. Saved versions are available separately.
-4. Open **Design → Change template** to compare all 40 designs. **Template studio** opens color, font and layout choices together. Use the arrows to try more layouts on your text. Empty pages show writing prompts in the selected language. Use the expand button on a dashboard layout to read it before you start. When you have entered text, thumbnails show an approximation of your first page. Use Preview for actual page breaks. **Apply** keeps the final choice in one undo step. **Cancel** restores the original. In two-column layouts, move sections between columns from the section menu.
+4. Open **Design → Change template** to compare all 82 designs. **Template studio** opens color, font and layout choices together. Use the arrows to try more layouts on your text. Empty pages show writing prompts in the selected language. Use the expand button on a dashboard layout to read it before you start. When you have entered text, thumbnails show an approximation of your first page. Use Preview for actual page breaks. **Apply** keeps the final choice in one undo step. **Cancel** restores the original. In two-column layouts, move sections between columns from the section menu.
 5. **Review** links to likely mistakes and shows the expected text order. For multiple pages, **Try tighter spacing** shows the changed settings if they reduce the page count. Cancel the preview or undo an applied change in one step.
 6. **Preview** hides empty fields and controls. With the keyboard, Tab past the last editor control to **Review resume**, choose **Preview resume** and press Tab for **Download PDF**. Some scripts need your device’s fonts. If prompted, choose **Print or save as PDF** and check the result in print preview.
 
@@ -60,13 +60,30 @@ On a wide screen, use **Templates**, **Fonts** and **Layout** above the page. Th
 
 **Design** lets you try four font and color combinations and three spacing presets. Each change takes one undo step. You can also choose among four fonts, twelve accent colors, heading styles and optional icons. Adjust size, margins and paper (A4 or US Letter). Photos can use a circular, rounded or square frame. **Page numbers** adds the current and total pages to PDF, print and Word. A number can change where the text breaks, so check Preview.
 
+### Choose a format for your work
+
+The gallery has 49 one-column and 33 two-column designs. Each of the six collections below has seven layouts. Use the column filter to narrow the list, or open **Compare designs** to see the same resume in two styles.
+
+| Collection | Suggested starting sections include |
+|---|---|
+| [Editorial](http://127.0.0.1:5173/#editorial) | Selected stories and editorial experience |
+| [Portfolio](http://127.0.0.1:5173/#portfolio) | Selected projects, tools and techniques |
+| [Academic](http://127.0.0.1:5173/#academic) | Publications, research and teaching, grants and honors |
+| [Executive](http://127.0.0.1:5173/#executive) | Executive profile, leadership experience and board service |
+| [International](http://127.0.0.1:5173/#international) | Languages, work history and qualifications |
+| [Entertainment](http://127.0.0.1:5173/#entertainment) | Credits and training |
+
+Choose **Suggested sections** to start with the corresponding headings. For example, **Credits** asks for a production, role and company or director. You can rename, move or remove any of these sections. **Guide me** uses ordinary project and experience headings for general answers. Names such as Kyoto and Zurich describe the design. Check the employer’s requirements for any specific form.
+
+In **Design → Change template**, filter by field or search by design name and description. The preview uses your own visible work when available. Changing the look of an existing resume preserves its headings and entries.
+
 ### Creative Collection
 
 Open the [Creative gallery](http://127.0.0.1:5173/#creative) to browse 18 layouts. Choose **Compare designs** to put the same content in two layouts. A gallery start gives you an empty resume. Only the gallery and explicit examples use fictional work.
 
-- **Show a project.** Add a title under **Projects**, open its entry menu and choose **Link project title**. Use a link you are happy to share. In [Canvas Pro](http://127.0.0.1:5173/editor/?template=canvas-pro), choose **Add project image** to place a thumbnail beside a heading. Pick a JPG, PNG or WebP up to 10 MB. The browser takes a centered 3∶2 crop and saves a 384 × 256 JPEG. Keep your original separately.
+- **Show a project.** Add a title under **Projects**, open its entry menu and choose **Link project title**. Use a link you are happy to share. In the seven [Portfolio layouts](http://127.0.0.1:5173/#portfolio) or [Canvas Pro](http://127.0.0.1:5173/editor/?template=canvas-pro), choose **Add project image** to place a thumbnail beside a heading. Pick a JPG, PNG or WebP up to 10 MB. The browser takes a centered 3∶2 crop and saves a 384 × 256 JPEG. Keep your original separately.
 - **Pick a PDF.** Open the arrow beside **Download PDF** or go to **Design → Creative or standard PDF**. **Creative PDF** keeps your visible design, including any images. The main **Download PDF** button does the same. **Standard PDF** keeps the visible text and links in a single column on the same paper size, without pictures or decorative artwork. With the default filename it adds “ – Standard”. Check the page breaks in the file before sending it. Neither choice changes your saved design. For a matching pair, use the same PDF choice on the cover letter and download it separately.
-- **Keep control of your work.** Other templates keep project images in your draft for a return to Canvas Pro. Editable backups include hidden items and images. Use this build or newer to restore backups with project images. When starting from a career profile, select **Include project images** to bring thumbnails with the chosen project headings.
+- **Keep control of your work.** Other templates keep project images in your draft for a return to a portfolio layout. Editable backups include hidden items and images. Use this build or newer to restore backups with project images. When starting from a career profile, select **Include project images** to bring thumbnails with the chosen project headings.
 
 ### Photos and examples
 
@@ -151,4 +168,4 @@ npm run verify
 
 Run `npm run measure` separately with port 4180 free. It builds the app and measures five independent cold loads each for home, dashboard and the explicit editor example. It also measures time to the first field after choosing sections, paired exports and 100 insertions on three pages in throttled desktop Chrome. See [the measurement conditions](docs/product/DELIVERY.md#performance).
 
-With the development server on port 5173, `npm run previews` rebuilds the 40 gallery previews and matching sample letter from fictional data in an isolated profile. Run `npm run previews -- --compare` to refresh the separate comparison set. See [asset notes](ASSETS.md) for the sample portrait and font notices. The [original sample PDF](output/pdf/resume-super-sample.pdf) is the Phase 1 reference.
+With the development server on port 5173, `npm run previews` rebuilds the 82 gallery previews and matching sample letter from fictional data in an isolated profile. Run `npm run previews -- --compare` to refresh the separate comparison set. Run `node --experimental-strip-types scripts/layout-guides.mjs` and `node scripts/specialty-guides.mjs` for the original and specialist setup guides respectively. See [asset notes](ASSETS.md) for the sample portrait and font notices. The [original sample PDF](output/pdf/resume-super-sample.pdf) is the Phase 1 reference.

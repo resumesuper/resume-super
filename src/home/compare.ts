@@ -1,3 +1,4 @@
+import { notes } from '../design-copy'
 import { templates, isColumns } from '../catalog'
 import { descriptions } from '../template-id'
 
@@ -58,7 +59,7 @@ export function initComparison() {
       const img = panel.querySelector('img')!
       const path = '/previews/compare/' + design.id + '.webp'
       if (img.getAttribute('src') !== path) img.src = path
-      img.alt = design.name + '. ' + (id ? descriptions[design.id] : design.description)
+      img.alt = design.name + '. ' + (id ? descriptions[design.id] : notes[design.id])
       panel.style.setProperty('--paper-ink', design.accent ?? '#2c58c7')
       const start = panel.querySelector('a')!
       start.href = '/editor/?template=' + design.id

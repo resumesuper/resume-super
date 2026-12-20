@@ -1,5 +1,13 @@
 # Design research for ResumeSuper
 
+## Formats for different kinds of work
+
+[Spotlight’s explanation of searchable credits](https://www.spotlight.com/news-and-advice/spotlight/tips-to-help-be-found-in-spotlight-search/) describes production, role, company and director. The Entertainment starter uses those prompts in a repeatable credit and keeps the production title available for a link. No casting account or external service is involved.
+
+[Europass’s CV guide](https://europass.europa.eu/en/create-europass-cv) discusses selecting relevant experience and presenting a career history. The International starter puts languages alongside work, education and qualifications. Geographic names identify visual influences. Anyone applying with a prescribed form must still follow that application’s instructions.
+
+These references informed the [six collections](../../ROADMAP.md#specialized-collections). Layout artwork, gallery examples and bilingual prompts were created for ResumeSuper. The [proposed exercises](VALIDATION.md#specialized-collections) cover comprehension and how people choose between designs.
+
 ## Signed-in document review
 
 The [document review and plan](DOCUMENTS.md) records direct observations of the dashboard, reusable content, template gallery and editor controls. It separates visible controls from features exercised in ResumeSuper. Keep personal document text, identifiers, screenshots and account details out of the project.

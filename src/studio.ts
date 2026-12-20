@@ -1,10 +1,12 @@
+import { specialtySections } from './specialty'
+import { notes } from './design-copy'
 import { templates, templateId, isColumns } from './catalog'
 import { collections, galleryDesigns } from './template-collections'
 import { designOptions, isText, type Resume } from './model'
 import { t } from './locale'
 import { renderPaper } from './paper-preview'
 import { professions, say, starterSections, type Profession } from './professions'
-import { $, escape, guide, icon } from './ui'
+import { $, escape, guide, icon, projectPrompts } from './ui'
 import './studio.css'
 
 type Options = {
@@ -24,7 +26,7 @@ const columnLabel = (two: boolean) =>
 
 // Show instructional copy on a fresh page only. These objects never enter
 // editing, storage or export. Existing work uses the read-only paper renderer.
-function outline(data: Resume, job?: Profession) {
+export function outline(data: Resume, job?: Profession) {
   const preview = structuredClone(data)
   preview.profile = {
     ...preview.profile,
@@ -50,6 +52,12 @@ function outline(data: Resume, job?: Profession) {
         s.kind === 'school'
           ? say('School or university', 'Sekolah atau universitas')
           : say('Organization', 'Organisasi')
+    }
+    if (s.kind === 'project' && projectPrompts[s.label]) {
+      const [title, subtitle, location] = projectPrompts[s.label]
+      item.title = t(title)
+      item.subtitle = t(subtitle)
+      if (location) item.location = t(location)
     }
     item.lines = [
       s.kind === 'skills'
@@ -193,8 +201,16 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
   const grid = $('.studio-grid', root)
   sheet.dataset.size = source.design.paper
   const paletteBox = $('.studio-palette', root)
-  const result = (): Resume => {
-    if (!fresh || !job) return { ...source, design: { ...style } }
+  const result = (guided = false): Resume => {
+    if (!fresh || (guided && !job)) return { ...source, design: { ...style } }
+    if (!job) {
+      const family = design(style.template).family
+      return {
+        ...source,
+        design: { ...style },
+        sections: family ? specialtySections(family) : source.sections,
+      }
+    }
     return {
       ...source,
       design: { ...style },
@@ -247,7 +263,7 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
     grid.innerHTML = choices
       .map(
         (d) => `
-      <button data-style-id="${d.id}" aria-pressed="${style.template === d.id}" style="--studio-accent:${d.accent ?? '#2c58c7'}" ${options.letter ? '' : `aria-description="${escape(t(d.description))}"`}>
+      <button data-style-id="${d.id}" aria-pressed="${style.template === d.id}" style="--studio-accent:${d.accent ?? '#2c58c7'}" ${options.letter ? '' : `aria-description="${escape(t(notes[d.id]))}"`}>
         <span class="studio-sample"><img loading="lazy" alt="" src="${guide(d.id, options.letter)}"></span>
         <span class="studio-card-name"><span><b>${d.name}</b>${options.letter ? '' : `<small>${columnLabel(isColumns(d.id))}</small>`}</span>${icon('check')}</span>
       </button>`,
@@ -267,7 +283,7 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
       ? data.sections.map((s) => s.label).join(' · ')
       : options.letter
         ? say('Cover letter preview', 'Pratinjau surat lamaran')
-        : t(d.description)
+        : t(notes[d.id])
     $('.studio-caption', root).innerHTML =
       `<b>${job ? escape(named(job)) + ' · ' : ''}${d.name}</b><span>${escape(note)}</span>`
     for (const el of grid.querySelectorAll<HTMLElement>('button'))
@@ -355,7 +371,7 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
     else if ('finish' in cmd) options.finish(result())
     else if ('guided' in cmd)
       options.guide?.(
-        result(),
+        result(true),
         () => {
           attach()
           dialog.showModal()

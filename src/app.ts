@@ -1,3 +1,4 @@
+import { portfolio } from './catalog'
 import './editor.css'
 import { desktopFormat, linkDialog } from './format'
 import { t, savedLanguage, setLanguage } from './locale'
@@ -21,10 +22,10 @@ import {
   contents,
   design,
   escape,
-  gallery,
   guide,
   icon,
   render,
+  refreshSectionLabels,
   fields,
   setters,
   tool,
@@ -449,27 +450,23 @@ function setPreview(on: boolean) {
   workspace.scrollTo(0, 0)
 }
 
-function chooseTemplate() {
-  modal(
-    'Choose a template',
-    (cover && !standalone()
-      ? '<p>Try another design on your letter. A matching resume will change too.</p>'
-      : '<p>Try a design on your own text before applying it.</p>') +
-      `<button class="ui-button" data-action="style-studio">${icon('design')}Template studio</button>` +
-      gallery(data.design.template, false, cover),
-  )
-  renderPreviews($('.template-browser'))
+function chooseTemplate(restore = false) {
+  loadTool('Choose a template', async () => {
+    const { gallery, filterPicker } = await import('./template-picker')
+    return () => {
+      modal(
+        'Choose a template',
+        (cover && !standalone()
+          ? '<p>Try another design on your letter. A matching resume will change too.</p>'
+          : '<p>Try a design on your own text before applying it.</p>') +
+          `<button class="ui-button" data-action="style-studio">${icon('design')}Template studio</button>` +
+          gallery(data.design.template, false, cover),
+      )
+      filterPicker(hasPhoto() || hasDetails() ? data : undefined, cover)
+      if (restore) $('[data-action="style-studio"]', dialog).focus()
+    }
+  })
 }
-// Mouse and keyboard users can browse a larger outline before trying a layout.
-function showSample(event: Event) {
-  const card = (event.target as Element).closest('.template-card')
-  if (!card) return
-  const thumb = $('.paper-thumb', card)
-  const image = $('.template-sample .paper-thumb', dialog)
-  if (image.dataset.layout !== thumb.dataset.layout) image.replaceWith(thumb.cloneNode(true))
-}
-dialog.addEventListener('pointerover', showSample)
-dialog.addEventListener('focusin', showSample)
 function showReview(fromComparison = false) {
   // Empty editor prompts can push real content onto a phantom extra page.
   const origin = position()
@@ -624,6 +621,7 @@ function endTrial(apply: boolean) {
 resume.addEventListener('focusout', (event) => {
   const el = event.target as HTMLElement
   if (el.dataset.field === lastField) lastCaret = readCaret(el)
+  if (el.matches('.section-name')) refreshSectionLabels(el, context(el).section)
 })
 resume.addEventListener('focusin', (event) => {
   const el = event.target as HTMLElement
@@ -991,10 +989,7 @@ document.addEventListener('click', (e) => {
           if (!dialog.open || !status.isConnected) return
           showStudio(dialog, data, {
             letter: cover,
-            restore: () => {
-              chooseTemplate()
-              $('[data-action="style-studio"]', dialog).focus()
-            },
+            restore: () => chooseTemplate(true),
             finish: (styled) => {
               dialog.close()
               update(() => (data.design = styled.design))
@@ -1265,7 +1260,7 @@ document.addEventListener('click', (e) => {
         record.title || 'Entry',
         (s.kind === 'project'
           ? choice('project-link', 'website', 'Link project title') +
-            (record.image || data.design.template === 'canvas-pro'
+            (record.image || portfolio(data.design.template)
               ? choice('project-media', 'addPhoto', record.image ? 'Project image' : 'Add project image')
               : '')
           : '') +
@@ -1293,7 +1288,7 @@ document.addEventListener('click', (e) => {
     case 'project-media':
       modal(
         'Project image',
-        '<p>Canvas Pro includes this image beside your project heading. Other layouts and the standard PDF omit it. Use a JPG, PNG or WebP. The center is cropped to 3:2.</p>' +
+        '<p>Add a project title to show this image in portfolio layouts. Other layouts and the standard PDF omit it. Use a JPG, PNG or WebP. The center is cropped to 3:2.</p>' +
           choice('upload-project', 'addPhoto', record.image ? 'Replace image' : 'Add project image') +
           (record.image ? choice('delete-project-image', 'delete', 'Remove image') : ''),
       )

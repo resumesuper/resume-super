@@ -19,6 +19,33 @@ The near-term goal is for a new applicant to finish a correct PDF and safely reu
 
 These responsibilities describe how work is divided during development sessions. The local app has no background agent service.
 
+## Specialized collections
+
+The [brief](../../ULTRA.md#specialized-collections) extends `c22bbe3` to **82 free designs**. The [browsing guide](../../README.md#choose-a-format-for-your-work) links to all six collections. There are 49 single-column and 33 two-column layouts. The 63 profession starts remain a separate way to get started.
+
+- **Discovery.** Seven new compositions each for editorial work, portfolios, academia, executives, international applications and entertainment. Each collection has a direct link, a short explanation and seven original examples. The separate two-page comparison holds the content constant. All 82 comparison images decoded at 794 × 1123 and passed through the correct design IDs in both positions in an isolated Chrome run.
+- **Writing.** Fresh starts offer an outline with relevant headings. Inline edits to headings refresh prompts and accessible labels. General interview answers keep general section names. An existing draft retains its sections when changing styles. The picker searches layout information only and builds personal previews as needed. Blank setup uses local guides. The 168 new resume and letter guides decoded in English and Indonesian.
+- **Projects.** Seven new portfolio layouts and Canvas Pro support a local image beside a project heading. Oversized headings can flow across pages with the image in its own block. Profile copies require explicit selection of project images. The standard PDF omits the artwork. Existing backups, storage version and draft identifiers are unchanged.
+- **Review.** Inspected the [gallery](http://127.0.0.1:5173/#portfolio), original example sheets, setup and chooser in isolated Chrome captures including 1360 and 320 CSS pixel widths. Targeted Firefox and WebKit runs covered switching fields, the keyboard path, localized starts, transferring a project image between designs and downloading a standard copy.
+
+The implementation is in `99fd17a` and regression coverage in `dec2f21`. `npm run verify` passed formatting, strict TypeScript, production build and **614 checks** in series. Chrome ran 324, WebKit 145 and Firefox 145. The [download and print comparison](../../tests/templates.spec.ts) covered all 82 layouts on A4 and US Letter with three lengths each, for 492 combinations. A separate isolated Chrome pass exported one identical fictional application as Standard PDF from every design. Each file had the same text and order on one US Letter page (612 × 792 points), with zero image objects. Each export restored the selected design.
+
+The production startup audit counted **31,551 bytes** of gzip JavaScript on home, **44,189** in the example editor and **49,239** on the empty dashboard. The budget is 50,000 per default route. The editor fetches the full chooser and its descriptions on demand. Vite still flags the large optional PDF code. The scripts and examples remain on the local origin.
+
+`npm run measure` used Chrome 159.0.8154.113 at 390 × 844 CSS pixels, 4× CPU slowdown, 100 ms latency and 500,000 / 125,000 bytes per second down / up. These are browser measurements. The five-run p95 values are the slowest samples.
+
+| Operation | Median | p95 |
+|---|---:|---:|
+| Home ready | 869 ms | 887 ms |
+| Empty dashboard ready | 981 ms | 988 ms |
+| Example editor ready | 606 ms | 632 ms |
+| Section choice to first field | 191 ms | 204 ms |
+| First three-page PDF | 1,815 ms | 1,849 ms |
+| Repeat PDF | 380 ms | 402 ms |
+| Edit on three pages, 100 insertions | 21.1 ms | 22.5 ms |
+
+Physical-device, screen-reader and applicant checks remain open. The international styles are original designs without official endorsement. No ATS compatibility or hiring results were measured. See the [observation protocol](VALIDATION.md#specialized-collections).
+
 ## Creative Collection
 
 The [collection brief](../../ULTRA.md#creative-collection) builds on `c514f98`. Local commits `122e59f`, `b7fd383` and `3cced0c` cover project data, gallery and layout work, and paired outputs.

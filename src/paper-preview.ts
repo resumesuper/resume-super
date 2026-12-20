@@ -1,5 +1,5 @@
 import './paper-preview.css'
-import { isColumns, templateId } from './catalog'
+import { isColumns, templateId, portfolio, templates } from './catalog'
 import { designOptions, emptyLetter, isText, type Letter, type Mark, type Resume } from './model'
 import { defaultColumn, mountArt } from './templates'
 import { icon } from './ui'
@@ -108,7 +108,7 @@ function sections(data: Resume, columns: boolean, portfolio: boolean) {
         if (job.childElementCount) head.append(job)
         if (company.childElementCount) head.append(company)
         if (head.childElementCount) {
-          if (portfolio && entry.image?.startsWith('data:image/')) {
+          if (portfolio && section.kind === 'project' && entry.image?.startsWith('data:image/')) {
             const img = new Image(84, 56)
             img.src = entry.image
             img.className = 'project-image'
@@ -156,7 +156,7 @@ function cover(data: Resume) {
 export function renderPaper(host: HTMLElement, data: Resume, template: string, letter = false): boolean {
   const layout = templateId(template)
   const header = profile(data)
-  const body = letter ? cover(data) : sections(data, isColumns(layout), layout === 'canvas-pro')
+  const body = letter ? cover(data) : sections(data, isColumns(layout), portfolio(layout))
   if (!header.childElementCount && !body.childElementCount) return false
 
   const { design } = data
@@ -169,6 +169,8 @@ export function renderPaper(host: HTMLElement, data: Resume, template: string, l
   svg.setAttribute('translate', 'no')
   svg.setAttribute('class', 'paper-preview')
   svg.dataset.layout = layout
+  svg.dataset.family = templates.find((t) => t.id === layout)?.family ?? ''
+  svg.toggleAttribute('data-portfolio', portfolio(layout))
   svg.toggleAttribute('data-lanes', isColumns(layout))
   viewport.setAttribute('width', String(width))
   viewport.setAttribute('height', String(height))
@@ -178,6 +180,8 @@ export function renderPaper(host: HTMLElement, data: Resume, template: string, l
   page.dataset.portrait = design.portrait ?? ''
   page.style.setProperty('--accent', /^#[0-9a-f]{6}$/i.test(design.color) ? design.color : '#2c58c7')
   for (const key of ['size', 'margin', 'gap'] as const) page.style.setProperty('--' + key, design[key] + 'px')
+  svg.style.setProperty('--accent', page.style.getPropertyValue('--accent'))
+  svg.style.setProperty('--margin', design.margin + 'px')
   if (design.font) page.style.setProperty('--face', '"' + designOptions.font[design.font] + '"')
   if (design.leading) page.style.setProperty('--leading', String(design.leading))
   if (design.tracking !== undefined) page.style.setProperty('--tracking', design.tracking + 'em')

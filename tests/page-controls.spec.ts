@@ -45,6 +45,7 @@ async function checkControls(page: Page) {
 }
 
 test('all designs keep controls inside the paper and out of adjacent columns', async ({ page }) => {
+  test.setTimeout(templates.length * 1200)
   for (const { id } of templates) {
     await test.step(id, async () => {
       await firstResume(page, id)

@@ -1,3 +1,4 @@
+import { notes } from './design-copy'
 import { descriptions } from './template-id'
 import { templates } from './catalog'
 import { id as inspection } from './inspection-id'
@@ -8,6 +9,37 @@ import { id as imports } from './importer-id'
 
 const id: Record<string, string> = {
   ...inspection,
+  'Suggested sections': 'Bagian yang disarankan',
+  'Stories and publications': 'Artikel dan publikasi',
+  'Projects and tools': 'Proyek dan alat',
+  'Publications and research': 'Publikasi dan riset',
+  'Leadership and board roles': 'Kepemimpinan dan dewan',
+  'Languages and qualifications': 'Bahasa dan kualifikasi',
+  'Credits and training': 'Kredit dan pelatihan',
+  'Selected stories': 'Artikel pilihan',
+  'Editorial experience': 'Pengalaman editorial',
+  'Selected projects': 'Proyek pilihan',
+  'Tools and techniques': 'Alat dan teknik',
+  Publications: 'Publikasi',
+  'Research and teaching': 'Riset dan pengajaran',
+  'Grants and honors': 'Hibah dan penghargaan',
+  Methods: 'Metode',
+  'Executive profile': 'Profil eksekutif',
+  'Leadership experience': 'Pengalaman kepemimpinan',
+  'Board service': 'Pengalaman dewan',
+  Credits: 'Kredit produksi',
+  Training: 'Pelatihan',
+  Production: 'Produksi',
+  'Role or credit': 'Peran atau kredit',
+  'Company or director': 'Perusahaan atau sutradara',
+  'Publication title': 'Judul publikasi',
+  'Journal or publisher': 'Jurnal atau penerbit',
+  Authors: 'Penulis',
+  'Story title': 'Judul artikel',
+  Publication: 'Media',
+  'Board role': 'Jabatan dewan',
+  'Project title': 'Judul proyek',
+  Client: 'Klien',
   'Creative or standard PDF': 'PDF kreatif atau standar',
   'Creative PDF': 'PDF kreatif',
   'Standard PDF': 'PDF standar',
@@ -19,8 +51,8 @@ const id: Record<string, string> = {
   'Project image': 'Gambar proyek',
   'Remove image': 'Hapus gambar',
   'Replace image': 'Ganti gambar',
-  'Canvas Pro includes this image beside your project heading. Other layouts and the standard PDF omit it. Use a JPG, PNG or WebP. The center is cropped to 3:2.':
-    'Canvas Pro menampilkan gambar di samping judul proyek. Tata letak lain dan PDF standar tidak menyertakannya. Gunakan JPG, PNG, atau WebP. Bagian tengah dipotong dengan rasio 3:2.',
+  'Add a project title to show this image in portfolio layouts. Other layouts and the standard PDF omit it. Use a JPG, PNG or WebP. The center is cropped to 3:2.':
+    'Tambahkan judul proyek untuk menampilkan gambar ini di tata letak portofolio. Tata letak lain dan PDF standar tidak menyertakannya. Gunakan JPG, PNG, atau WebP. Bagian tengah dipotong dengan rasio 3:2.',
   'A project image could not load. Replace it or choose Standard PDF.':
     'Gambar proyek tidak bisa dimuat. Ganti gambar atau pilih PDF standar.',
   'Link project title': 'Tautkan judul proyek',
@@ -29,7 +61,7 @@ const id: Record<string, string> = {
   ...versions,
   ...imports,
   ...library,
-  ...Object.fromEntries(templates.map((t) => [t.description, descriptions[t.id]])),
+  ...Object.fromEntries(templates.map((t) => [notes[t.id], descriptions[t.id]])),
   'Text preview': 'Pratinjau teks',
   'Writing tools': 'Alat penulisan',
   'Compare a job': 'Bandingkan lowongan',

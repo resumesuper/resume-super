@@ -1,0 +1,1333 @@
+/* International and entertainment share the same two viewports. The heading
+   and masthead pseudo-elements only draw the read-only thumbnail equivalent
+   of measured .rule and .masthead elements in the editor and print. */
+:is(#resume, .paper-preview):is([data-family='international'], [data-family='entertainment']) {
+  --spacing: 0.85;
+  --entry-gap: 7px;
+  --contact-gap: 12px;
+  --bullet-gap: 5px;
+  --line: 1.44;
+  --gutter: 42px;
+  --divider: 1px;
+  --tint: 35%;
+  --photo: 78px;
+  --name-size: 2.85em;
+  --role-size: 1.18em;
+  .identity,
+  .paper-identity {
+    gap: 15px;
+  }
+  .portrait,
+  .portrait img,
+  .paper-photo {
+    width: var(--photo);
+    height: var(--photo);
+  }
+  .fullName,
+  .paper-name {
+    font-size: var(--name-size);
+    line-height: 1.09;
+    font-family: var(--face, var(--display, 'DM Sans')), Arial, sans-serif;
+  }
+  .role,
+  .paper-role {
+    font-size: var(--role-size);
+    margin-top: 5px;
+  }
+  .contacts,
+  .paper-contacts {
+    margin-top: var(--contact-gap);
+    gap: 5px 18px;
+  }
+  .paper-contacts > span {
+    max-width: 100%;
+  }
+  .contact svg,
+  .paper-contacts svg {
+    display: none;
+  }
+  .columns,
+  .paper-columns {
+    grid-template-columns: var(--split);
+    gap: var(--gutter);
+  }
+  .column-accent {
+    width: var(--divider);
+    opacity: var(--tint);
+  }
+  .heading {
+    --lead: calc(var(--gap) * var(--spacing));
+  }
+  .section-name,
+  .paper-heading {
+    font-size: 0.95em;
+    letter-spacing: 0.08em;
+  }
+  .entry-head,
+  .plain {
+    --lead: var(--entry-gap);
+  }
+  .record + .record .entry-head {
+    --lead: 14px;
+  }
+  .entry-head + .bullet {
+    --lead: var(--bullet-gap);
+  }
+  .paragraph {
+    line-height: var(--line);
+  }
+  .bullet .dot {
+    background: var(--accent);
+  }
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    isolation: isolate;
+    min-height: var(--intro-height, 0);
+    padding-inline-end: var(--art-reserve, 0);
+  }
+  .creative-art {
+    width: var(--illustration, 100%);
+  }
+  .personal:where(:not([data-stack])) .masthead,
+  .paper-profile::before {
+    display: block;
+    position: absolute;
+    inset: var(--panel, auto);
+    background: var(--panel-fill, var(--accent));
+    z-index: -2;
+  }
+}
+
+/* Quiet fields sit under the illustrations. A full-width rule or panel
+   remains within the first sheet even at the smallest margin. */
+:is(#resume, .paper-preview):is(
+  [data-template='kyoto'],
+  [data-layout='kyoto'],
+  [data-template='jakarta'],
+  [data-layout='jakarta'],
+  [data-template='vinyl'],
+  [data-layout='vinyl'],
+  [data-template='arcade'],
+  [data-layout='arcade'],
+  [data-template='sprocket'],
+  [data-layout='sprocket'],
+  [data-template='score'],
+  [data-layout='score']
+) {
+  .creative-art {
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .identity,
+  .paper-identity {
+    justify-content: start;
+  }
+  .contacts,
+  .paper-contacts {
+    justify-content: start;
+  }
+}
+
+/* Zurich and Score reserve a gutter only for dated records. The dates are
+   fields in the same entry so an entire record can travel across a break. */
+:is(#resume, .paper-preview):is(
+  [data-template='zurich'],
+  [data-layout='zurich'],
+  [data-template='score'],
+  [data-layout='score']
+) {
+  .part:has(.dates),
+  .paper-section:has(.paper-dates) {
+    --dates: var(--date-width);
+  }
+  &.preview .part:not(:has(.dates:not([data-blank]))) {
+    --dates: 0%;
+  }
+  .entry-head:where(:not([data-stack])),
+  .paper-entry {
+    .job,
+    .paper-job {
+      display: grid;
+      grid-template-columns: var(--dates, 0%) minmax(0, 1fr);
+      gap: 0;
+    }
+    .dates,
+    .paper-dates {
+      grid-area: 1/1;
+      max-width: 100%;
+      padding-inline-end: 12px;
+      text-align: left;
+    }
+    .title,
+    .paper-title {
+      grid-area: 1/2;
+    }
+    .company,
+    .paper-company {
+      margin-left: var(--dates, 0%);
+      margin-top: 1px;
+    }
+  }
+  .bullet {
+    padding-left: var(--dates, 0%);
+  }
+  .paper-bullet {
+    margin-left: var(--dates, 0%);
+  }
+}
+
+/* Zurich. The section bars, years and name start on one Swiss grid. */
+:is(#resume, .paper-preview):is([data-template='zurich'], [data-layout='zurich']) {
+  --date-width: 24%;
+  --name-size: 3.52em;
+  --panel: 0 auto auto 0;
+  --display: Inter;
+  .masthead,
+  .paper-profile::before {
+    width: calc(var(--date-width) - 22px);
+    height: 13px;
+  }
+  .identity,
+  .paper-identity {
+    padding-left: var(--date-width);
+    justify-content: space-between;
+  }
+  .role,
+  .paper-role {
+    font-weight: 600;
+    margin-top: 1px;
+  }
+  .contacts,
+  .paper-contacts {
+    padding-left: var(--date-width);
+    justify-content: start;
+  }
+  .heading,
+  .paper-heading {
+    gap: 0;
+  }
+  .rule,
+  .paper-heading::after {
+    order: -1;
+    flex: none;
+    width: calc(var(--date-width) - 22px);
+    margin-right: 22px;
+    height: 5px;
+    background: #24282f;
+  }
+  .section-name,
+  .paper-heading {
+    letter-spacing: -0.02em;
+    font-size: 1.24em;
+    text-transform: none;
+  }
+  .dates,
+  .paper-dates {
+    font-weight: 700;
+    color: #262b35;
+  }
+  .plain,
+  .paper-plain {
+    padding-left: var(--date-width);
+  }
+  .subtitle,
+  .paper-subtitle {
+    font-weight: 500;
+  }
+}
+
+/* Kyoto. A paper crane, a warm background and a soft serif byline. */
+:is(#resume, .paper-preview):is([data-template='kyoto'], [data-layout='kyoto']) {
+  --art-reserve: 196px;
+  --illustration: 183px;
+  --intro-height: 155px;
+  --display: Lora;
+  --panel: calc(-1 * var(--margin)) calc(-1 * var(--margin)) -2px;
+  --panel-fill: #faf2e5;
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    padding-bottom: 22px;
+  }
+  .creative-art {
+    top: calc(50% - 12px);
+  }
+  .fullName,
+  .paper-name {
+    font-weight: 500;
+    letter-spacing: -0.032em;
+    color: var(--accent);
+  }
+  .role,
+  .paper-role {
+    color: #4d4744;
+  }
+  .heading,
+  .paper-heading {
+    gap: 11px;
+  }
+  .section-name,
+  .paper-heading {
+    font-weight: 600;
+    letter-spacing: 0.15em;
+  }
+  .rule,
+  .paper-heading::after {
+    flex: none;
+    order: -1;
+    background: #d45539;
+    width: 10px;
+    height: 10px;
+  }
+  .title,
+  .paper-title {
+    font:
+      600 1.2em/1.28 var(--face, 'Source Serif 4'),
+      Georgia,
+      serif;
+  }
+  .subtitle,
+  .paper-subtitle {
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .company,
+  .paper-company {
+    margin-top: 1px;
+  }
+  .job,
+  .paper-job {
+    align-items: baseline;
+  }
+}
+
+/* Helsinki. An open skills rail sits beneath the contact block. */
+:is(#resume, .paper-preview):is([data-template='helsinki'], [data-layout='helsinki']) {
+  --split: minmax(0, 59fr) minmax(0, 41fr);
+  --gutter: 54px;
+  --divider: 0px;
+  --name-size: 3.2em;
+  --panel: auto 0 0;
+  --photo: 66px;
+  --spacing: 1.04;
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    display: grid;
+    grid-template-columns: var(--split);
+    gap: var(--gutter);
+    align-items: end;
+    padding-bottom: 22px;
+  }
+  .masthead,
+  .paper-profile::before {
+    height: 3px;
+  }
+  .identity,
+  .paper-identity {
+    min-width: 0;
+  }
+  .fullName,
+  .paper-name {
+    font-weight: 500;
+    line-height: 1.02;
+    color: var(--accent);
+  }
+  .role,
+  .paper-role {
+    color: #263a54;
+    letter-spacing: 0;
+  }
+  .contacts,
+  .paper-contacts {
+    grid-area: 1/2;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    min-width: 0;
+    gap: 3px;
+    margin: 0;
+  }
+  .contact svg,
+  .paper-contacts svg {
+    display: inline-block;
+  }
+  .section-name,
+  .paper-heading {
+    text-transform: none;
+    font-weight: 500;
+    letter-spacing: -0.048em;
+    font-size: 1.45em;
+  }
+  .rule,
+  .paper-heading::after {
+    display: none;
+  }
+  .side-column .section-name,
+  .paper-side .paper-heading {
+    color: #233a51;
+  }
+  .title,
+  .paper-title {
+    font-size: 1.04em;
+  }
+  .subtitle,
+  .paper-subtitle {
+    color: #34526b;
+    font-weight: 500;
+  }
+  .bullet .dot,
+  .paper-bullet::before {
+    display: none;
+  }
+  .bullet,
+  .paper-bullet {
+    padding: 0;
+    text-indent: 0;
+  }
+}
+
+/* Porto. A slim hand-drawn azulejo frieze tops a centered guide profile. */
+:is(#resume, .paper-preview):is([data-template='porto'], [data-layout='porto']) {
+  --display: 'Source Serif 4';
+  --name-size: 3.33em;
+  --panel: auto 0 0;
+  --contact-gap: 12px;
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    padding-top: 68px;
+    padding-bottom: 14px;
+  }
+  .creative-art {
+    top: 0;
+    left: 0;
+  }
+  .masthead,
+  .paper-profile::before {
+    height: 1px;
+  }
+  .identity,
+  .paper-identity,
+  .contacts,
+  .paper-contacts {
+    text-align: center;
+    justify-content: center;
+  }
+  .fullName,
+  .paper-name {
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .role,
+  .paper-role {
+    font-style: italic;
+    font-family: var(--face, Lora), Georgia, serif;
+    color: #253854;
+  }
+  .heading,
+  .paper-heading {
+    justify-content: center;
+  }
+  .section-name,
+  .paper-heading {
+    text-transform: none;
+    font:
+      600 1.27em/1.3 var(--face, Lora),
+      Georgia,
+      serif;
+    letter-spacing: -0.02em;
+  }
+  .rule,
+  .paper-heading::after {
+    display: none;
+  }
+  .title,
+  .paper-title {
+    font-weight: 600;
+  }
+  .subtitle,
+  .paper-subtitle {
+    color: var(--accent);
+  }
+  .bullet .dot {
+    background: #ae661c;
+  }
+  .plain,
+  .paper-plain {
+    text-align: center;
+    padding-inline: 3%;
+  }
+}
+
+/* Jakarta. A textile panel and a narrow skills column. */
+:is(#resume, .paper-preview):is([data-template='jakarta'], [data-layout='jakarta']) {
+  --split: minmax(0, 66fr) minmax(0, 34fr);
+  --gutter: 48px;
+  --divider: 2px;
+  --panel: calc(-1 * var(--margin)) calc(-1 * var(--margin)) 0;
+  --panel-fill: #f9ebdb;
+  --art-reserve: 176px;
+  --illustration: 152px;
+  --intro-height: 170px;
+  --display: 'Source Serif 4';
+  --name-size: 3.17em;
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    padding-bottom: 22px;
+  }
+  .creative-art {
+    top: auto;
+    right: calc(-1 * var(--margin));
+    bottom: 0;
+    transform: none;
+    width: auto;
+    height: calc(100% + var(--margin));
+    max-width: calc(165px + var(--margin));
+    object-fit: cover;
+  }
+  .fullName,
+  .paper-name {
+    font-weight: 600;
+    letter-spacing: -0.032em;
+    color: #322540;
+  }
+  .role,
+  .paper-role {
+    font-weight: 600;
+  }
+  .heading,
+  .paper-heading {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .rule,
+  .paper-heading::after {
+    height: 2px;
+    flex: none;
+    background: var(--accent);
+  }
+  .section-name,
+  .paper-heading {
+    letter-spacing: 0.075em;
+  }
+  .company,
+  .paper-company {
+    font-size: 0.97em;
+  }
+  .subtitle,
+  .paper-subtitle {
+    color: var(--accent);
+  }
+  .side-column .rule,
+  .paper-side .paper-heading::after {
+    background: #bd7b4b;
+  }
+}
+
+/* Berlin. Group contact information apart from the role, then arrange each
+   position and employer on one flexible line under a solid ink bar. */
+:is(#resume, .paper-preview):is([data-template='berlin'], [data-layout='berlin']) {
+  --display: Inter;
+  --panel: 0 0 auto;
+  --name-size: 2.86em;
+  --photo: 72px;
+  --spacing: 0.92;
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    display: grid;
+    grid-template-columns: minmax(0, 63fr) minmax(0, 37fr);
+    align-items: center;
+    gap: 24px;
+    padding-top: 22px;
+  }
+  .masthead,
+  .paper-profile::before {
+    height: 10px;
+  }
+  .identity,
+  .paper-identity {
+    min-width: 0;
+  }
+  .fullName,
+  .paper-name {
+    color: #202126;
+    text-transform: uppercase;
+    letter-spacing: -0.035em;
+  }
+  .role,
+  .paper-role {
+    font-size: 1.05em;
+    letter-spacing: 0.02em;
+    font-weight: 600;
+  }
+  .contacts,
+  .paper-contacts {
+    grid-area: 1/2;
+    min-width: 0;
+    margin: 0;
+    gap: 2px;
+    flex-direction: column;
+    align-items: end;
+    text-align: right;
+  }
+  .heading,
+  .paper-heading {
+    gap: 18px;
+  }
+  .section-name,
+  .paper-heading {
+    color: #25272c;
+    font-size: 1em;
+    letter-spacing: 0.06em;
+  }
+  .rule,
+  .paper-heading::after {
+    height: 2px;
+    background: var(--accent);
+  }
+  .entry-head:where(:not([data-stack])),
+  .paper-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 39fr) minmax(0, 41fr) minmax(0, 20fr);
+    align-items: baseline;
+    .job,
+    .paper-job {
+      display: contents;
+    }
+    .title,
+    .paper-title {
+      grid-area: 1/1;
+      font-size: 1.02em;
+      padding-right: 12px;
+    }
+    .dates,
+    .paper-dates {
+      grid-area: 1/3;
+      max-width: 100%;
+      font-weight: 600;
+    }
+    .company,
+    .paper-company {
+      grid-area: 1/2;
+      margin: 0;
+      gap: 3px;
+      flex-direction: column;
+      align-items: start;
+    }
+    .dot,
+    .paper-location::before {
+      display: none;
+    }
+    .subtitle,
+    .paper-subtitle {
+      color: var(--accent);
+      font-weight: 500;
+    }
+  }
+  .bullet .dot {
+    width: 4px;
+    height: 4px;
+  }
+}
+
+/* Nairobi. A dry-season horizon acts as the full-width section divider. */
+:is(#resume, .paper-preview):is([data-template='nairobi'], [data-layout='nairobi']) {
+  --split: minmax(0, 69fr) minmax(0, 31fr);
+  --display: Lora;
+  --panel: calc(-1 * var(--margin)) calc(-1 * var(--margin)) 0;
+  --panel-fill: #fff5dc;
+  --name-size: 2.75em;
+  --contact-gap: 10px;
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    padding-bottom: 98px;
+  }
+  .creative-art {
+    left: calc(-1 * var(--margin));
+    bottom: 0;
+    width: calc(100% + 2 * var(--margin));
+  }
+  .fullName,
+  .paper-name {
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .identity,
+  .paper-identity {
+    align-items: start;
+  }
+  .contacts,
+  .paper-contacts {
+    justify-content: start;
+  }
+  .section-name,
+  .paper-heading {
+    font:
+      600 1.24em/1.27 var(--face, 'Source Serif 4'),
+      Georgia,
+      serif;
+    text-transform: none;
+    letter-spacing: -0.01em;
+  }
+  .rule,
+  .paper-heading::after {
+    background: #d29a6c;
+    height: 2px;
+  }
+  .side-column .rule,
+  .paper-side .paper-heading::after {
+    display: none;
+  }
+  .subtitle,
+  .paper-subtitle {
+    font-weight: 500;
+    color: var(--accent);
+  }
+}
+
+/* Marquee. Theatre credits sit on a playbill grid. Long notes belong
+   under their own production, and the year has a separate edge. */
+:is(#resume, .paper-preview):is([data-template='marquee'], [data-layout='marquee']) {
+  --display: 'Source Serif 4';
+  --name-size: 3.91em;
+  --spacing: 0.81;
+  --contact-gap: 11px;
+  --panel-fill: #fcf0d5;
+  --panel: 0;
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    padding: 36px 20px 16px;
+  }
+  .creative-art {
+    top: 0;
+    left: 0;
+  }
+  .identity,
+  .paper-identity,
+  .contacts,
+  .paper-contacts {
+    justify-content: center;
+    text-align: center;
+  }
+  .fullName,
+  .paper-name {
+    line-height: 1;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: -0.04em;
+  }
+  .role,
+  .paper-role {
+    font-weight: 600;
+    font-size: 1em;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #4d2632;
+  }
+  .heading,
+  .paper-heading {
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+  }
+  .section-name,
+  .paper-heading {
+    font:
+      700 1.12em/1.3 var(--face, 'Source Serif 4'),
+      Georgia,
+      serif;
+    letter-spacing: 0.17em;
+  }
+  .rule,
+  .paper-heading::after {
+    height: 2px;
+    flex: none;
+    width: 100%;
+    background: var(--accent);
+  }
+  [data-kind='project'] {
+    .entry-head:where(:not([data-stack])),
+    .paper-entry {
+      display: grid;
+      grid-template-columns: minmax(0, 38fr) minmax(0, 46fr) minmax(0, 16fr);
+      align-items: baseline;
+      .job,
+      .paper-job {
+        display: contents;
+      }
+      .title,
+      .paper-title {
+        grid-area: 1/1;
+        font:
+          600 1.24em/1.32 var(--face, 'Source Serif 4'),
+          Georgia,
+          serif;
+        padding-right: 10px;
+      }
+      .company,
+      .paper-company {
+        grid-area: 1/2;
+        align-items: baseline;
+        gap: 4px 9px;
+        flex-wrap: wrap;
+        margin: 0;
+      }
+      .subtitle,
+      .paper-subtitle {
+        font-weight: 500;
+        color: #422531;
+      }
+      .location,
+      .paper-location {
+        font-style: italic;
+        color: #7a3950;
+      }
+      .dates,
+      .paper-dates {
+        grid-area: 1/3;
+        max-width: 100%;
+        font-weight: 600;
+        color: #542d38;
+      }
+      .dot,
+      .paper-location::before {
+        display: none;
+      }
+    }
+    .entry-head + .bullet,
+    .record + .record .entry-head {
+      --lead: 8px;
+    }
+  }
+  .plain,
+  .paper-plain {
+    text-align: center;
+  }
+}
+
+/* Vinyl. Big sans lettering and a record sleeve above a discography.
+   The narrow side column echoes the liner notes of a record. */
+:is(#resume, .paper-preview):is([data-template='vinyl'], [data-layout='vinyl']) {
+  --display: 'DM Sans';
+  --name-size: 3.55em;
+  --split: minmax(0, 65fr) minmax(0, 35fr);
+  --gutter: 52px;
+  --divider: 0px;
+  --art-reserve: 197px;
+  --illustration: 177px;
+  --intro-height: 166px;
+  --panel: 0;
+  --panel-fill: #fff0da;
+  --contact-gap: 10px;
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    padding-block: 17px;
+    padding-left: 21px;
+  }
+  .creative-art {
+    right: 9px;
+  }
+  .fullName,
+  .paper-name {
+    color: #292227;
+    letter-spacing: -0.066em;
+    line-height: 0.98;
+  }
+  .role,
+  .paper-role {
+    font:
+      600 1.2em/1.28 var(--face, 'DM Sans'),
+      Arial,
+      sans-serif;
+  }
+  .heading,
+  .paper-heading {
+    gap: 10px;
+  }
+  .section-name,
+  .paper-heading {
+    font-size: 1.04em;
+    color: #2d2732;
+    letter-spacing: -0.012em;
+  }
+  .rule,
+  .paper-heading::after {
+    height: 5px;
+    background: #252125;
+  }
+  .side-column .rule,
+  .paper-side .paper-heading::after {
+    order: -1;
+    flex: none;
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+  }
+  [data-kind='project'] {
+    .title,
+    .paper-title {
+      color: var(--accent);
+      font:
+        700 1.35em/1.23 var(--face, 'DM Sans'),
+        Arial,
+        sans-serif;
+      letter-spacing: -0.028em;
+    }
+    .subtitle,
+    .paper-subtitle {
+      font-style: italic;
+      font-weight: 500;
+    }
+    .dates,
+    .paper-dates {
+      color: #231f28;
+      font-weight: 700;
+    }
+  }
+  .side-column .plain,
+  .paper-side .paper-plain {
+    font-size: 0.96em;
+  }
+}
+
+/* Sprocket. Show a strip of film, followed by a tight credit roll. */
+:is(#resume, .paper-preview):is([data-template='sprocket'], [data-layout='sprocket']) {
+  --display: Inter;
+  --name-size: 3.03em;
+  --contact-gap: 11px;
+  --art-reserve: 217px;
+  --illustration: 195px;
+  --intro-height: 154px;
+  --panel: auto 0 0;
+  .masthead,
+  .paper-profile::before {
+    height: 4px;
+    background: #182736;
+  }
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    padding-bottom: 21px;
+  }
+  .creative-art {
+    top: calc(50% - 11px);
+  }
+  .fullName,
+  .paper-name {
+    text-transform: uppercase;
+    letter-spacing: -0.038em;
+  }
+  .role,
+  .paper-role {
+    font-size: 1.09em;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+  }
+  .heading,
+  .paper-heading {
+    gap: 10px;
+  }
+  .section-name,
+  .paper-heading {
+    font-weight: 600;
+    font-size: 0.92em;
+    letter-spacing: 0.17em;
+  }
+  .rule,
+  .paper-heading::after {
+    order: -1;
+    flex: none;
+    width: 1.5em;
+    height: 0.92em;
+    background: var(--accent);
+  }
+  [data-kind='project'] {
+    .entry-head:where(:not([data-stack])),
+    .paper-entry {
+      display: grid;
+      grid-template-columns: minmax(0, 17fr) minmax(0, 41fr) minmax(0, 42fr);
+      align-items: baseline;
+      .job,
+      .paper-job {
+        display: contents;
+      }
+      .title,
+      .paper-title {
+        grid-area: 1/2;
+        padding-right: 12px;
+        font-size: 1.07em;
+      }
+      .dates,
+      .paper-dates {
+        grid-area: 1/1;
+        text-align: left;
+        max-width: 100%;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .company,
+      .paper-company {
+        grid-area: 1/3;
+        margin: 0;
+        flex-direction: column;
+        gap: 0;
+      }
+      .subtitle,
+      .paper-subtitle {
+        font-weight: 500;
+        color: #344f61;
+      }
+      .dot,
+      .paper-location::before {
+        display: none;
+      }
+    }
+    .record + .record .entry-head {
+      --lead: 8px;
+    }
+    .bullet {
+      padding-left: 17%;
+    }
+    .paper-bullet {
+      margin-left: 17%;
+    }
+  }
+  .company,
+  .paper-company {
+    margin-top: 0;
+  }
+  .title,
+  .paper-title {
+    font-size: 1.08em;
+  }
+}
+
+/* On Air. A full-width waveform and the broadcaster's name share top
+   billing. The lower area splits shows from studio and production tools. */
+:is(#resume, .paper-preview):is([data-template='onair'], [data-layout='onair']) {
+  --display: 'DM Sans';
+  --name-size: 3.4em;
+  --split: minmax(0, 63fr) minmax(0, 37fr);
+  --gutter: 48px;
+  --divider: 2px;
+  --tint: 16%;
+  --contact-gap: 12px;
+  --panel: calc(-1 * var(--margin)) calc(-1 * var(--margin)) 0;
+  --panel-fill: #f5edf9;
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    padding-bottom: 81px;
+  }
+  .creative-art {
+    bottom: 13px;
+    left: 0;
+  }
+  .fullName,
+  .paper-name {
+    letter-spacing: -0.064em;
+    line-height: 0.98;
+    color: var(--accent);
+  }
+  .role,
+  .paper-role {
+    font-size: 1.21em;
+    color: #49284f;
+  }
+  .contacts,
+  .paper-contacts {
+    justify-content: start;
+  }
+  .heading,
+  .paper-heading {
+    gap: 8px;
+  }
+  .section-name,
+  .paper-heading {
+    text-transform: none;
+    letter-spacing: -0.025em;
+    font:
+      700 1.37em/1.26 var(--face, 'DM Sans'),
+      Arial,
+      sans-serif;
+  }
+  .rule,
+  .paper-heading::after {
+    flex: none;
+    order: -1;
+    width: 5px;
+    height: 1.2em;
+    background: #dd655c;
+  }
+  .side-column .rule,
+  .paper-side .paper-heading::after {
+    background: #a03b87;
+  }
+  .title,
+  .paper-title {
+    font-family: var(--face, 'DM Sans'), Arial, sans-serif;
+  }
+  .company,
+  .paper-company {
+    margin-top: 2px;
+  }
+  .subtitle,
+  .paper-subtitle {
+    color: var(--accent);
+  }
+}
+
+/* Pirouette. A ribbon in the left margin balances a flush-right nameplate.
+   Dance pieces have a serif title, with the company and year beneath. */
+:is(#resume, .paper-preview):is([data-template='pirouette'], [data-layout='pirouette']) {
+  --display: Lora;
+  --name-size: 3.55em;
+  --intro-height: 185px;
+  --panel: calc(-1 * var(--margin)) calc(-1 * var(--margin)) 0;
+  --panel-fill: #faedf2;
+  --illustration: 181px;
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    padding-left: 190px;
+    padding-bottom: 28px;
+    text-align: right;
+  }
+  .creative-art {
+    left: 0;
+    top: calc(50% - 16px);
+    transform: translateY(-50%);
+  }
+  .identity,
+  .paper-identity,
+  .contacts,
+  .paper-contacts {
+    justify-content: end;
+    text-align: right;
+  }
+  .fullName,
+  .paper-name {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+  .role,
+  .paper-role {
+    font-size: 0.97em;
+    text-transform: uppercase;
+    letter-spacing: 0.17em;
+    color: #502941;
+  }
+  .section-name,
+  .paper-heading {
+    font:
+      500 1.38em/1.25 var(--face, Lora),
+      Georgia,
+      serif;
+    letter-spacing: -0.02em;
+    text-transform: none;
+  }
+  .rule,
+  .paper-heading::after {
+    background: #d6b0c2;
+    order: -1;
+  }
+  .title,
+  .paper-title {
+    font:
+      600 1.2em/1.33 var(--face, 'Source Serif 4'),
+      Georgia,
+      serif;
+  }
+  [data-kind='project'] {
+    .entry-head:where(:not([data-stack])),
+    .paper-entry {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 27%);
+      gap: 1px 14px;
+      .job,
+      .paper-job {
+        display: contents;
+      }
+      .title,
+      .paper-title {
+        grid-area: 1/1/2/3;
+        letter-spacing: -0.013em;
+      }
+      .company,
+      .paper-company {
+        grid-area: 2/1;
+        margin: 0;
+      }
+      .dates,
+      .paper-dates {
+        grid-area: 2/2;
+        max-width: 100%;
+        font-style: italic;
+        color: var(--accent);
+      }
+    }
+  }
+  .subtitle,
+  .paper-subtitle {
+    font-weight: 500;
+  }
+  .plain,
+  .paper-plain {
+    text-align: right;
+  }
+}
+
+/* Score. An orchestral program uses italic titles, with performance dates
+   aligned to the left below a short stave. */
+:is(#resume, .paper-preview):is([data-template='score'], [data-layout='score']) {
+  --date-width: 20%;
+  --display: 'Source Serif 4';
+  --illustration: 171px;
+  --art-reserve: 186px;
+  --intro-height: 138px;
+  --panel: auto 0 0;
+  --panel-fill: #4e405f;
+  --name-size: 3.14em;
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    padding-bottom: 20px;
+  }
+  .masthead,
+  .paper-profile::before {
+    height: 1px;
+  }
+  .creative-art {
+    top: calc(50% - 8px);
+  }
+  .fullName,
+  .paper-name {
+    font-weight: 600;
+    line-height: 1;
+    color: var(--accent);
+    letter-spacing: -0.034em;
+  }
+  .role,
+  .paper-role {
+    font:
+      italic 500 1.3em/1.4 var(--face, 'Source Serif 4'),
+      Georgia,
+      serif;
+    color: #41324e;
+  }
+  .section-name,
+  .paper-heading {
+    letter-spacing: 0.18em;
+    font:
+      700 0.98em/1.38 var(--face, 'Source Serif 4'),
+      Georgia,
+      serif;
+  }
+  .rule,
+  .paper-heading::after {
+    height: 1px;
+    background: #ca905d;
+  }
+  .title,
+  .paper-title {
+    font:
+      600 1.19em/1.29 var(--face, Lora),
+      Georgia,
+      serif;
+  }
+  .dates,
+  .paper-dates {
+    font:
+      500 0.96em/1.45 var(--face, 'Source Serif 4'),
+      Georgia,
+      serif;
+    color: var(--accent);
+  }
+  .subtitle,
+  .paper-subtitle {
+    font-weight: 500;
+    font-style: italic;
+  }
+  [data-kind='project'] .title,
+  [data-kind='project'] .paper-title {
+    font-style: italic;
+  }
+  .company,
+  .paper-company {
+    margin-top: 1px;
+  }
+  .plain,
+  .paper-plain {
+    padding-left: var(--date-width);
+  }
+}
+
+/* Arcade. A pixel landscape, square section keys and a wide tools lane. */
+:is(#resume, .paper-preview):is([data-template='arcade'], [data-layout='arcade']) {
+  --display: 'DM Sans';
+  --name-size: 3.18em;
+  --illustration: 218px;
+  --art-reserve: 236px;
+  --intro-height: 170px;
+  --split: minmax(0, 61fr) minmax(0, 39fr);
+  --gutter: 44px;
+  --divider: 0px;
+  --panel-fill: #ddf7fc;
+  --panel: calc(-1 * var(--margin)) calc(-1 * var(--margin)) 0;
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    padding-bottom: 24px;
+  }
+  .creative-art {
+    bottom: 0;
+    top: auto;
+    transform: none;
+  }
+  .fullName,
+  .paper-name {
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.055em;
+    color: #1a2454;
+  }
+  .role,
+  .paper-role {
+    font-weight: 700;
+  }
+  .heading,
+  .paper-heading {
+    gap: 9px;
+  }
+  .section-name,
+  .paper-heading {
+    letter-spacing: 0.04em;
+    color: #262750;
+    font-size: 1.01em;
+  }
+  .rule,
+  .paper-heading::after {
+    width: 12px;
+    height: 12px;
+    flex: none;
+    order: -1;
+    background: var(--accent);
+  }
+  .side-column .rule,
+  .paper-side .paper-heading::after {
+    background: #ef6547;
+  }
+  .title,
+  .paper-title {
+    font:
+      700 1.18em/1.26 var(--face, 'DM Sans'),
+      Arial,
+      sans-serif;
+  }
+  .subtitle,
+  .paper-subtitle {
+    color: var(--accent);
+  }
+  .dates,
+  .paper-dates {
+    font-weight: 600;
+  }
+}

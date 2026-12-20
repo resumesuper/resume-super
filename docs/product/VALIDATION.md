@@ -2,6 +2,15 @@
 
 [Roadmap](../../ROADMAP.md) · [Milestones](MILESTONES.md) · **Proposed targets. Applicant sessions have not run.**
 
+## Specialized collections
+
+Use a fresh profile and fictional details. These tasks are for future observation.
+
+1. Ask someone with two research papers or film credits to find a layout and write one entry. Note whether they can predict the starting sections, identify the right fields and rename a heading.
+2. Have them compare a one-column and two-column version, filter by field, and return from a trial without keeping it. Check their original text and section names.
+3. Give a portfolio applicant a project image and link. Ask for a styled copy and a plain copy on the requested paper size. Check where the image appears, that the link works and that the application reopens unchanged.
+4. Repeat in Indonesian and with keyboard-only navigation. On a physical phone record whether the controls leave enough room to judge the paper. Ask what a geographic design name means and record any expectation of official certification.
+
 ## Creative Collection
 
 Use fictional material and ask for two applications, one for a design studio and one for an employer requesting a simple resume without images. These are proposed observations.

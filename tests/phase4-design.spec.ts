@@ -39,7 +39,7 @@ test('compare templates by keyboard without committing intermediate designs or m
     await next.press('Enter')
   await expect(design).toHaveAttribute('data-template', 'classic')
   await previous.press('Enter')
-  await expect(design).toHaveAttribute('data-template', 'signature')
+  await expect(design).toHaveAttribute('data-template', templates.at(-1)!.id)
   await page.keyboard.press('Escape')
   await tryRail()
   await next.press('Enter')
@@ -90,7 +90,14 @@ test.describe('empty resume on a phone', () => {
     const previews = page.locator('.template-card img')
     await expect(previews).toHaveCount(templates.length)
     const sources = await previews.evaluateAll(async (images) => {
-      await Promise.all(images.map((image) => (image as HTMLImageElement).decode()))
+      // Ask for the offscreen guides too. The picker only requests visible ones.
+      await Promise.all(
+        images.map((node) => {
+          const image = node as HTMLImageElement
+          image.loading = 'eager'
+          return image.decode()
+        }),
+      )
       return images.map((image) => image.getAttribute('src'))
     })
     expect(sources).toEqual(templates.map(({ id }) => `/layouts/id/${id}.svg`))

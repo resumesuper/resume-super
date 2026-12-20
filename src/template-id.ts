@@ -1,4 +1,6 @@
+import { editions } from './design-copy'
 export const descriptions: Record<string, string> = {
+  ...Object.fromEntries(editions.map((t) => [t.id, t.descriptionId])),
   classic: 'Tata letak sederhana dengan bagian yang jelas dan foto opsional.',
   compact: 'Judul singkat dan jarak rapat untuk riwayat kerja yang panjang.',
   graduate: 'Judul di tengah dengan penekanan pada pendidikan dan proyek.',

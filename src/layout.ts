@@ -1,3 +1,4 @@
+import { portfolio, templates } from './catalog'
 import { $, all } from './ui'
 import type { Resume } from './model'
 import { arrangeSections, isColumns, mountArt, templateId } from './templates'
@@ -79,6 +80,8 @@ export function applyStyle(design: Resume['design']) {
   }
   resume.dataset.template = templateId(design.template)
   mountArt(resume.querySelector('.personal'), resume.dataset.template)
+  resume.dataset.family = templates.find((t) => t.id === resume.dataset.template)?.family ?? ''
+  resume.toggleAttribute('data-portfolio', portfolio(resume.dataset.template))
   resume.toggleAttribute('data-lanes', isColumns(resume.dataset.template))
   arrangeSections(resume, resume.classList.contains('letter') ? '' : resume.dataset.template)
   resume.dataset.font = design.font ?? ''
@@ -285,7 +288,9 @@ export function paginate(print = false) {
       el.style.removeProperty('--break')
       el.removeAttribute('data-offset')
     }
-    metrics = all('.unit:not([data-stack]), [data-stack] :is(.field, .portrait)', resume).map(measure)
+    metrics = all('.unit:not([data-stack]), [data-stack] :is(.field, .portrait, .project-media)', resume).map(
+      measure,
+    )
   }
   const splits: { node: Text; at: number; size: number }[] = []
   const offsets = new Map<HTMLElement, number>()

@@ -249,8 +249,16 @@ test('a standalone letter can try any design and export only its own text to Wor
   await action(page, 'blank-letter')
   await action(page, 'design')
   await action(page, 'templates')
+  await expect(page.locator('.template-card img')).toHaveCount(templates.length)
   const guides = await page.locator('.template-card img').evaluateAll(async (images) => {
-    await Promise.all(images.map((image) => (image as HTMLImageElement).decode()))
+    // Ask for the offscreen guides too. The picker only requests visible ones.
+    await Promise.all(
+      images.map((node) => {
+        const image = node as HTMLImageElement
+        image.loading = 'eager'
+        return image.decode()
+      }),
+    )
     return images.map((image) => image.getAttribute('src'))
   })
   expect(new Set(guides).size).toBe(templates.length)

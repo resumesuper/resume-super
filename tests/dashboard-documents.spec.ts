@@ -292,6 +292,12 @@ test('inspect two-column guides by keyboard, then compare only visible work on e
   await action(page, 'design').click()
   await action(page, 'templates').click()
   const cards = page.locator('.template-card .paper-preview')
+  await expect(cards.first()).toBeVisible()
+  expect(await cards.count()).toBeLessThan(templates.length)
+  // Keyboard traversal should populate each card, including those far offscreen.
+  await page
+    .locator('.template-card')
+    .evaluateAll((nodes) => nodes.forEach((node) => (node as HTMLElement).focus()))
   await expect(cards).toHaveCount(templates.length)
   await expect(cards.locator('.paper-name')).toHaveText(templates.map(() => 'Cleo Park'))
   await expect(cards.locator('.paper-title')).toHaveText(templates.map(() => 'Volunteer ranger'))
