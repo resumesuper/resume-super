@@ -2,7 +2,7 @@
 
 [Development handoff](ULTRA.md) · [Current build and checks](docs/product/DELIVERY.md) · [Product roadmap](ROADMAP.md) · [Research](docs/product/RESEARCH.md) · [Usability protocol](docs/product/VALIDATION.md)
 
-ResumeSuper is a local-first resume editor under development. Choose from 82 designs and write directly on the page. Create a cover letter on its own or match it to a resume. Download either document as a selectable PDF, editable Word file or plain text. There is no account, export fee, page quota or watermark. The public release, license choice and donation setup are pending.
+ResumeSuper is a local-first resume editor under development. Choose from 82 designs and write directly on the page. Create a cover letter on its own or match it to a resume. Download either document as a selectable PDF, editable Word file or plain text. Editing and exporting are free, with no login, page quota or watermark. Only the [optional AI tools](#optional-ai-tools) require sign-in. The public release, license choice and donation setup are pending.
 
 ## Run the editor
 
@@ -35,7 +35,22 @@ Open [ResumeSuper](http://127.0.0.1:5173/), visit [My documents](http://127.0.0.
 - [Template studio](http://127.0.0.1:5173/dashboard/?studio=1) offers 63 professions in 12 fields. Search by job title, filter by field or go straight to **Design**. The **Collection** menu narrows the design list and shows the number of choices. Use arrow keys to browse, then Enter or Space to choose. Changing the filter leaves the selected template in place. A role suggests headings, a layout and a writing question. **Start writing** sets the job title and starts empty sections. **Guide me** carries the choices into the interview. Click the page to enlarge it. In the editor, applying a studio design changes only the styling and you can undo it in one step.
 - [My profile](http://127.0.0.1:5173/dashboard/?profile=1) lets you choose an existing personal resume or build one. **Edit profile** opens the source resume. To make an independent application, set the job and company, choose which jobs, bullets and skills to include, and optionally start a matching letter. The new letter uses the role and recipient, with a blank body. Hidden items, an existing letter and its contents stay behind. Select **Create copy** or **Choose design** to finish.
 
-The interview uses short rules and follow-up questions in English and Indonesian. Read suggested text carefully. It can miss context. Job matching highlights words in common with a pasted posting and can miss synonyms. Neither tool calls an AI service. The posting stays in memory while choosing content. Closing the tool discards it. The first-page preview is approximate. Check the editor’s **Preview** for final pagination.
+The interview uses short rules and follow-up questions in English and Indonesian. **Pick a question**, **Compare** and **Find matches** all work locally. Review the wording and possible evidence yourself. The posting stays in memory while choosing content. Closing the tool discards it. The first-page preview is approximate. Check the editor’s **Preview** for final pagination.
+
+## Optional AI tools
+
+The [local Worker](backend/README.md#local-worker-with-real-ai) supports four actions in English and Indonesian. Start the Worker on `http://127.0.0.1:18787` and open the [editor](http://127.0.0.1:5173/). Open an AI control, sign in with Google, check the inputs and select **Generate**. Signing in checks your remaining allowance. All four actions share three attempts per Google account per UTC day. Failed generations can consume an attempt.
+
+| Where | What to try | What goes to Workers AI |
+|---|---|---|
+| **Guide me** at the optional follow-up, or **Writing help → Action verbs** | **Ask AI for a question** gives two prompts. **Another question** switches between them for free. Type a real detail and review it before adding it. | Task, setting and language |
+| **My profile → Find matches** or **Review → Compare a job description** | **Analyze requirements with AI** labels up to six quoted passages. Compare possible evidence locally. Review exclusions before filtering a copy and use **Undo filter** if needed. | The editable job excerpt and language |
+| **Cover letter → Plan your letter** | **Plan with AI** suggests opening, example and closing questions. A paired resume can supply a private reminder. Only your approved paragraphs are appended. | Field of work, task and language |
+| **Template studio → Profession** | When a search has no matches, **Suggest professions with AI** offers up to two related section arrangements. The search, title and chosen design stay in place. | Task, setting and language |
+
+**Import Greenhouse link** is a separate, optional network request. **Load job** contacts the public [Greenhouse Job Board API](https://docs.greenhouse.io/job-board.html) with the board and job ID. Tracking parameters are dropped. Check the editable preview before replacing your text. Paste works for unsupported links. Importing uses no AI allowance.
+
+For long postings, highlight the relevant text and choose **Use selected text**. Remove names, contact details, links and private notes from the AI preview. Only send public job text you are allowed to share. Questions, labels and evidence suggestions may be wrong. No AI action uploads your document, search query, answers or files. The app does not apply for jobs. Sign out inside an AI control to clear the session. Local drafts remain available to anyone using that browser profile.
 
 ## My documents
 

@@ -42,7 +42,7 @@ Try [Guide me](http://127.0.0.1:5173/dashboard/?guide=1), [Template studio](http
 
 ## AI assistance within existing flows
 
-The [journey audit](docs/product/AI-FLOWS.md) keeps the complete local workflow available to guests. Future AI actions require sign-in. First test a shared question in Guide me and Writing help, then review which experience survives job filtering in My profile. The [tracker](docs/product/AI.md) separates these experiments from approval of remote inputs, identity provider and quotas. See [research and costs](docs/product/AI-RESEARCH.md) for the bilingual evaluation plan. No hosted feature is active.
+The [four optional AI actions](README.md#optional-ai-tools) are available in local development. Google sign-in and daily limits apply to generation. Local prompts, manual comparison and editing stay available to everyone. The [tracker](docs/product/AI.md) records input boundaries and the [research plan](docs/product/AI-RESEARCH.md) describes the remaining bilingual evaluation. Public hosting and payment decisions are on hold.
 
 ## Shared interface design
 

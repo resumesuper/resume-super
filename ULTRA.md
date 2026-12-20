@@ -1,5 +1,11 @@
 # ResumeSuper development handoff
 
+## Optional AI pilot
+
+The [four AI actions](README.md#optional-ai-tools) are integrated into local development. The earlier briefs below describe the offline baseline. Preserve that path for guests and when the Worker is unavailable. Signing in with Google only checks the allowance. Generation needs a separate confirmation each time.
+
+Keep resume data, letters, answers, files and searches local. The approved exceptions for job postings are an explicit public Greenhouse lookup by board and job ID, and a separately reviewed excerpt when the writer selects **Generate**. A lookup alone never sends the posting to AI. Keep private credentials outside the checkout and the [Worker](backend/README.md) on the dedicated Free account. See the [feature tracker](docs/product/AI.md) and [verification record](docs/product/DELIVERY.md#ai-editor-integration) before extending the pilot. Public hosting, payments and release remain on hold.
+
 ## Specialized collections
 
 Extend the `c22bbe3` catalog from 40 to 82 designs. Build seven new layouts each for editorial work, portfolios, academic CVs, executives, international applications and entertainment credits. Create original compositions with distinct information hierarchy, professional examples and layouts for longer content. The geographic names identify visual influences. They do not claim government approval or a national standard.

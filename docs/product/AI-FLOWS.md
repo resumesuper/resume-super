@@ -2,13 +2,13 @@
 
 [Feature tracker](AI.md) · [Research and costs](AI-RESEARCH.md) · [Current app](../../README.md#three-ways-to-get-started) · [Delivery](DELIVERY.md#guest-flow-audit)
 
-**Decision · 20 December 2026.** Everyone gets the full local workflow. **Every live AI action requires a signed-in account.** Keep one set of screens. Offer extra help where a writer gets stuck, with the existing action still visible. Signing in alone never starts a request, shares a document or changes a draft.
+**Decision · 20 December 2026.** Everyone gets the full local workflow. **Every live AI action requires a signed-in account.** Offer extra help where a writer gets stuck, with the existing action still visible. Signing in alone checks the allowance. It never starts generation, shares a document or changes a draft.
 
-The app currently has no account or AI service. The signed-in column below is a design proposal. The [local-only brief](../../ULTRA.md#three-flagship-experiences) still protects answers, resumes and job descriptions. Identity provider, allowances, remote inputs and deployment need separate decisions.
+The [local pilot](../../README.md#optional-ai-tools) uses a Google ID token and a shared allowance of three attempts per UTC day. Resume and letter contents, typed answers, search terms and files stay on-device. The writer can separately request a public Greenhouse lookup and choose an editable job excerpt for analysis. The [tracker](AI.md) records the tested features and remaining evaluation work. There is no public deployment.
 
 ## What happened in the current app
 
-An isolated Chrome walkthrough used a fictional first-time applicant on a 1440 × 940 desktop and a separate Indonesian touch session at 360 × 720. These observations identify places to test, without establishing how real applicants behave.
+Before the pilot, an isolated Chrome walkthrough used a fictional first-time applicant on a 1440 × 940 desktop and a separate Indonesian touch session at 360 × 720. These observations identify places to test, without establishing how real applicants behave.
 
 | Moment | Observation | Change worth testing |
 |---|---|---|
@@ -20,7 +20,7 @@ An isolated Chrome walkthrough used a fictional first-time applicant on a 1440 �
 
 ## Where help belongs
 
-Each row starts with the route that stays available to **both** account states. Guests can finish without seeing a login dialog. A small optional **Sign in for AI help** link belongs inside the relevant help surface, away from Next, Create and Download. Hide the link entirely on installations without configured AI.
+This table describes the design goals for each surface. See the [feature tracker](AI.md) for implementation status. The baseline stays available to **both** account states. Guests can finish without seeing a login dialog. Sign-in appears inside each AI control, away from Next, Create and Download.
 
 | Existing surface | Guest and signed-in baseline | Optional signed-in addition |
 |---|---|---|
@@ -38,7 +38,7 @@ Each row starts with the route that stays available to **both** account states. 
 | Import, design, preview and output | Review detected fields before creation. Try layouts and spacing, check PDF order and export the chosen file. | No AI during file handling. After import, ordinary Writing help is available. If shortening for page fit removes the last supporting line, reuse the active comparison to warn locally. Keep the warning outside the document and allow export. |
 | Versions, backups, Trash, conflicts and restore | Recover local work, check revisions and transfer a backup without an account. | No AI. Account changes never clear local drafts or authorize a restore or overwrite. |
 
-## Three interactions to prototype
+## Three pilot interactions
 
 ### F01 · Ask a better question
 
@@ -55,8 +55,8 @@ Test this against a better hand-written occupation prompt. Keep the simpler opti
 
 Use a single analysis design in [My profile](../../src/career-profile.ts) and [editor comparison](../../src/job-match.ts). Their actions differ. My profile selects what enters a new application. Review checks the document already open.
 
-1. Preserve **Find matches** and **Compare** as local actions. If H01 permits public retrieval, let the applicant preview a supported job link, select one role and correct extracted text. Unsupported links fall back to paste. Fetching a link grants no AI permission.
-2. Only if H01 separately authorizes job text, show signed-in writers the exact excerpt to send to Cloudflare. Use one confirmed request for requirements, quoted sources, related phrases and submission instructions. The resume, answers, saved text, contact data and files stay local. Reject unsupported claims and unverifiable quotations.
+1. Preserve **Find matches** and **Compare** as local actions. Let the applicant preview a public Greenhouse posting, select one role and correct extracted text. Unsupported links fall back to paste. Fetching a link grants no AI permission.
+2. Show writers the exact job excerpt to send to Cloudflare. Use one confirmed request for requirements, quoted sources, related phrases and submission instructions. The resume, answers, saved text, contact fields and files stay local. Reject unverifiable quotations.
 3. Show “Order processing · Required” above “Cash handling · Preferred.” Suggest the WhatsApp line as **Possible evidence** on-device. Ask “What did you do after receiving an order?” The applicant chooses the line, dismisses it or edits their description. A negated phrase or a title alone cannot establish a skill.
 4. Show which evidence would disappear before filtering. Preserve the selection through **Choose design → Back**. An ordinary collapse or temporary preview can retain the comparison in memory. Closing the comparison, creating the copy or leaving the page clears it. Do not carry the post into the letter, files or a later editor session.
 5. In the editor, recheck evidence only while comparison is active. Use the latest visible content. After closing, let the applicant paste again. Never force another request to edit, preview or export.
@@ -80,9 +80,9 @@ The writer may select one visible bullet from a paired resume on the device. A s
 
 **Implementation risk.** The shared [editor click handler](../../src/app.ts) closes an open dialog for generic actions. [Guide me](../../src/interview.ts) cleans up unsaved work on close. An authentication redirect or a replacement dialog could discard it. Keep sign-in separate from that handler. If the provider cannot preserve the screen, let the person continue locally. Never put unfinished answers or a job posting in a URL or persistent storage to resume sign-in.
 
-**Cost policy to test.** If the proposed three daily uses are adopted, share them across all AI actions on one verified account. One set of questions, one job analysis and one letter outline would use all three. Show the cost before each request. Opening help, viewing a returned alternative, undoing, local comparison and exporting cost zero. Deduplicate retries. Keep the backend spend cap even when a failed response is credited back. See [capacity scenarios](AI-RESEARCH.md#how-much-fits-for-free) before setting any public allowance.
+**Pilot allowance.** The four actions share three attempts per verified account per UTC day. A set of coaching questions, one job analysis and one letter outline would use all three. A failed model call still counts. Show the cost before each request. Opening help, viewing a returned alternative, undoing, local comparison and exporting cost zero. See [capacity scenarios](AI-RESEARCH.md#how-much-fits-for-free) before setting any public allowance.
 
-## How to verify a future implementation
+## Verification protocol
 
 - Use fictional fixtures and a mock service first. Run each guest route with auth and AI endpoints blocked. Assert zero model calls, no login prompt on Next, no draft before approval, usable imports, editable letters and selectable PDFs.
 - Repeat with a valid, expired and switched account. Check direct unauthenticated requests, canceled login, repeated clicks, incognito, concurrent tabs and shared exhaustion. Confirm request bodies contain only previewed, permitted fields. Never log personal text.

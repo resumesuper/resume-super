@@ -79,9 +79,41 @@ Reviewed desktop and narrow Chrome captures from 320 to 1440 CSS pixels in isola
 
 Default initial JavaScript measured 24,153 gzip bytes on the homepage, 43,685 in the example editor and 48,302 on the empty dashboard. Compared with the previous [flagship results](#three-flagship-experiences), the homepage added 2,180 bytes. The empty dashboard has 1,698 bytes left under the shared 50,000-byte limit. These totals exclude images, CSS, fonts and optional modules such as the Indonesian editor translations. The build still warns about the on-demand PDF bundle size.
 
+## AI editor integration
+
+[Four optional actions](../../README.md#optional-ai-tools) are available locally in English and Indonesian. The [tracker](AI.md) distinguishes what can be tried today from the remaining applicant studies. Editing, applying a design, creating copies and exporting work without a Worker or an account.
+
+- **F01 · Coaching.** Guide me and Writing help share a choice of eight local prompts and a signed-in request for two questions. Answers stay on the device. In the editor, review a detail before appending it and undo the change in one step.
+- **F02 · Tailoring.** My profile and Review accept a pasted posting or a separately requested public Greenhouse lookup. Choose one role or highlight a passage. The local comparison and the AI preview are separate. Generate sends only the reviewed excerpt and language. The Worker resolves quoted lines from the source. The browser suggests possible supporting lines, including a small English–Indonesian vocabulary. My profile previews exclusions and offers an undo before creating a copy.
+- **F03 · Letter planning.** A field, task and language produce three questions. A paired resume can provide an on-device reminder. A standalone letter works independently. Only applicant-written text can be appended.
+- **F04 · Profession suggestions.** If local search and aliases find no role, ask for up to two section arrangements. The model ranks a task-specific shortlist of existing roles and the browser preserves the chosen design and job title.
+
+**Actual service checks.** On the personal Workers Free account, the isolated [sign-in frame](../../backend/src/sign-in.ts) ran at the local Worker origin after adding it to the personal Google test client. The real Google flow showed the exhausted account’s reset at 07:00 GMT+7. Signing out left the local editor available. A public Greenhouse listing returned 4,779 characters of editable plain text. The preview was dismissed without sending the listing to AI. No live applicant data, company accounts, paid plans or public deployments were used.
+
+**Model checks.** The [earlier coaching run](#coaching-backend) used the signed-in Worker and real inference. With that login’s three attempts already consumed, the other three actions were tested directly against Granite with fictional inputs, using the Worker's request builders and response checks. Browser tests used simulated sign-in and model responses. These samples measure individual calls. They do not establish a daily user capacity or how often the suggestions help an applicant.
+
+| Action | English example, Neurons | Indonesian example, Neurons | Observation |
+|---|---:|---:|---|
+| Coaching | 0.464 | 0.719 | Two questions |
+| Job analysis | 1.944 | 2.482 | Longer samples took 5.4 and 6.4 seconds. Both showed the PDF instructions. |
+| Letter plan | 0.786 | 1.208 | Three questions about a service role |
+| Profession suggestions | 0.611 | 0.687 | Ranked existing options for order handling |
+
+An early job analysis treated a role heading as a requirement and missed a submission direction. The [validator](../../backend/src/analyze.ts) now skips labeled titles, treats alternatives and negations conservatively and restores explicit submission directions when possible. An early profession prompt produced overly long explanations. The final version returns IDs with reviewed reasons. Labels, suggestions and cross-language matches can still be wrong. The writer decides what to use.
+
+**Browser review.** Isolated Chrome screenshots used fictional content and simulated responses at 350 × 700 and 1200 × 840 CSS pixels. More space for the selects fixed text overlapping the dropdown arrows. None of the four panels caused horizontal scrolling. Two WebKit tests initially rejected an approved detail because a field behind a modal reported that it was temporarily uneditable. The editor now checks the underlying editing mode and original field binding. The focused WebKit rerun passed all ten coaching, comparison and import checks, including expired sign-in with edited text.
+
+**Timing checks.** The keyboard-only application test exhausted its Tab loop while Review still displayed “Opening…”. Waiting for the controls before counting key presses passed five consecutive trials through PDF download. A separate WebKit check for focus after canceling a slow import failed once. All ten isolated repeats passed without changing the import or its test. The cause of that one failure remains unconfirmed.
+
+**Final verification.** The Worker in `fadda63` passed `npm run verify` in `backend/`, including formatting, generated types, strict TypeScript and 37 offline tests. The editor in `56f4c30` passed root `npm run verify` in one clean run. Formatting, strict TypeScript, the production build and **671 browser checks** passed, with 343 in Chrome, 164 in WebKit and 164 in Firefox. Each engine ran all 19 AI workflow checks. The backend and browser suites ran sequentially. No public services are needed for the automated checks.
+
+**Startup.** The default routes loaded 31,551 gzip bytes of JavaScript on home, 49,562 on the empty dashboard and 44,514 in the example editor. All three remain below 50,000 bytes. The optional PDF bundle still triggers Vite’s size warning. In `npm run measure`, five throttled Chrome samples had median times of 888 ms on home, 1,000 ms on the dashboard, 612 ms in the example editor, 186 ms to edit the first field, 1,802 ms for the first PDF and 369 ms for a repeat PDF. The median across 100 edits was 20.5 ms. These are desktop simulations.
+
+**Limits.** The local Worker reserves at most three attempts per verified Google account and 800 total per UTC day across all actions. These are request limits. A rejected answer or timeout can consume an attempt. The ledger runs on this machine. Sign-in and AI are restricted to local development. Real account switching, incognito, physical devices, public load and the [held-out accuracy comparison](AI-RESEARCH.md#how-to-decide) remain unverified. Applicant sessions and launch decisions remain open.
+
 ## Coaching backend
 
-The [optional Worker](../../backend/README.md) has a separate package and lockfile on `codex/ai-backend`, updated through `26c797a`. The editor has no dependency on the backend. The pilot verifies a Google ID token per request, reads the remaining allowance and accepts only a catalog topic, setting and language for two follow-up questions. A SQLite Durable Object limits reservations to three per account and 800 overall per UTC day. A failed model attempt still counts.
+The initial [optional Worker](../../backend/README.md) at `df5d611` used its own package and lockfile. That version verified a Google ID token per request, read the remaining allowance and accepted a catalog topic, setting and language for two follow-up questions. The same SQLite Durable Object now limits all four actions together.
 
 **Live sign-in and inference.** A temporary local page at the approved development origin used Google Sign-In and the [local Worker](../../backend/README.md#local-worker-with-real-ai) on a separate Workers Free account. A guest quota read returned 401. Sign-in returned three attempts. A deliberate English request returned two questions and left two attempts. Repeating its ID returned 409 with two left. An Indonesian request left one. Restarting the Worker and signing in again still showed one. The third request returned two complete Indonesian questions and zero remaining. A new fourth request returned 429 with `account_limit`. The test page was removed. No editor data was read, no documents were sent and no public route was deployed.
 
@@ -91,7 +123,7 @@ The [optional Worker](../../backend/README.md) has a separate package and lockfi
 
 **Regression checks.** In `backend/`, `npm run verify` passed formatting, generated Worker types, strict TypeScript and 28 offline tests on Node 22.24.0. They include all 80 catalog combinations, both provider formats, a simulated launcher with unrelated environment credentials, concurrent duplicate requests, account exhaustion, three accounts competing for the final shared slot and failure handling. The root `npm run verify` passed formatting, TypeScript, production build and 614 browser checks (324 main, 145 WebKit and 145 Firefox) in an isolated copy of `35e283c`. The scratch Playwright port was 14180. The existing PDF bundle size warning remains. No editor or frontend dependencies changed.
 
-**Still open.** The ledger ran locally. Public traffic, account switching, incognito, multi-tab logout, applicant outcomes and the [input decision](AI.md#hosted-services-and-decisions) remain open. A signed token stays valid until expiry or the one-hour age limit. Client code must discard it on sign-out. No provider credentials belong in this repository.
+**At that milestone.** The ledger ran locally. Multi-tab logout and the [input decision](AI.md#hosted-services-and-decisions) were still open. A signed token stays valid until expiry or the one-hour age limit. Client code must discard it on sign-out. No provider credentials belong in this repository.
 
 ## Guest flow audit
 

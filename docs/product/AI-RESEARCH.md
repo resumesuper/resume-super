@@ -2,7 +2,7 @@
 
 [Feature tracker](AI.md) · [Guest and signed-in journeys](AI-FLOWS.md) · [Current development brief](../../ULTRA.md#three-flagship-experiences) · [Applicant tasks](VALIDATION.md#three-flagship-experiences)
 
-**Reviewed 20 December 2026.** This is desk research and a small local comparison using fictional text. No applicant sessions, live model calls, paid services or commercial tests took place.
+**Reviewed 20 December 2026.** This desk research and small local comparison used fictional text. See the [delivery record](DELIVERY.md#coaching-backend) for subsequent live model checks. Applicant sessions, paid services and commercial tests remain outside this research.
 
 ## Why these features
 
@@ -75,11 +75,11 @@ Use 8,000 Neurons as a **planning allowance** with 20% headroom. Estimated Neuro
 
 [IBM’s supported language list](https://huggingface.co/ibm-granite/granite-4.0-h-micro) includes English and omits Indonesian. [AI Singapore](https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT) includes Indonesian in post-training. Neither fact demonstrates extraction quality. Measure actual token use and accuracy in each language before choosing a model. A mix of models draws from the same pool. A longer answer, extra call or retry reduces reach.
 
-**H04 quota design.** Verify the account on the server before every AI call. A [Google account identifier](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) and three uses per UTC day shared across all AI features are proposals. A person can have multiple accounts. [Cloudflare rate limits are approximate](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/#strict-limits). For a strict ceiling, reserve the account slot and the maximum Neurons allowed for that call together before inference, for example in one [SQLite-backed Durable Object](https://developers.cloudflare.com/durable-objects/platform/pricing/). Bound input and output, deduplicate retries and keep only short-lived opaque identifiers and counters. Deny the hosted call if the counter is unavailable. Leave the editor and local tools independent of that service.
+**H04 quota design.** The [pilot](../../backend/README.md#free-tier-controls) verifies the [Google account identifier](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) and shares three attempts per account per UTC day across all four AI features. A person can have multiple accounts. [Cloudflare rate limits are approximate](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/). One [SQLite-backed Durable Object](https://developers.cloudflare.com/durable-objects/platform/pricing/) limits total attempts to 800 per day. The ledger counts attempts, while the provider enforces the Free plan’s Neuron cutoff. Before a larger trial, measure costs per action and assess whether a separate reservation for the maximum Neurons is needed.
 
 ## How to decide
 
-The [live coaching checks](DELIVERY.md#coaching-backend) used only catalog choices. The following job analysis and applicant trials have yet to run.
+The [live coaching checks](DELIVERY.md#coaching-backend) used only catalog choices. [Additional model probes](DELIVERY.md#ai-editor-integration) used fictional job excerpts. The held-out comparisons and applicant trials below remain open.
 
 1. **Fictional trial.** Create 12 unseen role scenarios in both languages, including informal work, a career change, multiple roles, alternative qualifications, mixed languages, negations and conflicting instructions. Have two reviewers label source lines and acceptable evidence independently, then resolve disagreements. Hold these cases out of prompt writing.
 2. **Compare fairly.** Run today's matcher, hand-written local prompts and reviewed model suggestions on the same 24 cases. If authorized later, add hosted extraction. Record correct labels, useful extra evidence, false suggestions, omitted instructions, time, calls, failures and retries by language. Require zero automatic additions, invented personal claims, hidden-content disclosures or role mix-ups. Adopt a more complex approach only if it finds more useful matches without increasing false suggestions in either language.

@@ -1,16 +1,16 @@
 # ResumeSuper AI feature tracker
 
-[Guest and signed-in journeys](AI-FLOWS.md) · [Research, costs and test cases](AI-RESEARCH.md) · [Roadmap](../../ROADMAP.md) · [Delivery](DELIVERY.md#guest-flow-audit)
+[Guest and signed-in journeys](AI-FLOWS.md) · [Research, costs and test cases](AI-RESEARCH.md) · [Roadmap](../../ROADMAP.md) · [Delivery](DELIVERY.md#ai-editor-integration)
 
-**20 December 2026 · Local backend tested.** Live AI is for signed-in users only. Guests retain [Guide me, Template studio and My profile](../../README.md#three-ways-to-get-started), writing help, job comparison, all documents, recovery and exports. The [isolated backend](../../backend/README.md) passed a local Google sign-in and Workers AI check on the Free plan with fixed examples. The editor remains local. No public endpoint or billing was enabled.
+**20 December 2026 · Local pilot.** [Four AI actions](../../README.md#optional-ai-tools) run in the editor with a local Worker and remote inference on Workers Free. Only AI generation requires Google sign-in. Guests keep all designs, writing help, job comparison, manual letter planning, backups and exports. No public endpoint or billing was enabled.
 
 ## What to try first
 
 **Help applicants find experience they can explain, then check that it survived the final edit.** Start with a shared follow-up in Guide me and Writing help. Pair it with a safer selection preview in My profile.
 
-**How to read the tracker.** A01–A08 describe local tasks that remain available without signing in. F01–F04 are proposed AI additions in those same flows. H01–H05 cover permissions and infrastructure. Only a deliberate, authenticated action may invoke Workers AI. Static examples, rules and reviewed questions are ordinary local help.
+**How to read the tracker.** F01–F04 are the four signed-in actions. A01–A08 cover local features and experiments. H01–H05 cover permissions and infrastructure. **Pilot** means the code is available locally. It makes no claim of improved applicant outcomes. See [measurements and limitations](DELIVERY.md#ai-editor-integration).
 
-Imagine a first-time applicant tailoring a copy for an order desk.
+The evaluation target is a first-time applicant tailoring a copy for an order desk. The last row depends on the unfinished part of A04.
 
 | What the applicant sees | What ResumeSuper does |
 |---|---|
@@ -27,29 +27,29 @@ Use the ID in issues and commits. Link results in the last column. **Next** mean
 
 ### Signed-in additions
 
-All four depend on H04 and approval of the inputs in H01. [Access and interruption rules](AI-FLOWS.md#access-and-interruption-rules) apply to every entry.
+One verified account has three attempts per UTC day shared across the four actions. The Worker also limits total reservations to 800 per UTC day. [Access and interruption rules](AI-FLOWS.md#access-and-interruption-rules) apply to every entry.
 
 | ID | Status | Where it helps | Evidence needed to close |
 |---|---|---|---|
-| F01 | In progress | **Guide me and Writing help** · Ask one targeted question when a contribution is unclear. Reuse A03. | [Live backend checks](DELIVERY.md#coaching-backend) returned English and Indonesian questions. Compare their usefulness with A03 and verify that canceled sign-in preserves edits before enabling the feature. |
-| F02 | Next | **My profile and Review** · Use H03 to separate required and preferred items and suggest related phrases. Reuse A01–A05. | The [order desk example](AI-FLOWS.md#what-happened-in-the-current-app) offers the omitted line for confirmation. No silent selection or removal. One call covers the active comparison. |
-| F03 | Later | **Cover letter** · Provide an outline at the blank body, with one example selected locally. | Paired and standalone letters preserve their original text. No remote access to contact details, resume or letter body. |
-| F04 | Later | **Template studio** · If aliases fail, offer up to two related profession starts based on chosen task categories. | Beat local search on unfamiliar roles. Use catalog entries only, explain each option and preserve the chosen design and title. Never send the search string. |
+| F01 | Pilot | **Guide me and Writing help** · Ask two follow-up questions from a single set of task choices. | [Browser tests](../../tests/ai-coach.spec.ts) cover the local alternative, switching questions, pending phone edits, links and undo. Compare outcomes with A03. |
+| F02 | Pilot | **My profile and Review** · Analyze a reviewed excerpt for requirements, related phrases and submission directions. Find possible evidence on the device. | [Comparison tests](../../tests/ai-tailor.spec.ts) cover scoped roles, the bilingual order example, exclusions, approval and undo. The held-out accuracy comparison is open. |
+| F03 | Pilot | **Cover letter** · Plan an opening, a real example and a close. A matching resume can provide a private reminder. | [Letter tests](../../tests/ai-letter.spec.ts) cover the two document types, preserving local notes, append, undo, exhaustion and errors. |
+| F04 | Pilot | **Template studio** · After local aliases fail, ask for one or two related section arrangements. | [Studio tests](../../tests/ai-studio.spec.ts) cover both languages, title and design preservation, Back and stale results. Test whether these outperform search alone. |
 
 ### Local tasks for everyone
 
 | ID | Status | Applicant outcome | Local approach and dependency | Evidence needed to close |
 |---|---|---|---|---|
-| A01 | Next | **Read the right role.** Select one role from a multi-job post. Separate required, preferred, alternative and unclear conditions. | Compare local rules with bilingual phrases drafted from fictional briefs. Let the applicant mark the relevant passage manually. | A four-role notice keeps roles separate. Swapping “required” and “preferred” in either language changes the result. Conflicts retain both source lines. |
-| A02 | Next | **Find evidence across languages.** Click a requirement to see the exact visible line that might support it, even with different wording. | Use A01 and reviewed English–Indonesian phrase pairs. Keep matching on the device. | Pass the [wording and negation cases](AI-RESEARCH.md#what-the-current-comparison-can-see). A target title, a negation or a hidden item cannot establish a skill. Applicants confirm or dismiss each connection. |
-| A03 | Next | **Ask one missing question.** Ask about one real action from study, volunteering, family work or a job. | Share reviewed topic examples between Guide me and Writing help. Let the writer change topics. Also offer a question when A02 finds weak evidence. | A stall helper can get an order-taking example without a job post. Skip and Cancel leave work intact. Only approved wording enters the copy. |
-| A04 | Next | **Check what the copy lost.** Preview exclusions before Keep only matches. Flag removal of the last supporting line during selection, shortening or page fitting. | Show excluded entries even without A02. When available, highlight possible lost evidence while comparison is open. After closing, ask for the posting again. | The writer can retain the WhatsApp line. Recheck edits and exported PDF text. Undo restores links and formatting. A stale profile cannot overwrite the original. |
-| A05 | Later | **Catch submission instructions.** Show the stated file type, sample, naming rule, subject, deadline or limits on AI use next to the source. | Reuse A01. Try local patterns first. Compare with H03 only if they miss important instructions. | Unstated details stay blank. Ambiguities show both passages. Check what the app can verify locally and leave external steps to the applicant. No automatic submission. |
+| A01 | Pilot | **Read the right role.** Select a labeled role or highlight one passage. | Bilingual rules group explicit conditions. | Test additional job boards, unlabeled roles and conflicting wording. |
+| A02 | Pilot | **Find evidence across languages.** Confirm or dismiss a possible supporting line. | Reviewed English–Indonesian phrases and positive visible lines. | Expand coverage only after checking false matches. |
+| A03 | Pilot | **Ask one missing question.** Use Pick a question in either writing surface. | Eight reviewed task prompts work without an account. | Compare the questions with F01 in applicant sessions. |
+| A04 | In progress | **Check what the copy lost.** Preview exclusions before Keep only matches. Keep individual lines or undo filtering. | Local profile selection and preview. | Tracking the last piece of evidence through manual shortening or page fitting remains open. |
+| A05 | Pilot | **Catch submission instructions.** Show a quoted application instruction beside other requirements. | Local patterns and optional analysis recognize common deadlines, file types and submission directions. | Check more ambiguous examples and omissions. No automatic submission. |
 | A06 | Later | **Prepare for a follow-up.** Pick one accepted claim and practice explaining the action and result. | Reuse A03 questions and the approved line on the device. Test after A04. | The question points to the exact claim. No recorded audio, scripted answer, hiring score or live interview assistance. Keep only if users can explain the example more clearly. |
 | A07 | Later | **Compare opportunities.** Compare two or three selected postings and find one transferable example worth developing. | Reuse A01–A02 in memory. Count each role once. Each new hosted analysis would consume its own allowance. | Show which postings mention a skill and which call it optional. Closing clears the postings. No claim about the wider job market. |
 | A08 | Later | **Build a work sample.** If they lack an example, let them reconcile six fictional orders and write a handover note. | After A03, offer a reviewed [exercise](AI-RESEARCH.md#when-there-is-no-example-yet) drafted by Workers AI. | The applicant can explain their own result. Never add a claim for opening the exercise. Label completed work as a personal project. |
 
-**Test order** · Compare A03 with a simulated F01 on the same writing task. Then compare A01–A04 and a simulated F02 with today's job comparison using the [fictional trial](AI-RESEARCH.md#how-to-decide). Keep the simpler local version if generated material adds no useful detail or matches. Test A05 next if applicants miss instructions, or A08 if they genuinely lack examples.
+**Next evaluation** · Compare A03 and F01, then run the [fictional trial](AI-RESEARCH.md#how-to-decide) against the local and signed-in comparison tools. Keep the simpler option when generation adds no useful detail.
 
 ## Hosted services and decisions
 
@@ -57,10 +57,10 @@ The link workflow is **paste a supported public job URL → check the extracted 
 
 | ID | Status | Decision or feature | Evidence needed to close |
 |---|---|---|---|
-| H01 | Decision | Decide independently on sending generic catalog choices, fetching public job links and analyzing selected posting text. | Record each permitted input and the privacy wording. A login never grants consent. No uploads of resumes, answers or saved writing. |
-| H02 | Decision | **Job URL import** after H01 retrieval approval. Start with one documented board. Retrieval itself uses no AI. | A public Greenhouse role previews correctly. Unsupported, expired, private and malformed links fall back safely. No candidate data, tracking parameters or uploads. |
-| H03 | Decision | **One hosted analysis** after H01 inference approval and H04. Extract role, requirements and submission instructions together. | Beat A01/A05 on the same evaluation in each supported language. Verify quotations, measure actual usage and test failures. Reordering and previewing the same result use zero additional calls. |
-| H04 | In progress | **Require sign-in for every AI action.** The pilot checks Google ID tokens and reserves up to three attempts per account per UTC day. | [Live backend checks](DELIVERY.md#coaching-backend) cover sign-in, a duplicate, a restart and rejection of attempt four. Verify sign-out, account changes, incognito and usage at scale before rollout. |
+| H01 | Pilot | The writer can confirm category choices, look up a public Greenhouse job or send a job excerpt for analysis. | Each action has a separate confirmation. A login alone authorizes no inference. Drafts, answers and saved writing stay local. |
+| H02 | Pilot | **Job URL import** · Read a public Greenhouse listing by board and ID. | [Import checks](../../tests/ai-import.spec.ts) cover the fixed host, dropped tracking data, inert preview and explicit replacement. Unsupported links fall back to paste. |
+| H03 | Pilot | **One hosted analysis** · Label up to six passages in a selected job excerpt. | The Worker resolves quotes from source IDs. A correct quote can still have the wrong label. [Further evaluation](AI-RESEARCH.md#how-to-decide) remains open. |
+| H04 | Pilot | **Require sign-in for every AI action.** Verify the Google token and reserve an attempt before inference. | [Checks](DELIVERY.md#ai-editor-integration) cover a real login and local quota, mocked cross-tab reset, request failures and rejected credentials. Verify incognito, switching accounts and public traffic before rollout. |
 | H05 | Later | **Sustainability.** Compare optional hosted capacity with support for self-hosted deployments. | Record observed repeat use, cost per completed application and an explicit owner decision before proposing a paid trial. See [commercial questions](AI-RESEARCH.md#commercial-questions-for-later). |
 
 ## Earlier ideas and decisions
