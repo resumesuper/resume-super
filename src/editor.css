@@ -304,8 +304,58 @@
   accent-color: var(--blue);
 }
 
-dialog:has(.review-tools) {
-  width: min(468px, calc(100% - 24px));
+dialog:has(.review-summary) {
+  width: min(500px, calc(100% - 24px));
+}
+.review-summary {
+  background: var(--ui-tint);
+  border-radius: var(--ui-radius);
+  padding: var(--s3);
+  margin-bottom: var(--s3);
+}
+.review-overview {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.review-overview > div {
+  display: grid;
+  flex: 1 0 auto;
+  gap: 2px;
+}
+.review-overview strong {
+  font: 650 16px/1.4 var(--ui-display);
+}
+.review-overview span {
+  color: var(--ui-muted);
+  font-size: 13px;
+}
+.review-overview button {
+  flex: 1 0 auto;
+}
+dialog .review-note {
+  font-size: 14px;
+  margin-bottom: var(--s1);
+}
+.review-more summary {
+  cursor: pointer;
+  padding: var(--s3) var(--s2);
+  border-radius: 8px;
+  color: var(--ui-blue);
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.review-more summary:focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 2px;
+}
+.review-heading {
+  font: 650 16px/1.4 var(--ui-display);
+  border-top: 1px solid var(--ui-line);
+  margin: var(--s3) 0 0;
+  padding-top: var(--s4);
 }
 .review-tools {
   display: grid;

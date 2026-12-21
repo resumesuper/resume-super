@@ -17,6 +17,7 @@ export default defineConfig({
     'home-*.spec.ts',
     'dashboard*.spec.ts',
     'editor-writing.spec.ts',
+    'editor-paths.spec.ts',
     'workbench.spec.ts',
     'page-controls.spec.ts',
     'interface.spec.ts',

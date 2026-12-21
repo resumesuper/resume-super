@@ -837,10 +837,8 @@ dialog:has(.start-summary) h2 {
   border-radius: 10px;
   margin: 10px 0;
 }
-.fit-card button {
-  margin-top: 10px;
+.fit-card [data-action='try-fit'] {
   font-size: 13px;
-  height: 34px;
 }
 .reading,
 .backup-list {

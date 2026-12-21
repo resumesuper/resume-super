@@ -1793,6 +1793,12 @@ async function download(word = false, name = exportName(), standard = false) {
       '<p>' +
       exportMessage(error) +
       '</p>' +
+      (!standard &&
+      error instanceof Error &&
+      ['Project image unavailable', 'Photo unavailable'].includes(error.message)
+        ? '<p>Same text and links in one column, without images.</p>' +
+          choice('confirm-standard', 'download', 'Standard PDF')
+        : '') +
       (retryable ? choice('retry-download', 'reset', 'Retry download') : '') +
       choice('confirm-print', 'print', 'Print or save as PDF')
   } finally {

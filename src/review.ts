@@ -73,25 +73,48 @@ export function reviewHtml(data: Resume, starts: string[], cover = false) {
       detail: 'Explain why you want this role and give one example.',
       field: 'letter.body',
     })
-  const summary = list.length
-    ? 'Select a suggestion to edit the field. All checks are optional.'
-    : 'No missing details found in the fields we checked. Read through the PDF before sending it.'
-  return `<p>${summary}</p>
+  const id = document.documentElement.lang === 'id'
+  const pageCount = id ? pages + ' halaman' : pages + (pages === 1 ? ' page' : ' pages')
+  const count = list.length
+    ? id
+      ? list.length + ' saran'
+      : list.length + (list.length === 1 ? ' suggestion' : ' suggestions')
+    : id
+      ? 'Tidak ada saran'
+      : 'No suggestions'
+  const issues = list.map(
+    (x) =>
+      `<button class="choice issue" data-action="fix" data-target="${escape(x.field)}">${icon('warning')}<span>${escape(x.label)}<small>${escape(x.detail)}</small></span>${icon('next')}</button>`,
+  )
+  const remaining = issues.length - 3
+  return `<div class="review-summary${pages > 1 ? ' fit-card' : ''}">
+    <div class="review-overview">
+      <div translate="no"><strong>${count}</strong><span>${pageCount} · ${data.design.paper === 'letter' ? 'US Letter' : 'A4'}</span></div>
+      <button class="ui-button ui-primary" data-action="review-preview">${icon('eye')}${cover ? 'Preview cover letter' : 'Preview resume'}</button>
+    </div>
   ${
     pages > 1
-      ? `<div class="fit-card"><strong>${pages} pages</strong><p>Multiple pages are free. You can also try tighter spacing without changing your words.</p>
+      ? `<p>Multiple pages are free. You can also try tighter spacing without changing your words.</p>
+  <details class="review-more"><summary>${id ? 'Lihat batas halaman' : 'See page breaks'}</summary>
   <ul class="page-breaks">${starts
     .slice(1)
     .map((v, i) => `<li><b>Page ${i + 2} starts with </b><span translate="no">${escape(v)}</span></li>`)
-    .join('')}</ul>
-  <button class="btn" data-action="try-fit">Try tighter spacing</button></div>`
+    .join('')}</ul></details>
+  <button class="btn" data-action="try-fit">Try tighter spacing</button>`
       : ''
   }
-  ${list.map((x) => `<button class="choice issue" data-action="fix" data-target="${escape(x.field)}">${icon('warning')}<span>${escape(x.label)}<small>${escape(x.detail)}</small></span>${icon('next')}</button>`).join('')}
+  </div>
+  <p class="review-note">${
+    list.length
+      ? 'Select a suggestion to edit the field. All checks are optional.'
+      : 'No missing details found in the fields we checked. Read through the PDF before sending it.'
+  }</p>
+  ${issues.slice(0, 3).join('')}
+  ${remaining > 0 ? `<details class="review-more"><summary>${id ? remaining + ' saran lainnya' : remaining + (remaining === 1 ? ' more suggestion' : ' more suggestions')}</summary>${issues.slice(3).join('')}</details>` : ''}
   ${
     cover
       ? ''
-      : `<div class="review-tools">
+      : `<h3 class="review-heading">${id ? 'Perbaiki dan sesuaikan CV' : 'Refine and tailor your resume'}</h3><div class="review-tools">
     ${choice('inspect', 'review', 'Readability and writing', 'data-note="Check headings, bullets, spacing and PDF text."')}
     ${choice('ai-tailor', 'spark', 'Tailor for a job', 'data-note="Compare, rewrite and save a copy"')}
     ${choice('job-match', 'work', 'Compare a job description', 'data-note="See which terms appear in your resume."')}
@@ -99,11 +122,10 @@ export function reviewHtml(data: Resume, starts: string[], cover = false) {
     ${choice('practice', 'volunteer', 'Interview practice', 'data-note="Explain a bullet or try a work sample."')}
     </div>`
   }
+  <h3 class="review-heading">${id ? 'Teks dan format file' : 'Text and file formats'}</h3>
   ${choice('plain-text', 'content', 'Check text order')}
   ${choice('word', 'download', 'Download editable Word file')}
-  <p class="fine">Word uses a single column for easy editing. Page breaks and fonts may change.</p>
-
-  <button class="btn primary wide" data-action="review-preview">${icon('eye')}${cover ? 'Preview cover letter' : 'Preview resume'}</button>`
+  <p class="fine">Word uses a single column for easy editing. Page breaks and fonts may change.</p>`
 }
 
 export async function reviewTool(
