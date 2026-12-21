@@ -2,6 +2,7 @@ import { readLimited } from './body.ts'
 import { prepareAction, type Action } from './actions.ts'
 import { accountKey, verifyGoogle } from './identity.ts'
 import { budgetDay, isRequestId } from './usage.ts'
+import { rewriteModel, retryInput, retryModel } from './rewrite.ts'
 
 const model = '@cf/ibm-granite/granite-4.0-h-micro'
 const routes = new Map([
@@ -77,7 +78,7 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
       headers.set('Retry-After', '60')
       return error(429, 'slow_down')
     }
-    let attempt: { action: Action; id: string } | undefined
+    let attempt: { action: Action; id: string; retryLanguage?: 'en' | 'id' } | undefined
     if (method === 'POST') {
       const id = request.headers.get('Idempotency-Key')
       if (!isRequestId(id)) return error(400, 'request_id')
@@ -89,9 +90,13 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
       try {
         const limit = url.pathname === '/v1/analyze' ? 8192 : url.pathname === '/v1/rewrite' ? 4096 : 256
         const body = await readLimited(request, limit, AbortSignal.timeout(5000))
-        const action = prepareAction(url.pathname, JSON.parse(body))
+        const fields = JSON.parse(body)
+        const action = prepareAction(url.pathname, fields)
         if (!action) return error(400, 'invalid_input')
-        attempt = { id, action }
+        // Older clients consented to a single inference only.
+        const retryLanguage =
+          url.pathname === '/v1/rewrite' && fields.retry === true ? fields.language : undefined
+        attempt = { id, action, retryLanguage }
       } catch {
         return error(400, 'invalid_input')
       }
@@ -103,25 +108,35 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
     const budget = env.BUDGET.getByName(day)
     if (!attempt) return reply(200, await budget.status(account))
     const reservation = await budget.reserve(account, attempt.id)
-    const { remaining, resetAt } = reservation
     if (!reservation.ok) {
-      const { reason } = reservation
-      return reply(reason === 'duplicate' ? 409 : 429, { error: reason, remaining, resetAt })
+      const { reason, ok: _, ...balance } = reservation
+      return reply(reason === 'duplicate' ? 409 : 429, { error: reason, ...balance })
     }
 
-    // A timeout may still consume provider quota. Never replay automatically.
+    // One credit hold covers a single approved request. The second model
+    // needs its own allowance for compute. Never retry a transport failure.
+    const { read, ...input } = attempt.action
+    let output: object | null = null
     try {
-      const { read, ...input } = attempt.action
-      const result = await env.AI.run(model, input, { signal: AbortSignal.timeout(10_000) })
-      const output = read(result)
-      if (output) return reply(200, { ...output, remaining, resetAt })
+      const selected = url.pathname === '/v1/rewrite' ? rewriteModel : model
+      const result = await env.AI.run(selected, input, { signal: AbortSignal.timeout(10_000) })
+      output = read(result)
+      if (!output && attempt.retryLanguage && !request.signal.aborted) {
+        const retry = await budget.retry(account, attempt.id)
+        if (retry.ok) {
+          const second = retryInput(input, attempt.retryLanguage)
+          output = read(await env.AI.run(retryModel, second, { signal: AbortSignal.timeout(10_000) }))
+        }
+      }
     } catch {
       // Provider errors can contain request details. Do not forward or log them.
     }
+    if (request.signal.aborted) output = null
+    const balance = await budget.settle(account, attempt.id, !!output)
+    if (output) return reply(200, { ...output, ...balance })
     return reply(503, {
       error: url.pathname === '/v1/coach' ? 'coaching_unavailable' : 'ai_unavailable',
-      remaining,
-      resetAt,
+      ...balance,
     })
   } catch {
     return error(503, 'unavailable')

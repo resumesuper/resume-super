@@ -12,7 +12,7 @@ const result = 'Checked 24 orders every morning and recorded changes in a spread
 const prepare = (fields = {}) => prepareAction('/v1/rewrite', { ...input, ...fields })
 const answer = (rewrite) => ({ response: JSON.stringify({ rewrite }) })
 
-test('only explicit consent and the exact four preview fields permit a rewrite', () => {
+test('a rewrite requires the preview fields and explicit consent, with a separate retry opt-in', () => {
   const { messages, response_format, max_tokens, read } = prepare()
   assert.deepEqual(
     messages.map((m) => m.role),
@@ -42,7 +42,66 @@ test('only explicit consent and the exact four preview fields permit a rewrite',
   }
   for (const consent of [false, undefined, 1, 'true', null, {}, [true]])
     assert.equal(prepare({ consent }), null)
+  assert.ok(prepare({ retry: true }))
+  for (const retry of [null, false, 1, 'true', {}, [true]]) assert.equal(prepare({ retry }), null)
+  assert.equal(prepare({ retry: true, consent: false }), null)
+  assert.equal(prepare({ retry: true, model: 'other' }), null)
   assert.equal(prepare({ language: 'fr' }), null)
+})
+
+test('structured responses must agree with the completion and contain no tool call', () => {
+  const { read } = prepare()
+  const response = { rewrite: result }
+  const completion = {
+    finish_reason: 'stop',
+    message: { role: 'assistant', content: JSON.stringify(response) },
+  }
+  const valid = { choices: [completion], response, tool_calls: [] }
+  assert.deepEqual(read(valid), response)
+  assert.deepEqual(read({ response }), response)
+  for (const invalid of [
+    { ...valid, response: { rewrite: 'Another result.' } },
+    { ...valid, response: { ...response, extra: true } },
+    { ...valid, tool_calls: [{}] },
+    { ...valid, choices: [{ ...completion, finish_reason: 'length' }] },
+    { ...valid, choices: [completion, completion] },
+    { ...valid, choices: [{ ...completion, message: { ...completion.message, refusal: 'blocked' } }] },
+    { ...valid, choices: [{ ...completion, message: { ...completion.message, tool_calls: [{}] } }] },
+  ])
+    assert.equal(read(invalid), null)
+})
+
+test('keep units, approximations, responsibility, and outcomes distinct from goals', () => {
+  for (const [bullet, bad] of [
+    ['I processed 10 orders each day.', 'Processed 10 returns each day.'],
+    ['I packed 10 orders and 4 samples.', 'Packed 10 samples and 4 orders.'],
+    ['I cut waiting time from 5 days to 3 days.', 'Cut waiting time from 3 days to 5 days.'],
+    ['I served about 20 customers every day.', 'Served 20 customers every day.'],
+    ['I reviewed up to 12 forms a day.', 'Reviewed 12 forms a day.'],
+    ['I helped prepare a budget.', 'Helped prepare a budget during my assistance.'],
+    ['I wrote a weekly newsletter.', 'Managed a weekly newsletter.'],
+    ['I tested a process to cut delivery time.', 'Tested a process that cut delivery time.'],
+    ['I tested a process that cut delivery time.', 'Tested a process to cut delivery time.'],
+    ['Saya membantu mencatat setiap transaksi.', 'Membantu mencatat setiap transaksi sebagai tugas utama.'],
+    ['Saya menyortir sekitar 20 paket.', 'Menyortir 20 paket.'],
+  ]) {
+    const a = prepare({ language: bullet.startsWith('Saya') ? 'id' : 'en', bullet, requirement: '' })
+    assert.equal(a.read(answer(bad)), null, bad)
+  }
+  const good = prepare({
+    bullet: 'I was in charge of a weekly newsletter that reached about 20 households.',
+    requirement: '',
+  })
+  const edited = 'Managed a weekly newsletter reaching approximately 20 households.'
+  assert.deepEqual(good.read(answer(edited)), { rewrite: edited })
+  const moving = prepare({
+    language: 'id',
+    bullet: 'Saya dan rekan satu tim mengurangi limbah 12% dalam 6 bulan.',
+    requirement: '',
+  })
+  const shifted = 'Dalam 6 bulan, mengurangi limbah 12% bersama rekan satu tim.'
+  assert.deepEqual(moving.read(answer(shifted)), { rewrite: shifted })
+  assert.equal(moving.read(answer('Dalam 6 bulan, mengurangi limbah 12%.')), null)
 })
 
 test('trimmed single-line text has separate bounds and a requirement may be empty', () => {
@@ -85,6 +144,55 @@ test('trimmed single-line text has separate bounds and a requirement may be empt
   }
 })
 
+test('keep introductory phrases separate from the action without inferring any subject or amount', () => {
+  for (const [language, bullet, candidate, rewrite] of [
+    [
+      'en',
+      'At the front desk I answered questions.',
+      'At the front desk answered questions.',
+      'At the front desk, answered questions.',
+    ],
+    ['id', 'Setiap pagi saya menerima paket.', 'Setiap pagi menerima paket.', 'Setiap pagi, menerima paket.'],
+    ['id', 'Saat magang saya merakit kursi.', 'Merakit kursi saat magang.', 'Merakit kursi saat magang.'],
+    ['en', 'One of my duties was checking orders.', 'Checked orders.', 'Checked orders.'],
+    [
+      'en',
+      'During my internship I checked invoices.',
+      'During internship checked invoices.',
+      'During my internship, checked invoices.',
+    ],
+  ]) {
+    const action = prepare({ language, bullet, requirement: '' })
+    assert.deepEqual(action.read(answer(candidate)), { rewrite })
+    assert.equal(action.read(answer(bullet)), null)
+  }
+  for (const [language, bullet, change] of [
+    ['en', 'I processed one order.', 'Processed orders.'],
+    ['en', 'Led briefings for engineers.', 'Briefings for engineers, led.'],
+    ['en', 'Led a team that cut costs.', 'A team led cut costs.'],
+    ['en', 'I wrote scripts for reports.', 'Wrote scripts for reports to streamline work.'],
+    ['en', 'I sent certificates to participants.', 'Issued certificates to participants.'],
+    ['id', 'Saya mengirim sertifikat.', 'Menerbitkan sertifikat.'],
+    ['en', 'I flagged anything I was unsure about.', 'Flagged anything unsure about.'],
+    ['en', 'I worked at a cafe where I served tea.', 'Worked at a cafe where served tea.'],
+    ['id', 'Menyiapkan laporan bulanan.', 'Menyiapkan laporan bulanannya.'],
+    ['en', 'I notified the manager when we ran low.', 'Notified the manager when running low.'],
+    ['id', 'Saya biasanya melayani pembeli.', 'Melayani pembeli.'],
+    ['id', 'Saya biasa menerima pesanan.', 'Menerima pesanan.'],
+    ['id', 'Tugas saya adalah memotret produk.', 'Produk, memotret produk.'],
+  ]) {
+    assert.equal(prepare({ language, bullet, requirement: '' }).read(answer(change)), null)
+  }
+  const habitual = prepare({
+    language: 'id',
+    bullet: 'Biasanya saya yang menerima pesanan.',
+    requirement: '',
+  })
+  assert.deepEqual(habitual.read(answer('Biasanya menerima pesanan.')), {
+    rewrite: 'Biasanya menerima pesanan.',
+  })
+})
+
 test('the model sees only the selected bullet and up to six shared words in applicant order', () => {
   for (const [bullet, requirement, focus] of [
     [input.bullet, 'Spreadsheet analysis and tracking orders in Python', ['orders', 'spreadsheet']],
@@ -100,6 +208,32 @@ test('the model sees only the selected bullet and up to six shared words in appl
     const { messages } = prepare({ bullet, requirement })
     assert.deepEqual(JSON.parse(messages[1].content), { focus, bullet })
   }
+})
+
+test('a review keeps surrounding sentences verbatim and excludes them from inference', () => {
+  const bullet = 'Our team tested the app. I wrote the forms in React. My colleague did not test them.'
+  const a = prepare({ bullet, requirement: 'Tested React forms', retry: true })
+  assert.deepEqual(JSON.parse(a.messages[1].content), { bullet: 'I wrote the forms in React.', focus: [] })
+  assert.deepEqual(a.read(answer('Wrote the forms in React')), {
+    rewrite: 'Our team tested the app. Wrote the forms in React. My colleague did not test them.',
+  })
+  assert.equal(a.read(answer('Wrote the forms in React. Tested the app.')), null)
+  assert.equal(a.read(answer('Wrote the forms in Vue.')), null)
+  assert.equal(a.read(answer('I wrote the forms in React.')), null)
+  const b = prepare({
+    language: 'id',
+    bullet: 'Saya membantu mencatat pesanan. Kakak saya memeriksa pembayaran.',
+    requirement: 'Mencatat pesanan dan memeriksa pembayaran.',
+  })
+  assert.deepEqual(JSON.parse(b.messages[1].content), {
+    bullet: 'Saya membantu mencatat pesanan.',
+    focus: ['mencatat', 'pesanan'],
+  })
+  assert.deepEqual(b.read(answer('Membantu mencatat pesanan.')), {
+    rewrite: 'Membantu mencatat pesanan. Kakak saya memeriksa pembayaran.',
+  })
+  const c = prepare({ bullet: 'I worked with Dr. Brown on a class project.' })
+  assert.equal(JSON.parse(c.messages[1].content).bullet, 'I worked with Dr. Brown on a class project.')
 })
 
 test('a rewrite is a distinct line with no new quantities, skill claims or requirement-only tools', () => {

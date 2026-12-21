@@ -1,11 +1,21 @@
-// One reservation buys one bounded model attempt, including timeouts and failures.
-const ACCOUNT_LIMIT = 3
-const SHARED_LIMIT = 800
+// A validated result consumes a credit. Every model start, including a retry
+// or a rejected answer, counts against the separate cost controls.
+const CREDITS = 3
+const ACCOUNT_STARTS = 10
+const SHARED_STARTS = 800
 
-export type Usage = { used: number; total: number; duplicate: number }
-export type Quota = { remaining: number; resetAt: string }
+type Blocked = 'safety_limit' | 'global_limit'
+export type Usage = {
+  used: number
+  pending: number
+  starts: number
+  total: number
+  duplicate: number
+  retryable: number
+}
+export type Quota = { remaining: number; resetAt: string; pending?: number; blocked?: Blocked }
 export type Reservation = Quota &
-  ({ ok: true } | { ok: false; reason: 'duplicate' | 'account_limit' | 'global_limit' })
+  ({ ok: true } | { ok: false; reason: 'duplicate' | 'account_limit' | Blocked })
 
 export function isRequestId(value: unknown): value is string {
   return (
@@ -26,15 +36,24 @@ export function resetFor(day: string | undefined, now = Date.now()): string {
   return reset.toISOString()
 }
 
-export function quota({ used, total }: Usage, resetAt: string): Quota {
-  const remaining = Math.max(0, Math.min(ACCOUNT_LIMIT - used, SHARED_LIMIT - total))
-  return { remaining, resetAt }
+export function quota({ used, pending, starts, total }: Usage, resetAt: string): Quota {
+  const result: Quota = { remaining: Math.max(0, CREDITS - used - pending), resetAt }
+  if (pending) result.pending = pending
+  if (total >= SHARED_STARTS) result.blocked = 'global_limit'
+  else if (starts >= ACCOUNT_STARTS) result.blocked = 'safety_limit'
+  return result
 }
 
-export function decide(usage: Usage, resetAt: string): Reservation {
+export function decide(usage: Usage, resetAt: string, retry = false): Reservation {
   const current = quota(usage, resetAt)
-  if (usage.duplicate) return { ...current, ok: false, reason: 'duplicate' }
-  if (usage.used >= ACCOUNT_LIMIT) return { ...current, ok: false, reason: 'account_limit' }
-  if (usage.total >= SHARED_LIMIT) return { ...current, ok: false, reason: 'global_limit' }
-  return { ok: true, remaining: current.remaining - 1, resetAt }
+  if (retry ? !usage.retryable : usage.duplicate) return { ...current, ok: false, reason: 'duplicate' }
+  if (!retry && !current.remaining) return { ...current, ok: false, reason: 'account_limit' }
+  if (current.blocked) return { ...current, ok: false, reason: current.blocked }
+  const next = {
+    ...usage,
+    pending: usage.pending + (retry ? 0 : 1),
+    starts: usage.starts + 1,
+    total: usage.total + 1,
+  }
+  return { ok: true, ...quota(next, resetAt) }
 }

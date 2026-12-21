@@ -328,6 +328,7 @@ test('rewrite checks consent before reserving, then shares daily and duplicate l
   assert.equal(ok.status, 200)
   assert.equal(ok.data.rewrite, rewrite)
   assert.equal(ok.data.remaining, 2)
+  assert.equal(calls[0].model, '@cf/aisingapore/gemma-sea-lion-v4-27b-it')
   assert.deepEqual(JSON.parse(calls[0].input.messages[1].content), {
     bullet: fields.bullet,
     focus: [],
@@ -340,11 +341,97 @@ test('rewrite checks consent before reserving, then shares daily and duplicate l
   const rejected = await send(token, { path, data })
   assert.equal(rejected.status, 503)
   assert.equal(rejected.data.error, 'ai_unavailable')
-  assert.equal(rejected.data.remaining, 1)
-  assert.doesNotMatch(JSON.stringify(rejected.data), /99|orders/)
+  assert.equal(rejected.data.remaining, 2)
+  assert.equal(calls.length, 2, 'legacy consent does not authorize a retry')
+  assert.doesNotMatch(JSON.stringify(rejected.data), /orders/)
+  assert.equal((await send(token)).data.remaining, 1)
   assert.equal((await send(token)).data.remaining, 0)
   assert.equal((await send(token, { path, data })).status, 429)
+  assert.equal(calls.length, 4)
+})
+
+const edit = {
+  path: '/v1/rewrite',
+  data: JSON.stringify({
+    bullet: 'Saya mencatat 15 pesanan.',
+    requirement: 'Memimpin tim.',
+    language: 'id',
+    consent: true,
+    retry: true,
+  }),
+}
+const rejectedEdit = JSON.stringify({ rewrite: 'Saya memimpin tim dan mencatat 55 pesanan.' })
+const acceptedEdit = JSON.stringify({ rewrite: 'Mencatat 15 pesanan.' })
+
+test('one approved retry uses the original input and only one credit, even across concurrent replays', async (t) => {
+  const { send, outputs, status, calls } = await sandbox(t)
+  const token = await credential('retry')
+  outputs.push(rejectedEdit, acceptedEdit)
+  const headers = { 'Idempotency-Key': randomUUID() }
+  const results = await Promise.all([send(token, { ...edit, headers }), send(token, { ...edit, headers })])
+  assert.deepEqual(results.map((r) => r.status).sort(), [200, 409])
+  assert.equal(results.find((r) => r.status === 200).data.rewrite, 'Mencatat 15 pesanan.')
+  assert.deepEqual(
+    calls.map((c) => c.model),
+    ['@cf/aisingapore/gemma-sea-lion-v4-27b-it', '@cf/meta/llama-3.1-8b-instruct-fp8-fast'],
+  )
+  assert.deepEqual(calls[0].input.messages[1], calls[1].input.messages[1])
+  assert.notEqual(calls[0].input.messages[0].content, calls[1].input.messages[0].content)
+  assert.doesNotMatch(JSON.stringify(calls), /Memimpin tim|55 pesanan|retry|consent|Bearer/)
+  assert.equal((await status(token)).data.remaining, 2)
+  outputs.push(acceptedEdit)
+  assert.equal((await send(token, edit)).data.remaining, 1)
+  assert.equal(calls.length, 3, 'a usable first result needs no second call')
+})
+
+test('rejected pairs release the hold, keep duplicate protection and eventually pause only this account', async (t) => {
+  const { send, outputs, status, calls } = await sandbox(t)
+  const token = await credential('safety')
+  for (let i = 0; i < 5; i++) {
+    outputs.push(rejectedEdit, rejectedEdit)
+    const headers = { 'Idempotency-Key': randomUUID() }
+    const r = await send(token, { ...edit, headers })
+    assert.equal(r.status, 503)
+    assert.equal(r.data.remaining, 3)
+    assert.equal(r.data.pending, undefined)
+    assert.equal(r.data.blocked, i === 4 ? 'safety_limit' : undefined)
+    assert.equal((await send(token, { ...edit, headers })).status, 409)
+  }
+  const refused = await send(token)
+  assert.equal(refused.status, 429)
+  assert.equal(refused.data.error, 'safety_limit')
+  assert.equal((await status(token)).data.remaining, 3)
+  assert.equal(calls.length, 10)
+  assert.equal((await send(await credential('another'))).data.remaining, 2)
+})
+
+test('unavailable models do not retry, and a failed second call also leaves credits intact', async (t) => {
+  const { send, outputs, calls } = await sandbox(t)
+  const token = await credential('outage')
+  outputs.push(null, rejectedEdit, null, acceptedEdit)
+  assert.equal((await send(token, edit)).data.remaining, 3)
+  assert.equal(calls.length, 1)
+  assert.equal((await send(token, edit)).data.remaining, 3)
   assert.equal(calls.length, 3)
+  assert.equal((await send(token, edit)).data.remaining, 2)
+  assert.equal(calls.length, 4)
+})
+
+test('the final shared start cannot be retried or consume a credit for a rejected edit', async (t) => {
+  const { send, outputs, calls, status, mf } = await sandbox(t)
+  const token = await credential('last')
+  await status(token)
+  const ledger = await mf.unsafeGetDurableObjectStorage(config.name, 'DailyBudget', {
+    name: new Date().toISOString().slice(0, 10),
+  })
+  await ledger.exec("INSERT INTO attempts(seq, account, request_id) VALUES (799, 'fixture', 'fixture')")
+  outputs.push(rejectedEdit, acceptedEdit)
+  const result = await send(token, edit)
+  assert.equal(result.status, 503)
+  assert.equal(result.data.blocked, 'global_limit')
+  assert.equal(result.data.remaining, 3)
+  assert.equal((await send(token, edit)).status, 429)
+  assert.equal(calls.length, 1)
 })
 
 test('malformed model responses never reach the writer or trigger a retry', async (t) => {
@@ -355,18 +442,18 @@ test('malformed model responses never reach the writer or trigger a retry', asyn
   assert.equal(result.status, 503)
   assert.equal(result.data.error, 'coaching_unavailable')
   assert.equal(JSON.stringify(result.data).includes('untrusted'), false)
-  assert.equal((await status(token)).data.remaining, 2)
+  assert.equal((await status(token)).data.remaining, 3)
   assert.equal(calls.length, 1)
 })
 
-test('a model outage consumes one bounded attempt and a retry cannot spend again', async (t) => {
+test('a model outage counts for safety only and the same key cannot spend again', async (t) => {
   const { send, calls, outputs } = await sandbox(t)
   const token = await credential('example')
   const headers = { 'Idempotency-Key': randomUUID() }
   outputs.push(null)
   const result = await send(token, { headers })
   assert.equal(result.status, 503)
-  assert.equal(result.data.remaining, 2)
+  assert.equal(result.data.remaining, 3)
   assert.equal(result.data.error, 'coaching_unavailable')
   assert.equal((await send(token, { headers })).status, 409)
   assert.equal(calls.length, 1)
@@ -385,7 +472,8 @@ test('competing accounts can use the final shared slot only once', async (t) => 
   const results = await Promise.all(candidates.map((token) => send(token)))
   assert.deepEqual(results.map((r) => r.status).sort(), [200, 429, 429])
   assert.equal(results.filter((r) => r.data.error === 'global_limit').length, 2)
-  assert.equal((await status(token)).data.remaining, 0)
+  assert.equal((await status(token)).data.remaining, 3)
+  assert.equal((await status(token)).data.blocked, 'global_limit')
   assert.equal(calls.length, 1)
   const rows = await ledger.exec('SELECT * FROM attempts WHERE seq > 799')
   assert.equal(rows.length, 1)

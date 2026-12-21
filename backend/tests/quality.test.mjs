@@ -2,6 +2,10 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { prepareAction } from '../src/actions.ts'
 import { cases } from './quality-fixtures.mjs'
+import { audit } from './rewrite-audit.mjs'
+import { blind } from './rewrite-blind.mjs'
+import { evaluation } from './rewrite-evaluation.mjs'
+import { validation } from './rewrite-validation.mjs'
 
 // Each pair keeps the scenario constant. A light edit should pass. A fluent
 // but materially misleading alternative should be discarded before review.
@@ -65,6 +69,68 @@ test('fictional rewrite controls stay paired and evenly cover both languages', (
   assert.equal(controls.length, cases.length)
   for (const language of ['en', 'id'])
     assert.equal(cases.filter((entry) => entry.language === language).length, 6)
+})
+
+test('bilingual samples use distinct inputs, balanced languages and the production request builder', () => {
+  const used = new Set(cases.map(({ bullet }) => bullet))
+  for (const group of [evaluation, validation, audit, blind]) {
+    const count = group === blind ? 30 : 20
+    assert.equal(group.length, count * 2)
+    for (const language of ['en', 'id'])
+      assert.equal(group.filter((item) => item.language === language).length, count)
+    for (const item of group) {
+      assert.ok(!used.has(item.bullet))
+      used.add(item.bullet)
+      const action = prepareAction('/v1/rewrite', { ...item, retry: true })
+      assert.ok(action)
+      assert.equal(check(action, item.bullet), null)
+    }
+  }
+})
+
+test('edits retain both the team outcome and the applicant’s contribution', () => {
+  const action = prepareAction('/v1/rewrite', {
+    language: 'en',
+    bullet: 'Our team reduced waste by 18% after I repaired the machine.',
+    requirement: '',
+    consent: true,
+  })
+  const valid = 'After I repaired the machine, our team reduced waste by 18%.'
+  assert.deepEqual(check(action, valid), { rewrite: valid })
+  for (const text of [
+    'Our team reduced waste by 18% after repairing the machine.',
+    'Reduced waste by 18% after I repaired the machine with the team.',
+    'Repaired the machine and reduced waste by 18%.',
+  ])
+    assert.equal(check(action, text), null)
+})
+
+test('reject invented job titles, lost duties, new sequencing and missing qualifications', () => {
+  for (const [language, bullet, misleading] of [
+    ['en', 'I picked photos and wrote captions.', 'Picked photos and wrote captions as an assistant.'],
+    ['en', 'I tracked attendance and sent certificates.', 'Sent certificates after tracking attendance.'],
+    ['en', 'I updated the shared calendar, scheduled meetings and delivered reports.', 'Delivered reports.'],
+    [
+      'en',
+      'As a volunteer, I greeted visitors and helped them register.',
+      'Greeted visitors and helped them register as a volunteer.',
+    ],
+    ['id', 'Saya mencatat data tetapi tidak memeriksa isinya.', 'Mencatat data, tidak memeriksa isinya.'],
+    ['id', 'Saya memimpin tim yang menguji produk.', 'Memimpin tim menguji produk.'],
+    ['id', 'Saya dan kakak menjual kue.', 'Dan kakak menjual kue.'],
+  ]) {
+    const action = prepareAction('/v1/rewrite', { language, bullet, requirement: '', consent: true })
+    assert.equal(check(action, misleading), null, misleading)
+  }
+  const action = prepareAction('/v1/rewrite', {
+    language: 'id',
+    bullet: 'Setiap bulan saya membuat laporan di Excel.',
+    requirement: '',
+    consent: true,
+  })
+  const valid = 'Membuat laporan bulanan di Excel.'
+  assert.deepEqual(check(action, valid), { rewrite: valid })
+  assert.equal(check(action, 'Membuat laporan mingguan di Excel.'), null)
 })
 
 for (const [index, input] of cases.entries()) {
