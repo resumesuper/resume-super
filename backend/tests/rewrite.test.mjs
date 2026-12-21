@@ -18,12 +18,14 @@ test('only explicit consent and the exact four preview fields permit a rewrite',
     messages.map((m) => m.role),
     ['system', 'user'],
   )
-  assert.deepEqual(JSON.parse(messages[1].content), { bullet: input.bullet, requirement: input.requirement })
+  assert.deepEqual(JSON.parse(messages[1].content), { focus: [], bullet: input.bullet })
   assert.ok(!messages[0].content.includes(input.bullet))
   assert.equal(response_format.json_schema.additionalProperties, false)
   assert.deepEqual(response_format.json_schema.required, ['rewrite'])
   assert.equal(max_tokens, 256)
   assert.deepEqual(read(answer(result)), { rewrite: result })
+  const eachMorning = 'Checked 24 orders each morning and recorded changes in a spreadsheet.'
+  assert.deepEqual(read(answer(eachMorning)), { rewrite: eachMorning })
   assert.deepEqual(
     read({
       choices: [{ finish_reason: 'stop', message: { role: 'assistant', content: answer(result).response } }],
@@ -80,6 +82,23 @@ test('trimmed single-line text has separate bounds and a requirement may be empt
     ]) {
       assert.equal(prepare({ [key]: text }), null, String(text))
     }
+  }
+})
+
+test('the model sees only the selected bullet and up to six shared words in applicant order', () => {
+  for (const [bullet, requirement, focus] of [
+    [input.bullet, 'Spreadsheet analysis and tracking orders in Python', ['orders', 'spreadsheet']],
+    ['I filed invoices but did not approve payments.', 'Approve payments and file invoices', []],
+    ['I recorded 100 orders and checked receipts.', 'Lead a team of 100 and use SQL', []],
+    ['I sorted orders.', '', []],
+    [
+      'I counted pens, paper, folders, clips, tape, pens and books.',
+      'Books, tape, clips, folders, paper, pens, counted and verified',
+      ['counted', 'pens', 'paper', 'folders', 'clips', 'tape'],
+    ],
+  ]) {
+    const { messages } = prepare({ bullet, requirement })
+    assert.deepEqual(JSON.parse(messages[1].content), { focus, bullet })
   }
 })
 

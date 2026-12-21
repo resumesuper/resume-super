@@ -34,7 +34,7 @@ Start [the editor](../README.md#run-the-editor) separately on `http://127.0.0.1:
 
 ## Browser contract
 
-Opening an AI control embeds `GET /v1/sign-in` when the writer is signed out. This frame is restricted to the configured parent through a Content Security Policy. Google’s script runs on a separate origin from the document store. The frame passes its credential to the exact parent origin. The parent checks the frame window and origin before using it. The sign-in frame never runs inference. [The guest journey](../docs/product/AI-FLOWS.md#access-and-interruption-rules) remains available after a cancellation or failure.
+Choosing **Sign in** on the dashboard or editor, or opening an AI control as a guest, embeds `GET /v1/sign-in`. A link to the account dialog waits for an explicit click before loading the frame. A Content Security Policy restricts the frame to the configured parent. Google’s script runs on a separate origin from the document store. The parent verifies both the frame window and origin before using the credential. Only one sign-in frame is active at once. A successful login checks the allowance without generating anything. The in-memory session ends on reload, sign-out or expiry, within one hour. The [guest journey](../docs/product/AI-FLOWS.md#access-and-interruption-rules) remains available after cancellation or failure.
 
 All routes in the table expect `Authorization: Bearer <Google ID token>`. The Worker verifies the signature against [Google’s public keys](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) and checks the issuer, intended client, subject, timestamps and authorized party if supplied. The Worker sends only a public key request to Google. Keep the credential in memory. Do not put it in URLs, browser storage, backups or logs.
 
@@ -73,7 +73,9 @@ Rewriting accepts exactly four fields in up to 4,096 JSON bytes. The required `b
 }
 ```
 
-The model sees just the two text values and instructions in the chosen language. The validator rejects common contact details, instructions embedded in text, malformed output, unchanged wording and some changes to quantities, negations, responsibilities and tools. It can miss inaccurate claims and reject valid improvements. Compare the original against the suggestion, allow manual correction, and require approval before applying it.
+The Worker checks the optional requirement and selects up to six words already present in the bullet. It sends the model the approved bullet, those focus words and language-specific instructions. The original requirement stays out of the rewrite prompt. The validator rejects common contact details, instructions embedded in text, malformed output, unchanged wording and some changes to quantities, negations, responsibilities, roles and tools. It can miss inaccurate claims and reject valid improvements. Compare both versions, allow manual correction and require approval before applying a suggestion.
+
+The [fictional input set](tests/quality-fixtures.mjs) covers six scenarios in English and Indonesian. The [paired tests](tests/quality.test.mjs) check that the validator accepts a faithful edit and rejects a misleading one for each case. These tests are offline. The [pilot results](../docs/product/DELIVERY.md#guided-tailoring-and-sign-in) report actual model behavior separately.
 
 An example coaching response contains two fictional questions.
 

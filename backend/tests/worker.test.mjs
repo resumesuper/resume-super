@@ -330,7 +330,7 @@ test('rewrite checks consent before reserving, then shares daily and duplicate l
   assert.equal(ok.data.remaining, 2)
   assert.deepEqual(JSON.parse(calls[0].input.messages[1].content), {
     bullet: fields.bullet,
-    requirement: fields.requirement,
+    focus: [],
   })
   assert.doesNotMatch(JSON.stringify(calls), /fictional-editor|Bearer|googleusercontent|consent/)
   assert.equal((await send(token, { headers })).status, 409)
