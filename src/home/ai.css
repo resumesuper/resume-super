@@ -1,64 +1,22 @@
-/* Optional methods stay below the document actions. */
-.tailor-links {
-  display: flex;
-  width: fit-content;
-  gap: var(--s6);
-  margin-top: var(--s6);
-  padding-top: var(--s2);
-  border-top: 1px solid #cfdfdf;
-  color: var(--ui-teal);
-  font: 600 14px/1.4 var(--ui-font);
-}
-.tailor-links a {
-  display: flex;
-  gap: var(--s2);
-  align-items: center;
-  min-height: 44px;
-  border-radius: var(--s1);
-}
-.tailor-links a + a {
-  color: var(--ui-text);
-}
-.tailor-links a:hover {
-  text-decoration: underline;
-  text-underline-offset: var(--s1);
-}
-.tailor-links svg {
-  flex: none;
-}
-@media (max-width: 785px) {
-  .tailor-links {
-    margin: var(--s3) auto 0;
-    padding-top: var(--s1);
-  }
-}
 #ai {
   display: grid;
   grid-template-columns: 44% minmax(0, 1fr);
   grid-template-areas: 'intro sample' 'guide sample';
-  gap: var(--s5) 6%;
-  padding-block: var(--s6) clamp(48px, 6vw, 80px);
+  gap: 20px 6%;
+  padding-block: 32px;
   overflow-wrap: anywhere;
 }
 .ai-intro {
   grid-area: intro;
+  align-self: end;
 }
 .ai-kicker {
-  display: flex;
-  align-items: center;
-  gap: var(--s2);
-  color: var(--ui-teal);
-  font: 670 15px/1.4 var(--ui-font);
-}
-.ai-kicker svg {
-  width: 22px;
-  height: 22px;
+  color: var(--ui-blue);
+  font-weight: 620;
+  font-size: 15px;
 }
 #ai-title {
-  margin: var(--s3) 0 var(--s4);
-  font: 700 clamp(32px, 3vw, 44px)/1.1 var(--ui-display);
-  letter-spacing: -0.04em;
-  text-wrap: balance;
+  margin: 12px 0 16px;
 }
 .ai-intro p {
   font-size: clamp(16px, 1.3vw, 19px);
@@ -67,95 +25,113 @@
 .ai-sample {
   grid-area: sample;
   align-self: center;
-  min-width: 0;
-  background:
-    radial-gradient(ellipse 70% 75% at 90% 83%, #9aebda, transparent),
-    linear-gradient(145deg, #e9f6ff, #b7dcff);
-  padding: clamp(20px, 2.7vw, 40px);
-  border-radius: 28px;
+  background: var(--paper);
+  padding: clamp(24px, 3vw, 44px);
+}
+#ai:has(details[open]) .ai-sample {
+  align-self: start;
 }
 .ai-role {
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
 .ai-role button {
-  line-height: 1.25;
-  padding: 6px var(--s2);
+  min-height: 44px;
+  font: 560 15px/1.25 var(--ui-font);
+  padding: 6px 8px;
+  border-bottom: 2px solid var(--ui-line);
+  border-radius: 0;
+  color: var(--ui-text);
+}
+.ai-role button:hover {
+  color: var(--ui-blue);
+  border-color: var(--ui-muted);
+}
+.ai-role button[aria-pressed='true'] {
+  border-color: var(--ui-blue);
+  color: var(--ui-blue);
+  font-weight: 660;
 }
 .ai-requirement {
   display: grid;
-  gap: var(--s1);
-  margin: var(--s5) var(--s2);
+  gap: 6px;
+  margin-block: 24px;
 }
 .ai-requirement q {
-  font-weight: 540;
-  line-height: 1.5;
+  font: italic 500 clamp(21px, 1.75vw, 27px)/1.22 var(--serif);
+  letter-spacing: -0.025em;
 }
+/* Keep the actions in place when a brief rewrite replaces the editing field. */
 .ai-paper {
-  background: white;
-  padding: clamp(20px, 2vw, 32px);
-  border-radius: var(--ui-card);
-  box-shadow: 0 9px 32px #18385c1a;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ai-paper :is([data-edit], [data-preview]) {
+  grid-area: 1 / 1;
+}
+.ai-paper [inert] {
+  visibility: hidden;
 }
 .ai-paper b,
 .ai-paper label,
 .ai-requirement b {
   display: block;
   font-size: 14px;
-  color: var(--ui-muted);
+  color: var(--ui-text);
   font-weight: 650;
 }
 .ai-paper label {
-  color: var(--ui-teal);
-  margin-top: var(--s5);
+  color: var(--ui-blue);
+  margin-top: 20px;
 }
 .ai-paper p {
-  margin-top: var(--s1);
+  margin-top: 4px;
 }
 .ai-paper textarea {
   display: block;
   width: 100%;
-  margin-top: var(--s2);
+  margin-top: 8px;
+  border-color: #758096;
   resize: vertical;
-  color: var(--ui-ink);
-  background: #f0fbf8;
-  border-color: #83c4b9;
+  field-sizing: content;
+  min-height: calc(4.35em + 24px);
+  max-height: 16em;
 }
 .ai-example-actions,
 .ai-launch {
   display: flex;
   align-items: center;
-  gap: var(--s1);
+  gap: 6px;
   flex-wrap: wrap;
 }
 .ai-example-actions {
-  margin: var(--s4) 0 var(--s3);
+  margin: 16px 0 12px;
 }
 .ai-example-actions button,
 .ai-launch a {
   white-space: normal;
-  padding-block: var(--s2);
+  padding-block: 8px;
 }
 .ai-paper small {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
-  color: var(--ui-muted);
+  color: var(--ui-text);
 }
 .ai-person {
-  margin: var(--s4) 0 var(--s1);
+  margin: 16px 0 4px;
   font: 700 28px/1.1 var(--ui-display);
   letter-spacing: -0.035em;
 }
 .ai-paper [data-title] {
   color: var(--ui-blue-hover);
   border-bottom: 1px solid var(--ui-line);
-  padding-bottom: var(--s4);
-  margin-bottom: var(--s4);
+  padding-bottom: 16px;
+  margin-bottom: 16px;
 }
 .ai-paper ul {
-  padding-left: var(--s5);
-  margin: var(--s2) 0 var(--s6);
+  padding-left: 20px;
+  margin: 8px 0 24px;
   line-height: 1.6;
   white-space: pre-wrap;
 }
@@ -180,9 +156,9 @@
   margin-right: var(--s1);
 }
 .ai-guide p {
-  margin: var(--s2) 0 0;
-  font-size: 14px;
-  color: var(--ui-muted);
+  margin: 12px 0 0;
+  font-size: 15px;
+  color: var(--ui-text);
 }
 .ai-guide .ui-quiet {
   color: var(--ui-blue);
@@ -191,51 +167,62 @@
   border: 0;
 }
 .ai-guide summary {
-  color: var(--ui-teal);
+  color: var(--ui-blue);
   font-size: 15px;
   line-height: 1.45;
   justify-content: flex-start;
-  gap: var(--s2);
-  padding-block: var(--s3);
+  gap: 10px;
+  padding-block: 12px;
   min-height: 44px;
 }
+.ai-guide summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ai-guide summary:after {
+  color: inherit;
+}
 .ai-guide details p {
-  margin: 0 0 var(--s3);
+  margin: 0 0 12px;
 }
 @media (max-width: 900px) {
   #ai {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: 'intro' 'sample' 'guide';
     max-width: 560px;
+    padding-block: 20px;
   }
 }
 @media (max-width: 530px) {
-  .tailor-links {
-    font-size: 13px;
-  }
-  .tailor-links a {
-    gap: var(--s1);
-  }
   .ai-sample {
-    padding: var(--s3);
-    border-radius: var(--ui-card);
+    padding: 12px 16px 18px;
   }
   .ai-role button {
     font-size: 14px;
   }
-  .ai-paper {
-    padding: var(--s4);
-    border-radius: var(--ui-radius);
+  .ai-requirement {
+    margin-block: 16px;
   }
-  .ai-example-actions button {
-    flex: 1 1 100%;
+  .ai-example-actions button,
+  .ai-launch a {
+    padding-inline: 10px;
   }
   .ai-paper textarea {
-    min-height: 166px;
+    min-height: calc(7.25em + 24px);
   }
 }
 @media (max-width: 375px) {
+  .ai-example-actions button,
   .ai-launch a {
     width: 100%;
+  }
+  .ai-paper textarea {
+    min-height: calc(8.7em + 24px);
+  }
+}
+
+@media (forced-colors: active) {
+  .ai-role button[aria-pressed='true'] {
+    border-color: Highlight;
   }
 }

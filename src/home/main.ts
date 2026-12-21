@@ -1,10 +1,8 @@
 import './features.css'
-import './waves.css'
 import './closing.css'
 import { industries } from './industries'
 import { why } from './why'
-import { tools } from './tools'
-import { waves } from './waves'
+import { initTools } from './tools'
 import { tour } from './tour'
 import { templateId } from '../catalog'
 import { initGallery } from './gallery'
@@ -82,9 +80,10 @@ function languages() {
   const select = document.querySelector<HTMLSelectElement>('#language')!
   const demo = document.querySelector<HTMLElement>('#how-it-works')!
   const gallery = initGallery()
+  const tools = initTools(document.getElementById('tools')!)
   const showAIExample = initAIExample(document.getElementById('ai')!)
   const labels = Array.from(document.querySelectorAll<HTMLElement>('[data-id],[data-id-aria]'), (element) => {
-    const english = element.getAttribute('aria-label') ?? element.textContent!
+    const english = element.getAttribute('aria-label') ?? element.dataset.en ?? element.textContent!
     return (id: boolean) => {
       if (element.dataset.idAria) element.setAttribute('aria-label', id ? element.dataset.idAria : english)
       else element.textContent = id ? element.dataset.id! : english
@@ -99,7 +98,7 @@ function languages() {
     labels.forEach((render) => render(id))
     gallery.display(language)
     why(document.getElementById('benefits')!, language)
-    tools(document.getElementById('tools')!, language)
+    tools(language)
     industries(document.getElementById('industries')!, language, gallery.showTemplate)
     initDemo(demo, language)
     tour(language)
@@ -143,7 +142,7 @@ function revealExamples() {
     { threshold: 0.24 },
   )
   for (const area of document.querySelectorAll(
-    '.exhibit, .papers, .demo-stage, #gallery, .fan, .custom-stage, .rewrite-pair, .vault, .receipt, .fit-pages',
+    '.exhibit, .custom-stage, .rewrite-pair, .receipt, .fit-pages',
   ))
     observer.observe(area)
 }
@@ -179,12 +178,15 @@ function prepareFonts() {
 const action = editorAction()
 if (action) location.replace('/editor/?' + action)
 else {
+  // Stop in-flight transitions and scripted page changes as soon as the preference changes.
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (event) => {
+    if (event.matches) document.getAnimations().forEach((animation) => animation.cancel())
+  })
   menu()
   const more = document.querySelector<HTMLButtonElement>('.more-questions')!
   more.onclick = () =>
     more.setAttribute('aria-expanded', String(more.getAttribute('aria-expanded') !== 'true'))
   languages()
   prepareFonts()
-  waves()
   returning()
 }

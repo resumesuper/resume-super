@@ -6,7 +6,6 @@ import { templateLink, type IndustryChoice } from './industries'
 import { collections, galleryDesigns as templates } from '../template-collections'
 import { initComparison } from './compare'
 import { isColumns } from '../catalog'
-import './gallery.css'
 
 // Short cues sit next to the paper. The full design notes are in the preview.
 const cues: Record<string, [string, string]> = {
@@ -52,12 +51,7 @@ const cues: Record<string, [string, string]> = {
   dispatch: ['Operations and logistics', 'Operasional dan logistik'],
   host: ['Hospitality roles', 'Bidang perhotelan'],
 }
-const symbols: Record<string, string> = {
-  first: 'M2 9l10-5 10 5-10 5L2 9ZM6 11v6q6 4 12 0v-6M22 9v7',
-  creative: 'M4 20 6 9l8-4 5 5-4 8-11 2Zm0 0 7-7m3-8 3-3 5 5-3 3m-7.5 1a1.5 1.5 0 1 0 .1 0Z',
-  formal: 'M3 7h18v13H3zM8 7V4h8v3M3 12q9 3 18 0m-9 0v3',
-  technical: 'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
-}
+
 export function initGallery() {
   const gallery = document.querySelector<HTMLElement>('#gallery')!
   const dialog = document.querySelector<HTMLDialogElement>('#preview')!
@@ -73,7 +67,7 @@ export function initGallery() {
          <span class="gallery-sheet"><img width="794" height="1123" alt=""></span>
          <svg aria-hidden="true"><use href="#zoom"/></svg>
        </button>
-       <a class="ui-button" href="/editor/?template=${id}"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>`
+       <a href="/editor/?template=${id}"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>`
     item.querySelector('button')!.onclick = () => {
       paired = false
       industry = undefined
@@ -130,9 +124,7 @@ export function initGallery() {
     ...collections.map(({ id, en, idLabel }) => {
       const button = document.createElement('button')
       const art = illustrations[id]
-      const icon = art
-        ? `<svg aria-hidden="true" viewBox="0 0 44 44">${art}</svg>`
-        : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${symbols[id]}"/></svg>`
+      const icon = art ? `<svg aria-hidden="true" viewBox="0 0 44 44">${art}</svg>` : ''
       button.innerHTML = icon + `<span data-id="${idLabel}">${en}</span>`
       button.dataset.filter = id
       button.setAttribute('aria-pressed', 'false')
@@ -347,7 +339,10 @@ export function initGallery() {
         .querySelector('button')!
         .setAttribute('aria-label', (id ? 'Pratinjau ' : 'Preview ') + template.name)
       card.querySelector('p')!.textContent = cues[template.id][id ? 1 : 0]
-      card.querySelector('a span')!.textContent = (id ? 'Pakai ' : 'Use ') + template.name
+      const use = card.querySelector('a')!
+      const action = id ? 'Pakai' : 'Use'
+      use.querySelector('span')!.textContent = action
+      use.setAttribute('aria-label', action + ' ' + template.name)
     })
   }
   return { showTemplate, display }

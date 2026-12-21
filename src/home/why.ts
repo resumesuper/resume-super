@@ -22,7 +22,7 @@ export function why(root: HTMLElement, language: 'en' | 'id') {
     </div>`
 
   root.innerHTML = `<div class="benefit-guide">
-      <h2 id="benefits-title">${t('Why ResumeSuper?', 'Kenapa ResumeSuper?')}</h2>
+      <h2 id="benefits-title">${t('How will your PDF read?', 'Bagaimana urutan teks PDF Anda?')}</h2>
       <div>
         <svg aria-hidden="true" viewBox="0 0 24 24">
           <path d="M4 4v16m16-16v16M8 6h8M8 12h5m-5 6h8"/>

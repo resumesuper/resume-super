@@ -26,8 +26,8 @@ export function industries(
       icon: 'M5 4h14q2 0 2 2v10H3V6q0-2 2-2ZM2 19h20M10 8l-2 2 2 2m4-4 2 2-2 2',
       role: t('Data engineer', 'Insinyur data'),
       tip: t(
-        'Show how much time you saved. Omar cut a nightly analysis from 90 minutes to 18.',
-        'Tunjukkan waktu yang Anda hemat. Analisis harian Omar kini hanya butuh 18 menit dari semula 90.',
+        'Show the time you saved. Omar cut a nightly analysis from 90 minutes to 18.',
+        'Sebutkan waktu yang Anda hemat. Analisis harian Omar kini cukup 18 menit, dari sebelumnya 90 menit.',
       ),
     },
     {
@@ -49,7 +49,7 @@ export function industries(
       role: t('Bilingual teacher', 'Guru bilingual'),
       tip: t(
         'Give a glimpse of your classroom. Isabel’s students turn family stories into books.',
-        'Ceritakan kegiatan di kelas Anda. Murid Isabel menyusun kisah keluarga mereka menjadi buku.',
+        'Ceritakan kegiatan di kelas. Murid Isabel menyusun kisah keluarga mereka menjadi buku.',
       ),
     },
     {
@@ -70,8 +70,8 @@ export function industries(
       icon: 'M4 20 6 9l8-4 5 5-4 8-11 2Zm0 0 7-7m3-8 3-3 5 5-3 3m-7.5 1a1.5 1.5 0 1 0 .1 0Z',
       role: t('Art director', 'Pengarah seni'),
       tip: t(
-        'Make your work easy to find. Nico puts a portfolio link beside the contact details.',
-        'Mudahkan orang melihat karya Anda. Nico menaruh tautan portofolio di samping kontak.',
+        'Make your work easy to find. Nico lists a portfolio link with the contact details.',
+        'Mudahkan orang melihat karya Anda. Nico mencantumkan tautan portofolio di bagian kontak.',
       ),
     },
     {
@@ -82,7 +82,7 @@ export function industries(
       role: t('Financial analyst', 'Analis keuangan'),
       tip: t(
         'Put a value on your findings. Grace spotted $86,000 in duplicate shipping charges.',
-        'Sebutkan nilai temuan Anda. Grace menemukan tagihan ongkir ganda senilai US$86.000.',
+        'Sebutkan nilai temuan Anda. Grace menemukan tagihan ganda biaya pengiriman senilai US$86.000.',
       ),
     },
     {
@@ -104,7 +104,7 @@ export function industries(
       role: t('Copy editor', 'Penyunting naskah'),
       tip: t(
         'Name your specialty. Leila makes science stories easier to read in print and online.',
-        'Sebutkan keahlian Anda. Leila mempermudah pembaca memahami artikel sains cetak dan daring.',
+        'Tunjukkan keahlian khusus Anda. Leila menyederhanakan bahasa artikel sains cetak dan daring.',
       ),
     },
     {
@@ -120,8 +120,7 @@ export function industries(
     },
   ]
   const industry = t('Industry', 'Bidang')
-  root.innerHTML = `<h2 id="industries-title">${t('Resume examples by industry', 'Contoh CV menurut bidang')}</h2>
-    <p>${t('Pick a field to see what to highlight. You can start with the same layout and add your own details.', 'Pilih bidang untuk melihat pengalaman yang bisa Anda tonjolkan. Gunakan tata letak yang sama dan isi dengan data Anda.')}</p>
+  root.innerHTML = `<h2 id="industries-title">${t('Resume examples <em>by field</em>', 'Contoh CV <em>menurut bidang</em>')}</h2>
     <div class="industry-browser">
       <div class="industry-list" role="radiogroup" aria-label="${industry}">
         ${examples
@@ -148,6 +147,9 @@ export function industries(
           <svg aria-hidden="true"><use href="#zoom"/></svg>
         </button>
         <div class="industry-caption">
+          <svg class="margin-arrow" viewBox="0 0 126 70" aria-hidden="true">
+            <path d="M120 66C83 4 22 51 41 60S77 12 5 16M20 3Q14 10 4 16L21 26"/>
+          </svg>
           <div aria-live="polite" aria-atomic="true"><h3></h3><p></p></div>
           <a class="primary ui-button ui-primary">${t('Use this layout', 'Pakai tata letak ini')}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>

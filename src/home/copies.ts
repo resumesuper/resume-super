@@ -20,7 +20,7 @@ export function copies(root: HTMLElement, language: 'en' | 'id') {
   }
   const heading = t('Experience', 'Pengalaman')
   root.innerHTML = `<div class="copy-guide">
-    <h2 id="copies-title">${t('Apply for another job without starting over', 'Lamar pekerjaan lain tanpa mulai dari awal')}</h2>
+    <h2 id="copies-title">${t('A new job, a separate copy', 'Satu salinan untuk tiap lowongan')}</h2>
     <p>${t('Make a copy and move your most relevant experience to the top. Your original stays the same.', 'Buat salinan dan pindahkan pengalaman yang paling relevan ke urutan teratas. CV asli Anda tetap sama.')}</p>
     <p id="copy-prompt">${t('Compare Alex’s applications', 'Bandingkan CV yang Alex kirim')}</p>
     <div class="copy-views ui-tabs" role="group" aria-labelledby="copy-prompt">

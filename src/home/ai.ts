@@ -37,40 +37,55 @@ export function initAIExample(root: HTMLElement) {
       [
         t('Resume matching', 'Pencocokan CV'),
         t(
-          'Check selected examples against job requirements.',
-          'Cocokkan contoh pilihan dengan persyaratan kerja.',
+          'Sends only checked job lines and resume examples with your consent.',
+          'Hanya mengirim persyaratan dan contoh dari CV yang Anda centang dan setujui.',
         ),
       ],
       [
         t('Job analysis', 'Analisis lowongan'),
-        t('Find requirements in a posting.', 'Temukan persyaratan di lowongan.'),
+        t(
+          'Finds requirements in the excerpt you review.',
+          'Mencari persyaratan dalam kutipan lowongan yang Anda tinjau.',
+        ),
       ],
       [
         t('Bullet rewrite', 'Penulisan ulang'),
-        t('Review a new version of one line.', 'Tinjau versi baru satu poin CV.'),
+        t(
+          'Sends one bullet and an optional requirement with your explicit consent each time. If the result fails the checks, the service may retry once with the same text.',
+          'Mengirim satu poin dan persyaratan opsional dengan persetujuan Anda setiap kali. Jika hasilnya tidak lolos pemeriksaan, layanan dapat mencoba lagi satu kali dengan teks yang sama.',
+        ),
       ],
       [
         t('Writing coach', 'Panduan menulis'),
-        t('Recall details with two questions.', 'Ingat kembali detail lewat dua pertanyaan.'),
+        t(
+          'Uses your menu choices to ask two questions. Your answers stay in this browser.',
+          'Menyusun dua pertanyaan dari pilihan menu Anda. Jawaban Anda tetap di peramban ini.',
+        ),
       ],
       [
         t('Letter planner', 'Kerangka surat'),
-        t('Plan a cover letter with three prompts.', 'Susun surat lamaran lewat tiga pertanyaan.'),
+        t(
+          'Suggests three prompts from your menu choices. Your draft stays in this browser.',
+          'Menyusun tiga pertanyaan dari pilihan menu Anda. Draf surat tetap di peramban ini.',
+        ),
       ],
       [
         t('Related roles', 'Profesi terkait'),
-        t('Explore up to two section layouts.', 'Coba hingga dua susunan bagian CV.'),
+        t(
+          'Suggests up to two section layouts based on your menu choices.',
+          'Menyarankan hingga dua susunan bagian CV berdasarkan pilihan menu Anda.',
+        ),
       ],
     ]
     const disclosure = root.querySelector('details')?.open
     root.innerHTML = `
       <div class="ai-intro">
-        <div class="ai-kicker"><svg aria-hidden="true"><use href="#spark"/></svg>${t('Optional AI tools', 'Fitur AI opsional')}</div>
-        <h3 id="ai-title">${t('One bullet, two job openings', 'Satu poin CV, dua lowongan')}</h3>
-        <p>${t('Pick a role and try putting the most relevant part of Maya’s work first. This fictional demo runs in your browser and uses no AI credits.', 'Pilih posisi dan coba dahulukan bagian pekerjaan Maya yang paling relevan. Demo fiktif ini berjalan di peramban tanpa memakai kredit AI.')}</p>
+        <div class="ai-kicker">${t('Optional AI tools', 'Fitur AI opsional')}</div>
+        <h2 id="ai-title">${t('One bullet, two job openings', 'Satu poin CV, dua lowongan')}</h2>
+        <p>${t('Switch jobs to see which skill Maya puts first. This demo runs in your browser with prewritten examples and uses no credits.', 'Ganti lowongan dan lihat keahlian yang ditonjolkan Maya. Demo ini berjalan di peramban dengan contoh siap pakai, tanpa mengurangi kredit.')}</p>
       </div>
       <div class="ai-sample">
-        <div class="ai-role ui-tabs" role="group" aria-label="${t('Choose a sample role', 'Pilih contoh posisi')}">
+        <div class="ai-role" role="group" aria-label="${t('Choose a sample role', 'Pilih contoh posisi')}">
           ${roles.map((item) => `<button type="button">${item.name}</button>`).join('')}
         </div>
         <div class="ai-requirement" aria-live="polite" aria-atomic="true">
@@ -82,7 +97,7 @@ export function initAIExample(root: HTMLElement) {
             <b>${t('Before', 'Sebelum')}</b>
             <p>${before}</p>
             <label for="ai-example">${t('After · edit the example', 'Sesudah · ubah contoh')}</label>
-            <textarea class="ui-input" rows="4" maxlength="300" spellcheck="false" autocomplete="off" autocorrect="off" id="ai-example"></textarea>
+            <textarea class="ui-input" rows="4" maxlength="300" spellcheck="false" autocomplete="off" autocorrect="off" id="ai-example" aria-describedby="ai-practice"></textarea>
           </div>
           <div data-preview id="ai-preview" hidden>
             <b>${t('Sample resume', 'Contoh CV')}</b>
@@ -95,21 +110,20 @@ export function initAIExample(root: HTMLElement) {
             <button type="button" class="ui-button ui-primary" aria-controls="ai-preview" data-toggle></button>
             <button type="button" class="ui-button ui-quiet" data-reset>${t('Reset example', 'Atur ulang')}</button>
           </div>
-          <small>${t('Practice here. Your edits stay out of your resume.', 'Khusus latihan. Perubahan di sini tidak masuk ke CV Anda.')}</small>
+          <small id="ai-practice">${t('Practice only. Your resume stays unchanged.', 'Hanya latihan. CV Anda tidak berubah.')}</small>
         </div>
       </div>
       <div class="ai-guide">
-        <ul>${tools.map(([title, copy]) => `<li><b>${title}</b> ${copy}</li>`).join('')}</ul>
         <div class="ai-launch">
           <a class="ui-button ui-primary" href="/dashboard/?tailor=1">${t('Tailor my resume', 'Sesuaikan CV saya')}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
           ${aiAvailable ? `<a class="ui-button ui-quiet" href="/dashboard/?account=1">${t('Sign in for AI', 'Masuk untuk AI')}</a>` : ''}
         </div>
-        <p>${t('Compare a posting, edit and export without signing in.', 'Bandingkan lowongan, edit, dan unduh tanpa masuk.')}</p>
+        <p>${t('Compare your resume with a job posting, edit and download without signing in.', 'Bandingkan CV dengan lowongan, edit, dan unduh tanpa masuk.')}</p>
         <p>${
           aiAvailable
             ? t(
-                'All six AI tools share 3 credits per Google account per UTC day. Only results that pass our checks use a credit. Request limits and a shared daily AI budget also apply.',
-                'Keenam fitur AI berbagi 3 kredit per akun Google per hari UTC. Hanya hasil yang lolos pemeriksaan yang memakai satu kredit. Ada juga batas permintaan dan kuota AI harian bersama.',
+                'For live AI, all six tools share 3 credits per Google account per UTC day. Only results that pass our checks use a credit. Request limits and a shared daily AI budget also apply.',
+                'Keenam fitur AI berbagi 3 kredit per akun Google per hari (UTC). Hanya hasil yang lolos pemeriksaan yang memakai satu kredit. Ada juga batas permintaan dan kuota AI harian bersama.',
               )
             : t(
                 'Live AI is unavailable here. You can still use local tools.',
@@ -118,9 +132,9 @@ export function initAIExample(root: HTMLElement) {
         }</p>
         <details ${disclosure ? 'open' : ''}>
           <summary>${t('What goes to Cloudflare Workers AI?', 'Apa yang dikirim ke Cloudflare Workers AI?')}</summary>
-          <p>${t('Review what you’ll share before sending. Each request includes your language choice. The coach, letter planner and related roles use fixed menu choices. Your answers stay in this browser.', 'Tinjau pilihan Anda sebelum mengirim. Semua fitur mengirim pilihan bahasa. Panduan menulis, kerangka surat, dan profesi terkait memakai pilihan menu. Jawaban Anda tetap di peramban ini.')}</p>
-          <p>${t('Job analysis sends the excerpt you review. Resume matching sends only checked job lines and resume examples with your consent. A rewrite sends one bullet and an optional requirement with your explicit consent each time. If the result fails the checks, the service may retry once with the same text. Remove names, contacts and confidential details first. Check every suggestion before using it.', 'Analisis lowongan mengirim kutipan yang Anda tinjau. Pencocokan CV hanya mengirim persyaratan dan contoh dari CV yang Anda centang dan setujui. Penulisan ulang mengirim satu poin dan persyaratan opsional dengan persetujuan Anda setiap kali. Jika hasilnya tidak lolos pemeriksaan, layanan dapat mencoba lagi satu kali dengan teks yang sama. Hapus nama, kontak, dan informasi rahasia dahulu. Periksa setiap saran sebelum memakainya.')}</p>
-          <p>${t('A valid suggestion uses one credit even if you keep the original. Signing in, failed checks and automatic retries use no extra credits.', 'Saran yang lolos pemeriksaan memakai satu kredit meski Anda tetap memakai teks asli. Masuk, hasil yang ditolak, dan percobaan ulang otomatis tidak memakai kredit tambahan.')}</p>
+          <p>${t('Review what you’ll share. Remove names, contact details and confidential information first. Every request includes your language choice.', 'Tinjau dulu data yang akan dikirim. Hapus nama, detail kontak, dan informasi rahasia. Setiap permintaan menyertakan pilihan bahasa Anda.')}</p>
+          <ul>${tools.map(([title, copy]) => `<li><b>${title}</b> ${copy}</li>`).join('')}</ul>
+          <p>${t('Check each suggestion before using it. A valid suggestion uses one credit even if you keep the original. Signing in, failed checks and automatic retries use no extra credits.', 'Periksa setiap saran sebelum memakainya. Saran yang lolos pemeriksaan memakai satu kredit meski Anda tetap memakai teks asli. Masuk, hasil yang ditolak, dan percobaan ulang otomatis tidak memakai kredit tambahan.')}</p>
         </details>
       </div>`
     const tabs = root.querySelectorAll<HTMLButtonElement>('.ai-role button')
@@ -130,7 +144,7 @@ export function initAIExample(root: HTMLElement) {
     const text = root.querySelector('textarea')!
     const key = () => language + role
     function showPreview(show: boolean) {
-      edit.hidden = show
+      edit.inert = show
       preview.hidden = !show
       toggle.setAttribute('aria-expanded', String(show))
       toggle.disabled = !text.value.trim()

@@ -66,8 +66,8 @@ export function customize(root: HTMLElement, language: 'en' | 'id') {
 
   root.innerHTML = `
     <div class="custom-guide">
-      <h2 id="customize-title">${t('Make it yours', 'Sesuaikan dengan gaya Anda')}</h2>
-      <p>${t('Try four fonts, twelve colors and two layouts on Amina’s resume. Switch styles without rewriting a word.', 'Coba empat font, dua belas warna, dan dua tata letak pada CV Amina. Ubah tampilannya tanpa mengetik ulang.')}</p>
+      <h2 id="customize-title">${t('Same words, different design', 'Isi tetap, tampilan baru')}</h2>
+      <p>${t('See how Amina’s resume looks with a new font, color or layout.', 'Coba ganti jenis huruf, warna, atau tata letak CV Amina.')}</p>
       <div class="custom-options">
         <span id="custom-font">Font</span>
         <div class="custom-fonts" role="radiogroup" aria-labelledby="custom-font">${fontOptions.join('')}</div>

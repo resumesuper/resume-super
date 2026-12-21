@@ -19,12 +19,14 @@ test('keyboard choices update the preview and writing example across languages',
   expect(await preview.textContent()).toBe(words)
 
   const writing = page.locator('#writing')
+  await page.locator('.tour-index [href="#writing"]').press('Enter')
   await writing.getByRole('button', { name: 'Software' }).press('Enter')
   await expect(writing.locator('.rewrite-pair')).toContainText(/weekly reports.*Python/s)
   await page.locator('#language').selectOption('id')
-  await expect(preview).toHaveAccessibleName(/Lora, Merah mawar, Satu kolom/)
   await expect(writing.getByRole('button', { name: 'Teknologi', pressed: true })).toBeVisible()
   await expect(writing.locator('.rewrite-pair')).toContainText(/laporan mingguan.*Python/s)
+  await page.locator('.tour-index [href="#customize"]').press('Enter')
+  await expect(preview).toHaveAccessibleName(/Lora, Merah mawar, Satu kolom/)
 })
 
 test('a visitor can correct, recheck and replay the duplicate example using the keyboard', async ({
@@ -99,6 +101,7 @@ test.describe('mobile feature tour', () => {
     await expect(jobs.locator('.missing')).toHaveText('Pemetaan GIS')
 
     const copies = page.locator('#copies')
+    await page.locator('.tour-index [href="#copies"]').tap()
     const original = copies.locator('.copy-doc').first().getByRole('listitem')
     const copy = copies.locator('#job-copy').getByRole('listitem')
     await expect(original).toHaveText(['Tutor', 'Kasir', 'Barista'])
@@ -121,7 +124,7 @@ test('the feature index reaches each example and every chapter has a heading', a
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#why')
   const titles = page.locator('main h1,main h2')
-  await expect(titles).toHaveCount(17)
+  await expect(titles).toHaveCount(18)
   for (const section of await page.locator('main section').all())
     await expect(section.locator('h1, h2')).toHaveCount(1)
   const index = page.locator('.tour-index a')
@@ -129,6 +132,8 @@ test('the feature index reaches each example and every chapter has a heading', a
   for (const link of await index.all()) {
     const destination = await link.getAttribute('href')
     await link.press('Enter')
+    await expect(link).toHaveAttribute('aria-current', 'location')
+    await expect(page.locator('.examples section:visible')).toHaveCount(1)
     const heading = page.locator(destination + ' h2')
     await expect(heading).toBeInViewport()
     const bounds = await heading.boundingBox()
@@ -136,25 +141,31 @@ test('the feature index reaches each example and every chapter has a heading', a
   }
 })
 
-test('waves respond to scrolling and stop when reduced motion is enabled', async ({ page }) => {
+test('switching tools keeps edits, follows browser history and stops motion on request', async ({
+  page,
+  browserName,
+}) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.goto('/')
-  await page.evaluate(() => document.fonts.ready)
-  const wave = page.locator('.tide path').first()
-  const drift = () => wave.evaluate((node) => getComputedStyle(node).transform)
-  await expect.poll(drift).not.toBe('none')
-  const first = await drift()
-  await page.evaluate(() => window.scrollBy({ top: 300, behavior: 'instant' }))
-  await expect.poll(drift).not.toBe(first)
+  await page.goto('/#fit')
+  const fit = page.locator('#fit')
+  await fit.getByRole('button', { name: 'Fit to one page' }).press('Enter')
+  await expect(fit.locator('.fit-skills')).not.toHaveCSS('transition-duration', '0s')
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await expect.poll(drift).toBe('none')
-  await expect
-    .poll(() =>
-      page.locator('.tide').evaluate((svg) => (svg as SVGSVGElement).style.getPropertyValue('--drift')),
-    )
-    .toBe('')
-  await page.locator('#fit').evaluate((section) => section.scrollIntoView())
-  await expect(page.locator('.finish-draft use').first()).toHaveCSS('transform', 'none')
+  await expect(fit.locator('.fit-skills')).toHaveCSS('transition-duration', '0s')
+  await page.locator('.tour-index [href="#review"]').press('Enter')
+  await expect(fit).toBeHidden()
+  await expect(page.locator('#review')).toBeInViewport()
+  await page.goBack()
+  await expect(fit.getByRole('status')).toHaveText('1 page')
+  await expect(fit).toBeInViewport()
+  await page.goForward()
+  await expect(page.locator('#review h2')).toBeInViewport()
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
+  await page.reload()
+  await expect(page.locator('#review h2')).toBeFocused()
+  // On macOS, WebKit uses Option-Tab to include buttons in sequential navigation.
+  await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
+  await expect(page.locator('#review button').first()).toBeFocused()
 })
 
 test('hero rotation can be paused, resumed or replaced by a stable manual choice', async ({ page }) => {
@@ -209,6 +220,8 @@ test('file guidance and ResumeSuper help point to app actions without offering f
 }) => {
   await page.goto('/#free')
   const formats = page.locator('#free')
+  await formats.locator('summary').press('Enter')
+  await expect(formats.locator('.format-preview')).toBeVisible()
   await expect(formats).toContainText('PDF for job applications')
   await expect(formats).toContainText('single-column Word document')
   await expect(page.locator('a[download], a[href$=".docx"], a[href$=".pdf"]')).toHaveCount(0)

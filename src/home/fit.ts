@@ -3,10 +3,10 @@ import './fit.css'
 export function fit(root: HTMLElement, language: 'en' | 'id') {
   const copy = (en: string, id: string) => (language === 'id' ? id : en)
   root.innerHTML = `<div class="fit-copy">
-    <h2 id="fit-title">${copy('Never fight formatting again', 'Atur tata letak tanpa repot')}</h2>
+    <h2 id="fit-title">${copy('Just a few lines on page two?', 'Hanya beberapa baris di halaman kedua?')}</h2>
     <p>${copy(
-      'Just a few lines on the second page? Try tighter spacing on Ravi’s resume and see how everything fits without cutting a word.',
-      'Hanya beberapa baris di halaman kedua? Coba rapatkan spasi pada CV Ravi agar semua isinya muat tanpa menghapus satu kata pun.',
+      'Tighten the spacing on Ravi’s resume. His skills move up without losing a word.',
+      'Rapatkan spasi pada CV Ravi. Bagian keahlian ikut pindah ke halaman pertama tanpa menghapus satu kata pun.',
     )}</p>
     <div class="fit-controls">
       <button type="button" class="fit-toggle ui-button ui-primary">

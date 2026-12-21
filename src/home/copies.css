@@ -26,10 +26,7 @@
   gap: 4%;
   container-type: inline-size;
   padding: 7% 5%;
-  border-radius: 24px;
-  background:
-    radial-gradient(ellipse at 86% 95%, #9ce7de, transparent 60%),
-    radial-gradient(ellipse at 0 0, #bfeaf2, transparent 70%), linear-gradient(125deg, #aed4fa, #e3e8ff);
+  background: var(--paper);
 }
 .copy-doc {
   --accent: #2e558e;
@@ -55,10 +52,7 @@
   font:
     700 clamp(15px, 4cqw, 24px)/1.12 'DM Sans',
     sans-serif;
-  background: linear-gradient(130deg, var(--accent), #1f425d);
-}
-#job-copy h3 {
-  background: linear-gradient(130deg, var(--accent), #0c5863);
+  background: var(--accent);
 }
 .copy-doc b {
   display: block;
@@ -99,7 +93,6 @@
   }
   #copies .exhibit {
     padding-inline: 4%;
-    border-radius: 18px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

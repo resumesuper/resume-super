@@ -11,24 +11,21 @@ export function initDemo(root: HTMLElement, language: 'en' | 'id') {
   const copy = (en: string, id: string) => (language === 'id' ? id : en)
   const steps = [
     [
-      copy('Pick a template', 'Pilih templat'),
+      copy('Choose a design', 'Pilih desain'),
+      copy('Try all three layouts with the same text.', 'Coba tiga tata letak. Isi CV Jamie tetap sama.'),
+    ],
+    [
+      copy('Edit the highlighted line', 'Ubah kalimat yang disorot'),
       copy(
-        'Try a few designs. You can switch later without retyping a word.',
-        'Coba beberapa desain. Anda bisa beralih kapan saja tanpa mengetik ulang.',
+        'Write what Jamie did at the career fair, or try a more specific example.',
+        'Ceritakan tugas Jamie di bursa kerja atau coba contoh yang lebih spesifik.',
       ),
     ],
     [
-      copy('Write on the page', 'Tulis langsung di halaman'),
+      copy('Preview the result', 'Lihat hasilnya'),
       copy(
-        'Edit the highlighted line. Try a writing tip if you’re stuck.',
-        'Edit baris yang disorot. Coba kiat menulis jika Anda butuh ide.',
-      ),
-    ],
-    [
-      copy('Preview your resume', 'Pratinjau CV Anda'),
-      copy(
-        'Preview this example here. In the editor, download your own resume as a PDF or Word file.',
-        'Lihat hasil latihan di sini. Di editor, unduh CV Anda sendiri dalam format PDF atau Word.',
+        'Check your edit. Start your own resume with the same design and a blank page.',
+        'Periksa kalimat baru. CV Anda memakai desain yang sama tanpa teks contoh.',
       ),
     ],
   ]
@@ -37,20 +34,17 @@ export function initDemo(root: HTMLElement, language: 'en' | 'id') {
     'Organized check-in for 120 students at the campus career fair.',
     'Mengatur pendaftaran 120 mahasiswa di bursa kerja kampus.',
   )
-  const tip = copy(
-    'What did you do? How many people did you help?',
-    'Apa tugas Anda? Berapa orang yang Anda bantu?',
-  )
+  const tip = copy('How many students did Jamie help?', 'Berapa mahasiswa yang dibantu Jamie?')
   const role = copy('Business Student', 'Mahasiswa Bisnis')
   const skills = `<h4>${copy('Skills', 'Keahlian')}</h4>
     <span>${copy('Event planning, spreadsheets, teamwork', 'Perencanaan acara, pengolahan data, kerja tim')}</span>`
   root.setAttribute('aria-labelledby', 'demo-heading')
   root.innerHTML = `<div class="demo-guide">
       <h2 id="demo-heading">${copy('How it works', 'Cara kerjanya')}</h2>
-      <ol>${steps.map(([title, text], n) => `<li><span aria-hidden="true">${n + 1}</span><div><h3>${title}</h3><p>${text}</p></div></li>`).join('')}</ol>
+      <ol>${steps.map(([title, text], n) => `<li><span aria-hidden="true">0${n + 1}</span><div><h3>${title}</h3><p>${text}</p></div></li>`).join('')}</ol>
     </div>
     <div class="demo-stage">
-      <div class="demo-controls ui-tabs" role="group" aria-label="${copy('Example design', 'Desain contoh')}">
+      <div class="demo-controls" role="group" aria-label="${copy('Example design', 'Desain contoh')}">
         ${layouts.map((name, n) => `<button type="button" data-demo-design="${name.toLowerCase()}" aria-pressed="${n === 0}">${name}</button>`).join('')}
       </div>
       <article id="practice-page" data-demo-paper data-template="classic" aria-label="${copy('Sample resume', 'Contoh CV')}">
@@ -80,7 +74,7 @@ export function initDemo(root: HTMLElement, language: 'en' | 'id') {
         </div>
       </article>
       <div class="demo-export">
-        <span id="demo-privacy">${copy('Practice only. Your edits here aren’t saved.', 'Hanya latihan. Perubahan di sini tidak disimpan.')}</span>
+        <span id="demo-privacy">${copy('Practice only. Your edits here aren’t saved.', 'Latihan ini tidak disimpan.')}</span>
         <button type="button" class="ui-button ui-primary" data-demo-toggle aria-controls="practice-page">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></svg>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
@@ -118,7 +112,7 @@ export function initDemo(root: HTMLElement, language: 'en' | 'id') {
     status.textContent = practice.preview
       ? copy('Resume preview shown.', 'Pratinjau CV ditampilkan.')
       : copy('You can edit the example again.', 'Contoh bisa diedit lagi.')
-    if (!practice.preview) line.focus({ preventScroll: true })
+    if (!practice.preview) line.focus()
   }
   toggle.onclick = switchMode
   root.onkeydown = (event) => {

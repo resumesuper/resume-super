@@ -52,7 +52,11 @@ test('the job comparison, review, resume copies and paired documents are visible
   const pair = page.locator('.read-pair')
   for (const lang of ['en', 'id']) {
     await page.locator('#language').selectOption(lang)
-    await expect(tour.locator('.exhibit:visible')).toHaveCount(3)
+    for (const key of ['copies', 'comparison', 'review']) {
+      await page.locator('.tour-index [href="#' + key + '"]').press('Enter')
+      await expect(page.locator('#' + key + ' .exhibit')).toBeVisible()
+      await expect(tour.locator('.exhibit:visible')).toHaveCount(1)
+    }
     await expect(tour.locator('#job-copy h3')).toContainText(lang === 'id' ? 'CV untuk kafe' : 'For the café')
     await expect(tour.locator('.missing')).toHaveText(lang === 'id' ? 'Pemetaan GIS' : 'GIS mapping')
     await expect(tour.locator('.correction')).toContainText(
@@ -105,7 +109,9 @@ test.describe('reading the examples on a phone', () => {
     await page.goto('/#why')
     await page.evaluate(() => document.fonts.ready)
     for (const id of ['comparison', 'review', 'copies', 'letters']) {
+      if (id !== 'letters') await page.locator('.tour-index [href="#' + id + '"]').tap()
       const scene = page.locator('#' + id + ' :is(.exhibit,.papers)')
+      await expect(scene).toBeVisible()
       await scene.evaluate((el) => el.scrollIntoView({ block: 'center' }))
       await expect(scene).toBeInViewport({ ratio: 0.98 })
       expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
