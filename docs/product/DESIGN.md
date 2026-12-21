@@ -9,8 +9,9 @@ Use the [decision log](REFINEMENT.md) and [regression tests](../../tests/refine-
 - Give the page the most room. Lead with **Create my resume** for a new visitor and **Continue editing** for someone with saved work. Keep the local storage note next to these actions. The AI demo belongs with the practice examples and has a direct link in the navigation. See the [homepage decision log](HOMEPAGE.md).
 - Adapt to the work already present. An empty library starts with writing or guidance. A populated library prioritizes finding and opening a document. Show a storage problem in place of any assurance that saving works.
 - Ask for an order of sections before secondary setup actions. Use the same order on screen and in the DOM. Keep the chosen design editable. After guided approval, only ask for a name when it is blank.
+- Start with Content, Design and Actions. Let the writer pin Actions when there is room. Keep the current hint dismissible and recoverable. Offer help on the active bullet outside the printable page. Label the destination of a rewrite and keep private edits available before sign-in.
 - Keep one set of history controls. Place it by the writing actions on narrow phones and leave room for the save status. Reserve the dock height outside the scrolling workspace. Retain full-size editing and a visible escape from each dialog.
-- Distinguish **Make a copy**, **Compare a job** and **Tailor for a job**. Keep the private route visible when an AI action is unavailable. Confirm before discarding edited text. A successful last-credit rewrite starts with the result and still explains the reset.
+- Distinguish **Make a copy**, **Compare a job** and **Tailor a copy**. Keep the private route visible when an AI action is unavailable. Confirm before discarding edited text. A successful last-credit rewrite starts with the result and still explains the reset.
 - Put preflight checks and downloads together in Review. Label the two PDFs **My design PDF** and **Standard PDF**. A private backup may include hidden details and photos. Keep it separate from employer-facing formats.
 
 ## Homepage art direction

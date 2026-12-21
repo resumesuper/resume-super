@@ -2,6 +2,14 @@
 
 [Roadmap](../../ROADMAP.md) · [Milestones](MILESTONES.md) · **Proposed targets. Applicant sessions have not run.**
 
+## First visit to PDF
+
+Use five desktop sessions and five physical phones with fictional information. Include English and Indonesian, a phone with a short keyboard viewport and a keyboard-only desktop session. Aim for four of five in each group to open an accurate PDF without help within ten minutes. Record the first meaningful edit, wrong turns, time to download and any stray text. Keep observations separate from automated results.
+
+1. Start from the rotating example. Ask which design will open. Let the writer choose a quick start or guidance. Give them one contribution, a short phrase of context and an outcome. Ask how many bullets will print before opening the PDF.
+2. Have the writer skip an unused section, return to it, improve a bullet privately and undo. Check whether they find Actions, dismissed hints and the filename. Observe the phone keyboard while they select text, cancel a pending change and save a second one.
+3. Import the downloaded PDF in a fresh profile. Verify the project title, organization and bullet assignments. Then ask for an independent application to a new job. Before any simulated request, ask which words will be shared, what it costs and which document will change. Have the writer reopen the original.
+
 ## Guided tailoring and sign-in
 
 Run the [journey checklist](UX-AUDIT.md#checklist-for-every-changed-flow) with each change. Start with no documents, paste a job and leave for import. Cancel the picker, return, complete the import and find the preserved job. Try an empty resume too. Ask where the text will go on close and reload. Verify that practice never prompts for sign-in or consumes an AI credit.

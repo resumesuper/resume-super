@@ -12,7 +12,7 @@ The returning screen offered six actions around the storage note. Guide and Cont
 | Saved draft | Continue editing | New resume alongside it, followed by equal links for import and guidance |
 | Last draft moved to Trash | Create my resume | Restore the first-visit order and skip target. Check again on return to the page. |
 
-The first button and first skip destination change together. A visitor can still select a style for a new document without altering an existing one. The storage note closes the group. A separate ResumeSuper AI invitation follows the practice tools. The navigation and illustrated tool index also lead directly to the demo. The invitation hides when that demo is already open.
+The first button and first skip destination change together. Rail is the default for both the quick start and the guide. Rotation changes the sample only. An explicit choice sets the design for both routes and leaves existing documents alone. The storage note closes the group. A separate ResumeSuper AI invitation follows the practice tools. The navigation and illustrated tool index also lead directly to the demo. The invitation hides when that demo is already open.
 
 The original [AI mark](../../public/intelligence.svg) uses two folds around a small star. Its teal, blue and violet connect the action in the navigation with the account, job and writing tools. The demo shows how the same facts lead to different wording for two roles. Explain the prewritten example before offering a live tool. Keep review and consent explicit. See the [shared control guide](DESIGN.md#shared-styles) and [verification record](DELIVERY.md#shared-controls-and-resumesuper-ai).
 

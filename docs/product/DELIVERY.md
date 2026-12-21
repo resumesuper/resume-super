@@ -6,6 +6,31 @@
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
+## From first visit to PDF
+
+This build includes the shared controls and homepage work through `3de4309`. Use the [same local homepage](http://127.0.0.1:5173/) for the combined experience. Automatic previews leave Rail selected. Choosing a design sets both starts. Setup keeps the section choices and template visible. **Other ways to start** holds the guide, studio, examples and import. Restore a backup from My documents.
+
+**Writing.** The editor starts with Actions beside Design and lets the writer pin that panel at 1240px and above. Dismissed hints can be reopened from Help. A bullet offers a private edit first, with an optional, separately approved rewrite. On phones the pending line stays in the sheet until the writer saves it. The guide collects optional detail with the task, counts printable bullets, allows combining lines and offers early review. For the single-job scenario, the full route took ten screens, down from twelve. Review after one job takes seven screens including final approval.
+
+**Files and copies.** The quick download remains available without a review or account. For a default title and a filled name, the filename suggestion uses the applicant’s name. The editor displays export progress even when only the PDF label fits. Import now flags likely missing bullet markers, allows reclassification, labels the detected fields and offers a direct return to a pending job. Matching keeps private comparison available alongside the optional AI path. The request shows the selected lines, price and consent. The approval distinguishes the current resume, a pending phone edit and a new copy.
+
+**Observed in isolated Chrome.** The local walkthrough used fictional applicants, a 1440 × 900 desktop and touch emulation at 390 × 844 in English and 320 × 640 in Indonesian. The editor also ran at 1230px and 1366px. Text extraction and page renders confirmed that the guided task, shift and outcome printed as a single bullet. Reimporting a two-column Rail PDF preserved the project contribution as a bullet. A private comparison made zero generation requests. The simulated job match and rewrite used two requests, the downloaded copy omitted submission instructions and the original retained its wording. Local captures, PDFs and logs are in `tmp/journey-v2/`.
+
+| Measured height in CSS pixels | Earlier walkthrough | Combined build |
+|---|---:|---:|
+| Setup on 390px phone | 668 | 576 |
+| Project bullet on 390px phone | 432 | 299 |
+| Setup on 320px phone | 563 | 497 |
+| Project bullet on 320px phone | 451 | 299 |
+| AI match content in a 743px panel | 1,192 | 957 |
+| AI rewrite request on 390px phone | 782 | 642 |
+
+**Startup and performance.** In Chrome at 1440px the English and Indonesian gzip totals were respectively 34,212 and 34,212 bytes for home, 44,729 and 46,088 for the empty dashboard, 47,404 and 48,763 for the returning dashboard and 48,064 and 49,423 for the example editor. The 50,000-byte limit leaves little space on the last route. The deferred PDF chunks still trigger a Vite size warning. With the same throttling as the earlier control measurements, five cold runs of `npm run measure` gave medians of 871 ms for home, 1,068 ms for the dashboard, 741 ms for the editor and 319 ms for the first field. First and repeat PDF generation took 1,806 and 365 ms. The 95th percentile of 100 edits was 23.8 ms.
+
+**Verification.** The final `npm run verify` passed formatting, TypeScript, the production build, 460 Chrome tests, 256 WebKit tests and 256 Firefox tests. The [guest journeys](../../tests/home-download.spec.ts) check both screen sizes, private writing, undo or cancel, visible progress, suggested filename and downloaded text. [Guided writing](../../tests/interview.spec.ts), [field mapping](../../tests/import.spec.ts) and [job handoff](../../tests/ai-first-application.spec.ts) exercise the other starts. An earlier test had closed an already reopened comparison menu. It now checks the expanded state and focus on return. An independent guest run on the development origin at 1440 × 900 and 390 × 844 reached a readable PDF from home with no external requests.
+
+**Limits.** Import uses wording and position to flag ambiguous lines. A different document can still need corrections. The job match still requires scrolling to review all the text. These runs used simulated sign-in and AI. Real keyboards, screen readers, live model quality and first-time applicant success need separate [observation](VALIDATION.md#first-visit-to-pdf).
+
 ## Shared controls and ResumeSuper AI
 
 The [interface guide](DESIGN.md) and [local examples](http://127.0.0.1:5173/docs/product/controls.html) cover buttons, fields, filters, dialog actions and keyboard states. The first homepage action now follows the saved draft state. The dashboard emphasizes opening a single saved document. The editor groups the two download controls and gives the sample a clear start action. The original AI mark links the practice example, account and assisted writing tools. The template renderer, exports, storage, service and consent logic are unchanged.
@@ -164,7 +189,7 @@ Deferring editing code keeps the dashboard within budget and adds a request befo
 
 ## Job link to PDF
 
-**Import.** [Tailor for a job](../../README.md#tailor-for-a-job) accepts a description or public Greenhouse, Lever or SmartRecruiters link. Loading a job and accepting its editable preview are separate actions. A live check from the local build in an isolated Chrome profile loaded one listing each from Lever US, Lever EU, SmartRecruiters and Greenhouse EU. The four descriptions ranged from 2,262 to 6,502 characters and each reached local comparison. Board access varies by listing. The [import tests](../../tests/ai-import.spec.ts) use simulated responses to check unsupported links, dropped tracking data, expired posts and failures without losing existing text. Paste remains available.
+**Import.** [Tailor for a job](../../README.md#tailor-a-copy) accepts a description or public Greenhouse, Lever or SmartRecruiters link. Loading a job and accepting its editable preview are separate actions. A live check from the local build in an isolated Chrome profile loaded one listing each from Lever US, Lever EU, SmartRecruiters and Greenhouse EU. The four descriptions ranged from 2,262 to 6,502 characters and each reached local comparison. Board access varies by listing. The [import tests](../../tests/ai-import.spec.ts) use simulated responses to check unsupported links, dropped tracking data, expired posts and failures without losing existing text. Paste remains available.
 
 **Matching.** A writer can shorten a long excerpt on the device after redacting it. The local matcher uses the quoted requirement and visible examples. It distinguishes common tasks and tools across languages, flags submission instructions and explains the proposed match. See [bilingual results and limitations](AI-RESEARCH.md#bilingual-matching-trials). A person still checks each suggestion. A missing example can be skipped or added manually to a visible entry.
 
