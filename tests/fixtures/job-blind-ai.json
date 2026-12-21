@@ -1,0 +1,2611 @@
+[
+  {
+    "id": "blind-en-001",
+    "cost": 686091,
+    "requirements": [
+      {
+        "quote": "You need experience reading stories aloud or leading group singing.",
+        "level": "unclear",
+        "phrase": "read stories aloud",
+        "translation": "baca cerita secara suara mendadak"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-002",
+    "cost": 1007165,
+    "requirements": [
+      {
+        "quote": "Cinema usher",
+        "level": "unclear",
+        "phrase": "welcomed audience",
+        "translation": "membuat selamat kepada penonton"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-003",
+    "cost": 671307,
+    "requirements": [
+      {
+        "quote": "Experience setting an advertising budget is preferred.",
+        "level": "preferred",
+        "phrase": "set advertising budget",
+        "translation": "menetapkan anggaran iklan"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-004",
+    "cost": 669766,
+    "requirements": [
+      {
+        "quote": "You must have issued airline tickets.",
+        "level": "required",
+        "phrase": "issued airline tickets",
+        "translation": "mengeluarkan tiket penerbangan"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-005",
+    "cost": 636841,
+    "requirements": [
+      {
+        "quote": "It would be a plus if you've written press releases.",
+        "level": "preferred",
+        "phrase": "prepared press releases",
+        "translation": "menyusun press release"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-006",
+    "cost": 692257,
+    "requirements": [
+      {
+        "quote": "You'll need to have served a formal dinner or staffed a buffet.",
+        "level": "unclear",
+        "phrase": "served formal dinner",
+        "translation": "melayani makan malam resor"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-007",
+    "cost": 645457,
+    "requirements": [
+      {
+        "quote": "Candidates must have drawn comic strips or designed book covers.",
+        "level": "unclear",
+        "phrase": "created comic strips",
+        "translation": "membuat komik strip"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-008",
+    "cost": 655616,
+    "requirements": [
+      {
+        "quote": "You must have hands-on experience trimming dogs' nails.",
+        "level": "required",
+        "phrase": "trimmed dog nails",
+        "translation": "menggosok kulit anjing"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-009",
+    "cost": 675932,
+    "requirements": [
+      {
+        "quote": "You must be able to weigh fresh produce for customers.",
+        "level": "unclear",
+        "phrase": "weigh fresh produce",
+        "translation": "mengukur hasil panen segar"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-010",
+    "cost": 683007,
+    "requirements": [
+      {
+        "quote": "You'll collect feedback from participants after workshops.",
+        "level": "unclear",
+        "phrase": "gather participant feedback",
+        "translation": "mengumpulkan umpan balik peserta"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-011",
+    "cost": 925899,
+    "requirements": [
+      {
+        "quote": "Front office runner",
+        "level": "unclear",
+        "phrase": "performed document delivery",
+        "translation": "mengirimkan dokumen"
+      },
+      {
+        "quote": "This role delivers sealed documents between branch offices.",
+        "level": "preferred",
+        "phrase": "handled document transfer",
+        "translation": "mengelola transfer dokumen"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-012",
+    "cost": 700874,
+    "requirements": [
+      {
+        "quote": "Applicants need to have reconciled bank statements or processed staff expense claims.",
+        "level": "unclear",
+        "phrase": "reconciled bank statements",
+        "translation": "merekonsilirkan statemen bank"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-013",
+    "cost": 684549,
+    "requirements": [
+      {
+        "quote": "You'll follow up with customers about overdue invoices.",
+        "level": "required",
+        "phrase": "follow up on overdue invoices",
+        "translation": "menantang tagihan yang berlaju"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-014",
+    "cost": 660241,
+    "requirements": [
+      {
+        "quote": "Please submit a photograph of a dessert you made along with your application.",
+        "level": "instruction",
+        "phrase": "submit dessert photo",
+        "translation": "kirim foto pisang goreng"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-015",
+    "cost": 662691,
+    "requirements": [
+      {
+        "quote": "You'll pull expired stock from the shelves.",
+        "level": "unclear",
+        "phrase": "removed expired stock",
+        "translation": "mengambil stok berlalu"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-016",
+    "cost": 738424,
+    "requirements": [
+      {
+        "quote": "Experience introducing nervous dogs to new people would be a plus.",
+        "level": "unclear",
+        "phrase": "introduced nervous dogs to new people",
+        "translation": "mengkenal anjing nervosa dengan orang baru"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-017",
+    "cost": 683007,
+    "requirements": [
+      {
+        "quote": "You'll photograph damage before tenants move in.",
+        "level": "unclear",
+        "phrase": "photograph property damage",
+        "translation": "mengambil foto kerusakan properti"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-018",
+    "cost": 715024,
+    "requirements": [
+      {
+        "quote": "Experience checking facts in news articles is a plus.",
+        "level": "unclear",
+        "phrase": "checked facts in news articles",
+        "translation": "menguji fakta di artikel berita"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-019",
+    "cost": 635299,
+    "requirements": [
+      {
+        "quote": "The role requires experience repairing cables or soldering connectors.",
+        "level": "unclear",
+        "phrase": "repair cables",
+        "translation": "mengganti saluran data"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-020",
+    "cost": 672849,
+    "requirements": [
+      {
+        "quote": "Experience testing aquarium water quality is a plus.",
+        "level": "unclear",
+        "phrase": "tested aquarium water quality",
+        "translation": "menguji kualitas air aquarium"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-021",
+    "cost": 1007165,
+    "requirements": [
+      {
+        "quote": "Apprentice tailor",
+        "level": "unclear",
+        "phrase": "assisted in tailoring",
+        "translation": "membantu dalam menggosok kaos"
+      },
+      {
+        "quote": "Our apprentices shorten trouser legs to fit customers.",
+        "level": "preferred",
+        "phrase": "adjusted trouser lengths",
+        "translation": "menyesuaikan panjang celana pant length"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-022",
+    "cost": 720557,
+    "requirements": [
+      {
+        "quote": "You'll referee weekend football matches.",
+        "level": "required",
+        "phrase": "referee weekend football matches",
+        "translation": "men refereeskan pertandingan sepakbola mingguan"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-023",
+    "cost": 718107,
+    "requirements": [
+      {
+        "quote": "We require experience growing plants from seed or taking cuttings.",
+        "level": "unclear",
+        "phrase": "experience growing plants from seed",
+        "translation": "pengalaman pertumbuhan tumbuhan dari biji"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-024",
+    "cost": 857874,
+    "requirements": [
+      {
+        "quote": "Apprentice electrician",
+        "level": "required",
+        "phrase": "bring training certificate",
+        "translation": "bawa surat trainings"
+      },
+      {
+        "quote": "Bring a copy of your training certificate to the interview.",
+        "level": "preferred",
+        "phrase": "send CV",
+        "translation": "kirim CV"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-025",
+    "cost": 645457,
+    "requirements": [
+      {
+        "quote": "We prefer applicants with experience preparing price quotes for clients.",
+        "level": "preferred",
+        "phrase": "prepared price quotes",
+        "translation": "membuat kutipan harga"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-026",
+    "cost": 915741,
+    "requirements": [
+      {
+        "quote": "Pet care attendant",
+        "level": "required",
+        "phrase": "provided pet care",
+        "translation": "menangani harta peliharaan"
+      },
+      {
+        "quote": "You need experience bathing cats or brushing dogs.",
+        "level": "unclear",
+        "phrase": "bathed cats",
+        "translation": "menyaring kucing"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-027",
+    "cost": 672849,
+    "requirements": [
+      {
+        "quote": "The role requires prior experience calculating overtime pay.",
+        "level": "required",
+        "phrase": "calculated overtime pay",
+        "translation": "menghitung upah luar jam"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-028",
+    "cost": 736882,
+    "requirements": [
+      {
+        "quote": "This position records how many units fail inspection each day.",
+        "level": "unclear",
+        "phrase": "records daily inspection failures",
+        "translation": "mengcatat kegagalan inspeksi setiap hari"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-029",
+    "cost": 700241,
+    "requirements": [
+      {
+        "quote": "Experience drawing floor plans is desirable.",
+        "level": "unclear",
+        "phrase": "experience drawing floor plans",
+        "translation": "pengalaman merencanakan latar bangunan"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-030",
+    "cost": 674391,
+    "requirements": [
+      {
+        "quote": "Include a sample translation with your résumé.",
+        "level": "unclear",
+        "phrase": "included translation sample",
+        "translation": "menambahkan contoh penerjemahan"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-031",
+    "cost": 959457,
+    "requirements": [
+      {
+        "quote": "Kitchen porter",
+        "level": "unclear",
+        "phrase": "kitchen porter duties",
+        "translation": "tugas porteur kamar"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-032",
+    "cost": 718107,
+    "requirements": [
+      {
+        "quote": "Experience rebooking passengers after flight cancellations would be helpful.",
+        "level": "unclear",
+        "phrase": "assisted with rebooking passengers",
+        "translation": "membantu mereservasi penumpang"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-033",
+    "cost": 677474,
+    "requirements": [
+      {
+        "quote": "Being able to give directions in English would be an advantage.",
+        "level": "preferred",
+        "phrase": "provided English directions",
+        "translation": "memberikan arah dalam bahasa Inggris"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-034",
+    "cost": 1069657,
+    "requirements": [
+      {
+        "quote": "Library page",
+        "level": "unclear",
+        "phrase": "performed library duties",
+        "translation": "melaksanakan tugas pustaka"
+      },
+      {
+        "quote": "You must be comfortable shelving books by call number.",
+        "level": "required",
+        "phrase": "shelved books by call number",
+        "translation": "menggantikan buku berdasarkan nomor referensi"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-035",
+    "cost": 650082,
+    "requirements": [
+      {
+        "quote": "Candidates must have operated a mixing desk or recorded interviews in the field.",
+        "level": "unclear",
+        "phrase": "operated mixing desk",
+        "translation": "membuatkan desk mixing"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-036",
+    "cost": 925899,
+    "requirements": [
+      {
+        "quote": "Warehouse picker",
+        "level": "unclear",
+        "phrase": "picked goods in warehouse",
+        "translation": "mengambil barang di godong"
+      },
+      {
+        "quote": "A record of using handheld barcode scanners is essential.",
+        "level": "required",
+        "phrase": "used handheld barcode scanners",
+        "translation": "menggunakan barcode handheld"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-037",
+    "cost": 671307,
+    "requirements": [
+      {
+        "quote": "Applicants must have conducted interviews with farmers.",
+        "level": "required",
+        "phrase": "conducted farmer interviews",
+        "translation": "melakukan wawancara dengan petani"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-038",
+    "cost": 655616,
+    "requirements": [
+      {
+        "quote": "Applicants need experience writing a newsletter or hosting a podcast.",
+        "level": "unclear",
+        "phrase": "created newsletter content",
+        "translation": "membuat isi surat kabar"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-039",
+    "cost": 802457,
+    "requirements": [
+      {
+        "quote": "You need to have dressed mannequins or installed window graphics.",
+        "level": "unclear",
+        "phrase": "dressed mannequins",
+        "translation": "menyusun manekin kaosan bergambar ukuran pakaian"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-040",
+    "cost": 729807,
+    "requirements": [
+      {
+        "quote": "We prefer people who have prepared meals for children with food allergies.",
+        "level": "preferred",
+        "phrase": "prepared meals for children with allergies",
+        "translation": "membuat makanan untuk anak dengan alergi"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-041",
+    "cost": 715024,
+    "requirements": [
+      {
+        "quote": "Experience planning activities for rainy days is a bonus.",
+        "level": "unclear",
+        "phrase": "planned rainy day activities",
+        "translation": "menciptakan aktivitas untuk hari hujan"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-042",
+    "cost": 652532,
+    "requirements": [
+      {
+        "quote": "You must be able to repair sewing machines.",
+        "level": "required",
+        "phrase": "repair sewing machines",
+        "translation": "mendapatkan mesin menggosok"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-043",
+    "cost": 677474,
+    "requirements": [
+      {
+        "quote": "The service desk sets up new printers on the office network.",
+        "level": "unclear",
+        "phrase": "configured printers network",
+        "translation": "mengatur printer jaringan perusahaan"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-044",
+    "cost": 669766,
+    "requirements": [
+      {
+        "quote": "The associate assembles display furniture.",
+        "level": "unclear",
+        "phrase": "assembles display furniture",
+        "translation": "membuat papan sinyal"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-045",
+    "cost": 667316,
+    "requirements": [
+      {
+        "quote": "Applicants must have digitized film negatives or restored old photographs.",
+        "level": "unclear",
+        "phrase": "digitized film negatives",
+        "translation": "mengdigitisasi negatif film"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-046",
+    "cost": 983766,
+    "requirements": [
+      {
+        "quote": "Records clerk",
+        "level": "unclear",
+        "phrase": "performed record keeping",
+        "translation": "melakukan pelayanan kewajiban catatan"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-047",
+    "cost": 694707,
+    "requirements": [
+      {
+        "quote": "We value previous experience guiding visitors with limited vision.",
+        "level": "preferred",
+        "phrase": "guided visually impaired visitors",
+        "translation": "mengemudi para pelanggan pandang rendah"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-048",
+    "cost": 672849,
+    "requirements": [
+      {
+        "quote": "You must have raised purchase orders for supplies.",
+        "level": "required",
+        "phrase": "raised purchase orders",
+        "translation": "mengeluarkan surat pesanan pesanan"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-049",
+    "cost": 690082,
+    "requirements": [
+      {
+        "quote": "You'll approve employee leave requests.",
+        "level": "required",
+        "phrase": "approve employee leave requests",
+        "translation": "menyetujui permohonan cuti karyawan"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-050",
+    "cost": 716566,
+    "requirements": [
+      {
+        "quote": "Our coordinator arranges cover when volunteers call in sick.",
+        "level": "unclear",
+        "phrase": "arranges volunteer coverage",
+        "translation": "mengatur pengganti untuk kegembiraan"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-051",
+    "cost": 927440,
+    "requirements": [
+      {
+        "quote": "Restaurant host",
+        "level": "unclear",
+        "phrase": "greet guests",
+        "translation": "mengutip tamu"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-052",
+    "cost": 918824,
+    "requirements": [
+      {
+        "quote": "Legal support clerk",
+        "level": "required",
+        "phrase": "provided legal support",
+        "translation": "memberikan dukungan hukum"
+      },
+      {
+        "quote": "You must have experience redacting sensitive information from documents.",
+        "level": "required",
+        "phrase": "redacted sensitive info",
+        "translation": "merekab data sensitif"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-053",
+    "cost": 675932,
+    "requirements": [
+      {
+        "quote": "Experience scheduling posts in advance is a nice-to-have.",
+        "level": "preferred",
+        "phrase": "scheduled posts ahead of time",
+        "translation": "menjadikan postingan sebelum waktu"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-054",
+    "cost": 1037640,
+    "requirements": [
+      {
+        "quote": "Night auditor",
+        "level": "unclear",
+        "phrase": "performed night auditing duties",
+        "translation": "melaksanakan tugas auditor malam"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-055",
+    "cost": 936057,
+    "requirements": [
+      {
+        "quote": "Warehouse returns clerk",
+        "level": "unclear",
+        "phrase": "inspected returned goods",
+        "translation": "menginspeksi barang pengembalian"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-056",
+    "cost": 665774,
+    "requirements": [
+      {
+        "quote": "You need to have translated letters or interpreted at meetings.",
+        "level": "unclear",
+        "phrase": "translated letters",
+        "translation": "menerjemahkan surat-suratnya"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-057",
+    "cost": 633757,
+    "requirements": [
+      {
+        "quote": "Upload a short demo reel through our careers page.",
+        "level": "required",
+        "phrase": "upload demo reel",
+        "translation": "unggah reel pendem"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-058",
+    "cost": 658699,
+    "requirements": [
+      {
+        "quote": "You must have led walking tours or given talks about local history.",
+        "level": "unclear",
+        "phrase": "led walking tours",
+        "translation": "memimpikan tur berjalan lokal"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-059",
+    "cost": 715024,
+    "requirements": [
+      {
+        "quote": "Previous experience adjusting eyeglass frames is required.",
+        "level": "required",
+        "phrase": "adjusted eyeglass frames",
+        "translation": "menerapkan penggantian kaca cermin"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-060",
+    "cost": 741507,
+    "requirements": [
+      {
+        "quote": "Familiarity with removing duplicate records in spreadsheets is an advantage.",
+        "level": "unclear",
+        "phrase": "removed duplicate records in spreadsheets",
+        "translation": "menghapus rekord saling duplikat dalam spreadsheet"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-061",
+    "cost": 703324,
+    "requirements": [
+      {
+        "quote": "The team handles requests to extend guest stays.",
+        "level": "unclear",
+        "phrase": "handled guest stay extensions",
+        "translation": "mengelola perpanjangan cuti tim"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-062",
+    "cost": 684549,
+    "requirements": [
+      {
+        "quote": "Candidates must be able to replace a broken spoke.",
+        "level": "unclear",
+        "phrase": "replace broken spoke",
+        "translation": "ganti potongan kerangka yang rusak"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-063",
+    "cost": 603282,
+    "requirements": [
+      {
+        "quote": "Candidates must have created logos or designed product packaging.",
+        "level": "unclear",
+        "phrase": "created logos",
+        "translation": "membuat logo"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-064",
+    "cost": 628224,
+    "requirements": [
+      {
+        "quote": "Use the exhibition title as the subject line of your email application.",
+        "level": "unclear",
+        "phrase": "Compose email subject",
+        "translation": "Buat judul email"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-065",
+    "cost": 674391,
+    "requirements": [
+      {
+        "quote": "Experience dealing with customer complaints by email is preferred.",
+        "level": "preferred",
+        "phrase": "Handled customer email complaints",
+        "translation": "Mengelola komplain email pelanggan"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-066",
+    "cost": 652532,
+    "requirements": [
+      {
+        "quote": "The office contacts families when students miss class.",
+        "level": "unclear",
+        "phrase": "contacted families",
+        "translation": "menghubungi keluarga"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-067",
+    "cost": 697791,
+    "requirements": [
+      {
+        "quote": "Either planning delivery routes or tracking shipments in transit is required.",
+        "level": "unclear",
+        "phrase": "planned delivery routes",
+        "translation": "merencanakan jalur pengiriman barang"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-068",
+    "cost": 915741,
+    "requirements": [
+      {
+        "quote": "Front desk clerk",
+        "level": "unclear",
+        "phrase": "greet guests",
+        "translation": "mengutip tamu"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-069",
+    "cost": 662691,
+    "requirements": [
+      {
+        "quote": "The clerk checks timesheets for missing breaks.",
+        "level": "unclear",
+        "phrase": "checked timesheets",
+        "translation": "menggugat jam kerja"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-070",
+    "cost": 625141,
+    "requirements": [
+      {
+        "quote": "You must have laid turf or pruned fruit trees.",
+        "level": "unclear",
+        "phrase": "laid turf",
+        "translation": "menyiram turf"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-071",
+    "cost": 643916,
+    "requirements": [
+      {
+        "quote": "You must know how to adjust a coffee grinder.",
+        "level": "unclear",
+        "phrase": "adjusted coffee grinder",
+        "translation": "mengatur grinder kopi"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-072",
+    "cost": 983766,
+    "requirements": [
+      {
+        "quote": "Laundry attendant",
+        "level": "unclear",
+        "phrase": "performed laundry attendant duties",
+        "translation": "melakukan tugas attendant laundry"
+      },
+      {
+        "quote": "The job involves sorting laundry by color.",
+        "level": "preferred",
+        "phrase": "sorted laundry by color",
+        "translation": "mengurut capai berdasarkan warna"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-073",
+    "cost": 671307,
+    "requirements": [
+      {
+        "quote": "Experience repairing damaged books would be useful.",
+        "level": "unclear",
+        "phrase": "experience repairing books",
+        "translation": "pengalaman memperbaiki buku"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-074",
+    "cost": 933607,
+    "requirements": [
+      {
+        "quote": "Community center receptionist",
+        "level": "unclear",
+        "phrase": "greet visitors",
+        "translation": "mengutip para pengunjung"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-075",
+    "cost": 703324,
+    "requirements": [
+      {
+        "quote": "State your weekend availability on the application form.",
+        "level": "unclear",
+        "phrase": "provide weekend availability",
+        "translation": "menyediakan disponibilitas akhir minggu"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-076",
+    "cost": 704866,
+    "requirements": [
+      {
+        "quote": "The position requires experience measuring parts with calipers.",
+        "level": "required",
+        "phrase": "measured parts with calipers",
+        "translation": "mengukur bagian dengan kalibrer"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-077",
+    "cost": 652532,
+    "requirements": [
+      {
+        "quote": "We prefer candidates who have calibrated pipettes.",
+        "level": "preferred",
+        "phrase": "calibrated pipettes",
+        "translation": "mengkalibrasi pipette"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-078",
+    "cost": 622057,
+    "requirements": [
+      {
+        "quote": "You'll issue refunds for unused parking passes.",
+        "level": "unclear",
+        "phrase": "issued refunds",
+        "translation": "mengeluarkan refund"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-079",
+    "cost": 686091,
+    "requirements": [
+      {
+        "quote": "We'd love to see experience negotiating rates with venues.",
+        "level": "preferred",
+        "phrase": "negotiated venue rates",
+        "translation": "menegotiasi tarif tempat acara"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-080",
+    "cost": 936057,
+    "requirements": [
+      {
+        "quote": "Courier office clerk",
+        "level": "unclear",
+        "phrase": "performed office duties",
+        "translation": "melaksanakan tugas kantor"
+      },
+      {
+        "quote": "The clerk calls recipients to confirm delivery addresses.",
+        "level": "required",
+        "phrase": "contacted recipients",
+        "translation": "menghubungi penerima"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-081",
+    "cost": 701782,
+    "requirements": [
+      {
+        "quote": "Applicants must have authorized payments to suppliers.",
+        "level": "required",
+        "phrase": "process authorized supplier payments",
+        "translation": "proses pembayaran pemasok yang diijinkan"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-082",
+    "cost": 1050882,
+    "requirements": [
+      {
+        "quote": "Housekeeping attendant",
+        "level": "unclear",
+        "phrase": "performed housekeeping duties",
+        "translation": "melakukan tugas penggambaran rumah tangga"
+      },
+      {
+        "quote": "You must know how to make beds with hospital corners.",
+        "level": "required",
+        "phrase": "made hospital corner beds",
+        "translation": "membuat kamari dengan sudut rumah sakit"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-083",
+    "cost": 691624,
+    "requirements": [
+      {
+        "quote": "The researcher observes people testing a prototype.",
+        "level": "unclear",
+        "phrase": "observed prototype testing",
+        "translation": "melakukan pengamatan uji prototipe"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-084",
+    "cost": 632216,
+    "requirements": [
+      {
+        "quote": "You'll explain policy exclusions to callers.",
+        "level": "required",
+        "phrase": "explained policy exclusions",
+        "translation": "menerangkan exclusion policy"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-085",
+    "cost": 993015,
+    "requirements": [
+      {
+        "quote": "Café team member",
+        "level": "unclear",
+        "phrase": "worked in coffee team",
+        "translation": "berpartisipasi dalam tim kafe"
+      },
+      {
+        "quote": "The successful candidate must be able to steam milk for coffee drinks.",
+        "level": "required",
+        "phrase": "steamed milk for coffee",
+        "translation": "memasak susu untuk kopi"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-086",
+    "cost": 1040724,
+    "requirements": [
+      {
+        "quote": "Parking attendant",
+        "level": "unclear",
+        "phrase": "parking attendant duties",
+        "translation": "tugas penjaga tempat parkir"
+      },
+      {
+        "quote": "All applicants must be able to direct vehicles into parking spaces.",
+        "level": "required",
+        "phrase": "direct vehicles into parking spaces",
+        "translation": "menyeuakkan kendaraan ke tempat parkir"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-087",
+    "cost": 704866,
+    "requirements": [
+      {
+        "quote": "The assistant matches incoming referrals to existing patient files.",
+        "level": "unclear",
+        "phrase": "matched referrals",
+        "translation": "menyetarikan pujian ke file pasien yang ada"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-088",
+    "cost": 716566,
+    "requirements": [
+      {
+        "quote": "Prior experience forecasting demand for spare parts is a plus.",
+        "level": "unclear",
+        "phrase": "analyzed spare parts demand",
+        "translation": "menganalisis permintaan bahan bakar"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-089",
+    "cost": 711941,
+    "requirements": [
+      {
+        "quote": "You must have operated a commercial dishwasher.",
+        "level": "required",
+        "phrase": "operated commercial dishwasher",
+        "translation": "mengoperasikan mesin pembersih komersial"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-090",
+    "cost": 636841,
+    "requirements": [
+      {
+        "quote": "You must be able to balance the till at closing time.",
+        "level": "required",
+        "phrase": "balanced cash register",
+        "translation": "mengimbangi kasir"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-091",
+    "cost": 645457,
+    "requirements": [
+      {
+        "quote": "List two professional references at the end of your application.",
+        "level": "unclear",
+        "phrase": "provide professional references",
+        "translation": "tunjukkan referensi profesional"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-092",
+    "cost": 674391,
+    "requirements": [
+      {
+        "quote": "Experience designing wedding bouquets would be a bonus.",
+        "level": "unclear",
+        "phrase": "designed wedding bouquets",
+        "translation": "desain tangga pemanasan"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-093",
+    "cost": 699332,
+    "requirements": [
+      {
+        "quote": "Email your cover letter and résumé as a single PDF.",
+        "level": "unclear",
+        "phrase": "send cover letter and resume",
+        "translation": "kirim surat motivasi dan CV sebagai PDF"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-094",
+    "cost": 946216,
+    "requirements": [
+      {
+        "quote": "Clinic receptionist",
+        "level": "unclear",
+        "phrase": "welcomes patients",
+        "translation": "mengutamakan pelanggan"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-095",
+    "cost": 697791,
+    "requirements": [
+      {
+        "quote": "Please attach a portfolio of five recent portraits to your application.",
+        "level": "required",
+        "phrase": "submit portfolio of recent portraits",
+        "translation": "kirim portofolio 5 portret baru"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-096",
+    "cost": 661149,
+    "requirements": [
+      {
+        "quote": "Prior work calculating sales tax is preferred.",
+        "level": "preferred",
+        "phrase": "calculated sales tax",
+        "translation": "menghitung pajak penjualan"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-097",
+    "cost": 643916,
+    "requirements": [
+      {
+        "quote": "The associate trains new hires to pack fragile orders.",
+        "level": "unclear",
+        "phrase": "trained new hires",
+        "translation": "melatih karyawan baru"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-098",
+    "cost": 630674,
+    "requirements": [
+      {
+        "quote": "Experience adding captions to videos is desirable.",
+        "level": "preferred",
+        "phrase": "added video captions",
+        "translation": "mengTambahkan caption video"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-099",
+    "cost": 889890,
+    "requirements": [
+      {
+        "quote": "Seafood counter clerk",
+        "level": "unclear",
+        "phrase": "assist customers",
+        "translation": "mengajukan pelanggan"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-100",
+    "cost": 635299,
+    "requirements": [
+      {
+        "quote": "Our team transfers contacts from old phones to new ones.",
+        "level": "unclear",
+        "phrase": "transferred contacts",
+        "translation": "mengtransfer kontak"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-101",
+    "cost": 1021949,
+    "requirements": [
+      {
+        "quote": "Bakery apprentice",
+        "level": "unclear",
+        "phrase": "Bakery apprentice role",
+        "translation": "posisi lulusan toko kek"
+      },
+      {
+        "quote": "Applicants must have mixed bread dough or shaped loaves by hand.",
+        "level": "unclear",
+        "phrase": "mixed bread dough",
+        "translation": "memesedehkan doh roti dengan tangan"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-102",
+    "cost": 978232,
+    "requirements": [
+      {
+        "quote": "Entry-level journalist",
+        "level": "unclear",
+        "phrase": "performed journalism tasks",
+        "translation": "melaksanakan tugas wartawan entry-level"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-103",
+    "cost": 920365,
+    "requirements": [
+      {
+        "quote": "Studio production runner",
+        "level": "unclear",
+        "phrase": "build set",
+        "translation": "membangun set"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-104",
+    "cost": 661149,
+    "requirements": [
+      {
+        "quote": "Experience issuing invoices to clients is mandatory.",
+        "level": "required",
+        "phrase": "issued invoices to clients",
+        "translation": "mengirim fakturan kepada pelanggan"
+      }
+    ]
+  },
+  {
+    "id": "blind-en-105",
+    "cost": 709491,
+    "requirements": [
+      {
+        "quote": "You'll need experience running a paper cutter or a binding machine.",
+        "level": "unclear",
+        "phrase": "operated paper cutter",
+        "translation": "mengoperasikan mesin potong kertas"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-001",
+    "cost": 749849,
+    "requirements": [
+      {
+        "quote": "Pelamar wajib bisa mencocokkan uang di laci dengan laporan penjualan saat tutup kasir.",
+        "level": "required",
+        "phrase": "match cash drawer with sales report",
+        "translation": "cocokkan lemari uang dengan laporan penjualan"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-002",
+    "cost": 1025665,
+    "requirements": [
+      { "quote": "Pramusaji", "level": "unclear", "phrase": "Pramusaji", "translation": "Pramusaji" },
+      {
+        "quote": "Pengalaman menyajikan makanan di acara prasmanan menjadi nilai tambah.",
+        "level": "preferred",
+        "phrase": "experience presenting food at events",
+        "translation": "pengalaman menyajikan makanan di acara prasmanan"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-003",
+    "cost": 718741,
+    "requirements": [
+      {
+        "quote": "Tugas sehari-hari mencakup pencatatan barang retur dari toko.",
+        "level": "unclear",
+        "phrase": "daily tasks include tracking returned items",
+        "translation": "melakukan pengecekan barang kembali"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-004",
+    "cost": 631941,
+    "requirements": [
+      {
+        "quote": "Kandidat boleh memilih antara menyunting warna foto dan membuat tata letak album.",
+        "level": "unclear",
+        "phrase": "edit photos",
+        "translation": "mengedit foto"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-005",
+    "cost": 701507,
+    "requirements": [
+      {
+        "quote": "Anda harus mampu mengatur ulang jadwal pasien saat dokter berhalangan.",
+        "level": "unclear",
+        "phrase": "reschedule patient appointments",
+        "translation": "merejurukan jam kelamahan pasien"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-006",
+    "cost": 755382,
+    "requirements": [
+      {
+        "quote": "Kami lebih menyukai pelamar yang pernah menawar harga bahan baku dengan pemasok.",
+        "level": "preferred",
+        "phrase": "negotiated raw material prices",
+        "translation": "menyuruh harga bahan pokok dengan pemasok"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-007",
+    "cost": 993649,
+    "requirements": [
+      {
+        "quote": "Tutor matematika",
+        "level": "unclear",
+        "phrase": "provided math tutoring",
+        "translation": "memberi tutorial matematika"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-008",
+    "cost": 730441,
+    "requirements": [
+      {
+        "quote": "Pekerjaan ini meliputi perbaikan ringan pada buku yang rusak.",
+        "level": "unclear",
+        "phrase": "performed minor book repairs",
+        "translation": "membuat perbaikan ringan pada buku"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-009",
+    "cost": 881907,
+    "requirements": [
+      {
+        "quote": "Untuk posisi ini, cukup menguasai teknik seduh manual atau pengoperasian mesin espresso.",
+        "level": "unclear",
+        "phrase": "operates manual brewing techniques",
+        "translation": "mengoperasikan teknik seduh manual"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-010",
+    "cost": 710124,
+    "requirements": [
+      {
+        "quote": "Pelamar harus bisa membuat jurnal penyesuaian untuk biaya dibayar di muka.",
+        "level": "unclear",
+        "phrase": "adjusted journal required",
+        "translation": "mempersiapkan jurnal penyesuaian"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-011",
+    "cost": 714749,
+    "requirements": [
+      {
+        "quote": "Kemampuan membalas pertanyaan tamu dalam bahasa Jepang akan kami utamakan.",
+        "level": "preferred",
+        "phrase": "Respond to Japanese visitors",
+        "translation": "Menerimanya wawancara Jepang"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-012",
+    "cost": 717199,
+    "requirements": [
+      {
+        "quote": "Salah satu tugasnya adalah menyetel ketegangan rantai sepeda.",
+        "level": "unclear",
+        "phrase": "adjusted bicycle chain tension",
+        "translation": "menyesal ketegangan rantai sepeda"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-013",
+    "cost": 762457,
+    "requirements": [
+      {
+        "quote": "Setiap operator wajib dapat mengukur suhu inti produk dengan termometer tusuk.",
+        "level": "unclear",
+        "phrase": "measured core product temperature",
+        "translation": "mengukur suhu inti produk dengan termometer tusuk"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-014",
+    "cost": 660874,
+    "requirements": [
+      {
+        "quote": "Kami menerima pelamar yang bisa menulis takarir promosi atau menyunting video pendek.",
+        "level": "unclear",
+        "phrase": "received applicants",
+        "translation": "menerima calon kandidat"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-015",
+    "cost": 679649,
+    "requirements": [
+      {
+        "quote": "Pengalaman memproses pengembalian dana di lokapasar lebih disukai.",
+        "level": "preferred",
+        "phrase": "Processed cash refunds",
+        "translation": "Mengelola pengembalian tunai"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-016",
+    "cost": 777240,
+    "requirements": [
+      {
+        "quote": "Pewawancara harus mampu menggali alasan responden lewat pertanyaan lanjutan.",
+        "level": "required",
+        "phrase": "conduct follow-up questions",
+        "translation": "menggali alasan responden melalui pertanyaan lanjutan"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-017",
+    "cost": 976415,
+    "requirements": [
+      {
+        "quote": "Penjaga toko pakaian",
+        "level": "unclear",
+        "phrase": "guarded clothing store",
+        "translation": "melindungi toko pakaian"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-018",
+    "cost": 686724,
+    "requirements": [
+      {
+        "quote": "Nilai plus untuk yang pernah menyusun anggaran acara kampus.",
+        "level": "preferred",
+        "phrase": "prepared event budget",
+        "translation": "membuat anggaran acara kampus"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-019",
+    "cost": 759374,
+    "requirements": [
+      {
+        "quote": "Pelamar bisa memilih untuk mencuci karpet atau memoles lantai marmer.",
+        "level": "unclear",
+        "phrase": "clean carpets or polish marble floors",
+        "translation": "mencuci karpet atau memoles lantai marmer"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-020",
+    "cost": 719374,
+    "requirements": [
+      {
+        "quote": "Kandidat wajib mampu menuliskan langkah untuk memunculkan kembali galat aplikasi.",
+        "level": "required",
+        "phrase": "document application error steps",
+        "translation": "menyunting langkah untuk mengulang aplikasi"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-021",
+    "cost": 814791,
+    "requirements": [
+      {
+        "quote": "Petugas memilah paket menurut wilayah tujuan sebelum kurir berangkat.",
+        "level": "unclear",
+        "phrase": "sorted packages by destination region",
+        "translation": "mengurangi paket berdasarkan daerah tujuan sebelum kurir pergi"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-022",
+    "cost": 817874,
+    "requirements": [
+      {
+        "quote": "Anda harus bisa menyiapkan berkas cetak dengan ruang lebih untuk potongan di tepi desain.",
+        "level": "unclear",
+        "phrase": "prepare print file with extra margin for design cut",
+        "translation": "membuat file cetak dengan margin tambahan untuk potongan desain"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-023",
+    "cost": 982582,
+    "requirements": [
+      {
+        "quote": "Pemandu wisata lokal",
+        "level": "unclear",
+        "phrase": "guided local tours",
+        "translation": "mengajarkan wisata lokal"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-024",
+    "cost": 804632,
+    "requirements": [
+      {
+        "quote": "Bisa memasang ritsleting atau membuat lubang kancing sudah cukup untuk mendaftar.",
+        "level": "unclear",
+        "phrase": "install ritsleting or create screw holes",
+        "translation": "mampu menginstal ritsleting atau membuat lubang kancing"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-025",
+    "cost": 742141,
+    "requirements": [
+      {
+        "quote": "Pelamar wajib mampu menghitung biaya iklan per pelanggan baru.",
+        "level": "required",
+        "phrase": "calculate new customer ad costs",
+        "translation": "menghitung biaya iklan untuk pelanggan baru"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-026",
+    "cost": 756924,
+    "requirements": [
+      {
+        "quote": "Dalam setiap sif, petugas mencatat porsi makanan yang dihabiskan kucing.",
+        "level": "unclear",
+        "phrase": "recorded cat's food portions",
+        "translation": "mengcatat porcikan makanan kucing"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-027",
+    "cost": 707041,
+    "requirements": [
+      {
+        "quote": "Akan lebih baik jika Anda pernah menyaring CV sesuai kriteria lowongan.",
+        "level": "unclear",
+        "phrase": "sorted CVs",
+        "translation": "mengurangi CV sesuai kriteria lowongan"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-028",
+    "cost": 1065390,
+    "requirements": [
+      {
+        "quote": "Pengembang web pemula",
+        "level": "unclear",
+        "phrase": "entry-level web developer",
+        "translation": "developer web pemula"
+      },
+      {
+        "quote": "Pelamar harus mampu membuat formulir yang memeriksa format alamat surel sebelum dikirim.",
+        "level": "required",
+        "phrase": "able to create email address format checking form",
+        "translation": "mampu membuat formulir untuk memeriksa format alamat email"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-029",
+    "cost": 667949,
+    "requirements": [
+      {
+        "quote": "Anda cukup bisa mengolah adonan roti atau meracik saus pasta.",
+        "level": "unclear",
+        "phrase": "process dough",
+        "translation": "memproses adonan roti"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-030",
+    "cost": 756924,
+    "requirements": [
+      {
+        "quote": "Pengalaman menawarkan peningkatan kelas kursi kepada penonton menjadi kelebihan.",
+        "level": "unclear",
+        "phrase": "offered seat upgrade to viewers",
+        "translation": "menawarkan peningkatan kursi untuk pemain"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-031",
+    "cost": 692891,
+    "requirements": [
+      {
+        "quote": "Lingkup kerja mencakup pengukuran luas ruangan di lokasi proyek.",
+        "level": "unclear",
+        "phrase": "measured room areas",
+        "translation": "mengukur luas ruang"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-032",
+    "cost": 819415,
+    "requirements": [
+      {
+        "quote": "Petugas harus bisa menjelaskan perkiraan biaya perbaikan kepada pelanggan sebelum pengerjaan.",
+        "level": "unclear",
+        "phrase": "explained repair cost estimates",
+        "translation": "menerangkan estimasi biaya perbaikan kepada pelanggan sebelum pengerjaan"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-033",
+    "cost": 896690,
+    "requirements": [
+      {
+        "quote": "Penulis konten",
+        "level": "unclear",
+        "phrase": "Write content",
+        "translation": "Menulis konten"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-034",
+    "cost": 727991,
+    "requirements": [
+      {
+        "quote": "Cukup berpengalaman mengatur tempat duduk tamu atau memandu jalannya akad.",
+        "level": "unclear",
+        "phrase": "arranged seating for guests",
+        "translation": "mengatur tempat duduk tamu"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-035",
+    "cost": 689807,
+    "requirements": [
+      {
+        "quote": "Pengalaman menghitung bunga pinjaman anggota merupakan syarat wajib.",
+        "level": "required",
+        "phrase": "calculated loan interest",
+        "translation": "menghitung bunga pinjaman"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-036",
+    "cost": 749216,
+    "requirements": [
+      {
+        "quote": "Asisten mendemonstrasikan teknik pernapasan gaya bebas bagi pemula.",
+        "level": "unclear",
+        "phrase": "demonstrated free breathing technique",
+        "translation": "melakukan demonstrasi teknik napas terbuka"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-037",
+    "cost": 750757,
+    "requirements": [
+      {
+        "quote": "Diutamakan pernah membuat notulen rapat koordinasi dengan kontraktor.",
+        "level": "preferred",
+        "phrase": "Documented coordination minutes with contractor",
+        "translation": "Membuat notulen koordinasi dengan kontraktor"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-038",
+    "cost": 704591,
+    "requirements": [
+      {
+        "quote": "Anda wajib bisa merangkai buket bunga segar sesuai permintaan pembeli.",
+        "level": "required",
+        "phrase": "assemble fresh flower bouquets",
+        "translation": "membuat baju bunga segar"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-039",
+    "cost": 669491,
+    "requirements": [
+      {
+        "quote": "Pelamar cukup bisa memasang sistem operasi atau mengganti komponen laptop.",
+        "level": "unclear",
+        "phrase": "install operating system",
+        "translation": "menginstal sistem operasi"
+      }
+    ]
+  },
+  { "id": "blind-id-040", "cost": 1227015, "requirements": null },
+  {
+    "id": "blind-id-041",
+    "cost": 703049,
+    "requirements": [
+      {
+        "quote": "Petugas diwajibkan mampu mengarahkan mobil yang sedang parkir mundur.",
+        "level": "unclear",
+        "phrase": "directing parked cars",
+        "translation": "mengarahkan mobil parkir mundur"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-042",
+    "cost": 733524,
+    "requirements": [
+      {
+        "quote": "Tim kami memeriksa kesesuaian warna hasil cetak dengan contoh dari pelanggan.",
+        "level": "unclear",
+        "phrase": "checked print color suitability",
+        "translation": "menguji kesesuaian warna cetakan"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-043",
+    "cost": 704591,
+    "requirements": [
+      {
+        "quote": "Pengalaman mengajarkan teknik melipat kertas kepada anak prasekolah menjadi nilai plus.",
+        "level": "unclear",
+        "phrase": "taught origami techniques",
+        "translation": "melatih teknik papercraft"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-044",
+    "cost": 688266,
+    "requirements": [
+      {
+        "quote": "Kemampuan menghapus baris ganda dalam data transaksi wajib dimiliki.",
+        "level": "required",
+        "phrase": "delete duplicate rows data",
+        "translation": "menghapus baris ganda dalam data"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-045",
+    "cost": 1060765,
+    "requirements": [
+      {
+        "quote": "Penyiar radio kampus",
+        "level": "unclear",
+        "phrase": "broadcast radio shows",
+        "translation": "menerbitkan acara radio"
+      },
+      {
+        "quote": "Anda dapat memilih untuk membaca berita atau membawakan acara musik secara langsung.",
+        "level": "unclear",
+        "phrase": "read news or host music program live",
+        "translation": "baca berita atau menghost acara musik secara langsung"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-046",
+    "cost": 731074,
+    "requirements": [
+      {
+        "quote": "Calon staf wajib bisa melacak penyebab selisih stok fisik dan catatan gudang.",
+        "level": "required",
+        "phrase": "track stock discrepancies",
+        "translation": "melacak perbedaan stok fisik dan gudang"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-047",
+    "cost": 794474,
+    "requirements": [
+      {
+        "quote": "Pelamar yang berpengalaman mengepang rambut pelanggan lebih diutamakan.",
+        "level": "preferred",
+        "phrase": "Preferred experienced hair stylists",
+        "translation": "Menyukai pelamar yang berpengalaman dalam mengepang rambut"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-048",
+    "cost": 733524,
+    "requirements": [
+      {
+        "quote": "Staf mengoordinasikan jadwal perbaikan antara penghuni dan teknisi.",
+        "level": "unclear",
+        "phrase": "Coordinated maintenance schedule",
+        "translation": "Mengkoordinasikan jadwal perbaikan"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-049",
+    "cost": 839732,
+    "requirements": [
+      {
+        "quote": "Pelamar harus mampu memindai dokumen lama menjadi berkas PDF yang teksnya dapat dicari.",
+        "level": "unclear",
+        "phrase": "must convert old documents to searchable PDF",
+        "translation": "harus mengkonversi dokumen lama menjadi PDF yang dapat dicari teksnya"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-050",
+    "cost": 1434174,
+    "requirements": [
+      {
+        "quote": "Penjaga stan pameran",
+        "level": "unclear",
+        "phrase": "guarded exhibition stand",
+        "translation": "melindungi stand pameran"
+      },
+      {
+        "quote": "Lebih disukai kandidat yang pernah memperagakan cara memakai produk kepada pengunjung.",
+        "level": "preferred",
+        "phrase": "preferred candidate who promoted product usage to visitors",
+        "translation": "kandidat yang disukai yang merangsang penggunaan produk kepada pelanggan"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-051",
+    "cost": 802182,
+    "requirements": [
+      {
+        "quote": "Pelamar harus berpengalaman menagih pembayaran faktur yang lewat jatuh tempo melalui telepon.",
+        "level": "required",
+        "phrase": "Process overdue invoice payments via phone",
+        "translation": "Mengelola pembayaran faktur jatuh tempo melalui telepon"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-052",
+    "cost": 1067840,
+    "requirements": [
+      {
+        "quote": "Pramugraha hotel",
+        "level": "unclear",
+        "phrase": "hotel pramugraha",
+        "translation": "hotel pramugraha"
+      },
+      {
+        "quote": "Pengalaman mengganti seprai di kamar hotel akan menjadi nilai tambah.",
+        "level": "preferred",
+        "phrase": "experienced changing bedding in hotel rooms",
+        "translation": "berpengalaman mengganti kain kamar di hotel"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-053",
+    "cost": 746766,
+    "requirements": [
+      {
+        "quote": "Kami menerima kandidat yang bisa membuat survei kepuasan atau memetakan lokasi pesaing.",
+        "level": "unclear",
+        "phrase": "accept candidate for satisfaction survey creation",
+        "translation": "menerima kandidat untuk membuat survey kepuasan"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-054",
+    "cost": 766174,
+    "requirements": [
+      {
+        "quote": "Pekerjaan ini termasuk memberi tahu penumpang saat ada perubahan jalur keberangkatan kereta.",
+        "level": "unclear",
+        "phrase": "inform passengers of flight changes",
+        "translation": "menyampaikan perubahan jalur kepada penumpang"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-055",
+    "cost": 1009974,
+    "requirements": [
+      {
+        "quote": "Editor video pemula",
+        "level": "unclear",
+        "phrase": "edited beginner video",
+        "translation": "mengedit video video pemula"
+      },
+      {
+        "quote": "Anda wajib mampu menyelaraskan suara rekaman terpisah dengan gambar video.",
+        "level": "required",
+        "phrase": "sync separated audio with video",
+        "translation": "synchronisasi suara terpisah dengan video"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-056",
+    "cost": 735065,
+    "requirements": [
+      {
+        "quote": "Kandidat yang pernah merekomendasikan bacaan sesuai usia anak lebih kami sukai.",
+        "level": "preferred",
+        "phrase": "recommended age-appropriate reading",
+        "translation": "merekomendasikan bacaan sesuai usia anak"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-057",
+    "cost": 671941,
+    "requirements": [
+      {
+        "quote": "Tim ini membandingkan harga produk sejenis di beberapa toko.",
+        "level": "unclear",
+        "phrase": "compared product prices",
+        "translation": "mengbandingkan harga produk"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-058",
+    "cost": 787399,
+    "requirements": [
+      {
+        "quote": "Pengalaman membagi tugas kepada relawan sesuai keterampilan mereka wajib dimiliki.",
+        "level": "required",
+        "phrase": "assigned tasks to volunteers based on their skills",
+        "translation": "mengatur tugas kepada relawan sesuai kemampuan mereka"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-059",
+    "cost": 712299,
+    "requirements": [
+      {
+        "quote": "Anda boleh memilih memandu pemanasan kelompok atau mengajarkan penggunaan alat angkat beban.",
+        "level": "unclear",
+        "phrase": "lead group warming",
+        "translation": "menimbulkan pemanasan kelompok"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-060",
+    "cost": 726449,
+    "requirements": [
+      {
+        "quote": "Kami mengutamakan pelamar yang pernah menyusun jadwal sif untuk kru restoran.",
+        "level": "preferred",
+        "phrase": "prepared restaurant kitchen schedule",
+        "translation": "membuat jadwal staf kru restoran"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-061",
+    "cost": 709215,
+    "requirements": [
+      {
+        "quote": "Kandidat wajib mampu menyiapkan daftar kemasan untuk pengiriman ekspor.",
+        "level": "required",
+        "phrase": "prepare export packaging list",
+        "translation": "membuat daftar pakaian eksport"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-062",
+    "cost": 674116,
+    "requirements": [
+      {
+        "quote": "Tugas Anda mencakup penerbitan sertifikat bagi peserta yang lulus kursus.",
+        "level": "unclear",
+        "phrase": "issued certificates",
+        "translation": "menerbitkan sertifikat"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-063",
+    "cost": 771707,
+    "requirements": [
+      {
+        "quote": "Pengalaman mengatur keseimbangan suara vokal dan alat musik saat konser diutamakan.",
+        "level": "preferred",
+        "phrase": "Balanced vocal and instrument sound arrangement",
+        "translation": "Mengatur suara vokal dan alat musik"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-064",
+    "cost": 811707,
+    "requirements": [
+      {
+        "quote": "Anda bisa memilih tugas memandikan anjing atau memangkas kuku kucing.",
+        "level": "unclear",
+        "phrase": "choose dog walking or cat grooming task",
+        "translation": "pilih tugas memandikan anjing atau memangkas kuku kucing"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-065",
+    "cost": 688266,
+    "requirements": [
+      {
+        "quote": "Pelamar harus mampu membuat penawaran harga tertulis bagi calon pelanggan.",
+        "level": "required",
+        "phrase": "draft written price quotes",
+        "translation": "membuat kutipan harga tertulis"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-066",
+    "cost": 701507,
+    "requirements": [
+      {
+        "quote": "Pengalaman memandu tur pameran dalam bahasa Inggris menjadi nilai tambah.",
+        "level": "preferred",
+        "phrase": "led tours in English",
+        "translation": "menawari tur dalam bahasa Inggris"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-067",
+    "cost": 737516,
+    "requirements": [
+      {
+        "quote": "Asisten mengurus izin penggunaan lokasi untuk pengambilan gambar.",
+        "level": "unclear",
+        "phrase": "assisted with location permit management",
+        "translation": "mendorong pengelolaan izin lokasi"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-068",
+    "cost": 688266,
+    "requirements": [
+      {
+        "quote": "Anda harus bisa menguji kekuatan jahitan pada sampel pakaian.",
+        "level": "required",
+        "phrase": "test stitching strength",
+        "translation": "menguji daya tarik seragam"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-069",
+    "cost": 699057,
+    "requirements": [
+      {
+        "quote": "Kandidat dapat memilih membuat prototipe interaktif atau menjalankan uji kegunaan dengan pengguna.",
+        "level": "unclear",
+        "phrase": "create interactive prototype",
+        "translation": "membuat prototipe interaktif"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-070",
+    "cost": 701507,
+    "requirements": [
+      {
+        "quote": "Pengalaman memeriksa kelayakan klaim garansi akan menjadi kelebihan.",
+        "level": "preferred",
+        "phrase": "verified warranty claim eligibility",
+        "translation": "merekam kelayakan klaim garansi"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-071",
+    "cost": 667040,
+    "requirements": [
+      {
+        "quote": "Pengasuh harus punya pengalaman membacakan cerita untuk anak usia dua hingga tiga tahun.",
+        "level": "unclear",
+        "phrase": "read bedtime stories",
+        "translation": "baca cerita tidur"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-072",
+    "cost": 765541,
+    "requirements": [
+      {
+        "quote": "Petugas menata bahan dengan tanggal kedaluwarsa terdekat di bagian depan rak.",
+        "level": "unclear",
+        "phrase": "arranged items by expiration date",
+        "translation": "menata bahan berdasarkan tanggal kadaluwarsa"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-073",
+    "cost": 650716,
+    "requirements": [
+      {
+        "quote": "Pengalaman mewawancarai narasumber untuk artikel berita lebih disukai.",
+        "level": "preferred",
+        "phrase": "Conducted interviews",
+        "translation": "Melakukan wawancara"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-074",
+    "cost": 788940,
+    "requirements": [
+      {
+        "quote": "Anda harus mampu memandu pelanggan mengatur ulang kata sandi melalui percakapan daring.",
+        "level": "required",
+        "phrase": "guide customers through password reset via chat",
+        "translation": "mengarahkan pelanggan dalam reset kata sandi melalui chat"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-075",
+    "cost": 701507,
+    "requirements": [
+      {
+        "quote": "Anda bisa memilih untuk mencari calon mitra baru atau menyusun proposal kerja sama.",
+        "level": "unclear",
+        "phrase": "select new partner search",
+        "translation": "memilih mencari calon mitra baru"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-076",
+    "cost": 685182,
+    "requirements": [
+      {
+        "quote": "Staf wajib bisa menghitung upah lembur karyawan.",
+        "level": "unclear",
+        "phrase": "calculate overtime pay",
+        "translation": "menghitung upah lembur"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-077",
+    "cost": 727357,
+    "requirements": [
+      {
+        "quote": "Pengalaman menghias kue dengan krim mentega lebih disukai.",
+        "level": "unclear",
+        "phrase": "decorated cookies with margarine butter",
+        "translation": "menghias kue dengan mentega"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-078",
+    "cost": 815699,
+    "requirements": [
+      {
+        "quote": "Admin memeriksa keabsahan dokumen kendaraan bekas.",
+        "level": "unclear",
+        "phrase": "checked validity of old vehicle documents",
+        "translation": "menerusihi keaslian surat keberangkatan kendaraan dulu"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-079",
+    "cost": 835107,
+    "requirements": [
+      {
+        "quote": "Anda boleh memilih antara mencangkok pohon buah dan memangkas pagar tanaman.",
+        "level": "unclear",
+        "phrase": "choose between picking fruit tree and pruning plant fence",
+        "translation": "pilih antara mengambil buah pohon dan memotong pagar tanaman"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-080",
+    "cost": 701507,
+    "requirements": [
+      {
+        "quote": "Kandidat wajib berpengalaman meracik obat berdasarkan resep.",
+        "level": "required",
+        "phrase": "paint medication according to prescription",
+        "translation": "menggambar obat sesuai resep"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-081",
+    "cost": 716924,
+    "requirements": [
+      {
+        "quote": "Kami mengutamakan kandidat yang pernah menguji dua versi judul surel untuk membandingkan tingkat buka.",
+        "level": "preferred",
+        "phrase": "tested two email subject versions",
+        "translation": "menguji dua versi judul email"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-082",
+    "cost": 701507,
+    "requirements": [
+      {
+        "quote": "Petugas menilai biaya kerusakan mobil setelah dikembalikan penyewa.",
+        "level": "unclear",
+        "phrase": "assessed damage cost",
+        "translation": "menghitung biaya kerusakan"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-083",
+    "cost": 771074,
+    "requirements": [
+      {
+        "quote": "Operator harus mampu mengganti jarum mesin jahit yang patah.",
+        "level": "unclear",
+        "phrase": "replace broken sewing machine needles",
+        "translation": "mengganti jernum mesin jahit yang rusak"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-084",
+    "cost": 698424,
+    "requirements": [
+      {
+        "quote": "Anda boleh memilih untuk memotret acara atau menyunting foto hasil liputan.",
+        "level": "unclear",
+        "phrase": "take photos or edit photos",
+        "translation": "mengambil foto atau mengedit foto"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-085",
+    "cost": 717199,
+    "requirements": [
+      {
+        "quote": "Pengalaman melacak bagasi penumpang yang hilang menjadi nilai tambah.",
+        "level": "unclear",
+        "phrase": "tracked missing passenger luggage",
+        "translation": "mengikuti bagasi penumpang hilang"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-086",
+    "cost": 699966,
+    "requirements": [
+      {
+        "quote": "Anda wajib mampu menengahi perselisihan antaranggota forum.",
+        "level": "required",
+        "phrase": "mediate disputes between forum members",
+        "translation": "menegotasi perlawanan anggota forum"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-087",
+    "cost": 724274,
+    "requirements": [
+      {
+        "quote": "Operator mengukur tingkat keasaman air di bak penampungan.",
+        "level": "unclear",
+        "phrase": "measured water temperature consistency",
+        "translation": "mengukur konsistensi suhu air"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-088",
+    "cost": 733524,
+    "requirements": [
+      {
+        "quote": "Kami lebih menyukai pelamar yang pernah menyusun jadwal ujian antarkelas.",
+        "level": "preferred",
+        "phrase": "prepared cross-class exam schedule",
+        "translation": "membuat jadwal ujian antar kelas"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-089",
+    "cost": 1101399,
+    "requirements": [
+      {
+        "quote": "Pekerja kedai jus",
+        "level": "unclear",
+        "phrase": "work at juice shop",
+        "translation": "berkerja di toko jus"
+      },
+      {
+        "quote": "Pelamar bisa memilih mengupas buah atau mengoperasikan mesin pembuat jus.",
+        "level": "unclear",
+        "phrase": "choose to sample fruit or operate juice machine",
+        "translation": "pilih untuk mencoba buah atau mengoperasikan mesin pembuat jus"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-090",
+    "cost": 733524,
+    "requirements": [
+      {
+        "quote": "Pelamar wajib bisa menetapkan hak akses berkas digital untuk tiap divisi.",
+        "level": "required",
+        "phrase": "Set digital file access rights",
+        "translation": "Menetapkan hak akses file digital per divisi"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-091",
+    "cost": 731074,
+    "requirements": [
+      {
+        "quote": "Pengalaman menyetel bingkai kacamata agar pas di wajah pembeli akan diutamakan.",
+        "level": "preferred",
+        "phrase": "adjusted eyeglass frames",
+        "translation": "memanipulasi frame sepatu tangan"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-092",
+    "cost": 695341,
+    "requirements": [
+      {
+        "quote": "Staf menerbitkan tanda terima donasi bagi penyumbang.",
+        "level": "unclear",
+        "phrase": "distributed acknowledgment of donations",
+        "translation": "menyalin surat terima donasi"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-093",
+    "cost": 710124,
+    "requirements": [
+      {
+        "quote": "Calon teknisi harus bisa mendeteksi kebocoran pada pipa pendingin.",
+        "level": "unclear",
+        "phrase": "detect refrigerant leaks",
+        "translation": "mendeteksi lelehan refrigeran"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-094",
+    "cost": 1059857,
+    "requirements": [
+      {
+        "quote": "Penata suara siniar",
+        "level": "unclear",
+        "phrase": "adjusted audio levels",
+        "translation": "menyesuaikan tingkat suara"
+      },
+      {
+        "quote": "Anda cukup menguasai teknik menghilangkan derau rekaman atau menambahkan efek suara.",
+        "level": "unclear",
+        "phrase": "mastered noise removal techniques",
+        "translation": "menguasai teknik menghilangkan acakan suara"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-095",
+    "cost": 772616,
+    "requirements": [
+      {
+        "quote": "Pengalaman menilai esai pelamar beasiswa berdasarkan rubrik menjadi nilai lebih.",
+        "level": "unclear",
+        "phrase": "assessed scholarship applicants",
+        "translation": "mengukur nilai calon calon beasiswa berdasarkan kriteria"
+      }
+    ]
+  },
+  { "id": "blind-id-096", "cost": 1191282, "requirements": null },
+  {
+    "id": "blind-id-097",
+    "cost": 669491,
+    "requirements": [
+      {
+        "quote": "Kirim CV Anda melalui surel dengan subjek Lamaran Pelayan Kafe.",
+        "level": "instruction",
+        "phrase": "Send CV via email",
+        "translation": "Kirim CV melalui email"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-098",
+    "cost": 1488957,
+    "requirements": [
+      {
+        "quote": "Pelatih tari",
+        "level": "required",
+        "phrase": "Conduct dance classes",
+        "translation": "Mengajarkan kuliah tari"
+      },
+      {
+        "quote": "Unggah video peragaan tari berdurasi satu menit ke formulir pendaftaran.",
+        "level": "preferred",
+        "phrase": "Upload one-minute dance performance video to registration form",
+        "translation": "unggah video peragaan tari sepanjang satu menit ke formulir pendaftaran"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-099",
+    "cost": 877282,
+    "requirements": [
+      {
+        "quote": "Bawa salinan ijazah dan surat pengalaman kerja ke tempat wawancara.",
+        "level": "unclear",
+        "phrase": "bring copies of diploma and work experience letter to interview",
+        "translation": "bawa salinan ijazah dan surat pengalaman kerja ke wawancara"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-100",
+    "cost": 959182,
+    "requirements": [
+      {
+        "quote": "Penyiar berita",
+        "level": "unclear",
+        "phrase": "Deliver news",
+        "translation": "Mengirim berita"
+      }
+    ]
+  },
+  {
+    "id": "blind-id-101",
+    "cost": 1296857,
+    "requirements": [
+      {
+        "quote": "Barista paruh waktu",
+        "level": "unclear",
+        "phrase": "part-time barista duties",
+        "translation": "tugas barista paruh waktu"
+      },
+      {
+        "quote": "Cantumkan hari dan jam Anda bisa bekerja pada bagian akhir CV.",
+        "level": "preferred",
+        "phrase": "provide work availability",
+        "translation": "tunjukkan waktu bekerja yang tersedia"
+      }
+    ]
+  },
+  { "id": "blind-id-102", "cost": 874199, "requirements": null },
+  {
+    "id": "blind-id-103",
+    "cost": 706132,
+    "requirements": [
+      {
+        "quote": "Isi formulir lamaran melalui halaman karier perusahaan paling lambat hari Jumat.",
+        "level": "instruction",
+        "phrase": "Complete job application form",
+        "translation": "Lengkapkan formulir lowongan kerja"
+      }
+    ]
+  },
+  { "id": "blind-id-104", "cost": 1096774, "requirements": null },
+  {
+    "id": "blind-id-105",
+    "cost": 751390,
+    "requirements": [
+      {
+        "quote": "Tunjukkan sertifikat pelatihan keselamatan laboratorium saat mengikuti seleksi tatap muka.",
+        "level": "required",
+        "phrase": "Show safety training certificate",
+        "translation": "Tunjukkan sertifikat pelatihan keselamatan"
+      }
+    ]
+  }
+]

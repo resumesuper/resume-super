@@ -1,0 +1,1367 @@
+[
+  {
+    "id": "blind-id-001",
+    "language": "id",
+    "posting": "Kasir minimarket\nPelamar wajib bisa mencocokkan uang di laci dengan laporan penjualan saat tutup kasir.",
+    "quote": "Pelamar wajib bisa mencocokkan uang di laci dengan laporan penjualan saat tutup kasir.",
+    "level": "required",
+    "lines": [
+      "Menyiapkan pecahan uang kembalian sebelum gerai dibuka.",
+      "Mencetak laporan penjualan untuk diserahkan kepada kepala toko.",
+      "Setiap akhir sif saya menghitung uang tunai dan memeriksa selisihnya dengan total di sistem kasir."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-002",
+    "language": "id",
+    "posting": "Pramusaji\nPengalaman menyajikan makanan di acara prasmanan menjadi nilai tambah.",
+    "quote": "Pengalaman menyajikan makanan di acara prasmanan menjadi nilai tambah.",
+    "level": "preferred",
+    "lines": [
+      "Melayani tamu di meja prasmanan pada enam pesta pernikahan.",
+      "Menerima pesanan paket prasmanan melalui telepon restoran.",
+      "Menyajikan makan siang sesuai pesanan tamu di kamar hotel."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-003",
+    "language": "id",
+    "posting": "Staf administrasi gudang\nTugas sehari-hari mencakup pencatatan barang retur dari toko.",
+    "quote": "Tugas sehari-hari mencakup pencatatan barang retur dari toko.",
+    "level": "unclear",
+    "lines": [
+      "Mengantar barang retur dari toko ke area pemeriksaan.",
+      "Menginput jumlah dan alasan pengembalian barang dari tiap gerai ke buku retur.",
+      "Mencatat pengiriman stok baru ke cabang setiap pagi."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-004",
+    "language": "id",
+    "posting": "Asisten fotografer\nKandidat boleh memilih antara menyunting warna foto dan membuat tata letak album.",
+    "quote": "Kandidat boleh memilih antara menyunting warna foto dan membuat tata letak album.",
+    "level": "alternative",
+    "lines": [
+      "Menata lampu studio saat sesi foto keluarga.",
+      "Menyesuaikan warna dan pencahayaan hasil foto wisuda sebelum dicetak.",
+      "Mengemas album yang selesai dicetak untuk dikirim ke pelanggan."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-005",
+    "language": "id",
+    "posting": "Resepsionis klinik\nAnda harus mampu mengatur ulang jadwal pasien saat dokter berhalangan.",
+    "quote": "Anda harus mampu mengatur ulang jadwal pasien saat dokter berhalangan.",
+    "level": "required",
+    "lines": [
+      "Menyambut pasien yang sudah memiliki janji temu dan mengecek identitasnya.",
+      "Menyusun jadwal piket petugas di meja pendaftaran klinik.",
+      "Memindahkan janji temu 18 pasien ke hari lain ketika dokter izin sakit."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-006",
+    "language": "id",
+    "posting": "Staf pembelian\nKami lebih menyukai pelamar yang pernah menawar harga bahan baku dengan pemasok.",
+    "quote": "Kami lebih menyukai pelamar yang pernah menawar harga bahan baku dengan pemasok.",
+    "level": "preferred",
+    "lines": [
+      "Mengumpulkan daftar harga kain dari empat pemasok lokal.",
+      "Bernegosiasi dengan pemasok kain hingga harga per meter turun 5 persen.",
+      "Memeriksa jumlah gulungan kain yang datang dari pemasok."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-007",
+    "language": "id",
+    "posting": "Tutor matematika\nCalon tutor wajib berpengalaman mengajar pecahan kepada murid SD.",
+    "quote": "Calon tutor wajib berpengalaman mengajar pecahan kepada murid SD.",
+    "level": "required",
+    "lines": [
+      "Mengajar aljabar untuk siswa kelas delapan di bimbingan belajar.",
+      "Merekap nilai ulangan pecahan siswa SD untuk wali kelas.",
+      "Membimbing anak kelas empat SD menjumlahkan pecahan dengan penyebut berbeda."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-008",
+    "language": "id",
+    "posting": "Petugas perpustakaan\nPekerjaan ini meliputi perbaikan ringan pada buku yang rusak.",
+    "quote": "Pekerjaan ini meliputi perbaikan ringan pada buku yang rusak.",
+    "level": "unclear",
+    "lines": [
+      "Memisahkan buku rusak dari koleksi yang bisa dipinjam.",
+      "Menempelkan label nomor panggil pada buku baru.",
+      "Merekatkan kembali jilid buku perpustakaan yang lepas dan menambal halaman sobek."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-009",
+    "language": "id",
+    "posting": "Kru kedai kopi\nUntuk posisi ini, cukup menguasai teknik seduh manual atau pengoperasian mesin espresso.",
+    "quote": "Untuk posisi ini, cukup menguasai teknik seduh manual atau pengoperasian mesin espresso.",
+    "level": "alternative",
+    "lines": [
+      "Membersihkan bagian luar mesin espresso menjelang tutup kedai.",
+      "Menyeduh kopi pesanan pelanggan dengan metode V60 di kedai kampus.",
+      "Menimbang biji kopi untuk dijual dalam kemasan seduh sekali pakai."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-010",
+    "language": "id",
+    "posting": "Asisten akuntansi\nPelamar harus bisa membuat jurnal penyesuaian untuk biaya dibayar di muka.",
+    "quote": "Pelamar harus bisa membuat jurnal penyesuaian untuk biaya dibayar di muka.",
+    "level": "required",
+    "lines": [
+      "Menyusun ayat jurnal penyesuaian bulanan atas sewa kantor yang dibayar setahun di muka.",
+      "Mengarsipkan bukti pembayaran sewa kantor berdasarkan tanggal.",
+      "Membuat jurnal penjualan tunai untuk dua gerai."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-011",
+    "language": "id",
+    "posting": "Petugas reservasi\nKemampuan membalas pertanyaan tamu dalam bahasa Jepang akan kami utamakan.",
+    "quote": "Kemampuan membalas pertanyaan tamu dalam bahasa Jepang akan kami utamakan.",
+    "level": "preferred",
+    "lines": [
+      "Menyiapkan daftar kedatangan rombongan wisatawan Jepang untuk bagian penerima tamu.",
+      "Menjawab surel berbahasa Jepang tentang ketersediaan kamar dan tarif akhir pekan.",
+      "Menjawab pertanyaan tamu lokal tentang fasilitas kamar dalam bahasa Indonesia."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-012",
+    "language": "id",
+    "posting": "Teknisi bengkel sepeda\nSalah satu tugasnya adalah menyetel ketegangan rantai sepeda.",
+    "quote": "Salah satu tugasnya adalah menyetel ketegangan rantai sepeda.",
+    "level": "unclear",
+    "lines": [
+      "Mengatur kekencangan rantai sepeda lipat agar tidak mudah lepas saat dikayuh.",
+      "Melumasi rantai sepeda setelah proses pencucian.",
+      "Mengganti kabel rem sepeda lipat pelanggan."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-013",
+    "language": "id",
+    "posting": "Operator produksi pangan\nSetiap operator wajib dapat mengukur suhu inti produk dengan termometer tusuk.",
+    "quote": "Setiap operator wajib dapat mengukur suhu inti produk dengan termometer tusuk.",
+    "level": "required",
+    "lines": [
+      "Mencatat suhu ruangan produksi dari layar di dinding.",
+      "Mencuci termometer dan peralatan lain setelah proses penggorengan.",
+      "Menggunakan termometer tusuk untuk mengecek suhu bagian tengah ayam setiap selesai digoreng."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-014",
+    "language": "id",
+    "posting": "Admin media sosial\nKami menerima pelamar yang bisa menulis takarir promosi atau menyunting video pendek.",
+    "quote": "Kami menerima pelamar yang bisa menulis takarir promosi atau menyunting video pendek.",
+    "level": "alternative",
+    "lines": [
+      "Membalas komentar pada unggahan promosi toko.",
+      "Menjadwalkan penayangan video pendek yang sudah disiapkan tim kreatif.",
+      "Menulis teks pendamping untuk unggahan promo mingguan di Instagram toko."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-015",
+    "language": "id",
+    "posting": "Staf layanan pelanggan\nPengalaman memproses pengembalian dana di lokapasar lebih disukai.",
+    "quote": "Pengalaman memproses pengembalian dana di lokapasar lebih disukai.",
+    "level": "preferred",
+    "lines": [
+      "Menangani pencairan dana kembali ke pembeli lewat dasbor penjual di lokapasar.",
+      "Memberi tahu pembeli cara mengajukan pengembalian dana di aplikasi.",
+      "Mengecek status pengiriman pesanan yang masuk lewat lokapasar."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-016",
+    "language": "id",
+    "posting": "Asisten peneliti lapangan\nPewawancara harus mampu menggali alasan responden lewat pertanyaan lanjutan.",
+    "quote": "Pewawancara harus mampu menggali alasan responden lewat pertanyaan lanjutan.",
+    "level": "required",
+    "lines": [
+      "Menyalin rekaman jawaban responden ke lembar transkrip.",
+      "Membagikan kuesioner pilihan ganda kepada penumpang angkutan umum.",
+      "Mengajukan pertanyaan susulan untuk memahami alasan warga memilih angkutan umum."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-017",
+    "language": "id",
+    "posting": "Penjaga toko pakaian\nStaf toko menata pakaian di rak berdasarkan ukuran.",
+    "quote": "Staf toko menata pakaian di rak berdasarkan ukuran.",
+    "level": "unclear",
+    "lines": [
+      "Mengukur lebar dada kaus untuk katalog daring.",
+      "Mengurutkan kaus dari ukuran terkecil hingga terbesar di rak pajangan.",
+      "Menata aksesori di etalase depan sesuai tema bulanan."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-018",
+    "language": "id",
+    "posting": "Asisten pengelola acara\nNilai plus untuk yang pernah menyusun anggaran acara kampus.",
+    "quote": "Nilai plus untuk yang pernah menyusun anggaran acara kampus.",
+    "level": "preferred",
+    "lines": [
+      "Mengumpulkan kuitansi pengeluaran setelah seminar kampus selesai.",
+      "Menyusun jadwal pengisi acara pada festival mahasiswa.",
+      "Merancang rincian biaya sewa tempat, konsumsi, dan dokumentasi untuk seminar fakultas."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-019",
+    "language": "id",
+    "posting": "Petugas kebersihan hotel\nPelamar bisa memilih untuk mencuci karpet atau memoles lantai marmer.",
+    "quote": "Pelamar bisa memilih untuk mencuci karpet atau memoles lantai marmer.",
+    "level": "alternative",
+    "lines": [
+      "Menggunakan mesin poles untuk mengilapkan lantai marmer di lobi hotel.",
+      "Menyedot debu di permukaan karpet lorong setiap hari.",
+      "Mengelap meja marmer dan mengganti taplak di ruang makan."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-020",
+    "language": "id",
+    "posting": "Penguji aplikasi junior\nKandidat wajib mampu menuliskan langkah untuk memunculkan kembali galat aplikasi.",
+    "quote": "Kandidat wajib mampu menuliskan langkah untuk memunculkan kembali galat aplikasi.",
+    "level": "required",
+    "lines": [
+      "Mengelompokkan laporan galat aplikasi berdasarkan tingkat urgensi.",
+      "Menulis panduan penggunaan fitur pembayaran untuk pelanggan.",
+      "Mendokumentasikan urutan tindakan yang memicu kegagalan pembayaran agar pengembang bisa mengulangnya."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-021",
+    "language": "id",
+    "posting": "Staf ekspedisi\nPetugas memilah paket menurut wilayah tujuan sebelum kurir berangkat.",
+    "quote": "Petugas memilah paket menurut wilayah tujuan sebelum kurir berangkat.",
+    "level": "unclear",
+    "lines": [
+      "Memisahkan kiriman ke dalam keranjang per kecamatan untuk tiap kurir.",
+      "Menimbang paket saat pelanggan datang ke loket pengiriman.",
+      "Menghubungi penerima jika alamat tujuan pada paket kurang lengkap."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-022",
+    "language": "id",
+    "posting": "Desainer grafis junior\nAnda harus bisa menyiapkan berkas cetak dengan ruang lebih untuk potongan di tepi desain.",
+    "quote": "Anda harus bisa menyiapkan berkas cetak dengan ruang lebih untuk potongan di tepi desain.",
+    "level": "required",
+    "lines": [
+      "Menambahkan area lebihan cetak sebesar 3 mm di setiap sisi desain brosur sebelum dikirim ke percetakan.",
+      "Memotong brosur yang sudah dicetak menggunakan pemotong kertas.",
+      "Mengecilkan ukuran berkas desain brosur untuk dibagikan lewat surel."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-023",
+    "language": "id",
+    "posting": "Pemandu wisata lokal\nKami mengutamakan pemandu yang pernah mendampingi wisatawan lanjut usia.",
+    "quote": "Kami mengutamakan pemandu yang pernah mendampingi wisatawan lanjut usia.",
+    "level": "preferred",
+    "lines": [
+      "Memandu rombongan lansia menyusuri kawasan kota lama dengan beberapa kali jeda istirahat.",
+      "Menyusun brosur paket wisata ramah lansia untuk agen perjalanan.",
+      "Mendampingi pelajar dalam kunjungan wisata ke museum kota."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-024",
+    "language": "id",
+    "posting": "Asisten penjahit\nBisa memasang ritsleting atau membuat lubang kancing sudah cukup untuk mendaftar.",
+    "quote": "Bisa memasang ritsleting atau membuat lubang kancing sudah cukup untuk mendaftar.",
+    "level": "alternative",
+    "lines": [
+      "Memilih warna ritsleting yang sesuai dengan contoh kain.",
+      "Menjahit kancing yang lepas pada seragam sekolah.",
+      "Menjahit ritsleting tersembunyi di bagian belakang rok pesanan pelanggan."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-025",
+    "language": "id",
+    "posting": "Staf pemasaran digital\nPelamar wajib mampu menghitung biaya iklan per pelanggan baru.",
+    "quote": "Pelamar wajib mampu menghitung biaya iklan per pelanggan baru.",
+    "level": "required",
+    "lines": [
+      "Mencatat jumlah klik harian dari setiap iklan yang tayang.",
+      "Mengirim pesan selamat datang kepada pelanggan baru dari kampanye iklan.",
+      "Membagi total belanja iklan bulanan dengan jumlah pelanggan baru dari tiap kampanye untuk menilai biaya akuisisi."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-026",
+    "language": "id",
+    "posting": "Petugas penitipan hewan\nDalam setiap sif, petugas mencatat porsi makanan yang dihabiskan kucing.",
+    "quote": "Dalam setiap sif, petugas mencatat porsi makanan yang dihabiskan kucing.",
+    "level": "unclear",
+    "lines": [
+      "Menyiapkan porsi pakan sesuai instruksi pemilik kucing.",
+      "Mencatat jumlah kantong pakan kucing yang tersisa di gudang.",
+      "Mengisi catatan jumlah pakan yang dimakan tiap kucing setelah waktu makan."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-027",
+    "language": "id",
+    "posting": "Staf sumber daya manusia\nAkan lebih baik jika Anda pernah menyaring CV sesuai kriteria lowongan.",
+    "quote": "Akan lebih baik jika Anda pernah menyaring CV sesuai kriteria lowongan.",
+    "level": "preferred",
+    "lines": [
+      "Menyeleksi 80 CV berdasarkan pendidikan dan pengalaman yang disyaratkan untuk posisi kasir.",
+      "Memasukkan semua CV yang masuk ke folder sesuai nama posisi.",
+      "Menghubungi pelamar yang lolos seleksi CV untuk menjadwalkan wawancara."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-028",
+    "language": "id",
+    "posting": "Pengembang web pemula\nPelamar harus mampu membuat formulir yang memeriksa format alamat surel sebelum dikirim.",
+    "quote": "Pelamar harus mampu membuat formulir yang memeriksa format alamat surel sebelum dikirim.",
+    "level": "required",
+    "lines": [
+      "Membuat templat surel konfirmasi untuk peserta yang sudah terdaftar.",
+      "Menerapkan validasi alamat email di formulir pendaftaran agar format yang keliru ditolak sebelum pengiriman.",
+      "Menyesuaikan tampilan formulir pendaftaran agar mudah dibaca di ponsel."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-029",
+    "language": "id",
+    "posting": "Kru dapur\nAnda cukup bisa mengolah adonan roti atau meracik saus pasta.",
+    "quote": "Anda cukup bisa mengolah adonan roti atau meracik saus pasta.",
+    "level": "alternative",
+    "lines": [
+      "Mengiris roti tawar yang sudah dingin untuk pesanan katering.",
+      "Merebus pasta dan membaginya ke dalam porsi siap saji.",
+      "Menguleni adonan roti tawar hingga kalis untuk produksi pagi."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-030",
+    "language": "id",
+    "posting": "Petugas loket bioskop\nPengalaman menawarkan peningkatan kelas kursi kepada penonton menjadi kelebihan.",
+    "quote": "Pengalaman menawarkan peningkatan kelas kursi kepada penonton menjadi kelebihan.",
+    "level": "preferred",
+    "lines": [
+      "Mengantar penonton ke nomor kursi yang tertera di tiket.",
+      "Menawarkan pilihan kursi premium kepada pembeli tiket reguler saat transaksi di loket.",
+      "Mengecek kondisi kursi premium setelah pemutaran film terakhir."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-031",
+    "language": "id",
+    "posting": "Asisten arsitek\nLingkup kerja mencakup pengukuran luas ruangan di lokasi proyek.",
+    "quote": "Lingkup kerja mencakup pengukuran luas ruangan di lokasi proyek.",
+    "level": "unclear",
+    "lines": [
+      "Memotret kondisi setiap ruangan saat kunjungan ke lokasi proyek.",
+      "Mengukur panjang dan lebar ruang di lapangan lalu menghitung luasnya untuk rencana renovasi.",
+      "Memindahkan angka luas ruangan dari denah lama ke tabel inventaris."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-032",
+    "language": "id",
+    "posting": "Admin bengkel motor\nPetugas harus bisa menjelaskan perkiraan biaya perbaikan kepada pelanggan sebelum pengerjaan.",
+    "quote": "Petugas harus bisa menjelaskan perkiraan biaya perbaikan kepada pelanggan sebelum pengerjaan.",
+    "level": "required",
+    "lines": [
+      "Merinci estimasi ongkos jasa dan harga suku cadang kepada pemilik motor sebelum mekanik mulai bekerja.",
+      "Mencetak kuitansi biaya servis setelah pelanggan melunasi tagihan.",
+      "Menanyakan keluhan pelanggan sebelum motor masuk ke area servis."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-033",
+    "language": "id",
+    "posting": "Penulis konten\nKami memberi nilai tambah untuk pengalaman memeriksa kebenaran klaim dalam artikel.",
+    "quote": "Kami memberi nilai tambah untuk pengalaman memeriksa kebenaran klaim dalam artikel.",
+    "level": "preferred",
+    "lines": [
+      "Mengecek klaim angka dalam artikel ekonomi dengan membandingkannya terhadap laporan resmi.",
+      "Memeriksa ejaan dan tanda baca naskah artikel sebelum terbit.",
+      "Mengunggah artikel ekonomi yang sudah disetujui editor."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-034",
+    "language": "id",
+    "posting": "Kru pesta pernikahan\nCukup berpengalaman mengatur tempat duduk tamu atau memandu jalannya akad.",
+    "quote": "Cukup berpengalaman mengatur tempat duduk tamu atau memandu jalannya akad.",
+    "level": "alternative",
+    "lines": [
+      "Menjaga meja penerima tamu dan membagikan suvenir pernikahan.",
+      "Merekam jalannya akad untuk dokumentasi keluarga.",
+      "Menyusun pembagian meja tamu keluarga dan rekan kerja untuk resepsi berkapasitas 200 orang."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-035",
+    "language": "id",
+    "posting": "Staf operasional koperasi\nPengalaman menghitung bunga pinjaman anggota merupakan syarat wajib.",
+    "quote": "Pengalaman menghitung bunga pinjaman anggota merupakan syarat wajib.",
+    "level": "required",
+    "lines": [
+      "Mengingatkan anggota tentang tanggal jatuh tempo pinjaman.",
+      "Menghitung total simpanan sukarela anggota pada akhir bulan.",
+      "Menghitung bunga bulanan dari sisa pokok pinjaman setiap anggota koperasi."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-036",
+    "language": "id",
+    "posting": "Asisten pelatih renang\nAsisten mendemonstrasikan teknik pernapasan gaya bebas bagi pemula.",
+    "quote": "Asisten mendemonstrasikan teknik pernapasan gaya bebas bagi pemula.",
+    "level": "unclear",
+    "lines": [
+      "Mencatat waktu tempuh renang gaya bebas peserta tingkat lanjut.",
+      "Memperagakan cara mengambil napas ke samping saat berenang gaya bebas di kelas dasar.",
+      "Menyiapkan papan pelampung sebelum kelas renang pemula."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-037",
+    "language": "id",
+    "posting": "Staf administrasi proyek\nDiutamakan pernah membuat notulen rapat koordinasi dengan kontraktor.",
+    "quote": "Diutamakan pernah membuat notulen rapat koordinasi dengan kontraktor.",
+    "level": "preferred",
+    "lines": [
+      "Mengirim undangan rapat koordinasi kepada kontraktor dan konsultan.",
+      "Merangkum keputusan dan tindak lanjut dari pertemuan mingguan bersama kontraktor gedung.",
+      "Menyimpan notulen rapat yang dikirim oleh sekretaris proyek."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-038",
+    "language": "id",
+    "posting": "Petugas toko bunga\nAnda wajib bisa merangkai buket bunga segar sesuai permintaan pembeli.",
+    "quote": "Anda wajib bisa merangkai buket bunga segar sesuai permintaan pembeli.",
+    "level": "required",
+    "lines": [
+      "Menerima pesanan buket dan mencatat pilihan bunga pembeli.",
+      "Merangkai mawar dan lili segar menjadi buket dengan kombinasi warna pilihan pelanggan.",
+      "Mengganti air dalam wadah bunga segar setiap pagi."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-039",
+    "language": "id",
+    "posting": "Staf dukungan komputer\nPelamar cukup bisa memasang sistem operasi atau mengganti komponen laptop.",
+    "quote": "Pelamar cukup bisa memasang sistem operasi atau mengganti komponen laptop.",
+    "level": "alternative",
+    "lines": [
+      "Mencatat versi sistem operasi pada laptop inventaris sekolah.",
+      "Mengganti modul memori laptop yang rusak di laboratorium komputer sekolah.",
+      "Membersihkan layar dan permukaan papan ketik laptop setiap minggu."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-040",
+    "language": "id",
+    "posting": "Penerjemah pemula\nPengalaman menerjemahkan petunjuk pemakaian dari bahasa Inggris ke bahasa Indonesia akan menjadi keunggulan.",
+    "quote": "Pengalaman menerjemahkan petunjuk pemakaian dari bahasa Inggris ke bahasa Indonesia akan menjadi keunggulan.",
+    "level": "preferred",
+    "lines": [
+      "Mengalihbahasakan panduan penggunaan mesin kopi berbahasa Inggris ke dalam bahasa Indonesia.",
+      "Menerjemahkan keterangan produk berbahasa Indonesia ke bahasa Inggris untuk katalog ekspor.",
+      "Mengatur tata letak gambar pada buku petunjuk pemakaian versi Indonesia."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-041",
+    "language": "id",
+    "posting": "Petugas parkir\nPetugas diwajibkan mampu mengarahkan mobil yang sedang parkir mundur.",
+    "quote": "Petugas diwajibkan mampu mengarahkan mobil yang sedang parkir mundur.",
+    "level": "required",
+    "lines": [
+      "Memeriksa karcis mobil di pintu keluar area parkir.",
+      "Mengarahkan pengendara motor ke lahan parkir tambahan.",
+      "Memberi aba-aba tangan kepada pengemudi yang mundur masuk ke petak parkir sempit."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-042",
+    "language": "id",
+    "posting": "Staf percetakan\nTim kami memeriksa kesesuaian warna hasil cetak dengan contoh dari pelanggan.",
+    "quote": "Tim kami memeriksa kesesuaian warna hasil cetak dengan contoh dari pelanggan.",
+    "level": "unclear",
+    "lines": [
+      "Menyimpan contoh cetak pelanggan menurut nomor pesanan.",
+      "Membandingkan warna cetakan pertama dengan sampel kemasan yang dibawa klien.",
+      "Mengganti tinta warna yang habis pada mesin cetak."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-043",
+    "language": "id",
+    "posting": "Asisten pengajar seni\nPengalaman mengajarkan teknik melipat kertas kepada anak prasekolah menjadi nilai plus.",
+    "quote": "Pengalaman mengajarkan teknik melipat kertas kepada anak prasekolah menjadi nilai plus.",
+    "level": "preferred",
+    "lines": [
+      "Mengajari murid TK melipat kertas menjadi bentuk burung pada kelas seni hari Jumat.",
+      "Membuat hiasan origami untuk dekorasi ruang kelas TK.",
+      "Mengajar anak prasekolah mencampur warna dengan cat air."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-044",
+    "language": "id",
+    "posting": "Analis data junior\nKemampuan menghapus baris ganda dalam data transaksi wajib dimiliki.",
+    "quote": "Kemampuan menghapus baris ganda dalam data transaksi wajib dimiliki.",
+    "level": "required",
+    "lines": [
+      "Menghitung jumlah baris transaksi per cabang setiap bulan.",
+      "Membersihkan catatan transaksi dengan menyisakan satu baris untuk setiap nomor pesanan yang tercatat dua kali.",
+      "Menandai kemungkinan nomor transaksi ganda untuk diperiksa oleh penyelia."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-045",
+    "language": "id",
+    "posting": "Penyiar radio kampus\nAnda dapat memilih untuk membaca berita atau membawakan acara musik secara langsung.",
+    "quote": "Anda dapat memilih untuk membaca berita atau membawakan acara musik secara langsung.",
+    "level": "alternative",
+    "lines": [
+      "Menyusun daftar lagu untuk penyiar acara musik pagi.",
+      "Memandu siaran musik sore secara langsung dan menerima permintaan lagu dari pendengar.",
+      "Menulis naskah berita kampus untuk dibacakan penyiar."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-046",
+    "language": "id",
+    "posting": "Petugas inventaris\nCalon staf wajib bisa melacak penyebab selisih stok fisik dan catatan gudang.",
+    "quote": "Calon staf wajib bisa melacak penyebab selisih stok fisik dan catatan gudang.",
+    "level": "required",
+    "lines": [
+      "Menelusuri selisih stok hingga menemukan dua surat jalan yang belum dicatat dalam sistem.",
+      "Menghitung jumlah fisik stok di rak bersama tim gudang setiap pekan.",
+      "Mengirim rekap selisih stok dari kepala gudang ke kantor pusat."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-047",
+    "language": "id",
+    "posting": "Kru salon\nPelamar yang berpengalaman mengepang rambut pelanggan lebih diutamakan.",
+    "quote": "Pelamar yang berpengalaman mengepang rambut pelanggan lebih diutamakan.",
+    "level": "preferred",
+    "lines": [
+      "Mencuci rambut pelanggan sebelum ditata penata rambut.",
+      "Mengatur jadwal pemesanan jasa kepang rambut untuk akhir pekan.",
+      "Menata rambut pelanggan dengan kepang dua sisi untuk acara wisuda."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-048",
+    "language": "id",
+    "posting": "Staf pengelola hunian\nStaf mengoordinasikan jadwal perbaikan antara penghuni dan teknisi.",
+    "quote": "Staf mengoordinasikan jadwal perbaikan antara penghuni dan teknisi.",
+    "level": "unclear",
+    "lines": [
+      "Menyepakati waktu kunjungan teknisi dengan penghuni untuk menangani kebocoran pipa.",
+      "Mencatat laporan kerusakan dari penghuni ke dalam buku keluhan.",
+      "Mengecek tagihan teknisi setelah perbaikan selesai."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-049",
+    "language": "id",
+    "posting": "Asisten pustakawan digital\nPelamar harus mampu memindai dokumen lama menjadi berkas PDF yang teksnya dapat dicari.",
+    "quote": "Pelamar harus mampu memindai dokumen lama menjadi berkas PDF yang teksnya dapat dicari.",
+    "level": "required",
+    "lines": [
+      "Memindai arsip surat lama dan menjalankan pengenalan teks agar isinya bisa ditelusuri dalam PDF.",
+      "Menamai ulang berkas PDF berdasarkan tahun dan nomor surat.",
+      "Memindai foto koleksi perpustakaan ke dalam format gambar."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-050",
+    "language": "id",
+    "posting": "Penjaga stan pameran\nLebih disukai kandidat yang pernah memperagakan cara memakai produk kepada pengunjung.",
+    "quote": "Lebih disukai kandidat yang pernah memperagakan cara memakai produk kepada pengunjung.",
+    "level": "preferred",
+    "lines": [
+      "Mendemonstrasikan cara menggunakan alat pel lantai kepada pengunjung pameran rumah tangga.",
+      "Membagikan brosur petunjuk pemakaian produk di pintu masuk pameran.",
+      "Menata produk contoh di stan sebelum pengunjung datang."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-051",
+    "language": "id",
+    "posting": "Staf piutang\nPelamar harus berpengalaman menagih pembayaran faktur yang lewat jatuh tempo melalui telepon.",
+    "quote": "Pelamar harus berpengalaman menagih pembayaran faktur yang lewat jatuh tempo melalui telepon.",
+    "level": "required",
+    "lines": [
+      "Emailed new invoices to clients at the start of each billing cycle.",
+      "Took phone calls from customers requesting copies of paid invoices.",
+      "Called clients about overdue invoices and agreed on payment dates."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-052",
+    "language": "id",
+    "posting": "Pramugraha hotel\nPengalaman mengganti seprai di kamar hotel akan menjadi nilai tambah.",
+    "quote": "Pengalaman mengganti seprai di kamar hotel akan menjadi nilai tambah.",
+    "level": "preferred",
+    "lines": [
+      "Stripped and remade beds with fresh sheets in 12 guest rooms per shift.",
+      "Delivered clean sheets to the housekeeping carts on each hotel floor.",
+      "Replaced used towels and refilled toiletries in guest bathrooms."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-053",
+    "language": "id",
+    "posting": "Asisten pemasaran\nKami menerima kandidat yang bisa membuat survei kepuasan atau memetakan lokasi pesaing.",
+    "quote": "Kami menerima kandidat yang bisa membuat survei kepuasan atau memetakan lokasi pesaing.",
+    "level": "alternative",
+    "lines": [
+      "Entered responses from completed customer surveys into a spreadsheet.",
+      "Designed a customer satisfaction questionnaire for a local delivery service.",
+      "Compared competitor prices for common delivery routes."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-054",
+    "language": "id",
+    "posting": "Petugas informasi stasiun\nPekerjaan ini termasuk memberi tahu penumpang saat ada perubahan jalur keberangkatan kereta.",
+    "quote": "Pekerjaan ini termasuk memberi tahu penumpang saat ada perubahan jalur keberangkatan kereta.",
+    "level": "unclear",
+    "lines": [
+      "Checked passengers' tickets before they entered the platform.",
+      "Updated a staff roster for the train station information desk.",
+      "Announced last-minute departure platform changes to passengers at the station."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-055",
+    "language": "id",
+    "posting": "Editor video pemula\nAnda wajib mampu menyelaraskan suara rekaman terpisah dengan gambar video.",
+    "quote": "Anda wajib mampu menyelaraskan suara rekaman terpisah dengan gambar video.",
+    "level": "required",
+    "lines": [
+      "Synced audio from an external recorder with camera footage for six interviews.",
+      "Adjusted dialogue volume across a series of interview clips.",
+      "Set up the camera and sound recorder before filming interviews."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-056",
+    "language": "id",
+    "posting": "Staf toko buku\nKandidat yang pernah merekomendasikan bacaan sesuai usia anak lebih kami sukai.",
+    "quote": "Kandidat yang pernah merekomendasikan bacaan sesuai usia anak lebih kami sukai.",
+    "level": "preferred",
+    "lines": [
+      "Organized children's books by publisher on the sales floor.",
+      "Helped parents choose books suited to their children's ages.",
+      "Read picture books aloud at a weekly children's event."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-057",
+    "language": "id",
+    "posting": "Asisten riset pasar\nTim ini membandingkan harga produk sejenis di beberapa toko.",
+    "quote": "Tim ini membandingkan harga produk sejenis di beberapa toko.",
+    "level": "unclear",
+    "lines": [
+      "Checked prices at the register against shelf labels within one supermarket.",
+      "Compared shelf prices for similar household products across five supermarkets.",
+      "Photographed store displays to document the placement of household products."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-058",
+    "language": "id",
+    "posting": "Koordinator relawan junior\nPengalaman membagi tugas kepada relawan sesuai keterampilan mereka wajib dimiliki.",
+    "quote": "Pengalaman membagi tugas kepada relawan sesuai keterampilan mereka wajib dimiliki.",
+    "level": "required",
+    "lines": [
+      "Assigned volunteers to event roles based on their skills and experience.",
+      "Collected volunteer availability and contact details during registration.",
+      "Led a training session on the duties of event volunteers."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-059",
+    "language": "id",
+    "posting": "Petugas pusat kebugaran\nAnda boleh memilih memandu pemanasan kelompok atau mengajarkan penggunaan alat angkat beban.",
+    "quote": "Anda boleh memilih memandu pemanasan kelompok atau mengajarkan penggunaan alat angkat beban.",
+    "level": "alternative",
+    "lines": [
+      "Led group warm-ups before beginner fitness classes.",
+      "Checked weight machines for damage at the end of each shift.",
+      "Registered new members for group exercise sessions."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-060",
+    "language": "id",
+    "posting": "Asisten manajer restoran\nKami mengutamakan pelamar yang pernah menyusun jadwal sif untuk kru restoran.",
+    "quote": "Kami mengutamakan pelamar yang pernah menyusun jadwal sif untuk kru restoran.",
+    "level": "preferred",
+    "lines": [
+      "Posted approved restaurant shift schedules on the staff noticeboard.",
+      "Planned weekly shifts for a team of eight restaurant servers.",
+      "Compiled weekly attendance records for the kitchen crew."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-061",
+    "language": "id",
+    "posting": "Staf logistik ekspor\nKandidat wajib mampu menyiapkan daftar kemasan untuk pengiriman ekspor.",
+    "quote": "Kandidat wajib mampu menyiapkan daftar kemasan untuk pengiriman ekspor.",
+    "level": "required",
+    "lines": [
+      "Packed export orders into cartons using the warehouse packing list.",
+      "Prepared packing lists showing carton weights and contents for overseas shipments.",
+      "Tracked overseas shipments and updated clients on delivery dates."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-062",
+    "language": "id",
+    "posting": "Admin kursus daring\nTugas Anda mencakup penerbitan sertifikat bagi peserta yang lulus kursus.",
+    "quote": "Tugas Anda mencakup penerbitan sertifikat bagi peserta yang lulus kursus.",
+    "level": "unclear",
+    "lines": [
+      "Graded final assignments and recorded course completion scores.",
+      "Designed a blank certificate template for an online training provider.",
+      "Issued digital certificates to learners who passed the online course."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-063",
+    "language": "id",
+    "posting": "Teknisi audio junior\nPengalaman mengatur keseimbangan suara vokal dan alat musik saat konser diutamakan.",
+    "quote": "Pengalaman mengatur keseimbangan suara vokal dan alat musik saat konser diutamakan.",
+    "level": "preferred",
+    "lines": [
+      "Ran microphone cables and set up speaker stands before concerts.",
+      "Balanced vocal and instrument levels on a mixing console during live concerts.",
+      "Edited vocal tracks for a studio recording after the session."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-064",
+    "language": "id",
+    "posting": "Kru toko hewan\nAnda bisa memilih tugas memandikan anjing atau memangkas kuku kucing.",
+    "quote": "Anda bisa memilih tugas memandikan anjing atau memangkas kuku kucing.",
+    "level": "alternative",
+    "lines": [
+      "Washed towels and cleaned tubs after dog grooming appointments.",
+      "Brushed long-haired cats and removed knots from their coats.",
+      "Bathed dogs of different sizes at a neighborhood grooming shop."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-065",
+    "language": "id",
+    "posting": "Staf administrasi penjualan\nPelamar harus mampu membuat penawaran harga tertulis bagi calon pelanggan.",
+    "quote": "Pelamar harus mampu membuat penawaran harga tertulis bagi calon pelanggan.",
+    "level": "required",
+    "lines": [
+      "Drafted itemized price quotes for prospective wholesale buyers.",
+      "Forwarded customer requests for price quotes to the sales team.",
+      "Sent receipts to wholesale buyers after payment."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-066",
+    "language": "id",
+    "posting": "Petugas museum\nPengalaman memandu tur pameran dalam bahasa Inggris menjadi nilai tambah.",
+    "quote": "Pengalaman memandu tur pameran dalam bahasa Inggris menjadi nilai tambah.",
+    "level": "preferred",
+    "lines": [
+      "Translated exhibit labels into English for a museum display.",
+      "Led English-language tours of the textile exhibition for international visitors.",
+      "Guided local school groups through the exhibition in Indonesian."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-067",
+    "language": "id",
+    "posting": "Asisten produksi film\nAsisten mengurus izin penggunaan lokasi untuk pengambilan gambar.",
+    "quote": "Asisten mengurus izin penggunaan lokasi untuk pengambilan gambar.",
+    "level": "unclear",
+    "lines": [
+      "Secured permission from property owners to film at three locations.",
+      "Scouted outdoor filming locations and photographed possible camera angles.",
+      "Arranged transportation for the crew to approved filming sites."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-068",
+    "language": "id",
+    "posting": "Staf penjaminan mutu\nAnda harus bisa menguji kekuatan jahitan pada sampel pakaian.",
+    "quote": "Anda harus bisa menguji kekuatan jahitan pada sampel pakaian.",
+    "level": "required",
+    "lines": [
+      "Inspected sample garments for uneven stitching and loose threads.",
+      "Performed seam strength tests on garment samples with a tensile tester.",
+      "Repaired split seams on returned garments."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-069",
+    "language": "id",
+    "posting": "Perancang antarmuka junior\nKandidat dapat memilih membuat prototipe interaktif atau menjalankan uji kegunaan dengan pengguna.",
+    "quote": "Kandidat dapat memilih membuat prototipe interaktif atau menjalankan uji kegunaan dengan pengguna.",
+    "level": "alternative",
+    "lines": [
+      "Created static icons and illustrations for a booking app.",
+      "Recruited customers for usability sessions led by the research team.",
+      "Built a clickable prototype of a mobile booking flow in Figma."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-070",
+    "language": "id",
+    "posting": "Staf layanan purnajual\nPengalaman memeriksa kelayakan klaim garansi akan menjadi kelebihan.",
+    "quote": "Pengalaman memeriksa kelayakan klaim garansi akan menjadi kelebihan.",
+    "level": "preferred",
+    "lines": [
+      "Reviewed purchase dates and product damage to determine warranty eligibility.",
+      "Explained how to submit a warranty claim to customers at the service desk.",
+      "Shipped replacement items once warranty claims were approved."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-071",
+    "language": "id",
+    "posting": "Petugas penitipan anak\nPengasuh harus punya pengalaman membacakan cerita untuk anak usia dua hingga tiga tahun.",
+    "quote": "Pengasuh harus punya pengalaman membacakan cerita untuk anak usia dua hingga tiga tahun.",
+    "level": "required",
+    "lines": [
+      "Selected storybooks for the toddler room at a childcare center.",
+      "Supervised outdoor play for children aged two to three.",
+      "Read stories aloud to two- and three-year-olds before nap time."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-072",
+    "language": "id",
+    "posting": "Staf gudang bahan makanan\nPetugas menata bahan dengan tanggal kedaluwarsa terdekat di bagian depan rak.",
+    "quote": "Petugas menata bahan dengan tanggal kedaluwarsa terdekat di bagian depan rak.",
+    "level": "unclear",
+    "lines": [
+      "Recorded expiration dates on incoming food deliveries.",
+      "Restocked shelf labels and cleaned food storage racks.",
+      "Rotated food stock so items expiring soonest were at the front of each shelf."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-073",
+    "language": "id",
+    "posting": "Asisten redaksi\nPengalaman mewawancarai narasumber untuk artikel berita lebih disukai.",
+    "quote": "Pengalaman mewawancarai narasumber untuk artikel berita lebih disukai.",
+    "level": "preferred",
+    "lines": [
+      "Interviewed local business owners for a news story about rising rents.",
+      "Booked interviews with business owners for a senior reporter.",
+      "Proofread news articles and checked the spelling of source names."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-id-074",
+    "language": "id",
+    "posting": "Petugas layanan teknis\nAnda harus mampu memandu pelanggan mengatur ulang kata sandi melalui percakapan daring.",
+    "quote": "Anda harus mampu memandu pelanggan mengatur ulang kata sandi melalui percakapan daring.",
+    "level": "required",
+    "lines": [
+      "Answered live chat questions about subscription fees and payment options.",
+      "Reset employee passwords in the internal account management system.",
+      "Walked customers through password resets over live chat."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-id-075",
+    "language": "id",
+    "posting": "Staf pengembangan usaha\nAnda bisa memilih untuk mencari calon mitra baru atau menyusun proposal kerja sama.",
+    "quote": "Anda bisa memilih untuk mencari calon mitra baru atau menyusun proposal kerja sama.",
+    "level": "alternative",
+    "lines": [
+      "Updated contact records for existing distribution partners.",
+      "Identified potential distribution partners through local business directories.",
+      "Scheduled meetings to discuss partnership proposals written by the sales team."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-id-076",
+    "language": "id",
+    "posting": "Admin penggajian\nStaf wajib bisa menghitung upah lembur karyawan.",
+    "quote": "Staf wajib bisa menghitung upah lembur karyawan.",
+    "level": "required",
+    "lines": [
+      "Merekap jam lembur tiap karyawan dari kartu absensi.",
+      "Membagikan slip gaji yang memuat rincian upah lembur.",
+      "Mengarsipkan formulir persetujuan lembur dari kepala bagian."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-077",
+    "language": "id",
+    "posting": "Asisten koki pastri\nPengalaman menghias kue dengan krim mentega lebih disukai.",
+    "quote": "Pengalaman menghias kue dengan krim mentega lebih disukai.",
+    "level": "preferred",
+    "lines": [
+      "Menimbang bahan untuk membuat krim mentega.",
+      "Memanggang kue ulang tahun dalam tiga ukuran loyang.",
+      "Menyusun kotak untuk pengiriman kue hias ke pelanggan."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-078",
+    "language": "id",
+    "posting": "Admin penjualan mobil\nAdmin memeriksa keabsahan dokumen kendaraan bekas.",
+    "quote": "Admin memeriksa keabsahan dokumen kendaraan bekas.",
+    "level": "unclear",
+    "lines": [
+      "Memindai dokumen kendaraan bekas untuk arsip digital.",
+      "Mengantar dokumen kendaraan kepada pembeli setelah transaksi selesai.",
+      "Mencatat nomor dokumen kendaraan ke dalam daftar stok."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-079",
+    "language": "id",
+    "posting": "Petugas taman\nAnda boleh memilih antara mencangkok pohon buah dan memangkas pagar tanaman.",
+    "quote": "Anda boleh memilih antara mencangkok pohon buah dan memangkas pagar tanaman.",
+    "level": "alternative",
+    "lines": [
+      "Menyiram bibit pohon buah setiap pagi selama musim kemarau.",
+      "Membersihkan sisa pangkasan daun di sepanjang pagar tanaman.",
+      "Memetik buah matang dari pohon di kebun percobaan."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-080",
+    "language": "id",
+    "posting": "Asisten apoteker\nKandidat wajib berpengalaman meracik obat berdasarkan resep.",
+    "quote": "Kandidat wajib berpengalaman meracik obat berdasarkan resep.",
+    "level": "required",
+    "lines": [
+      "Menerima resep dari pasien di loket apotek.",
+      "Mencatat jumlah bahan obat racikan yang tersisa di ruang penyimpanan.",
+      "Memanggil nomor antrean pasien untuk pengambilan obat."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-081",
+    "language": "id",
+    "posting": "Staf pemasaran surel\nKami mengutamakan kandidat yang pernah menguji dua versi judul surel untuk membandingkan tingkat buka.",
+    "quote": "Kami mengutamakan kandidat yang pernah menguji dua versi judul surel untuk membandingkan tingkat buka.",
+    "level": "preferred",
+    "lines": [
+      "Menulis judul surel untuk promosi bulanan toko.",
+      "Merekap tingkat buka rata-rata seluruh surel dalam satu laporan tahunan.",
+      "Mengelompokkan daftar penerima surel menurut kota tempat tinggal."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-082",
+    "language": "id",
+    "posting": "Kru persewaan kendaraan\nPetugas menilai biaya kerusakan mobil setelah dikembalikan penyewa.",
+    "quote": "Petugas menilai biaya kerusakan mobil setelah dikembalikan penyewa.",
+    "level": "unclear",
+    "lines": [
+      "Memotret bagian mobil yang lecet saat penyewa mengembalikan kunci.",
+      "Meneruskan laporan kerusakan mobil ke bengkel rekanan.",
+      "Menghitung biaya tambahan untuk pengembalian mobil yang terlambat."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-083",
+    "language": "id",
+    "posting": "Operator mesin jahit\nOperator harus mampu mengganti jarum mesin jahit yang patah.",
+    "quote": "Operator harus mampu mengganti jarum mesin jahit yang patah.",
+    "level": "required",
+    "lines": [
+      "Mencatat jumlah jarum mesin jahit yang patah selama produksi.",
+      "Menyiapkan jarum pengganti untuk teknisi mesin jahit.",
+      "Mengganti gulungan benang saat mesin berhenti."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-084",
+    "language": "id",
+    "posting": "Staf dokumentasi acara\nAnda boleh memilih untuk memotret acara atau menyunting foto hasil liputan.",
+    "quote": "Anda boleh memilih untuk memotret acara atau menyunting foto hasil liputan.",
+    "level": "alternative",
+    "lines": [
+      "Menyiapkan baterai kamera sebelum tim berangkat meliput acara.",
+      "Menyalin foto hasil liputan dari kartu memori ke laptop.",
+      "Mengirim tautan album foto acara kepada panitia."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-085",
+    "language": "id",
+    "posting": "Petugas layanan maskapai\nPengalaman melacak bagasi penumpang yang hilang menjadi nilai tambah.",
+    "quote": "Pengalaman melacak bagasi penumpang yang hilang menjadi nilai tambah.",
+    "level": "preferred",
+    "lines": [
+      "Menimbang bagasi penumpang di loket keberangkatan.",
+      "Mengarahkan penumpang yang kehilangan bagasi ke meja pengaduan.",
+      "Menempelkan label tujuan pada koper penumpang."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-086",
+    "language": "id",
+    "posting": "Pengelola komunitas junior\nAnda wajib mampu menengahi perselisihan antaranggota forum.",
+    "quote": "Anda wajib mampu menengahi perselisihan antaranggota forum.",
+    "level": "required",
+    "lines": [
+      "Meneruskan laporan perselisihan anggota kepada moderator senior.",
+      "Mengunggah peraturan forum ke halaman sambutan anggota.",
+      "Mencatat jumlah pengaduan anggota forum setiap minggu."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-087",
+    "language": "id",
+    "posting": "Operator pengolahan air\nOperator mengukur tingkat keasaman air di bak penampungan.",
+    "quote": "Operator mengukur tingkat keasaman air di bak penampungan.",
+    "level": "unclear",
+    "lines": [
+      "Mengambil sampel air dari bak penampungan untuk dikirim ke laboratorium.",
+      "Menyalin hasil pengukuran keasaman dari laporan laboratorium ke buku harian.",
+      "Memeriksa ketinggian air di bak penampungan setiap pergantian sif."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-088",
+    "language": "id",
+    "posting": "Staf administrasi sekolah\nKami lebih menyukai pelamar yang pernah menyusun jadwal ujian antarkelas.",
+    "quote": "Kami lebih menyukai pelamar yang pernah menyusun jadwal ujian antarkelas.",
+    "level": "preferred",
+    "lines": [
+      "Mencetak jadwal ujian yang diterima dari wakil kepala sekolah.",
+      "Menempelkan jadwal ujian di papan pengumuman tiap kelas.",
+      "Mengumpulkan daftar hadir peserta ujian dari pengawas kelas."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-089",
+    "language": "id",
+    "posting": "Pekerja kedai jus\nPelamar bisa memilih mengupas buah atau mengoperasikan mesin pembuat jus.",
+    "quote": "Pelamar bisa memilih mengupas buah atau mengoperasikan mesin pembuat jus.",
+    "level": "alternative",
+    "lines": [
+      "Mencuci buah yang baru datang dari pasar.",
+      "Membersihkan meja di area mesin pembuat jus setelah kedai tutup.",
+      "Menyegel gelas jus untuk pesanan bawa pulang."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-090",
+    "language": "id",
+    "posting": "Staf kendali dokumen\nPelamar wajib bisa menetapkan hak akses berkas digital untuk tiap divisi.",
+    "quote": "Pelamar wajib bisa menetapkan hak akses berkas digital untuk tiap divisi.",
+    "level": "required",
+    "lines": [
+      "Mengelompokkan berkas digital berdasarkan nama divisi.",
+      "Menerima permintaan akses berkas dari staf divisi penjualan.",
+      "Menyusun daftar pengguna yang sudah memiliki akses berkas untuk audit."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-091",
+    "language": "id",
+    "posting": "Pramuniaga optik\nPengalaman menyetel bingkai kacamata agar pas di wajah pembeli akan diutamakan.",
+    "quote": "Pengalaman menyetel bingkai kacamata agar pas di wajah pembeli akan diutamakan.",
+    "level": "preferred",
+    "lines": [
+      "Membantu pembeli memilih warna bingkai kacamata.",
+      "Membersihkan lensa dan bingkai kacamata sebelum diserahkan.",
+      "Mencatat permintaan penyetelan bingkai untuk teknisi optik."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-092",
+    "language": "id",
+    "posting": "Staf pengelola donasi\nStaf menerbitkan tanda terima donasi bagi penyumbang.",
+    "quote": "Staf menerbitkan tanda terima donasi bagi penyumbang.",
+    "level": "unclear",
+    "lines": [
+      "Memasukkan nominal donasi dari bukti transfer ke laporan harian.",
+      "Mengarsipkan salinan tanda terima donasi menurut bulan.",
+      "Mengirim ucapan terima kasih kepada penyumbang pada akhir tahun."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-093",
+    "language": "id",
+    "posting": "Asisten teknisi pendingin\nCalon teknisi harus bisa mendeteksi kebocoran pada pipa pendingin.",
+    "quote": "Calon teknisi harus bisa mendeteksi kebocoran pada pipa pendingin.",
+    "level": "required",
+    "lines": [
+      "Mengganti pipa pendingin yang sudah ditandai bocor oleh teknisi utama.",
+      "Menyiapkan alat pendeteksi kebocoran sebelum kunjungan servis.",
+      "Membersihkan bagian luar pipa pendingin dari debu."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-094",
+    "language": "id",
+    "posting": "Penata suara siniar\nAnda cukup menguasai teknik menghilangkan derau rekaman atau menambahkan efek suara.",
+    "quote": "Anda cukup menguasai teknik menghilangkan derau rekaman atau menambahkan efek suara.",
+    "level": "alternative",
+    "lines": [
+      "Merekam percakapan pembawa acara dan tamu di studio siniar.",
+      "Memotong bagian hening di awal dan akhir rekaman.",
+      "Mengarsipkan koleksi efek suara berdasarkan jenisnya."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-095",
+    "language": "id",
+    "posting": "Staf administrasi beasiswa\nPengalaman menilai esai pelamar beasiswa berdasarkan rubrik menjadi nilai lebih.",
+    "quote": "Pengalaman menilai esai pelamar beasiswa berdasarkan rubrik menjadi nilai lebih.",
+    "level": "preferred",
+    "lines": [
+      "Memeriksa jumlah kata esai pelamar sebelum dikirim ke tim penilai.",
+      "Membagikan rubrik penilaian esai kepada anggota juri.",
+      "Memasukkan skor esai dari juri ke tabel peringkat beasiswa."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-096",
+    "language": "id",
+    "posting": "Ilustrator buku anak\nLampirkan tiga contoh ilustrasi buku anak saat mengirim lamaran.",
+    "quote": "Lampirkan tiga contoh ilustrasi buku anak saat mengirim lamaran.",
+    "level": "instruction",
+    "lines": [
+      "Menggambar ilustrasi hewan untuk buku bacaan anak kelas satu.",
+      "Memilih contoh ilustrasi untuk katalog penerbit buku anak.",
+      "Mengirim draf ilustrasi ke editor sebelum tenggat cetak."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-097",
+    "language": "id",
+    "posting": "Pelayan kafe\nKirim CV Anda melalui surel dengan subjek Lamaran Pelayan Kafe.",
+    "quote": "Kirim CV Anda melalui surel dengan subjek Lamaran Pelayan Kafe.",
+    "level": "instruction",
+    "lines": [
+      "Melayani tamu di area luar kafe saat jam makan siang.",
+      "Menjawab surel pelanggan tentang reservasi meja kafe.",
+      "Membantu manajer mengarsipkan CV calon pelayan."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-098",
+    "language": "id",
+    "posting": "Pelatih tari\nUnggah video peragaan tari berdurasi satu menit ke formulir pendaftaran.",
+    "quote": "Unggah video peragaan tari berdurasi satu menit ke formulir pendaftaran.",
+    "level": "instruction",
+    "lines": [
+      "Memperagakan gerakan tari tradisional di kelas pemula.",
+      "Menyunting video latihan tari untuk bahan evaluasi peserta.",
+      "Mengunggah jadwal latihan ke halaman pendaftaran sanggar."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-099",
+    "language": "id",
+    "posting": "Asisten personalia\nBawa salinan ijazah dan surat pengalaman kerja ke tempat wawancara.",
+    "quote": "Bawa salinan ijazah dan surat pengalaman kerja ke tempat wawancara.",
+    "level": "instruction",
+    "lines": [
+      "Memeriksa kelengkapan surat pengalaman kerja dalam berkas pelamar.",
+      "Menyimpan salinan ijazah staf gudang di lemari arsip.",
+      "Mengatur jadwal wawancara calon petugas penerimaan barang."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-100",
+    "language": "id",
+    "posting": "Penyiar berita\nSertakan tautan rekaman suara Anda membaca berita dalam berkas lamaran.",
+    "quote": "Sertakan tautan rekaman suara Anda membaca berita dalam berkas lamaran.",
+    "level": "instruction",
+    "lines": [
+      "Membacakan berita daerah pada siaran radio pagi.",
+      "Mengatur tingkat suara rekaman berita sebelum disiarkan.",
+      "Membagikan tautan rekaman siaran kepada narasumber."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-101",
+    "language": "id",
+    "posting": "Barista paruh waktu\nCantumkan hari dan jam Anda bisa bekerja pada bagian akhir CV.",
+    "quote": "Cantumkan hari dan jam Anda bisa bekerja pada bagian akhir CV.",
+    "level": "instruction",
+    "lines": [
+      "Meracik minuman kopi selama sif akhir pekan.",
+      "Menyusun daftar jam kerja harian barista untuk penggajian.",
+      "Membantu pencatatan jadwal pelatihan barista baru."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-102",
+    "language": "id",
+    "posting": "Asisten desainer interior\nGabungkan CV dan portofolio desain interior dalam satu berkas PDF sebelum melamar.",
+    "quote": "Gabungkan CV dan portofolio desain interior dalam satu berkas PDF sebelum melamar.",
+    "level": "instruction",
+    "lines": [
+      "Membuat rancangan interior ruang tamu untuk proyek apartemen kecil.",
+      "Menyusun portofolio proyek desain interior milik studio.",
+      "Menggabungkan denah dan rincian bahan dalam berkas PDF untuk klien."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-103",
+    "language": "id",
+    "posting": "Petugas layanan pelanggan\nIsi formulir lamaran melalui halaman karier perusahaan paling lambat hari Jumat.",
+    "quote": "Isi formulir lamaran melalui halaman karier perusahaan paling lambat hari Jumat.",
+    "level": "instruction",
+    "lines": [
+      "Memandu pelanggan mengisi formulir pengajuan keluhan.",
+      "Menanggapi pertanyaan pelamar yang masuk lewat halaman karier perusahaan.",
+      "Merekap permintaan bantuan pelanggan setiap hari Jumat."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-104",
+    "language": "id",
+    "posting": "Penulis lepas\nKirim contoh artikel perjalanan beserta usulan tarif per kata kepada redaksi.",
+    "quote": "Kirim contoh artikel perjalanan beserta usulan tarif per kata kepada redaksi.",
+    "level": "instruction",
+    "lines": [
+      "Menulis artikel perjalanan untuk majalah komunitas.",
+      "Menghitung jumlah kata naskah sebelum dikirim ke redaksi.",
+      "Mencatat tarif penulis lepas dalam laporan anggaran redaksi."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-id-105",
+    "language": "id",
+    "posting": "Asisten laboratorium\nTunjukkan sertifikat pelatihan keselamatan laboratorium saat mengikuti seleksi tatap muka.",
+    "quote": "Tunjukkan sertifikat pelatihan keselamatan laboratorium saat mengikuti seleksi tatap muka.",
+    "level": "instruction",
+    "lines": [
+      "Mengikuti pelatihan keselamatan laboratorium di kampus.",
+      "Menyiapkan sertifikat untuk peserta pelatihan laboratorium.",
+      "Menata peralatan untuk seleksi praktik calon asisten laboratorium."
+    ],
+    "best": null
+  }
+]

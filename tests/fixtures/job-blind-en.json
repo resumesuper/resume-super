@@ -1,0 +1,1367 @@
+[
+  {
+    "id": "blind-en-001",
+    "language": "en",
+    "posting": "Childcare assistant\nYou need experience reading stories aloud or leading group singing.",
+    "quote": "You need experience reading stories aloud or leading group singing.",
+    "level": "alternative",
+    "lines": [
+      "Membacakan cerita bergambar kepada anak-anak sebelum tidur siang.",
+      "Menata buku cerita di sudut baca kelas.",
+      "Mengiringi guru dengan gitar saat guru memimpin anak-anak bernyanyi."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-002",
+    "language": "en",
+    "posting": "Cinema usher\nPrevious experience resolving disputes over seating is an advantage.",
+    "quote": "Previous experience resolving disputes over seating is an advantage.",
+    "level": "preferred",
+    "lines": [
+      "Handled complaints about long waits at the snack bar.",
+      "Settled disagreements between guests claiming the same cinema seats.",
+      "Checked row and seat numbers on tickets at the door."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-003",
+    "language": "en",
+    "posting": "Marketing coordinator\nExperience setting an advertising budget is preferred.",
+    "quote": "Experience setting an advertising budget is preferred.",
+    "level": "preferred",
+    "lines": [
+      "Collected quotes from advertising agencies.",
+      "Calculated the cost per click for paid campaigns.",
+      "Tracked spending against the advertising budget set by the director."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-004",
+    "language": "en",
+    "posting": "Trainee travel consultant\nYou must have issued airline tickets.",
+    "quote": "You must have issued airline tickets.",
+    "level": "required",
+    "lines": [
+      "Answered questions about airline ticket changes.",
+      "Quoted airfares for customers traveling during school holidays.",
+      "Checked passengers' tickets at the boarding gate."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-005",
+    "language": "en",
+    "posting": "Public relations intern\nIt would be a plus if you've written press releases.",
+    "quote": "It would be a plus if you've written press releases.",
+    "level": "preferred",
+    "lines": [
+      "Summarized newspaper coverage of campus events.",
+      "Drafted news releases announcing the student union's annual festival.",
+      "Compiled a contact list for distributing press releases."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-006",
+    "language": "en",
+    "posting": "Catering assistant\nYou'll need to have served a formal dinner or staffed a buffet.",
+    "quote": "You'll need to have served a formal dinner or staffed a buffet.",
+    "level": "alternative",
+    "lines": [
+      "Replenished buffet trays and served guests from the hot food counter.",
+      "Set tables before formal dinners in the ballroom.",
+      "Prepared salads in the kitchen for buffet service."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-007",
+    "language": "en",
+    "posting": "Junior illustrator\nCandidates must have drawn comic strips or designed book covers.",
+    "quote": "Candidates must have drawn comic strips or designed book covers.",
+    "level": "alternative",
+    "lines": [
+      "Menulis dialog untuk komik anak bersama tim redaksi.",
+      "Menggambar komik strip mingguan untuk majalah sekolah.",
+      "Menyiapkan berkas sampul buku yang sudah disetujui untuk dicetak."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-008",
+    "language": "en",
+    "posting": "Trainee dog groomer\nYou must have hands-on experience trimming dogs' nails.",
+    "quote": "You must have hands-on experience trimming dogs' nails.",
+    "level": "required",
+    "lines": [
+      "Clipped nails on small and medium dogs during grooming visits.",
+      "Trimmed long fur around dogs' paws.",
+      "Sanitized nail clippers after each grooming appointment."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-009",
+    "language": "en",
+    "posting": "Market stall assistant\nYou must be able to weigh fresh produce for customers.",
+    "quote": "You must be able to weigh fresh produce for customers.",
+    "level": "required",
+    "lines": [
+      "Menata sayuran segar menurut jenisnya di lapak.",
+      "Mencatat berat buah yang tertera pada label kiriman pemasok.",
+      "Menimbang buah dan sayur sesuai jumlah yang diminta pembeli."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-010",
+    "language": "en",
+    "posting": "Training assistant\nYou'll collect feedback from participants after workshops.",
+    "quote": "You'll collect feedback from participants after workshops.",
+    "level": "unclear",
+    "lines": [
+      "Mengumpulkan penilaian peserta melalui angket setelah setiap lokakarya.",
+      "Mencatat kehadiran peserta sebelum pelatihan dimulai.",
+      "Menyusun ringkasan materi untuk dibagikan setelah lokakarya."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-011",
+    "language": "en",
+    "posting": "Front office runner\nThis role delivers sealed documents between branch offices.",
+    "quote": "This role delivers sealed documents between branch offices.",
+    "level": "unclear",
+    "lines": [
+      "Sealed outgoing contracts for collection by a courier.",
+      "Picked up office supplies from a nearby store.",
+      "Carried confidential envelopes from one branch to another on a daily route."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-012",
+    "language": "en",
+    "posting": "Accounting intern\nApplicants need to have reconciled bank statements or processed staff expense claims.",
+    "quote": "Applicants need to have reconciled bank statements or processed staff expense claims.",
+    "level": "alternative",
+    "lines": [
+      "Mengunduh rekening koran bulanan untuk diperiksa bendahara.",
+      "Mencocokkan mutasi rekening bank dengan catatan transaksi di buku kas.",
+      "Menjelaskan cara mengisi formulir penggantian biaya kepada pegawai baru."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-013",
+    "language": "en",
+    "posting": "Accounts receivable assistant\nYou'll follow up with customers about overdue invoices.",
+    "quote": "You'll follow up with customers about overdue invoices.",
+    "level": "unclear",
+    "lines": [
+      "Called clients whose bills were past due to arrange payment.",
+      "Prepared a weekly list of unpaid balances for the finance lead.",
+      "Sent invoices for new orders to business customers."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-014",
+    "language": "en",
+    "posting": "Trainee pastry cook\nPlease submit a photograph of a dessert you made along with your application.",
+    "quote": "Please submit a photograph of a dessert you made along with your application.",
+    "level": "instruction",
+    "lines": [
+      "Decorated individual cakes for a baking competition.",
+      "Prepared fruit tarts for the dessert counter.",
+      "Photographed seasonal desserts for the café menu."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-015",
+    "language": "en",
+    "posting": "Pharmacy sales assistant\nYou'll pull expired stock from the shelves.",
+    "quote": "You'll pull expired stock from the shelves.",
+    "level": "unclear",
+    "lines": [
+      "Removed out-of-date products during weekly aisle checks.",
+      "Printed a report of products nearing their expiry dates.",
+      "Restocked empty shelves with items from the storeroom."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-016",
+    "language": "en",
+    "posting": "Animal shelter aide\nExperience introducing nervous dogs to new people would be a plus.",
+    "quote": "Experience introducing nervous dogs to new people would be a plus.",
+    "level": "preferred",
+    "lines": [
+      "Helped shy rescue dogs meet prospective adopters in a quiet room.",
+      "Prepared a separate exercise area for anxious dogs.",
+      "Gave new volunteers a tour of the dog runs."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-017",
+    "language": "en",
+    "posting": "Trainee property assistant\nYou'll photograph damage before tenants move in.",
+    "quote": "You'll photograph damage before tenants move in.",
+    "level": "unclear",
+    "lines": [
+      "Took pictures of existing marks and cracks during pre-tenancy inspections.",
+      "Logged damage reported by departing tenants on a checklist.",
+      "Photographed furnished apartments for new rental listings."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-018",
+    "language": "en",
+    "posting": "Junior copy editor\nExperience checking facts in news articles is a plus.",
+    "quote": "Experience checking facts in news articles is a plus.",
+    "level": "preferred",
+    "lines": [
+      "Menyusun daftar berita terpopuler untuk rapat redaksi.",
+      "Memeriksa kebenaran data dalam berita dengan membandingkannya dengan sumber asli.",
+      "Menyunting ejaan dan tanda baca dalam naskah berita."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-019",
+    "language": "en",
+    "posting": "Assistant sound technician\nThe role requires experience repairing cables or soldering connectors.",
+    "quote": "The role requires experience repairing cables or soldering connectors.",
+    "level": "alternative",
+    "lines": [
+      "Checked connectors for visible damage during setup.",
+      "Ordered spare connectors and repair supplies.",
+      "Coiled audio cables after shows."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-020",
+    "language": "en",
+    "posting": "Pet store assistant\nExperience testing aquarium water quality is a plus.",
+    "quote": "Experience testing aquarium water quality is a plus.",
+    "level": "preferred",
+    "lines": [
+      "Filled display aquariums with treated water.",
+      "Sold water testing kits to aquarium owners.",
+      "Cleaned tank glass and replaced filter pads."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-021",
+    "language": "en",
+    "posting": "Apprentice tailor\nOur apprentices shorten trouser legs to fit customers.",
+    "quote": "Our apprentices shorten trouser legs to fit customers.",
+    "level": "unclear",
+    "lines": [
+      "Memendekkan celana panjang sesuai ukuran yang diminta pelanggan.",
+      "Mengganti ritsleting celana yang rusak.",
+      "Mengukur lingkar pinggang pelanggan untuk pesanan celana."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-022",
+    "language": "en",
+    "posting": "Sports club assistant\nYou'll referee weekend football matches.",
+    "quote": "You'll referee weekend football matches.",
+    "level": "unclear",
+    "lines": [
+      "Mengatur jadwal wasit untuk turnamen antarkelas.",
+      "Menjadi pencatat skor saat pertandingan sepak bola.",
+      "Menyiapkan lapangan untuk pertandingan sepak bola akhir pekan."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-023",
+    "language": "en",
+    "posting": "Garden center assistant\nWe require experience growing plants from seed or taking cuttings.",
+    "quote": "We require experience growing plants from seed or taking cuttings.",
+    "level": "alternative",
+    "lines": [
+      "Repacked damaged seed packets for the clearance shelf.",
+      "Raised basil and tomato seedlings from seed in a school greenhouse.",
+      "Watered trays of rooted cuttings received from the nursery."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-024",
+    "language": "en",
+    "posting": "Apprentice electrician\nBring a copy of your training certificate to the interview.",
+    "quote": "Bring a copy of your training certificate to the interview.",
+    "level": "instruction",
+    "lines": [
+      "Assisted with wiring practice boards during training.",
+      "Completed introductory electrical training at a trade school.",
+      "Filed training certificates for the workshop supervisor."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-025",
+    "language": "en",
+    "posting": "Sales support trainee\nWe prefer applicants with experience preparing price quotes for clients.",
+    "quote": "We prefer applicants with experience preparing price quotes for clients.",
+    "level": "preferred",
+    "lines": [
+      "Menyusun surat penawaran harga sesuai kebutuhan pelanggan.",
+      "Memperbarui daftar harga produk untuk tim penjualan.",
+      "Mencatat tanggapan pelanggan atas penawaran yang sudah dikirim."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-026",
+    "language": "en",
+    "posting": "Pet care attendant\nYou need experience bathing cats or brushing dogs.",
+    "quote": "You need experience bathing cats or brushing dogs.",
+    "level": "alternative",
+    "lines": [
+      "Menyisir bulu kucing sebelum sesi foto.",
+      "Membersihkan bak mandi dan menyimpan sikat hewan.",
+      "Memandikan anjing sepulang dari taman."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-027",
+    "language": "en",
+    "posting": "Junior payroll assistant\nThe role requires prior experience calculating overtime pay.",
+    "quote": "The role requires prior experience calculating overtime pay.",
+    "level": "required",
+    "lines": [
+      "Mengumpulkan formulir lembur yang sudah disetujui kepala bagian.",
+      "Menghitung upah lembur karyawan berdasarkan jam kerja dan tarif yang berlaku.",
+      "Membagikan slip gaji kepada karyawan setiap akhir bulan."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-028",
+    "language": "en",
+    "posting": "Production assistant\nThis position records how many units fail inspection each day.",
+    "quote": "This position records how many units fail inspection each day.",
+    "level": "unclear",
+    "lines": [
+      "Mencatat jumlah produk yang tidak lolos pemeriksaan mutu setiap hari.",
+      "Memisahkan produk cacat dari barang yang siap dikirim.",
+      "Mencatat total produksi harian dari setiap mesin."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-029",
+    "language": "en",
+    "posting": "Junior graphic artist\nExperience drawing floor plans is desirable.",
+    "quote": "Experience drawing floor plans is desirable.",
+    "level": "preferred",
+    "lines": [
+      "Printed large copies of floor plans for visiting contractors.",
+      "Drew illustrations of furniture for a home décor catalog.",
+      "Read floor plans to locate display spaces at trade shows."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-030",
+    "language": "en",
+    "posting": "Junior translator\nInclude a sample translation with your résumé.",
+    "quote": "Include a sample translation with your résumé.",
+    "level": "instruction",
+    "lines": [
+      "Proofread sample translations for the language club.",
+      "Compiled a glossary for the translation team.",
+      "Translated product descriptions into English."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-031",
+    "language": "en",
+    "posting": "Kitchen porter\nApplicants must know how to clean a commercial deep fryer.",
+    "quote": "Applicants must know how to clean a commercial deep fryer.",
+    "level": "required",
+    "lines": [
+      "Worked the fryer station during weekend shifts.",
+      "Cleaned stainless counters and the kitchen floor each night.",
+      "Drained and scrubbed the restaurant fryers after dinner service."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-032",
+    "language": "en",
+    "posting": "Travel agency assistant\nExperience rebooking passengers after flight cancellations would be helpful.",
+    "quote": "Experience rebooking passengers after flight cancellations would be helpful.",
+    "level": "preferred",
+    "lines": [
+      "Booked return flights as part of holiday packages.",
+      "Sent flight cancellation alerts to passengers waiting at the gate.",
+      "Moved stranded travelers onto new flights when the airline canceled their original ones."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-033",
+    "language": "en",
+    "posting": "Visitor center assistant\nBeing able to give directions in English would be an advantage.",
+    "quote": "Being able to give directions in English would be an advantage.",
+    "level": "preferred",
+    "lines": [
+      "Menjelaskan rute menuju tempat wisata dalam bahasa Inggris kepada pengunjung asing.",
+      "Memberikan petunjuk arah dalam bahasa Indonesia kepada rombongan sekolah.",
+      "Membagikan peta berbahasa Inggris di pintu masuk."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-034",
+    "language": "en",
+    "posting": "Library page\nYou must be comfortable shelving books by call number.",
+    "quote": "You must be comfortable shelving books by call number.",
+    "level": "required",
+    "lines": [
+      "Scanned the barcodes on books at the returns desk.",
+      "Returned books to the stacks in the order of their spine codes.",
+      "Printed replacement call number labels for worn paperbacks."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-035",
+    "language": "en",
+    "posting": "Community radio assistant\nCandidates must have operated a mixing desk or recorded interviews in the field.",
+    "quote": "Candidates must have operated a mixing desk or recorded interviews in the field.",
+    "level": "alternative",
+    "lines": [
+      "Captured interviews on a portable recorder at neighborhood markets.",
+      "Transcribed interviews for the station archive.",
+      "Set up microphones for the studio engineer before broadcasts."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-036",
+    "language": "en",
+    "posting": "Warehouse picker\nA record of using handheld barcode scanners is essential.",
+    "quote": "A record of using handheld barcode scanners is essential.",
+    "level": "required",
+    "lines": [
+      "Scanned each picked item with a portable barcode reader before packing.",
+      "Updated bin locations on a desktop inventory system.",
+      "Attached printed barcode labels to incoming pallets."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-037",
+    "language": "en",
+    "posting": "Field survey assistant\nApplicants must have conducted interviews with farmers.",
+    "quote": "Applicants must have conducted interviews with farmers.",
+    "level": "required",
+    "lines": [
+      "Memasukkan hasil wawancara petani ke dalam lembar kerja.",
+      "Mewawancarai petani tentang hasil panen di tiga desa.",
+      "Mengukur luas lahan bersama kelompok tani setempat."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-038",
+    "language": "en",
+    "posting": "Community arts intern\nApplicants need experience writing a newsletter or hosting a podcast.",
+    "quote": "Applicants need experience writing a newsletter or hosting a podcast.",
+    "level": "alternative",
+    "lines": [
+      "Edited audio for a six-part student podcast.",
+      "Built a mailing list for the arts council newsletter.",
+      "Wrote the monthly bulletin distributed to gallery members by email."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-039",
+    "language": "en",
+    "posting": "Retail display assistant\nYou need to have dressed mannequins or installed window graphics.",
+    "quote": "You need to have dressed mannequins or installed window graphics.",
+    "level": "alternative",
+    "lines": [
+      "Styled and dressed store mannequins for weekly clothing promotions.",
+      "Steamed new clothing for the display team.",
+      "Drew concepts for seasonal window graphics."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-040",
+    "language": "en",
+    "posting": "School canteen assistant\nWe prefer people who have prepared meals for children with food allergies.",
+    "quote": "We prefer people who have prepared meals for children with food allergies.",
+    "level": "preferred",
+    "lines": [
+      "Mencatat informasi alergi murid dari formulir orang tua.",
+      "Menyiapkan makan siang khusus untuk murid yang alergi telur.",
+      "Membagikan makanan ringan kepada murid saat jam istirahat."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-041",
+    "language": "en",
+    "posting": "Youth program assistant\nExperience planning activities for rainy days is a bonus.",
+    "quote": "Experience planning activities for rainy days is a bonus.",
+    "level": "preferred",
+    "lines": [
+      "Designed indoor games as a backup for outdoor sessions in wet weather.",
+      "Sent weather cancellation notices to parents.",
+      "Led outdoor group games at a summer day camp."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-042",
+    "language": "en",
+    "posting": "Workshop assistant\nYou must be able to repair sewing machines.",
+    "quote": "You must be able to repair sewing machines.",
+    "level": "required",
+    "lines": [
+      "Used industrial sewing machines to stitch fabric samples.",
+      "Recorded serial numbers on sewing machines sent for repair.",
+      "Scheduled repairs with a local sewing machine technician."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-043",
+    "language": "en",
+    "posting": "IT service desk trainee\nThe service desk sets up new printers on the office network.",
+    "quote": "The service desk sets up new printers on the office network.",
+    "level": "unclear",
+    "lines": [
+      "Connected new shared printers to the network and configured them on staff laptops.",
+      "Replaced toner in the office network printers.",
+      "Installed network cables at newly assigned desks."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-044",
+    "language": "en",
+    "posting": "Furniture showroom associate\nThe associate assembles display furniture.",
+    "quote": "The associate assembles display furniture.",
+    "level": "unclear",
+    "lines": [
+      "Put together flat-pack desks and shelving for the showroom floor.",
+      "Arranged finished furniture into seasonal displays.",
+      "Packed furniture assembly kits for customers to take home."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-045",
+    "language": "en",
+    "posting": "Media archive trainee\nApplicants must have digitized film negatives or restored old photographs.",
+    "quote": "Applicants must have digitized film negatives or restored old photographs.",
+    "level": "alternative",
+    "lines": [
+      "Mounted old photographs in a traveling exhibition.",
+      "Sorted film negatives into sleeves by date and subject.",
+      "Scanned strips of negatives into high-resolution digital files."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-046",
+    "language": "en",
+    "posting": "Records clerk\nApplicants must have experience destroying confidential records.",
+    "quote": "Applicants must have experience destroying confidential records.",
+    "level": "required",
+    "lines": [
+      "Packed confidential records for secure storage.",
+      "Created an index of files due for destruction.",
+      "Booked a collection with a document shredding service."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-047",
+    "language": "en",
+    "posting": "Museum visitor assistant\nWe value previous experience guiding visitors with limited vision.",
+    "quote": "We value previous experience guiding visitors with limited vision.",
+    "level": "preferred",
+    "lines": [
+      "Led school groups on an outdoor sculpture walk.",
+      "Led descriptive gallery walks for blind and partially sighted visitors.",
+      "Printed large-type gallery guides for the information desk."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-048",
+    "language": "en",
+    "posting": "Junior purchasing coordinator\nYou must have raised purchase orders for supplies.",
+    "quote": "You must have raised purchase orders for supplies.",
+    "level": "required",
+    "lines": [
+      "Compared supplier quotes for stationery and cleaning products.",
+      "Matched delivery slips with existing purchase orders.",
+      "Created purchase orders for paper and cleaning supplies in the finance system."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-049",
+    "language": "en",
+    "posting": "Junior payroll officer\nYou'll approve employee leave requests.",
+    "quote": "You'll approve employee leave requests.",
+    "level": "unclear",
+    "lines": [
+      "Explained the leave request form to new employees.",
+      "Forwarded requests for time off to department heads.",
+      "Entered approved leave dates on the team calendar."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-050",
+    "language": "en",
+    "posting": "Food pantry volunteer coordinator\nOur coordinator arranges cover when volunteers call in sick.",
+    "quote": "Our coordinator arranges cover when volunteers call in sick.",
+    "level": "unclear",
+    "lines": [
+      "Arranged a monthly welcome session for new volunteers.",
+      "Recorded volunteer sick days in the attendance book.",
+      "Found replacement volunteers at short notice for shifts left open by illness."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-051",
+    "language": "en",
+    "posting": "Restaurant host\nYou must have experience managing a waiting list for tables.",
+    "quote": "You must have experience managing a waiting list for tables.",
+    "level": "required",
+    "lines": [
+      "Menerima pesanan meja lewat telepon untuk acara keluarga.",
+      "Mengantar tamu dari pintu masuk ke meja masing-masing.",
+      "Mencatat nama tamu yang mengantre dan memanggil mereka saat meja tersedia."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-052",
+    "language": "en",
+    "posting": "Legal support clerk\nYou must have experience redacting sensitive information from documents.",
+    "quote": "You must have experience redacting sensitive information from documents.",
+    "level": "required",
+    "lines": [
+      "Sorted confidential documents into restricted folders.",
+      "Masked account details in case files before public release.",
+      "Sent approved documents to clients through a secure portal."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-053",
+    "language": "en",
+    "posting": "Social media assistant\nExperience scheduling posts in advance is a nice-to-have.",
+    "quote": "Experience scheduling posts in advance is a nice-to-have.",
+    "level": "preferred",
+    "lines": [
+      "Drafted posts for the club's social channels.",
+      "Queued a week's worth of posts for automatic publication each Monday.",
+      "Tracked which posting times drew the most comments."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-054",
+    "language": "en",
+    "posting": "Night auditor\nYou'll investigate differences between room charges and payments.",
+    "quote": "You'll investigate differences between room charges and payments.",
+    "level": "unclear",
+    "lines": [
+      "Posted room charges from the minibar slips.",
+      "Printed the nightly room charge and payment reports.",
+      "Accepted card payments from guests leaving early."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-055",
+    "language": "en",
+    "posting": "Warehouse returns clerk\nYou must have inspected returned goods for damage.",
+    "quote": "You must have inspected returned goods for damage.",
+    "level": "required",
+    "lines": [
+      "Mengecek kerusakan pada barang baru yang masuk dari pemasok.",
+      "Memeriksa kondisi barang yang dikembalikan pembeli untuk menemukan kerusakan.",
+      "Mencetak label pengiriman untuk paket retur."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-056",
+    "language": "en",
+    "posting": "Reception assistant\nYou need to have translated letters or interpreted at meetings.",
+    "quote": "You need to have translated letters or interpreted at meetings.",
+    "level": "alternative",
+    "lines": [
+      "Took minutes at meetings with international visitors.",
+      "Filed translated letters in the correspondence archive.",
+      "Arranged for an interpreter to attend staff meetings."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-057",
+    "language": "en",
+    "posting": "Junior animator\nUpload a short demo reel through our careers page.",
+    "quote": "Upload a short demo reel through our careers page.",
+    "level": "instruction",
+    "lines": [
+      "Uploaded animated clips to the studio website.",
+      "Made short animations for a careers fair.",
+      "Cut a demo reel for a student film showcase."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-058",
+    "language": "en",
+    "posting": "Tour desk associate\nYou must have led walking tours or given talks about local history.",
+    "quote": "You must have led walking tours or given talks about local history.",
+    "level": "alternative",
+    "lines": [
+      "Sold tickets for guided city walks at the visitor center.",
+      "Guided small groups on foot through the old harbor district.",
+      "Collected historical photographs for a talk by a local author."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-059",
+    "language": "en",
+    "posting": "Optical shop trainee\nPrevious experience adjusting eyeglass frames is required.",
+    "quote": "Previous experience adjusting eyeglass frames is required.",
+    "level": "required",
+    "lines": [
+      "Helped shoppers choose frames to suit their budget.",
+      "Ordered replacement lenses for damaged glasses.",
+      "Reshaped the arms and nose pads of customers' glasses for a better fit."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-060",
+    "language": "en",
+    "posting": "Junior data analyst\nFamiliarity with removing duplicate records in spreadsheets is an advantage.",
+    "quote": "Familiarity with removing duplicate records in spreadsheets is an advantage.",
+    "level": "preferred",
+    "lines": [
+      "Checked imported spreadsheets for missing street names.",
+      "Built a spreadsheet chart showing repeat visits by month.",
+      "Used spreadsheet formulas to find and merge repeated donor entries."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-061",
+    "language": "en",
+    "posting": "Hotel reservations agent\nThe team handles requests to extend guest stays.",
+    "quote": "The team handles requests to extend guest stays.",
+    "level": "unclear",
+    "lines": [
+      "Handled requests for adjoining rooms at check-in.",
+      "Changed departure dates and secured extra nights for guests by phone.",
+      "Reviewed the next day's departures with housekeeping."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-062",
+    "language": "en",
+    "posting": "Bicycle mechanic trainee\nCandidates must be able to replace a broken spoke.",
+    "quote": "Candidates must be able to replace a broken spoke.",
+    "level": "required",
+    "lines": [
+      "Replaced worn brake cables on bikes from the rental fleet.",
+      "Fitted new spokes in place of snapped ones on rental bikes.",
+      "Checked wheels for loose spokes during intake inspections."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-063",
+    "language": "en",
+    "posting": "Junior designer\nCandidates must have created logos or designed product packaging.",
+    "quote": "Candidates must have created logos or designed product packaging.",
+    "level": "alternative",
+    "lines": [
+      "Memotret kemasan produk baru untuk katalog toko.",
+      "Menerapkan logo yang sudah tersedia pada kartu nama.",
+      "Merancang logo untuk usaha makanan rumahan di lingkungan kampus."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-064",
+    "language": "en",
+    "posting": "Gallery assistant\nUse the exhibition title as the subject line of your email application.",
+    "quote": "Use the exhibition title as the subject line of your email application.",
+    "level": "instruction",
+    "lines": [
+      "Checked exhibition titles against the printed program.",
+      "Sent email invitations for the spring exhibition.",
+      "Wrote subject lines for gallery announcements."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-065",
+    "language": "en",
+    "posting": "Order desk assistant\nExperience dealing with customer complaints by email is preferred.",
+    "quote": "Experience dealing with customer complaints by email is preferred.",
+    "level": "preferred",
+    "lines": [
+      "Melayani keluhan pembeli secara langsung di meja layanan.",
+      "Menanggapi keluhan pelanggan tentang keterlambatan pesanan melalui surel.",
+      "Mengirim konfirmasi pesanan ke alamat surel pelanggan."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-066",
+    "language": "en",
+    "posting": "School office aide\nThe office contacts families when students miss class.",
+    "quote": "The office contacts families when students miss class.",
+    "level": "unclear",
+    "lines": [
+      "Emailed families a calendar of school concerts.",
+      "Phoned parents about unexplained student absences each morning.",
+      "Recorded late arrivals in the school's attendance system."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-067",
+    "language": "en",
+    "posting": "Dispatch assistant\nEither planning delivery routes or tracking shipments in transit is required.",
+    "quote": "Either planning delivery routes or tracking shipments in transit is required.",
+    "level": "alternative",
+    "lines": [
+      "Weighed outgoing shipments before collection.",
+      "Planned daily van routes to group nearby deliveries together.",
+      "Printed route sheets for drivers at the dispatch window."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-068",
+    "language": "en",
+    "posting": "Front desk clerk\nCandidates must be able to resolve billing disputes.",
+    "quote": "Candidates must be able to resolve billing disputes.",
+    "level": "required",
+    "lines": [
+      "Mencetak tagihan untuk tamu yang akan pulang.",
+      "Memasukkan pembayaran tamu ke sistem kasir.",
+      "Meneruskan keluhan tagihan kepada manajer hotel."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-069",
+    "language": "en",
+    "posting": "Junior payroll clerk\nThe clerk checks timesheets for missing breaks.",
+    "quote": "The clerk checks timesheets for missing breaks.",
+    "level": "unclear",
+    "lines": [
+      "Checked that supervisors had signed each timesheet.",
+      "Entered approved breaks into the staff calendar.",
+      "Flagged shifts without meal periods on weekly time cards."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-070",
+    "language": "en",
+    "posting": "Garden maintenance trainee\nYou must have laid turf or pruned fruit trees.",
+    "quote": "You must have laid turf or pruned fruit trees.",
+    "level": "alternative",
+    "lines": [
+      "Memangkas cabang pohon mangga dan jambu di kebun sekolah.",
+      "Memanen buah matang bersama petugas kebun.",
+      "Memotong rumput di halaman sekolah setiap minggu."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-071",
+    "language": "en",
+    "posting": "Barista trainee\nYou must know how to adjust a coffee grinder.",
+    "quote": "You must know how to adjust a coffee grinder.",
+    "level": "required",
+    "lines": [
+      "Menyetel tingkat kehalusan gilingan kopi saat berganti jenis biji.",
+      "Membersihkan sisa bubuk kopi dari penggiling setiap sore.",
+      "Menimbang biji kopi sebelum dimasukkan ke mesin penggiling."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-072",
+    "language": "en",
+    "posting": "Laundry attendant\nThe job involves sorting laundry by color.",
+    "quote": "The job involves sorting laundry by color.",
+    "level": "unclear",
+    "lines": [
+      "Memisahkan cucian putih dari pakaian berwarna sebelum dicuci.",
+      "Menangani noda pada seragam berwarna terang.",
+      "Memilah cucian berdasarkan nama pelanggan saat pengemasan."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-073",
+    "language": "en",
+    "posting": "Assistant librarian\nExperience repairing damaged books would be useful.",
+    "quote": "Experience repairing damaged books would be useful.",
+    "level": "preferred",
+    "lines": [
+      "Memasang pelindung plastik pada buku baru.",
+      "Mencatat judul buku rusak untuk diajukan ke bagian perbaikan.",
+      "Merekatkan kembali halaman lepas dan memperbaiki sampul buku yang robek."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-074",
+    "language": "en",
+    "posting": "Community center receptionist\nYou'll keep track of keys loaned out to room users.",
+    "quote": "You'll keep track of keys loaned out to room users.",
+    "level": "unclear",
+    "lines": [
+      "Mencatat peminjaman dan pengembalian kunci oleh pengguna ruangan.",
+      "Membuka pintu ruang pertemuan sebelum acara dimulai.",
+      "Mengatur jadwal pemakaian ruang pertemuan untuk warga."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-075",
+    "language": "en",
+    "posting": "Part-time cashier\nState your weekend availability on the application form.",
+    "quote": "State your weekend availability on the application form.",
+    "level": "instruction",
+    "lines": [
+      "Worked the Saturday checkout shift at a grocery store.",
+      "Covered weekend breaks for other cashiers.",
+      "Collected staff availability for the holiday roster."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-076",
+    "language": "en",
+    "posting": "Quality control trainee\nThe position requires experience measuring parts with calipers.",
+    "quote": "The position requires experience measuring parts with calipers.",
+    "level": "required",
+    "lines": [
+      "Counted parts and checked labels against the packing slip.",
+      "Issued calipers and other measuring tools from the stockroom.",
+      "Used digital calipers to check the diameter of machined parts."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-077",
+    "language": "en",
+    "posting": "Entry-level lab aide\nWe prefer candidates who have calibrated pipettes.",
+    "quote": "We prefer candidates who have calibrated pipettes.",
+    "level": "preferred",
+    "lines": [
+      "Packed pipettes for annual servicing by a contractor.",
+      "Used a balance and distilled water to calibrate the lab's pipettes.",
+      "Calibrated digital thermometers for the cold room."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-078",
+    "language": "en",
+    "posting": "Parking office assistant\nYou'll issue refunds for unused parking passes.",
+    "quote": "You'll issue refunds for unused parking passes.",
+    "level": "unclear",
+    "lines": [
+      "Mencetak kartu parkir baru bagi pelanggan bulanan.",
+      "Meneruskan keluhan tentang biaya parkir ke bagian keuangan.",
+      "Mengembalikan uang pelanggan untuk kartu parkir langganan yang belum digunakan."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-079",
+    "language": "en",
+    "posting": "Junior events assistant\nWe'd love to see experience negotiating rates with venues.",
+    "quote": "We'd love to see experience negotiating rates with venues.",
+    "level": "preferred",
+    "lines": [
+      "Negotiated a discount with the event caterer.",
+      "Compared advertised rates for local meeting venues.",
+      "Secured a lower room hire fee by negotiating with the conference center."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-080",
+    "language": "en",
+    "posting": "Courier office clerk\nThe clerk calls recipients to confirm delivery addresses.",
+    "quote": "The clerk calls recipients to confirm delivery addresses.",
+    "level": "unclear",
+    "lines": [
+      "Menghubungi pengirim lewat telepon untuk menagih ongkos kirim.",
+      "Menelepon penerima paket untuk memastikan alamat tujuan sebelum pengiriman.",
+      "Menyalin alamat pengiriman dari formulir ke label paket."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-081",
+    "language": "en",
+    "posting": "Junior accounts clerk\nApplicants must have authorized payments to suppliers.",
+    "quote": "Applicants must have authorized payments to suppliers.",
+    "level": "required",
+    "lines": [
+      "Memeriksa nomor rekening pemasok pada faktur.",
+      "Menyiapkan daftar pembayaran pemasok untuk persetujuan atasan.",
+      "Mengirim bukti pembayaran kepada pemasok."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-082",
+    "language": "en",
+    "posting": "Housekeeping attendant\nYou must know how to make beds with hospital corners.",
+    "quote": "You must know how to make beds with hospital corners.",
+    "level": "required",
+    "lines": [
+      "Folded and tucked sheets into neat hospital corners in guest rooms.",
+      "Stripped beds and bagged used linens for collection.",
+      "Delivered clean bed sheets to each guest floor."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-083",
+    "language": "en",
+    "posting": "Junior user researcher\nThe researcher observes people testing a prototype.",
+    "quote": "The researcher observes people testing a prototype.",
+    "level": "unclear",
+    "lines": [
+      "Recruited people for upcoming prototype tests.",
+      "Tested the checkout prototype for broken links before each session.",
+      "Watched participants try a checkout mockup and took notes on where they hesitated."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-084",
+    "language": "en",
+    "posting": "Junior insurance administrator\nYou'll explain policy exclusions to callers.",
+    "quote": "You'll explain policy exclusions to callers.",
+    "level": "unclear",
+    "lines": [
+      "Checked printed policy booklets for missing pages in the exclusions section.",
+      "Answered calls about the status of policy renewals.",
+      "Walked customers through what their cover left out over the phone."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-085",
+    "language": "en",
+    "posting": "Café team member\nThe successful candidate must be able to steam milk for coffee drinks.",
+    "quote": "The successful candidate must be able to steam milk for coffee drinks.",
+    "level": "required",
+    "lines": [
+      "Pulled espresso shots for the morning barista.",
+      "Checked milk temperatures in the café refrigerator.",
+      "Used the espresso machine's steam wand to texture milk for lattes."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-086",
+    "language": "en",
+    "posting": "Parking attendant\nAll applicants must be able to direct vehicles into parking spaces.",
+    "quote": "All applicants must be able to direct vehicles into parking spaces.",
+    "level": "required",
+    "lines": [
+      "Painted new numbers on reserved parking spaces.",
+      "Checked parking permits at the entrance to the staff lot.",
+      "Guided drivers into open bays using hand signals at busy events."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-087",
+    "language": "en",
+    "posting": "Medical records assistant\nThe assistant matches incoming referrals to existing patient files.",
+    "quote": "The assistant matches incoming referrals to existing patient files.",
+    "level": "unclear",
+    "lines": [
+      "Logged the number of incoming referrals by clinic.",
+      "Moved inactive patient files to long-term storage.",
+      "Linked referral letters to the correct patient charts using two identifiers."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-088",
+    "language": "en",
+    "posting": "Junior storekeeper\nPrior experience forecasting demand for spare parts is a plus.",
+    "quote": "Prior experience forecasting demand for spare parts is a plus.",
+    "level": "preferred",
+    "lines": [
+      "Menghitung stok suku cadang setiap akhir bulan.",
+      "Memasukkan pesanan suku cadang dari bengkel.",
+      "Menyusun laporan penjualan suku cadang bulan lalu."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-089",
+    "language": "en",
+    "posting": "Kitchen assistant\nYou must have operated a commercial dishwasher.",
+    "quote": "You must have operated a commercial dishwasher.",
+    "level": "required",
+    "lines": [
+      "Stacked dirty plates beside the kitchen dishwasher.",
+      "Washed large pans by hand in a restaurant kitchen.",
+      "Wiped down the outside of the dishwasher after service."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-090",
+    "language": "en",
+    "posting": "Bakery counter assistant\nYou must be able to balance the till at closing time.",
+    "quote": "You must be able to balance the till at closing time.",
+    "level": "required",
+    "lines": [
+      "Locked the counter displays and put away trays at closing time.",
+      "Took card and cash payments during the breakfast rush.",
+      "Counted the drawer after each shift and checked it against the register total."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-091",
+    "language": "en",
+    "posting": "Office assistant\nList two professional references at the end of your application.",
+    "quote": "List two professional references at the end of your application.",
+    "level": "instruction",
+    "lines": [
+      "Maintained a list of professional contacts for the office.",
+      "Contacted references for shortlisted candidates.",
+      "Sorted application forms before reference checks."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-092",
+    "language": "en",
+    "posting": "Trainee florist\nExperience designing wedding bouquets would be a bonus.",
+    "quote": "Experience designing wedding bouquets would be a bonus.",
+    "level": "preferred",
+    "lines": [
+      "Photographed finished bridal bouquets for the shop portfolio.",
+      "Prepared stems and ribbon for the wedding florist.",
+      "Delivered wedding bouquets to venues before the ceremony."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-093",
+    "language": "en",
+    "posting": "Reception trainee\nEmail your cover letter and résumé as a single PDF.",
+    "quote": "Email your cover letter and résumé as a single PDF.",
+    "level": "instruction",
+    "lines": [
+      "Drafted cover letters for outgoing document packets.",
+      "Sorted incoming résumés for the recruitment desk.",
+      "Combined scanned forms into a single PDF for each client."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-094",
+    "language": "en",
+    "posting": "Clinic receptionist\nOur receptionists book interpreters for appointments.",
+    "quote": "Our receptionists book interpreters for appointments.",
+    "level": "unclear",
+    "lines": [
+      "Scheduled follow-up visits at the reception desk.",
+      "Arranged language support by reserving interpreters for patient visits.",
+      "Translated appointment reminders for the clinic website."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-095",
+    "language": "en",
+    "posting": "Photography assistant\nPlease attach a portfolio of five recent portraits to your application.",
+    "quote": "Please attach a portfolio of five recent portraits to your application.",
+    "level": "instruction",
+    "lines": [
+      "Organized the studio's portrait portfolio by year.",
+      "Photographed graduating students in the campus studio.",
+      "Selected portraits for the annual school exhibition."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-096",
+    "language": "en",
+    "posting": "Assistant bookkeeper\nPrior work calculating sales tax is preferred.",
+    "quote": "Prior work calculating sales tax is preferred.",
+    "level": "preferred",
+    "lines": [
+      "Calculated sales commissions for three store teams.",
+      "Calculated the sales tax due on each taxable sale at month end.",
+      "Filed copies of quarterly sales tax returns."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-097",
+    "language": "en",
+    "posting": "Warehouse associate\nThe associate trains new hires to pack fragile orders.",
+    "quote": "The associate trains new hires to pack fragile orders.",
+    "level": "unclear",
+    "lines": [
+      "Attended packing training with other new hires.",
+      "Gave new warehouse staff a tour of the break rooms.",
+      "Packed fragile glassware using foam inserts."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-098",
+    "language": "en",
+    "posting": "Junior web producer\nExperience adding captions to videos is desirable.",
+    "quote": "Experience adding captions to videos is desirable.",
+    "level": "preferred",
+    "lines": [
+      "Timed and added subtitles to recorded guest lectures.",
+      "Wrote social media captions for video previews.",
+      "Trimmed long videos into short clips for the home page."
+    ],
+    "best": 0
+  },
+  {
+    "id": "blind-en-099",
+    "language": "en",
+    "posting": "Seafood counter clerk\nKnowing how to fillet fish would be an asset.",
+    "quote": "Knowing how to fillet fish would be an asset.",
+    "level": "preferred",
+    "lines": [
+      "Wrapped and priced fish fillets for the chilled display.",
+      "Inspected incoming whole fish for freshness.",
+      "Cut whole fish into boneless fillets to order."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-100",
+    "language": "en",
+    "posting": "Mobile phone sales assistant\nOur team transfers contacts from old phones to new ones.",
+    "quote": "Our team transfers contacts from old phones to new ones.",
+    "level": "unclear",
+    "lines": [
+      "Helped customers choose new phones to replace older models.",
+      "Transferred sealed phones from the stockroom to the sales counter.",
+      "Updated customer contact details in the shop's sales database."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-101",
+    "language": "en",
+    "posting": "Bakery apprentice\nApplicants must have mixed bread dough or shaped loaves by hand.",
+    "quote": "Applicants must have mixed bread dough or shaped loaves by hand.",
+    "level": "alternative",
+    "lines": [
+      "Sliced and bagged fresh bread for the shop.",
+      "Moved trays of shaped loaves into the proofing cabinet.",
+      "Weighed flour for the morning bread batch."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-102",
+    "language": "en",
+    "posting": "Entry-level journalist\nSend links to two published articles when you apply.",
+    "quote": "Send links to two published articles when you apply.",
+    "level": "instruction",
+    "lines": [
+      "Published weekly articles in the college newspaper.",
+      "Edited news articles for the online student magazine.",
+      "Checked links in articles before publication."
+    ],
+    "best": null
+  },
+  {
+    "id": "blind-en-103",
+    "language": "en",
+    "posting": "Studio production runner\nWe need someone who can build a set or sew costumes.",
+    "quote": "We need someone who can build a set or sew costumes.",
+    "level": "alternative",
+    "lines": [
+      "Delivered costumes to the wardrobe team for repairs.",
+      "Helped take down the stage set after the final show.",
+      "Constructed movable set walls for two community theater productions."
+    ],
+    "best": 2
+  },
+  {
+    "id": "blind-en-104",
+    "language": "en",
+    "posting": "Accounts assistant\nExperience issuing invoices to clients is mandatory.",
+    "quote": "Experience issuing invoices to clients is mandatory.",
+    "level": "required",
+    "lines": [
+      "Memeriksa faktur dari pemasok sebelum pembayaran.",
+      "Membuat dan mengirim faktur kepada pelanggan setelah pekerjaan selesai.",
+      "Mengarsipkan salinan faktur penjualan berdasarkan tanggal."
+    ],
+    "best": 1
+  },
+  {
+    "id": "blind-en-105",
+    "language": "en",
+    "posting": "Print shop operator\nYou'll need experience running a paper cutter or a binding machine.",
+    "quote": "You'll need experience running a paper cutter or a binding machine.",
+    "level": "alternative",
+    "lines": [
+      "Operated a guillotine to trim stacks of flyers to size.",
+      "Loaded paper and cleared jams on a digital press.",
+      "Wrapped finished booklets from the binding line."
+    ],
+    "best": 0
+  }
+]

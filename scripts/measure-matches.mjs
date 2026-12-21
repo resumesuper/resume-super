@@ -8,11 +8,7 @@ import { runnerImport } from 'vite'
 const load = async (name) => (await runnerImport('./src/' + name + '.ts', { configFile: false })).module
 const { example, rank } = await load('job-ranking')
 const { localRequirements, reviewedRequirements } = await load('job-requirements')
-const set = process.argv.includes('--field')
-  ? 'field'
-  : process.argv.includes('--audit')
-    ? 'audit'
-    : 'matching'
+const set = ['blind', 'field', 'audit'].find((name) => process.argv.includes('--' + name)) ?? 'matching'
 const size = set === 'matching' ? 110 : 105
 const read = (name) => JSON.parse(readFileSync('tests/fixtures/job-' + set + '-' + name + '.json', 'utf8'))
 const recordings = read('ai')
