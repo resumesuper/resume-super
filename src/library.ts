@@ -22,6 +22,7 @@ import { templates } from './templates'
 
 export const getTemplate = (id: string) => templates.find((t) => t.id === id) ?? templates[0]
 type Hooks = {
+  prepare: () => Promise<void>
   exportCopy: (standard: boolean) => void
   importFile: () => void
   modal: (title: string, html: string) => void
@@ -178,12 +179,15 @@ export function library(hooks: Hooks) {
   function legacyAction() {
     return legacyBackup() ? choice('legacy', 'download', 'Save original Phase 1 file') : ''
   }
-  async function ready() {
+  async function ready(edit = false) {
+    if (edit) await hooks.prepare()
     if (await session.flush()) return true
     recovery()
     return false
   }
   async function saveNew(doc: Draft, focus = false) {
+    // A missing editor bundle must never leave a half-created document.
+    await hooks.prepare()
     // On a new private-browsing session editing is still possible without storage.
     let saved
     try {
@@ -225,6 +229,7 @@ export function library(hooks: Hooks) {
     collection?: typeof listed
     focusId?: string
     discard?: boolean
+    current?: () => boolean
   }
   async function showLibrary({
     trash: bin = false,
@@ -232,13 +237,18 @@ export function library(hooks: Hooks) {
     collection: initial,
     focusId,
     discard = false,
+    current,
   }: DashboardOptions = {}) {
     if (!discard && !(await ready())) return
-    const [{ dashboard, disposeDashboard }, collection] = await Promise.all([
+    const [{ prepareDashboard }, collection] = await Promise.all([
       import('./dashboard'),
       initial ?? initialize(),
     ])
-    dispose = disposeDashboard
+    const render = await prepareDashboard(collection, bin, tab, focusId)
+    // A background refresh can outlive its dashboard while a module loads.
+    // Recheck before detaching a session or replacing any visible controls.
+    if (current && !current()) return
+    dispose?.()
     if (currentPath === '/editor/') {
       session.detach()
       hooks.leave()
@@ -250,7 +260,7 @@ export function library(hooks: Hooks) {
     listed = collection
     tools?.reset()
     route()
-    dashboard(listed, trash, legacyBackup() !== null, view)
+    dispose = render(legacyBackup() !== null)
     $('.desk-nav .desk-width', desk).append(account)
     if (switching) desk.scrollTop = 0
     if (!started) return
@@ -301,7 +311,7 @@ export function library(hooks: Hooks) {
         if (await ready()) hooks.importFile()
         return
       case 'ai-tailor':
-        if (await ready()) {
+        if (await ready(true)) {
           const { startTailor } = await import('./tailor-copy')
           startTailor(desk.hidden ? [session.draft] : listed.drafts, open, el, hooks.exportCopy, (follow) => {
             returnJob = follow
@@ -348,7 +358,7 @@ export function library(hooks: Hooks) {
         newResume(desk.hidden ? session.draft.data.design.template : 'classic')
         return
       case 'sample':
-        if (await ready()) open(makeDraft(createResume(true), true))
+        if (await ready(true)) open(makeDraft(createResume(true), true))
         return
       case 'start-first':
       case 'start-work':
@@ -401,7 +411,7 @@ export function library(hooks: Hooks) {
         modal('New cover letter', (await import('./document-tools')).letterPicker(listed.drafts))
         return
       case 'separate-letter':
-        if (doc && !doc.kind && doc.data.letter && (await ready())) {
+        if (doc && !doc.kind && doc.data.letter && (await ready(true))) {
           open(await copyDraft({ ...doc, kind: 'letter', data: { ...doc.data, sections: [] } }))
           toast('Copy created. The original is unchanged.')
         }
@@ -490,7 +500,7 @@ export function library(hooks: Hooks) {
       case 'doc-backup':
       case 'open-letter':
       case 'open-doc':
-        if (doc && (await ready())) {
+        if (doc && (await ready(action !== 'doc-backup'))) {
           const current = doc.revision ? (await listDrafts()).find((d) => d.id === doc.id && !d.trashed) : doc
           if (!current) return showLibrary()
           if (action === 'doc-backup') return storageDialog((t) => t.backup([current], false))
@@ -499,7 +509,7 @@ export function library(hooks: Hooks) {
         return
       case 'tailor':
       case 'copy':
-        if ((doc || desk.hidden) && (await ready())) {
+        if ((doc || desk.hidden) && (await ready(true))) {
           open(await copyDraft(doc ?? session.draft), false, action === 'tailor' && currentLetter)
           toast('Copy created. The original is unchanged.')
         }
@@ -521,6 +531,8 @@ export function library(hooks: Hooks) {
         else await saveDraft({ ...doc, trashed: action === 'trash' })
         await showLibrary({ trash: action === 'purge', focusId: action === 'recover' ? doc.id : undefined })
         if (action === 'trash') toast('Moved to Trash.')
+        if (action === 'recover') toast('Restored to My documents.')
+        if (action === 'purge') toast('Permanently deleted.')
         return
       }
       case 'backup':
@@ -547,9 +559,22 @@ export function library(hooks: Hooks) {
         if (!(await ready())) return
         const saved = await tools!.confirmRestore()
         const first = saved.find((d) => !d.trashed)
-        if (first) open(first)
-        else await showLibrary({ trash: true })
-        toast('Backup restored as separate copies.')
+        try {
+          if (first && saved.length === 1) {
+            await hooks.prepare()
+            open(first)
+          } else await showLibrary({ tab: 'all', trash: !first, focusId: (first ?? saved[0]).id })
+        } catch {
+          // The transaction has committed. Repeating it would duplicate the copies.
+          modal(
+            'Backup restored',
+            '<p>Your data was saved. Reload My documents to see the restored copies.</p>',
+          )
+          return
+        }
+        toast(
+          saved.length === 1 ? 'Backup restored as a separate copy.' : 'Backup restored as separate copies.',
+        )
         return
       }
       case 'clear-local':
@@ -565,7 +590,7 @@ export function library(hooks: Hooks) {
     }
   }
   async function feature(action: string, template?: string, role?: string) {
-    const { launch } = await import('./launch')
+    const [{ launch }] = await Promise.all([import('./launch'), hooks.prepare()])
     await launch(
       action,
       { open, saveNew, task, toast, setup: newResume, refresh: () => showLibrary() },
@@ -616,6 +641,7 @@ export function library(hooks: Hooks) {
     const tab = history.state?.view
     if (tab === 'resumes' || tab === 'letters' || params.has('letters'))
       view = params.has('letters') ? 'letters' : tab
+    if (!dashboard && (params.has('example') || last)) await hooks.prepare()
     if (!dashboard && params.has('example')) open(makeDraft(createResume(true), true))
     else if (dashboard || !last) {
       await showLibrary({ collection })
@@ -656,8 +682,10 @@ export function library(hooks: Hooks) {
       const doc = collection.drafts.find((d) => d.id === id && !d.trashed)
       const tab = event.state?.view
       view = tab === 'letters' || tab === 'resumes' ? tab : 'all'
-      if (doc) open(doc, false, !!event.state?.letter)
-      else await showLibrary({ collection, trash: !!event.state?.trash })
+      if (doc) {
+        await hooks.prepare()
+        open(doc, false, !!event.state?.letter)
+      } else await showLibrary({ collection, trash: !!event.state?.trash })
     } catch {
       restore()
       toast('Could not finish')
@@ -681,7 +709,12 @@ export function library(hooks: Hooks) {
     )
       return
     const focusId = (document.activeElement as HTMLElement)?.dataset.doc
-    await showLibrary({ collection, trash, focusId })
+    const current = () => available() && listed === previous
+    try {
+      await showLibrary({ collection, trash, focusId, current })
+    } catch {
+      if (current()) toast('Could not refresh documents. Reload to try again.')
+    }
   }
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) void refreshDashboard()

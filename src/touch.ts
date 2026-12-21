@@ -6,7 +6,6 @@ import { marks } from './marks'
 import type { Mark } from './model'
 import { phoneFormat } from './format'
 import { $, all, icon, fields as bindings } from './ui'
-import './touch.css'
 
 const phone = matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 1024px)')
 type AddBullet = (field: HTMLElement, value: string, runs: Mark[]) => void

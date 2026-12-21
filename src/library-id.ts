@@ -65,6 +65,7 @@ export const id: Record<string, string> = {
   'Discard unsaved changes…': 'Buang perubahan yang belum disimpan…',
   'Save original Phase 1 file': 'Simpan berkas asli Tahap 1',
   'Saved in this browser': 'Tersimpan di peramban ini',
+  'Drafts stay in this browser': 'Draf hanya di peramban ini',
   'Editing on another device? Take an editable backup with you. Clearing browser data removes local documents.':
     'Ingin mengedit di perangkat lain? Bawa cadangan yang bisa diedit. Menghapus data peramban juga menghapus dokumen yang tersimpan di sini.',
   'Empty document': 'Dokumen kosong',
@@ -162,10 +163,11 @@ export const id: Record<string, string> = {
   'Create your first resume': 'Buat CV pertama Anda',
   'Your previous work is in Trash. You can restore it at any time.':
     'Dokumen sebelumnya ada di Sampah. Anda bisa memulihkannya kapan saja.',
-  'Start blank, import a file or answer a few questions with Guide me.':
-    'Mulai dengan CV kosong, impor berkas, atau jawab pertanyaan di Pandu saya.',
+  'Start with a blank page or answer a few questions to build your resume.':
+    'Mulai dengan CV kosong atau jawab beberapa pertanyaan untuk menyusun CV.',
   'Search by title, name, job or tag': 'Cari judul, nama, posisi, atau tag',
   'Search documents': 'Cari dokumen',
+  Search: 'Cari',
   'Sort documents': 'Urutkan dokumen',
   'Filter by tag': 'Saring menurut tag',
   'All tags': 'Semua tag',
@@ -184,7 +186,15 @@ export const id: Record<string, string> = {
   Results: 'Hasil',
   'No matching documents': 'Tidak ada dokumen yang cocok',
   'Clear search': 'Hapus pencarian',
+  'Could not refresh documents. Reload to try again.':
+    'Gagal memperbarui daftar dokumen. Muat ulang untuk mencoba lagi.',
+  'Backup restored': 'Cadangan dipulihkan',
+  'Your data was saved. Reload My documents to see the restored copies.':
+    'Data Anda sudah tersimpan. Muat ulang Dokumen saya untuk melihat salinan yang dipulihkan.',
   'Refresh documents': 'Muat ulang daftar dokumen',
+  'Restored to My documents.': 'Dipulihkan ke Dokumen saya.',
+  'Permanently deleted.': 'Dokumen dihapus permanen.',
+  'Backup restored as a separate copy.': 'Cadangan dipulihkan sebagai salinan terpisah.',
   'Moved to Trash.': 'Dipindahkan ke Sampah.',
 
   'New resume': 'CV baru',

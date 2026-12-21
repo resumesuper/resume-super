@@ -4,8 +4,12 @@ dialog:has(.career) {
   padding: 0;
   overflow: hidden;
 }
-dialog:has(.career-picker) {
+dialog:has(.career-picker),
+dialog:has(.career + .review-exit) {
   width: min(540px, calc(100% - var(--s6)));
+}
+dialog:has(.career) > .review-exit {
+  padding: var(--s6);
 }
 .career {
   --inset: clamp(16px, 3vw, 28px);
@@ -75,7 +79,7 @@ dialog:has(.career-picker) {
   display: grid;
   place-items: center;
   color: var(--ui-blue);
-  background: linear-gradient(135deg, var(--ui-tint), var(--ui-mint));
+  background: var(--ui-tint);
   width: 40px;
   height: 40px;
   border-radius: 14px;
@@ -103,10 +107,7 @@ dialog:has(.career-picker) {
   scroll-padding: var(--s4);
 }
 .career-intro {
-  padding: var(--s5);
-  border-radius: var(--ui-card);
-  background:
-    radial-gradient(ellipse at top right, #d1f7ed, transparent 72%), linear-gradient(135deg, #eff4ff, #e6f4fa);
+  padding-block: var(--s1);
 }
 .career-intro h3 {
   margin-bottom: var(--s2);
@@ -166,7 +167,12 @@ dialog:has(.career-picker) {
   min-height: 0;
 }
 .career-source {
-  margin-bottom: var(--s2);
+  margin-bottom: var(--s3);
+}
+.career-source small {
+  color: var(--ui-teal);
+  font-weight: 600;
+  margin-bottom: var(--s1);
 }
 .career-source > span {
   min-width: min(124px, 100%);
@@ -343,8 +349,7 @@ dialog:has(.career-picker) {
   flex-direction: column;
   align-items: center;
   gap: var(--s4);
-  background:
-    radial-gradient(ellipse at 90% 0%, #d6f4ef, transparent 65%), linear-gradient(150deg, #e7effd, #eff5fb);
+  background: var(--ui-canvas);
   text-align: center;
 }
 .career-paper {

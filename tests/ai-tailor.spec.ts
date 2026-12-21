@@ -154,6 +154,8 @@ test('an expired sign-in preserves redactions and never resends the excerpt auto
 }) => {
   const calls = await mockAI(page, { status: 401 })
   await page.goto('/editor/?example=1')
+  // Review exists in the static shell before it can receive keyboard events.
+  await expect(page.locator('.review-btn')).toBeVisible()
   const input = await compare(page)
   await input.fill('Contact Mira. Order processing required.')
   const open = page.getByRole('button', { name: 'Analyze requirements with AI' })

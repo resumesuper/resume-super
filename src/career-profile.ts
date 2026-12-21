@@ -8,6 +8,7 @@ import { terms } from './job-terms'
 import { tailor } from './ai-tailor'
 import { negated } from './job-evidence'
 import { renderPaper } from './paper-preview'
+import { reviewExit } from './review-exit'
 import { applicationCopy, profileSelection, type Selection } from './career-copy'
 import './career-profile.css'
 
@@ -37,6 +38,7 @@ export function careerProfile(
   const master = resumes.find((d) => d.id === masterId)
   let active: HTMLElement
   let comparison: ReturnType<typeof tailor> | undefined
+  let guard: ReturnType<typeof reviewExit>
   let openingStudio = false
   function leave() {
     comparison?.clear()
@@ -58,16 +60,29 @@ export function careerProfile(
     active.remove()
   }
 
-  function show(root: HTMLElement) {
+  function show(root: HTMLElement, changed = () => false) {
     active = root
     dialog.replaceChildren(root)
-    $('.career-close', root).onclick = () => dialog.close()
+    guard?.dispose()
+    guard = reviewExit(dialog, root, changed, {
+      question: say('Discard your changes to this copy?', 'Buang perubahan pada salinan ini?'),
+      keep: say('Keep editing', 'Lanjutkan mengedit'),
+      discard: say('Discard changes', 'Buang perubahan'),
+    })
+    $('.career-close', root).onclick = () => guard.exit()
     if (!dialog.open) dialog.showModal()
     $('#dialog-title', root).focus({ preventScroll: true })
     dialog.addEventListener('close', cleanup)
   }
 
-  function picker(back?: () => void) {
+  function leaveCopy(next: () => void) {
+    guard.exit(() => {
+      dialog.close()
+      next()
+    })
+  }
+
+  function picker(back?: () => void, changed?: () => boolean) {
     const dates = new Intl.DateTimeFormat(document.documentElement.lang, {
       dateStyle: 'medium',
       timeStyle: 'short',
@@ -78,8 +93,8 @@ export function careerProfile(
     root.innerHTML = `${title(say('My profile', 'Profil saya'))}
       <div class="career-pane">
         <div class="career-intro">
-          <h3>${say('One profile for every application', 'Satu profil untuk setiap lamaran')}</h3>
-          <p>${say('Keep all your experience in one resume. Pick what fits each job and save a separate copy.', 'Simpan semua pengalaman dalam satu CV. Pilih yang relevan untuk tiap lowongan dan simpan salinan terpisah.')}</p>
+          <h3>${say('One resume to reuse', 'Satu CV untuk berbagai lamaran')}</h3>
+          <p>${say('Your profile is a resume in this browser. Choose which details to copy for each job. No sign-in needed.', 'Profil Anda adalah CV yang tersimpan di peramban ini. Pilih bagian yang ingin disalin untuk tiap lowongan. Tidak perlu masuk.')}</p>
         </div>
         ${
           resumes.length
@@ -116,25 +131,14 @@ export function careerProfile(
     root.querySelectorAll<HTMLButtonElement>('[data-candidate]').forEach((button, i) => {
       button.onclick = () => {
         if (master === resumes[i] && back) return back()
-        dialog.close()
-        actions.choose(resumes[i].id)
+        leaveCopy(() => actions.choose(resumes[i].id))
       }
     })
-    $('[data-guided]', root).onclick = () => {
-      dialog.close()
-      actions.create(true)
-    }
-    $('[data-blank]', root).onclick = () => {
-      dialog.close()
-      actions.create(false)
-    }
-    if (master)
-      $('[data-forget]', root).onclick = () => {
-        dialog.close()
-        actions.choose(undefined)
-      }
+    $('[data-guided]', root).onclick = () => leaveCopy(() => actions.create(true))
+    $('[data-blank]', root).onclick = () => leaveCopy(() => actions.create(false))
+    if (master) $('[data-forget]', root).onclick = () => leaveCopy(() => actions.choose(undefined))
     if (back) $('[data-return]', root).onclick = back
-    show(root)
+    show(root, changed)
   }
 
   function compose(source: Draft) {
@@ -151,11 +155,11 @@ export function careerProfile(
       <div class="career-columns">
         <div class="career-pane">
           <div class="career-source">
-            <span><small>${say('Source resume', 'CV utama')}</small><strong>${nameOf(source)}</strong></span>
+            <span><small>${say('My profile · Source resume', 'Profil saya · CV utama')}</small><strong>${nameOf(source)}</strong></span>
             <button class="ui-button" type="button" data-edit>${icon('pencil')}${say('Edit profile', 'Edit profil')}</button>
             <button class="ui-button ui-quiet" type="button" data-switch>${say('Change', 'Ganti')}</button>
           </div>
-          <p>${say('Only the new copy changes. Your profile stays as it is.', 'Hanya salinan baru yang berubah. Profil tetap seperti semula.')}</p>
+          <p>${say('Choose what to copy. Your source resume stays unchanged.', 'Pilih yang ingin disalin. CV utama Anda tidak akan berubah.')}</p>
           <div class="career-fields">
             <label>${say('Job title', 'Posisi')}<input class="ui-input" autocomplete="off" data-role maxlength="240" value="${escape(data.profile.role)}"></label>
             <label>${say('Company (optional)', 'Perusahaan (opsional)')}<input class="ui-input" autocomplete="off" data-company maxlength="160"></label>
@@ -210,18 +214,24 @@ export function careerProfile(
         <button type="button" class="ui-button" data-design>${icon('design')}${say('Choose design', 'Pilih desain')}</button>
         <button type="button" class="ui-button ui-primary" data-copy>${icon('copy')}${say('Create copy', 'Buat salinan')}</button>
       </div>`
+    // This selection is temporary until the writer creates a copy. Keep it
+    // through the source picker and studio, including a canceled dismissal.
+    const changed = () =>
+      role.value !== initialRole ||
+      !!company.value.trim() ||
+      letter.checked ||
+      !!images?.checked ||
+      photo?.checked === false ||
+      !!root.querySelector('[data-groups] input:not(:checked)')
     const restore = () => {
       openingStudio = false
-      show(root)
+      show(root, changed)
       comparison?.attach()
     }
-    $('[data-edit]', root).onclick = () => {
-      dialog.close()
-      actions.edit(source.id)
-    }
+    $('[data-edit]', root).onclick = () => leaveCopy(() => actions.edit(source.id))
     $('[data-switch]', root).onclick = () => {
       comparison?.detach()
-      picker(restore)
+      picker(restore, changed)
     }
 
     const role = $<HTMLInputElement>('[data-role]', root)

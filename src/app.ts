@@ -1,8 +1,7 @@
 import { portfolio } from './catalog'
 import { aiAvailable } from './ai-available'
 import './editor.css'
-import { desktopFormat, linkDialog } from './format'
-import { t, savedLanguage, setLanguage } from './locale'
+import { t, savedLanguage, prepareLanguage } from './locale'
 import { edited, marks, toggle, put, renderMarks, placeLine, spliceLines, splitLine } from './marks'
 import { installGuidance } from './guidance'
 import {
@@ -47,11 +46,10 @@ import {
 import { includesExample, isEditedExample, LIMITS } from './backup'
 import { getTemplate, library } from './library'
 import { markBlank, standardDesign, prepareTemplate, isColumns, defaultColumn, templates } from './templates'
-import { guidance } from './field-guidance'
 import './workspace.css'
 import './workbench.css'
 import './page-controls.css'
-import { initTouch, editOnPhone } from './touch'
+import './touch.css'
 import { readCaret, restoreCaret, type Caret } from './selection'
 
 type EditorPosition = { cover: boolean; field: string; caret?: Caret; top: number; left: number }
@@ -117,7 +115,20 @@ function showAccount(opener?: HTMLElement) {
     })
 }
 
+let inputs: typeof import('./editor-input')
 const files = library({
+  async prepare() {
+    if (inputs) return
+    const module = await import('./editor-input').catch(() => {
+      throw new Error(
+        t('The editor could not load. Reconnect and reload the page. Your saved work is still here.'),
+      )
+    })
+    if (!inputs) {
+      inputs = module
+      installInputs()
+    }
+  },
   exportCopy: (standard) => requestExport(standard ? 'standard' : 'download'),
   importFile: openImport,
   modal,
@@ -400,7 +411,7 @@ function focusField(id: string, select = true) {
   setPanel(false)
   const el = $('[data-field="' + CSS.escape(id) + '"]', resume)
   if (!el) return
-  if (editOnPhone(el)) return
+  if (inputs.editOnPhone(el)) return
   el.focus({ preventScroll: true })
   el.scrollIntoView({ block: 'center', inline: 'nearest' })
   const range = new Range()
@@ -669,7 +680,7 @@ function indicateField(el: HTMLElement) {
       'location',
     )
   const guide = $('#guide-text')
-  if (guide) guide.textContent = guidance(el)
+  if (guide) guide.textContent = inputs.guidance(el)
   const shortcut = $('#next-hint')
   if (shortcut) shortcut.hidden = el.matches('.body')
 }
@@ -955,16 +966,18 @@ document.addEventListener('click', (e) => {
       )
       break
     case 'choose-language':
-      void setLanguage(el.dataset.language === 'id' ? 'id' : 'en')
-        .then(() => {
+      loadTool('Choose language', async () => {
+        const apply = await prepareLanguage(el.dataset.language === 'id' ? 'id' : 'en')
+        return () => {
+          apply()
           // Keep the current draft and its undo history in this session.
           if (files.onDashboard) return files.run('refresh-language', el)
           checkFit?.(data)
           draw()
           resize()
           btn('language').focus()
-        })
-        .catch(() => toast('Unable to load the language. Try again.'))
+        }
+      })
       break
     case 'import-start':
     case 'import-file':
@@ -1340,7 +1353,7 @@ document.addEventListener('click', (e) => {
       if (!record.title.trim()) return toast('Add a project title before linking it.')
       const binding = fields.get(id + '-' + at + '-title')!
       const runs = marks(binding)
-      linkDialog(runs.find((r) => r.href)?.href ?? '', (href) => {
+      inputs.linkDialog(runs.find((r) => r.href)?.href ?? '', (href) => {
         if (href !== undefined && fields.get(id + '-' + at + '-title') === binding)
           update(
             () => put(binding, toggle(runs, 0, record.title.length, 'href', href)),
@@ -1822,20 +1835,22 @@ async function download(word = false, name = exportName(), standard = false) {
 }
 resize()
 installGuidance(() => data)
-desktopFormat((field, caret, runs) => {
-  if (preview || exporting || files.busy || trial) return
-  const origin = { ...position(field), caret }
-  const binding = fields.get(origin.field)!
-  update(() => put(binding, runs), undefined, origin)
-  restorePosition(origin)
-})
-initTouch((el, value, runs) => {
-  const { record, line } = context(el)
-  update(() => {
-    spliceLines(record, line + 1, 0, value)
-    if (runs.length) (record.format ??= {})[line + 1] = runs
+function installInputs() {
+  inputs.desktopFormat((field, caret, runs) => {
+    if (preview || exporting || files.busy || trial) return
+    const origin = { ...position(field), caret }
+    const binding = fields.get(origin.field)!
+    update(() => put(binding, runs), undefined, origin)
+    restorePosition(origin)
   })
-})
+  inputs.initTouch((el, value, runs) => {
+    const { record, line } = context(el)
+    update(() => {
+      spliceLines(record, line + 1, 0, value)
+      if (runs.length) (record.format ??= {})[line + 1] = runs
+    })
+  })
+}
 // Capture only the requested tool before the dashboard normalizes its URL.
 const entryPoint = ['account', 'tailor'].find((key) => new URLSearchParams(location.search).get(key) === '1')
 void savedLanguage()

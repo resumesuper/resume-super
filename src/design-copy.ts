@@ -1,6 +1,6 @@
-import { designs as press } from './editions/press'
-import { designs as study } from './editions/study'
-import { designs as stage } from './editions/stage'
+import { designs as press } from './editions/press.ts'
+import { designs as study } from './editions/study.ts'
+import { designs as stage } from './editions/stage.ts'
 export const editions = [...press, ...study, ...stage]
 export const notes: Record<string, string> = {
   classic: 'A familiar layout with clear sections and an optional portrait.',

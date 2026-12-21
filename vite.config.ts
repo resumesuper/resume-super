@@ -1,12 +1,32 @@
+import { createHash } from 'node:crypto'
+import { id } from './src/indonesian.ts'
 import { defineConfig, normalizePath } from 'vite'
 import { templates } from './src/catalog.ts'
 import { creativeArt } from './src/creative-art.ts'
 import { editorIconSheet } from './src/editor-icons.ts'
 
+// Compile the translated UI vocabulary into a cacheable, same-origin data
+// file. English sessions never request it. Both routes use the same catalog.
+const copy = JSON.stringify(id)
+const copyPath = 'assets/id-' + createHash('sha256').update(copy).digest('hex').slice(0, 12) + '.json'
+
 export default defineConfig({
+  define: { 'import.meta.env.ID_COPY': JSON.stringify('/' + copyPath) },
   // These two routes share one application shell, including the file dialogs
   // and the session that must finish saving before the user changes views.
   plugins: [
+    {
+      name: 'indonesian-copy',
+      configureServer(server) {
+        server.middlewares.use('/' + copyPath, (_req, res) => {
+          res.setHeader('Content-Type', 'application/json')
+          res.end(copy)
+        })
+      },
+      generateBundle() {
+        this.emitFile({ type: 'asset', fileName: copyPath, source: copy })
+      },
+    },
     {
       name: 'dashboard-entry',
       enforce: 'post',

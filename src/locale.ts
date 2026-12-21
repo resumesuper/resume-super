@@ -37,33 +37,37 @@ function visit(node: Node) {
   if (!node.matches('.field,textarea')) node.childNodes.forEach(visit)
 }
 
-export async function setLanguage(language: 'en' | 'id') {
-  const next = language === 'id' ? (await import('./indonesian')).message : undefined
-  observer?.disconnect()
-  translate = next
-  document.documentElement.lang = language
-  document.title = t('Free Resume Builder & PDF Editor | ResumeSuper')
-  for (const tag of document.querySelectorAll('[data-action=language] span'))
-    tag.textContent = language.toUpperCase()
-  visit(document.body)
-  if (translate) {
-    observer = new MutationObserver((records) => {
-      for (const change of records) {
-        if (change.type === 'attributes') visit(change.target)
-        else change.addedNodes.forEach(visit)
-      }
-    })
-    observer.observe(document.body, { subtree: true, childList: true, attributeFilter: labels })
-  }
-  try {
-    localStorage.setItem(pref, language)
-  } catch {
-    /* preferences are optional */
+export async function prepareLanguage(language: 'en' | 'id') {
+  const next = language === 'id' ? await (await import('./indonesian-messages')).indonesian() : undefined
+  // Apply only while the request is still current. A cancelled language
+  // download must never redraw the field underneath a later edit.
+  return () => {
+    observer?.disconnect()
+    translate = next
+    document.documentElement.lang = language
+    document.title = t('Free Resume Builder & PDF Editor | ResumeSuper')
+    for (const tag of document.querySelectorAll('[data-action=language] span'))
+      tag.textContent = language.toUpperCase()
+    visit(document.body)
+    if (translate) {
+      observer = new MutationObserver((records) => {
+        for (const change of records) {
+          if (change.type === 'attributes') visit(change.target)
+          else change.addedNodes.forEach(visit)
+        }
+      })
+      observer.observe(document.body, { subtree: true, childList: true, attributeFilter: labels })
+    }
+    try {
+      localStorage.setItem(pref, language)
+    } catch {
+      /* preferences are optional */
+    }
   }
 }
 export async function savedLanguage() {
   try {
-    if (localStorage.getItem(pref) === 'id') await setLanguage('id')
+    if (localStorage.getItem(pref) === 'id') (await prepareLanguage('id'))()
   } catch {
     /* An unavailable language pack should never block opening a draft. */
   }
