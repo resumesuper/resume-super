@@ -1,0 +1,314 @@
+[
+  {
+    "id": "01-en",
+    "language": "en",
+    "posting": "IT support trainee at a community college\nYou must be able to install software on Windows laptops.\nA technician will help with hardware repairs.",
+    "quote": "You must be able to install software on Windows laptops.",
+    "level": "required",
+    "lines": [
+      "Kept a sign-out sheet for 18 Windows laptops in the school library.",
+      "Installed drawing software on six Windows laptops before an art workshop.",
+      "Helped install shelves for the computer club's spare parts."
+    ],
+    "best": 1
+  },
+  {
+    "id": "01-id",
+    "language": "id",
+    "posting": "Staf magang dukungan TI di kampus\nWajib bisa memasang aplikasi di laptop Windows.\nUntuk perbaikan perangkat keras, kamu akan didampingi teknisi.",
+    "quote": "Wajib bisa memasang aplikasi di laptop Windows.",
+    "level": "required",
+    "lines": [
+      "Memasang aplikasi menggambar di enam laptop Windows sebelum lokakarya seni.",
+      "Mencatat peminjaman 18 laptop Windows di perpustakaan sekolah.",
+      "Membantu memasang rak untuk suku cadang di ruang klub komputer."
+    ],
+    "best": 0
+  },
+  {
+    "id": "02-en",
+    "language": "en",
+    "posting": "Weekend shop assistant at a stationery store\nExperience counting stock is a plus.",
+    "quote": "Experience counting stock is a plus.",
+    "level": "preferred",
+    "lines": [
+      "Took photos of new stock for the store's social media page.",
+      "Practised counting change during a school fundraising sale.",
+      "Menghitung stok buku dan alat tulis di koperasi sekolah setiap Jumat."
+    ],
+    "best": 2
+  },
+  {
+    "id": "02-id",
+    "language": "id",
+    "posting": "Pramuniaga akhir pekan di toko alat tulis\nPengalaman menghitung stok barang menjadi nilai tambah.",
+    "quote": "Pengalaman menghitung stok barang menjadi nilai tambah.",
+    "level": "preferred",
+    "lines": [
+      "Berlatih menghitung uang kembalian saat bazar sekolah.",
+      "Counted stock of notebooks and pens at the school shop every Friday.",
+      "Memotret barang dari stok terbaru untuk media sosial toko."
+    ],
+    "best": 1
+  },
+  {
+    "id": "03-en",
+    "language": "en",
+    "posting": "Volunteer reading buddy at a neighbourhood library\nWe meet on Saturday mornings.\nEmail your CV and a short introduction to the volunteer coordinator.",
+    "quote": "Email your CV and a short introduction to the volunteer coordinator.",
+    "level": "instruction",
+    "lines": [
+      "Wrote a short introduction for the school reading festival.",
+      "Sent a weekly email to the volunteer coordinator with attendance figures.",
+      "Read picture books with two younger pupils after school."
+    ],
+    "best": null
+  },
+  {
+    "id": "03-id",
+    "language": "id",
+    "posting": "Relawan pendamping baca di taman bacaan warga\nKegiatan berlangsung setiap Sabtu pagi.\nKirim CV dan perkenalan singkat melalui email ke koordinator relawan.",
+    "quote": "Kirim CV dan perkenalan singkat melalui email ke koordinator relawan.",
+    "level": "instruction",
+    "lines": [
+      "Membaca buku bergambar bersama dua adik kelas sepulang sekolah.",
+      "Menulis perkenalan singkat untuk acara festival literasi sekolah.",
+      "Mengirim rekap kehadiran mingguan melalui email ke koordinator relawan."
+    ],
+    "best": null
+  },
+  {
+    "id": "04-en",
+    "language": "en",
+    "posting": "Front desk assistant at a small guesthouse\nYou need to be able to check guests in without supervision.",
+    "quote": "You need to be able to check guests in without supervision.",
+    "level": "required",
+    "lines": [
+      "Checked guests in on my own during the morning shift at our family homestay.",
+      "Set up breakfast for up to 12 guests at a time.",
+      "Used a checklist to check rooms for missing towels after departures."
+    ],
+    "best": 0
+  },
+  {
+    "id": "04-id",
+    "language": "id",
+    "posting": "Resepsionis di penginapan kecil\nHarus bisa melayani check-in tamu secara mandiri.",
+    "quote": "Harus bisa melayani check-in tamu secara mandiri.",
+    "level": "required",
+    "lines": [
+      "Menyiapkan sarapan untuk rombongan hingga 12 tamu.",
+      "Memeriksa kelengkapan handuk di kamar setelah tamu pulang.",
+      "Melayani check-in tamu secara mandiri saat bertugas pagi di penginapan keluarga."
+    ],
+    "best": 2
+  },
+  {
+    "id": "05-en",
+    "language": "en",
+    "posting": "Administrative assistant at a tutoring centre\nYou must be able to update attendance records in Excel or Google Sheets.",
+    "quote": "You must be able to update attendance records in Excel or Google Sheets.",
+    "level": "alternative",
+    "lines": [
+      "Used Excel to draw a pie chart for a geography assignment.",
+      "Noted attendance on paper during the first week of term.",
+      "Updated the debate club's attendance records in Google Sheets after each practice."
+    ],
+    "best": 2
+  },
+  {
+    "id": "05-id",
+    "language": "id",
+    "posting": "Staf administrasi di tempat bimbingan belajar\nWajib bisa memperbarui data kehadiran di Excel atau Google Sheets.",
+    "quote": "Wajib bisa memperbarui data kehadiran di Excel atau Google Sheets.",
+    "level": "alternative",
+    "lines": [
+      "Memperbarui data kehadiran anggota klub debat di Google Sheets setiap selesai latihan.",
+      "Membuat diagram lingkaran di Excel untuk tugas geografi.",
+      "Mencatat kehadiran di kertas selama minggu pertama sekolah."
+    ],
+    "best": 0
+  },
+  {
+    "id": "06-en",
+    "language": "en",
+    "posting": "Junior finance clerk at a wholesale bakery\nExperience reconciling bank statements is required.",
+    "quote": "Experience reconciling bank statements is required.",
+    "level": "required",
+    "lines": [
+      "Filed monthly bank statements by date for the club treasurer.",
+      "Collected cash donations at the school gate.",
+      "Updated the list of bank branch addresses for a class project."
+    ],
+    "best": null
+  },
+  {
+    "id": "06-id",
+    "language": "id",
+    "posting": "Staf keuangan junior di usaha roti grosir\nWajib punya pengalaman melakukan rekonsiliasi bank.",
+    "quote": "Wajib punya pengalaman melakukan rekonsiliasi bank.",
+    "level": "required",
+    "lines": [
+      "Mengumpulkan donasi tunai di gerbang sekolah.",
+      "Mengarsipkan rekening koran bulanan berdasarkan tanggal untuk bendahara organisasi.",
+      "Memperbarui daftar alamat kantor cabang bank untuk tugas kelompok."
+    ],
+    "best": null
+  },
+  {
+    "id": "07-en",
+    "language": "en",
+    "posting": "Social media intern at a local theatre\nWe'd prefer someone who has edited short videos for Instagram.",
+    "quote": "We'd prefer someone who has edited short videos for Instagram.",
+    "level": "preferred",
+    "lines": [
+      "Wrote short captions for the theatre club's Instagram photos.",
+      "Edited three short rehearsal videos for Instagram Reels using CapCut.",
+      "Edited the cast list for a printed programme."
+    ],
+    "best": 1
+  },
+  {
+    "id": "07-id",
+    "language": "id",
+    "posting": "Magang media sosial di sanggar teater\nDiutamakan yang pernah mengedit video pendek untuk Instagram.",
+    "quote": "Diutamakan yang pernah mengedit video pendek untuk Instagram.",
+    "level": "preferred",
+    "lines": [
+      "Mengedit daftar pemain untuk buku acara cetak.",
+      "Menulis keterangan singkat untuk foto Instagram klub teater.",
+      "Mengedit tiga video pendek latihan untuk Instagram Reels dengan CapCut."
+    ],
+    "best": 2
+  },
+  {
+    "id": "08-en",
+    "language": "en",
+    "posting": "Packing assistant at an online bookshop\nYou must know how to pack orders for shipping.",
+    "quote": "You must know how to pack orders for shipping.",
+    "level": "required",
+    "lines": [
+      "Packed online orders in padded envelopes for shipping at my aunt's craft shop.",
+      "Answered questions about shipping fees at the school fair.",
+      "Recorded lunch orders for 15 classmates."
+    ],
+    "best": 0
+  },
+  {
+    "id": "08-id",
+    "language": "id",
+    "posting": "Staf pengemasan toko buku daring\nHarus bisa mengemas pesanan untuk pengiriman.",
+    "quote": "Harus bisa mengemas pesanan untuk pengiriman.",
+    "level": "required",
+    "lines": [
+      "Mencatat pesanan makan siang untuk 15 teman sekelas.",
+      "Mengemas pesanan daring di toko kerajinan milik tante dengan amplop berlapis pelindung untuk pengiriman.",
+      "Menjawab pertanyaan tentang biaya pengiriman saat bazar sekolah."
+    ],
+    "best": 1
+  },
+  {
+    "id": "09-en",
+    "language": "en",
+    "posting": "Trainee barista at a campus café\nPrevious experience using an espresso machine is not required.\nTraining starts on your first shift.",
+    "quote": "Previous experience using an espresso machine is not required.",
+    "level": "unclear",
+    "lines": [
+      "Practised using an espresso machine during a weekend coffee class.",
+      "Cleaned the café tables at a student open day.",
+      "Helped the class treasurer count sales of iced coffee."
+    ],
+    "best": null
+  },
+  {
+    "id": "09-id",
+    "language": "id",
+    "posting": "Barista pemula di kafe kampus\nTidak wajib punya pengalaman menggunakan mesin espresso.\nPelatihan dimulai pada hari pertama kerja.",
+    "quote": "Tidak wajib punya pengalaman menggunakan mesin espresso.",
+    "level": "unclear",
+    "lines": [
+      "Membersihkan meja kafe saat acara pengenalan kampus.",
+      "Membantu bendahara kelas menghitung hasil penjualan es kopi.",
+      "Berlatih menggunakan mesin espresso saat mengikuti kelas kopi akhir pekan."
+    ],
+    "best": null
+  },
+  {
+    "id": "10-en",
+    "language": "en",
+    "posting": "Customer service assistant at a flower shop\nYou must be able to handle customer complaints by phone.",
+    "quote": "You must be able to handle customer complaints by phone.",
+    "level": "required",
+    "lines": [
+      "Updated customer phone numbers in the delivery book.",
+      "Menangani keluhan pelanggan melalui telepon saat pesanan katering keluarga terlambat.",
+      "Photographed new bouquets with a mobile phone."
+    ],
+    "best": 1
+  },
+  {
+    "id": "10-id",
+    "language": "id",
+    "posting": "Staf layanan pelanggan di toko bunga\nWajib bisa menangani keluhan pelanggan melalui telepon.",
+    "quote": "Wajib bisa menangani keluhan pelanggan melalui telepon.",
+    "level": "required",
+    "lines": [
+      "Memotret buket baru dengan kamera ponsel.",
+      "Memperbarui nomor telepon pelanggan di buku pengiriman.",
+      "Handled customer complaints by phone when orders at our family catering business ran late."
+    ],
+    "best": 2
+  },
+  {
+    "id": "11-en",
+    "language": "en",
+    "posting": "Kennel assistant at a pet boarding centre\nExperience bathing dogs would be an advantage.",
+    "quote": "Experience bathing dogs would be an advantage.",
+    "level": "preferred",
+    "lines": [
+      "Walked two neighbours' dogs on weekends.",
+      "Washed towels and blankets at the animal shelter.",
+      "Refilled water bowls for dogs waiting for adoption."
+    ],
+    "best": null
+  },
+  {
+    "id": "11-id",
+    "language": "id",
+    "posting": "Asisten perawatan hewan di tempat penitipan\nPengalaman memandikan anjing menjadi nilai tambah.",
+    "quote": "Pengalaman memandikan anjing menjadi nilai tambah.",
+    "level": "preferred",
+    "lines": [
+      "Mencuci handuk dan selimut di tempat penampungan hewan.",
+      "Mengisi ulang mangkuk air untuk anjing yang menunggu adopsi.",
+      "Mengajak dua anjing tetangga berjalan-jalan setiap akhir pekan."
+    ],
+    "best": null
+  },
+  {
+    "id": "12-en",
+    "language": "en",
+    "posting": "Event crew member for a weekend market\nYou need experience registering visitors or scanning tickets at the entrance.",
+    "quote": "You need experience registering visitors or scanning tickets at the entrance.",
+    "level": "alternative",
+    "lines": [
+      "Designed paper tickets for the drama club's final performance.",
+      "Helped visitors find the main entrance at a school fair.",
+      "Scanned tickets at the entrance to a student concert for one evening."
+    ],
+    "best": 2
+  },
+  {
+    "id": "12-id",
+    "language": "id",
+    "posting": "Kru acara pasar akhir pekan\nHarus pernah mendata pengunjung atau memindai tiket di pintu masuk.",
+    "quote": "Harus pernah mendata pengunjung atau memindai tiket di pintu masuk.",
+    "level": "alternative",
+    "lines": [
+      "Memindai tiket di pintu masuk saat konser mahasiswa berlangsung.",
+      "Membantu pengunjung menemukan pintu masuk utama di bazar sekolah.",
+      "Mendesain tiket cetak untuk pementasan akhir tahun klub drama."
+    ],
+    "best": 0
+  }
+]

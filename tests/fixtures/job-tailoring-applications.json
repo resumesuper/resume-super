@@ -1,0 +1,314 @@
+[
+  {
+    "id": "01-en",
+    "language": "en",
+    "posting": "The finance assistant joins our small accounting team.\nYou must be able to reconcile bank statements each month.",
+    "quote": "You must be able to reconcile bank statements each month.",
+    "level": "required",
+    "lines": [
+      "Prepared weekly cash forecasts for two branches.",
+      "Matched bank transactions against the general ledger at month-end and resolved discrepancies.",
+      "Filed supplier invoices and sent payment reminders."
+    ],
+    "best": 1
+  },
+  {
+    "id": "01-id",
+    "language": "id",
+    "posting": "Kami mencari staf keuangan untuk tim akuntansi.\nKandidat wajib mampu melakukan rekonsiliasi bank setiap bulan.",
+    "quote": "Kandidat wajib mampu melakukan rekonsiliasi bank setiap bulan.",
+    "level": "required",
+    "lines": [
+      "Menyusun proyeksi kas mingguan untuk dua cabang.",
+      "Mencocokkan mutasi rekening bank dengan buku besar dan menelusuri selisih saat tutup buku bulanan.",
+      "Mengarsipkan tagihan pemasok dan mengirim pengingat pembayaran."
+    ],
+    "best": 1
+  },
+  {
+    "id": "02-en",
+    "language": "en",
+    "posting": "We ship orders from a single warehouse.\nExperience conducting physical inventory counts is a plus.",
+    "quote": "Experience conducting physical inventory counts is a plus.",
+    "level": "preferred",
+    "lines": [
+      "Counted stock on the shelves and checked the totals against inventory records every Friday.",
+      "Printed shipping labels and packed outgoing orders.",
+      "Updated product photos and descriptions in the warehouse catalog."
+    ],
+    "best": 0
+  },
+  {
+    "id": "02-id",
+    "language": "id",
+    "posting": "Seluruh pesanan dikirim dari gudang pusat.\nDiutamakan pelamar yang berpengalaman melakukan stok opname.",
+    "quote": "Diutamakan pelamar yang berpengalaman melakukan stok opname.",
+    "level": "preferred",
+    "lines": [
+      "Menghitung barang di rak dan membandingkan jumlahnya dengan catatan persediaan setiap Jumat.",
+      "Mencetak label pengiriman dan mengemas pesanan pelanggan.",
+      "Memperbarui foto dan deskripsi produk di katalog gudang."
+    ],
+    "best": 0
+  },
+  {
+    "id": "03-en",
+    "language": "en",
+    "posting": "Our analysts work closely with the sales team.\nWriting SQL queries to combine data from multiple tables is required.",
+    "quote": "Writing SQL queries to combine data from multiple tables is required.",
+    "level": "required",
+    "lines": [
+      "Menyajikan grafik tren penjualan dari laporan yang sudah tersedia.",
+      "Memeriksa kelengkapan alamat pelanggan di lembar kerja.",
+      "Menulis kueri SQL dengan JOIN untuk menggabungkan tabel transaksi dan pelanggan dalam laporan penjualan."
+    ],
+    "best": 2
+  },
+  {
+    "id": "03-id",
+    "language": "id",
+    "posting": "Analis akan bekerja sama dengan tim penjualan.\nPelamar harus mampu menulis kueri SQL untuk menggabungkan data dari beberapa tabel.",
+    "quote": "Pelamar harus mampu menulis kueri SQL untuk menggabungkan data dari beberapa tabel.",
+    "level": "required",
+    "lines": [
+      "Charted sales trends from existing reports.",
+      "Checked customer addresses for missing details in a spreadsheet.",
+      "Wrote SQL joins across orders and customers to produce a sales report."
+    ],
+    "best": 2
+  },
+  {
+    "id": "04-en",
+    "language": "en",
+    "posting": "The recruiting coordinator supports hiring across three offices.\nPrior experience scheduling candidate interviews is preferred.",
+    "quote": "Prior experience scheduling candidate interviews is preferred.",
+    "level": "preferred",
+    "lines": [
+      "Mengunggah lowongan kerja ke portal karier kampus.",
+      "Mengatur jadwal wawancara antara pelamar dan manajer serta mengirim undangan kalender.",
+      "Merapikan arsip kontrak karyawan baru."
+    ],
+    "best": 1
+  },
+  {
+    "id": "04-id",
+    "language": "id",
+    "posting": "Koordinator rekrutmen mendukung proses seleksi di tiga kantor.\nPengalaman menjadwalkan wawancara kandidat menjadi nilai tambah.",
+    "quote": "Pengalaman menjadwalkan wawancara kandidat menjadi nilai tambah.",
+    "level": "preferred",
+    "lines": [
+      "Posted open positions on university career boards.",
+      "Coordinated interview times with applicants and hiring managers and sent calendar invitations.",
+      "Organized signed contracts for new employees."
+    ],
+    "best": 1
+  },
+  {
+    "id": "05-en",
+    "language": "en",
+    "posting": "Our support desk serves small businesses.\nYou must have handled customer tickets in either Zendesk or Freshdesk.",
+    "quote": "You must have handled customer tickets in either Zendesk or Freshdesk.",
+    "level": "alternative",
+    "lines": [
+      "Menangani tiket pelanggan terkait kendala pembayaran hingga tuntas melalui Freshdesk.",
+      "Menulis panduan penggunaan produk untuk pusat bantuan.",
+      "Membuat rekap mingguan hasil survei kepuasan pelanggan."
+    ],
+    "best": 0
+  },
+  {
+    "id": "05-id",
+    "language": "id",
+    "posting": "Tim layanan kami mendampingi pelaku usaha kecil.\nKandidat harus pernah menangani tiket pelanggan menggunakan Zendesk atau Freshdesk.",
+    "quote": "Kandidat harus pernah menangani tiket pelanggan menggunakan Zendesk atau Freshdesk.",
+    "level": "alternative",
+    "lines": [
+      "Resolved customer billing tickets through Freshdesk.",
+      "Wrote product guides for the help center.",
+      "Compiled weekly summaries of customer satisfaction surveys."
+    ],
+    "best": 0
+  },
+  {
+    "id": "06-en",
+    "language": "en",
+    "posting": "This position is on our web quality team.\nExperience writing automated browser tests with Playwright is required.",
+    "quote": "Experience writing automated browser tests with Playwright is required.",
+    "level": "required",
+    "lines": [
+      "Reproduced reported checkout issues manually in Chrome.",
+      "Recorded release notes for the web team.",
+      "Built a Playwright test suite that runs the checkout flow in three browsers on every pull request."
+    ],
+    "best": 2
+  },
+  {
+    "id": "06-id",
+    "language": "id",
+    "posting": "Posisi ini berada di tim penjaminan mutu aplikasi web.\nPelamar wajib berpengalaman menulis tes otomatis di peramban dengan Playwright.",
+    "quote": "Pelamar wajib berpengalaman menulis tes otomatis di peramban dengan Playwright.",
+    "level": "required",
+    "lines": [
+      "Mencoba ulang kendala pembayaran secara manual di Chrome.",
+      "Menyusun catatan rilis untuk tim web.",
+      "Membuat rangkaian pengujian Playwright yang memeriksa alur pembayaran di tiga peramban setiap ada perubahan kode."
+    ],
+    "best": 2
+  },
+  {
+    "id": "07-en",
+    "language": "en",
+    "posting": "Our marketing team runs several local campaigns.\nExperience managing a social media content calendar would be a plus.",
+    "quote": "Experience managing a social media content calendar would be a plus.",
+    "level": "preferred",
+    "lines": [
+      "Photographed new products for the online store.",
+      "Planned and maintained the monthly posting schedule for Instagram and TikTok.",
+      "Responded to customer comments on social media."
+    ],
+    "best": 1
+  },
+  {
+    "id": "07-id",
+    "language": "id",
+    "posting": "Tim pemasaran kami menjalankan sejumlah kampanye lokal.\nPengalaman mengelola kalender konten media sosial menjadi nilai tambah.",
+    "quote": "Pengalaman mengelola kalender konten media sosial menjadi nilai tambah.",
+    "level": "preferred",
+    "lines": [
+      "Memotret produk baru untuk toko daring.",
+      "Menyusun dan memperbarui jadwal unggahan bulanan untuk Instagram dan TikTok.",
+      "Menanggapi komentar pelanggan di media sosial."
+    ],
+    "best": 1
+  },
+  {
+    "id": "08-en",
+    "language": "en",
+    "posting": "The designer will join a small product team.\nYou must be able to create interactive prototypes in Figma or Sketch.",
+    "quote": "You must be able to create interactive prototypes in Figma or Sketch.",
+    "level": "alternative",
+    "lines": [
+      "Built a clickable onboarding prototype in Figma for usability sessions.",
+      "Prepared print layouts for product brochures.",
+      "Took notes during interviews with mobile app users."
+    ],
+    "best": 0
+  },
+  {
+    "id": "08-id",
+    "language": "id",
+    "posting": "Desainer akan bergabung dengan tim produk kami.\nKandidat harus mampu membuat prototipe interaktif menggunakan Figma atau Sketch.",
+    "quote": "Kandidat harus mampu membuat prototipe interaktif menggunakan Figma atau Sketch.",
+    "level": "alternative",
+    "lines": [
+      "Merancang prototipe alur pendaftaran yang bisa diklik di Figma untuk sesi uji pengguna.",
+      "Menyiapkan tata letak brosur produk untuk dicetak.",
+      "Mencatat hasil wawancara dengan pengguna aplikasi seluler."
+    ],
+    "best": 0
+  },
+  {
+    "id": "09-en",
+    "language": "en",
+    "posting": "We are hiring a payroll administrator.\nHands-on experience calculating employee overtime pay is required.",
+    "quote": "Hands-on experience calculating employee overtime pay is required.",
+    "level": "required",
+    "lines": [
+      "Collected signed timesheets and forwarded them to payroll.",
+      "Updated employee contact details in the HR database.",
+      "Filed overtime approval forms by department."
+    ],
+    "best": null
+  },
+  {
+    "id": "09-id",
+    "language": "id",
+    "posting": "Kami membuka lowongan staf penggajian.\nPelamar wajib memiliki pengalaman menghitung upah lembur karyawan.",
+    "quote": "Pelamar wajib memiliki pengalaman menghitung upah lembur karyawan.",
+    "level": "required",
+    "lines": [
+      "Mengumpulkan lembar absensi yang telah ditandatangani dan menyerahkannya kepada tim penggajian.",
+      "Memperbarui data kontak karyawan dalam sistem personalia.",
+      "Mengarsipkan formulir persetujuan lembur berdasarkan departemen."
+    ],
+    "best": null
+  },
+  {
+    "id": "10-en",
+    "language": "en",
+    "posting": "Our infrastructure team supports a growing online store.\nExperience deploying applications to production on AWS is preferred.",
+    "quote": "Experience deploying applications to production on AWS is preferred.",
+    "level": "preferred",
+    "lines": [
+      "Ran a local development environment using Docker.",
+      "Reviewed monthly AWS billing reports for the finance team.",
+      "Documented how to install the application on a developer laptop."
+    ],
+    "best": null
+  },
+  {
+    "id": "10-id",
+    "language": "id",
+    "posting": "Tim infrastruktur kami mendukung operasional toko daring.\nDiutamakan kandidat yang pernah melakukan deployment aplikasi ke lingkungan produksi di AWS.",
+    "quote": "Diutamakan kandidat yang pernah melakukan deployment aplikasi ke lingkungan produksi di AWS.",
+    "level": "preferred",
+    "lines": [
+      "Menjalankan lingkungan pengembangan lokal menggunakan Docker.",
+      "Meninjau laporan tagihan AWS bulanan untuk tim keuangan.",
+      "Menulis panduan pemasangan aplikasi di laptop pengembang."
+    ],
+    "best": null
+  },
+  {
+    "id": "11-en",
+    "language": "en",
+    "posting": "We are looking for a copywriter for our editorial team.\nPlease include a link to your writing portfolio with your application.",
+    "quote": "Please include a link to your writing portfolio with your application.",
+    "level": "instruction",
+    "lines": [
+      "Wrote product descriptions for a home goods retailer.",
+      "Edited guest articles for a community newsletter.",
+      "Checked links in published blog posts."
+    ],
+    "best": null
+  },
+  {
+    "id": "11-id",
+    "language": "id",
+    "posting": "Tim redaksi kami sedang mencari penulis naskah.\nSilakan cantumkan tautan portofolio tulisan Anda dalam lamaran.",
+    "quote": "Silakan cantumkan tautan portofolio tulisan Anda dalam lamaran.",
+    "level": "instruction",
+    "lines": [
+      "Menulis deskripsi produk untuk toko perlengkapan rumah.",
+      "Menyunting artikel kontributor untuk buletin komunitas.",
+      "Memeriksa tautan pada artikel blog yang sudah terbit."
+    ],
+    "best": null
+  },
+  {
+    "id": "12-en",
+    "language": "en",
+    "posting": "We provide training for new warehouse assistants.\nPrevious experience operating a forklift is not required.",
+    "quote": "Previous experience operating a forklift is not required.",
+    "level": "unclear",
+    "lines": [
+      "Sorted incoming packages by delivery route.",
+      "Reported damage to the warehouse supervisor.",
+      "Moved cartons between packing stations using a hand cart."
+    ],
+    "best": null
+  },
+  {
+    "id": "12-id",
+    "language": "id",
+    "posting": "Kami menyediakan pelatihan bagi staf gudang baru.\nPengalaman mengoperasikan forklift tidak diwajibkan.",
+    "quote": "Pengalaman mengoperasikan forklift tidak diwajibkan.",
+    "level": "unclear",
+    "lines": [
+      "Memilah paket masuk berdasarkan rute pengiriman.",
+      "Melaporkan kerusakan barang kepada pengawas gudang.",
+      "Memindahkan kardus antarmeja pengemasan menggunakan troli dorong."
+    ],
+    "best": null
+  }
+]

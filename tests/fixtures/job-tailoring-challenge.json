@@ -1,0 +1,522 @@
+[
+  {
+    "id": "01-en",
+    "language": "en",
+    "posting": "Café cashier\nYou must reconcile cash register totals at the end of each shift.",
+    "quote": "You must reconcile cash register totals at the end of each shift.",
+    "level": "required",
+    "lines": [
+      "Restocked the pastry case and wiped down the counter before closing.",
+      "Counted the money in the till at closing and checked it against the sales report.",
+      "Entered customer orders and accepted cash or card payments."
+    ],
+    "best": 1
+  },
+  {
+    "id": "01-id",
+    "language": "id",
+    "posting": "Kasir kafe\nKasir wajib mencocokkan jumlah uang tunai dengan catatan penjualan pada akhir sif.",
+    "quote": "Kasir wajib mencocokkan jumlah uang tunai dengan catatan penjualan pada akhir sif.",
+    "level": "required",
+    "lines": [
+      "Memasukkan pesanan pelanggan dan menerima pembayaran tunai maupun kartu.",
+      "Mengisi kembali etalase kue dan membersihkan meja kasir sebelum tutup.",
+      "Menghitung isi laci kasir saat tutup toko dan memeriksa selisihnya dengan total transaksi di sistem."
+    ],
+    "best": 2
+  },
+  {
+    "id": "02-en",
+    "language": "en",
+    "posting": "Hotel receptionist\nExperience handling guest complaints is preferred.",
+    "quote": "Experience handling guest complaints is preferred.",
+    "level": "preferred",
+    "lines": [
+      "Resolved noise issues for hotel guests by arranging moves to quieter rooms.",
+      "Prepared key cards for groups arriving on tour buses.",
+      "Recorded housekeeping supply requests in the front desk log."
+    ],
+    "best": 0
+  },
+  {
+    "id": "02-id",
+    "language": "id",
+    "posting": "Resepsionis hotel\nDiutamakan yang berpengalaman menangani keluhan tamu.",
+    "quote": "Diutamakan yang berpengalaman menangani keluhan tamu.",
+    "level": "preferred",
+    "lines": [
+      "Mencatat permintaan perlengkapan dari petugas kebersihan di buku resepsionis.",
+      "Menanggapi komplain soal kebisingan dengan memindahkan tamu ke kamar yang lebih tenang.",
+      "Menyiapkan kartu kunci untuk rombongan wisata yang akan tiba."
+    ],
+    "best": 1
+  },
+  {
+    "id": "03-en",
+    "language": "en",
+    "posting": "Warehouse assistant\nYou must check incoming deliveries against purchase orders.",
+    "quote": "You must check incoming deliveries against purchase orders.",
+    "level": "required",
+    "lines": [
+      "Menempelkan label alamat pada paket yang akan dikirim ke pelanggan.",
+      "Menata stok di rak berdasarkan tanggal kedaluwarsa.",
+      "Mencocokkan jenis dan jumlah barang yang diterima dari pemasok dengan rincian di surat pesanan pembelian."
+    ],
+    "best": 2
+  },
+  {
+    "id": "03-id",
+    "language": "id",
+    "posting": "Staf gudang\nStaf wajib memeriksa kesesuaian barang masuk dengan pesanan pembelian.",
+    "quote": "Staf wajib memeriksa kesesuaian barang masuk dengan pesanan pembelian.",
+    "level": "required",
+    "lines": [
+      "Matched item codes and quantities on incoming shipments to the original purchase orders.",
+      "Sorted stock on shelves by expiry date.",
+      "Attached address labels to outbound customer parcels."
+    ],
+    "best": 0
+  },
+  {
+    "id": "04-en",
+    "language": "en",
+    "posting": "Clinic receptionist\nSchedule patient appointments by phone.",
+    "quote": "Schedule patient appointments by phone.",
+    "level": "unclear",
+    "lines": [
+      "Took calls from patients and booked their visits in the clinic calendar.",
+      "Scanned referral letters into patient files.",
+      "Answered phone inquiries about parking and clinic opening hours."
+    ],
+    "best": 0
+  },
+  {
+    "id": "04-id",
+    "language": "id",
+    "posting": "Resepsionis klinik\nMengatur jadwal konsultasi pasien melalui telepon.",
+    "quote": "Mengatur jadwal konsultasi pasien melalui telepon.",
+    "level": "unclear",
+    "lines": [
+      "Menjawab pertanyaan penelepon tentang lokasi parkir dan jam buka klinik.",
+      "Menerima panggilan dari pasien dan memesan slot pemeriksaan di kalender dokter.",
+      "Memindai surat rujukan untuk melengkapi berkas pasien."
+    ],
+    "best": 1
+  },
+  {
+    "id": "05-en",
+    "language": "en",
+    "posting": "Accounts receivable clerk\nApplicants must be able to follow up on overdue invoices.",
+    "quote": "Applicants must be able to follow up on overdue invoices.",
+    "level": "required",
+    "lines": [
+      "Created invoices for new wholesale orders.",
+      "Filed receipts for customer payments received at the counter.",
+      "Called clients about unpaid bills after the due date and recorded promised payment dates."
+    ],
+    "best": 2
+  },
+  {
+    "id": "05-id",
+    "language": "id",
+    "posting": "Staf piutang\nPelamar harus mampu menindaklanjuti tagihan yang sudah jatuh tempo.",
+    "quote": "Pelamar harus mampu menindaklanjuti tagihan yang sudah jatuh tempo.",
+    "level": "required",
+    "lines": [
+      "Menghubungi pelanggan yang menunggak untuk menagih pembayaran dan mencatat tanggal pelunasan yang dijanjikan.",
+      "Membuat faktur untuk pesanan grosir baru.",
+      "Mengarsipkan kuitansi pembayaran pelanggan di loket."
+    ],
+    "best": 0
+  },
+  {
+    "id": "06-en",
+    "language": "en",
+    "posting": "After-school tutor\nExperience teaching math to small groups is a plus.",
+    "quote": "Experience teaching math to small groups is a plus.",
+    "level": "preferred",
+    "lines": [
+      "Mendampingi empat siswa saat latihan membaca cerita pendek.",
+      "Membimbing kelompok berisi lima siswa dalam pelajaran matematika tentang pecahan dan desimal.",
+      "Menyiapkan salinan lembar soal matematika untuk guru kelas."
+    ],
+    "best": 1
+  },
+  {
+    "id": "06-id",
+    "language": "id",
+    "posting": "Tutor bimbingan belajar\nPengalaman mengajar matematika dalam kelompok kecil menjadi nilai tambah.",
+    "quote": "Pengalaman mengajar matematika dalam kelompok kecil menjadi nilai tambah.",
+    "level": "preferred",
+    "lines": [
+      "Made copies of math worksheets for the classroom teacher.",
+      "Led reading practice for four pupils using short stories.",
+      "Tutored groups of five students in math, focusing on fractions and decimals."
+    ],
+    "best": 2
+  },
+  {
+    "id": "07-en",
+    "language": "en",
+    "posting": "Junior backend developer\nYou must be able to build APIs with either Flask or FastAPI.",
+    "quote": "You must be able to build APIs with either Flask or FastAPI.",
+    "level": "alternative",
+    "lines": [
+      "Used Python to organize image files into folders by date.",
+      "Displayed weather data from a public API in a JavaScript dashboard.",
+      "Implemented REST endpoints in Flask for adding and updating library records."
+    ],
+    "best": 2
+  },
+  {
+    "id": "07-id",
+    "language": "id",
+    "posting": "Pengembang backend junior\nPelamar harus mampu membuat API menggunakan Flask atau FastAPI.",
+    "quote": "Pelamar harus mampu membuat API menggunakan Flask atau FastAPI.",
+    "level": "alternative",
+    "lines": [
+      "Menampilkan data cuaca dari API publik di dasbor JavaScript.",
+      "Mengembangkan endpoint REST dengan Flask untuk menambah dan memperbarui data buku perpustakaan.",
+      "Menggunakan Python untuk mengelompokkan berkas gambar berdasarkan tanggal."
+    ],
+    "best": 1
+  },
+  {
+    "id": "08-en",
+    "language": "en",
+    "posting": "Junior product designer\nCreate interactive mobile prototypes in Figma.",
+    "quote": "Create interactive mobile prototypes in Figma.",
+    "level": "unclear",
+    "lines": [
+      "Organized a shared Figma library of icons and color styles.",
+      "Linked phone screens in Figma so testers could tap through the checkout flow.",
+      "Sketched static layouts for a mobile banking app on paper."
+    ],
+    "best": 1
+  },
+  {
+    "id": "08-id",
+    "language": "id",
+    "posting": "Desainer produk junior\nMembuat prototipe interaktif aplikasi seluler di Figma.",
+    "quote": "Membuat prototipe interaktif aplikasi seluler di Figma.",
+    "level": "unclear",
+    "lines": [
+      "Menghubungkan layar aplikasi ponsel di Figma agar pengguna bisa mencoba alur pembayaran dengan mengetuk tombol.",
+      "Menggambar sketsa tampilan aplikasi perbankan di atas kertas.",
+      "Menata koleksi ikon dan palet warna tim di Figma."
+    ],
+    "best": 0
+  },
+  {
+    "id": "09-en",
+    "language": "en",
+    "posting": "Marketing assistant\nExperience measuring email campaign performance is preferred.",
+    "quote": "Experience measuring email campaign performance is preferred.",
+    "level": "preferred",
+    "lines": [
+      "Membandingkan persentase penerima yang membuka email dan mengeklik tautan pada dua kampanye promosi.",
+      "Menulis judul email untuk peluncuran koleksi baru.",
+      "Mencatat jumlah tayangan dan komentar pada unggahan Instagram."
+    ],
+    "best": 0
+  },
+  {
+    "id": "09-id",
+    "language": "id",
+    "posting": "Asisten pemasaran\nDiutamakan yang berpengalaman mengukur kinerja kampanye email.",
+    "quote": "Diutamakan yang berpengalaman mengukur kinerja kampanye email.",
+    "level": "preferred",
+    "lines": [
+      "Tracked views and comments on Instagram posts.",
+      "Wrote email subject lines for a new collection launch.",
+      "Compared open rates and click-through rates across two promotional email campaigns."
+    ],
+    "best": 2
+  },
+  {
+    "id": "10-en",
+    "language": "en",
+    "posting": "Barista\nYou must know how to prepare espresso drinks.",
+    "quote": "You must know how to prepare espresso drinks.",
+    "level": "required",
+    "lines": [
+      "Cleaned the espresso machine and grinder after closing.",
+      "Pulled double shots and steamed milk for lattes and cappuccinos.",
+      "Delivered hot drinks and pastries to customers at their tables."
+    ],
+    "best": 1
+  },
+  {
+    "id": "10-id",
+    "language": "id",
+    "posting": "Barista\nPelamar wajib bisa meracik minuman berbahan dasar espresso.",
+    "quote": "Pelamar wajib bisa meracik minuman berbahan dasar espresso.",
+    "level": "required",
+    "lines": [
+      "Mengekstraksi dua shot kopi dan mengukus susu untuk membuat latte dan kapucino.",
+      "Mengantar minuman hangat dan kue ke meja pelanggan.",
+      "Membersihkan mesin espresso dan penggiling kopi setelah kedai tutup."
+    ],
+    "best": 0
+  },
+  {
+    "id": "11-en",
+    "language": "en",
+    "posting": "Help desk trainee\nReset passwords for users locked out of their accounts.",
+    "quote": "Reset passwords for users locked out of their accounts.",
+    "level": "unclear",
+    "lines": [
+      "Restored access for staff who forgot their login details by issuing temporary passwords.",
+      "Routed account lockout tickets to senior support staff.",
+      "Installed password managers on company laptops."
+    ],
+    "best": 0
+  },
+  {
+    "id": "11-id",
+    "language": "id",
+    "posting": "Staf dukungan TI pemula\nMengatur ulang kata sandi pengguna yang tidak bisa masuk ke akun.",
+    "quote": "Mengatur ulang kata sandi pengguna yang tidak bisa masuk ke akun.",
+    "level": "unclear",
+    "lines": [
+      "Memasang aplikasi pengelola kata sandi pada laptop kantor.",
+      "Memulihkan akses akun karyawan yang lupa sandi dengan membuatkan kata sandi sementara.",
+      "Meneruskan tiket akun terkunci kepada petugas senior."
+    ],
+    "best": 1
+  },
+  {
+    "id": "12-en",
+    "language": "en",
+    "posting": "Dispatch assistant\nYou must plan daily delivery routes for drivers.",
+    "quote": "You must plan daily delivery routes for drivers.",
+    "level": "required",
+    "lines": [
+      "Mencatat jam masuk dan pulang para pengemudi setiap hari.",
+      "Mengabari pelanggan saat paket sudah tiba di tujuan.",
+      "Menyusun urutan alamat pengantaran setiap pagi agar kurir tidak perlu bolak-balik antarwilayah."
+    ],
+    "best": 2
+  },
+  {
+    "id": "12-id",
+    "language": "id",
+    "posting": "Asisten distribusi\nStaf wajib menyusun rute pengiriman harian untuk pengemudi.",
+    "quote": "Staf wajib menyusun rute pengiriman harian untuk pengemudi.",
+    "level": "required",
+    "lines": [
+      "Notified customers once their parcels had arrived.",
+      "Logged driver attendance at the start and end of each day.",
+      "Mapped out the order of delivery stops for each courier every morning to reduce backtracking."
+    ],
+    "best": 2
+  },
+  {
+    "id": "13-en",
+    "language": "en",
+    "posting": "Retail associate\nExperience processing customer refunds is preferred.",
+    "quote": "Experience processing customer refunds is preferred.",
+    "level": "preferred",
+    "lines": [
+      "Explained the store refund policy to shoppers.",
+      "Processed cash and card purchases at the register.",
+      "Sorted returned clothing for inspection by the stock team."
+    ],
+    "best": null
+  },
+  {
+    "id": "13-id",
+    "language": "id",
+    "posting": "Pramuniaga\nPengalaman memproses pengembalian dana pelanggan diutamakan.",
+    "quote": "Pengalaman memproses pengembalian dana pelanggan diutamakan.",
+    "level": "preferred",
+    "lines": [
+      "Memilah pakaian yang dikembalikan untuk diperiksa oleh tim gudang.",
+      "Menjelaskan kebijakan pengembalian dana kepada pembeli.",
+      "Melayani pembayaran tunai dan kartu di kasir."
+    ],
+    "best": null
+  },
+  {
+    "id": "14-en",
+    "language": "en",
+    "posting": "Office assistant\nYou must be able to take meeting minutes.",
+    "quote": "You must be able to take meeting minutes.",
+    "level": "required",
+    "lines": [
+      "Reserved meeting rooms and set up the projector.",
+      "Sent calendar invitations with agendas supplied by the manager.",
+      "Filed signed minutes prepared by the committee secretary."
+    ],
+    "best": null
+  },
+  {
+    "id": "14-id",
+    "language": "id",
+    "posting": "Asisten administrasi\nPelamar wajib mampu menyusun notulen rapat.",
+    "quote": "Pelamar wajib mampu menyusun notulen rapat.",
+    "level": "required",
+    "lines": [
+      "Mengarsipkan notulen rapat yang dibuat sekretaris panitia dan sudah ditandatangani.",
+      "Memesan ruang rapat dan menyiapkan proyektor.",
+      "Mengirim undangan beserta agenda dari manajer."
+    ],
+    "best": null
+  },
+  {
+    "id": "15-en",
+    "language": "en",
+    "posting": "Preschool assistant\nA valid first aid certificate is required.",
+    "quote": "A valid first aid certificate is required.",
+    "level": "required",
+    "lines": [
+      "Checked first aid kits and replaced expired supplies.",
+      "Earned a certificate in early childhood literacy.",
+      "Guided preschool children through fire drills."
+    ],
+    "best": null
+  },
+  {
+    "id": "15-id",
+    "language": "id",
+    "posting": "Pendamping anak PAUD\nPelamar harus memiliki sertifikat P3K yang masih berlaku.",
+    "quote": "Pelamar harus memiliki sertifikat P3K yang masih berlaku.",
+    "level": "required",
+    "lines": [
+      "Mendampingi anak PAUD saat simulasi kebakaran.",
+      "Memeriksa kotak P3K dan mengganti perlengkapan yang kedaluwarsa.",
+      "Memperoleh sertifikat literasi anak usia dini."
+    ],
+    "best": null
+  },
+  {
+    "id": "16-en",
+    "language": "en",
+    "posting": "Junior QA engineer\nExperience writing automated browser tests with Playwright is preferred.",
+    "quote": "Experience writing automated browser tests with Playwright is preferred.",
+    "level": "preferred",
+    "lines": [
+      "Checked the checkout form manually in three browsers.",
+      "Wrote automated unit tests for pricing functions with Jest.",
+      "Reported broken links and attached screenshots to bug tickets."
+    ],
+    "best": null
+  },
+  {
+    "id": "16-id",
+    "language": "id",
+    "posting": "Staf QA junior\nDiutamakan yang berpengalaman menulis skrip pengujian otomatis di peramban dengan Playwright.",
+    "quote": "Diutamakan yang berpengalaman menulis skrip pengujian otomatis di peramban dengan Playwright.",
+    "level": "preferred",
+    "lines": [
+      "Menulis pengujian unit otomatis untuk fungsi perhitungan harga dengan Jest.",
+      "Melaporkan tautan rusak dan melampirkan tangkapan layar pada tiket kendala.",
+      "Memeriksa formulir pembayaran secara manual di tiga peramban."
+    ],
+    "best": null
+  },
+  {
+    "id": "17-en",
+    "language": "en",
+    "posting": "Production designer\nYou must prepare print-ready files in Adobe InDesign.",
+    "quote": "You must prepare print-ready files in Adobe InDesign.",
+    "level": "required",
+    "lines": [
+      "Created web banners in Adobe Illustrator.",
+      "Updated text in an Adobe InDesign template for an online newsletter.",
+      "Delivered printed brochures to local shops."
+    ],
+    "best": null
+  },
+  {
+    "id": "17-id",
+    "language": "id",
+    "posting": "Desainer grafis percetakan\nPelamar wajib mampu menyiapkan berkas siap cetak di Adobe InDesign.",
+    "quote": "Pelamar wajib mampu menyiapkan berkas siap cetak di Adobe InDesign.",
+    "level": "required",
+    "lines": [
+      "Mengantar brosur yang sudah dicetak ke toko sekitar.",
+      "Membuat spanduk untuk situs web dengan Adobe Illustrator.",
+      "Memperbarui teks buletin daring pada templat Adobe InDesign."
+    ],
+    "best": null
+  },
+  {
+    "id": "18-en",
+    "language": "en",
+    "posting": "Customer support trainee\nPrior call center experience is not required.",
+    "quote": "Prior call center experience is not required.",
+    "level": "unclear",
+    "lines": [
+      "Printed shipping labels for the packing team.",
+      "Answered billing questions at a call center for a local internet provider.",
+      "Updated product prices on the store website."
+    ],
+    "best": null
+  },
+  {
+    "id": "18-id",
+    "language": "id",
+    "posting": "Peserta pelatihan layanan pelanggan\nPengalaman bekerja di pusat panggilan tidak diwajibkan.",
+    "quote": "Pengalaman bekerja di pusat panggilan tidak diwajibkan.",
+    "level": "unclear",
+    "lines": [
+      "Menjawab pertanyaan seputar tagihan di pusat panggilan penyedia internet lokal.",
+      "Memperbarui harga produk di situs toko.",
+      "Mencetak label pengiriman untuk tim pengemasan."
+    ],
+    "best": null
+  },
+  {
+    "id": "19-en",
+    "language": "en",
+    "posting": "Social media assistant\nPlease email two samples of your social media copy with your application.",
+    "quote": "Please email two samples of your social media copy with your application.",
+    "level": "instruction",
+    "lines": [
+      "Wrote social media copy for a neighborhood bakery.",
+      "Coordinated product loans for a photo shoot.",
+      "Compiled a directory of local suppliers."
+    ],
+    "best": null
+  },
+  {
+    "id": "19-id",
+    "language": "id",
+    "posting": "Asisten media sosial\nHarap kirimkan dua contoh tulisan untuk media sosial melalui email bersama lamaran Anda.",
+    "quote": "Harap kirimkan dua contoh tulisan untuk media sosial melalui email bersama lamaran Anda.",
+    "level": "instruction",
+    "lines": [
+      "Menyusun daftar pemasok lokal.",
+      "Mengatur peminjaman produk untuk pemotretan.",
+      "Menulis konten media sosial untuk toko roti di lingkungan sekitar."
+    ],
+    "best": null
+  },
+  {
+    "id": "20-en",
+    "language": "en",
+    "posting": "Catering assistant\nYou do not need a food handler certificate to apply.",
+    "quote": "You do not need a food handler certificate to apply.",
+    "level": "unclear",
+    "lines": [
+      "Arranged tables and chairs before community events.",
+      "Packed cutlery and napkins for lunch orders.",
+      "Earned a food handler certificate through a local training center."
+    ],
+    "best": null
+  },
+  {
+    "id": "20-id",
+    "language": "id",
+    "posting": "Asisten katering\nAnda tidak perlu memiliki sertifikat penjamah makanan untuk melamar.",
+    "quote": "Anda tidak perlu memiliki sertifikat penjamah makanan untuk melamar.",
+    "level": "unclear",
+    "lines": [
+      "Mengemas alat makan dan serbet untuk pesanan makan siang.",
+      "Memperoleh sertifikat penjamah makanan dari lembaga pelatihan setempat.",
+      "Menata meja dan kursi sebelum acara warga."
+    ],
+    "best": null
+  }
+]

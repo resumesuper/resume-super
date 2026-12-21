@@ -1,0 +1,332 @@
+[
+  {
+    "id": "01-en",
+    "language": "en",
+    "posting": "Bakery counter assistant\nWeekend shifts available.\nOrder processing experience is required.\nFood photography is a plus.",
+    "quote": "Order processing experience is required.",
+    "level": "required",
+    "lines": [
+      "Took photos of cakes for the family bakery.",
+      "Mencatat pesanan kue dari WhatsApp dan memeriksa jumlahnya sebelum dikemas.",
+      "Collected feedback about our weekend opening hours."
+    ],
+    "best": 1,
+    "why": "The applicant recorded and checked orders in an informal business. The photography line belongs to another requirement."
+  },
+  {
+    "id": "01-id",
+    "language": "id",
+    "posting": "Staf toko roti\nTersedia sif akhir pekan.\nWajib berpengalaman memproses pesanan.\nFotografi makanan menjadi nilai tambah.",
+    "quote": "Wajib berpengalaman memproses pesanan.",
+    "level": "required",
+    "lines": [
+      "Memotret kue untuk toko roti keluarga.",
+      "Recorded cake orders from WhatsApp and checked quantities before packing.",
+      "Mengumpulkan masukan tentang jam buka pada akhir pekan."
+    ],
+    "best": 1,
+    "why": "Mencatat pesanan dan memeriksa jumlahnya merupakan bagian dari pemrosesan pesanan. Foto kue mendukung syarat lain."
+  },
+  {
+    "id": "02-en",
+    "language": "en",
+    "posting": "Role: Cashier\nCash handling is required.\nRole: Warehouse assistant\nInventory control experience is preferred.\nThe team works mornings.",
+    "role": "Warehouse assistant",
+    "quote": "Inventory control experience is preferred.",
+    "level": "preferred",
+    "lines": [
+      "Handled cash at a busy store.",
+      "Controlled access to the staff entrance.",
+      "Counted stock each morning and reported discrepancies to the supervisor."
+    ],
+    "best": 2,
+    "why": "Physical stock checks and discrepancy reports support the warehouse preference. The cash duty belongs to the other job."
+  },
+  {
+    "id": "02-id",
+    "language": "id",
+    "posting": "Posisi: Kasir\nWajib bisa menangani pembayaran tunai.\nPosisi: Asisten gudang\nPengalaman dalam pengendalian persediaan diutamakan.\nTim bekerja pada pagi hari.",
+    "role": "Asisten gudang",
+    "quote": "Pengalaman dalam pengendalian persediaan diutamakan.",
+    "level": "preferred",
+    "lines": [
+      "Menangani pembayaran tunai di toko yang ramai.",
+      "Bertugas mengendalikan akses ke pintu masuk karyawan.",
+      "Menghitung stok setiap pagi dan melaporkan selisihnya kepada kepala gudang."
+    ],
+    "best": 2,
+    "why": "Penghitungan stok dan pelaporan selisih berkaitan dengan persediaan. Pembayaran tunai adalah tugas kasir."
+  },
+  {
+    "id": "03-en",
+    "language": "en",
+    "posting": "Junior developer\nJava programming is mandatory.\nWeb design is optional.",
+    "quote": "Java programming is mandatory.",
+    "level": "required",
+    "lines": [
+      "Built a booking form in JavaScript.",
+      "Tutored classmates in Python programming.",
+      "Designed a web page for a campus club."
+    ],
+    "best": null,
+    "why": "JavaScript and Python do not demonstrate Java. The generic word programming should not override the named language."
+  },
+  {
+    "id": "03-id",
+    "language": "id",
+    "posting": "Pengembang junior\nWajib menguasai pemrograman Java.\nDesain web bersifat opsional.",
+    "quote": "Wajib menguasai pemrograman Java.",
+    "level": "required",
+    "lines": [
+      "Membuat formulir pemesanan dengan JavaScript.",
+      "Mengajari teman sekelas dasar pemrograman Python.",
+      "Mendesain halaman web untuk organisasi kampus."
+    ],
+    "best": null,
+    "why": "JavaScript dan Python bukan Java. Kesamaan kata pemrograman tidak membuktikan penguasaan bahasa yang diminta."
+  },
+  {
+    "id": "04-en",
+    "language": "en",
+    "posting": "Communications intern\nPreferred qualifications:\nSocial media management.\nVideo editing.\nInterviews will take place online.",
+    "quote": "Social media management.",
+    "level": "preferred",
+    "lines": [
+      "Managed the student union's social media accounts and scheduled weekly posts.",
+      "Completed a time management workshop.",
+      "Edited the short film shown at orientation."
+    ],
+    "best": 0,
+    "why": "The heading makes this a preference. Managing accounts and scheduling posts is direct evidence."
+  },
+  {
+    "id": "04-id",
+    "language": "id",
+    "posting": "Magang komunikasi\nKualifikasi yang diutamakan:\nPengelolaan media sosial.\nPenyuntingan video.\nWawancara dilakukan secara daring.",
+    "quote": "Pengelolaan media sosial.",
+    "level": "preferred",
+    "lines": [
+      "Mengelola akun media sosial organisasi mahasiswa dan menjadwalkan unggahan setiap minggu.",
+      "Mengikuti lokakarya pengelolaan waktu.",
+      "Menyunting film pendek untuk acara orientasi."
+    ],
+    "best": 0,
+    "why": "Judul bagian menunjukkan preferensi. Mengelola akun dan mengatur jadwal unggahan merupakan bukti langsung."
+  },
+  {
+    "id": "05-en",
+    "language": "en",
+    "posting": "Reporting assistant\nApplicants may use SQL or Excel.\nAttention to detail is essential.",
+    "quote": "Applicants may use SQL or Excel.",
+    "level": "alternative",
+    "lines": [
+      "Used a calculator to check petty cash.",
+      "Prepared a weekly sales summary with Excel pivot tables.",
+      "Interviewed applicants for a student committee."
+    ],
+    "best": 1,
+    "why": "One of the two tools is sufficient. The second line gives an example of Excel use."
+  },
+  {
+    "id": "05-id",
+    "language": "id",
+    "posting": "Asisten pelaporan\nPelamar dapat menggunakan SQL atau Excel.\nKetelitian wajib dimiliki.",
+    "quote": "Pelamar dapat menggunakan SQL atau Excel.",
+    "level": "alternative",
+    "lines": [
+      "Menggunakan kalkulator untuk memeriksa kas kecil.",
+      "Membuat ringkasan penjualan mingguan dengan tabel pivot di Excel.",
+      "Mewawancarai pelamar untuk kepanitiaan kampus."
+    ],
+    "best": 1,
+    "why": "Cukup menguasai salah satu alat. Ringkasan penjualan menunjukkan penggunaan Excel."
+  },
+  {
+    "id": "06-en",
+    "language": "en",
+    "posting": "HR trainee\nPrior payroll experience is not required.\nWe provide training in the first week.",
+    "quote": "Prior payroll experience is not required.",
+    "level": "unclear",
+    "lines": ["Prepared payroll for a small shop.", "Organized training sessions for new volunteers."],
+    "best": null,
+    "why": "The employer waives the requirement. Do not seek evidence for it even when an exact example exists."
+  },
+  {
+    "id": "06-id",
+    "language": "id",
+    "posting": "Peserta pelatihan SDM\nPengalaman mengurus penggajian tidak diwajibkan.\nPelatihan diberikan pada minggu pertama.",
+    "quote": "Pengalaman mengurus penggajian tidak diwajibkan.",
+    "level": "unclear",
+    "lines": ["Mengurus penggajian karyawan toko kecil.", "Mengatur sesi pelatihan untuk relawan baru."],
+    "best": null,
+    "why": "Perusahaan tidak mensyaratkan pengalaman tersebut. Tidak perlu mencari bukti meskipun ada contoh yang sesuai."
+  },
+  {
+    "id": "07-en",
+    "language": "en",
+    "posting": "Junior illustrator\nDigital illustration skills are required.\nSubmit your portfolio as a PDF by 15 March.",
+    "quote": "Submit your portfolio as a PDF by 15 March.",
+    "level": "instruction",
+    "lines": [
+      "Created a digital portfolio of book covers.",
+      "Converted 15 leaflets to PDF for the March exhibition."
+    ],
+    "best": null,
+    "why": "This is a submission format and deadline. A previous PDF or portfolio project cannot satisfy the instruction."
+  },
+  {
+    "id": "07-id",
+    "language": "id",
+    "posting": "Ilustrator junior\nWajib menguasai ilustrasi digital.\nKirim portofolio dalam format PDF paling lambat 15 Maret.",
+    "quote": "Kirim portofolio dalam format PDF paling lambat 15 Maret.",
+    "level": "instruction",
+    "lines": [
+      "Membuat portofolio digital berisi sampul buku.",
+      "Mengubah 15 selebaran ke format PDF untuk pameran bulan Maret."
+    ],
+    "best": null,
+    "why": "Ini petunjuk format berkas dan tenggat pengiriman. Proyek sebelumnya tidak memenuhi instruksi tersebut."
+  },
+  {
+    "id": "08-en",
+    "language": "en",
+    "posting": "Role: Records clerk\nData entry is required.\nRole: Research assistant\nData analysis is required.",
+    "role": "Research assistant",
+    "quote": "Data analysis is required.",
+    "level": "required",
+    "lines": [
+      "Entered data from paper forms into a spreadsheet.",
+      "Filed the research team's consent forms.",
+      "Corrected spelling errors in data entry records."
+    ],
+    "best": null,
+    "why": "Transcribing and correcting records support the clerk role. None of the lines describes analyzing data."
+  },
+  {
+    "id": "08-id",
+    "language": "id",
+    "posting": "Posisi: Petugas arsip\nEntri data wajib dikuasai.\nPosisi: Asisten peneliti\nWajib menguasai analisis data.",
+    "role": "Asisten peneliti",
+    "quote": "Wajib menguasai analisis data.",
+    "level": "required",
+    "lines": [
+      "Memasukkan data dari formulir cetak ke lembar kerja.",
+      "Mengarsipkan lembar persetujuan tim peneliti.",
+      "Memperbaiki salah ketik pada hasil entri data."
+    ],
+    "best": null,
+    "why": "Menyalin dan memperbaiki data relevan untuk petugas arsip. Tidak ada contoh yang menunjukkan kemampuan menganalisis data."
+  },
+  {
+    "id": "09-en",
+    "language": "en",
+    "posting": "Loading dock operator\nApplicants must know how to operate a forklift independently.\nSafety boots provided.",
+    "quote": "Applicants must know how to operate a forklift independently.",
+    "level": "required",
+    "lines": [
+      "I have never operated a forklift independently.",
+      "Packed parcels independently at a shipping counter.",
+      "Learned how to operate a label printer."
+    ],
+    "best": null,
+    "why": "The only forklift statement denies the experience. Working independently or operating a different machine is insufficient."
+  },
+  {
+    "id": "09-id",
+    "language": "id",
+    "posting": "Operator bongkar muat\nPelamar harus bisa mengoperasikan forklift secara mandiri.\nSepatu keselamatan disediakan.",
+    "quote": "Pelamar harus bisa mengoperasikan forklift secara mandiri.",
+    "level": "required",
+    "lines": [
+      "Saya belum pernah mengoperasikan forklift secara mandiri.",
+      "Mengemas paket secara mandiri di loket pengiriman.",
+      "Belajar mengoperasikan mesin cetak label."
+    ],
+    "best": null,
+    "why": "Satu-satunya kalimat tentang forklift menyangkal pengalaman tersebut. Kemandirian atau penggunaan mesin lain tidak membuktikan kemampuan itu."
+  },
+  {
+    "id": "10-en",
+    "language": "en",
+    "posting": "Service desk associate\nExperience handling customer complaints is preferred.\nOn-site shifts only.",
+    "quote": "Experience handling customer complaints is preferred.",
+    "level": "preferred",
+    "lines": [
+      "Printed customer address labels for deliveries.",
+      "Handled incoming supplier invoices.",
+      "Menangani keluhan pelanggan tentang paket yang terlambat dan mengatur pengiriman ulang."
+    ],
+    "best": 2,
+    "why": "The Indonesian line describes resolving complaints about delayed parcels. The other tasks share words but do not involve complaints."
+  },
+  {
+    "id": "10-id",
+    "language": "id",
+    "posting": "Staf layanan\nPengalaman menangani keluhan pelanggan diutamakan.\nSeluruh sif dilakukan di kantor.",
+    "quote": "Pengalaman menangani keluhan pelanggan diutamakan.",
+    "level": "preferred",
+    "lines": [
+      "Mencetak label alamat pelanggan untuk pengiriman.",
+      "Menangani faktur masuk dari pemasok.",
+      "Resolved customer complaints about late parcels and arranged replacement deliveries."
+    ],
+    "best": 2,
+    "why": "Contoh berbahasa Inggris membahas penyelesaian keluhan atas paket yang terlambat. Dua tugas lain tidak melibatkan keluhan."
+  },
+  {
+    "id": "11-en",
+    "language": "en",
+    "posting": "Creative assistant\nShow experience with product photography or video editing.\nIllustration is optional.",
+    "quote": "Show experience with product photography or video editing.",
+    "level": "alternative",
+    "lines": [
+      "Edited product descriptions in the online catalog.",
+      "Edited short videos for a student film festival.",
+      "Sold tickets at a photography exhibition."
+    ],
+    "best": 1,
+    "why": "The second line demonstrates video editing. Editing catalog copy and selling tickets do not establish either creative skill."
+  },
+  {
+    "id": "11-id",
+    "language": "id",
+    "posting": "Asisten kreatif\nTunjukkan pengalaman dalam fotografi produk atau penyuntingan video.\nIlustrasi bersifat opsional.",
+    "quote": "Tunjukkan pengalaman dalam fotografi produk atau penyuntingan video.",
+    "level": "alternative",
+    "lines": [
+      "Menyunting deskripsi produk di katalog daring.",
+      "Menyunting video pendek untuk festival film mahasiswa.",
+      "Menjual tiket pameran fotografi."
+    ],
+    "best": 1,
+    "why": "Baris kedua menunjukkan penyuntingan video. Menyunting teks produk dan menjual tiket tidak membuktikan kedua keterampilan kreatif tersebut."
+  },
+  {
+    "id": "12-en",
+    "language": "en",
+    "posting": "Community outreach assistant\nMinimum requirements:\nEvent coordination.\nWeekend availability.\nTravel expenses are reimbursed.",
+    "quote": "Event coordination.",
+    "level": "required",
+    "lines": [
+      "Organized three neighborhood events, booking venues and scheduling volunteers.",
+      "Attended a community event about recycling.",
+      "Delivered groceries on weekends."
+    ],
+    "best": 0,
+    "why": "The heading makes coordination compulsory. Organizing venues and volunteers demonstrates it, while attending an event does not."
+  },
+  {
+    "id": "12-id",
+    "language": "id",
+    "posting": "Asisten kegiatan warga\nPersyaratan minimal:\nKoordinasi acara.\nBersedia bekerja pada akhir pekan.\nBiaya perjalanan diganti.",
+    "quote": "Koordinasi acara.",
+    "level": "required",
+    "lines": [
+      "Mengatur tiga acara warga, memesan tempat, dan menyusun jadwal relawan.",
+      "Menghadiri acara warga tentang daur ulang.",
+      "Mengantar belanjaan pada akhir pekan."
+    ],
+    "best": 0,
+    "why": "Judul bagian menunjukkan syarat wajib. Mengatur tempat dan relawan merupakan contoh koordinasi, sedangkan hadir saja tidak cukup."
+  }
+]
