@@ -103,12 +103,12 @@
 .ai-box .ai-auth:empty {
   display: none;
 }
-.ai-auth iframe {
-  display: block;
-  border: 0;
-  width: 100%;
-  height: 46px;
-  margin-top: 8px;
+.ai-auth [data-login] {
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+  margin-top: var(--s2);
+  padding: var(--s2) var(--s3);
 }
 .ai-box .ai-actions {
   display: flex;

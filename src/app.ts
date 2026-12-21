@@ -100,6 +100,23 @@ try {
 
 for (const i of all('[data-icon]')) i.outerHTML = icon(i.dataset.icon as Parameters<typeof icon>[0])
 
+const account = $('#ai-access')
+account.hidden = !aiAvailable
+window.addEventListener('ai-status', (event) => {
+  const status = (event as CustomEvent).detail
+  // Let the locale observer retain the original when switching languages.
+  $('span', account).textContent = status ? 'AI account' : 'Sign in'
+  $('b', account).textContent = status?.remaining == null ? '' : status.remaining + '/3'
+})
+
+function showAccount(opener?: HTMLElement) {
+  if (aiAvailable)
+    loadTool('Sign in', async () => {
+      const { showAccount } = await import('./ai-account')
+      return () => showAccount(opener)
+    })
+}
+
 const files = library({
   importFile: openImport,
   modal,
@@ -141,7 +158,7 @@ const files = library({
     insertPlainText(field, field.matches('.body') ? text : text.replace(/[\r\n]/g, ' '), true)
     field.scrollIntoView({ block: 'nearest' })
   },
-  canLeave: () => !exporting && !trial && !cancelDrag && !$('#touch-editor'),
+  canLeave: () => !exporting && !trial && !cancelDrag && !$('#touch-editor, #tailor-copy[aria-busy=true]'),
   leave() {
     checkFit?.()
     setPanel(false)
@@ -913,6 +930,13 @@ document.addEventListener('click', (e) => {
   if (el.closest('[data-id]')) active = context(el)
   const { id, section: s, index, record, at, line } = active || {}
   switch (action) {
+    case 'account':
+      showAccount(el)
+      break
+    case 'ai-tailor':
+      if (workspace.inert) closePanel()
+      files.run(action, el)
+      break
     case 'language':
       modal(
         'Choose language',
@@ -1805,11 +1829,17 @@ initTouch((el, value, runs) => {
     if (runs.length) (record.format ??= {})[line + 1] = runs
   })
 })
+// Capture only the requested tool before the dashboard normalizes its URL.
+const entryPoint = ['account', 'tailor'].find((key) => new URLSearchParams(location.search).get(key) === '1')
 void savedLanguage()
   .then(() => files.start())
   .then(() => {
     loaded = true
     document.fonts.ready.then(queueLayout)
+    if (files.onDashboard && !dialog.open && !files.busy) {
+      if (entryPoint === 'account') showAccount()
+      else if (entryPoint === 'tailor') $('#dashboard [data-action=ai-tailor]')?.click()
+    }
   })
   .catch(() => {
     $('#notice').hidden = false

@@ -1183,7 +1183,7 @@ dialog:has(.reading) {
       }
     }
     @media (min-width: 961px) {
-      .bar .brand span {
+      .bar:has(#ai-access[hidden]) .brand span {
         display: inline;
       }
       .draft-state {

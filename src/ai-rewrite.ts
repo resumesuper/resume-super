@@ -126,7 +126,44 @@ export function showRewrite(field: HTMLElement, requirement = '', input?: PhoneI
     binding.value === source &&
     field.textContent === source &&
     (!input || (input.isConnected && input.value === before))
-  if (!current()) return
+  reviewBullet(
+    before,
+    runs,
+    requirement,
+    current,
+    (next, kept) => {
+      accepted?.()
+      const target = input ?? field
+      if (input) input.value = next
+      else {
+        field.focus({ preventScroll: true })
+        field.textContent = next
+      }
+      target.dispatchEvent(new CustomEvent('input', { bubbles: true, detail: kept }))
+      if (input) {
+        input.focus()
+        input.setSelectionRange(next.length, next.length)
+      } else {
+        restoreCaret(field, { anchor: next.length, focus: next.length })
+        field.scrollIntoView({ block: 'nearest' })
+      }
+    },
+    !!input,
+  )
+}
+
+// The copy workflow has its own in-memory text. It shares all approval and
+// formatting rules without pointing at a field in the original document.
+export function reviewBullet(
+  before: string,
+  runs: Mark[],
+  requirement: string,
+  current: () => boolean,
+  accept: (text: string, formatting: Mark[]) => void,
+  phone = false,
+  manual = false,
+) {
+  if (!current() || document.getElementById('ai-rewrite')) return
   const dialog = document.createElement('dialog')
   dialog.id = 'ai-rewrite'
   dialog.translate = false
@@ -151,7 +188,25 @@ export function showRewrite(field: HTMLElement, requirement = '', input?: PhoneI
     close()
   }
   window.addEventListener('pagehide', close)
-  dispose = mountAI($('[data-rewrite-host]', dialog), {
+  const host = $('[data-rewrite-host]', dialog)
+  const edit = document.createElement('button')
+  edit.className = 'ui-button ui-quiet'
+  edit.type = 'button'
+  edit.dataset.manual = ''
+  edit.textContent = say('Edit it myself on this device', 'Edit sendiri di perangkat ini')
+  const showManual = () => {
+    dispose()
+    host.innerHTML = '<div class="ai-tool"><div class="ai-box"><p></p><div class="ai-out"></div></div></div>'
+    $('p', host).textContent = say(
+      'Manual edit · Only on this device',
+      'Edit manual · Hanya di perangkat ini',
+    )
+    showPair(before, $('.ai-out', host), true)
+    $('[data-after]', host).focus()
+  }
+  if (manual) return showManual()
+  edit.onclick = showManual
+  dispose = mountAI(host, {
     kind: 'rewrite',
     label: say('Rewrite with AI', 'Tulis ulang dengan AI'),
     id: document.documentElement.lang === 'id',
@@ -159,8 +214,8 @@ export function showRewrite(field: HTMLElement, requirement = '', input?: PhoneI
     isCurrent: current,
     rewrite: {
       explain: say(
-        'Review exactly what will be shared. Remove names, contact details and confidential information. Use the same language as the bullet. Your original stays unchanged until you approve.',
-        'Periksa teks yang akan dibagikan. Hapus nama, kontak, dan informasi rahasia. Pilih bahasa yang sama dengan teks. Teks asli tetap utuh sampai Anda menyetujui perubahan.',
+        'Remove names, contact details and private information. Choose the language of the bullet. The service checks the requirement and gives the model only terms already in your bullet.',
+        'Hapus nama, kontak, dan informasi pribadi. Pilih bahasa yang sama dengan poin. Layanan memeriksa persyaratan dan hanya memberikan istilah yang sudah ada di poin Anda kepada model.',
       ),
       prepare: (host, changed, update) => requestFields(host, before, requirement, changed, update),
       close,
@@ -173,7 +228,12 @@ export function showRewrite(field: HTMLElement, requirement = '', input?: PhoneI
         /[<>\p{Cc}\p{Cf}]/u.test(rewrite)
       )
         throw new Error('Invalid rewrite')
-      slot.innerHTML = `
+      showPair(rewrite, slot, false)
+    },
+  })
+  host.append(edit)
+  function showPair(rewrite: string, slot: HTMLElement, local: boolean) {
+    slot.innerHTML = `
         <div class="rewrite-pair">
           <section><strong>${say('Before', 'Sebelum')}</strong><div data-before></div></section>
           <label>${say('After · editable', 'Sesudah · dapat diedit')}<textarea class="ui-input" data-after rows="5" spellcheck="false" autocomplete="off" maxlength="1200"></textarea></label>
@@ -182,62 +242,54 @@ export function showRewrite(field: HTMLElement, requirement = '', input?: PhoneI
         <label class="rewrite-consent" hidden><input type="checkbox" data-formatting><span>${say('I accept losing links or formatting on phrases that changed.', 'Saya setuju tautan atau format pada frasa yang berubah akan dihapus.')}</span></label>
         <p role="alert" hidden></p>
         <div class="ai-actions">
-          <button type="button" class="ui-button ui-primary" data-apply>${input ? say('Use in phone editor', 'Gunakan di editor ponsel') : say('Use rewrite', 'Gunakan hasil')}</button>
+          <button type="button" class="ui-button ui-primary" data-apply>${phone ? say('Use in phone editor', 'Gunakan di editor ponsel') : local ? say('Use edit', 'Gunakan perubahan') : say('Use rewrite', 'Gunakan hasil')}</button>
           <button type="button" class="ui-button" data-keep>${say('Keep original', 'Pertahankan teks asli')}</button>
         </div>`
-      $('[data-before]', slot).textContent = before
-      const after = $<HTMLTextAreaElement>('[data-after]', slot)
-      const apply = $<HTMLButtonElement>('[data-apply]', slot)
-      const loss = $<HTMLInputElement>('[data-formatting]', slot)
-      const alert = $('[role=alert]', slot)
-      after.value = rewrite
-      $('[data-keep]', slot).onclick = close
-      const compare = () => {
-        const next = after.value.trim()
-        const kept = relocate(before, next, runs)
-        loss.parentElement!.hidden = kept.length === runs.length
-        apply.disabled =
-          !next ||
-          next === before ||
-          next.length > 1200 ||
-          /[\r\n]/.test(next) ||
-          (!loss.parentElement!.hidden && !loss.checked)
-        alert.hidden = !/[\r\n]/.test(next)
-        alert.textContent = say('Keep the new bullet on one line.', 'Gunakan satu baris untuk poin baru.')
-        return { next, kept }
-      }
+    $('[data-before]', slot).textContent = before
+    const after = $<HTMLTextAreaElement>('[data-after]', slot)
+    if (local)
+      $('p', slot).textContent = say(
+        'Review the wording and keep only the details you can explain.',
+        'Periksa kalimat dan gunakan hanya rincian yang bisa Anda jelaskan.',
+      )
+    const apply = $<HTMLButtonElement>('[data-apply]', slot)
+    const loss = $<HTMLInputElement>('[data-formatting]', slot)
+    const alert = $('[role=alert]', slot)
+    after.value = rewrite
+    $('[data-keep]', slot).onclick = close
+    const compare = () => {
+      const next = after.value.trim()
+      const kept = relocate(before, next, runs)
+      loss.parentElement!.hidden = kept.length === runs.length
+      apply.disabled =
+        !next ||
+        next === before ||
+        next.length > 1200 ||
+        /[\r\n]/.test(next) ||
+        (!loss.parentElement!.hidden && !loss.checked)
+      alert.hidden = !/[\r\n]/.test(next)
+      alert.textContent = say('Keep the new bullet on one line.', 'Gunakan satu baris untuk poin baru.')
+      return { next, kept }
+    }
+    compare()
+    after.oninput = () => {
+      loss.checked = false
       compare()
-      after.oninput = () => {
-        loss.checked = false
-        compare()
+    }
+    loss.onchange = compare
+    apply.onclick = () => {
+      const { next, kept } = compare()
+      if (apply.disabled) return
+      if (!current()) {
+        alert.textContent = say(
+          'This bullet changed. Reopen the rewrite tool.',
+          'Poin ini berubah. Buka kembali alat penulisan ulang.',
+        )
+        alert.hidden = false
+        return
       }
-      loss.onchange = compare
-      apply.onclick = () => {
-        const { next, kept } = compare()
-        if (apply.disabled) return
-        if (!current()) {
-          alert.textContent = say(
-            'This bullet changed. Reopen the rewrite tool.',
-            'Poin ini berubah. Buka kembali alat penulisan ulang.',
-          )
-          alert.hidden = false
-          return
-        }
-        close()
-        accepted?.()
-        if (input) {
-          input.value = next
-          input.dispatchEvent(new CustomEvent('input', { bubbles: true, detail: kept }))
-          input.focus()
-          input.setSelectionRange(next.length, next.length)
-        } else {
-          field.focus({ preventScroll: true })
-          field.textContent = next
-          field.dispatchEvent(new CustomEvent('input', { bubbles: true, detail: kept }))
-          restoreCaret(field, { anchor: next.length, focus: next.length })
-          field.scrollIntoView({ block: 'nearest' })
-        }
-      }
-    },
-  })
+      close()
+      accept(next, kept)
+    }
+  }
 }

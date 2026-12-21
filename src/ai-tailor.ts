@@ -4,12 +4,13 @@ import { $, escape } from './ui'
 import './ai-tailor.css'
 
 type Level = 'required' | 'preferred' | 'instruction' | 'unclear' | 'alternative'
-type Requirement = { quote: string; level: Level; phrase?: string }
+export type Requirement = { quote: string; level: Level; phrase?: string }
 type Evidence = { text: string; actions?: (slot: HTMLElement, quote: string, confirm: () => void) => void }
 type Options = {
   lines: () => Evidence[]
   terms: (value: string, description: boolean) => Iterable<{ key: string }>
   reset: () => void
+  review?: (rows: Requirement[], fromAI: boolean) => void
   keep?: (line: Evidence) => void
 }
 const say = (en: string, id: string) => (document.documentElement.lang === 'id' ? id : en)
@@ -100,6 +101,13 @@ const skip = new Set(
   ),
 )
 
+// The guided copy and the editor comparison use the same vocabulary.
+// Scores sort possible lines only. They never change a document.
+export function evidenceKeys(text: string, description: boolean, terms: Options['terms']) {
+  const words = Array.from(terms(text, description), (t) => t.key).filter((key) => !skip.has(key))
+  return new Set([...words, ...relatedTopics(text).map((i) => '#' + i)])
+}
+
 function renderRequirements(slot: HTMLElement, rows: Requirement[], options: Options, ai: boolean) {
   const names: Record<Level, string> = {
     required: say('Required', 'Wajib'),
@@ -108,16 +116,13 @@ function renderRequirements(slot: HTMLElement, rows: Requirement[], options: Opt
     unclear: say('Check wording', 'Periksa makna'),
     instruction: say('How to apply', 'Cara melamar'),
   }
-  const keys = (text: string, description: boolean) =>
-    new Set(Array.from(options.terms(text, description), (t) => t.key).filter((key) => !skip.has(key)))
   const lines = options
     .lines()
     .filter((line) => line.text.trim() && !negated(line.text))
     .sort((a, b) => Number(!!b.actions) - Number(!!a.actions))
     .map((line) => ({
       line,
-      words: keys(line.text, false),
-      topics: related.filter((pattern) => pattern.test(line.text)),
+      words: evidenceKeys(line.text, false, options.terms),
     }))
   const block = document.createElement('div')
   block.className = 'tailor-results'
@@ -148,12 +153,8 @@ function renderRequirements(slot: HTMLElement, rows: Requirement[], options: Opt
         'beforeend',
         '<small>' + say('Related wording · ', 'Istilah terkait · ') + escape(phrase) + '</small>',
       )
-    const terms = [...keys(row.quote + '\n' + phrase, true)]
-    const topics = related.filter((pattern) => pattern.test(row.quote) || pattern.test(phrase))
-    const candidates = lines.filter(
-      ({ words, topics: local }) =>
-        local.some((topic) => topics.includes(topic)) || terms.some((word) => words.has(word)),
-    )
+    const keys = evidenceKeys(row.quote + '\n' + phrase, true, options.terms)
+    const candidates = lines.filter(({ words }) => [...keys].some((key) => words.has(key)))
     if (!candidates.length) {
       card.insertAdjacentHTML(
         'beforeend',
@@ -161,7 +162,7 @@ function renderRequirements(slot: HTMLElement, rows: Requirement[], options: Opt
       )
       continue
     }
-    const hint = topics.includes(related[0])
+    const hint = keys.has('#0')
       ? say('What did you do after receiving an order?', 'Apa yang Anda lakukan setelah menerima pesanan?')
       : say('Does your experience support this?', 'Apakah pengalaman Anda mendukung hal ini?')
     card.insertAdjacentHTML(
@@ -249,7 +250,20 @@ export function tailor(root: HTMLElement, input: HTMLTextAreaElement, options: O
         fields: [],
         excerpt: () => selected,
         isCurrent: () => active && input.value === original && excerpt === selected && input.isConnected,
-        onResult: (response, slot) => renderRequirements(slot, response.requirements, options, true),
+        onResult: (response, slot) => {
+          if (options.review) {
+            // Back can reopen this exact analysis. The panel clears the
+            // result (and this handler) on redaction, scope change or logout.
+            const resume = document.createElement('button')
+            resume.type = 'button'
+            resume.className = 'ui-button'
+            resume.textContent = say('Review these suggestions again', 'Tinjau saran ini lagi')
+            const review = options.review
+            resume.onclick = () => review(response.requirements, true)
+            slot.replaceChildren(resume)
+            review(response.requirements, true)
+          } else renderRequirements(slot, response.requirements, options, true)
+        },
       })
     }
   }
@@ -356,8 +370,13 @@ export function tailor(root: HTMLElement, input: HTMLTextAreaElement, options: O
     inScope: () => excerpt,
     chooseRole: () => scope.querySelector('select'),
     compare: () => {
+      // Leaving the job step for a local comparison cancels a pending
+      // request or sign-in. Collapse keeps the writer's redacted text.
+      if (options.review && !ai.querySelector('.ai-out > *'))
+        ai.querySelector<HTMLButtonElement>('.ai-start[aria-expanded=true]')?.click()
       const rows = localRequirements(excerpt)
-      if (rows.length) renderRequirements(local, rows, options, false)
+      if (options.review) options.review(rows, false)
+      else if (rows.length) renderRequirements(local, rows, options, false)
       else local.replaceChildren()
     },
   }

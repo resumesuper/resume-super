@@ -82,6 +82,17 @@
         </div>
       </div>
       <div class="actions">
+        <button
+          id="ai-access"
+          class="ui-button"
+          type="button"
+          data-action="account"
+          data-account
+          aria-haspopup="dialog"
+          hidden
+        >
+          <i data-icon="profile"></i><span>Sign in</span><b></b>
+        </button>
         <div class="history">
           <button data-action="undo" class="icon-btn" title="Undo (Ctrl/⌘ Z)" aria-label="Undo" disabled>
             <i data-icon="undo"></i>
@@ -208,6 +219,9 @@
           <h2>Writing tools</h2>
           <button data-shortcut="achievements"><i data-icon="library"></i>Saved content</button>
           <button data-shortcut="job-match" class="resume-only"><i data-icon="work"></i>Compare a job</button>
+          <button data-shortcut="ai-tailor" class="resume-only" aria-haspopup="dialog">
+            <i data-icon="spark"></i>Tailor for a job
+          </button>
           <button data-shortcut="inspect" class="resume-only">
             <i data-icon="review"></i>Readability and writing
           </button>

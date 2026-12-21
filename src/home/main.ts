@@ -9,6 +9,7 @@ import { tour } from './tour'
 import { templateId } from '../catalog'
 import { initGallery } from './gallery'
 import { initDemo } from './demo'
+import { initAIExample } from './ai'
 import { hasDraft } from './returning'
 
 // Keep old editor bookmarks working. Forward only known actions and design IDs.
@@ -81,6 +82,7 @@ function languages() {
   const select = document.querySelector<HTMLSelectElement>('#language')!
   const demo = document.querySelector<HTMLElement>('#how-it-works')!
   const gallery = initGallery()
+  const showAIExample = initAIExample(document.getElementById('ai')!)
   const labels = Array.from(document.querySelectorAll<HTMLElement>('[data-id],[data-id-aria]'), (element) => {
     const english = element.getAttribute('aria-label') ?? element.textContent!
     return (id: boolean) => {
@@ -101,6 +103,7 @@ function languages() {
     industries(document.getElementById('industries')!, language, gallery.showTemplate)
     initDemo(demo, language)
     tour(language)
+    showAIExample(language)
     revealExamples()
   }
   select.onchange = () => {

@@ -1,0 +1,232 @@
+#tailor-copy {
+  width: min(690px, 95vw);
+  line-height: 1.5;
+  font-size: 14px;
+  color: var(--ui-text);
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+#tailor-copy [hidden] {
+  display: none !important;
+}
+#tailor-copy[aria-busy='true'] {
+  cursor: progress;
+}
+#tailor-copy[aria-busy='true'] :is(button, input) {
+  pointer-events: none;
+  opacity: 0.7;
+}
+#tailor-copy header {
+  margin-bottom: 16px;
+}
+#tailor-copy header h2,
+.copy-foot,
+.copy-actions,
+.copy-steps,
+.copy-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#tailor-title svg {
+  color: var(--ui-teal);
+}
+.copy-steps {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--ui-canvas);
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.copy-steps li {
+  justify-content: center;
+  flex: 1;
+  min-height: 38px;
+  color: var(--ui-muted);
+  border-radius: 10px;
+}
+.copy-steps li[aria-current='step'] {
+  background: white;
+  color: var(--ui-blue);
+  box-shadow: 0 2px 6px #172f5112;
+}
+.copy-steps li span {
+  font-variant-numeric: tabular-nums;
+}
+.copy-steps li[aria-current='step'] span {
+  color: white;
+  background: var(--ui-blue);
+  border-radius: 50%;
+  min-width: 21px;
+  line-height: 21px;
+  text-align: center;
+}
+#tailor-copy p {
+  margin: 6px 0 12px;
+  color: var(--ui-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#tailor-copy h3,
+#tailor-copy h4 {
+  font-family: var(--ui-display);
+  line-height: 1.4;
+  margin: 0;
+  color: var(--ui-ink);
+}
+#tailor-copy h3 {
+  font-size: 19px;
+}
+#tailor-copy h4 {
+  font-size: 16px;
+  margin: 6px 0;
+}
+#tailor-copy button {
+  white-space: normal;
+  height: auto;
+  min-height: 42px;
+  max-width: 100%;
+}
+#tailor-copy .ui-button {
+  padding: 9px 12px;
+  font-size: 14px;
+}
+#tailor-copy .copy-label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  font-size: 14px;
+  color: var(--ui-ink);
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+#tailor-copy .copy-label .ui-input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: 44px;
+  font-weight: 400;
+  font-size: 16px;
+  padding: 10px 12px;
+  line-height: 1.5;
+}
+#tailor-copy textarea {
+  resize: vertical;
+}
+#tailor-copy .copy-label select.ui-input {
+  appearance: none;
+  background: white
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%233c5678' stroke-width='1.6'/%3E%3C/svg%3E")
+    right 12px center no-repeat;
+  padding-inline-end: 34px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@media (forced-colors: active) {
+  #tailor-copy .copy-label select.ui-input {
+    appearance: auto;
+    background-image: none;
+  }
+}
+#tailor-copy .copy-foot {
+  align-items: start;
+  margin: 18px 0 0;
+  font-size: 13px;
+}
+.copy-foot svg {
+  flex: none;
+  width: 16px;
+  height: 20px;
+}
+#tailor-copy [role='alert'] {
+  color: var(--ui-danger);
+}
+#tailor-copy [role='alert']:empty {
+  display: none;
+}
+#tailor-copy [data-example] {
+  padding: 12px;
+  background: var(--ui-tint);
+  border-radius: 12px;
+  margin-top: 10px;
+}
+#tailor-copy [data-example] p {
+  margin-top: 0;
+}
+.copy-actions {
+  flex-wrap: wrap;
+}
+.copy-nav {
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: var(--ui-surface);
+  padding: 10px 0;
+  z-index: 1;
+}
+#tailor-copy article {
+  border: 1px solid var(--ui-line);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 8px 0 14px;
+}
+#tailor-copy article small {
+  color: var(--ui-teal);
+  font-size: 13px;
+  font-weight: 650;
+}
+#tailor-copy article blockquote {
+  line-height: 1.5;
+  white-space: pre-wrap;
+  background: var(--ui-canvas);
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 10px;
+  font-size: 15px;
+}
+#tailor-copy blockquote.edited {
+  background: var(--ui-mint);
+  color: var(--ui-teal);
+}
+#tailor-copy [data-rewrite] {
+  color: var(--ui-blue);
+  background: var(--ui-tint);
+}
+#tailor-copy [data-name] {
+  margin-block: 20px;
+}
+@media (max-width: 500px) {
+  #tailor-copy {
+    padding: 14px;
+  }
+  #tailor-copy article {
+    padding: 10px;
+  }
+  #tailor-copy .ui-button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .copy-steps li {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .copy-steps li:not([aria-current='step']) span {
+    display: none;
+  }
+  .copy-nav button svg {
+    display: none;
+  }
+  .copy-nav {
+    gap: 4px;
+  }
+}
+@media print {
+  #tailor-copy {
+    display: none !important;
+  }
+}

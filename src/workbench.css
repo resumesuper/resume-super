@@ -536,3 +536,85 @@
     min-height: 44px;
   }
 }
+#ai-access {
+  min-height: 38px;
+  padding: 6px 11px;
+  border: 1px solid #beded9;
+  background: var(--ui-mint);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ui-teal);
+  white-space: nowrap;
+  gap: 6px;
+  flex: none;
+}
+#ai-access[hidden],
+#ai-access b:empty {
+  display: none;
+}
+#ai-access:hover {
+  background: #d2f2eb;
+}
+#ai-access svg {
+  height: 17px;
+  width: 17px;
+}
+#ai-access b {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+/* Keep the home icon and make room for the draft name and storage status. */
+@media (min-width: 761px) and (max-width: 1280px) {
+  .bar:has(#ai-access:not([hidden])) .brand span {
+    display: none;
+  }
+}
+@media (max-width: 1140px) {
+  /* Keep the account name available when only the balance is visible. */
+  #ai-access:has(b:not(:empty)) span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+}
+@media (max-width: 1000px) {
+  .desk-nav .desk-width:has(#ai-access) {
+    width: 94%;
+    gap: 6px;
+  }
+}
+@media (max-width: 940px) {
+  .desk-nav nav .ui-button {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 760px) {
+  .bar #ai-access {
+    padding: 5px;
+    min-width: 36px;
+  }
+  .bar #ai-access span,
+  .bar #ai-access b {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+}
+@media (max-width: 410px) {
+  .desk-nav #ai-access {
+    padding-inline: 8px;
+  }
+  .desk-nav .desk-width:has(#ai-access) > a {
+    gap: 4px;
+    font-size: 17px;
+  }
+}
+@media (max-width: 365px) {
+  .desk-nav #ai-access svg {
+    display: none;
+  }
+}

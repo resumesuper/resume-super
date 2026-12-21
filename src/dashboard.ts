@@ -26,6 +26,7 @@ function paths() {
         ['guide', 'pencil', 'Guide me', 'Turn everyday work into a resume'],
         ['studio', 'design', 'Template studio', 'Explore designs by profession'],
         ['profile', 'profile', 'My profile', 'Tailor a copy for each job'],
+        ['ai-tailor', 'spark', 'Tailor for a job', 'Compare, rewrite and save a copy'],
       ] as const
     )
       .map(

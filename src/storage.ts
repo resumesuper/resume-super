@@ -207,15 +207,15 @@ export function deleteAchievement(expected: Achievement): Promise<void> {
 
 // Check the source and reserve a distinct name in the same transaction. Only
 // conflict recovery intentionally copies a stale tab's in-memory changes.
-export function copyDraft(source: Draft, rescue = false): Promise<Draft> {
+export function copyDraft(source: Draft, rescue = false, name?: string): Promise<Draft> {
   const original = validateDraft(source)
   const copy = asNewDocument(original)
   return transaction('readwrite', async (docs) => {
     if (!rescue && original.revision) sameRevision(await current(docs, original.id), original)
     const names = new Set((await request(docs.getAll())).map((row) => row.data?.name))
     for (let n = 1; ; n++) {
-      const suffix = ' – ' + t('Copy') + (n === 1 ? '' : ' ' + n)
-      copy.data.name = original.data.name.slice(0, 80 - suffix.length).trimEnd() + suffix
+      const suffix = (name ? '' : ' – ' + t('Copy')) + (n === 1 ? '' : ' ' + n)
+      copy.data.name = (name || original.data.name).slice(0, 80 - suffix.length).trimEnd() + suffix
       if (!names.has(copy.data.name)) break
     }
     copy.revision = 1

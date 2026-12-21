@@ -1,16 +1,15 @@
 import type { AIField } from './ai-catalog'
 import {
-  api,
   aiAvailable,
   APIError,
   signedIn,
-  signIn,
   signOut,
   quota,
   generate,
-  onReset,
+  onStatus,
   type Balance,
 } from './ai-session'
+import { mountSignIn, resetTime } from './ai-account'
 import { $, escape, icon } from './ui'
 import './ai-panel.css'
 
@@ -68,6 +67,8 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
   let pendingExcerpt: string | undefined
 
   function collapse(restore = false) {
+    if (kind === 'analyze' && !disposed)
+      pendingExcerpt = box.querySelector('textarea')?.value ?? pendingExcerpt
     release()
     release = () => {}
     trigger.setAttribute('aria-expanded', 'false')
@@ -90,28 +91,10 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     const signal = lifecycle.signal
     let operation: AbortController | undefined
     let generatingRequest = false
-    let timer = 0
     let balance: Balance | undefined
-    let frame: HTMLIFrameElement | undefined
+    let login: AbortController | undefined
     const live = () =>
       !signal.aborted && root.isConnected && (!dialog || dialog.open) && (options.isCurrent?.() ?? true)
-    const removeReset = onReset(() => {
-      if (!signal.aborted) {
-        const restore = root.contains(document.activeElement)
-        pendingExcerpt = excerpt?.value
-        collapse(restore && !options.rewrite)
-        if (options.rewrite) return options.rewrite.close()
-        if (!root.isConnected) return
-        const notice = document.createElement('span')
-        notice.className = 'ai-signed-out'
-        notice.setAttribute('role', 'status')
-        notice.textContent = t(
-          'Signed out. Drafts remain in this browser. Sign in again to use AI.',
-          'Sudah keluar. Draf tetap di peramban ini. Masuk lagi untuk memakai AI.',
-        )
-        root.append(notice)
-      }
-    })
     const observer = new MutationObserver(() => {
       if (!root.isConnected) dispose()
     })
@@ -125,9 +108,8 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     )
     release = () => {
       lifecycle.abort()
-      clearTimeout(timer)
+      login?.abort()
       operation?.abort()
-      removeReset()
       observer.disconnect()
     }
     const fields = [
@@ -211,11 +193,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     }
     function count() {
       if (!balance) return ''
-      const next = new Date(balance.resetAt).toLocaleString(id ? 'id-ID' : 'en', {
-        hour: '2-digit',
-        minute: '2-digit',
-        timeZoneName: 'short',
-      })
+      const next = resetTime(balance.resetAt, id)
       return balance.remaining === 0
         ? t('Daily limit reached. Resets at ', 'Batas harian tercapai. Diperbarui pukul ') + next
         : t(
@@ -240,6 +218,11 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
           'Check the choices or shorten the job excerpt.',
           'Periksa pilihan atau persingkat kutipan lowongan.',
         )
+      if (code === 'pending' || code === 'check')
+        return t(
+          'Check your allowance again before generating.',
+          'Periksa lagi kuota sebelum mengirim permintaan.',
+        )
       if (code === 'slow_down')
         return t(
           'Too many requests. Try again in a minute.',
@@ -257,10 +240,9 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
         'AI tidak tersedia. Anda tetap bisa menulis di perangkat ini.',
       )
     }
-    async function perform(kindOfRequest: 'login' | 'quota' | 'generate', token?: string) {
+    async function perform(kindOfRequest: 'quota' | 'generate') {
       if (operation || !live()) return
       const generating = kindOfRequest === 'generate'
-      const authRequest = kindOfRequest === 'login'
       if (generating && (run.disabled || run.hidden)) return
       const controller = new AbortController()
       generatingRequest = generating
@@ -281,25 +263,23 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
           review?.uncheck()
           const data = await generate(kind, { ...input, ...submission }, controller.signal)
           if (!live() || operation !== controller) return
-          balance = { remaining: data.remaining, resetAt: data.resetAt }
           options.onResult(data, result)
           status.textContent = count()
+          if (result.closest('[hidden]')) return
           result.tabIndex = -1
           result.focus({ preventScroll: true })
           result.scrollIntoView({ block: 'nearest' })
         } else {
-          const next = authRequest ? await signIn(token!, controller.signal) : await quota(controller.signal)
+          await quota(controller.signal)
           if (!live() || operation !== controller) return
-          balance = next
-          auth.replaceChildren()
-          frame = undefined
           status.textContent = count()
         }
       } catch (e) {
         if (!live() || operation !== controller) return
-        balance = undefined
-        result.replaceChildren()
-        status.textContent = failure(e)
+        const exhausted = balance?.remaining === 0
+        if (!exhausted) balance = undefined
+        if (generating) result.replaceChildren()
+        status.textContent = failure(e) + (exhausted ? ' ' + count() : '')
       } finally {
         clearTimeout(timeout)
         if (operation === controller) {
@@ -316,7 +296,10 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
         balance = undefined
       }
       result.replaceChildren()
-      if (!operation) status.textContent = count()
+      if (!operation && signedIn())
+        status.textContent =
+          count() ||
+          t('Check your allowance before generating.', 'Periksa kuota sebelum mengirim permintaan.')
       update()
     }
     for (const select of selects) select.onchange = changed
@@ -325,46 +308,64 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     run.onclick = () => void perform('generate')
     cancel.onclick = () => (options.rewrite ? options.rewrite.close() : collapse(true))
     logout.onclick = signOut
+    function prompt(defer = false) {
+      auth.innerHTML = `<p>${t('Sign in with Google for 3 AI attempts per day. Signing in uses none.', 'Masuk dengan Google untuk 3 kesempatan AI per hari. Masuk tidak memakai kuota.')}</p>`
+      const host = document.createElement('div')
+      auth.append(host)
+      login = new AbortController()
+      mountSignIn(host, status, id, login.signal, live, defer)
+    }
+    onStatus((value, reason) => {
+      if (signal.aborted) return
+      balance = value
+      const fromLogin = auth.contains(document.activeElement)
+      login?.abort()
+      auth.replaceChildren()
+      if (reason) {
+        const restore = root.contains(document.activeElement) || fromLogin
+        const message = t(
+          'Signed out. Drafts remain in this browser. Sign in again to use AI.',
+          'Sudah keluar. Draf tetap di peramban ini. Masuk lagi untuk memakai AI.',
+        )
+        if (reason === 'expired' && review && live()) {
+          // Keep the writer's redacted inputs, never an unaccepted suggestion
+          // or permission to resend a bullet.
+          operation?.abort()
+          operation = undefined
+          review.uncheck()
+          result.replaceChildren()
+          prompt(true)
+          status.textContent = message
+          update()
+          if (restore) $('[data-login]', auth).focus()
+          return
+        }
+        collapse(restore && !options.rewrite)
+        if (options.rewrite) return options.rewrite.close()
+        if (!root.isConnected) return
+        const notice = document.createElement('span')
+        notice.className = 'ai-signed-out'
+        notice.setAttribute('role', 'status')
+        notice.textContent = message
+        root.append(notice)
+        return
+      }
+      // Keep the outer comparison and any nested rewrite in sync. Do not
+      // rebuild form fields, discard results, or submit a request on login.
+      if (operation || !live()) return
+      status.textContent = value
+        ? count()
+        : t('Check your allowance before generating.', 'Periksa kuota sebelum mengirim permintaan.')
+      update()
+      if (fromLogin) {
+        status.tabIndex = -1
+        status.focus({ preventScroll: true })
+      }
+    }, signal)
     root.querySelector('.ai-signed-out')?.remove()
     update()
     if (signedIn()) void perform('quota')
-    else {
-      auth.innerHTML = `<p>${t('Sign in with Google for 3 AI attempts per day. Signing in uses none.', 'Masuk dengan Google untuk 3 kesempatan AI per hari. Masuk tidak memakai kuota.')}</p>`
-      frame = document.createElement('iframe')
-      frame.title = t('Sign in with Google', 'Masuk dengan Google')
-      frame.referrerPolicy = 'no-referrer'
-      frame.allow = 'identity-credentials-get'
-      frame.style.visibility = 'hidden'
-      status.textContent = t('Loading sign-in…', 'Memuat tombol masuk…')
-      frame.src = api + '/v1/sign-in'
-      const notify = () => {
-        if (live() && frame) status.textContent = failure(null)
-      }
-      timer = window.setTimeout(notify, 8000)
-      window.addEventListener(
-        'message',
-        (event) => {
-          if (!frame || event.source !== frame.contentWindow || event.origin !== api || !live()) return
-          const msg = event.data
-          if (msg?.type === 'google-ready') {
-            clearTimeout(timer)
-            frame.style.visibility = 'visible'
-            status.textContent = ''
-          }
-          if (msg?.type === 'google-error') notify()
-          if (
-            msg?.type === 'google-id' &&
-            typeof msg.credential === 'string' &&
-            /^[\w.-]{1,4096}$/.test(msg.credential)
-          ) {
-            clearTimeout(timer)
-            void perform('login', msg.credential)
-          }
-        },
-        { signal },
-      )
-      auth.append(frame)
-    }
+    else prompt()
     box.scrollIntoView({ block: 'nearest' })
   }
   trigger.onclick = () => (box.hidden ? open() : collapse(true))

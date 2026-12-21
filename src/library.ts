@@ -5,18 +5,13 @@ import { t } from './locale'
 import type { Caret } from './selection'
 import { $, choice, escape, guide, icon } from './ui'
 import {
-  clearAll,
   copyDraft,
   type Draft,
-  decodeBackup,
   deleteDraft,
-  encodeBackup,
-  importDrafts,
   initialize,
   legacyBackup,
   listDrafts,
   makeDraft,
-  MAX_BACKUP_BYTES,
   readLibrary,
   restoreVersion,
   saveDraft,
@@ -77,6 +72,7 @@ export function library(hooks: Hooks) {
   }
   const file = $<HTMLInputElement>('#backup-file')
   const desk = $('#dashboard')
+  const account = $('#ai-access')
   let listed: Awaited<ReturnType<typeof initialize>> = { drafts: [] }
   let trash = false
   let view: 'all' | 'letters' | 'resumes' = 'all'
@@ -98,15 +94,16 @@ export function library(hooks: Hooks) {
     document.body.classList.remove('opening')
     desk.hidden = !!id
     if (id) {
+      $('.bar .actions').prepend(account)
       dispose?.()
-      pending = []
+      tools?.reset()
       desk.replaceChildren()
       listed = { drafts: [] }
       document.title = t('Free Resume Builder & PDF Editor | ResumeSuper')
     }
   }
-  let legacyToClear: string | null = null
-  let pending: Draft[] = []
+  type Tools = ReturnType<typeof import('./library-tools').libraryTools>
+  let tools: Tools | undefined
   let selected = 'classic'
   let busy = false
 
@@ -173,49 +170,8 @@ export function library(hooks: Hooks) {
         legacyAction(),
     )
   }
-  async function reviewSaved(revision?: number) {
-    const saved = (await listDrafts()).find((d) => d.id === session.draft.id && !d.trashed)
-    if (saved && saved.revision === revision) {
-      open(saved, false, currentLetter)
-      return
-    }
-    // Never discard local edits for a different revision or a deleted draft.
-    // A new write between preview and confirmation needs a fresh decision.
-    const preview = saved ? (await import('./versions')).conflictPreview(saved, session.draft) : ''
-    const message = !saved
-      ? 'This document was removed in another tab. Your edits are still here.'
-      : revision === undefined
-        ? 'Compare the saved document with your edits before deciding which to keep.'
-        : 'The saved document changed again. Review it before discarding your edits.'
-    modal(
-      'Review saved version',
-      `<p role="status">${message}</p>${preview}` +
-        choice('rescue', 'copy', 'Save these edits as a copy') +
-        choice('backup', 'download', 'Download editable backup') +
-        (saved
-          ? choice(
-              'confirm-latest',
-              'reset',
-              'Discard and open saved document',
-              `data-revision="${saved.revision}"`,
-            )
-          : choice('latest-removed', 'reset', 'Discard unsaved changes…')),
-    )
-  }
   function legacyAction() {
     return legacyBackup() ? choice('legacy', 'download', 'Save original Phase 1 file') : ''
-  }
-  function storageInfo() {
-    if (session.state === 'failed' || session.state === 'conflict') return recovery()
-    modal(
-      session.state === 'saved' ? 'Saved in this browser' : 'Storage and backup',
-      '<p>Editing on another device? Take an editable backup with you. Clearing browser data removes local documents.</p>' +
-        choice('versions', 'reset', 'Version history') +
-        choice('backup', 'download', 'Download editable backup') +
-        choice('restore', 'upload', 'Restore from backup') +
-        choice('library', 'library', 'My documents') +
-        legacyAction(),
-    )
   }
   async function ready() {
     if (await session.flush()) return true
@@ -287,9 +243,10 @@ export function library(hooks: Hooks) {
     if (switching) desk.replaceChildren()
     trash = bin
     listed = collection
-    pending = []
+    tools?.reset()
     route()
     dashboard(listed, trash, legacyBackup() !== null, view)
+    $('.desk-nav .desk-width', desk).append(account)
     if (switching) desk.scrollTop = 0
     if (!started) return
     const target = focusId
@@ -298,67 +255,49 @@ export function library(hooks: Hooks) {
     const focus = target ?? $('h1', desk)
     focus.focus()
   }
-  function backup(docs: Draft[], bulk: boolean, partial = false) {
-    if (!docs.length)
-      throw new Error('No readable documents remain. Reopen My documents to check your library.')
-    pending = structuredClone(docs)
-    const summary = bulk
-      ? `This file contains ${docs.length} saved document${docs.length === 1 ? '' : 's'}, including any in Trash.`
-      : `<span translate="no">${escape(docs[0].data.name)}</span> · <span>Edit this document in another browser.</span>`
-    modal(
-      'Download editable backup',
-      `<p>${summary} Keep it private. It can include personal details, hidden entries and photos. Send employers the PDF instead.</p>
-      <p>Version history and saved content stay in this browser.</p>
-      ${partial ? '<p>Some local data could not be read and will be missing from this backup. Keep your browser data until you recover it.</p>' + legacyAction() : ''}
-      <button class="btn primary wide" data-action="save-json" data-bulk="${bulk}">${icon('download')} Download backup</button>`,
+  function storageDialog(show: (tools: Tools) => void | Promise<void>) {
+    if (tools) return show(tools)
+    modal('Storage and backup', '<p id="loading-storage" role="status">Opening…</p>')
+    const loading = $('#loading-storage')
+    // Leave the dialog dismissible while fetching. A canceled request must
+    // never replace a newer dialog or revive an earlier selection.
+    void import('./library-tools').then(
+      ({ libraryTools }) => {
+        if (!loading.closest('dialog[open]')) return
+        const loaded = libraryTools({
+          modal,
+          fileDownload,
+          getTemplate,
+          legacyAction,
+          session,
+          recovery,
+          openSaved: (saved) => open(saved, false, currentLetter),
+        })
+        tools = loaded
+        task(async () => show(loaded))
+      },
+      () => {
+        if (loading.closest('dialog[open]'))
+          loading.textContent = 'Could not load this tool. Close and try again.'
+      },
     )
   }
-  function restoreDialog() {
-    modal(
-      'Restore from backup',
-      '<p>Choose a ResumeSuper JSON backup. You can check the file before adding any documents. Existing drafts stay unchanged.</p>' +
-        `<button class="btn primary wide" data-action="choose-backup">${icon('upload')}Choose backup file</button><p class="fine">JSON files up to ${MAX_BACKUP_BYTES / 1048576} MB. Processed on your device.</p>`,
-    )
-  }
-  file.addEventListener('change', async () => {
+  // Capture the file even if it arrives while the restore dialog is loading.
+  // Reading it must leave the editor free to cancel or start another backup.
+  file.onchange = () => {
     const chosen = file.files?.[0]
     file.value = ''
-    if (!chosen) return
-    modal('Review backup', '<p id="reading-backup" role="status">Reading backup…</p>')
-    const reading = $('#reading-backup')
-    try {
-      if (chosen.size > MAX_BACKUP_BYTES) throw new Error('This file exceeds the backup size limit.')
-      const json = await chosen.text()
-      // A canceled read must not replace a later preview or download.
-      if (!reading.closest('dialog[open]')) return
-      const incoming = decodeBackup(json)
-      const existing = await listDrafts()
-      if (!reading.closest('dialog[open]')) return
-      pending = incoming
-      const names = new Set(existing.map((d) => d.data.name))
-      const items = pending.map((d) => {
-        const duplicate = names.has(d.data.name)
-        names.add(d.data.name)
-        return `<li><span translate="no">${escape(d.data.name)}</span> · ${d.kind ? t('Cover letter') : getTemplate(d.data.design.template).name}${duplicate ? ' · Same name' : ''}${d.trashed ? ' · Trash' : ''}${d.sample ? ' · Example' : ''}</li>`
-      })
-      modal(
-        'Review backup',
-        `<p>Restore ${items.length} document${items.length === 1 ? '' : 's'} as separate copies. No existing document will be replaced.</p>
-        <ul class="backup-list">${items.join('')}</ul>
-        <button class="btn primary wide" data-action="confirm-restore">Restore copies</button>`,
-      )
-    } catch (error) {
-      if (!reading.closest('dialog[open]')) return
-      modal(
-        'Unable to restore',
-        `<p>${escape(error instanceof Error ? error.message : 'Invalid backup.')} Your library is unchanged.</p>` +
-          choice('restore', 'upload', 'Choose another backup'),
-      )
-    }
-  })
+    if (chosen) storageDialog((dialogs) => void dialogs.reviewFile(chosen))
+  }
   async function perform(action: string, el: HTMLElement) {
     const doc = listed.drafts.find((d) => d.id === el.dataset.doc)
     switch (action) {
+      case 'ai-tailor':
+        if (await ready()) {
+          const { startTailor } = await import('./tailor-copy')
+          startTailor(desk.hidden ? [session.draft] : listed.drafts, open, el)
+        }
+        return
       case 'profile':
       case 'studio':
       case 'guide':
@@ -490,8 +429,8 @@ export function library(hooks: Hooks) {
         return showLibrary({ focusId: doc.id })
       }
       case 'storage':
-        storageInfo()
-        return
+        if (session.state === 'failed' || session.state === 'conflict') return recovery()
+        return storageDialog((t) => t.storageInfo())
       case 'retry':
         if (!(await session.flush())) recovery()
         else toast('Saved locally')
@@ -501,16 +440,15 @@ export function library(hooks: Hooks) {
         toast('Your changes are saved in a separate copy.')
         return
       case 'latest':
-        if (session.state === 'conflict') return reviewSaved()
-        return discardPrompt()
+        return storageDialog((t) => (session.state === 'conflict' ? t.reviewSaved() : t.discardPrompt()))
       case 'latest-removed':
-        return discardPrompt()
+        return storageDialog((t) => t.discardPrompt())
       case 'review-latest':
-        return reviewSaved()
+        return storageDialog((t) => t.reviewSaved())
       case 'discard-edits':
         return showLibrary({ discard: true })
       case 'confirm-latest':
-        return reviewSaved(Number(el.dataset.revision))
+        return storageDialog((t) => t.reviewSaved(Number(el.dataset.revision)))
       case 'refresh-language':
         await showLibrary({ trash, collection: listed })
         $('[data-action=language]', desk).focus()
@@ -545,8 +483,8 @@ export function library(hooks: Hooks) {
         if (doc && (await ready())) {
           const current = doc.revision ? (await listDrafts()).find((d) => d.id === doc.id && !d.trashed) : doc
           if (!current) return showLibrary()
-          if (action === 'doc-backup') backup([current], false)
-          else open(current, false, action === 'open-letter')
+          if (action === 'doc-backup') return storageDialog((t) => t.backup([current], false))
+          open(current, false, action === 'open-letter')
         }
         return
       case 'tailor':
@@ -576,35 +514,28 @@ export function library(hooks: Hooks) {
         return
       }
       case 'backup':
-        backup([session.draft], false)
-        return
+        return storageDialog((t) => t.backup([session.draft], false))
       case 'all-backups': {
         const library = await readLibrary()
-        backup(library.drafts, true, !!library.warning || legacyBackup() !== null)
-        return
+        return storageDialog((t) =>
+          t.backup(library.drafts, true, !!library.warning || legacyBackup() !== null),
+        )
       }
       case 'save-json':
-        fileDownload(
-          el.dataset.bulk === 'true' ? 'ResumeSuper library' : pending[0].data.name,
-          encodeBackup(pending),
-        )
-        pending = []
-        return
+        return tools!.download(el.dataset.bulk === 'true')
       case 'legacy': {
         const raw = legacyBackup()
         if (raw) fileDownload('ResumeSuper original', raw)
         return
       }
       case 'restore':
-        restoreDialog()
-        return
+        return storageDialog((t) => t.restoreDialog())
       case 'choose-backup':
         file.click()
         return
       case 'confirm-restore': {
         if (!(await ready())) return
-        const saved = await importDrafts(pending)
-        pending = []
+        const saved = await tools!.confirmRestore()
         const first = saved.find((d) => !d.trashed)
         if (first) open(first)
         else await showLibrary({ trash: true })
@@ -612,45 +543,15 @@ export function library(hooks: Hooks) {
         return
       }
       case 'clear-local':
-        legacyToClear = legacyBackup()
-        modal(
-          'Clear this device?',
-          '<p>This permanently removes all resumes, letters, photos, Trash, version history, saved content and original migration data in this browser. Downloaded files stay on your device.</p>' +
-            (listed.warning
-              ? '<p>Some local documents are unreadable. Clearing this device also deletes those records.</p>'
-              : '') +
-            legacyAction() +
-            (listed.drafts.length
-              ? choice(
-                  'all-backups',
-                  'download',
-                  listed.warning ? 'Back up readable documents' : 'Back up all first',
-                )
-              : '') +
-            choice('forget', 'delete', 'Permanently clear local data'),
-        )
-        return
+        return storageDialog((t) => t.clearPrompt(listed))
       case 'forget':
         if (!listed.snapshot) return
-        await clearAll(listed.snapshot, legacyToClear)
+        await tools!.forget(listed.snapshot)
         listed = { drafts: [], snapshot: { drafts: [] } }
-        legacyToClear = null
-        pending = []
         await showLibrary({ tab: 'all' })
         toast('Local data cleared.')
         return
     }
-  }
-  function discardPrompt() {
-    modal(
-      'Discard this tab’s edits?',
-      '<p>Only continue if you have saved a backup or no longer need these changes.</p>' +
-        choice('backup', 'download', 'Download editable backup') +
-        (session.draft.revision && session.state === 'failed'
-          ? choice('review-latest', 'reset', 'Review saved version')
-          : '') +
-        choice('discard-edits', 'library', 'Discard and return to My documents'),
-    )
   }
   async function feature(action: string, template?: string, role?: string) {
     const { launch } = await import('./launch')
@@ -708,7 +609,7 @@ export function library(hooks: Hooks) {
     else if (dashboard || !last) {
       await showLibrary({ collection })
       if (params.has('import')) hooks.importFile()
-      else if (params.has('restore')) restoreDialog()
+      else if (params.has('restore')) storageDialog((t) => t.restoreDialog())
       else if (tool) {
         // A direct link has no opener. Give the native dialog a useful
         // return destination on the dashboard when dismissed with Escape.
@@ -734,6 +635,8 @@ export function library(hooks: Hooks) {
     for (const dialog of [...document.querySelectorAll('dialog[open]')].reverse()) {
       if (dialog.dispatchEvent(new Event('cancel', { cancelable: true })))
         (dialog as HTMLDialogElement).close()
+      // Discard confirmation still belongs to the source the writer saw.
+      if (dialog.matches('#tailor-copy[open]')) return restore()
     }
     navigating = true
     setBusy(true)

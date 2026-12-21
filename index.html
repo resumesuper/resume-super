@@ -37,6 +37,9 @@
           />
         </symbol>
         <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="3" /></symbol>
+        <symbol id="spark" viewBox="0 0 24 24">
+          <path d="M10 4Q10 13 2 13Q10 13 10 22Q10 13 18 13Q10 13 10 4ZM19 2V8M16 5H22" />
+        </symbol>
         <symbol id="check" viewBox="0 0 24 24">
           <path d="m12 2 9 4c0 10-4 13-9 16C7 19 3 16 3 6Z M8.5 11l3 3 5-5" />
         </symbol>
@@ -103,6 +106,14 @@
                   <path d="m3 6 9 7 9-7" /></svg
                 ><span data-id="Surat lamaran">Cover letters</span></a
               >
+              <a href="#ai"
+                ><svg aria-hidden="true"><use href="#spark" /></svg
+                ><span data-id="Demo fitur AI">AI tools demo</span></a
+              >
+              <a href="/dashboard/?tailor=1"
+                ><svg aria-hidden="true"><use href="#split" /></svg
+                ><span data-id="Sesuaikan CV">Tailor a resume</span></a
+              >
               <a href="#tools"
                 ><span data-id="Lihat semua fitur">Explore all features</span
                 ><svg aria-hidden="true"><use href="#arrow" /></svg
@@ -154,6 +165,16 @@
         </svg>
         <div class="hero shell">
           <div class="pitch">
+            <div class="tailor-links">
+              <a href="/dashboard/?tailor=1"
+                ><svg aria-hidden="true"><use href="#spark" /></svg
+                ><span data-id="Sesuaikan CV">Tailor to a job</span></a
+              >
+              <a href="#ai"
+                ><span data-id="Coba demo AI">Try the AI demo</span
+                ><svg aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+            </div>
             <h1 id="intro-title">
               <span data-id="Buat CV online">Free online</span><br /><span data-id="secara gratis"
                 >resume builder</span
@@ -172,7 +193,7 @@
               </li>
               <li>
                 <svg aria-hidden="true"><use href="#tick" /></svg
-                ><span data-id="Tanpa akun atau tanda air">No sign-up or watermarks</span>
+                ><span data-id="Buat CV tanpa akun atau tanda air">Build without sign-up or watermarks</span>
               </li>
             </ul>
             <div class="actions">
@@ -444,6 +465,7 @@
           <section id="review" class="shell story" aria-labelledby="review-title"></section>
         </div>
         <section id="comparison" class="shell" aria-labelledby="comparison-title"></section>
+        <div id="ai" class="shell" role="region" aria-labelledby="ai-title"></div>
         <section id="letters" aria-labelledby="letter-title">
           <div class="shell">
             <div class="correspondence">
@@ -493,6 +515,12 @@
               >
                 Your resume saves automatically in this browser. Even when you import a document or create a
                 PDF, your files stay on your device.
+              </p>
+              <p
+                data-id="Jika Anda memakai AI, periksa dulu pilihan atau teks yang akan dikirim ke Cloudflare Workers AI. Untuk menulis ulang satu poin, kami meminta persetujuan Anda setiap kali."
+              >
+                For optional AI tools, review the choices or text you share with Cloudflare Workers AI.
+                Rewriting a bullet requires your consent each time.
               </p>
               <p
                 data-id="Simpan cadangan sebelum menghapus data peramban atau berpindah perangkat. Tanpa cadangan, draf yang hilang tidak dapat dipulihkan."
@@ -557,10 +585,10 @@
               <div class="offer">
                 <h2 id="free-title" data-id="Semua fitur gratis">Every feature is free</h2>
                 <p
-                  data-id="Buat CV tanpa akun atau kartu kredit. Unduh sesering yang Anda mau, tanpa tanda air atau biaya tambahan."
+                  data-id="Buat CV tanpa akun atau kartu kredit. Unduh sesering yang Anda mau, tanpa tanda air. Fitur AI opsional memerlukan akun Google dan berbagi kuota harian."
                 >
-                  Start without an account or a credit card. Download as often as you like, with no watermarks
-                  or extra charges.
+                  Start without an account or a credit card. Download as often as you like, with no
+                  watermarks. Optional AI tools require Google sign-in and share a daily allowance.
                 </p>
                 <a href="#templates" class="primary ui-button ui-primary"
                   ><span data-id="Pilih templat">Choose a template</span
@@ -630,10 +658,10 @@
                 Can I start without an account?
               </summary>
               <p
-                data-id="Bisa. Buat, edit, dan unduh CV serta surat lamaran langsung di peramban. Semua templat gratis dan Anda tidak perlu memasukkan data kartu."
+                data-id="Bisa. Buat, edit, dan unduh CV serta surat lamaran langsung di peramban. Semua templat gratis. Anda hanya perlu masuk dengan Google untuk memakai AI."
               >
                 Yes. You can create, edit and download resumes and cover letters in your browser. All
-                templates are free. You won’t be asked for a card.
+                templates are free. Only the optional AI tools require Google sign-in.
               </p>
             </details>
             <details>
