@@ -2,14 +2,38 @@
 
 ## Current decision · Keep the original style
 
+### Shared controls and ResumeSuper AI
+
+The returning screen offered six actions around the storage note. Guide and Continue looked unrelated even though they shared a row. The filled create button pulled attention away from the document the visitor came back for. Keep the art, colors and type. Change which task gets the most emphasis.
+
+| State | First action | Other routes |
+|---|---|---|
+| No saved draft | Create my resume | Import PDF or Word alongside it, followed by a prompt for Guide me |
+| Saved draft | Continue editing | New resume alongside it, followed by equal links for import and guidance |
+| Last draft moved to Trash | Create my resume | Restore the first-visit order and skip target. Check again on return to the page. |
+
+The first button and first skip destination change together. A visitor can still select a style for a new document without altering an existing one. The storage note closes the group. A separate ResumeSuper AI invitation follows the practice tools. The navigation and illustrated tool index also lead directly to the demo. The invitation hides when that demo is already open.
+
+The original [AI mark](../../public/intelligence.svg) uses two folds around a small star. Its teal, blue and violet connect the action in the navigation with the account, job and writing tools. The demo shows how the same facts lead to different wording for two roles. Explain the prewritten example before offering a live tool. Keep review and consent explicit. See the [shared control guide](DESIGN.md#shared-styles) and [verification record](DELIVERY.md#shared-controls-and-resumesuper-ai).
+
+- [x] Preserve the stacked pages, wordmark, colors and type. Use the same button variants, filters and keyboard states in the three surfaces.
+- [x] Check the change in emphasis with no draft, one draft, several documents and the last draft in Trash. Check the two languages, phone widths and keyboard order.
+- [x] Inspect the AI mark on a small toolbar and a large invitation. Check local practice and simulated account flows without a live request.
+- [x] Correct the narrow dashboard sign-in row and reserve space for the longer Indonesian page count.
+- [x] Load sample typefaces when a keyboard user focuses the practice area before scrolling. Keep them deferred at the top of the page.
+- [x] Compare the nine widths and both languages in all three browser engines. Check the [desktop and phone comparisons](http://127.0.0.1:5173/tmp/system/review.html) and record the verification results.
+- [ ] Observe whether returning visitors find import and new work, and whether people can predict when a live AI request will be made.
+
+### Earlier revision · Content and layout at `8cb1a94`
+
 The owner liked the visual style at `07185aa` and wanted new content with room to restructure the UI. The print studio study at `d0f45bb` changed too much of the identity. The revision at `8cb1a94` restores the familiar look and carries forward the parts of the study that make the product easier to understand. See the [verification record](DELIVERY.md#homepage-content-and-layout) and [applicant questions](VALIDATION.md#homepage-observation-guide).
 
 The original page showed the product unusually well. Its biggest problem was the reading order. Someone reading from top to bottom passed demonstrations of every editing tool before reaching the detailed download terms. Each was useful in isolation. Together they gave a first-time visitor too many decisions before the most important questions were answered.
 
-| Area | Current decision | Reason |
+| Area | Decision at this revision | Reason |
 |---|---|---|
 | First screen | Keep the two-color wordmark, teal promise, DM Sans headings, Inter controls, soft waves, upright resume and two angled sheets. Remove the print study’s hand and pencil. | The three designs are useful controls. They also make the connection to the editor immediately recognizable. |
-| Getting started | Keep create, import, guidance, returning work, local storage and optional job links together. Add **How it works** to the navigation. | State that PDF and Word are free without an account or watermark before visitors spend time writing. |
+| Getting started | At this stage, group all six start and job links with the storage note. Add **How it works** to the navigation. The shared controls revision above changes that grouping. | State that PDF and Word are free without an account or watermark before visitors spend time writing. |
 | Designs | Keep the colored preview cards, layout and profession filters, comparison, enlargement and grid. Explain the same-text comparison and blank start. | Seeing the same wording in two layouts helps visitors choose. Example details must stay out of personal work. |
 | Practice | Follow the gallery with a three-step exercise about Jamie’s career fair. Edit one line and preview it. | A specific prompt illustrates the value of a writing suggestion and distinguishes practice from a real application. |
 | Tool examples | Reuse the original illustrations as labeled links above one active example. Use eight columns on wide screens, four on tablets and two on phones. | Keep eight working examples within reach. Restore keyboard focus, direct links, browser history and practice state between choices. |
@@ -27,7 +51,7 @@ The original page showed the product unusually well. Its biggest problem was the
 - [x] Record the sequential verification results and local implementation commit in [Delivery](DELIVERY.md#homepage-content-and-layout).
 - [ ] Observe discovery of the examples, price comprehension, practice versus real editing and the small-screen style chooser with real applicants when sessions are authorized.
 
-The English default at 1440px is now 7,393px tall, down from 12,426px. At 390px it is 8,681px, down from 15,481px. These figures describe the page geometry with reduced motion. The tradeoff is that a visitor must choose an example to see more than the initial design tool. On a short phone the style selector needs a scroll, and the sample documents still use English text in both languages. Browser checks cannot tell us how often visitors find these controls or whether they trust the free offer.
+At `8cb1a94` the English default at 1440px was 7,393px tall, down from 12,426px. At 390px it was 8,681px, down from 15,481px. These figures describe the page geometry with reduced motion. The tradeoff is that a visitor must choose an example to see more than the initial design tool. On a short phone the style selector needs a scroll, and the sample documents still use English text in both languages. Browser checks cannot tell us how often visitors find these controls or whether they trust the free offer.
 
 ---
 

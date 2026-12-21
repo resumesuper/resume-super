@@ -6,9 +6,34 @@
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
+## Shared controls and ResumeSuper AI
+
+The [interface guide](DESIGN.md) and [local examples](http://127.0.0.1:5173/docs/product/controls.html) cover buttons, fields, filters, dialog actions and keyboard states. The first homepage action now follows the saved draft state. The dashboard emphasizes opening a single saved document. The editor groups the two download controls and gives the sample a clear start action. The original AI mark links the practice example, account and assisted writing tools. The template renderer, exports, storage, service and consent logic are unchanged.
+
+**Review.** An independent review found that Sign in moved to its own row at 320px. Adjusting language control spacing kept the action beside the wordmark in English and Indonesian. The regression check covers both sign-in and the credit balance. A second check sampled the toolbar at 17 widths from 961 to 1920px, with a single page and a simulated tenth page, in both languages and all three engines. The longer Indonesian page count now fits. Sampled text contrast against the gradient was at least 6.73 to 1 on the demo button and 7.84 to 1 on the account summary. The input border measured 3.19 to 1 against white.
+
+**Initial JavaScript.** In isolated Chrome at 1440px, the following gzip totals include requested script files and inline code. The homepage includes 299 inline bytes and increased by 46 bytes from the previous revision. Each measured entry stayed below 50,000 bytes. The AI mark is an SVG image. Document generation and import stay deferred. The build still warns about large chunks including the PDF generator.
+
+| Entry | English | Indonesian |
+|---|---:|---:|
+| Home | 34,211 | 34,211 |
+| Empty dashboard | 44,266 | 45,624 |
+| Dashboard with one saved application | 46,942 | 48,300 |
+| Example editor | 46,459 | 47,817 |
+
+**Lab performance.** Five cold loads per entry with `npm run measure` at 390 × 844, 100 ms latency, 500 kB/s down and fourfold CPU slowdown gave medians of 859 ms for home, 1,042 ms for My documents and 725 ms for the example editor. The first field took 329 ms. Median first and repeat PDF times were 1,783 and 353 ms. The 95th percentile for 100 edits was 23.1 ms. These are browser measurements on a development machine.
+
+**Timing regressions.** The phone import test now waits for the shortcut to become visible before pressing Enter, preserving the original cancellation, focus, typing and persistence assertions. Four targeted WebKit repetitions passed. A simultaneous rebuild of the shared preview produced a 404 on a Studio navigation. Three repetitions passed on an isolated build. A separate keyboard check reproduced a case where the homepage announced Lora while the sample still used Inter. The sample now enables the extra typefaces on focus as well as on approach. The new test focuses the offscreen control without scrolling. The existing cold-load check still verifies that the extra fonts are deferred. All 15 focused checks passed across Chrome, WebKit and Firefox.
+
+**Sequential results.** The implementation commits are `64b7be9` for shared controls, the AI mark, dashboard and editor, and `25418b9` for homepage integration. The final isolated copy of the frontend matched all 796 source, asset, test and configuration files checked against the workspace. After measurement, `npm run verify` passed formatting, type checking, build, 451 Chrome cases including the 82 print comparisons, 249 WebKit cases and 249 Firefox cases. Backend verification passed 95 cases and the local browser integration passed three. **1,047 checks passed** across those suites, excluding focused repeats.
+
+**Screens and limits.** The local [comparison viewer](http://127.0.0.1:5173/tmp/system/review.html) loaded all 76 images from disk and Vite. The homepage ran in both languages in all three engines at 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920px. None of the 54 combinations had page errors or horizontal document overflow. The invisible native language control still reports extra internal width in Chrome at three Indonesian desktop sizes. The visible language label fits. The English default is 7,569px high at 1440px and 8,964px at 390px. The separate AI invitation adds scrolling, especially on phones. With delayed script, font and stylesheet requests the maximum observed layout shift sums were 0.0473 in English and 0.0478 in Indonesian. A separate check reopened a fictional draft by keyboard and confirmed its name stayed off the homepage.
+
+**Evidence.** Logs and captures stay under `tmp/system/`. See `acceptance.log`, `backend.log`, `sizes-final.log`, `lab.log`, `fit-final.log`, `matrix.log`, `screens.log`, `load.log`, `contrast.log` and `details.log`. Browser profiles were isolated. Device sizes were emulated and AI interactions simulated. Physical devices, screen reader sessions, real applicant responses and live AI remain unverified. No launch work or deployment took place.
+
 ## Homepage content and layout
 
-**Current implementation.** At `8cb1a94`, the [homepage](HOMEPAGE.md) uses the original visual identity from `07185aa` with the shorter product tour, revised English and Indonesian copy and keyboard navigation. The gallery leads into an editable example. Eight illustrated links share one example area. The zero-cost receipt covers the downloads, and the adjacent storage section explains backup and consent. The editor, dashboard, templates, services, storage and launch status are unchanged.
+**Earlier implementation.** At `8cb1a94`, the [homepage](HOMEPAGE.md) uses the original visual identity from `07185aa` with the shorter product tour, revised English and Indonesian copy and keyboard navigation. The gallery leads into an editable example. Eight illustrated links share one example area. The zero-cost receipt covers the downloads, and the adjacent storage section explains backup and consent. The editor, dashboard, templates, services, storage and launch status were unchanged in that revision.
 
 **Visual checks.** At 1440 × 940, the default English page went from 12,426 to 7,393 CSS pixels and pricing moved from 10,364 to 4,842. At 390 × 844, height fell from 15,481 to 8,681 and pricing moved from 13,001 to 5,678. The [local site](http://127.0.0.1:5173/) was captured in Chrome, WebKit and Firefox at 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920px in both languages. No horizontal document overflow or page errors in 54 combinations. In Chrome, the transparent native language picker still measures wider than its visible two-letter label on three Indonesian desktop widths. The visible controls fit. The local viewer at `tmp/homepage/familiar.html` opened 208 unique captures, including before and after sections, the initial pages, alternate choices, practice preview and returning work. Its controls fit at 320px.
 

@@ -6,7 +6,7 @@ Use the same controls from the first visit through export. The resume is a separ
 
 Use the [decision log](REFINEMENT.md) and [regression tests](../../tests/refine-editor.spec.ts) when changing the first screen or editor.
 
-- Give the page the most room. Show the free create action first. Import and the guide have distinct entry points. Keep the storage note by the first actions, just above the links for job matching and the AI demo. See the [homepage decision log](HOMEPAGE.md).
+- Give the page the most room. Lead with **Create my resume** for a new visitor and **Continue editing** for someone with saved work. Keep the local storage note next to these actions. The AI demo belongs with the practice examples and has a direct link in the navigation. See the [homepage decision log](HOMEPAGE.md).
 - Adapt to the work already present. An empty library starts with writing or guidance. A populated library prioritizes finding and opening a document. Show a storage problem in place of any assurance that saving works.
 - Ask for an order of sections before secondary setup actions. Use the same order on screen and in the DOM. Keep the chosen design editable. After guided approval, only ask for a name when it is blank.
 - Keep one set of history controls. Place it by the writing actions on narrow phones and leave room for the save status. Reserve the dock height outside the scrolling workspace. Retain full-size editing and a visible escape from each dialog.
@@ -21,26 +21,34 @@ Keep the document, headings, examples and start controls independent of the deco
 
 ## Shared styles
 
-[system.css](../../src/system.css) provides the palette, spacing, motion, typography and control states to both entry points. The `reset` layer runs before `controls`. Page styles can change layout and density without overriding focus or selection. Prefer the existing classes when adding a control.
+[system.css](../../src/system.css) provides the palette, spacing, motion, typography and control states for the homepage, dashboard and editor. The `reset` layer runs before `controls`. Page styles can change layout and density without overriding focus or selection. Prefer the existing classes when adding a control.
+
+With Vite running, open the [interface reference](http://127.0.0.1:5173/docs/product/controls.html) to try the controls in isolation. The [reference file](controls.html) uses the actual stylesheet, local fonts and fictional values. It loads no application code, stores no drafts and stays out of the production build. Check Tab, Shift+Tab, activation, Escape, hover, invalid input and the selected state before comparing each surface in both languages.
 
 | Need | Pattern |
 |---|---|
 | Text | Use `--ui-font` for forms and labels, `--ui-display` for display headings on home and My documents. The homepage uses local Inter and DM Sans. Load the extra resume typefaces as the examples approach. The editor wordmark uses the interface font to avoid fetching an unused resume typeface. All fonts are local. Use `--ui-ink` for titles, `--ui-text` for body copy and `--ui-muted` for secondary details. |
 | Spacing | The `--s` scale uses 4px steps. Start with `--s2` between related controls, `--s3` or `--s4` inside them and `--s6` between groups. Let longer labels reflow, especially in Indonesian. |
-| Actions | Use a link for a destination and a button for a command. Use `ui-button` with `ui-primary` for the main action or `ui-quiet` for a secondary action. `ui-icon` needs an accessible name. The existing `btn` class shares the same base. |
-| Filters | Use `ui-tabs` on a labeled group of buttons with `aria-pressed`. Keep the current filter distinct when hovering or focusing another. Navigation uses `aria-current`. |
+| Actions | Use a link for a destination and a button for a command. Give one action per group the blue `ui-primary` treatment. Use `ui-button` for a visible alternative and add `ui-quiet` for supporting commands. Use `ui-danger` with explicit delete or discard wording. `ui-icon` needs an accessible name. The existing `btn` class shares the same base. |
+| Filters | Use `ui-tabs` on a labeled group of buttons with `aria-pressed`. Add `ui-segmented` for a group on its own surface. Keep the current filter distinct when hovering or focusing another. Navigation uses `aria-current`. |
 | Inputs | Use a visible label, `ui-input` and native semantics. Associate help and errors with the field. Maintain a visible focus ring and communicate invalid entries in text. |
 | Single choices | Keep a real `select`. On supported fine-pointer browsers the picker has a checkmark, spacing and a focus indicator. Touch and unsupported browsers retain their system popup. Escape closes the innermost open choice first. |
 | Dialogs | Use a labeled native dialog with a clear close action. Keep the focused control visible, allow scrolling within the dialog and restore focus when it closes. |
 | Motion | Use `--ui-fast` for short state changes. It becomes zero under reduced motion. Keep every action usable without animation. |
 
-The common button target is 44 CSS pixels high. Compact toolbar icons have separate dimensions. Keep full-size alternatives available when a page is scaled down. Review the result with long text, a short viewport and a keyboard before changing density.
+Use `--ui-control-height` (44px) for standard buttons, fields and dialog actions. Reserve `--ui-control-compact` (36px) for dense controls such as desktop zoom. Use `ui-large` (52px) for prominent starting actions. Phone layouts can reduce this to 48px. Keep full-size alternatives available when a page is scaled down. Use `--ui-label`, `--ui-caption`, `--ui-body` and `--ui-heading` for shared type styles. Check long labels and short viewports with a keyboard before changing density.
+
+## ResumeSuper AI
+
+The [mark](../../public/intelligence.svg) accompanies AI tools, the practice demo and account access. Use the name **ResumeSuper AI** on first introduction in both languages. Pair the mark with a clear action label or an accessible name. Use `--ai-ink` for text, `--ai-wash` for introductions and balances, and `ui-button ui-ai` for the demo invitation. Keep the gradient out of body text, ordinary editing and exported documents.
+
+The mark identifies where assistance is available. It does not indicate that a request has run. A private comparison, prewritten practice and a live request must each explain what happens. Keep the option to continue locally visible. A live request still needs a review of the exact material and fresh consent. Preserve the credit details and the warning that sign-in does not sync drafts.
 
 ## Template selection
 
 - **Browse by field.** Use the same [six field names](../../src/specialty-filter.ts) on the homepage, dashboard, in the studio and in the editor. Each field has a distinct illustration and a pressed state on the homepage. Group these options under **By field** on narrow screens. Keep **Skip template gallery** reachable in both row and grid views. Keep the applicant’s words out of template searches. In the picker, render personal thumbnails as cards become visible or receive focus. Show the first match when a filter excludes the current layout and clear the sample for no matches.
 - **Relevant prompts.** Use [suggested sections](../../src/specialty.ts) only for a fresh start. Keep saved section titles during a design change. Keep general interview answers under ordinary section names. Refresh entry prompts and accessible names when an applicant renames a heading.
-- **Spacing.** Give related links a flex or grid container with a shared gap and equal target heights. The [homepage links](../../src/home/hero.css) have a 44px minimum height and a shared 24px gap. When a draft is available, shorten the guide prompt and show **Continue editing** beside it. Use the same line height and icon size on both links. Verify the state after a draft is saved, in both languages.
+- **Spacing.** Give related links a shared gap and equal target heights. With a draft, put **Continue editing** first and **New resume** second. Give **Import PDF or Word** and **Guide me** matching 44px minimum targets with 24px between them. Verify the [homepage actions](../../src/home/hero.css) after saving, trashing and restoring a draft, in both languages.
 - **Focus.** Focus an actionable choice when opening Template studio. Returning from a nested view should restore the control that launched it. If a question or title must receive focus for announcement, use a static heading with `tabindex="-1"`. The shared rule applies only to non-editable headings. Keep keyboard outlines on interactive controls.
 - **Choice.** The [gallery](../../src/home/gallery.css) and [studio](../../src/studio.css) share [curated collections](../../src/template-collections.ts), a colored paper preview and short labels. Keep visual, keyboard and preview order aligned. Keep the selected style visible in the studio even when a filter excludes it from the list. The homepage uses fictional examples, while studio starts with neutral guides or the applicant’s own content.
 - **Comparison.** Hold content constant when comparing paper styles. On wide screens show both pages side by side. On narrow screens the selected name switches the full page and its corresponding start link together. Use `select.ui-input` for changing designs and retain platform options on touch.
