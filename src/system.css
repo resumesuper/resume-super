@@ -15,6 +15,28 @@
   --ui-mint: #dff6f1;
   --ui-danger: #b02c39;
   --ui-focus: #2457c6;
+  --ui-ring: 3px solid var(--ui-focus);
+  --ui-backdrop: #0f284773;
+  --ui-control-border: #8092a6;
+  --ui-control-hover: #4671ab;
+  --ui-surface-hover: #eaf0f5;
+  --ui-danger-tint: #fff0f2;
+  --ui-control-compact: 36px;
+  --ui-control-height: 44px;
+  --ui-control-large: 52px;
+  --ui-radius-inner: 8px;
+  --ui-radius-group: 16px;
+  --ui-label: 600 14px/1.4 var(--ui-font);
+  --ui-body: 400 16px/1.5 var(--ui-font);
+  --ui-caption: 500 13px/1.45 var(--ui-font);
+  --ui-heading: 700 22px/1.25 var(--ui-display);
+
+  /* The AI mark has its own spectrum. Ordinary document actions stay blue. */
+  --ai-ink: #413a9e;
+  --ai-line: #c2cbf7;
+  --ai-surface: #eff1ff;
+  --ai-wash: linear-gradient(110deg, #e0f9f5, #ebf2ff 47%, #f2ecff);
+  --ai-spectrum: linear-gradient(110deg, #008f98, #2859cb 50%, #7142cb);
   --ui-shadow: 0 3px 14px #12375808, 0 1px 3px #12375809;
   --ui-pop-shadow: 0 16px 44px -12px #14345338, 0 3px 9px #203f660d;
   --ui-radius: 12px;
@@ -56,14 +78,14 @@
     align-items: center;
     justify-content: center;
     gap: var(--s2);
-    min-height: 44px;
+    min-height: var(--ui-control-height);
     padding: 0 var(--s4);
     background: var(--ui-surface);
     color: var(--ui-ink);
     border: 1px solid var(--ui-line);
     border-radius: var(--ui-radius);
     text-decoration: none;
-    font: 600 14px/1.35 var(--ui-font);
+    font: var(--ui-label);
     letter-spacing: -0.012em;
     cursor: pointer;
     transition:
@@ -76,9 +98,14 @@
   .btn {
     box-shadow: var(--ui-shadow);
   }
+  .ui-button.ui-large {
+    min-height: var(--ui-control-large);
+    padding: var(--s2) var(--s5);
+    font-size: 16px;
+    letter-spacing: -0.016em;
+  }
   .ui-button:hover,
-  .btn:hover,
-  .ui-icon:hover {
+  .btn:hover {
     background: var(--ui-tint);
     color: var(--ui-blue);
   }
@@ -91,14 +118,14 @@
     box-shadow: none;
   }
   .ui-icon {
-    width: 44px;
+    width: var(--ui-control-height);
     padding: 0;
     flex: none;
   }
-  .ui-button.ui-quiet:hover,
-  .ui-icon:hover,
-  .ui-tabs button:hover {
-    background: #eaf0f5;
+  .ui-button.ui-quiet:not(:disabled):hover,
+  .ui-icon:enabled:hover,
+  .ui-tabs button:enabled:where(:hover) {
+    background: var(--ui-surface-hover);
     color: var(--ui-ink);
   }
   .ui-tabs {
@@ -107,8 +134,15 @@
     flex-wrap: wrap;
     gap: var(--s1);
   }
+  .ui-tabs.ui-segmented {
+    padding: var(--s1);
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-line);
+    border-radius: var(--ui-radius-group);
+    box-shadow: var(--ui-shadow);
+  }
   .ui-tabs button {
-    border-radius: 10px;
+    border-radius: var(--ui-radius);
     font-size: 15px;
     font-weight: 560;
   }
@@ -126,7 +160,26 @@
     background: var(--ui-blue-hover);
     border-color: var(--ui-blue-hover);
   }
-  :is(.ui-button, .ui-tabs button, .ui-icon, .btn):disabled {
+  .ui-button.ui-ai {
+    color: white;
+    background: linear-gradient(110deg, #1857bb, #5a37b5);
+    border-color: transparent;
+    background-origin: border-box;
+  }
+  .ui-button.ui-ai:not(:disabled):hover {
+    background-color: var(--ai-ink);
+    background-image: none;
+    color: white;
+  }
+  .ui-button.ui-danger {
+    color: var(--ui-danger);
+  }
+  .ui-button.ui-danger:not(:disabled):hover {
+    color: var(--ui-danger);
+    background: var(--ui-danger-tint);
+    border-color: var(--ui-danger);
+  }
+  :is(.ui-button, .ui-tabs button, .ui-icon, .btn, .ui-input):disabled {
     color: var(--ui-muted);
     background: var(--ui-canvas);
     border-color: var(--ui-line);
@@ -137,26 +190,89 @@
     background: white;
     color: var(--ui-ink);
     min-width: 0;
-    min-height: 44px;
-    font: 400 16px/1.45 var(--ui-font);
-    padding: 10px var(--s3);
-    border: 1px solid #b6c8db;
+    min-height: var(--ui-control-height);
+    font: var(--ui-body);
+    padding: 9px var(--s3);
+    border: 1px solid var(--ui-control-border);
     border-radius: var(--ui-radius);
+  }
+  .ui-input:enabled:hover {
+    border-color: var(--ui-control-hover);
   }
   .ui-input::placeholder {
     color: var(--ui-muted);
   }
-  :is(input, textarea, select)[aria-invalid='true'] {
-    border-color: var(--ui-danger);
-  }
   :is(.ui-button, .ui-icon, .ui-tabs button, .btn, .ui-input):focus-visible {
-    outline: 3px solid var(--ui-focus);
+    outline: var(--ui-ring);
     outline-offset: 2px;
   }
 }
 
-:where(#dashboard, #controls, dialog) select:not([multiple]):not([size]) {
+dialog {
+  border: 0;
+  border-radius: var(--ui-card);
+  background: var(--ui-surface);
+  padding: clamp(var(--s4), 4vw, var(--s6));
+  color: var(--ui-ink);
+  box-shadow: var(--ui-pop-shadow);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  max-height: 88dvh;
+}
+dialog::backdrop {
+  background: var(--ui-backdrop);
+}
+
+/* Only the app shell uses these rules. Preserve native behavior for lists,
+   the language control, and the resume itself. */
+:where(#controls, #dashboard, dialog) select:not([multiple], [size]) {
   appearance: none;
+}
+:is(#controls, #dashboard, dialog) select:not([multiple], [size]) {
+  border: 1px solid var(--ui-control-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface) var(--ui-chevron) no-repeat right var(--s3) center / 18px;
+  color: var(--ui-ink);
+  min-height: var(--ui-control-height);
+  font: 530 14px/1.4 var(--ui-font);
+  padding: 9px var(--s10) 9px var(--s3);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition:
+    border-color var(--ui-fast),
+    box-shadow var(--ui-fast);
+}
+:is(#controls, #dashboard, dialog) select:enabled:hover {
+  border-color: var(--ui-control-hover);
+}
+:is(#controls, #dashboard, dialog) select:focus-visible {
+  outline: var(--ui-ring);
+  outline-offset: 2px;
+}
+:is(#controls, #dashboard, dialog) select:open {
+  border-color: var(--ui-focus);
+  box-shadow: 0 0 0 3px var(--ui-tint);
+}
+:is(#controls, #dashboard, dialog) select:disabled {
+  background-color: var(--ui-canvas);
+  color: var(--ui-muted);
+  cursor: not-allowed;
+}
+@media (max-width: 540px) {
+  :is(#controls, #dashboard, dialog) select:not([multiple], [size]) {
+    padding-right: 30px;
+    background-position: right 7px center;
+  }
+}
+:is(#controls, #dashboard, dialog, main) :is(input, textarea, select)[aria-invalid='true']:not(:disabled) {
+  border-color: var(--ui-danger);
+}
+@media (any-pointer: coarse) {
+  dialog[open] header > .icon-btn {
+    width: var(--ui-control-height);
+    height: var(--ui-control-height);
+  }
 }
 
 /* The picker stays a native single-choice control, including typeahead,
@@ -190,7 +306,7 @@
       background: var(--ui-surface);
       color: var(--ui-text);
       border: 1px solid var(--ui-line);
-      border-radius: 16px;
+      border-radius: var(--ui-radius-group);
       box-shadow: var(--ui-pop-shadow);
       position-area: bottom span-right;
       position-try-fallbacks:
@@ -203,7 +319,7 @@
       align-items: center;
       gap: var(--s3);
       padding: 10px var(--s3);
-      min-height: 44px;
+      min-height: var(--ui-control-height);
       white-space: normal;
       overflow-wrap: anywhere;
       border-radius: 10px;
@@ -242,5 +358,47 @@
   select option:checked {
     outline: 2px solid Highlight;
     outline-offset: -3px;
+  }
+}
+
+/* Signed-out, signed-in and allowance states share one button in both shells. */
+#ai-access {
+  padding: 6px var(--s3);
+  color: var(--ai-ink);
+  border-color: var(--ai-line);
+  background: var(--ai-wash);
+  box-shadow: none;
+  white-space: nowrap;
+  gap: 6px;
+  flex: none;
+}
+#ai-access b:empty {
+  display: none;
+}
+#ai-access:hover {
+  border-color: var(--ai-ink);
+}
+#ai-access svg {
+  width: 22px;
+  height: 22px;
+}
+#ai-access b {
+  font: var(--ui-caption);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 410px) {
+  .desk-nav #ai-access {
+    padding-inline: var(--s2);
+  }
+}
+@media (max-width: 365px) {
+  .desk-nav #ai-access {
+    font-size: 13px;
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  .desk-nav #ai-access svg {
+    width: 20px;
+    height: 20px;
   }
 }

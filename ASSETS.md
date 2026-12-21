@@ -1,5 +1,7 @@
 # Visual assets
 
+The [ResumeSuper AI mark](public/intelligence.svg) is an original, hand-coded SVG. Two folded shapes echo the S in ResumeSuper and leave room for a small four-point star. Both application shells reference this local file. The [shared stylesheet](src/system.css) defines the matching colors for AI controls and credit indicators. The mark is only for the interface and never appears on a resume or letter.
+
 The identity mark in `public/mark.svg` is original. The local homepage uses CSS gradients and original inline SVG drawings for its template controls and illustrations. The envelope, folded pocket, paper plane, highlighted examples and page transitions are local HTML, CSS and SVG. Each full-page preview comes from the editor with fictional content. The fictional example portrait in `public/sample.jpg` was created with the built-in image generation tool. The output was converted to a 360-pixel JPEG for the editor.
 
 ## Portrait prompt

@@ -2,7 +2,7 @@
   height: 100dvh;
   overflow: auto;
   color: var(--ui-ink);
-  background: #f8fbfd;
+  background: var(--ui-canvas);
   font-size: 15px;
 }
 .desk-width {
@@ -47,7 +47,7 @@
   font-weight: 700;
 }
 .desk-nav a {
-  min-height: 44px;
+  min-height: var(--ui-control-height);
   color: inherit;
   text-decoration: none;
   font-size: 22px;
@@ -61,19 +61,12 @@
   margin-left: 3vw;
   gap: var(--s1);
 }
-.desk-nav .ui-button {
-  color: var(--ui-muted);
-  border-radius: var(--ui-radius);
-}
 .desk-nav [aria-current] {
-  background: var(--ui-mint);
-  color: var(--ui-teal);
+  background: var(--ui-tint);
+  color: var(--ui-blue-hover);
 }
 .desk-body .ui-tabs button {
-  min-width: 44px;
-}
-.desk-body .ui-tabs [aria-pressed='true'] {
-  font-weight: 630;
+  min-width: var(--ui-control-height);
 }
 .desk-nav nav span {
   font-size: 12px;
@@ -90,7 +83,7 @@
   margin-bottom: var(--s4);
 }
 .desk-views button {
-  border-radius: 8px 8px 0 0;
+  border-radius: var(--ui-radius) var(--ui-radius) 0 0;
 }
 .desk-views button[aria-pressed='true'] {
   background: var(--ui-tint);
@@ -101,7 +94,10 @@
 .desk-title {
   margin-bottom: var(--s5);
 }
-.desk-title > div:first-child,
+.desk-title > div:first-child {
+  display: grid;
+  gap: var(--s1);
+}
 .desk-recovery,
 .desk-local {
   display: flex;
@@ -110,8 +106,7 @@
   gap: var(--s2) var(--s4);
 }
 .desk-local {
-  font-size: 13px;
-  font-weight: 500;
+  font: var(--ui-caption);
   color: var(--ui-muted);
   gap: var(--s2);
 }
@@ -126,8 +121,7 @@
 }
 .desk-recovery .ui-button {
   color: var(--ui-teal);
-  padding-inline: var(--s1);
-  font-size: 13px;
+  padding-inline: var(--s2);
 }
 .desk-body h1 {
   font-size: clamp(30px, 3.15vw, 40px);
@@ -141,8 +135,7 @@
 }
 .desk-body p {
   margin: var(--s3) 0 0;
-  font-size: 16px;
-  line-height: 1.55;
+  font: var(--ui-body);
   color: var(--ui-muted);
   text-wrap: pretty;
 }
@@ -158,12 +151,6 @@
 }
 .desk-actions {
   gap: var(--s3);
-}
-.desk-actions .ui-button {
-  min-height: 48px;
-}
-.desk-actions .ui-primary {
-  box-shadow: 0 4px 12px #133f6021;
 }
 .desk-alert button,
 .desk-footer button {
@@ -225,18 +212,20 @@
   color: var(--ui-text);
 }
 .desk-welcome .desk-actions {
-  margin-block: var(--s5) var(--s1);
+  margin-block: var(--s5) var(--s2);
 }
 .welcome-files {
   margin-left: calc(-1 * var(--s3));
 }
 .welcome-files .ui-button {
   padding-inline: var(--s3);
-  color: var(--ui-text);
-  font-size: 14px;
+  color: var(--ui-blue);
 }
-.welcome-files svg {
-  color: var(--ui-teal);
+.welcome-files .ui-button:hover {
+  color: var(--ui-blue-hover);
+  text-decoration: underline;
+  text-underline-offset: var(--s1);
+  background: transparent;
 }
 
 /* Template browsing */
@@ -262,7 +251,7 @@
   pointer-events: none;
 }
 .desk-footer:focus-visible {
-  outline: 3px solid var(--ui-focus);
+  outline: var(--ui-ring);
   outline-offset: 4px;
 }
 @media (max-width: 380px) {
@@ -276,6 +265,13 @@
 .layout-inspector .ui-icon {
   border: 1px solid var(--ui-line);
   background: var(--ui-surface);
+  color: var(--ui-ink);
+}
+.desk-scroll .ui-icon:disabled {
+  color: var(--ui-muted);
+  background: var(--ui-canvas);
+}
+.desk-layout .ui-icon {
   border-radius: 50%;
 }
 .layout-filters {
@@ -331,10 +327,10 @@
   display: flex;
   gap: var(--s1);
   align-items: center;
-  min-height: 44px;
+  min-height: var(--ui-control-height);
   font-size: 16px;
   letter-spacing: -0.025em;
-  margin-inline: var(--s1) 52px;
+  margin-inline: var(--s1) calc(var(--ui-control-height) + var(--s2));
 }
 .desk-layout b svg {
   color: var(--ui-blue);
@@ -389,42 +385,37 @@
   gap: var(--s3);
 }
 .desk-tools label {
-  display: flex;
-  align-items: center;
-  gap: var(--s3);
-  padding-inline: var(--s4);
-  min-height: 44px;
+  position: relative;
   min-width: 0;
   flex: 1 1 280px;
   max-width: 370px;
   margin-right: auto;
-  background: var(--ui-surface);
-  border: 1px solid #c8d9e4;
-  border-radius: var(--ui-radius);
   color: var(--ui-muted);
+}
+.desk-tools label svg {
+  position: absolute;
+  left: var(--s3);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.desk-tools input {
+  width: 100%;
+  padding-block: 0;
+  padding-inline-start: var(--s10);
 }
 .desk-tools select {
   min-width: 0;
   max-width: min(100%, 220px);
 }
-.desk-tools input {
-  min-width: 0;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  color: var(--ui-ink);
-  font-size: 16px;
-}
-.desk-tools input::placeholder {
-  font-size: 14px;
-  color: var(--ui-muted);
-}
-#desk-search:focus-visible {
-  outline: none;
-}
-.desk-tools label:focus-within {
-  outline: 3px solid var(--ui-focus);
-  outline-offset: 2px;
+#dashboard #desk-sort {
+  padding-left: var(--s10);
+  background-image:
+    var(--ui-chevron),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23254da0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h12M3 11h8M3 16h4M18 10v10m-4-4 4 4 4-4'/%3E%3C/svg%3E");
+  background-position:
+    right var(--s3) center,
+    left var(--s3) center;
+  background-size: 18px;
 }
 .desk-grid {
   display: grid;
@@ -481,11 +472,10 @@
 }
 .desk-name b {
   color: var(--ui-ink);
-  font-size: 22px;
-  line-height: 1.22;
+  font: var(--ui-heading);
 }
 .desk-name time {
-  font-size: 13px;
+  font: var(--ui-caption);
 }
 .desk-name small {
   color: #7b4912;
@@ -504,8 +494,6 @@
 }
 .desk-row-actions .ui-button {
   padding-inline: var(--s3);
-  color: var(--ui-muted);
-  font-size: 14px;
 }
 .desk-row-actions button:first-child {
   margin-right: auto;
@@ -513,19 +501,17 @@
 .desk-row-actions button:first-child:not([data-action='permanent']) {
   color: var(--ui-teal);
 }
-.desk-row-actions [data-action='permanent'],
-.desk-footer [data-action='clear-local'],
 dialog [data-action='trash'] {
   color: var(--ui-danger);
 }
 .desk-open {
   display: flex;
   align-items: center;
-  gap: var(--s1);
+  gap: var(--s2);
   margin-top: var(--s1);
   padding-top: var(--s2);
   color: var(--ui-blue);
-  font-weight: 630;
+  font: var(--ui-label);
 }
 .desk-open svg {
   width: 16px;
@@ -533,6 +519,20 @@ dialog [data-action='trash'] {
 .desk-single {
   margin-top: var(--s4);
   grid-template-columns: 100%;
+}
+.desk-single .desk-open {
+  align-self: start;
+  max-width: 100%;
+  min-height: var(--ui-control-height);
+  border-radius: var(--ui-radius);
+  padding: var(--s2) var(--s4);
+  background: var(--ui-blue);
+  color: var(--ui-surface);
+  box-shadow: var(--ui-shadow);
+  transition: background-color var(--ui-fast) var(--ui-ease);
+}
+.desk-single .doc-main:is(:hover, :focus-visible) .desk-open {
+  background: var(--ui-blue-hover);
 }
 @media (min-width: 801px) {
   .desk-single .doc-row {
@@ -555,12 +555,7 @@ dialog [data-action='trash'] {
     font-size: 30px;
   }
   .desk-single .desk-open {
-    align-self: start;
     margin-top: var(--s3);
-    border-radius: var(--ui-radius);
-    padding: var(--s3) var(--s5);
-    background: var(--ui-blue);
-    color: var(--ui-surface);
   }
   .desk-single .desk-row-actions {
     flex-direction: column;
@@ -573,7 +568,6 @@ dialog [data-action='trash'] {
   }
   .desk-single .desk-row-actions button {
     margin-right: 0;
-    font-size: 15px;
     justify-content: flex-start;
   }
 }
@@ -583,7 +577,8 @@ dialog [data-action='trash'] {
   margin-top: var(--s6);
   padding: var(--s12) var(--s3);
   gap: var(--s4);
-  background: var(--ui-canvas);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-line);
   border-radius: var(--ui-card);
   font-weight: 600;
 }
@@ -606,12 +601,11 @@ dialog [data-action='trash'] {
   max-width: 53ch;
 }
 .desk-footer svg,
-.desk-footer button {
+.desk-footer button:not(.ui-danger) {
   color: var(--ui-teal);
 }
 .desk-footer .ui-button {
   padding-inline: var(--s3);
-  font-size: inherit;
 }
 
 /* Document setup and browsing dialogs */
@@ -703,6 +697,17 @@ dialog [data-action='trash'] {
   }
   .desk-rail {
     grid-auto-columns: calc((100% - 60px) / 4);
+  }
+}
+@media (max-width: 1000px) {
+  .desk-nav .desk-width:has(#ai-access) {
+    width: 94%;
+    gap: 6px;
+  }
+}
+@media (max-width: 940px) {
+  .desk-nav nav .ui-button {
+    padding-inline: var(--s2);
   }
 }
 @media (max-width: 915px) {
@@ -828,6 +833,10 @@ dialog [data-action='trash'] {
   .desk-actions button {
     white-space: normal;
   }
+  .desk-welcome .desk-actions .ui-button {
+    padding: 0 var(--s2);
+    font-size: 14px;
+  }
   .desk-actions [data-action='import-file'],
   .desk-actions button:only-child {
     grid-column: 1 / -1;
@@ -835,21 +844,12 @@ dialog [data-action='trash'] {
   .desk-title {
     margin-bottom: var(--s3);
   }
-  .desk-title > div:first-child {
-    align-items: baseline;
-    gap: var(--s1) var(--s3);
-  }
-  .desk-title .ui-button {
-    min-height: 44px;
-  }
   .desk-tools {
     gap: var(--s2);
   }
   .desk-tools label {
     flex: 1;
     max-width: none;
-    gap: var(--s2);
-    padding-inline: var(--s3);
   }
   .desk-tools select {
     width: max(42%, 146px);
@@ -892,6 +892,11 @@ dialog [data-action='trash'] {
   }
 }
 @media (max-width: 540px) {
+  #dashboard #desk-sort {
+    padding-left: var(--s3);
+    background-image: var(--ui-chevron);
+    background-position: right 7px center;
+  }
   .desk-nav nav .ui-button {
     font-size: 13px;
     white-space: normal;
@@ -907,6 +912,16 @@ dialog [data-action='trash'] {
   .desk-body .ui-tabs button {
     font-size: 14px;
     padding-inline: var(--s3);
+  }
+  .layout-filter {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  .layout-filter button {
+    white-space: normal;
+    text-wrap: balance;
+    height: 100%;
   }
   .desk-rail {
     grid-auto-columns: 58%;
@@ -926,19 +941,22 @@ dialog [data-action='trash'] {
   }
   .desk-welcome .desk-actions .ui-button {
     padding-inline: var(--s1);
-    font-size: 13px;
     gap: var(--s1);
   }
   .welcome-files {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-left: 0;
-    gap: 0;
-    justify-content: space-between;
+  }
+  .welcome-files .ui-button:only-child {
+    grid-column: 1 / -1;
   }
   .welcome-files .ui-button {
-    padding-inline: var(--s1);
+    padding-inline: 0;
     gap: var(--s1);
     font-size: 13px;
     white-space: normal;
+    text-wrap: balance;
   }
   .welcome-files svg {
     display: none;
@@ -954,17 +972,31 @@ dialog [data-action='trash'] {
     padding-inline: var(--s2);
   }
 }
+@media (max-width: 410px) {
+  .desk-nav .desk-width:has(#ai-access) > a {
+    gap: var(--s1);
+    font-size: 17px;
+  }
+}
 @media (max-width: 400px) {
   .desk-recovery {
     gap: 0 var(--s1);
   }
   .desk-recovery .ui-button,
   .desk-recovery .desk-local {
-    font-size: 12px;
     gap: var(--s1);
+  }
+  .desk-recovery .ui-button {
+    font-size: 13px;
+    margin-inline: calc(-1 * var(--s2));
   }
 }
 @media (max-width: 365px) {
+  .desk-nav [data-action='language'].ui-button {
+    padding-inline: var(--s1);
+    gap: var(--s1);
+    min-width: var(--ui-control-height);
+  }
   .desk-nav nav .ui-button,
   .desk-body .layout-filter button {
     padding-inline: var(--s1);
@@ -987,8 +1019,12 @@ dialog [data-action='trash'] {
   .desk-welcome h1 {
     font-size: 22px;
   }
-  .welcome-files .ui-button {
-    font-size: 12px;
+  .desk-welcome .desk-actions .ui-button {
+    font-size: 13px;
+  }
+  .welcome-files {
+    margin-inline: calc(-1 * var(--s2));
+    gap: var(--s1);
   }
   .desk-row-actions .ui-button {
     font-size: 13px;
@@ -1047,7 +1083,7 @@ dialog [data-action='trash'] {
 }
 .desk-paths button {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   border-radius: var(--ui-radius);
   color: var(--ui-text);
   justify-content: flex-start;
@@ -1065,9 +1101,11 @@ dialog [data-action='trash'] {
   font: 700 16px/1.3 var(--ui-display);
   letter-spacing: -0.02em;
   color: var(--ui-ink);
+  margin-bottom: var(--s1);
 }
 .desk-paths span span {
-  font: 400 13px/1.4 var(--ui-font);
+  display: block;
+  font: var(--ui-caption);
   color: var(--ui-muted);
 }
 .desk-paths svg {
@@ -1075,13 +1113,22 @@ dialog [data-action='trash'] {
 }
 .desk-paths svg:first-child {
   color: var(--ui-teal);
-  width: 21px;
-  height: 21px;
+  width: 20px;
+  height: 20px;
 }
 .desk-paths svg:last-child {
   margin-left: auto;
   width: 16px;
+  align-self: center;
   color: var(--ui-muted);
+}
+@media (forced-colors: active) {
+  .desk-nav [aria-current],
+  .known-tags [aria-pressed='true'],
+  .desk-open {
+    text-decoration: underline;
+    text-underline-offset: var(--s1);
+  }
 }
 .desk-name .desk-source {
   color: var(--ui-teal);

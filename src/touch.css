@@ -6,7 +6,7 @@
   transform: translate(-50%, -100%);
   max-width: none;
   max-height: calc(var(--visible-height) - 8px);
-  border-radius: 20px 20px 0 0;
+  border-radius: var(--ui-card) var(--ui-card) 0 0;
   padding: 10px 18px max(18px, env(safe-area-inset-bottom));
   overscroll-behavior: contain;
 }
@@ -34,14 +34,14 @@
   font-size: 18px;
 }
 #touch-editor button {
-  min-height: 44px;
-  min-width: 44px;
+  min-height: var(--ui-control-height);
+  min-width: var(--ui-control-height);
   font-size: 14px;
   gap: 5px;
 }
 #touch-editor .icon-btn {
-  background: #f2f5fb;
-  border-radius: 10px;
+  background: var(--ui-canvas);
+  border-radius: var(--ui-radius);
 }
 #touch-editor header button:first-of-type svg {
   transform: rotate(180deg);
@@ -49,9 +49,9 @@
 #touch-editor header .next-field {
   width: auto;
   padding-inline: 12px 8px;
-  color: #2548a4;
+  color: var(--ui-blue-hover);
   font-weight: 600;
-  background: #e6edff;
+  background: var(--ui-tint);
   gap: 2px;
 }
 #touch-editor:not(.narrow-screen) header .next-field span {
@@ -72,24 +72,24 @@
 #touch-editor :is(input, textarea) {
   display: block;
   width: 100%;
-  border: 1px solid #8998b0;
-  border-radius: 10px;
+  border: 1px solid var(--ui-control-border);
+  border-radius: var(--ui-radius);
   margin: 0;
   padding: 12px;
   resize: none;
-  color: var(--ink);
-  font:
-    400 16px/1.5 Inter,
-    Arial,
-    sans-serif;
+  color: var(--ui-ink);
+  font: var(--ui-body);
 }
 #touch-editor textarea {
   height: clamp(52px, calc(var(--visible-height) - 245px), 190px);
 }
 #touch-editor :is(input, textarea):focus {
-  border-color: var(--blue);
-  outline: 3px solid #dfe7ff;
-  outline-offset: 0;
+  border-color: var(--ui-blue);
+  outline: var(--ui-ring);
+  outline-offset: 1px;
+}
+#touch-editor :is(input, textarea)[aria-invalid='true'] {
+  border-color: var(--ui-danger);
 }
 #touch-editor p {
   margin: 10px 0 0;
@@ -97,7 +97,7 @@
   line-height: 1.45;
 }
 #touch-error:not(:empty) {
-  color: #983033;
+  color: var(--ui-danger);
   margin-top: 8px;
   font-size: 13px;
 }
@@ -116,7 +116,7 @@
 #touch-editor .btn:disabled {
   border-color: var(--border);
   color: var(--slate);
-  background: #f2f5fb;
+  background: var(--ui-canvas);
 }
 #touch-editor.short-screen {
   padding: 6px 12px 10px;

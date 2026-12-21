@@ -13,23 +13,21 @@
 }
 .ai-tool .ai-start,
 .job-import .ai-start {
-  min-height: 42px;
+  min-height: var(--ui-control-height);
   white-space: normal;
-  color: var(--ui-teal);
-  padding: 6px 9px;
+  padding: 6px var(--s3);
   font-size: 13px;
   gap: 7px;
   text-align: left;
   max-width: 100%;
 }
-.ai-tool .ai-start[aria-expanded='true'],
 .job-import .ai-start[aria-expanded='true'] {
   color: var(--ui-teal);
   background: var(--ui-mint);
 }
 .ai-start svg {
-  width: 17px;
-  height: 17px;
+  width: 21px;
+  height: 21px;
   flex: none;
 }
 .ai-tool .ai-box,
@@ -44,6 +42,17 @@
   gap: 12px;
   grid-template-columns: minmax(0, 1fr);
   text-align: left;
+}
+.ai-tool .ai-start {
+  color: var(--ai-ink);
+}
+.ai-tool .ai-start:is(:hover, [aria-expanded='true']) {
+  background: var(--ai-surface);
+  color: var(--ai-ink);
+}
+.ai-tool .ai-box {
+  border-color: var(--ai-line);
+  border-radius: var(--ui-radius);
 }
 .ai-box .ai-fields {
   display: flex;
@@ -96,14 +105,14 @@
 .ai-letter label .ui-input {
   display: block;
   min-width: 0;
-  min-height: 42px;
+  min-height: var(--ui-control-height);
   width: 100%;
   max-width: 100%;
   margin: 0;
   text-overflow: ellipsis;
   font: 400 14px/1.45 var(--ui-font);
-  border: 1px solid var(--ui-line);
-  border-radius: 10px;
+  border: 1px solid var(--ui-control-border);
+  border-radius: var(--ui-radius);
   background-color: var(--ui-surface);
   color: var(--ui-ink);
 }

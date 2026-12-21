@@ -7,8 +7,8 @@
 @media screen {
   body:not(.previewing) #companion {
     display: block;
-    color: #193750;
-    margin-top: 14px;
+    color: var(--ui-text);
+    margin-top: var(--s4);
   }
   main > #companion {
     width: clamp(228px, 17.8vw, 270px);
@@ -18,13 +18,12 @@
     padding: 20px 18px 32px 0;
   }
   .companion-group {
-    padding: 10px 0 14px;
-    border-top: 1px solid #dae4f0;
+    padding: var(--s3) 0 var(--s4);
+    border-top: 1px solid var(--ui-line);
   }
   main > #companion .companion-group {
     margin-inline: var(--s1);
     padding-block: var(--s4);
-    border-color: #ccd9e6;
   }
   main > #companion .companion-group:first-child {
     border-top: none;
@@ -32,8 +31,8 @@
   }
   #companion h2 {
     margin: 0 var(--s2) var(--s2);
-    font-size: 14px;
-    font-weight: 680;
+    font: var(--ui-label);
+    font-weight: 660;
     color: var(--ui-ink);
     letter-spacing: -0.015em;
   }
@@ -41,20 +40,19 @@
     width: 100%;
     text-align: left;
     justify-content: flex-start;
-    font-size: 13px;
-    line-height: 1.4;
-    min-height: 44px;
-    border-radius: 9px;
+    font: 500 14px/1.4 var(--ui-font);
+    min-height: var(--ui-control-height);
+    border-radius: var(--ui-radius);
     padding: var(--s2);
     white-space: normal;
     color: var(--ui-text);
-    gap: 10px;
+    gap: var(--s3);
   }
-  .companion-group button:hover {
-    background: #fff;
+  .companion-group button:is(:hover, :focus-visible) {
+    background: var(--ui-surface);
     color: var(--ui-blue-hover);
   }
-  #sidebar .companion-group button:hover {
+  #sidebar .companion-group button:is(:hover, :focus-visible) {
     background: var(--ui-canvas);
   }
   .companion-group button svg {
@@ -75,16 +73,24 @@
     color: var(--ui-blue-hover);
     font-weight: 620;
   }
+  /* One split button with two independent keyboard targets. */
+  .download-actions {
+    display: flex;
+    border-radius: var(--ui-radius);
+    box-shadow: var(--ui-shadow);
+  }
+  .download-actions .btn {
+    box-shadow: none;
+  }
   .bar #download {
-    border-radius: 11px 0 0 11px;
-    padding-right: 12px;
+    border-radius: var(--ui-radius) 0 0 var(--ui-radius);
+    padding-right: var(--s3);
   }
   .bar #file-formats {
-    position: relative;
-    margin-left: -12px;
-    border-radius: 0 11px 11px 0;
-    padding-inline: 9px;
-    border-left-color: #ffffff5e;
+    border-radius: 0 var(--ui-radius) var(--ui-radius) 0;
+    min-width: var(--ui-control-height);
+    padding: 0;
+    border-left-color: #ffffff60;
   }
   #file-formats svg {
     transform: rotate(90deg);
@@ -96,30 +102,23 @@
     position: relative;
     z-index: 1;
   }
-  .example-mode:not(.previewing) .bar #file-formats {
-    background: white;
-    border-color: #acbff0;
+  /* In the sample, Start yours is the primary action. */
+  .example-mode:not(.previewing) .download-actions .btn:enabled {
+    background: var(--ui-surface);
+    border-color: var(--ui-line);
+    color: var(--ui-blue);
+  }
+  .example-mode:not(.previewing) .download-actions #file-formats {
     border-left: 0;
-    color: var(--blue);
-    box-shadow: none;
   }
-  .example-mode:not(.previewing) .bar #file-formats:hover {
-    background: #edf3ff;
-  }
-  .bar .btn.primary:not(.example-mode *) {
-    background: var(--ui-blue);
-    border-color: var(--ui-blue);
-  }
-  .bar .btn.primary:not(.example-mode *):hover {
-    background: var(--ui-blue-hover);
-  }
-  .bar .btn.primary#file-formats:not(.example-mode *) {
-    border-left-color: #ffffff54;
+  .example-mode:not(.previewing) .download-actions .btn:enabled:hover {
+    background: var(--ui-tint);
+    color: var(--ui-blue-hover);
   }
   #workspace,
   main:has(> #companion),
   #workspace .tools {
-    background: #eff4f8;
+    background: var(--ui-canvas);
   }
   #workspace .tools {
     gap: 6px;
@@ -138,10 +137,10 @@
   .tools .review-btn {
     color: var(--ui-teal);
     background: var(--ui-mint);
-    border-radius: 10px;
-    padding: 9px;
-    min-height: 36px;
-    margin-right: 5px;
+    border-radius: var(--ui-radius);
+    padding-inline: var(--s2);
+    min-height: var(--ui-control-compact);
+    margin-right: var(--s1);
   }
   .tools .review-btn:hover {
     background: #c3ece4;
@@ -149,29 +148,44 @@
   .design-links button,
   .phone-start > button {
     color: var(--ui-text);
-    font-size: 12.5px;
-    font-weight: 570;
+    font: var(--ui-label);
+    font-size: 13px;
     gap: 6px;
-    border-radius: 8px;
-    padding: 6px 9px;
-    min-height: 36px;
+    border-radius: var(--ui-radius-inner);
+    padding: 6px var(--s2);
+    min-height: var(--ui-control-compact);
   }
   .design-links svg,
   .phone-start > button svg {
     width: 16px;
     height: 16px;
-    color: #3462c3;
+    color: var(--ui-blue);
   }
   .design-links button:hover,
   .phone-start > button:hover {
-    background: #eef4ff;
+    background: var(--ui-tint);
     color: var(--ui-blue-hover);
   }
-  #sidebar .tabs {
+  #sidebar .ui-tabs {
+    padding: var(--s1);
+    border-radius: var(--ui-radius);
     background: var(--ui-canvas);
+    flex-wrap: nowrap;
   }
-  #sidebar .tabs [aria-pressed='true'] {
-    color: #144da9;
+  #sidebar .ui-tabs button {
+    flex: 1;
+    min-width: 0;
+    padding-inline: var(--s1);
+    border-radius: var(--ui-radius-inner);
+  }
+  #sidebar .tabs {
+    margin: var(--s5) var(--s5) 0;
+  }
+  #sidebar .tabs button {
+    font: var(--ui-label);
+  }
+  #sidebar .tabs svg {
+    width: 17px;
   }
   #controls .nav-row:has(.jump[aria-current]) {
     background: var(--ui-tint);
@@ -180,14 +194,14 @@
   #controls #hint:first-child,
   .shared-note {
     background: var(--ui-canvas);
-    color: #23465f;
+    color: var(--ui-text);
     line-height: 1.55;
   }
   #controls .shared-note {
-    padding: 12px;
+    padding: var(--s3);
     font-size: 13px;
-    border-radius: 12px;
-    margin-bottom: 14px;
+    border-radius: var(--ui-radius);
+    margin-bottom: var(--s4);
   }
   #controls #hint > p {
     flex: 1;
@@ -197,9 +211,9 @@
     display: flex;
     align-items: center;
     font-size: 13px;
-    margin: 8px 0 14px;
-    gap: 9px;
-    min-height: 38px;
+    margin: var(--s2) 0 var(--s4);
+    gap: var(--s2);
+    min-height: var(--ui-control-height);
     cursor: pointer;
     font-weight: 550;
   }
@@ -207,7 +221,7 @@
     width: 18px;
     height: 18px;
     margin: 0;
-    accent-color: #2055ca;
+    accent-color: var(--ui-blue);
   }
   .design-switch + .fine {
     margin-top: -12px;
@@ -217,36 +231,30 @@
   }
   .file-choices label {
     display: grid;
-    gap: 7px;
-    margin-bottom: 12px;
-    font-size: 13px;
-    font-weight: 600;
+    gap: var(--s2);
+    margin-bottom: var(--s3);
+    font: var(--ui-label);
   }
   #export-name {
-    color: #15334a;
-    border-radius: 10px;
-    padding: 12px;
-    border: 1px solid #aebed5;
     width: 100%;
-    font-size: 16px;
-    font-weight: 450;
+    margin-block: 0;
   }
   .file-choices button {
     width: 100%;
     white-space: normal;
-    min-height: 44px;
+    min-height: var(--ui-control-height);
     text-align: left;
     justify-content: flex-start;
-    padding: 11px 6px;
-    gap: 14px;
-    border-radius: 10px;
-    font-weight: 620;
+    padding: var(--s3) var(--s2);
+    gap: var(--s3);
+    border-radius: var(--ui-radius);
+    font: var(--ui-label);
   }
   .file-choices button:hover {
-    background: #eff6ff;
+    background: var(--ui-canvas);
   }
   .file-choices button > svg {
-    color: #32588c;
+    color: var(--ui-muted);
     flex-shrink: 0;
     width: 17px;
   }
@@ -258,9 +266,9 @@
   }
   .file-choices button small {
     display: block;
-    font-size: 12.5px;
-    color: #54677c;
-    margin-top: 3px;
+    font-size: 13px;
+    color: var(--ui-muted);
+    margin-top: var(--s1);
     font-weight: 400;
     line-height: 1.4;
   }
@@ -270,32 +278,44 @@
     place-items: center;
     width: 46px;
     height: 46px;
-    border-radius: 12px;
-    color: #ad343a;
-    background: #fce9e9;
-    font-size: 11.5px;
+    border-radius: var(--ui-radius);
+    color: var(--ui-danger);
+    background: var(--ui-danger-tint);
+    font-size: 12px;
   }
   .file-choices [data-format='word'] b {
-    color: #2957b9;
-    background: #e2effe;
+    color: var(--ui-blue);
+    background: var(--ui-tint);
   }
   .file-choices [data-format='txt'] b {
-    color: #056459;
-    background: #d9f5ef;
+    color: var(--ui-teal);
+    background: var(--ui-mint);
   }
 }
 @media screen and (min-width: 961px) {
   body:not(.previewing) .design-links {
-    border-radius: 11px;
     display: flex;
-    background: white;
-    padding: 2px;
-    box-shadow:
-      0 1px 4px #183b700f,
-      0 0 0 1px #2038580a;
+  }
+  .tools .zoom button {
+    height: var(--ui-control-compact);
+  }
+  .tools .zoom .icon-btn {
+    width: var(--ui-control-compact);
+  }
+  .tools :is(.writing-trigger, .review-btn) {
+    min-height: var(--s10);
+    font-size: 13px;
   }
   body:not(.previewing) #workspace .tools {
     min-width: min(100%, 794px);
+  }
+  /* Leave space for “Halaman 10 dari 10” alongside the longer tool labels. */
+  .tools:lang(id) .design-links button {
+    padding-inline: var(--s1);
+    gap: var(--s1);
+  }
+  .tools:lang(id) .writing-trigger {
+    padding-inline: var(--s1);
   }
   body:not(.previewing) main > #companion {
     margin-top: 0;
@@ -325,28 +345,31 @@
   }
 }
 @media screen and (max-width: 960px) {
+  #sidebar .tabs {
+    margin-right: var(--s12);
+  }
   .tools .writing-trigger {
     margin-left: auto;
   }
   body:not(.previewing) .phone-start {
     display: flex;
-    margin: 0 auto 9px;
+    margin: 0 auto var(--s2);
     max-width: 794px;
-    gap: 8px;
+    gap: var(--s2);
     align-items: center;
     justify-content: center;
   }
   .phone-start > button {
-    background: #fff;
-    border: 1px solid #d5e1ef;
-    min-height: 44px;
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-line);
+    border-radius: var(--ui-radius);
+    min-height: var(--ui-control-height);
     flex: 1;
     padding-inline: 3px;
   }
   .phone-start > [data-action] {
-    color: #184cb7;
+    color: var(--ui-blue-hover);
     background: var(--ui-tint);
-    border-color: #c5d9f9;
   }
   .tools .review-btn {
     padding-inline: 5px;
@@ -355,39 +378,18 @@
 }
 @media screen and (max-width: 760px) {
   .bar #file-formats {
-    margin-left: -7px;
-    padding-inline: 7px;
+    min-width: var(--ui-control-compact);
   }
   .bar #download {
     padding-inline: 8px;
   }
-  #companion .companion-group button {
-    min-height: 46px;
-  }
-}
-@media screen and (max-width: 540px) {
-  .bar #file-formats {
-    margin-left: -5px;
-  }
-  .bar .actions {
-    gap: 5px;
-  }
-  .bar #download {
-    padding-inline: 7px;
-  }
   .tools .review-btn {
-    min-height: 44px;
+    min-height: var(--ui-control-height);
   }
 }
 @media screen and (max-width: 390px) {
   .bar #download svg {
     display: none;
-  }
-  .bar #file-formats {
-    padding-inline: 6px;
-  }
-  .bar #download {
-    padding-inline: 8px;
   }
   .tools .review-btn {
     padding-inline: 4px;
@@ -420,11 +422,8 @@
     display: none;
   }
   .phone-start .icon-btn {
-    width: 44px;
-    height: 44px;
-  }
-  .phone-start > button {
-    font-size: 13px;
+    width: var(--ui-control-height);
+    height: var(--ui-control-height);
   }
   .phone-start > button:first-child {
     background: var(--ui-blue);
@@ -444,18 +443,18 @@
     bottom: calc(var(--edit-bar) + 108px);
   }
   .bar :is(#download, #preview, #file-formats, #ai-access, .library-link) {
-    min-height: 44px;
+    min-height: var(--ui-control-height);
   }
-  .bar #file-formats {
-    min-width: 38px;
-  }
-  .bar #preview {
-    width: 42px;
+  .bar :is(#file-formats, #preview) {
+    min-width: var(--ui-control-height);
   }
   .bar #status:not(.error) {
     color: var(--ui-teal);
   }
   @media (max-width: 365px) {
+    .bar :is(#file-formats, #preview) {
+      min-width: var(--s10);
+    }
     .phone-start > button svg {
       display: none;
     }
@@ -490,7 +489,7 @@
 @media screen {
   #controls [data-action='letter-field'][aria-current] {
     background: var(--ui-tint);
-    color: #144da9;
+    color: var(--ui-blue-hover);
     box-shadow: inset 3px 0 var(--ui-blue);
   }
   .tools .page-info {
@@ -508,14 +507,17 @@
 }
 @media screen and (max-width: 1239px) {
   #sidebar .tabs {
-    gap: 1px;
+    gap: 2px;
+    margin-left: var(--s4);
+  }
+  @media (min-width: 961px) {
+    #sidebar .tabs {
+      margin-right: var(--s4);
+    }
   }
   #sidebar .tabs button {
-    min-width: 0;
-    flex: 1;
-    width: auto;
+    padding-inline: 2px;
     font-size: 13px;
-    min-height: 40px;
   }
   #sidebar .tabs svg {
     display: none;
@@ -551,61 +553,14 @@
   }
 }
 
-/* A single trigger shape for document filtering, design and writing help. */
-:is(#controls, #dashboard, dialog) select:not([multiple]) {
-  border: 1px solid #becfe1;
-  border-radius: var(--ui-radius);
-  background: var(--ui-surface) var(--ui-chevron) no-repeat right 12px center/18px;
-  color: var(--ui-ink);
-  min-height: 44px;
-  font: 530 14px/1.4 var(--ui-font);
-  padding: 10px 38px 10px 14px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  cursor: pointer;
-  transition:
-    border-color var(--ui-fast),
-    box-shadow var(--ui-fast);
-}
-:is(#controls, #dashboard, dialog) select:hover {
-  border-color: #7197c7;
-}
-:is(#controls, #dashboard, dialog) select:focus-visible {
-  outline: 2px solid var(--ui-focus);
-  outline-offset: 2px;
-}
-:is(#controls, #dashboard, dialog) select:open {
-  border-color: #5483df;
-  box-shadow: 0 0 0 3px #e1ecff;
-}
-#dashboard #desk-sort {
-  padding-left: 44px;
-  background-image:
-    var(--ui-chevron),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23254da0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h12M3 11h8M3 16h4M18 10v10m-4-4 4 4 4-4'/%3E%3C/svg%3E");
-  background-position:
-    right 12px center,
-    left 14px center;
-  background-size: 18px;
-}
-@media (max-width: 540px) {
-  #dashboard #desk-sort {
-    padding-left: var(--s3);
-    background-image: var(--ui-chevron);
-  }
-  :is(#controls, #dashboard, dialog) select:not([multiple]) {
-    padding-right: 29px;
-    background-position: right 7px center;
-  }
-}
 @media (pointer: coarse) {
   #controls .nav-row {
     grid-template-columns: 40px minmax(0, 1fr) 40px;
   }
   #controls .nav-row .icon-btn,
   #controls .nav-row .fixed {
-    width: 40px;
-    height: 44px;
+    width: var(--s10);
+    height: var(--ui-control-height);
   }
   #controls .jump {
     font-size: 14px;
@@ -613,39 +568,6 @@
   #controls .jump svg {
     display: none;
   }
-  .tabs button,
-  .size-switch button,
-  .design-switch,
-  .add-letter {
-    min-height: 44px;
-  }
-}
-#ai-access {
-  min-height: 38px;
-  padding: 6px 11px;
-  border: 1px solid #beded9;
-  background: var(--ui-mint);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ui-teal);
-  white-space: nowrap;
-  gap: 6px;
-  flex: none;
-}
-#ai-access[hidden],
-#ai-access b:empty {
-  display: none;
-}
-#ai-access:hover {
-  background: #d2f2eb;
-}
-#ai-access svg {
-  height: 17px;
-  width: 17px;
-}
-#ai-access b {
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
 }
 /* Keep the home icon and make room for the draft name and storage status. */
 @media (min-width: 761px) and (max-width: 1280px) {
@@ -663,17 +585,6 @@
     overflow: hidden;
   }
 }
-@media (max-width: 1000px) {
-  .desk-nav .desk-width:has(#ai-access) {
-    width: 94%;
-    gap: 6px;
-  }
-}
-@media (max-width: 940px) {
-  .desk-nav nav .ui-button {
-    padding-inline: 7px;
-  }
-}
 @media (max-width: 760px) {
   .bar #ai-access {
     padding: 5px;
@@ -686,19 +597,5 @@
     height: 1px;
     clip-path: inset(50%);
     overflow: hidden;
-  }
-}
-@media (max-width: 410px) {
-  .desk-nav #ai-access {
-    padding-inline: 8px;
-  }
-  .desk-nav .desk-width:has(#ai-access) > a {
-    gap: 4px;
-    font-size: 17px;
-  }
-}
-@media (max-width: 365px) {
-  .desk-nav #ai-access svg {
-    display: none;
   }
 }

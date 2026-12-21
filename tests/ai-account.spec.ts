@@ -166,6 +166,13 @@ test('blocked sign-in can be retried in Indonesian on a narrow screen', async ({
     { times: 1 },
   )
   await page.goto('/dashboard/')
+  const headerRow = () =>
+    trigger(page).evaluate(async (button) => {
+      await document.fonts.ready
+      const brand = document.querySelector('.desk-nav a')!
+      return Math.abs(button.getBoundingClientRect().top - brand.getBoundingClientRect().top)
+    })
+  expect(await headerRow()).toBeLessThanOrEqual(1)
   await trigger(page).click()
   const box = account(page)
   await expect(box).toHaveAccessibleName('Akun AI')
@@ -177,6 +184,7 @@ test('blocked sign-in can be retried in Indonesian on a narrow screen', async ({
   await box.getByRole('button', { name: 'Selesai' }).click()
   await expect(trigger(page)).toBeFocused()
   await expect(trigger(page)).toHaveAccessibleName(/Akun AI.*3\/3/)
+  expect(await headerRow()).toBeLessThanOrEqual(1)
   expect(calls).toEqual([])
 })
 

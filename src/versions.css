@@ -217,9 +217,8 @@ dialog:has(.saved-content) {
 .version-panel .achievement-status {
   color: #106553;
 }
-.version-panel [data-confirm-delete],
 .version-panel [role='alert'] {
-  color: #aa2e38;
+  color: var(--ui-danger);
 }
 #achievement-form label {
   display: block;

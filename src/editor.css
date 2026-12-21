@@ -3,29 +3,28 @@
 }
 .jump[aria-current='location'],
 .jump[aria-current='location'] svg {
-  color: #1f47bd;
+  color: var(--ui-blue-hover);
   font-weight: 600;
 }
 #next-hint {
   display: block;
-  margin-top: 4px;
-  color: #304979;
-  font-size: 11.5px;
+  margin-top: var(--s1);
+  color: var(--ui-muted);
+  font-size: 12px;
   font-weight: 600;
 }
 .add-letter {
-  color: #34476a;
-  padding: 0 10px;
+  color: var(--ui-text);
+  padding: 0 var(--s2);
   margin: var(--s2) 0;
   width: 100%;
-  min-height: 44px;
+  min-height: var(--ui-control-height);
   font-size: 13px;
   font-weight: 500;
-  gap: 10px;
-  border-radius: 8px;
+  gap: var(--s2);
 }
 .add-letter:hover {
-  background: #f3f6fb;
+  background: var(--ui-canvas);
 }
 .add-letter svg:last-child {
   margin-left: auto;
@@ -52,27 +51,25 @@
     flex-basis: 100%;
     margin-top: -8px;
     text-align: center;
-    color: #39517b;
+    color: var(--ui-muted);
     line-height: 1.4;
     font-size: 12px;
   }
   .letter-nav button {
-    min-height: 44px;
+    min-height: var(--ui-control-height);
     gap: 6px;
-    color: #2d4c92;
+    color: var(--ui-blue-hover);
     font-size: inherit;
   }
 }
 .typeface {
   display: block;
-  margin-bottom: 22px;
-  font-size: 13.5px;
-  font-weight: 500;
+  margin-bottom: var(--s5);
+  font: var(--ui-label);
 }
 .typeface select {
   margin-top: var(--s2);
   width: 100%;
-  font: inherit;
 }
 #resume.letter .paragraph {
   --lead: calc(var(--gap) * 0.72);
@@ -108,12 +105,12 @@
   font-size: 13px;
 }
 .page-breaks span {
-  color: #34476a;
+  color: var(--ui-text);
 }
 #trial small {
   display: block;
   font-size: 12px;
-  color: #34476a;
+  color: var(--ui-text);
   overflow-wrap: anywhere;
 }
 @media (max-width: 420px) {
@@ -128,15 +125,24 @@
 }
 .format-bar button {
   font-size: 16px;
-  color: #34476a;
-  width: 36px;
-  height: 34px;
-  border-radius: 7px;
+  color: var(--ui-text);
+  width: var(--ui-control-compact);
+  height: var(--ui-control-compact);
+  border-radius: var(--ui-radius-inner);
 }
-.format-bar button[aria-pressed='true'],
 .format-bar button:enabled:hover {
-  background: #e5eaff;
-  color: #173cba;
+  background: var(--ui-tint);
+  color: var(--ui-blue-hover);
+}
+.format-bar button[aria-pressed='true']:enabled {
+  background: var(--ui-blue);
+  color: white;
+}
+@media (forced-colors: active) {
+  .format-bar button[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
 }
 .format-bar button:disabled {
   opacity: 0.45;
@@ -148,22 +154,18 @@
 #selection-tools {
   position: fixed;
   z-index: 8;
-  padding: 4px;
-  background: white;
-  border-radius: 11px;
-  border: 1px solid #d6deef;
-  box-shadow: 0 2px 15px #14254a25;
+  padding: var(--s1);
+  background: var(--ui-surface);
+  border-radius: var(--ui-radius);
+  border: 1px solid var(--ui-line);
+  box-shadow: var(--ui-pop-shadow);
 }
 #touch-editor .format-bar {
   margin: 4px 0 0;
   gap: 6px;
 }
-#touch-editor .format-bar button {
-  background: #eef3fb;
-}
-#touch-editor .format-bar button[aria-pressed='true'] {
-  background: #2548a4;
-  color: white;
+#touch-editor .format-bar button:not([aria-pressed='true']) {
+  background: var(--ui-canvas);
 }
 #touch-editor .format-bar button:last-child {
   margin-left: auto;
@@ -175,16 +177,12 @@
   min-height: 34px;
 }
 .link-dialog label {
-  font-size: 14px;
+  font: var(--ui-label);
 }
 .link-dialog input {
   display: block;
-  margin-top: 10px;
+  margin-top: var(--s2);
   width: 100%;
-  font-size: 16px;
-  padding: 10px;
-  border: 1px solid #8998b0;
-  border-radius: 8px;
 }
 .link-dialog footer {
   display: flex;
@@ -193,7 +191,7 @@
   flex-wrap: wrap;
 }
 .link-dialog [role='alert'] {
-  color: #983033;
+  color: var(--ui-danger);
 }
 @media print {
   #selection-tools {
@@ -201,11 +199,11 @@
   }
 }
 .foot [data-action='language'] {
-  border: 1px solid #d9e0ec;
-  border-radius: 8px;
-  min-height: 34px;
-  gap: 5px;
-  padding: 0 8px;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius-inner);
+  min-height: var(--ui-control-compact);
+  gap: var(--s1);
+  padding: 0 var(--s2);
   font-size: 12px;
   font-weight: 600;
 }
@@ -213,7 +211,19 @@
   width: 16px;
 }
 .foot {
-  padding-inline: 16px 12px;
+  padding: var(--s3) var(--s2) var(--s3) var(--s4);
+  color: var(--ui-muted);
+}
+.foot button {
+  min-height: var(--ui-control-height);
+}
+.foot [data-action='help'] {
+  gap: 6px;
+}
+@media (pointer: coarse) {
+  .foot [data-action='language'] {
+    min-height: var(--ui-control-height);
+  }
 }
 :lang(id) #touch-editor footer {
   flex-wrap: wrap;
@@ -269,7 +279,7 @@
   .link-dialog footer .btn {
     padding: 0 8px;
     font-size: 13px;
-    min-height: 36px;
+    min-height: var(--ui-control-compact);
   }
 }
 
@@ -294,7 +304,7 @@
   gap: 8px;
   font-weight: 500;
   font-size: 13px;
-  min-height: 40px;
+  min-height: var(--ui-control-height);
   cursor: pointer;
 }
 #section-icons {
@@ -341,14 +351,12 @@ dialog .review-note {
 .review-more summary {
   cursor: pointer;
   padding: var(--s3) var(--s2);
-  border-radius: 8px;
+  border-radius: var(--ui-radius);
   color: var(--ui-blue);
-  font-size: 14px;
-  line-height: 1.45;
-  font-weight: 600;
+  font: var(--ui-label);
 }
 .review-more summary:focus-visible {
-  outline: 2px solid var(--ui-focus);
+  outline: var(--ui-ring);
   outline-offset: 2px;
 }
 .review-heading {

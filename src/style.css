@@ -64,7 +64,7 @@ body {
 }
 :is(a, button, input, textarea, select):focus-visible,
 .swatches button:focus-visible {
-  outline: 3px solid var(--ui-focus);
+  outline: var(--ui-ring);
   outline-offset: 2px;
 }
 .icon-btn:disabled {
@@ -185,22 +185,22 @@ svg {
   width: 20px;
   height: 20px;
 }
-.btn {
-  font-size: 13.5px;
-  height: 40px;
+.bar .btn {
+  font: var(--ui-label);
+  height: var(--ui-control-height);
   min-height: 0;
 }
 .icon-btn:hover:not(:disabled),
 .nav-row:hover,
-.choice:hover {
-  background: #f3f6fc;
+.choice:enabled:hover {
+  background: var(--ui-tint);
   color: var(--blue);
 }
 .icon-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 7px;
-  color: #526079;
+  width: var(--ui-control-compact);
+  height: var(--ui-control-compact);
+  border-radius: var(--ui-radius-inner);
+  color: var(--ui-muted);
   flex-shrink: 0;
 }
 main {
@@ -215,34 +215,6 @@ main {
   border-right: 1px solid var(--border);
   flex-shrink: 0;
   z-index: 3;
-}
-.tabs {
-  background: var(--ui-canvas);
-  margin: var(--s5) var(--s5) 0;
-  padding: 4px;
-  border-radius: 10px;
-}
-.tabs button {
-  width: 50%;
-  color: #5c697e;
-  min-height: 40px;
-  font-size: 13.5px;
-  border-radius: 7px;
-  font-weight: 600;
-  gap: 7px;
-}
-.tabs [aria-pressed='true'] {
-  background: white;
-  color: var(--blue);
-  box-shadow:
-    0 1px 4px #10234517,
-    0 0 1px #10234526;
-}
-.tabs button:hover {
-  color: var(--blue);
-}
-.tabs svg {
-  width: 17px;
 }
 #controls {
   padding: var(--s6) var(--s5);
@@ -815,27 +787,17 @@ body.previewing .page-info {
 }
 dialog {
   width: min(440px, calc(100% - 28px));
-  border: 0;
-  border-radius: var(--ui-card);
-  padding: clamp(16px, 4vw, 24px);
-  color: var(--ui-ink);
-  box-shadow: var(--ui-pop-shadow);
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  max-height: 88dvh;
-}
-dialog::backdrop {
-  background: #0f284759;
 }
 dialog header {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--s3);
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: var(--s4);
 }
 dialog h2 {
-  font-size: 19px;
+  font: var(--ui-heading);
+  letter-spacing: -0.025em;
   overflow-wrap: anywhere;
 }
 dialog p {
@@ -844,15 +806,15 @@ dialog p {
   margin-bottom: 14px;
 }
 dialog input {
-  border: 1px solid #c7d1e1;
+  border: 1px solid var(--ui-control-border);
   width: 100%;
   padding: 10px;
   border-radius: var(--ui-radius);
   margin: var(--s2) 0 var(--s4);
 }
 dialog header > .icon-btn {
-  width: 36px;
-  height: 36px;
+  width: var(--ui-control-compact);
+  height: var(--ui-control-compact);
   color: var(--ui-muted);
   background: var(--ui-canvas);
   border-radius: 50%;
@@ -861,21 +823,23 @@ dialog header > .icon-btn:hover {
   color: var(--ui-blue);
   background: var(--ui-tint);
 }
-dialog input:not([type='checkbox'], [type='file'], [type='radio']),
+dialog input:is(:not([type]), [type='text'], [type='search'], [type='email'], [type='url'], [type='number']),
 dialog textarea {
-  font: 400 16px/1.45 var(--ui-font);
-  min-height: 44px;
+  font: var(--ui-body);
+  min-height: var(--ui-control-height);
   color: var(--ui-ink);
-  padding: 10px var(--s3);
+  padding: 9px var(--s3);
+  border: 1px solid var(--ui-control-border);
+  border-radius: var(--ui-radius);
 }
-dialog :is(input, textarea)[aria-invalid='true'] {
-  border-color: var(--ui-danger);
+dialog :is(input, textarea):enabled:hover {
+  border-color: var(--ui-control-hover);
 }
 dialog [role='alert'] {
   overflow-wrap: anywhere;
 }
-dialog :where(.choice, .btn):disabled {
-  opacity: 0.68;
+dialog .choice:disabled {
+  color: var(--ui-muted);
   cursor: not-allowed;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -893,12 +857,10 @@ dialog :where(.choice, .btn):disabled {
   width: 100%;
   justify-content: start;
   padding: var(--s3);
-  min-height: 46px;
-  border-radius: 10px;
+  min-height: var(--ui-control-height);
+  border-radius: var(--ui-radius);
   gap: var(--s3);
-  font-size: 14px;
-  line-height: 1.45;
-  font-weight: 560;
+  font: var(--ui-label);
   white-space: normal;
   overflow-wrap: anywhere;
   text-align: left;
@@ -910,9 +872,19 @@ dialog :where(.choice, .btn):disabled {
   margin-left: auto;
   width: 15px;
 }
-.choice[data-action^='delete'],
-.choice[data-action^='delete'] svg {
+.choice:is(
+    [data-action^='delete'],
+    [data-action='purge'],
+    [data-action='forget'],
+    [data-action='discard-edits']
+  ):enabled {
   color: var(--ui-danger);
+  & svg {
+    color: inherit;
+  }
+  &:hover {
+    background: var(--ui-danger-tint);
+  }
 }
 #toast {
   position: fixed;
@@ -943,9 +915,6 @@ dialog :where(.choice, .btn):disabled {
   }
   .title-area {
     padding-left: 18px;
-  }
-  .tabs {
-    margin: 20px 15px 0;
   }
   #controls {
     padding: 25px 15px;
@@ -1007,8 +976,8 @@ dialog :where(.choice, .btn):disabled {
   .title-area {
     display: none;
   }
-  .btn {
-    height: 36px;
+  .bar .btn {
+    height: var(--ui-control-compact);
     padding: 0 10px;
     font-size: 12.5px;
     gap: 6px;

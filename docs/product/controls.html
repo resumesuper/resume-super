@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Interface reference · ResumeSuper</title>
+    <!-- Local Vite reference only. It loads the shared CSS and no application code. -->
+    <link rel="stylesheet" href="/src/system.css" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        src: url('/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2');
+      }
+      @font-face {
+        font-family: 'DM Sans';
+        font-weight: 700;
+        src: url('/node_modules/@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff2');
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--ui-canvas);
+        color: var(--ui-ink);
+        font: var(--ui-body);
+      }
+      main {
+        width: min(92%, 960px);
+        margin: var(--s10) auto;
+      }
+      header,
+      section,
+      dialog form {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--s3);
+      }
+      header {
+        font: var(--ui-heading);
+        letter-spacing: -0.05em;
+      }
+      header b {
+        color: var(--ui-teal);
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font: 700 clamp(32px, 5vw, 52px)/1.12 var(--ui-display);
+        letter-spacing: -0.05em;
+        margin: var(--s8) 0 var(--s2);
+      }
+      h2 {
+        font: var(--ui-heading);
+        letter-spacing: -0.025em;
+      }
+      p {
+        color: var(--ui-text);
+        max-width: 60ch;
+      }
+      section {
+        padding: var(--s6) 0;
+        border-bottom: 1px solid var(--ui-line);
+      }
+      section h2 {
+        flex: 1 0 100%;
+      }
+      label {
+        display: grid;
+        gap: var(--s2);
+        font: var(--ui-label);
+        flex: 1 1 220px;
+        min-width: 0;
+      }
+      .ui-tabs {
+        width: fit-content;
+      }
+      .ui-tabs button {
+        flex: auto;
+      }
+      .brand {
+        background: var(--ai-wash);
+        padding: var(--s5);
+        border-radius: var(--ui-card);
+        border: 0;
+        margin-top: var(--s6);
+      }
+      .brand h2 {
+        flex: 1 1 200px;
+        color: var(--ai-ink);
+      }
+      .brand p {
+        flex-basis: 100%;
+      }
+      #status {
+        margin-top: var(--s4);
+        min-height: 1.5em;
+        color: var(--ui-teal);
+      }
+      dialog {
+        width: min(400px, 92%);
+      }
+      dialog p {
+        margin: var(--s3) 0 var(--s6);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img alt="" src="/mark.svg" width="34" height="34" /><span>Resume<b>Super</b></span>
+      </header>
+      <h1>Interface reference</h1>
+      <p>
+        Try the shared controls with a keyboard, mouse or touch. These examples use fictional data. Nothing is
+        saved or sent.
+      </p>
+      <section>
+        <h2>Getting started</h2>
+        <button class="ui-button ui-primary ui-large">Continue editing</button>
+        <button class="ui-button ui-large">New resume</button>
+      </section>
+      <section>
+        <h2>Actions and feedback</h2>
+        <button class="ui-button ui-primary">Save changes</button>
+        <button class="ui-button">Preview</button>
+        <button class="ui-button ui-quiet">Cancel</button>
+        <button class="ui-button ui-danger" id="remove" aria-haspopup="dialog">Delete copy</button>
+        <button class="ui-button" disabled>Undo</button>
+        <button class="ui-icon" aria-label="Add a section">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M4 12h16M12 4v16" />
+          </svg>
+        </button>
+      </section>
+      <section>
+        <h2>Document filters</h2>
+        <div class="ui-tabs ui-segmented" role="group" aria-label="Document type">
+          <button aria-pressed="true">All</button>
+          <button aria-pressed="false">Resumes</button>
+          <button aria-pressed="false">Cover letters</button>
+        </div>
+      </section>
+      <section>
+        <h2>Fields and validation</h2>
+        <label>Document title<input class="ui-input" value="Design internship" /></label>
+        <label
+          >Page size<select class="ui-input">
+            <option>A4</option>
+            <option>US Letter</option>
+          </select></label
+        >
+        <label
+          >Enter a valid email<input type="email" class="ui-input" aria-invalid="true" value="rae@"
+        /></label>
+      </section>
+      <section class="brand">
+        <img src="/intelligence.svg" alt="" width="60" height="60" />
+        <h2>ResumeSuper AI</h2>
+        <button class="ui-button ui-ai">Try the AI demo</button>
+        <p>
+          Use the mark for AI assistance. Keep the review step and consent text readable alongside each
+          request.
+        </p>
+      </section>
+      <p id="status" role="status"></p>
+    </main>
+    <dialog aria-labelledby="question">
+      <h2 id="question">Delete this copy?</h2>
+      <p>Your original resume will stay in My documents.</p>
+      <form method="dialog">
+        <button class="ui-button" autofocus>Cancel</button>
+        <button class="ui-button ui-danger">Delete copy</button>
+      </form>
+    </dialog>
+    <script>
+      const statusLine = document.querySelector('#status')
+      document.addEventListener('click', (event) => {
+        const button = event.target.closest('button')
+        if (!button) return
+        if (button.id === 'remove') return document.querySelector('dialog').showModal()
+        if (button.hasAttribute('aria-pressed')) {
+          for (const item of button.parentElement.children)
+            item.setAttribute('aria-pressed', String(item === button))
+        }
+        statusLine.textContent =
+          'Sample action · ' + (button.getAttribute('aria-label') || button.textContent)
+      })
+      document.querySelector('[type=email]').oninput = (event) => {
+        const input = event.target
+        input.setAttribute('aria-invalid', String(!input.validity.valid))
+      }
+    </script>
+  </body>
+</html>

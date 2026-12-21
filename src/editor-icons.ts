@@ -3,7 +3,6 @@
 import * as lucide from 'lucide'
 
 const icons = {
-  spark: lucide.Sparkles,
   link: lucide.Link2,
   library: lucide.FolderOpen,
   copy: lucide.Copy,
@@ -61,7 +60,7 @@ const icons = {
   spinner: lucide.LoaderCircle,
 }
 
-export type Icon = keyof typeof icons
+export type Icon = keyof typeof icons | 'spark'
 
 export function editorIconSheet() {
   // Only static shapes from the bundled library enter this template.
@@ -74,5 +73,6 @@ export function editorIconSheet() {
     })
     return `<g id="${key}">${paths.join('')}</g>`
   })
-  return `<svg>${groups.join('')}</svg>`
+  // The AI mark is shared with home and only used in application controls.
+  return `<svg>${groups.join('')}<g id="spark"><image href="/intelligence.svg" width="24" height="24"/></g></svg>`
 }

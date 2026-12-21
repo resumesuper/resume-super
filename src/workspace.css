@@ -17,20 +17,22 @@
 }
 .library-link,
 .review-btn {
-  color: #445570;
-  border-radius: 7px;
-  gap: 7px;
-  padding: 8px;
+  color: var(--ui-text);
+  border-radius: var(--ui-radius);
+  gap: var(--s2);
+  padding: var(--s2);
   font-size: 13px;
 }
 .library-link {
-  margin: 0 -9px 0 -4px;
+  min-height: var(--ui-control-height);
+  margin: 0 -8px 0 -4px;
+  font-weight: 600;
 }
 .library-link:hover,
 .review-btn:hover,
 #status:hover {
-  color: var(--blue);
-  background: var(--pale);
+  color: var(--ui-blue-hover);
+  background: var(--ui-tint);
 }
 #hint #guide-text {
   color: inherit;
@@ -39,13 +41,10 @@
 /* Personal drafts put contextual help above the section list so the
    selected field's advice is in view on shorter laptop screens. */
 #hint:first-child {
-  margin: -6px -4px 20px;
-  padding: 13px 10px 13px 12px;
-  gap: 7px;
-  color: #334b73;
-  background: #f0f5ff;
-  border-radius: 12px;
-  line-height: 1.5;
+  margin: -6px 0 var(--s5);
+  padding: var(--s3);
+  gap: var(--s2);
+  border-radius: var(--ui-radius);
   overflow-wrap: anywhere;
 }
 #hint:first-child > span svg {
@@ -56,30 +55,31 @@
   margin-left: auto;
 }
 #hint:first-child .icon-btn:hover {
-  background: #dce9ff;
+  background: var(--ui-tint);
 }
 #status {
-  border-radius: 6px;
+  border-radius: var(--ui-radius-inner);
   min-width: max-content;
   padding: 6px;
   font-weight: 400;
 }
 #status:not(.error) svg {
-  color: #23766b;
+  color: var(--ui-teal);
 }
 @media screen and (min-width: 961px) {
   body:not(.example-mode) #status:not(.error) {
-    background: #eef8f5;
-    color: #216252;
-    border-radius: 8px;
-    padding-inline: 10px;
+    background: var(--ui-mint);
+    color: var(--ui-teal);
+    min-height: var(--ui-control-compact);
+    padding-inline: var(--s2);
+    font-weight: 550;
   }
   body:not(.example-mode) #status:not(.error):hover {
     background: #dff3ec;
   }
 }
 .example-mode #status:not(.error) svg {
-  color: #506793;
+  color: var(--ui-muted);
 }
 #notice {
   display: flex;
@@ -93,8 +93,8 @@
   left: 50%;
   bottom: 16px;
   transform: translateX(-50%);
-  border-radius: 12px;
-  padding: 12px 16px;
+  border-radius: var(--ui-radius);
+  padding: var(--s3) var(--s4);
   background: #fff4df;
   color: #67391d;
   border: 1px solid #f0d598;
@@ -120,9 +120,6 @@
   }
 }
 @media screen {
-  #workspace {
-    background: #eef1f6;
-  }
   #sidebar {
     box-shadow: 3px 0 10px #1d335005;
   }
@@ -134,44 +131,38 @@
   }
 }
 .tools {
-  gap: 10px;
-  background: #eef1f6;
+  color: var(--ui-muted);
 }
 .tools .writing-trigger,
 .review-btn,
 .mobile-tools {
   font-weight: 600;
 }
-.tools .writing-trigger {
-  color: #344b76;
-}
 .tools .writing-trigger svg {
   color: #9d5913;
   fill: #ffe8b2;
 }
+.design-links,
+.zoom {
+  background: var(--ui-surface);
+  padding: 2px;
+  border-radius: var(--ui-radius);
+  box-shadow:
+    var(--ui-shadow),
+    0 0 0 1px var(--ui-line);
+}
 .zoom {
   margin-left: 0;
-  background: white;
-  padding: 2px;
-  border-radius: 10px;
-  box-shadow:
-    0 1px 3px #152b5110,
-    0 0 0 1px #2038580d;
+}
+.zoom button {
+  border-radius: var(--ui-radius-inner);
 }
 .zoom button:hover:not(:disabled) {
-  background: var(--pale);
-  color: #2148c4;
-}
-.review-btn {
-  margin-left: auto;
-  color: #2244b6;
-  font-size: 12.5px;
+  background: var(--ui-tint);
+  color: var(--ui-blue-hover);
 }
 .review-btn svg {
   width: 16px;
-}
-.review-btn:hover {
-  background: white;
 }
 .tools button:focus-visible {
   outline-offset: -2px;
@@ -193,16 +184,6 @@
 }
 body.previewing .review-end {
   display: none;
-}
-/* Make a clean draft the first action on the example. */
-.example-mode:not(.previewing) #download {
-  background: white;
-  color: var(--blue);
-  border-color: #acbff0;
-  box-shadow: none;
-}
-.example-mode:not(.previewing) #download:hover {
-  background: var(--pale);
 }
 .close-tools {
   display: none;
@@ -264,13 +245,13 @@ body.trying .actions {
   width: 100%;
   text-align: left;
   justify-content: start;
-  gap: 15px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  margin: 0 0 22px;
-  padding: 12px;
-  background: #f8faff;
-  color: var(--ink);
+  gap: var(--s3);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  margin: 0 0 var(--s5);
+  padding: var(--s3);
+  background: var(--ui-canvas);
+  color: var(--ui-ink);
 }
 .active-design:has(+ [data-shortcut='formats']) {
   margin-bottom: var(--s3);
@@ -306,34 +287,27 @@ body.trying .actions {
 }
 .active-design > svg {
   margin-left: auto;
-  color: #607398;
-  width: 15px;
+  color: var(--ui-muted);
+  width: 16px;
 }
 .active-design:hover {
-  background: var(--pale);
-  border-color: #aebff1;
+  background: var(--ui-tint);
+  border-color: var(--ui-control-hover);
 }
 .size-switch {
-  display: flex;
-  background: #f3f6fb;
-  border-radius: 8px;
-  padding: 3px;
-  margin: 0 0 22px;
+  margin: 0 0 var(--s5);
 }
 .size-switch button {
-  width: 50%;
-  height: 31px;
-  color: var(--slate);
+  min-height: var(--ui-control-compact);
   font-size: 13px;
-  border-radius: 6px;
 }
-.size-switch [aria-pressed='true'] {
-  color: var(--blue);
-  background: white;
-  box-shadow: 0 1px 3px #1f427625;
+@media (pointer: coarse) {
+  .size-switch button {
+    min-height: var(--ui-control-height);
+  }
 }
 #controls:has(.active-design) h2 {
-  margin-bottom: 10px;
+  margin-bottom: var(--s2);
 }
 .swatches {
   margin: 15px 3px 24px;
@@ -441,14 +415,14 @@ dialog:has(.template-grid) header {
   text-align: left;
   white-space: normal;
   padding: 7px 12px 7px 9px;
-  border: 1px solid #e2e7f0;
-  border-radius: 10px;
-  color: #263858;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  color: var(--ui-text);
 }
 .template-card[aria-pressed='true'] {
-  border-color: #90aaf8;
-  background: #eff4ff;
-  color: #2347b2;
+  border-color: var(--ui-blue);
+  background: var(--ui-tint);
+  color: var(--ui-blue-hover);
 }
 .template-card:is(:hover, :focus-visible) {
   box-shadow: 0 0 0 1px var(--blue);
@@ -506,10 +480,10 @@ dialog:has(.template-grid) header {
   margin-right: 6px;
 }
 #trial .compare-design button {
-  color: #2548a4;
-  background: #eef4ff;
+  color: var(--ui-blue-hover);
+  background: var(--ui-tint);
   width: 42px;
-  height: 42px;
+  height: var(--ui-control-height);
 }
 #trial .compare-design button:hover {
   background: #dce7ff;
@@ -518,7 +492,7 @@ dialog:has(.template-grid) header {
   transform: rotate(180deg);
 }
 #trial:has(.compare-design) .btn {
-  height: 42px;
+  height: var(--ui-control-height);
 }
 @media (max-width: 550px) {
   #trial .compare-design {
@@ -536,7 +510,7 @@ dialog:has(.start-summary) {
   padding: 25px 28px 18px;
   overflow-wrap: anywhere;
   overscroll-behavior: contain;
-  border-radius: 20px;
+  border-radius: var(--ui-card);
 }
 dialog:has(.start-summary) header {
   margin-bottom: 5px;
@@ -618,8 +592,8 @@ dialog:has(.start-summary) h2 {
   font-size: 13px;
 }
 .start-options .choice {
-  border: 1px solid #dae1ee;
-  border-radius: 12px;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
   padding: 14px;
   font-size: 15px;
   font-weight: 620;
@@ -633,25 +607,25 @@ dialog:has(.start-summary) h2 {
   font-size: 13px;
 }
 .start-options .choice svg:first-child {
-  background: #eef2fa;
-  color: #445a86;
-  border-radius: 10px;
+  background: var(--ui-tint);
+  color: var(--ui-blue);
+  border-radius: var(--ui-radius-inner);
   width: 38px;
   height: 38px;
   padding: 8px;
 }
 .start-options [data-action='start-first'] svg:first-child {
-  background: #dcf5eb;
-  color: #186851;
+  background: var(--ui-mint);
+  color: var(--ui-teal);
 }
 .start-options [data-action='start-work'] svg:first-child {
   background: #ffeed8;
   color: #904d10;
 }
 .start-options .choice:is(:hover, :focus-visible) {
-  border-color: #92abef;
-  background: #f5f8ff;
-  color: #2148c4;
+  border-color: var(--ui-control-hover);
+  background: var(--ui-canvas);
+  color: var(--ui-blue-hover);
 }
 .start-files {
   display: flex;
@@ -662,14 +636,14 @@ dialog:has(.start-summary) h2 {
   gap: 12px;
 }
 .start-files .choice {
-  color: #344b72;
+  color: var(--ui-text);
   font-size: 13px;
-  border-radius: 9px;
-  min-height: 44px;
-  gap: 9px;
+  border-radius: var(--ui-radius);
+  min-height: var(--ui-control-height);
+  gap: var(--s2);
 }
 .start-files .choice:hover {
-  color: #2148c4;
+  color: var(--ui-blue-hover);
 }
 @media (max-width: 620px) {
   dialog:has(.start-summary) {
@@ -693,7 +667,6 @@ dialog:has(.start-summary) h2 {
     justify-content: space-between;
     align-items: center;
     padding: 6px;
-    border-radius: 10px;
   }
   .start-summary [data-action='browse-start'] {
     padding: 4px 3px;
@@ -726,7 +699,6 @@ dialog:has(.start-summary) h2 {
     padding: 10px;
     column-gap: 10px;
     font-size: 14px;
-    border-radius: 10px;
   }
   .start-options .choice[data-note] {
     grid-template-columns: 34px minmax(0, 1fr) 14px;
@@ -745,7 +717,7 @@ dialog:has(.start-summary) h2 {
     gap: 8px;
   }
   .start-files .choice {
-    background: #f2f5fb;
+    background: var(--ui-canvas);
     min-height: 50px;
     padding: 5px 9px;
     line-height: 1.35;
@@ -817,7 +789,7 @@ dialog:has(.start-summary) h2 {
 }
 .fine {
   margin: 14px 0 0;
-  color: #606f87;
+  color: var(--ui-muted);
   font-size: 12.5px;
   line-height: 1.6;
 }
@@ -859,10 +831,6 @@ dialog:has(.start-summary) h2 {
 dialog:has(.reading) {
   width: min(600px, calc(100% - 28px));
 }
-.choice[data-action='purge'],
-.choice[data-action='forget'] {
-  color: #ae3838;
-}
 @media (max-width: 1100px) {
   .library-link span {
     display: none;
@@ -894,11 +862,10 @@ dialog:has(.reading) {
   .panel .close-tools {
     position: absolute;
     display: flex;
-    top: 24px;
-    right: 9px;
-  }
-  .tabs {
-    margin-right: 49px;
+    top: var(--s6);
+    right: var(--s1);
+    height: var(--ui-control-height);
+    width: var(--s10);
   }
   .tools {
     gap: 8px;
@@ -1146,17 +1113,17 @@ dialog:has(.reading) {
       gap: 10px;
     }
     .welcome-actions .btn {
-      min-height: 44px;
-      border-radius: 10px;
+      min-height: var(--ui-control-height);
+      border-radius: var(--ui-radius);
     }
     .welcome-actions [data-action='import-start'] {
       display: flex;
-      color: #2f4469;
-      border-color: #d7d7d4;
+      color: var(--ui-ink);
+      border-color: var(--ui-line);
     }
     .welcome-actions [data-action='import-start']:hover {
-      color: #2348bf;
-      border-color: #95abe8;
+      color: var(--ui-blue-hover);
+      border-color: var(--ui-control-hover);
     }
     @media (max-width: 960px) {
       .welcome {

@@ -8,13 +8,16 @@ const root = $('#dashboard')
 const lang = () => document.documentElement.lang
 export type View = 'all' | 'resumes' | 'letters'
 
-function start(letters: boolean, welcome = false) {
-  const create = `<button class="ui-button ui-primary desk-new" data-action="new">${icon('plus')}New resume</button>`
-  const letter = `<button class="ui-button${letters ? ' ui-primary desk-new' : welcome ? ' ui-quiet' : ''}" data-action="new-letter">${icon('email')}New cover letter</button>`
+function start(letters: boolean, shown: number) {
+  const welcome = shown === 0
+  // When a single document is on display, give Open the primary treatment.
+  const main = ' desk-new' + (welcome ? ' ui-primary ui-large' : shown > 1 ? ' ui-primary' : '')
+  const create = `<button class="ui-button${main}" data-action="new">${icon('plus')}New resume</button>`
+  const letter = `<button class="ui-button${letters ? main : welcome ? ' ui-quiet' : ''}" data-action="new-letter">${icon('email')}New cover letter</button>`
   const importFile = `<button class="ui-button${welcome ? ' ui-quiet' : ''}" data-action="import-file">${icon('upload')}Import PDF or Word</button>`
   if (letters) return `<div class="desk-actions">${letter}</div>`
   if (!welcome) return `<div class="desk-actions">${create}${letter}${importFile}</div>`
-  return `<div class="desk-actions">${create}<button class="ui-button" data-action="guide" aria-haspopup="dialog">${icon('pencil')}Guide me</button></div>
+  return `<div class="desk-actions">${create}<button class="ui-button ui-large" data-action="guide" aria-haspopup="dialog">${icon('pencil')}Guide me</button></div>
     <div class="welcome-files">${importFile}${letter}</div>`
 }
 
@@ -88,11 +91,11 @@ export async function prepareDashboard(
         <div>
           <h1 tabindex="-1">${letters ? 'Write a cover letter' : warning ? title : count ? 'Start a new resume' : 'Create your first resume'}</h1>
           <p>${letters ? (!hasResumes ? 'Start a letter on its own. You can add a matching letter to any resume you create later.' : 'Start with a blank letter or match a resume you’ve already written. You can download each one separately.') : count ? 'Your previous work is in Trash. You can restore it at any time.' : 'Start with a blank page or answer a few questions to build your resume.'}</p>
-          ${start(letters, true)}
+          ${start(letters, 0)}
           ${letters ? `<div class="welcome-files"><button class="ui-button ui-quiet" data-action="new">${icon('plus')}New resume</button></div>` : ''}
         </div><img class="desk-art" src="${letters ? guide('letter') : '/desk.svg'}" alt="">
       </div><div class="desk-recovery">${local}${restore}</div>${letters ? '' : paths(true) + panel!.html}`
-        : `<div class="desk-line desk-title"><div><h1 tabindex="-1">${title}</h1>${local}</div>${trash ? '' : start(letters)}</div>${tabs}
+        : `<div class="desk-line desk-title"><div><h1 tabindex="-1">${title}</h1>${local}</div>${trash ? '' : start(letters, visible.length)}</div>${tabs}
         ${trash ? '<p>Open a document to restore it. Items stay here until you delete them permanently.</p>' : ''}
         ${panel?.html ?? `<div class="desk-none empty-list">${icon('delete')}Trash is empty.<button class="ui-button" data-action="library">Back to documents</button></div>`}
         ${trash || letters ? '' : paths()}`
@@ -100,7 +103,7 @@ export async function prepareDashboard(
     <div class="desk-footer" tabindex="-1"><div>${icon('lock')}<span>${snapshot ? 'Stored in this browser. Back up your work before clearing site data or changing devices.' : 'Local saving is unavailable. Download an editable backup before leaving.'}</span></div>
       ${drafts.length && snapshot ? `<button class="ui-button ui-quiet" data-action="all-backups">${icon('download')}${warning ? 'Back up readable documents' : 'Back up all'}</button>` : ''}
       ${empty ? '' : restore}
-      ${snapshot && (drafts.length || warning || snapshot.achievements) ? '<button class="ui-button ui-quiet" data-action="clear-local">Clear device</button>' : ''}
+      ${snapshot && (drafts.length || warning || snapshot.achievements) ? '<button class="ui-button ui-quiet ui-danger" data-action="clear-local">Clear device</button>' : ''}
     </div>
   </div>`
     document.title = t(title) + ' | ResumeSuper'

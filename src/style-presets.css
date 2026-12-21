@@ -1,15 +1,6 @@
 .style-presets {
   margin-bottom: var(--s5);
 }
-.style-presets button {
-  min-width: 0;
-  font-size: 12px;
-  line-height: 1.35;
-  font-weight: 500;
-  color: var(--ui-text);
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
 .style-presets .looks {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -18,11 +9,18 @@
 }
 .style-presets .looks button {
   position: relative;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--ui-text);
+  white-space: normal;
+  overflow-wrap: anywhere;
   flex-direction: column;
   gap: var(--s1);
   padding: 8px 1px 6px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--ui-radius-inner);
   background: linear-gradient(155deg, color-mix(in srgb, var(--look) 8%, white), white 82%);
 }
 .style-presets .looks span {
@@ -59,27 +57,15 @@
 .style-presets .spacing-choices {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-radius: 9px;
-  padding: 3px;
-  background: var(--ui-canvas);
 }
 .style-presets .spacing-choices button {
-  min-height: 36px;
-  padding: 4px 1px;
-  border-radius: 7px;
-}
-.style-presets .spacing-choices button:hover {
-  color: var(--blue);
-}
-.style-presets .spacing-choices [aria-pressed='true'] {
-  color: var(--blue);
-  font-weight: 600;
-  background: white;
-  box-shadow: var(--ui-shadow);
+  min-height: var(--ui-control-compact);
+  font-size: 12px;
+  white-space: normal;
 }
 @media (pointer: coarse) {
   .style-presets .spacing-choices button {
-    min-height: 44px;
+    min-height: var(--ui-control-height);
   }
 }
 @media (forced-colors: active) {

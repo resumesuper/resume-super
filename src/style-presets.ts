@@ -59,7 +59,7 @@ export function setupPresets(
         .join('')}
     </div>
     <h2 id="spacing-title">${local('Page spacing', 'Jarak dan margin')}</h2>
-    <div role="group" aria-labelledby="spacing-title" class="spacing-choices">
+    <div role="group" aria-labelledby="spacing-title" class="spacing-choices ui-tabs">
       ${spacing
         .map(({ id, gap, margin, label }) => {
           const description = local(

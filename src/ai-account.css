@@ -20,9 +20,16 @@
   margin-bottom: var(--s3);
 }
 #ai-account h2 {
-  font: 700 23px/1.2 var(--ui-display);
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font: var(--ui-heading);
   margin: 0;
   letter-spacing: -0.025em;
+}
+#ai-account h2 svg {
+  width: 32px;
+  height: 32px;
 }
 #ai-account .ui-icon {
   border-radius: 50%;
@@ -31,12 +38,12 @@
 #ai-account [data-summary] {
   padding: var(--s4);
   border-radius: var(--ui-radius);
-  background: var(--ui-tint);
+  background: var(--ai-wash);
 }
 #ai-account [data-remaining] {
   display: block;
   font: 700 18px/1.25 var(--ui-display);
-  color: var(--ui-blue-hover);
+  color: var(--ai-ink);
 }
 #ai-account p {
   margin: var(--s2) 0 0;
@@ -55,7 +62,7 @@
   border-radius: 4px;
 }
 #ai-account [data-credits] [data-left] {
-  background: var(--ui-blue);
+  background: var(--ai-spectrum);
 }
 #ai-account [data-reset] {
   font-size: 13px;
@@ -91,6 +98,13 @@
   white-space: normal;
   height: auto;
   padding-block: var(--s2);
+}
+#ai-account .ai-auth > .ui-button,
+#ai-account .ai-auth:not(:empty) ~ .account-actions [data-done] {
+  width: 100%;
+}
+#ai-account .ai-auth:not(:empty) + .ai-status:empty + .account-actions {
+  margin-top: var(--s2);
 }
 @media print {
   #ai-account {

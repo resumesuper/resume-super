@@ -31,7 +31,7 @@ export function starter() {
       <button class="ui-icon" data-scroll="earlier" aria-label="Previous layouts">${icon('back')}</button>
       <button class="ui-icon" data-scroll="later" aria-label="Next layouts">${icon('next')}</button></div>
     </div>
-    <div class="layout-filters"><div class="layout-filter ui-tabs" role="group" aria-labelledby="desk-layouts"><button aria-pressed="true" data-columns="all">All templates</button><button aria-pressed="false" data-columns="one">One column</button><button aria-pressed="false" data-columns="two">Two columns</button></div>
+    <div class="layout-filters"><div class="layout-filter ui-tabs ui-segmented" role="group" aria-labelledby="desk-layouts"><button aria-pressed="true" data-columns="all">All templates</button><button aria-pressed="false" data-columns="one">One column</button><button aria-pressed="false" data-columns="two">Two columns</button></div>
     ${familySelect()}</div>
     <button class="ui-button desk-skip">Skip templates</button>
     <div class="desk-rail"></div></section>`

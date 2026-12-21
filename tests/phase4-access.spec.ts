@@ -14,6 +14,8 @@ test('canceling a slow import cannot steal focus from a new phone draft', async 
     await hold
     await route.continue()
   })
+  // The shortcut is mounted before the editor toolbar is shown and focusable.
+  await expect(shortcut).toBeVisible()
   const loading = page.waitForRequest(importer)
   try {
     await shortcut.press('Enter')

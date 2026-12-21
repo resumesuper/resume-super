@@ -254,10 +254,6 @@
 #tailor-copy .copy-examples p:empty {
   margin: 0;
 }
-#tailor-copy [data-rewrite] {
-  color: var(--ui-teal);
-  background: var(--ui-mint);
-}
 #tailor-copy [data-edit]:enabled {
   border-color: var(--ui-blue);
   color: var(--ui-blue);
@@ -267,10 +263,15 @@
   background: var(--ui-canvas);
   border-color: var(--ui-line);
 }
+#tailor-copy [data-rewrite],
 #tailor-copy [data-context-start],
 #tailor-copy [data-context-ai] .ai-start {
-  color: var(--ui-teal);
-  background: var(--ui-mint);
+  color: var(--ai-ink);
+  background: var(--ai-surface);
+  border-color: var(--ai-line);
+}
+#tailor-copy :is([data-rewrite], [data-context-start], .ai-start):enabled:hover {
+  border-color: var(--ai-ink);
 }
 #tailor-copy [data-context-ai] .ai-start svg,
 #tailor-copy [data-context-start] svg {

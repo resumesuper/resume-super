@@ -1,11 +1,11 @@
 .writing-rewrite.ui-button {
   margin-bottom: var(--s2);
-  color: var(--ui-teal);
-  min-height: 42px;
+  color: var(--ai-ink);
+  min-height: var(--ui-control-height);
 }
 .writing-rewrite svg {
-  width: 17px;
-  height: 17px;
+  width: 21px;
+  height: 21px;
 }
 #ai-rewrite {
   width: min(630px, 95vw);

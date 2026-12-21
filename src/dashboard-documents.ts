@@ -39,7 +39,7 @@ function cards(drafts: Draft[], letters: boolean, profile?: string) {
       </button>
       <div class="desk-row-actions">${
         trashed
-          ? `<button class="ui-button ui-quiet" data-action="permanent" aria-describedby="desk-doc-${index}" ${attrs}>${icon('delete')}Delete permanently</button>`
+          ? `<button class="ui-button ui-quiet ui-danger" data-action="permanent" aria-describedby="desk-doc-${index}" ${attrs}>${icon('delete')}Delete permanently</button>`
           : `${kind ? `<button class="ui-button ui-quiet" data-action="copy" aria-describedby="desk-doc-${index}" ${attrs}>${icon('copy')}Duplicate</button>` : letters ? `<button class="ui-button ui-quiet" data-action="open-doc" aria-describedby="desk-doc-${index}" ${attrs}>${icon('page')}Open resume</button>` : `<button class="ui-button ui-quiet" data-action="open-letter" aria-describedby="desk-doc-${index}" ${attrs}>${icon('email')}${letter ? 'Cover letter' : 'Add cover letter'}</button>`}
         <button class="ui-button ui-quiet" data-action="doc-actions" aria-describedby="desk-doc-${index}" aria-haspopup="dialog" ${attrs}>${icon('more')}More</button>`
       }</div></article>`
@@ -55,9 +55,9 @@ export function documents(visible: Draft[], letters: boolean, profile?: string, 
   const html =
     visible.length === 1
       ? `<div class="desk-grid desk-single"></div>`
-      : `<div class="desk-tools"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="desk-search" type="search" placeholder="Search" aria-label="Search documents" title="Search by title, name, job or tag" autocomplete="off"></label>
-          ${tags.length ? `<select id="desk-tag" aria-label="Filter by tag"><option value="">All tags</option>${tags.map((tag) => `<option translate="no" value="${escape(tag)}">${escape(tag)}</option>`).join('')}</select>` : ''}
-          <select id="desk-sort" aria-label="Sort documents"><option value="recent">Last edited</option><option value="name">Title A–Z</option><option value="reverse">Title Z–A</option><option value="old">Oldest first</option></select></div>
+      : `<div class="desk-tools"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="desk-search" class="ui-input" type="search" placeholder="Search" aria-label="Search documents" title="Search by title, name, job or tag" autocomplete="off"></label>
+          ${tags.length ? `<select id="desk-tag" class="ui-input" aria-label="Filter by tag"><option value="">All tags</option>${tags.map((tag) => `<option translate="no" value="${escape(tag)}">${escape(tag)}</option>`).join('')}</select>` : ''}
+          <select id="desk-sort" class="ui-input" aria-label="Sort documents"><option value="recent">Last edited</option><option value="name">Title A–Z</option><option value="reverse">Title Z–A</option><option value="old">Oldest first</option></select></div>
           <div class="desk-results" role="status"></div><div class="desk-grid"></div>`
 
   let pages: IntersectionObserver | undefined

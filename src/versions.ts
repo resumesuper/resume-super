@@ -437,7 +437,7 @@ async function contentLibrary(modal: Modal, editor?: { target?: Target; insert: 
       <p role="alert" class="achievement-status"></p>
       <div class="version-actions">
         <button type="button" class="btn" data-cancel-achievement>Cancel</button>
-        <button type="button" class="btn" data-confirm-delete>${icon('delete')}${achievement ? 'Delete achievement' : 'Delete text'}</button>
+        <button type="button" class="btn ui-button ui-danger" data-confirm-delete>${icon('delete')}${achievement ? 'Delete achievement' : 'Delete text'}</button>
       </div></div>`,
     )
     $('[data-cancel-achievement]').onclick = () =>

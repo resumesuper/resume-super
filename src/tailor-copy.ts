@@ -230,7 +230,7 @@ export function startTailor(
     </section>
     <aside data-discard hidden role="alertdialog" aria-modal="true" aria-labelledby="discard-copy"><p id="discard-copy"></p><div class="copy-actions">
       <button type="button" class="ui-button ui-primary" data-stay>${t('Keep reviewing', 'Lanjutkan peninjauan')}</button>
-      <button type="button" class="ui-button" data-leave>${t('Discard edits', 'Buang perubahan')}</button>
+      <button type="button" class="ui-button ui-danger" data-leave>${t('Discard edits', 'Buang perubahan')}</button>
     </div></aside>`
   const get = <T extends HTMLElement = HTMLElement>(q: string) => $<T>(q, dialog)
   const select = get<HTMLSelectElement>('[data-source]')

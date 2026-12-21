@@ -4,15 +4,15 @@
 }
 .writing-trigger {
   margin-left: auto;
-  min-height: 36px;
-  border-radius: 7px;
-  color: #2548a4;
+  min-height: var(--ui-control-compact);
+  border-radius: var(--ui-radius);
+  color: var(--ui-text);
   font-size: 12.5px;
   gap: 6px;
   padding-inline: 7px;
 }
 .writing-trigger:hover {
-  background: white;
+  background: var(--ui-surface);
 }
 .writing-trigger svg {
   width: 16px;
@@ -29,7 +29,7 @@
   gap: 5px;
 }
 #touch-editor [data-writing-help] {
-  color: #2548a4;
+  color: var(--ui-blue-hover);
 }
 
 #writing-help {
@@ -57,27 +57,16 @@
   font-size: 13px;
 }
 .writing-options {
-  display: flex;
   align-self: start;
-  gap: 4px;
-  background: #eff3fa;
-  margin: 0 24px 18px;
-  padding: 4px;
-  border-radius: 11px;
+  background: var(--ui-canvas);
+  margin: 0 var(--s6) var(--s4);
+  padding: var(--s1);
+  border-radius: var(--ui-radius);
 }
 .writing-options button {
-  border-radius: 8px;
-  min-height: 40px;
-  padding-inline: 17px;
-  font-size: 14px;
-  color: #455672;
-  font-weight: 600;
+  border-radius: var(--ui-radius-inner);
+  font: var(--ui-label);
   white-space: normal;
-}
-.writing-options [aria-pressed='true'] {
-  color: #234ac1;
-  background: white;
-  box-shadow: 0 2px 5px #1e35701f;
 }
 .writing-content {
   overflow: auto;
@@ -87,12 +76,12 @@
   align-items: start;
   gap: 20px;
   padding: 24px;
-  background: #f2f5fa;
+  background: var(--ui-canvas);
   border-top: 1px solid var(--border);
   line-height: 1.55;
 }
 .writing-content:focus-visible {
-  outline: 3px solid #234693;
+  outline: var(--ui-ring);
   outline-offset: -4px;
 }
 #writing-help h3 {

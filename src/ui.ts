@@ -149,7 +149,7 @@ export function design(data: Resume, cover = false, shared = false) {
   <button class="btn wide" data-shortcut="formats" aria-haspopup="dialog">${icon('download')}PDF download options</button>
   <div id="presets"></div>
   <h2>Page size</h2>
-  <div class="size-switch">${['a4', 'letter'].map((key) => `<button data-action="paper" data-paper="${key}" aria-pressed="${data.design.paper === key}">${key === 'a4' ? 'A4' : 'US Letter'}</button>`).join('')}</div>
+  <div class="size-switch ui-tabs">${['a4', 'letter'].map((key) => `<button data-action="paper" data-paper="${key}" aria-pressed="${data.design.paper === key}">${key === 'a4' ? 'A4' : 'US Letter'}</button>`).join('')}</div>
   <label class="design-switch"><input type="checkbox" data-setting="pageNumbers" ${data.design.pageNumbers ? 'checked' : ''}>Page numbers</label>
   <h2>Accent color</h2><div class="swatches">${Object.entries(colors)
     .map(

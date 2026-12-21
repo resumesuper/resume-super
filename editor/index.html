@@ -91,7 +91,7 @@
           aria-haspopup="dialog"
           hidden
         >
-          <i data-icon="profile"></i><span>Sign in</span><b></b>
+          <i data-icon="spark"></i><span>Sign in</span><b></b>
         </button>
         <div class="history">
           <button data-action="undo" class="icon-btn" title="Undo (Ctrl/⌘ Z)" aria-label="Undo" disabled>
@@ -110,26 +110,28 @@
         <button id="preview" class="btn" data-action="preview" aria-label="Preview">
           <i data-icon="eye"></i><span>Preview</span>
         </button>
-        <button id="download" class="btn primary" data-action="download" aria-label="Download PDF">
-          <i data-icon="download"></i><span>Download PDF</span>
-        </button>
-        <button
-          id="file-formats"
-          class="btn primary"
-          data-action="formats"
-          aria-haspopup="dialog"
-          title="More download options"
-          aria-label="More download options"
-        >
-          <i data-icon="next"></i>
-        </button>
+        <div class="download-actions">
+          <button id="download" class="btn primary" data-action="download" aria-label="Download PDF">
+            <i data-icon="download"></i><span>Download PDF</span>
+          </button>
+          <button
+            id="file-formats"
+            class="btn primary"
+            data-action="formats"
+            aria-haspopup="dialog"
+            title="More download options"
+            aria-label="More download options"
+          >
+            <i data-icon="next"></i>
+          </button>
+        </div>
       </div>
     </header>
     <div id="notice" role="alert" aria-atomic="true" hidden></div>
     <main>
       <h1 class="sr">Free resume builder</h1>
       <aside id="sidebar" aria-label="Resume tools">
-        <nav class="tabs" aria-label="Editor controls">
+        <nav class="tabs ui-tabs" aria-label="Editor controls">
           <button data-action="content" aria-pressed="true"><i data-icon="content"></i>Content</button>
           <button data-action="design" aria-pressed="false"><i data-icon="design"></i>Design</button>
           <button data-action="utilities" aria-pressed="false" aria-controls="companion" hidden>
