@@ -134,6 +134,7 @@ export const id: Record<string, string> = {
   'Compare job postings': 'Bandingkan lowongan',
   'Interview practice': 'Latihan wawancara',
   'Rewrite with AI': 'Tulis ulang dengan AI',
+  'Other ways to start': 'Cara lain untuk memulai',
   'Sign in': 'Masuk',
   'AI account': 'Akun AI',
   'Tailor for a job': 'Sesuaikan CV',

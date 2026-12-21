@@ -12,18 +12,7 @@ import { reviewExit } from './review-exit'
 type Path = 'work' | 'project' | 'family' | 'volunteer'
 type Story = Facts & { path: Path; item: Entry; recheck?: boolean }
 type Step =
-  | 'goal'
-  | 'path'
-  | 'tasks'
-  | 'context'
-  | 'result'
-  | 'bullet'
-  | 'details'
-  | 'stories'
-  | 'school'
-  | 'skills'
-  | 'contact'
-  | 'review'
+  'goal' | 'path' | 'tasks' | 'bullet' | 'details' | 'stories' | 'school' | 'skills' | 'contact' | 'review'
 type Button = () => void
 type Field = { value: string; update: (text: string) => void }
 type Question = {
@@ -33,7 +22,6 @@ type Question = {
   previous: Button
   next: Button
   primary?: string
-  optional?: boolean
 }
 
 const say = (en: string, id: string) => (document.documentElement.lang === 'id' ? id : en)
@@ -63,6 +51,7 @@ export function interview(
   let story = emptyStory()
   let removed: { index: number; entry: Story } | undefined
   let editing = false
+  let reviewFrom: 'stories' | 'contact' = 'contact'
   let frame = 0
   const columns = [
     say('Goal', 'Tujuan'),
@@ -76,8 +65,6 @@ export function interview(
     goal: 0,
     path: 1,
     tasks: 1,
-    context: 1,
-    result: 1,
     bullet: 1,
     details: 1,
     stories: 1,
@@ -89,8 +76,6 @@ export function interview(
   const experienceSteps = {
     path: say('Choose', 'Pilih'),
     tasks: say('Task', 'Tugas'),
-    context: say('Context', 'Konteks'),
-    result: say('Result', 'Hasil'),
     bullet: say('Wording', 'Kalimat'),
     details: say('Details', 'Detail'),
     stories: say('Review', 'Periksa'),
@@ -171,7 +156,7 @@ export function interview(
   function documentData(): Resume {
     const sections = data.sections.map((s) => ({ ...s }))
     const list = [...stories]
-    if (['tasks', 'context', 'result', 'bullet', 'details'].includes(step)) {
+    if (['tasks', 'bullet', 'details'].includes(step)) {
       const index = list.findIndex((s) => s.item.id === story.item.id)
       if (index === -1) list.push(story)
       else list[index] = story
@@ -355,6 +340,32 @@ export function interview(
       )
       .join('')}</div>`
   }
+  function optionalDetails() {
+    const context = field(
+      'context',
+      say('Who, when or another detail', 'Siapa, kapan, atau detail lain'),
+      story.context,
+      (v) => fact('context', v),
+      {
+        family: say('on busy weekends', 'saat akhir pekan yang ramai'),
+        volunteer: say('for children in our neighborhood', 'untuk anak-anak di lingkungan kami'),
+        work: say('for the evening shift', 'untuk tim sore'),
+        project: say('for the school robotics club', 'untuk klub robotika sekolah'),
+      }[story.path],
+    )
+    const result = field(
+      'result',
+      say('What changed afterwards?', 'Apa yang berubah setelahnya?'),
+      story.result,
+      (v) => fact('result', v),
+      say('Describe what you noticed.', 'Ceritakan hasil yang Anda lihat.'),
+    )
+    return `<details class="interview-extra" ${story.context || story.result ? 'open' : ''}>
+      <summary data-details>${say('Add details or a result (optional)', 'Tambah detail atau hasil (opsional)')}</summary>
+      ${context}<div data-coach></div>${result}
+    </details>`
+  }
+
   function question(): Question {
     const { item, path, notes } = story
     const saved = stories.some((s) => s.item.id === item.id)
@@ -428,8 +439,8 @@ export function interview(
             volunteer: say('How did you help out?', 'Bagaimana Anda membantu?'),
           }[path],
           hint: say(
-            'Use your own words. Mention a tool you used or a result you remember, if you have one.',
-            'Gunakan kata-kata sendiri. Sebutkan alat yang digunakan atau hasilnya jika Anda ingat.',
+            'Describe one task in your own words. Only include numbers you know.',
+            'Ceritakan satu tugas dengan kata-kata sendiri. Gunakan angka yang Anda ketahui saja.',
           ),
           body:
             field(
@@ -456,89 +467,11 @@ export function interview(
                 ),
               }[path],
               'textarea',
-            ) + (prompt && data.profile.role === profile.role ? tip(prompt) : ''),
+            ) +
+            optionalDetails() +
+            (prompt && data.profile.role === profile.role ? tip(prompt) : ''),
           previous: () => (saved ? leaveStory(() => show('stories')) : show('path')),
-          next: () =>
-            show(
-              story.notes.trim() ? 'context' : original(story) || item.lines[0].trim() ? 'bullet' : 'details',
-            ),
-        }
-      case 'context':
-        if (setting(notes))
-          return {
-            title: say('What did you handle yourself?', 'Apa yang Anda tangani sendiri?'),
-            hint: say(
-              'You’ve described the place. Think of one task people counted on you to do there.',
-              'Anda sudah menceritakan tempatnya. Ingat satu tugas yang dipercayakan kepada Anda di sana.',
-            ),
-            body: field(
-              'context',
-              say('One task', 'Satu tugas'),
-              story.context,
-              (v) => fact('context', v),
-              path === 'family'
-                ? say(
-                    'I took orders and packed food for pickup.',
-                    'Saya menerima pesanan dan mengemas makanan.',
-                  )
-                : '',
-            ),
-            previous: () => show('tasks'),
-            next: () => show('result'),
-            optional: true,
-          }
-        return {
-          title: {
-            family: say('When did they rely on you most?', 'Kapan bantuan Anda paling dibutuhkan?'),
-            project: say('Who was the project for?', 'Untuk siapa proyek ini?'),
-            work: say('Who relied on your work?', 'Siapa yang mengandalkan pekerjaan Anda?'),
-            volunteer: say('Who did you support?', 'Siapa yang Anda bantu?'),
-          }[path],
-          hint: /\d/.test(notes)
-            ? say(
-                'You’ve included a number. A team, place or time can put that in context. Skip if it’s already clear.',
-                'Anda sudah menyebutkan angka. Tim, tempat, atau waktu bisa memperjelasnya. Lewati bila sudah jelas.',
-              )
-            : say(
-                'Add a short phrase about the people, timing or scale. Only include numbers you know.',
-                'Tambahkan keterangan singkat tentang orang, waktu, atau skala kegiatan. Gunakan angka yang Anda ketahui saja.',
-              ),
-          body: field(
-            'context',
-            say('Who, when or another detail', 'Siapa, kapan, atau detail lain'),
-            story.context,
-            (v) => fact('context', v),
-            {
-              family: say('on busy weekends', 'saat akhir pekan yang ramai'),
-              volunteer: say('for children in our neighborhood', 'untuk anak-anak di lingkungan kami'),
-              work: say('for the evening shift', 'untuk tim sore'),
-              project: say('for the school robotics club', 'untuk klub robotika sekolah'),
-            }[path],
-          ),
-          previous: () => show('tasks'),
-          next: () => show('result'),
-          optional: true,
-        }
-      case 'result':
-        return {
-          title: say('What changed afterwards?', 'Apa yang berubah setelahnya?'),
-          hint: /\b(reduced|increased|saved|faster|less|improved|more|naik|hemat|turun|meningkat|berkurang|lebih)\b/i.test(
-            notes + ' ' + story.context,
-          )
-            ? say(
-                'It sounds like you may have mentioned a result already. Add a detail if it helps, or skip this question.',
-                'Anda mungkin sudah menyebutkan hasilnya. Tambahkan detail bila perlu, atau lewati pertanyaan ini.',
-              )
-            : say(
-                'Did something get easier for someone? Write what you saw, in a full sentence. It’s fine to skip this.',
-                'Apakah ada yang menjadi lebih mudah? Jelaskan apa yang Anda lihat dalam satu kalimat. Boleh dilewati.',
-              ),
-          body: field('result', say('What you noticed', 'Hasil yang Anda amati'), story.result, (v) =>
-            fact('result', v),
-          ),
-          previous: () => show('context'),
-          next: () => show('bullet'),
-          optional: true,
+          next: () => show(original(story) || item.lines[0].trim() ? 'bullet' : 'details'),
         }
       case 'bullet': {
         const suggestion = suggestBullet(story)
@@ -548,17 +481,17 @@ export function interview(
           title: say('How should it read?', 'Bagaimana sebaiknya ditulis?'),
           hint: story.recheck
             ? say(
-                'You changed an answer. Check your earlier edit below or use the revised wording.',
-                'Anda mengubah jawaban. Periksa suntingan sebelumnya di bawah atau gunakan kalimat yang diperbarui.',
+                'You changed an answer. Check your earlier edit. Each new line starts a bullet.',
+                'Anda mengubah jawaban. Periksa suntingan sebelumnya. Tiap baris baru menjadi satu poin.',
               )
             : say(
-                'Edit this line as you like. Check that every detail is true before you continue.',
-                'Sunting kalimat ini sesuai keinginan Anda. Pastikan semua detail benar sebelum melanjutkan.',
+                'Check the facts and edit the wording. Each new line starts a bullet.',
+                'Periksa fakta dan sunting kalimatnya. Tiap baris baru menjadi satu poin.',
               ),
           body:
             field(
               'bullet',
-              say('On your resume', 'Di CV Anda'),
+              say('On your resume', 'Di CV Anda') + '<span class="interview-count" role="status"></span>',
               item.lines[0],
               (v) => {
                 item.lines[0] = v
@@ -567,11 +500,25 @@ export function interview(
               '',
               'textarea',
             ) +
+            button(
+              say('Combine into one bullet', 'Gabungkan jadi satu poin'),
+              () =>
+                apply(
+                  item.lines[0]
+                    .split('\n')
+                    .map((s) => s.trim())
+                    .filter(Boolean)
+                    .join(' '),
+                ),
+              'ui-button ui-quiet',
+              'data-combine hidden',
+            ) +
             (suggestion && (suggestion !== words || item.lines[0] !== words)
               ? `<div class="interview-suggestion"><b>${say('Suggested wording', 'Saran kalimat')}</b><p>${escape(suggestion)}</p>${button(icon('check') + say('Use suggestion', 'Gunakan saran'), () => apply(suggestion))}
               ${button(say('Use my words', 'Gunakan kalimat saya'), () => apply(words), 'ui-button ui-quiet')}</div>`
               : ''),
-          previous: () => show(notes.trim() ? 'result' : 'tasks'),
+          previous: () => show('tasks'),
+          primary: say('Confirm wording', 'Konfirmasi teks'),
           next: () => show('details'),
         }
       }
@@ -607,10 +554,16 @@ export function interview(
       case 'stories':
         return {
           title: say('Anything else to add?', 'Ada yang ingin ditambahkan?'),
-          hint: say(
-            'You can add another experience or edit an entry below.',
-            'Anda bisa menambah pengalaman lain atau menyunting entri berikut.',
-          ),
+          hint:
+            stories.length && !editing
+              ? say(
+                  'Continue to education or review now and finish in the editor.',
+                  'Lanjut ke pendidikan atau periksa sekarang dan selesaikan di editor.',
+                )
+              : say(
+                  'You can add another experience or edit an entry below.',
+                  'Anda bisa menambah pengalaman lain atau menyunting entri berikut.',
+                ),
           body:
             stories
               .map(
@@ -640,7 +593,21 @@ export function interview(
                       'ui-button ui-quiet',
                     )
                   : '')
+              : '') +
+            (stories.length && !editing
+              ? button(
+                  say('Review now', 'Periksa sekarang'),
+                  () => {
+                    reviewFrom = 'stories'
+                    show('review')
+                  },
+                  'ui-button',
+                  'data-early-review',
+                )
               : ''),
+          primary: editing
+            ? say('Back to review', 'Kembali ke ulasan')
+            : say('Go to education', 'Ke pendidikan'),
           previous: () => {
             if (editing) editingBack()
             else if (stories.length) reviewStory(stories[stories.length - 1], 'details')
@@ -706,7 +673,10 @@ export function interview(
               (v) => (profile.address = v),
             ),
           previous: editing ? editingBack : () => show('skills'),
-          next: () => show('review'),
+          next: () => {
+            if (!editing) reviewFrom = 'contact'
+            show('review')
+          },
           primary: say('Review', 'Periksa'),
         }
       case 'review':
@@ -728,7 +698,7 @@ export function interview(
             ) +
             summary(columns[2], details(school), () => visit('school')) +
             summary(columns[3], skills.lines, () => visit('skills')),
-          previous: () => show('contact'),
+          previous: () => show(reviewFrom),
           next: () => {
             const result = documentData()
             cleanup()
@@ -767,9 +737,15 @@ export function interview(
       <button class="ui-button ${step === 'path' ? 'ui-quiet' : 'ui-primary'}" ${step === 'path' && !editing ? 'data-path="study"' : ''} type="submit"><span></span>${icon(step === 'review' ? 'check' : 'next')}</button>
     </div>`
     const primary = $('button[type=submit] span', form)
+    primary.textContent = q.primary ?? say('Next', 'Lanjut')
     function updateLabel() {
-      const skip = q.optional && !form.querySelector<HTMLInputElement>('input')?.value.trim()
-      primary.textContent = skip ? say('Skip', 'Lewati') : (q.primary ?? say('Next', 'Lanjut'))
+      if (step === 'bullet') {
+        const count = toEntry(story).lines.filter((line) => line.trim()).length
+        $('[data-combine]', form).hidden = count < 2
+        const label = $('.interview-count', form)
+        const text = say(count + (count === 1 ? ' bullet' : ' bullets'), count + ' poin')
+        if (label.textContent !== text) label.textContent = text
+      }
       if (step === 'skills') {
         const current = skills.lines[0].toLowerCase()
         for (const option of form.querySelectorAll<HTMLButtonElement>('button[data-skill]')) {
@@ -800,10 +776,21 @@ export function interview(
       event.stopPropagation()
       q.next()
     }
-    if (step === 'context') {
-      const host = document.createElement('div')
-      $('.interview-scroll', form).append(host)
-      stopQuestions = followUp(host, story.path, $<HTMLInputElement>('#answer-context', form))
+    if (step === 'tasks') {
+      const context = $<HTMLInputElement>('#answer-context', form)
+      const label = $('label[for=answer-context]', form)
+      const hint = label.textContent
+      const example = context.placeholder
+      const promptDetail = () => {
+        const placeOnly = setting(story.notes)
+        label.textContent = placeOnly
+          ? say('What did you handle yourself?', 'Apa yang Anda tangani sendiri?')
+          : hint
+        context.placeholder = placeOnly ? '' : example
+      }
+      promptDetail()
+      inputs[0].addEventListener('input', promptDetail)
+      stopQuestions = followUp($('[data-coach]', form), story.path, context)
     }
     cancelAnimationFrame(frame)
     paint()

@@ -137,8 +137,6 @@ test('Guide me keeps a school project out of Board service when starting with an
   await guide.locator('[data-path=project]').click()
   await guide.locator('[name=tasks]').fill('I designed a robot for a school competition.')
   await next()
-  await next() // Skip context.
-  await next() // Skip result.
   await next() // Keep original words.
   await guide.locator('[name=title]').fill('Robotics club')
   await next()

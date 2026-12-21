@@ -11,7 +11,7 @@ async function guided(page: Page) {
   await next(panel)
   await panel.locator('[data-path=family]').click()
   await panel.locator('[name=tasks]').fill('I helped at the Harbor stall.')
-  await next(panel)
+  await panel.locator('summary[data-details]').click()
   return panel
 }
 
@@ -43,8 +43,7 @@ test('Guide me offers local prompts, sends only the chosen categories and reuses
   await expect(answer).toBeFocused()
   await expect(answer).toHaveValue(text)
   await next(panel)
-  await next(panel)
-  await expect(panel.locator('[name=bullet]')).toHaveValue('I helped at the Harbor stall.\n' + text)
+  await expect(panel.locator('[name=bullet]')).toHaveValue('I helped at the Harbor stall. ' + text)
   await expect(panel.locator('.interview-suggestion')).toContainText(
     'Took orders via WhatsApp at the Harbor stall.',
   )

@@ -1,12 +1,10 @@
-// Three real templates. The picture, preview dialog and both clean-start
-// links always follow the front sheet, including after an automatic change.
+// Rotating previews leave the chosen template and both start paths alone.
 export function initHero(preview: (template: string) => void) {
   const hero = document.querySelector<HTMLElement>('.hero')!
   const styles = Array.from(hero.querySelectorAll<HTMLButtonElement>('[data-layout]'))
   const papers = Array.from(hero.querySelectorAll<HTMLButtonElement>('[data-paper]'))
   const toggle = hero.querySelector<HTMLButtonElement>('.rotation')!
   const guide = hero.querySelector<HTMLAnchorElement>('.home-guide')!
-  const guideStart = guide.getAttribute('href')!
   const starts = document.querySelectorAll<HTMLAnchorElement>('#create, .finish .primary')
   const fan = document.querySelectorAll<HTMLImageElement>('.fan img')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -20,10 +18,8 @@ export function initHero(preview: (template: string) => void) {
   function show(index: number) {
     if (index !== current) hero.querySelector('.deck')!.classList.add('changing')
     current = index
-    const id = styles[index].dataset.layout!
     styles.forEach((style, i) => {
       const active = i === index
-      style.setAttribute('aria-pressed', String(active))
       const paper = papers[i]
       paper.classList.toggle('featured', active)
       paper.tabIndex = active ? 0 : -1
@@ -45,9 +41,6 @@ export function initHero(preview: (template: string) => void) {
         paper.removeAttribute('aria-haspopup')
       }
     })
-    fan[1].src = id === 'signal' ? '/previews/atlas.webp' : '/previews/signal.webp'
-    fan[2].src = '/previews/' + id + '.webp'
-    for (const link of starts) link.href = '/editor/?start=blank&template=' + id
   }
 
   function schedule() {
@@ -66,7 +59,6 @@ export function initHero(preview: (template: string) => void) {
     )
     if (!enabled || hovering || !onscreen || document.hidden || reduced.matches) return
     timer = window.setTimeout(() => {
-      guide.href = guideStart
       show((current + 1) % styles.length)
       schedule()
     }, 6000)
@@ -75,12 +67,15 @@ export function initHero(preview: (template: string) => void) {
     enabled = false
     schedule()
   }
-  // Guide me should remember a style the writer picked, even after a
-  // language change. A rotating example is not a selection.
   function choose(i: number) {
     pause()
     show(i)
-    guide.href = guideStart + '&template=' + styles[i].dataset.layout
+    const id = styles[i].dataset.layout!
+    styles.forEach((style, index) => style.setAttribute('aria-pressed', String(index === i)))
+    guide.href = '/dashboard/?guide=1&template=' + id
+    fan[1].src = id === 'signal' ? '/previews/atlas.webp' : '/previews/signal.webp'
+    fan[2].src = '/previews/' + id + '.webp'
+    for (const link of starts) link.href = '/editor/?start=blank&template=' + id
   }
   toggle.onclick = () => {
     enabled = !enabled
@@ -89,9 +84,9 @@ export function initHero(preview: (template: string) => void) {
   styles.forEach((button, i) => {
     button.onclick = () => choose(i)
     papers[i].onclick = () => {
-      const enlarged = i === current
-      choose(i)
-      if (enlarged) preview(button.dataset.layout!)
+      if (i !== current) return choose(i)
+      pause()
+      preview(button.dataset.layout!)
     }
   })
   hero.addEventListener('focusin', (e) => {

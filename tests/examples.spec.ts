@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test('Writing help offers both complete resumes and returns to a clean start', async ({ page }) => {
   await page.goto('/editor/?start=blank')
+  await page.locator('.start-more summary').press('Enter')
   const start = page.locator('.start-summary [data-writing-help]')
   await start.press('Enter')
   const dialog = page.getByRole('dialog', { name: 'Writing help' })

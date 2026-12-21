@@ -35,9 +35,9 @@ test('a first application from the live design chooser produces the applicant’
   await page.goto('/')
   const showcase = page.locator('.showcase')
   for (const [id, style] of [
-    ['classic', 'Simple'],
-    ['rail', 'Modern'],
-    ['signal', 'Bold'],
+    ['classic', 'Classic'],
+    ['rail', 'Rail'],
+    ['signal', 'Signal'],
   ]) {
     const choice = showcase.locator('[data-layout=' + id + ']')
     await expect(choice).toHaveAccessibleName(style)

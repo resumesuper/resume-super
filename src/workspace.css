@@ -528,27 +528,19 @@ dialog:has(.start-summary) h2 {
   grid-template-columns: minmax(0, 1fr) minmax(170px, 32%);
   gap: var(--s6);
 }
-.start-summary {
+.start-summary [data-action='browse-start'] {
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  align-items: stretch;
+  gap: 16px;
+  padding: 16px;
+  color: var(--ui-blue);
   background: var(--ui-canvas);
   border-radius: var(--ui-radius);
-  padding: 13px 9px 8px;
-  gap: 2px;
-}
-.start-summary button {
-  color: var(--ui-blue);
   font-size: 13px;
   font-weight: 600;
-  border-radius: 9px;
   white-space: normal;
-}
-.start-summary [data-action='browse-start'] {
-  flex-direction: column;
-  gap: 13px;
-  padding: 6px 0;
 }
 .start-summary img {
   width: 110px;
@@ -563,18 +555,12 @@ dialog:has(.start-summary) h2 {
   font-weight: 650;
   margin-bottom: 3px;
 }
-.start-summary [data-writing-help] {
-  min-height: 44px;
-  color: #344b72;
-}
-.start-summary [data-writing-help] svg {
-  width: 15px;
-}
-.start-summary button:hover {
-  background: #ffffff9c;
-}
-.start-summary button:hover .change-link {
+.start-summary .change-link {
   text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.start-summary [data-action='browse-start']:hover {
+  background: var(--ui-tint);
 }
 .start-options {
   display: grid;
@@ -627,23 +613,53 @@ dialog:has(.start-summary) h2 {
   background: var(--ui-canvas);
   color: var(--ui-blue-hover);
 }
-.start-files {
-  display: flex;
-  align-items: center;
-  border-top: 1px solid var(--border);
-  margin-top: 22px;
-  padding-top: 12px;
-  gap: 12px;
+.start-more {
+  border-top: 1px solid var(--ui-line);
+  margin-top: var(--s4);
 }
-.start-files .choice {
-  color: var(--ui-text);
-  font-size: 13px;
-  border-radius: var(--ui-radius);
+.start-more summary {
+  cursor: pointer;
   min-height: var(--ui-control-height);
+  padding: var(--s3) 4px;
+  color: var(--ui-blue-hover);
+  font: var(--ui-label);
+  border-radius: var(--ui-radius-inner);
+}
+.start-more summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.start-more summary:focus-visible {
+  outline: var(--ui-ring);
+}
+.start-alternatives {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--s2);
 }
-.start-files .choice:hover {
+.start-alternatives button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--ui-control-height);
+  padding: 6px;
+  font-size: 13px;
+  font-weight: 580;
+  line-height: 1.35;
+  white-space: normal;
+  background: var(--ui-canvas);
+  color: var(--ui-text);
+  border-radius: var(--ui-radius-inner);
+}
+.start-alternatives svg {
+  flex-shrink: 0;
+  width: 16px;
+  color: var(--ui-blue);
+}
+.start-alternatives button:is(:hover, :focus-visible) {
   color: var(--ui-blue-hover);
+  background: var(--ui-tint);
 }
 @media (max-width: 620px) {
   dialog:has(.start-summary) {
@@ -660,31 +676,26 @@ dialog:has(.start-summary) h2 {
   }
   .start-setup {
     grid-template-columns: 100%;
-    gap: 17px;
-  }
-  .start-summary {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    padding: 6px;
+    gap: 10px;
   }
   .start-summary [data-action='browse-start'] {
-    padding: 4px 3px;
+    padding: 6px 12px;
     text-align: left;
     flex-direction: row;
+    gap: 12px;
+  }
+  .start-summary [data-action='browse-start'] > span {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
     gap: 8px;
   }
+  .start-summary strong {
+    margin-bottom: 0;
+  }
   .start-summary img {
-    width: 40px;
-  }
-  .start-summary [data-writing-help] {
-    min-width: 96px;
-    min-height: 46px;
-    line-height: 1.35;
-    padding-inline: 3px;
-  }
-  .start-summary [data-writing-help] svg {
-    display: none;
+    width: 34px;
   }
   .start-options {
     gap: 7px;
@@ -711,19 +722,16 @@ dialog:has(.start-summary) h2 {
     height: 34px;
     padding: 7px;
   }
-  .start-files {
-    margin-top: 12px;
-    padding-top: 12px;
-    gap: 8px;
+  .start-more {
+    margin-top: 10px;
   }
-  .start-files .choice {
-    background: var(--ui-canvas);
-    min-height: 50px;
-    padding: 5px 9px;
-    line-height: 1.35;
+  .start-alternatives {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .start-files .choice svg:last-child {
-    display: none;
+  .start-alternatives button {
+    justify-content: flex-start;
+    text-align: left;
+    padding-inline: 9px;
   }
 }
 @media (max-width: 360px), (max-height: 625px) and (max-width: 620px) {
@@ -740,8 +748,8 @@ dialog:has(.start-summary) h2 {
   .start-note {
     margin-bottom: 10px;
   }
-  .start-summary {
-    padding-block: 2px;
+  .start-summary [data-action='browse-start'] {
+    padding-block: 4px;
   }
   .start-summary img {
     width: 32px;
@@ -753,14 +761,12 @@ dialog:has(.start-summary) h2 {
     min-height: 46px;
     padding: 4px 8px;
   }
-  .start-files {
+  .start-more {
     margin-top: 8px;
-    padding-top: 8px;
   }
-  .start-files .choice {
+  .start-alternatives button {
     font-size: 12.5px;
     padding-inline: 6px;
-    gap: 6px;
   }
 }
 .fit-card p {
@@ -1273,24 +1279,6 @@ dialog:has(.reading) {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.start-summary :is([data-action='studio'], [data-action='guide']) {
-  min-height: 44px;
-  gap: 6px;
-  padding-inline: 4px;
-}
-.start-summary :is([data-action='studio'], [data-action='guide']) svg {
-  width: 16px;
-  flex-shrink: 0;
-}
 [data-action='style-studio'] {
   margin-bottom: 12px;
-}
-@media (max-width: 620px) {
-  .start-summary {
-    display: grid;
-    grid-template-columns: 1.25fr 1fr;
-  }
-  .start-summary :is([data-action='studio'], [data-action='guide']) svg {
-    display: none;
-  }
 }

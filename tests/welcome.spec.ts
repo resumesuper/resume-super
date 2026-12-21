@@ -19,6 +19,17 @@ test('starting a resume with the keyboard keeps the selected template and leaves
   await change.press('Enter')
   await page.getByRole('button', { name: 'Choose Graduate' }).press('Enter')
   await expect(change).toHaveAccessibleDescription('Graduate')
+  const more = chooser.locator('.start-more summary')
+  await expect(more).toHaveText('Other ways to start')
+  await expect(chooser.locator('.start-alternatives')).toBeHidden()
+  await expect(chooser.locator('[data-action=restore]')).toHaveCount(0)
+  await more.press('Enter')
+  for (const name of ['Guide me', 'Template studio', 'See examples', 'Import PDF or Word'])
+    await expect(chooser.getByRole('button', { name, exact: true })).toBeVisible()
+  for (const action of ['guide', 'studio'])
+    await expect(chooser.locator('[data-action=' + action + ']')).toHaveAttribute('data-template', 'graduate')
+  await more.press('Space')
+  await expect(chooser.locator('.start-alternatives')).toBeHidden()
   const options = chooser.getByRole('group', { name: 'Choose your starting sections' })
   await expect(options).toHaveAccessibleDescription('You can rearrange the sections later.')
   await options.getByRole('button', { name: /First job/ }).press('Enter')
@@ -75,10 +86,22 @@ test.describe('Compact example', () => {
       await expect(chooser.locator('[data-action=start-freelance]')).toHaveAccessibleName(
         lang === 'en' ? /^Freelancer\b/ : /^Pekerja lepas\b/,
       )
-      await expect(chooser.locator('.start-files button')).toHaveCount(2)
+      const more = chooser.locator('.start-more summary')
+      await expect(more).toHaveText(lang === 'en' ? 'Other ways to start' : 'Cara lain untuk memulai')
+      await expect(more).toBeInViewport({ ratio: 1 })
+      await expect(chooser.locator('.start-alternatives')).toBeHidden()
       for (const button of await chooser.getByRole('button').all()) {
         await expect(button).toBeInViewport({ ratio: 1 })
       }
+      await more.tap()
+      const choices = chooser.locator('.start-alternatives button')
+      await expect(choices).toHaveCount(4)
+      for (const choice of await choices.all()) {
+        await expect(choice).toBeVisible()
+        expect((await choice.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+      }
+      expect(await chooser.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
+      await more.tap()
       await chooser.locator('[data-action=close]').tap()
     }
   })

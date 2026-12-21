@@ -129,6 +129,37 @@ dialog:has(> .interview):not(:has(> .review-exit)) {
 .interview-scroll .ui-input + label {
   margin-top: var(--s4);
 }
+.interview-extra {
+  margin-top: var(--s2);
+}
+.interview-extra > summary {
+  cursor: pointer;
+  min-height: var(--ui-control-height);
+  padding-block: var(--s3);
+  border-radius: var(--ui-radius-inner);
+  color: var(--ui-blue-hover);
+  font: var(--ui-label);
+  overflow-wrap: anywhere;
+}
+.interview-extra > summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.interview-extra > summary:focus-visible {
+  outline: var(--ui-ring);
+}
+.interview-extra > label {
+  margin-top: var(--s3);
+}
+.interview-scroll label[for='answer-bullet'] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+.interview-count {
+  color: var(--ui-teal);
+}
 .interview-tip {
   margin-top: var(--s6);
   border-radius: var(--ui-radius);
@@ -191,8 +222,17 @@ dialog:has(> .interview):not(:has(> .review-exit)) {
 .interview-row .ui-icon:hover {
   color: var(--ui-danger);
 }
-.interview-add {
+.interview-add,
+.interview-scroll [data-early-review] {
   color: var(--ui-blue);
+}
+.interview-scroll [data-early-review] {
+  margin-top: var(--s3);
+  margin-inline-start: var(--s2);
+  background: var(--ui-tint);
+}
+.interview-progress > span {
+  white-space: nowrap;
 }
 .interview-suggestion {
   margin-top: var(--s5);

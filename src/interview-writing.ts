@@ -1,7 +1,24 @@
 export type Facts = { notes: string; context: string; result: string }
 
+const scopePhrase =
+  /^(?:for|with|in|on|at|during|across|every|untuk|di|saat|pada|dengan|setiap|selama|bagi) /i
+
+// Only a line break the writer types should start another bullet. Keep the
+// raw answers separate for Back and attach optional details to the last line
+// without substituting the suggested verbs or changing the writer's facts.
 export function original({ notes, context, result }: Facts) {
-  return [notes, context, result].filter((line) => line.trim()).join('\n')
+  let text = notes.trim()
+  const detail = context.trim()
+  const outcome = result.trim()
+  const append = (part: string) => {
+    if (!part) return
+    if (text) text += /[.!?…]$/.test(text) ? ' ' : '. '
+    text += part
+  }
+  if (text && scopePhrase.test(detail)) text = text.replace(/\.$/, '') + ' ' + detail
+  else append(detail)
+  append(outcome)
+  return text
 }
 
 // A first answer can describe only the setting. Ask what the person
@@ -54,11 +71,7 @@ export function suggestBullet({ notes, context, result }: Facts): string {
   const elaborated = place && context.trim() && !context.toLowerCase().includes(place.toLowerCase())
   const tasks = lines(elaborated ? context : notes).map(action)
   const scope = lines(elaborated ? place! : context)
-  if (
-    tasks.length === 1 &&
-    scope.length === 1 &&
-    /^(?:for|with|in|on|at|during|across|every|untuk|di|saat|pada|dengan|setiap|selama|bagi) /i.test(scope[0])
-  ) {
+  if (tasks.length === 1 && scope.length === 1 && scopePhrase.test(scope[0])) {
     tasks[0] =
       tasks[0].replace(/\.$/, '') + ' ' + scope[0].replace(/^[A-Z]/, (letter) => letter.toLowerCase())
     scope.pop()

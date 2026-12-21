@@ -6,6 +6,7 @@ import { mentionedSkills, original, suggestBullet } from '../src/interview-writi
 const guide = (page: Page) => page.locator('dialog .interview')
 const input = (page: Page, name: string) => guide(page).locator(`[name="${name}"]`)
 const next = (page: Page) => guide(page).locator('button[type=submit]').click()
+const more = (page: Page) => guide(page).locator('summary[data-details]')
 
 async function stored(page: Page) {
   return page.evaluate(
@@ -31,7 +32,7 @@ test('optional wording preserves estimates, negations and outcomes without inven
     result: 'We did not track sign-ups.',
   }
   expect(suggestBullet(facts)).toBe('Helped about 12 people during a school fair. We did not track sign-ups.')
-  expect(original(facts)).toBe('I helped about 12 people\nduring a school fair\nWe did not track sign-ups.')
+  expect(original(facts)).toBe('I helped about 12 people during a school fair. We did not track sign-ups.')
   expect(
     suggestBullet({
       notes: 'I only helped at my parents’ food stall.',
@@ -71,20 +72,24 @@ test('family work builds a live resume, with only approved wording saved alongsi
   const notes = 'I took WhatsApp orders, checked payments and packed food for pickup.'
   await input(page, 'tasks').fill(notes)
   await expect(preview.locator('.paper-bullet')).toHaveText(notes)
-  await next(page)
+  await expect(input(page, 'context')).toBeHidden()
+  await more(page).press('Enter')
   await input(page, 'context').fill('on busy weekends')
-  await next(page)
   await input(page, 'result').fill('We had fewer missed orders.')
   await next(page)
   const bullet = input(page, 'bullet')
-  await expect(bullet).toHaveValue(notes + '\non busy weekends\nWe had fewer missed orders.')
+  await expect(bullet).toHaveValue(
+    'I took WhatsApp orders, checked payments and packed food for pickup on busy weekends. We had fewer missed orders.',
+  )
   const suggestion =
     'Took orders via WhatsApp, verified payments and packed food for pickup on busy weekends. We had fewer missed orders.'
   await expect(panel.locator('.interview-suggestion p')).toHaveText(suggestion)
   await panel.getByRole('button', { name: 'Use suggestion' }).click()
   await expect(bullet).toHaveValue(suggestion)
   await panel.getByRole('button', { name: 'Use my words' }).click()
-  await expect(bullet).toHaveValue(notes + '\non busy weekends\nWe had fewer missed orders.')
+  await expect(bullet).toHaveValue(
+    'I took WhatsApp orders, checked payments and packed food for pickup on busy weekends. We had fewer missed orders.',
+  )
   const final = 'Took weekend orders via WhatsApp & packed food for pickup.'
   await bullet.fill(final)
   await next(page)
@@ -98,9 +103,6 @@ test('family work builds a live resume, with only approved wording saved alongsi
   await panel.getByRole('button', { name: 'Add another' }).click()
   await panel.locator('[data-path=volunteer]').click()
   await input(page, 'tasks').fill('I sorted books.')
-  await next(page)
-  await expect(panel.locator('button[type=submit]')).toHaveText('Skip')
-  await next(page)
   await next(page)
   await expect(input(page, 'bullet')).toHaveValue('I sorted books.')
   await next(page)
@@ -152,6 +154,72 @@ test('family work builds a live resume, with only approved wording saved alongsi
   expect(urls.join(' ')).not.toMatch(/Priya|WhatsApp|River|orders|\/sample\.jpg/)
 })
 
+test('optional details make one approved bullet and early review saves only after approval', async ({
+  page,
+}) => {
+  await page.goto('/dashboard/?guide=1')
+  const panel = guide(page)
+  const back = panel.getByRole('button', { name: 'Back', exact: true })
+  const bullet = input(page, 'bullet')
+  const count = panel.locator('.interview-count')
+  const review = panel.getByRole('button', { name: 'Review now' })
+  const expected = 'I handled orders for the evening shift. Orders arrived on time.'
+  await next(page)
+  await panel.locator('[data-path=work]').click()
+  await input(page, 'tasks').fill('I handled orders.')
+  await more(page).click()
+  await input(page, 'context').fill('for the evening shift')
+  await input(page, 'result').fill('Orders arrived on time.')
+  await more(page).click()
+  await next(page)
+  await expect(bullet).toHaveValue(expected)
+  await expect(panel.locator('#interview-progress b')).toHaveText('Experience · Wording')
+  await expect(panel.getByRole('button', { name: 'Confirm wording' })).toBeVisible()
+  await expect(count).toHaveText('1 bullet')
+  await expect(panel.locator('.paper-bullet')).toHaveText([expected])
+  await back.click()
+  await expect(input(page, 'tasks')).toHaveValue('I handled orders.')
+  await expect(input(page, 'context')).toHaveValue('for the evening shift')
+  await expect(input(page, 'result')).toHaveValue('Orders arrived on time.')
+  await next(page)
+  await bullet.fill(expected + '\nI also counted supplies.')
+  await expect(count).toHaveText('2 bullets')
+  await expect(panel.locator('.paper-bullet')).toHaveText([expected, 'I also counted supplies.'])
+  await panel.getByRole('button', { name: 'Combine into one bullet' }).click()
+  await expect(bullet).toHaveValue(expected + ' I also counted supplies.')
+  await expect(count).toHaveText('1 bullet')
+  await panel.getByRole('button', { name: 'Use my words' }).click()
+  await expect(count).toHaveText('1 bullet')
+  await next(page)
+  await input(page, 'title').fill('Shop assistant')
+  await next(page)
+  await review.press('Enter')
+  await expect(panel.locator('#interview-progress')).toContainText('Review')
+  await back.click()
+  await expect(review).toBeVisible()
+  await review.click()
+  await panel.locator('.interview-line').filter({ hasText: 'Contact' }).click()
+  await input(page, 'fullName').fill('Mira West')
+  await next(page)
+  await expect(panel.getByRole('button', { name: 'Create resume' })).toBeVisible()
+  expect(await stored(page)).toEqual([])
+  await next(page)
+  await expect(page.locator('#resume [data-kind=work] .bullet .body')).toHaveText([expected])
+  const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#download').click()])
+  const task = getDocument({ data: new Uint8Array(await readFile(await download.path())) })
+  try {
+    const sheet = await (await task.promise).getPage(1)
+    const text = (await sheet.getTextContent()).items
+      .map((item) => ('str' in item ? item.str : ''))
+      .join('')
+      .replace(/\s/g, '')
+    expect(text).toContain(expected.replace(/\s/g, ''))
+    expect(text).not.toContain('supplies')
+  } finally {
+    await task.destroy()
+  }
+})
+
 test('project notes stay plain text and Escape protects unsaved answers until discarded', async ({
   page,
 }) => {
@@ -160,8 +228,6 @@ test('project notes stay plain text and Escape protects unsaved answers until di
   await guide(page).locator('[data-path=project]').click()
   const notes = 'I created <img src="https://example.invalid/test"> & tested it.'
   await input(page, 'tasks').fill(notes)
-  await next(page)
-  await next(page)
   await next(page)
   await expect(guide(page).locator('.interview-suggestion p')).toContainText('<img')
   await expect(guide(page).locator('img')).toHaveCount(0)
@@ -212,8 +278,7 @@ test('correcting an answer discards obsolete suggestions and flags hand edits fo
   const panel = guide(page)
   await panel.locator('[data-path=work]').click()
   await input(page, 'tasks').fill('I organized a workshop.')
-  await next(page)
-  await next(page)
+  await more(page).click()
   await input(page, 'result').fill('24 people attended.')
   await next(page)
   await panel.getByRole('button', { name: 'Use suggestion' }).click()
@@ -223,7 +288,7 @@ test('correcting an answer discards obsolete suggestions and flags hand edits fo
   await back.click()
   await input(page, 'result').fill('14 people attended.')
   await next(page)
-  await expect(bullet).toHaveValue('I organized a workshop.\n14 people attended.')
+  await expect(bullet).toHaveValue('I organized a workshop. 14 people attended.')
   await expect(panel.locator('.interview-suggestion p')).not.toContainText('24')
   await bullet.fill('Ran a workshop for 14.')
   await back.click()
@@ -239,6 +304,33 @@ test('correcting an answer discards obsolete suggestions and flags hand edits fo
 
 test.describe('A first resume on a phone', () => {
   test.use({ viewport: { width: 320, height: 590 }, hasTouch: true, reducedMotion: 'reduce' })
+  test('Indonesian writing keeps optional details editable on a narrow screen', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('resumesuper:language', 'id'))
+    await page.goto('/dashboard/?guide=1')
+    const panel = guide(page)
+    await next(page)
+    await panel.locator('[data-path=family]').tap()
+    await input(page, 'tasks').fill('Saya menerima pesanan.')
+    await more(page).tap()
+    await input(page, 'context').fill('saat akhir pekan')
+    await input(page, 'result').fill('Semua pesanan tercatat.')
+    expect(
+      await panel.locator('.interview-scroll').evaluate((el) => el.scrollWidth - el.clientWidth),
+    ).toBeLessThanOrEqual(1)
+    await next(page)
+    await expect(panel.locator('.interview-count')).toHaveText('1 poin')
+    const expected = 'Saya menerima pesanan saat akhir pekan. Semua pesanan tercatat.'
+    await expect(input(page, 'bullet')).toHaveValue(expected)
+    await panel.getByRole('button', { name: 'Pratinjau' }).tap()
+    await expect(panel.locator('.paper-bullet')).toHaveText([expected])
+    await panel.getByRole('button', { name: 'Pertanyaan' }).tap()
+    await next(page)
+    await next(page)
+    await panel.getByRole('button', { name: 'Periksa sekarang' }).tap()
+    await expect(panel.getByRole('button', { name: 'Buat CV' })).toBeVisible()
+    expect(await stored(page)).toEqual([])
+  })
+
   test('Indonesian study path keeps the preview and questions reachable and avoids sample entries', async ({
     page,
   }) => {

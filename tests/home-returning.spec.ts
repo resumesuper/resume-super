@@ -39,7 +39,7 @@ test('the primary start follows saved work, with aligned secondary links in both
   await page.goto('/')
   const guide = page.locator('.home-guide')
   await expect(guide).toHaveAccessibleName('Unsure what to write? Guide me')
-  await expect(guide).toHaveAttribute('href', '/dashboard/?guide=1')
+  await expect(guide).toHaveAttribute('href', '/dashboard/?guide=1&template=rail')
   await expect(returning(page)).toBeHidden()
   const primary = page.locator('.pitch .ui-primary:visible')
   const skip = page.locator('.skip').first()
@@ -87,13 +87,16 @@ test('the primary start follows saved work, with aligned secondary links in both
   }
 })
 
-test('Guide me keeps a deliberately chosen style across a language switch', async ({ page }) => {
+test('both start paths keep a deliberately chosen style across a language switch', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   const guide = page.locator('.home-guide')
-  await expect(guide).toHaveAttribute('href', '/dashboard/?guide=1')
+  await expect(guide).toHaveAttribute('href', '/dashboard/?guide=1&template=rail')
   await page.locator('[data-layout=signal]').press('Enter')
   await page.locator('#language').selectOption('id')
+  await expect(page.locator('[data-layout=signal]')).toHaveAccessibleName('Signal')
+  for (const link of ['#create', '.finish .primary'])
+    await expect(page.locator(link)).toHaveAttribute('href', '/editor/?start=blank&template=signal')
   await expect(guide).toHaveAttribute('href', '/dashboard/?guide=1&template=signal')
   await guide.press('Enter')
   await expect(page.getByRole('dialog')).toHaveAccessibleName('Pandu saya')
