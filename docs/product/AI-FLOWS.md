@@ -4,7 +4,7 @@
 
 **Decision · 21 December 2026.** Everyone gets the full local workflow. **Every live AI action requires a signed-in account.** Offer extra help where a writer gets stuck, with the existing action still visible. Signing in alone checks the allowance. It never starts generation, shares a document or changes a draft.
 
-The [local pilot](../../README.md#optional-ai-tools) uses a Google ID token and a shared allowance of three credits per UTC day. The only resume text eligible for inference is a single bullet that the writer reviews, can redact and explicitly agrees to share for one rewrite. A requirement from the posting is optional. A public Greenhouse, Lever or SmartRecruiters lookup and job excerpt analysis are separate requests. Letter text, surrounding fields, typed answers, search terms and files stay on-device. See the [tracker](AI.md) for current status. There is no public deployment.
+The [local pilot](../../README.md#optional-ai-tools) uses a Google ID token and a shared allowance of three credits per UTC day. Writers can review, redact and share selected examples for matching or a single bullet with an optional job requirement for rewriting. Each request needs explicit consent. A public Greenhouse, Lever or SmartRecruiters lookup and job excerpt analysis are separate requests. Letter text, surrounding fields, typed answers, search terms and files stay on-device. See the [tracker](AI.md) for current status. There is no public deployment.
 
 ## What happened in the current app
 
@@ -25,7 +25,7 @@ The [feature tracker](AI.md) records what is implemented. Guests can finish with
 | Existing surface | Guest and signed-in baseline | Optional signed-in addition |
 |---|---|---|
 | Home, setup and My documents | Start blank, import, start guided, try a profession, practice with the interactive example, open existing work or return to editing. | The homepage links to the account dialog. **Sign in** and **AI account** are separate from **My profile**, which points to a local source resume. |
-| Tailor for a job | Paste a posting or confirm a [supported import](../../README.md#tailor-for-a-job). Compare full examples on the device, choose or write an example and review an independent copy with a choice of PDF layouts. | F02 labels quoted requirements. F05 rewrites one reviewed bullet. A request for one never starts the other. |
+| Tailor for a job | Paste a posting or confirm a [supported import](../../README.md#tailor-for-a-job). Compare full examples on the device, choose or write an example and review an independent copy with a choice of PDF layouts. | F02 labels quoted requirements. F06 compares selected evidence. F05 rewrites one reviewed bullet. Each runs independently. |
 | Homepage examples and dashboard layout guides | Browse fictional applications, enlarge a resume or letter guide and choose a layout without creating a draft. | Keep browsing local. Carry a chosen profession into Guide me. Use F01 there only if requested. Never turn a sample applicant’s details into suggested personal claims. |
 | Guide me → Goal and Experience | Choose a role or skip. Describe paid work, family work, a project, volunteering or study. The live page follows the writer. | **Ask AI for a question** at the optional follow-up, after the writer has tried describing a task. Keep the six-part sequence and existing preview. See F01 below. |
 | Guide me → wording, Education, Skills, Contact and Review | Edit, use the local suggestion, keep original words, select mentioned skills and review before creating. A study-only start can skip experience. | Reuse a question about a class project if requested. No inferred skills, contact analysis, mandatory answer or automatic rewrite. |
@@ -45,11 +45,11 @@ The [feature tracker](AI.md) records what is implemented. Guests can finish with
 ## A09 · Tailor a copy
 
 1. Pick a source resume. The editor starts with the open one. The dashboard lists eligible personal resumes. Practice uses fictional examples and creates no document.
-2. Pick the role or passage to work on. Compare locally or redact an excerpt before generating an analysis. Returning to the job step retains the same selection and redactions. Reopen the result without another request. Changing the input clears stale results.
+2. Pick the role or passage to work on. Compare locally, review the lines to match with AI or redact a job excerpt for analysis. Returning to the job step retains the same selection and redactions. Reopen the result without another request. Changing the input clears stale results.
 3. Match each quote to a visible bullet. Skip, choose a different bullet, edit privately or request a rewrite. The same bullet can support several requirements. Approved edits remain provisional until the copy is saved.
 4. Review all changes, keep or revert each one and choose a name. Saving checks the original revision and reserves a distinct name together. A changed source blocks creation. The separate resume keeps the design and hidden sections, excludes the paired letter and never stores the posting. The PDF uses normal export checks. Back and Escape protect pending changes within the app.
 
-## Five pilot interactions
+## Six pilot interactions
 
 ### F01 · Ask a better question
 
@@ -89,6 +89,13 @@ Try local aliases in Template studio first. If there is no suitable match, let t
 3. Show the original line beside an editable suggestion. Check responsibilities, quantities, tools and any redacted details. The writer can restore private details locally in **After**. Reattach only formatting with a clear destination and require approval for loss.
 4. **Keep original** discards the proposal. **Use rewrite** changes only the bound bullet. On phones, **Use in phone editor** changes the pending text, with **Done** or **Cancel** still available. Undo restores the committed line. Discard unapproved output when the session ends.
 
+### F06 · Match the job with selected examples
+
+1. Start **Match my resume with AI** from the job step or before making edits in Match. A pasted posting can go straight to the local list of requirements. Job analysis is optional. Skipping sign-in or closing the preview leaves the local comparison available.
+2. Review the checkboxes and editable text. Show the first eligible lines within the limits. Exclude hidden entries, summaries, custom sections, contact fields, employer names in entry labels and job titles. Visible education and certificate titles may be checked as read-only evidence. Ask the applicant to remove any remaining identifiers from the text. Editing a line or changing the selection clears consent.
+3. With fresh consent, send 1–5 checked requirements and 1–12 checked examples, plus the interface language. The model sees numbered lines. Map the returned numbers back to the checked originals. Distinguish AI suggestions, gaps in the selection and private comparisons. A gap must never fall back silently to a weak word match.
+4. Ask writers to verify any AI suggestion before editing. They can override the suggestion or skip. The original stays on the device. A separate rewrite opens with the redacted example when available and requires fresh review and consent. Review, saving and PDF export use the ordinary local copy workflow.
+
 ## Access and interruption rules
 
 Open **Sign in** from My documents or the editor. A homepage link only opens the local dialog. Loading Google requires an explicit action. **AI account** shows the shared remaining credits, reset in local time and sign-out. The session stays in memory for at most an hour and ends on reload. Tabs share invalidation signals where supported. Tokens, writing and account details never travel over that channel.
@@ -104,7 +111,7 @@ Open **Sign in** from My documents or the editor. A homepage link only opens the
 
 **Implementation risk.** The shared [editor click handler](../../src/app.ts) closes an open dialog for generic actions. [Guide me](../../src/interview.ts) cleans up unsaved work on close. An authentication redirect or a replacement dialog could discard it. Keep sign-in separate from that handler. If the provider cannot preserve the screen, let the person continue locally. Never put unfinished answers or a job posting in a URL or persistent storage to resume sign-in.
 
-**Pilot allowance.** The five actions share three credits per verified account per UTC day. The Worker holds a credit while generating and charges it once for a validated result. A rejected output or generation failure releases the hold. Choosing **Keep original** or undoing a valid edit does not refund the credit. Each model call counts toward the [separate safeguards](../../backend/README.md#free-tier-controls), including failed calls and retries. A long request may be refused while a smaller one still fits. If the shared budget is fully in use, **Check allowance** can refresh the balance after a hold clears. A refusal does not use a credit or authorize an automatic resubmission. Help, local comparison and export cost zero.
+**Pilot allowance.** The six actions share three credits per verified account per UTC day. The Worker holds a credit while generating and charges it once for a validated result. A rejected output or generation failure releases the hold. Choosing **Keep original** or undoing a valid edit does not refund the credit. Each model call counts toward the [separate safeguards](../../backend/README.md#free-tier-controls), including failed calls and retries. A long request may be refused while a smaller one still fits. If the shared budget is fully in use, **Check allowance** can refresh the balance after a hold clears. A refusal does not use a credit or authorize an automatic resubmission. Help, local comparison and export cost zero.
 
 ## Verification protocol
 

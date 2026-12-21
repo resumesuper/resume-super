@@ -1,14 +1,14 @@
 # ResumeSuper AI feature tracker
 
-[Guest and signed-in journeys](AI-FLOWS.md) · [Research, costs and test cases](AI-RESEARCH.md) · [Roadmap](../../ROADMAP.md) · [Delivery](DELIVERY.md#job-link-to-pdf)
+[Guest and signed-in journeys](AI-FLOWS.md) · [Research, costs and test cases](AI-RESEARCH.md) · [Roadmap](../../ROADMAP.md) · [Delivery](DELIVERY.md#contextual-ai-tailor-mvp)
 
-**21 December 2026 · Local pilot.** [Five AI actions](../../README.md#optional-ai-tools) use a local Worker and remote inference on Workers Free. Only generation requires Google sign-in. Guests keep all designs, writing help, job comparison, practice, manual letter planning, backups and exports. No public endpoint or billing was enabled.
+**21 December 2026 · Local pilot.** [Six AI actions](../../README.md#optional-ai-tools) use a local Worker and remote inference on Workers Free. Only generation requires Google sign-in. Guests keep all designs, writing help, job comparison, practice, manual letter planning, backups and exports. No public endpoint or billing was enabled.
 
 ## What to try first
 
 Try the [homepage example](http://127.0.0.1:5173/#ai), then open [Tailor for a job](http://127.0.0.1:5173/dashboard/?tailor=1). Check how well someone can connect a requirement to an example, catch a misleading rewrite and export a second application without changing their source.
 
-**How to read the tracker.** F01–F05 are signed-in actions. A01–A09 cover local features and experiments. H01–H06 cover accounts, permissions and infrastructure. **Pilot** means the code is available locally. Most applicant outcomes remain untested. See [measurements and limitations](DELIVERY.md#job-link-to-pdf).
+**How to read the tracker.** F01–F06 are signed-in actions. A01–A09 cover local features and experiments. H01–H06 cover accounts, permissions and infrastructure. **Pilot** means the code is available locally. Most applicant outcomes remain untested. See [measurements and limitations](DELIVERY.md#contextual-ai-tailor-mvp).
 
 The evaluation target is a first-time applicant tailoring a copy for an order desk. The writer chooses which examples Smart Fit should watch.
 
@@ -27,7 +27,7 @@ Use the ID in issues and commits. Link results in the last column. **Next** mean
 
 ### Signed-in additions
 
-One verified account has three credits per UTC day shared across all five actions. A validated result uses one credit even if the writer discards it. Rejected generations are free to the writer. The [shared budget](../../backend/README.md#free-tier-controls) targets 9,000 Neurons each UTC day. All model calls including retries count toward that budget and the ten-call account limit. [Access and interruption rules](AI-FLOWS.md#access-and-interruption-rules) apply to every entry.
+One verified account has three credits per UTC day shared across all six actions. A validated result uses one credit even if the writer discards it. Rejected generations are free to the writer. The [shared budget](../../backend/README.md#free-tier-controls) targets 9,000 Neurons each UTC day. All model calls including retries count toward that budget and the ten-call account limit. [Access and interruption rules](AI-FLOWS.md#access-and-interruption-rules) apply to every entry.
 
 | ID | Status | Where it helps | Evidence needed to close |
 |---|---|---|---|
@@ -36,6 +36,7 @@ One verified account has three credits per UTC day shared across all five action
 | F03 | Pilot | **Cover letter** · Plan an opening, a real example and a close. A matching resume can provide a private reminder. | [Letter tests](../../tests/ai-letter.spec.ts) cover the two document types, preserving local notes, append, undo, exhaustion and errors. |
 | F04 | Pilot | **Template studio** · After local aliases fail, ask for one or two related section arrangements. | [Studio tests](../../tests/ai-studio.spec.ts) cover both languages, title and design preservation, Back and stale results. Test whether these outperform search alone. |
 | F05 | Pilot | **Rewrite one bullet** · Review and redact one line and an optional requirement, consent to one request with up to one automatic retry, then compare, edit and accept or discard. | [Editor tests](../../tests/ai-rewrite.spec.ts) cover consent, linked text, phone edits and undo. [Paired controls](../../backend/tests/quality.test.mjs) exercise factual checks. [Real samples](AI-RESEARCH.md#bilingual-rewrite-checks) show that useful edits may be rejected. |
+| F06 | Pilot | **Match my resume with AI** · Check and redact up to five requirements and twelve visible examples. Get a possible example or a gap for each requirement. Confirm before editing. | [Browser coverage](../../tests/ai-context.spec.ts) includes permission, cancellation, incorrect references and sign-out. [Independent fictional cases](AI-RESEARCH.md#contextual-matching-on-unseen-jobs) scored 46/48 decisions per language. Test full postings and applicant outcomes separately. |
 
 ### Local tasks for everyone
 
@@ -49,7 +50,7 @@ One verified account has three credits per UTC day shared across all five action
 | A06 | Pilot | **Interview practice.** Pick a visible claim and rehearse what happened. | Local prompts and temporary notes per example. No audio or rating. | [Tests](../../tests/ai-practice.spec.ts) cover private notes, hidden content and closing. Observe whether applicants can explain the example more clearly. |
 | A07 | Pilot | **Compare job postings.** Find common requirements in two or three listings and a possible example. | Group exact wording and reviewed bilingual topic matches in memory. Count each posting once. | [Tests](../../tests/ai-opportunities.spec.ts) cover quotations, optional and conflicting requirements and duplicates. Check more roles for false matches. |
 | A08 | Pilot | **Build a work sample.** Reconcile six fictional orders and write a handover note. | One hand-written exercise in Interview practice with local checks. Label any completed work as a personal project. | [Tests](../../tests/ai-practice.spec.ts) cover corrections and clearing. Check that applicants can explain their results. Never add a claim automatically. |
-| A09 | Pilot | **Tailor for a job.** Start from a saved resume or practice with fictional data. Compare, edit, review and export a copy. | Rank visible bullets on the device. Let writers read them in full, search longer lists and choose a different example. Ask for confirmation when the match is uncertain. Offer F02 and F05 separately. Keep edits in memory until a revision-checked copy is created. | [Tests](../../tests/ai-tailor-copy.spec.ts) cover the guest path, all three boards, consent, sign-out, stale originals, new bullets and both PDF choices. Observe whether applicants can identify which document changed. |
+| A09 | Pilot | **Tailor for a job.** Start from a saved resume or practice with fictional data. Compare, edit, review and export a copy. | Rank visible bullets on the device. Let writers read them in full, search longer lists and choose a different example. Ask for confirmation when the match is uncertain. Offer F02, F06 and F05 separately. Keep edits in memory until a revision-checked copy is created. | [Tests](../../tests/ai-tailor-copy.spec.ts) cover the guest path, all three boards, consent, sign-out, stale originals, new bullets and both PDF choices. Observe whether applicants can identify which document changed. |
 
 **Next evaluation** · Compare A03 and F01, then run the [fictional trial](AI-RESEARCH.md#how-to-decide) against the local and signed-in comparison tools. Keep the simpler option when generation adds no useful detail.
 
@@ -59,7 +60,7 @@ The link workflow is **paste a supported job link → load and review the postin
 
 | ID | Status | Decision or feature | Evidence needed to close |
 |---|---|---|---|
-| H01 | Pilot | The writer can confirm category choices, look up a public Greenhouse, Lever or SmartRecruiters job, analyze a job excerpt or share one bullet and optional requirement. | Each action needs separate confirmation. F05 adds a per-request consent box. No inference on login. Other fields, private notes and attachments stay local. |
+| H01 | Pilot | The writer can confirm category choices, look up a public Greenhouse, Lever or SmartRecruiters job, analyze a job excerpt, compare selected examples to job requirements or share one bullet and optional requirement. | Each action needs separate confirmation. F05 and F06 each require a fresh consent checkbox. No inference on login. Other fields, private notes and attachments stay local. |
 | H02 | Pilot | **Job URL import** · Read a public Greenhouse, Lever or SmartRecruiters listing by company and job ID. | [Import checks](../../tests/ai-import.spec.ts) cover the fixed API hosts, dropped tracking data, inert preview and explicit replacement. Unsupported links fall back to paste. |
 | H03 | Pilot | **One hosted analysis** · Label up to six passages in a selected job excerpt. | The Worker resolves quotes from source IDs. A correct quote can still have the wrong label. [Further evaluation](AI-RESEARCH.md#how-to-decide) remains open. |
 | H04 | Pilot | **Require sign-in for every AI action.** Verify the Google token and hold a credit before inference and release it on failure. | [Checks](DELIVERY.md#ai-editor-integration) cover a real login and local quota, mocked cross-tab reset, request failures and rejected credentials. Verify incognito, switching accounts and public traffic before rollout. |
@@ -75,7 +76,7 @@ Keep this list for triage. An entry here does not imply a new screen or a promis
 | D01 | AI Interview Me, Career Translator and writing assistant | **Fold into A02–A03.** Guide me already collects facts. Test a specific follow-up before adding freeform generation. |
 | D02 | Recruiter’s view, proof of work and skill gaps | **Fold into A02.** Point to evidence and uncertainties. External work samples need a separate privacy review. Never predict a hiring outcome. |
 | D03 | Smart Fit and version comparison | **Fold into A04.** Preserve the existing layout controls. Compare the content that matters for this role. |
-| D04 | Generated cover letter or full-resume rewrite | **Park.** F05 permits only a single reviewed bullet. Keep the rest of the document and all letters local. |
+| D04 | Generated cover letter or full-resume rewrite | **Park.** F05 permits only a single reviewed bullet. F06 may suggest evidence from a reviewed selection. Full-document submission and automated edits stay out of scope. |
 | D05 | Market intelligence, learning roadmap and career simulator | **Narrow to A07 and A08.** Compare selected roles and suggest one practice project. A few postings cannot establish market demand or a career forecast. |
 | D06 | GitHub import | **Park.** A repository alone cannot establish individual contributions. Revisit if applicants struggle to describe projects in A03. |
 | D07 | Anonymous feedback copy | **Local candidate.** Test manual redaction and preview if applicants want to share drafts. Removing names alone leaves identifying details. |

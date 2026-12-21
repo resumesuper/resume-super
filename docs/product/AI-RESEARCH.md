@@ -2,7 +2,39 @@
 
 [Feature tracker](AI.md) · [Guest and signed-in journeys](AI-FLOWS.md) · [Current development brief](../../ULTRA.md#three-flagship-experiences) · [Applicant tasks](VALIDATION.md#three-flagship-experiences)
 
-**Updated 21 December 2026.** The [delivery record](DELIVERY.md#guided-tailoring-and-sign-in) separates local automated tests from provider checks using fictional text. Applicant sessions, paid services and commercial tests remain open.
+**Updated 21 December 2026.** The [delivery record](DELIVERY.md#contextual-ai-tailor-mvp) separates local automated tests from provider checks using fictional text. Applicant sessions, paid services and commercial tests remain open.
+
+## Contextual matching on unseen jobs
+
+**What the writer gets.** In Tailor for a job, **Match my resume with AI** compares selected tasks with examples the writer has reviewed. This gives the model the context to tell who did the work and which action they performed. Job analysis alone (F02) only sees an excerpt of the posting. Private comparison remains available without sending any lines.
+
+**Method.** The [Worker](../../backend/src/tailor.ts) asks Gemma SEA-LION to find the nearest example and then decide if the example actually supports the requirement. A related topic alone earns a gap. The first [development run](../../tests/fixtures/job-context-development.json) recorded 76 correct decisions in 96 and suggested evidence for 20 of 24 gaps. We revised the instructions and output format using seven development cases. A separate agent wrote the [new fictional cases](../../tests/fixtures/job-context.json) without seeing the matching code or the development cases. We used the revised model instructions without further changes. Only the checked text and task and example numbers entered the prompt. The Worker validated all 24 replies.
+
+Each language has 12 postings with four selected tasks and six possible examples each. Eight use examples in the same language and four use the other language. Each task has one expected line or no evidence. The answer positions are balanced. No credit for a related line, a missing answer or an invalid response. The comparison below gives both paths the same reviewed tasks.
+
+| Posting language | Private comparison | AI comparison | Correct supporting line | Correct gap | All four decisions correct |
+|---|---:|---:|---:|---:|---:|
+| English | 27/48 (56.3%) | **46/48 (95.8%)** | 35/36 | 11/12 | 10/12 |
+| Indonesian | 23/48 (47.9%) | **46/48 (95.8%)** | 34/36 | 12/12 | 10/12 |
+
+**Errors.** The model accepted repairing a backdrop as evidence of repairing costumes. It missed evidence for scouting portrait locations, adjusting oven temperatures and separating defective garments for repair. With examples in the other language, it got 15/16 English and 16/16 Indonesian decisions right. A separate browser check also missed a broad customer service requirement when the applicant had helped customers find products. Keep manual selection, confirmation and Skip available.
+
+**Interpretation.** The 90% target was met for individual evidence choices on this sample. Twenty of the 24 scenarios had all four choices correct. These short tasks came from fictional authors, with no independent human adjudication. The test excludes extracting tasks and assigning priority in messy postings, user corrections, rewrite quality and real application outcomes. Use a new set after any further tuning.
+
+**Cost and replay.** The 24 held-out requests used 437.50 Neurons, averaging 18.23 per comparison on the dedicated ResumeSuper Free account. The app shares its 9,000-Neuron daily limit across all actions. Other activity, input length and in-flight reservations affect capacity. Replay the validated numeric responses and local decisions offline with `node scripts/measure-context.mjs`. Add `--development` for the original trial. Each cost is recorded in millionths of a Neuron. No provider credentials are needed.
+
+### Same 210 short postings as the earlier comparison
+
+To check whether the gain also holds under the [earlier scoring rule](#how-to-read-the-results), we kept all 210 short postings, three examples per posting, expected answers and labels unchanged. This is a regression test because the earlier results were already known. The contextual path extracted candidates locally, took the default eligible lines and submitted them with the three fictional examples. The model never received the target quote as a label or the expected answer. The first two columns reuse the [previous measurements](#new-comparison-on-unseen-jobs).
+
+| Posting language | Private | Job analysis with private ranking | Contextual matching | Incorrect suggestions with context | Missed examples with context | Unavailable |
+|---|---:|---:|---:|---:|---:|---:|
+| English | 49/105 | 48/105 (45.7%) | **92/105 (87.6%)** | 4 | 4 | 1 |
+| Indonesian | 56/105 | 51/105 (48.6%) | **86/105 (81.9%)** | 3 | 13 | 0 |
+
+A point requires the exact quote, correct priority and correct first example or gap. We counted an unusable English reply as a failure. Four English submission instructions were misclassified. Three Indonesian priorities were wrong. The model often missed evidence satisfying one of several accepted alternatives. For instance, an applicant who made a customer satisfaction questionnaire was overlooked for a job accepting either survey design or competitor mapping. A short job title can also appear as a potential task in the review list. Remove irrelevant lines before comparing.
+
+**The 90% goal for this stricter measure remains open in both languages.** Check alternatives, instructions and paraphrases on new independently labeled postings before changing the matching rules. With the same inputs, replay `node scripts/measure-matches.mjs --blind` and `node scripts/measure-context-postings.mjs`. The [recorded responses](../../tests/fixtures/job-blind-context.json) include an input checksum so changes to the default selection cannot silently reuse the wrong answers. Recording them used about 2,584.74 Neurons, including the rejected answer. Replaying them is offline.
 
 ## Bilingual rewrite checks
 
@@ -86,7 +118,7 @@ Each new case contains a short job excerpt and three fictional bullets. Separate
 
 ### New comparison on unseen jobs
 
-**The 90% goal remains open.** We kept [105 English cases](../../tests/fixtures/job-blind-en.json) and [105 Indonesian cases](../../tests/fixtures/job-blind-id.json) separate during development. Both versions saw the same excerpts and [recorded responses](../../tests/fixtures/job-blind-ai.json). We froze the matching rules before scoring this fourth round. Later, an existing end-to-end test caught a missed PDF submission instruction with an email subject. Correcting that regression left all four sets of scores in this round unchanged. We also updated the interface to make it easier to choose a different example.
+**The earlier job-only path fell short of 90%.** We kept [105 English cases](../../tests/fixtures/job-blind-en.json) and [105 Indonesian cases](../../tests/fixtures/job-blind-id.json) separate during development. Both versions saw the same excerpts and [recorded responses](../../tests/fixtures/job-blind-ai.json). We froze the matching rules before scoring this fourth round. Later, an existing end-to-end test caught a missed PDF submission instruction with an email subject. Correcting that regression left all four sets of scores in this round unchanged. We also updated the interface to make it easier to choose a different example.
 
 | Posting language and method | Correct priority | Exact | Correct first suggestion | Wrong suggestion | Supported but no suggestion | Precision | Recall |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -184,6 +216,8 @@ The [regression suite](../../tests/job-requirements.spec.ts) now checks all 152 
 2. Check field types, length, allowed categories and source quotes locally. Render as plain text. A valid quote can still be misclassified. Let the applicant correct or ignore it. On malformed output, timeout or quota failure, return to the local comparison without a silent retry.
 3. Keep results in memory for the active comparison. Match visible content locally, let the writer approve each change and create a separate copy only on confirmation. Clear the posting and analysis on close. Smart Fit keeps explicitly watched quotations and examples in memory until the writer clears the checks or leaves the resume. Keep them out of URLs, logs, drafts, analytics and backups.
 
+**Contextual matching (F06).** Separately confirm the exact requirements and examples to compare. Use the [bounded input contract](../../backend/README.md#browser-contract) and return only references to the reviewed lines. A model verdict can be wrong. Let the writer override it or continue privately. See [results and limitations](#contextual-matching-on-unseen-jobs).
+
 **One-bullet rewrite pilot (F05).** The writer may separately consent to send one edited bullet and an optional role requirement. The model receives the approved bullet or one sentence from it, language-specific instructions and up to six words shared with the role requirement. The full requirement stays out of the model prompt. An approved retry uses the same text. Test whether applicants keep qualifiers, notice missing details and reject unsupported responsibility. Include unchanged strong bullets, misleading job requirements, negations, links, numbers and both languages. Track rejected useful outputs alongside invented claims. The small [live check](DELIVERY.md#bullet-rewriting-and-local-review) tests feasibility only.
 
 [Cloudflare documents](https://developers.cloudflare.com/workers-ai/platform/data-usage/) standard stateless inference, operational metadata, legal exceptions and storage when other features are enabled. A remote request still discloses the text. Prefer the direct Workers AI binding. Avoid content logging, prompt caches and stateful features. [AI Gateway logs](https://developers.cloudflare.com/ai-gateway/observability/logging/) default to enabled. Review provider settings and test with fictional markers before allowing any real use.
@@ -192,7 +226,7 @@ The [regression suite](../../tests/job-requirements.spec.ts) now checks all 152 
 
 [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/) gives the Free plan 10,000 Neurons per day across the account, resetting at 00:00 UTC. Further requests fail at exhaustion. [Rate limits](https://developers.cloudflare.com/workers-ai/platform/limits/) also apply to bursts. Model prices and availability can change.
 
-The table below is an earlier planning comparison for full posting analysis using 8,000 Neurons. The current pilot targets 9,000 Neurons across five actions. Estimated Neurons per call equal (input tokens × input rate + output tokens × output rate) divided by one million. Input includes instructions. Each row assumes exclusive use of this allowance, one call per posting and no retries.
+The table below is an earlier planning comparison for full posting analysis using 8,000 Neurons. The current pilot targets 9,000 Neurons across six actions. Estimated Neurons per call equal (input tokens × input rate + output tokens × output rate) divided by one million. Input includes instructions. Each row assumes exclusive use of this allowance, one call per posting and no retries.
 
 | Candidate and Neurons per million input / output tokens | Tokens in / out | Neurons per call | Calls per day | Accounts using all three calls |
 |---|---:|---:|---:|---:|
@@ -203,7 +237,7 @@ The table below is an earlier planning comparison for full posting analysis usin
 
 [IBM’s supported language list](https://huggingface.co/ibm-granite/granite-4.0-h-micro) includes English and omits Indonesian. [AI Singapore](https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT) includes Indonesian in post-training. Neither fact demonstrates extraction quality. Measure actual token use and accuracy in each language before choosing a model. A mix of models draws from the same pool. A longer answer, extra call or retry reduces reach.
 
-**H04 quota design.** The [pilot](../../backend/README.md#free-tier-controls) verifies the [Google account identifier](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) and shares three credits per account per UTC day across all five AI features. A person can have multiple accounts. [Cloudflare rate limits are approximate](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/). One [SQLite-backed Durable Object](https://developers.cloudflare.com/durable-objects/platform/pricing/) holds one credit per active request and settles only after validation. A successful retry uses the same credit. Every start, including a rejection or retry, counts against ten starts per account and reserves a model-specific cost. The shared daily budget is 9,000 Neurons. This leaves 1,000 for uncertainty. A separate 8,000-start backstop protects SQLite when requests are very cheap. The provider’s Free cutoff can stop AI sooner if other activity uses the same account.
+**H04 quota design.** The [pilot](../../backend/README.md#free-tier-controls) verifies the [Google account identifier](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) and shares three credits per account per UTC day across all six AI features. A person can have multiple accounts. [Cloudflare rate limits are approximate](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/). One [SQLite-backed Durable Object](https://developers.cloudflare.com/durable-objects/platform/pricing/) holds one credit per active request and settles only after validation. A successful retry uses the same credit. Every start, including a rejection or retry, counts against ten starts per account and reserves a model-specific cost. The shared daily budget is 9,000 Neurons. This leaves 1,000 for uncertainty. A separate 8,000-start backstop protects SQLite when requests are very cheap. The provider’s Free cutoff can stop AI sooner if other activity uses the same account.
 
 **Rewrite capacity.** The [development sample](#final-development-replay) used 1,367 Neurons for 187 validated suggestions including the costs of all failed calls and six retries. That is about 7.31 Neurons per returned suggestion. A budget of 9,000 would cover roughly 1,230 such suggestions or 410 people using three credits, before allowing for the last reservation. Input length, other AI features, provider failures, usage reporting and time spent holding outstanding reservations can all change the result. See the [local replay](DELIVERY.md#shared-ai-budget) for the measured stopping point.
 
