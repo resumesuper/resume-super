@@ -1,4 +1,6 @@
+import { skillTerms } from './job-skill-terms'
 import { actionForms } from './job-action-forms'
+import { appliedTasks } from './job-applied-tasks'
 import { officeTasks } from './job-office-tasks'
 import { extraTasks } from './job-extra-tasks'
 import { communityTasks } from './job-community-tasks'
@@ -56,7 +58,15 @@ function forms(phrase: string, action: boolean) {
   })
 }
 
-for (const source of [serviceTasks, officeTasks, extraTasks, communityTasks, digitalTasks, practicalTasks]) {
+for (const source of [
+  serviceTasks,
+  officeTasks,
+  extraTasks,
+  communityTasks,
+  digitalTasks,
+  practicalTasks,
+  appliedTasks,
+]) {
   for (const row of source.trim().split('\n')) {
     const [en, id, actions, subjects] = row.split('|')
     const task = ids.get(en) ?? taskLabels.push([en, id]) - 1
@@ -75,7 +85,21 @@ for (const source of [serviceTasks, officeTasks, extraTasks, communityTasks, dig
   }
 }
 
+// Index multiword objects independently of verbs. A matching object
+// contributes evidence only when the person also describes related work.
+const objects = new Map<string, number>()
+export const objectLabels = skillTerms.split('\n').map((row, i): [string, string] => {
+  const phrases = row.split(',')
+  for (const name of phrases) {
+    const tokens = words(name)
+    longest = Math.max(longest, tokens.length)
+    objects.set(tokens.join(' '), i)
+  }
+  return [phrases[0], phrases.at(-1)!]
+})
+
 export function workSignals(text: string) {
+  const terms = new Set<number>()
   const tasks = new Set<number>()
   const subjects = new Set<number>()
   const actions = new Set<number>()
@@ -88,6 +112,8 @@ export function workSignals(text: string) {
       for (let j = i; j < Math.min(i + longest, tokens.length); j++) {
         phrase += (j === i ? '' : ' ') + tokens[j]
         // Only strip the Indonesian suffix if that reveals a known phrase.
+        const object = objects.get(phrase)
+        if (object !== undefined) terms.add(object)
         const entries =
           index.get(phrase) ?? (phrase.endsWith('nya') ? index.get(phrase.slice(0, -3)) : undefined)
         if (!entries) continue
@@ -107,5 +133,5 @@ export function workSignals(text: string) {
     }
   }
   for (const task of tasks) subjects.add(task)
-  return { tasks, subjects, actions }
+  return { tasks, subjects, actions, terms }
 }

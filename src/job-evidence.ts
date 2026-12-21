@@ -21,8 +21,8 @@ export function negated(text: string) {
     optionalWording(text)
       .normalize('NFKC')
       .replace(
-        /\b(?:(?:paket|kiriman|barang) yang belum (?:diterima|tiba|sampai)|(?:barang|ukuran|ukurannya) (?:yang )?tidak (?:sesuai|cocok)|(?:agar|supaya) tidak (?:bentrok|bertabrakan|tumpang tindih)|tanpa (?:bentrok|kesalahan|pengawasan|konflik|kendala)|without (?:overlap|errors|conflicts)|(?:pelanggan|nasabah) yang belum membayar|(?:tagihan|faktur) yang belum dibayar|printer yang tidak (?:bisa|dapat) mencetak)\b/gi,
-        (match) => match.replace(/\b(?:tanpa|without|tidak|belum)\b/gi, ''),
+        /\b(?:(?:paket|kiriman|barang) yang belum (?:diterima|tiba|sampai)|(?:barang|ukuran|ukurannya) (?:yang )?tidak (?:sesuai|cocok)|(?:agar|supaya) tidak (?:bentrok|bertabrakan|tumpang tindih)|tanpa (?:kalkulator|bentrok|kesalahan|pengawasan|konflik|kendala)|without (?:notice|a calculator|overlap|errors|conflicts)|(?:pelanggan|nasabah) yang belum membayar|(?:tagihan|faktur) yang belum dibayar|no recorded (?:start|end|finish|time)|printer yang tidak (?:bisa|dapat) mencetak)\b/gi,
+        (match) => match.replace(/\b(?:tanpa|without|tidak|belum|no)\b/gi, ''),
       )
       // A customer's access problem describes the task. Retain denials by
       // the applicant, including any other negative in the same sentence.
@@ -486,7 +486,7 @@ export function evidenceText(text: string, description: boolean) {
     return ''
   if (!description)
     text = text.replace(
-      /\b(?:(?:prepared|created|drafted|recorded|designed|submitted|provided|checked|completed|compiled) by|written by|made by|taken by|(?:yang )?(?:dibuat|disusun|ditulis|disiapkan|diperiksa|dicatat|dikerjakan) (?:oleh|sekretaris|rekan|atasan|anggota|ketua|teman|tim|kolega|supervisor|manajer))\b.*/i,
+      /\b(?:(?:prepared|created|drafted|recorded|designed|submitted|provided|checked|completed|compiled|approved|scheduled|booked|signed|processed) by|written by|made by|taken by|(?:yang )?(?:(?:sudah|telah) )?(?:dibuat|dipesan|disetujui|dijadwalkan|ditandatangani|diproses|disusun|ditulis|disiapkan|diperiksa|dicatat|dikerjakan) (?:oleh|kepala|pimpinan|pelanggan|sekretaris|rekan|atasan|anggota|ketua|teman|tim|kolega|supervisor|manajer))\b.*/i,
       '',
     )
   return plain(text)
@@ -494,6 +494,7 @@ export function evidenceText(text: string, description: boolean) {
       /\b(?:to|with|for) (?:the )?(?:already )?(?:shortlisted|selected|screened) (applicants|candidates)\b/gi,
       '$1',
     )
+    .replace(/\b(?:bathing|washing) (tubs?|stations?|areas?)\b/gi, '$1')
     .replace(/\bgoogle (?:spreadsheets?|sheet)\b/gi, 'Google Sheets')
     .replace(/\bms\.? office\b/gi, 'Microsoft Office')
     .replace(/\bnode js\b/gi, 'Node.js')

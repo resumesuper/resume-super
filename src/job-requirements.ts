@@ -10,14 +10,51 @@ export type Requirement = {
 }
 const role =
   /^(?:[-*•]\s*|\d+[.)]\s*)?(?:role|position|job title|job role|posisi(?: pekerjaan)?|jabatan|lowongan(?: kerja)?)\s*[:–—-]\s*(.+)$/i
-const instruction =
-  /\b(?:pdf|docx?|deadline|subject line|email subject|subject(?=:)|file ?name|how to apply|submit by|(?:apply|to apply) (?:for this|using|send|fill|complete|email)|application (?:process|form|by|link|portal)|on (?:the|your) application|your (?:cover letter|application|r[eé]sum[eé]|cv)|when applying|(?:send|include|share|attach|provide|upload|bring|submit)\b.{0,60}\b(?:transcripts?|references|(?:writing|work|code|design) samples?|a link to (?:your|a) (?:repository|sample|demo|project))|writing samples|(?:email|mail|send|attach|upload|submit|include|provide|bring|enclose) (?:a |two |one |your )?(?:recent |short )?(?:sample|portfolio|references|transcript|application|motivation letter)|(?:reference|job|vacancy) (?:code|reference|number) in|cover letter to|lamar (?:sebelum|melalui|via)|formulir (?:lamaran|pendaftaran)|lamaran (?:hanya|melalui|lewat|dapat|harus|via)|(?:surel|surat|email|berkas|dokumen) lamaran|(?:bawa|kirim|sertakan|tuliskan|cantumkan|lampirkan|sebutkan) (?:salinan |fotokopi )?(?:ijazah|surat lamaran|cv|portofolio|dokumen|referensi)|pendaftaran ditutup|portofolio (?:dikirim|dilampirkan)|(?:submit|attach|upload|include|send|provide|enclose|e-?mail)\b.{0,60}\b(?:your application|application|cv|resum[eé]|letter|portfolio|work samples?|documents?|via email)|(?:apply|applications? (?:due|close)) (?:by|via|before|on|through|at)|do not use ai|no (?:generative )?ai|ai tools (?:are )?(?:not|prohibited)|batas (?:waktu|akhir|pendaftaran)|tenggat|paling lambat|lamaran (?:ditutup|dikirim)|subjek|subyek|nama (?:berkas|file)|cara (?:melamar|pendaftaran)|(?:kirim(?:kan)?|unggah|lampirkan|sertakan|cantumkan)\b.{0,60}\b(?:lamaran|cv|resume|portofolio|contoh karya|berkas|dokumen|surat|email)|(?:dilarang|jangan|tidak boleh) (?:menggunakan |gunakan )?(?:alat )?ai)\b/i
+
+// A file format, a deadline or writing an email can itself be part of the job.
+// Look for an application context or a request to submit candidate materials.
+const applicationContext = [
+  /\b(?:when applying|to apply (?:for this|using|send|fill|complete|email)|apply (?:by|via|before|online|on|through|at)|applications? (?:due|close|accepted)|(?:submit|complete|send|fill out) (?:your |the |an )?(?:online )?application|application (?:deadline|instructions|portal|link)|(?:in|on|with|alongside) (?:the|your) application|your (?:cover letter|r[eé]sum[eé]|cv)|(?:job|vacancy) (?:code|reference|number) in)\b/i,
+  /\b(?:saat melamar|lamar(?:lah)? (?:sebelum|melalui|via)|cara (?:melamar|pendaftaran)|lamaran (?:hanya|melalui|lewat|dapat|harus|via|ditutup|dikirim)|(?:dalam|bersama) lamaran|(?:surel|surat|email|berkas|dokumen|formulir) lamaran|(?:batas (?:waktu|akhir)|tenggat) (?:lamaran|pendaftaran)|pendaftaran ditutup|portofolio (?:dikirim|dilampirkan))\b/i,
+  /^(?:how to apply|to apply|untuk melamar|application (?:process|form)|(?:email )?subject(?: line)?|file ?name|deadline|closing date|batas (?:pendaftaran|waktu|akhir)|tenggat|subjek|subyek|nama (?:berkas|file))\s*[:：–-]/i,
+  /\b(?:do not use ai|no (?:generative )?ai|ai tools (?:are )?(?:not|prohibited)|(?:dilarang|jangan|tidak boleh) (?:menggunakan |gunakan )?(?:alat )?ai)\b/i,
+]
+const sendEmail = /^(?:(?:please|kindly) )?(?:e-?mail|mail)\b/i
+const submission =
+  /\b(?:submit|attach|upload|include|send|provide|enclose|share|bring|quote|specify|use|list|state|complete|fill in|fill out|kirim(?:kan)?|unggah|lampirkan|sertakan|cantumkan|bawa|tuliskan|sebutkan|gunakan|gabungkan|isi|masukkan|beri nama)\b/i
+const materials =
+  /\b(?:application form|cv|r[eé]sum[eé]|(?:cover|motivation) letter|portfolio|transcripts?|references|(?:writing|work|code|design) samples?|a link to (?:your|a) (?:repository|sample|demo|project)|salary expectations|start date|lamaran|portofolio|formulir pendaftaran|contoh|transkrip|ijazah|referensi|ekspektasi gaji|tanggal mulai)\b/i
+const deliveryDetails =
+  /\b(?:(?:as|in|with) (?:the |your )?(?:e-?mail )?subject(?! matter)|(?:the |your )(?:email )?subject line|file ?name|subjek|subyek|nama (?:berkas|file))\b/i
+const submissionFormat = /\b(?:pdf|docx?)\b/i
+
+function instruction(quote: string) {
+  if (applicationContext.some((pattern) => pattern.test(quote))) return true
+  if (submissionFormat.test(quote)) {
+    // Short directions like "Portfolio in PDF" or "Send a PDF by Tuesday".
+    if (/^(?:portfolio|portofolio|cv|r[eé]sum[eé]|cover letter)\b/i.test(quote)) return true
+    if (/^(?:pdf|docx?)(?: (?:or|atau) (?:pdf|docx?))?(?: only| saja)[.!]?$/i.test(quote)) return true
+    if (
+      /^(?:please |silakan |harap |mohon )?(?:send|submit|attach|upload|email|kirim(?:kan)?|unggah|lampirkan) (?:(?:a|one|single|satu|berkas|file) ){0,3}(?:pdf|docx?)(?: files?)?(?:\s+(?:by|via|to|before|only|melalui|ke|sebelum|paling lambat)\b|[.!?]?$)/i.test(
+        quote,
+      )
+    )
+      return true
+  }
+  const request = sendEmail.exec(quote) ?? submission.exec(quote)
+  if (!request) return false
+  // The full reviewed line is already bounded. Do not cut off a late reference
+  // to the resume, e.g. after a longer description of a requested work sample.
+  const object = quote.slice(request.index + request[0].length)
+  return materials.test(object) || deliveryDetails.test(object)
+}
+
 const required =
-  /\b(?:required|must(?:-have)?|is a must|prerequisite|(?:we |candidates? |applicants? |you |you.ll |will )?(?:need|needs|require|requires) (?:[a-z-]+ ){0,3}experience|we require|we expect (?:all |our )?(?:candidates|applicants|you)|you(?:.ll| will) need|essential|mandatory|minimum|compulsory|at least|requirements?|needs? to|wajib|harus|minimal|diwajibkan|diharuskan|sekurang-kurangnya|setidaknya|syarat|persyaratan|diperlukan|dipersyaratkan|merupakan keharusan|dituntut|diwajibkan)\b/i
+  /\b(?:required|must(?:-have)?|prerequisite|(?:need|needs|require|requires) (?:[a-z-]+ ){0,3}experience|we require|we expect (?:all |our )?(?:candidates|applicants|you)|you(?:['’]ll| will) need|essential|mandatory|minimum|compulsory|at least|(?:a |an )(?:core |key |essential )?requirement|(?:is|are) necessary|needs? to|wajib|harus|minimal|diwajibkan|diharuskan|sekurang-kurangnya|setidaknya|syarat|persyaratan|diperlukan|dipersyaratkan|merupakan keharusan|dituntut)\b/i
 const preferred =
-  /\b(?:prefer(?:red|s)?|desirable|optional|nice[- ]to[- ]have|a plus|an advantage|a bonus|an asset|beneficial|helpful|welcome|would be (?:useful|ideal|great|valuable|advantageous)|advantageous|a nice extra|an added bonus|a strong plus|we(?:.d| would)? (?:really |particularly |especially )?(?:love to see|value|favou?r|be (?:especially |particularly )?interested in)|it helps if|preference|bonus points|highly regarded|ideally|diutamakan|mengutamakan|memprioritaskan|utamakan|prioritas|lebih (?:menyukai|diminati|diutamakan)|nilai lebih|sebagai (?:kelebihan|nilai tambah)|lebih disukai|menjadi poin plus|menjadi pertimbangan|menjadi keunggulan|diprioritaskan|nilai (?:tambah|plus)|lebih (?:disukai|diutamakan)|opsional|menjadi kelebihan|merupakan keunggulan)\b/i
+  /\b(?:prefer(?:red|s)?|desirable|optional|nice[- ]to[- ]have|a plus|an advantage|a bonus|an asset|beneficial|helpful|(?:is|be|are) (?:also )?welcome|would be (?:useful|ideal|great|valuable|advantageous)|advantageous|a nice extra|an added bonus|a strong plus|we(?:['’]d| would)? (?:really |particularly |especially )?(?:love (?:to see|some|someone|candidates?|applicants?|experience)|value|favou?r|be (?:especially |particularly )?interested in)|it (?:helps|would help) if|preference|bonus points|highly regarded|ideally|diutamakan|mengutamakan|memprioritaskan|utamakan|menjadi prioritas|lebih (?:kami )?(?:menyukai|diminati|diutamakan|disukai|dipertimbangkan)|nilai lebih|sebagai kelebihan|menjadi (?:poin plus|pertimbangan|keunggulan|kelebihan)|diprioritaskan|nilai (?:tambah|plus)|opsional|merupakan keunggulan)\b/i
 const alternative =
-  /\b(?:or|atau(?:pun)?|maupun|either|one of the following|salah satu dari|alternatively|sebagai alternatif)\b/i
+  /\b(?:or|atau(?:pun)?|maupun|either|one of the following|choose between|choice between|salah satu dari|(?:memilih|pilih|pilihan) antara|alternatively|sebagai alternatif)\b/i
 
 export function roles(text: string) {
   const list: { name: string; start: number }[] = []
@@ -50,7 +87,7 @@ function heading(quote: string): Level | 'duties' | 'other' | undefined {
   )
     return /^(?:qualifications|skills|kualifikasi)$/i.test(name) ? 'duties' : 'required'
   if (
-    /^(?:how to apply|to apply|next steps|application (?:process|instructions)|proses seleksi|untuk melamar|cara (?:melamar|pendaftaran)|petunjuk (?:lamaran|pendaftaran))$/i.test(
+    /^(?:how to apply|to apply|next steps|application (?:process|instructions|materials|documents)|submission instructions|berkas lamaran|dokumen lamaran|proses seleksi|untuk melamar|cara (?:melamar|pendaftaran)|petunjuk (?:lamaran|pendaftaran))$/i.test(
       name,
     )
   )
@@ -71,7 +108,7 @@ function heading(quote: string): Level | 'duties' | 'other' | undefined {
 }
 
 function explicit(quote: string): Level | undefined {
-  if (instruction.test(quote)) return 'instruction'
+  if (instruction(quote)) return 'instruction'
   const optional = optionalWording(quote)
   if (negated(optional)) return 'unclear'
   if (optional !== quote) return 'preferred'
@@ -160,6 +197,10 @@ export function reviewedRequirements(excerpt: string, rows: Requirement[]): Requ
     if (!quote.trim() || !excerpt.includes(quote) || role.test(quote) || heading(quote)) continue
     const clean = quote.replace(/^[\s•*-]+/, '')
     const fromPost = lookup.get(clean)
+    // A Worker source can be only part of a longer application direction.
+    // Keep the whole direction in the local supplement, so a fragment with
+    // a work sample in it never turns into a separate skill suggestion.
+    if (!fromPost && sources.some((r) => r.level === 'instruction' && r.quote.includes(clean))) continue
     // Use the priority from the excerpt, including its section headings.
     // The model often treats ordinary imperative duties as how-to-apply text.
     const resolved = fromPost?.level ?? explicit(clean) ?? (level === 'instruction' ? 'unclear' : level)

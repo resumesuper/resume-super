@@ -1,7 +1,9 @@
 import { evidenceKeys, evidenceScore, evidenceText, matchedTopics, tools, topics } from './job-evidence'
 import { wording, sharedWording } from './job-wording'
+import { conditions, compatible } from './job-conditions'
+import { actionsIn } from './job-actions'
 import { terms } from './job-terms'
-import { workSignals, taskLabels } from './job-tasks'
+import { workSignals, taskLabels, objectLabels } from './job-tasks'
 import type { Requirement } from './job-requirements'
 
 // Compare every visible bullet locally. These profiles are transient, never
@@ -9,6 +11,13 @@ import type { Requirement } from './job-requirements'
 // Do not turn evidence for a broader activity into a specific method,
 // qualification or language mode the writer never mentioned.
 const specifics = [
+  /\b(?:printer drivers?|device drivers?|driver printer|driver perangkat|driver pencetak)\b/i,
+  /\b(?:projections?|predict\w*|forecast\w*|prediksi|proyeksi|prakiraan|peramalan|memperkirakan|memprediksi)\b/i,
+  /\b(?:negotiat\w*|bargain\w*|negosiasi|bernegosiasi|menegosiasikan|menawar|tawar menawar)\b/i,
+  /\b(?:conversion rates?|tingkat konversi|rasio konversi)\b/i,
+  /\b(?:budgets?|budgeting|spending plans?|anggaran|penganggaran|menganggarkan)\b/i,
+  /\b(?:by hand|manual(?:ly)?|hand pallet|secara manual|dengan tangan|without (?:a )?calculator|tanpa kalkulator)\b/i,
+  /\b(?:loudspeakers?|microphones?|public address|pengeras suara|mikrofon)\b/i,
   /\b(?:affiliate|affiliates|afiliasi)\b/i,
   /\b(?:laboratory|lab|labs|laboratorium|praktikum|science|sains)\b/i,
   /\b(?:prepress|print runs?|for print|print production|crop marks|bleeds?|siap cetak|pracetak|cmyk|percetakan)\b/i,
@@ -25,6 +34,8 @@ function profile(text: string, request: boolean) {
   const keys = evidenceKeys(text, request, terms)
   return {
     keys,
+    verbs: actionsIn(clean, request),
+    conditions: conditions(clean),
     ...workSignals(clean),
     language: wording(clean),
     specifics: specifics.map((pattern) => pattern.test(clean)),
@@ -72,8 +83,16 @@ function relatedAction(a: Example, b: Example) {
   return count >= 2 && count / size >= 0.4
 }
 
-type Match = { score: number; uncertain: boolean; viaAI: boolean; reasons: (readonly [string, string])[] }
-const none: Match = { score: 0, uncertain: false, viaAI: false, reasons: [] }
+type Match = {
+  score: number
+  support: number
+  uncertain: boolean
+  viaAI: boolean
+  close?: boolean
+  conflict?: boolean
+  reasons: (readonly [string, string])[]
+}
+const none: Match = { score: 0, support: 0, uncertain: false, viaAI: false, reasons: [] }
 
 function compare(request: Example, line: Example, hints: Example[], alternative: boolean): Match {
   if (!request.usable || !line.usable) return none
@@ -81,6 +100,7 @@ function compare(request: Example, line: Example, hints: Example[], alternative:
   // A related activity cannot establish use of a named tool. For explicit
   // alternatives, a single listed tool is sufficient to suggest a review.
   if (request.names.length && !names.length) return none
+  if (!compatible(request.conditions, line.conditions, alternative)) return none
   if (!alternative && request.specifics.some((flag, i) => flag && !line.specifics[i])) return none
   const reasons: (readonly [string, string])[] = [
     ...labels.map((i) => topics[i]),
@@ -99,6 +119,10 @@ function compare(request: Example, line: Example, hints: Example[], alternative:
     labels.every((i) => ['REST API', 'Social media', 'Dashboards'].includes(topics[i][0]))
   )
     return none
+  const lead = shared(request.verbs.first, line.verbs.first).length > 0
+  const aligned = lead || shared(request.verbs.any, line.verbs.any).length > 0
+  const conflict = !!request.verbs.first.size && !!line.verbs.first.size && !aligned
+  const objects = shared(request.terms, line.terms)
   let score = direct || (alternative && names.length ? 4 : 0)
   if (tasks.length) score += 12 + Math.min(4, tasks.length - 1)
   if (mismatch && !alternative && !labels.length && !names.length) score = 0
@@ -137,14 +161,21 @@ function compare(request: Example, line: Example, hints: Example[], alternative:
       reasons.push(...common.words.map((word): [string, string] => [word, word]))
     }
   }
+  if (objects.length && aligned) {
+    score += 6
+    reasons.push(...objects.map((i) => objectLabels[i]))
+    if (!tasks.length && !labels.length) tentative = true
+  }
   // Never let ungrounded generated wording alone introduce a task. Require a
   // connection back to the quote AND independent overlap with the candidate.
   let viaAI = false
+  let support = 0
   for (const hint of hints) {
     const h = features(hint, line)
     const paraphrase = sharedWording(hint.language, line.language)
     const pair = paraphrase.sameVerb && paraphrase.count >= 1
     if (!h.tasks.length && !h.labels.length && h.words.length < 2 && !pair) continue
+    if (!score && conflict) continue
     if (!score && request.hasTopic && !labels.length && !alternative) continue
     if (!score && !anchored(request, line)) {
       // With no recognized task, a translation may be the only connection.
@@ -169,15 +200,34 @@ function compare(request: Example, line: Example, hints: Example[], alternative:
       )
       viaAI = true
     }
-    score += 2
+    support++
+    if (!score) score = 0.5
   }
   if (!score) return none
+  if (
+    conflict &&
+    !tasks.length &&
+    !labels.length &&
+    !names.length &&
+    !common.sameVerb &&
+    !related.length &&
+    !alternative &&
+    !words.length
+  )
+    return none
+  if (conflict) score = Math.max(1, score * 0.75)
+  if (lead && !viaAI) score += 3
+  else if (aligned && !viaAI) score += 1
   return {
+    conflict,
     score,
+    support,
     uncertain:
+      conflict ||
+      alternative ||
       viaAI ||
+      (!lead && !names.length && !positive) ||
       tentative ||
-      (!direct && !tasks.length) ||
       (!positive && !tasks.length) ||
       (mismatch && !labels.length) ||
       names.length < request.names.length,
@@ -197,12 +247,34 @@ export function rank(row: Requirement, lines: Example[]) {
     )
       hints.push(...pair)
   }
+  // Separate complete alternatives so a verb from one option cannot be
+  // combined with a tool or object from the other. Leave "Excel or SQL"
+  // together because it shares a single action.
+  const parts =
+    row.level === 'alternative' && request.usable ? row.quote.split(/\s+(?:or|atau(?:pun)?)\s+/i) : []
+  const branches =
+    parts.length === 2 && parts.every((part) => part.trim().split(/\s+/).length >= 3)
+      ? parts.map((part) => profile(part, true))
+      : []
+  const separate =
+    branches.length === 2 && branches.every((p) => p.verbs.first.size) && branches[1].verbs.startsWithAction
   const matches = lines
-    .map((line, i) => ({ i, ...compare(request, line, hints, row.level === 'alternative') }))
-    .sort((a, b) => b.score - a.score)
+    .map((line, i) => {
+      if (!separate) return { i, ...compare(request, line, hints, row.level === 'alternative') }
+      const left = compare(branches[0], line, [], true)
+      const right = compare(branches[1], line, [], true)
+      const better = left.score >= right.score ? left : right
+      return { i, ...better, uncertain: better.score > 0 }
+    })
+    // Break ties without letting generated wording outrank direct evidence.
+    .sort((a, b) => b.score - a.score || b.support - a.support)
   // A single extra word can favor one language. Ask the writer to choose
   // when the strongest candidates are separated by that margin or less.
   const close = matches.filter((m) => m.score > 0 && matches[0].score - m.score <= 1)
-  if (close.length > 1) for (const match of close) match.uncertain = true
+  if (close.length > 1)
+    for (const match of close) {
+      match.uncertain = true
+      match.close = true
+    }
   return matches
 }
