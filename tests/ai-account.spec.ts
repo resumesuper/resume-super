@@ -204,20 +204,24 @@ test('the editor keeps the document name and account control accessible at table
   }
 })
 
-test('the shared service limit is separate from remaining credits in Indonesian', async ({ page }) => {
-  const calls = await mockAI(page, { remaining: 2, blocked: 'global_limit' })
+test('the shared AI budget can recover without changing credits in Indonesian', async ({ page }) => {
+  const calls = await mockAI(page, { remaining: 2, blocked: 'global_limit', releaseSharedHold: true })
   await page.setViewportSize({ width: 320, height: 590 })
   await page.addInitScript(() => localStorage.setItem('resumesuper:language', 'id'))
   await page.goto('/dashboard/')
   await trigger(page).click()
   await signInAI(page)
   const box = account(page)
-  await expect(box.locator('[data-description]')).toContainText('batas permintaan harian bersama')
+  await expect(box.locator('[data-description]')).toContainText('Kuota AI harian bersama sedang terpakai')
   await expect(box.locator('[data-remaining]')).toContainText('2 dari 3 kredit AI')
   await expect(box.locator('time')).toBeVisible()
   await expect(trigger(page)).toContainText('2/3')
+  await box.locator('[data-balance]').click()
+  await expect(box.locator('[data-description]')).toContainText('Semua fitur AI berbagi kredit ini')
+  await expect(box.locator('[data-balance]')).toBeHidden()
+  await expect(trigger(page)).toContainText('2/3')
   await box.locator('[data-logout]').click()
-  await expect(box.locator('[data-description]')).not.toContainText('batas permintaan harian bersama')
+  await expect(box.locator('[data-description]')).not.toContainText('kuota AI harian bersama')
   await expect(trigger(page)).not.toContainText('2/3')
   expect(calls).toEqual([])
 })

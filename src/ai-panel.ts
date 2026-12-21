@@ -245,6 +245,11 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
           'Too many requests. Try again in a minute.',
           'Terlalu banyak permintaan. Coba lagi dalam satu menit.',
         )
+      if (code === 'budget_low')
+        return t(
+          'There isn’t enough shared AI budget for this request. No credit was used. Try again later or continue without AI.',
+          'Sisa kuota AI bersama belum cukup untuk permintaan ini. Kredit Anda tidak berkurang. Coba lagi nanti atau lanjutkan tanpa AI.',
+        )
       if (code === 'expired' || code === 'sign_in_required')
         return t('Sign in again to continue.', 'Masuk kembali untuk melanjutkan.')
       if (code === 'account_limit' || code === 'global_limit' || code === 'safety_limit') {

@@ -120,6 +120,45 @@ test('rejection preserves the last credit and redactions until the writer explic
   expect(calls).toEqual([request, request])
 })
 
+test('checking a shared AI hold restores generation without sending the bullet', async ({ page }) => {
+  const calls = await mockAI(page, { blocked: 'global_limit', releaseSharedHold: true })
+  await start(page)
+  const box = await open(page)
+  await signInAI(page)
+  await expect(box.locator('.ai-status')).toContainText('shared daily AI budget is fully in use')
+  await expect(box.locator('.ai-status')).toContainText('3 of 3 credits left')
+  await expect(box.locator('[data-generate]')).toBeHidden()
+  await box.locator('[data-balance]').click()
+  await expect(box.locator('[data-generate]')).toBeVisible()
+  await expect(box.locator('[data-generate]')).toBeDisabled()
+  expect(calls).toEqual([])
+  await send(page)
+  await expect(box.locator('[data-after]')).toHaveValue(suggested)
+  await expect(page.locator('[data-account]')).toContainText('2/3')
+  expect(calls).toHaveLength(1)
+})
+
+test('a request that exceeds the remaining shared budget leaves room for a smaller edit', async ({
+  page,
+}) => {
+  const calls = await mockAI(page, { firstError: 'budget_low' })
+  const full = 'At Harbor Supplies, ' + original
+  const line = await start(page, full)
+  const box = await open(page)
+  await signInAI(page)
+  await send(page)
+  await expect(box.locator('.ai-status')).toContainText('enough shared AI budget for this request')
+  await expect(box.locator('.ai-status')).toContainText('No credit was used')
+  await expect(box.locator('[data-consent]')).not.toBeChecked()
+  await expect(page.locator('[data-account]')).toContainText('3/3')
+  await expect(line).toHaveText(full)
+  await box.locator('[data-bullet]').fill(original)
+  await send(page)
+  await expect(box.locator('[data-after]')).toHaveValue(suggested)
+  await expect(page.locator('[data-account]')).toContainText('2/3')
+  expect(calls.map((call) => call.bullet)).toEqual([full, original])
+})
+
 test('request protection pauses generation without zeroing credits and still offers private editing', async ({
   page,
 }) => {

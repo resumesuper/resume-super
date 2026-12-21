@@ -25,8 +25,8 @@ export function resetTime(resetAt: string, id: boolean) {
 export function creditNotice({ blocked, pending }: Balance, id: boolean) {
   if (blocked === 'global_limit')
     return id
-      ? 'AI dijeda karena batas permintaan harian bersama sudah tercapai. Anda tetap bisa mengedit di perangkat ini.'
-      : 'AI is paused because the shared daily request limit was reached. You can still edit privately.'
+      ? 'Kuota AI harian bersama sedang terpakai seluruhnya. Periksa lagi nanti atau lanjutkan mengedit di perangkat ini.'
+      : 'The shared daily AI budget is fully in use. Check again later or keep editing privately.'
   if (blocked === 'safety_limit')
     return id
       ? 'AI dijeda karena akun ini mencapai batas permintaan harian. Batas ini juga menghitung percobaan ulang.'
@@ -295,10 +295,10 @@ export function showAccount(opener?: HTMLElement) {
       description.textContent =
         creditNotice(value, id) ||
         t(
-          'All AI tools share these credits. A result that passes our checks uses one credit, even if you keep your original. Failed checks use none. Separate request limits apply.',
-          'Semua fitur AI berbagi kredit ini. Hasil yang lolos pemeriksaan memakai satu kredit meski Anda tetap memakai teks asli. Hasil yang ditolak tidak memakai kredit. Batas permintaan berlaku terpisah.',
+          'All AI tools share these credits. A result that passes our checks uses one credit, even if you keep your original. Failed checks use none. Request limits and a shared daily AI budget also apply.',
+          'Semua fitur AI berbagi kredit ini. Hasil yang lolos pemeriksaan memakai satu kredit meski Anda tetap memakai teks asli. Hasil yang ditolak tidak memakai kredit. Ada juga batas permintaan dan kuota AI harian bersama.',
         )
-      check.hidden = !value.pending
+      check.hidden = !value.pending && value.blocked !== 'global_limit'
       credits.hidden = reset.hidden = false
       Array.from(credits.children).forEach((part, i) =>
         part.toggleAttribute('data-left', i < value.remaining),

@@ -1,0 +1,129 @@
+// Optional integration check. Build the site first, run from backend/ and
+// leave port 4180 free. All traffic stays inside the test or on loopback.
+import assert from 'node:assert/strict'
+import { randomUUID } from 'node:crypto'
+import { existsSync } from 'node:fs'
+import { test } from 'node:test'
+import { chromium, expect } from '@playwright/test'
+import { preview } from 'vite'
+import { prepareAction } from '../src/actions.ts'
+import { DAILY_BUDGET, MICRO, estimate } from '../src/neurons.ts'
+import { retryModel, rewriteModel } from '../src/rewrite.ts'
+import { budgetDay } from '../src/usage.ts'
+import { credential, ledgerFor, meter, sandbox } from './worker-fixture.mjs'
+
+const appOrigin = 'http://127.0.0.1:4180'
+const api = 'http://127.0.0.1:18787'
+const short = 'I helped customers find products and also restocked 12 shelves before closing.'
+const full = 'During the summer holidays at a neighborhood store, ' + short
+const revised = 'Helped customers find products and restocked 12 shelves before closing.'
+
+function hold(bullet) {
+  const { read, ...input } = prepareAction('/v1/rewrite', {
+    language: 'en',
+    consent: true,
+    retry: true,
+    bullet,
+    requirement: '',
+  })
+  return estimate(rewriteModel, input)
+}
+
+test('browser → Worker → SQLite handles the last shared reservation, an oversized edit and a funded retry', async (t) => {
+  const server = await preview({ root: '..', preview: { host: '127.0.0.1', port: 4180, strictPort: true } })
+  t.after(() => server.close())
+  const { mf, status, calls, outputs, usages } = await sandbox(t, { appOrigin })
+  const token = await credential('fictional-writer')
+  assert.equal((await status(token)).status, 200)
+  const db = await ledgerFor(mf)
+  const { BUDGET } = await mf.getBindings('resumesuper-ai')
+  const ledger = BUDGET.getByName(budgetDay())
+  const other = 'e'.repeat(64)
+  const key = randomUUID()
+  const large = hold(full)
+  const small = hold(short)
+  assert.ok(large > small)
+  // Simulate one busy day and a concurrent account holding the rest.
+  await db.exec('UPDATE meter SET starts = 800, cost = ? WHERE id = 1', DAILY_BUDGET - large)
+  assert.equal((await ledger.reserve(other, key, large)).blocked, 'global_limit')
+  const browser = await chromium.launch({
+    channel: existsSync(chromium.executablePath()) ? undefined : 'chrome',
+  })
+  t.after(() => browser.close())
+  const page = await browser.newPage({ baseURL: appOrigin, serviceWorkers: 'block' })
+  const codes = []
+  await page.route('**/*', async (route) => {
+    const req = route.request()
+    const url = new URL(req.url())
+    if (url.origin === appOrigin) return route.continue()
+    if (url.origin !== api) return route.abort()
+    if (url.pathname === '/v1/sign-in') {
+      // Only the identity picker is simulated. The Worker verifies the signature.
+      return route.fulfill({
+        contentType: 'text/html',
+        body: `<button onclick="parent.postMessage({type:'google-id',credential:'${token}'},'${appOrigin}')">Test login</button><script>parent.postMessage({type:'google-ready'},'${appOrigin}')</script>`,
+      })
+    }
+    const response = await mf.dispatchFetch(url.href, {
+      method: req.method(),
+      headers: req.headers(),
+      body: req.postDataBuffer() ?? undefined,
+    })
+    if (req.method() === 'POST') codes.push(response.status)
+    return route.fulfill({
+      status: response.status,
+      headers: Object.fromEntries(response.headers),
+      body: Buffer.from(await response.arrayBuffer()),
+    })
+  })
+  await page.goto('/editor/?start=blank')
+  await page.locator('[data-action=start-work]').click()
+  const line = page.locator('#resume [data-kind=work] .bullet .body').first()
+  await line.fill(full)
+  await page.locator('#resume [data-kind=work] [data-action=line-menu]').first().press('Enter')
+  await page.locator('dialog[open] [data-action=rewrite]').press('Enter')
+  const box = page.locator('#ai-rewrite')
+  await page.frameLocator('.ai-auth iframe').getByRole('button').click()
+  const message = box.locator('.ai-status')
+  await expect(message).toContainText('shared daily AI budget is fully in use')
+  await expect(box.locator('[data-generate]')).toBeHidden()
+  assert.equal(calls.length, 0)
+
+  await ledger.settle(other, key, { retry: false, success: true, measured: large - small })
+  await box.locator('[data-balance]').click()
+  await expect(message).toContainText('3 of 3 credits left')
+  const consent = box.locator('[data-consent]')
+  const generate = box.locator('[data-generate]')
+  await consent.check()
+  await generate.click()
+  await expect(message).toContainText('No credit was used')
+  await expect(consent).not.toBeChecked()
+  await expect(page.locator('[data-account]')).toContainText('3/3')
+  assert.equal(calls.length, 0)
+  assert.deepEqual(codes, [429])
+  assert.deepEqual(await meter(db), { starts: 801, cost: DAILY_BUDGET - small })
+
+  // The shorter redacted input now fits exactly. Its actual usage leaves room
+  // for the retry. One valid proposal costs one credit across both calls.
+  await box.locator('[data-bullet]').fill(short)
+  outputs.push(
+    JSON.stringify({ rewrite: 'Helped customers restock 999 shelves.' }),
+    JSON.stringify({ rewrite: revised }),
+  )
+  usages.push({ neurons: 7.125 }, { neurons: 1.625 })
+  await consent.check()
+  await generate.click()
+  await expect(box.locator('[data-after]')).toHaveValue(revised)
+  await expect(page.locator('[data-account]')).toContainText('2/3')
+  assert.deepEqual(codes, [429, 200])
+  assert.deepEqual(
+    calls.map((call) => call.model),
+    [rewriteModel, retryModel],
+  )
+  assert.equal(calls[0].input.messages[1].content, calls[1].input.messages[1].content)
+  assert.ok(!JSON.stringify(calls).includes('summer holidays'))
+  assert.deepEqual(await meter(db), { starts: 803, cost: DAILY_BUDGET - small + 8.75 * MICRO })
+  await box.locator('[data-keep]').click()
+  await expect(line).toHaveText(full)
+  assert.equal((await status(token)).data.remaining, 2)
+})

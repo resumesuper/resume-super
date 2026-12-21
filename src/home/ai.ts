@@ -101,8 +101,8 @@ export function initAIExample(root: HTMLElement) {
         <p>${
           aiAvailable
             ? t(
-                'All five AI tools share 3 credits per Google account per UTC day. Only results that pass our checks use a credit. Separate request limits apply.',
-                'Kelima fitur AI berbagi 3 kredit per akun Google per hari UTC. Hanya hasil yang lolos pemeriksaan yang memakai satu kredit. Batas permintaan berlaku terpisah.',
+                'All five AI tools share 3 credits per Google account per UTC day. Only results that pass our checks use a credit. Request limits and a shared daily AI budget also apply.',
+                'Kelima fitur AI berbagi 3 kredit per akun Google per hari UTC. Hanya hasil yang lolos pemeriksaan yang memakai satu kredit. Ada juga batas permintaan dan kuota AI harian bersama.',
               )
             : t(
                 'Live AI is unavailable here. You can still use local tools.',

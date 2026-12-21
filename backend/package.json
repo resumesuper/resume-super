@@ -11,6 +11,7 @@
     "types": "node scripts/types.mjs",
     "typecheck": "npm run types && tsc --noEmit",
     "test": "node --experimental-strip-types --test --test-concurrency=1 tests/*.test.mjs",
+    "test:browser": "node --experimental-strip-types --test tests/budget.browser.mjs",
     "format:check": "prettier --check src tests scripts tsconfig.json package.json wrangler.jsonc",
     "verify": "npm run format:check && npm run typecheck && npm test"
   },

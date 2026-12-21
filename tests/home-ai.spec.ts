@@ -26,6 +26,7 @@ test('discover all five tools and tailor a fictional bullet without using a requ
   await expect(demo.locator('.ai-guide li')).toHaveCount(5)
   await expect(demo).toContainText('3 credits per Google account per UTC day')
   await expect(demo).toContainText('Only results that pass our checks use a credit')
+  await expect(demo).toContainText('a shared daily AI budget')
   await expect(demo).toContainText('without signing in')
   await expect(demo.getByRole('link', { name: 'Sign in for AI' })).toHaveAttribute(
     'href',
@@ -81,6 +82,7 @@ test.describe('Indonesian mobile demo', () => {
     await expect(demo.locator('#ai-preview li')).toContainText('Contoh fiktif')
     await demo.locator('summary').tap()
     await expect(demo).toContainText('3 kredit per akun Google')
+    await expect(demo).toContainText('kuota AI harian bersama')
     await expect(demo).toContainText('mencoba lagi satu kali dengan teks yang sama')
     await expect(demo.getByRole('link', { name: 'Masuk untuk AI' })).toHaveAttribute(
       'href',

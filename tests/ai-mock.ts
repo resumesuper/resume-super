@@ -9,8 +9,9 @@ export async function mockAI(
     status?: number
     expires?: number
     rewrite?: string
-    firstError?: 'ai_unavailable' | 'safety_limit' | 'global_limit'
+    firstError?: 'ai_unavailable' | 'safety_limit' | 'global_limit' | 'budget_low'
     blocked?: 'safety_limit' | 'global_limit'
+    releaseSharedHold?: boolean
     initialHold?: boolean
   } = {},
 ) {
@@ -40,9 +41,11 @@ export async function mockAI(
     if (req.method() === 'GET') {
       const pending = held ? 1 : 0
       held = false
+      const balance = { remaining: remaining - pending, resetAt, blocked, pending: pending || undefined }
+      if (options.releaseSharedHold && blocked === 'global_limit') blocked = undefined
       return route.fulfill({
         headers,
-        json: { remaining: remaining - pending, resetAt, blocked, pending: pending || undefined },
+        json: balance,
       })
     }
     expect(req.headers()['idempotency-key']).toMatch(/^[0-9a-f-]{36}$/)
@@ -50,10 +53,10 @@ export async function mockAI(
     calls.push(body)
     const failure = calls.length === 1 && options.firstError
     if (failure) {
-      if (failure !== 'ai_unavailable') blocked = failure
+      if (failure === 'safety_limit' || failure === 'global_limit') blocked = failure
       return route.fulfill({
         headers,
-        status: blocked ? 429 : 503,
+        status: failure === 'ai_unavailable' ? 503 : 429,
         json: { error: failure, remaining, resetAt },
       })
     }
