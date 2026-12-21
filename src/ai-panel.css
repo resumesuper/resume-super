@@ -68,6 +68,21 @@
   color: var(--ui-teal);
   font-weight: 550;
 }
+.ai-box.ai-blocked > :is(.ai-explain, [data-context-request], .ai-fields, label:has([data-length])) {
+  display: none;
+}
+.ai-tool .ai-box.ai-blocked > .ai-status {
+  padding: 12px;
+  border-radius: var(--ui-radius);
+  background: var(--ui-canvas);
+  color: var(--ui-ink);
+}
+.ai-tool .ai-box > .ai-status.ai-failed {
+  padding: 10px 12px;
+  border-radius: var(--ui-radius);
+  background: #fff7e9;
+  color: #744408;
+}
 .ai-tool .ai-box label,
 .job-import .ai-box label,
 .ai-letter > label {
@@ -118,7 +133,7 @@
 }
 .ai-box .ai-actions button {
   padding: 8px 11px;
-  min-height: 40px;
+  min-height: 44px;
   white-space: normal;
   font-size: 13px;
 }

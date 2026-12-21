@@ -9,6 +9,14 @@
 #tailor-copy [hidden] {
   display: none !important;
 }
+#tailor-copy:has([data-discard]:not([hidden])) > :is(header, .copy-steps) {
+  display: none;
+}
+#tailor-copy [data-discard] p {
+  color: var(--ui-ink);
+  font: 600 18px/1.4 var(--ui-display);
+  margin: 0 0 18px;
+}
 #tailor-copy[aria-busy='true'] {
   cursor: progress;
 }
@@ -64,7 +72,7 @@
   line-height: 21px;
   text-align: center;
 }
-#tailor-copy p {
+#tailor-copy p:where(:not(.ai-status)) {
   margin: 6px 0 12px;
   color: var(--ui-muted);
   font-size: 14px;
@@ -163,11 +171,16 @@
 }
 .copy-nav {
   justify-content: space-between;
-  position: sticky;
-  top: 0;
   background: var(--ui-surface);
   padding: 10px 0;
+}
+#tailor-copy [data-stage]:has(.copy-requirement) .copy-nav:not(:has([data-review][hidden])) {
+  position: sticky;
+  top: 0;
   z-index: 1;
+}
+#tailor-copy :is(select, input, textarea, summary) {
+  scroll-margin-top: 76px;
 }
 #tailor-copy article {
   border: 1px solid var(--ui-line);
@@ -242,8 +255,17 @@
   margin: 0;
 }
 #tailor-copy [data-rewrite] {
+  color: var(--ui-teal);
+  background: var(--ui-mint);
+}
+#tailor-copy [data-edit]:enabled {
+  border-color: var(--ui-blue);
   color: var(--ui-blue);
-  background: var(--ui-tint);
+}
+#tailor-copy [data-candidate] .ui-button:disabled {
+  color: var(--ui-muted);
+  background: var(--ui-canvas);
+  border-color: var(--ui-line);
 }
 #tailor-copy [data-context-start],
 #tailor-copy [data-context-ai] .ai-start {
@@ -328,9 +350,30 @@
 #tailor-copy article:has(> .copy-requirement[open]) {
   border-color: var(--ui-blue);
 }
+/* Keep the two exits together while reviewing a selection, above the
+   potentially long list of examples and clear of its keyboard focus. */
+#tailor-copy [data-stage]:has([data-context-ai] .ai-start[aria-expanded='true']) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+}
+#tailor-copy [data-context-ai]:has(.ai-start[aria-expanded='true']),
+#tailor-copy [data-context-ai] .ai-tool:has(.ai-start[aria-expanded='true']) {
+  display: contents;
+}
+#tailor-copy [data-summary],
+#tailor-copy [data-context-ai] .ai-box,
+#tailor-copy [data-context-ai] .ai-signed-out {
+  grid-column: 1 / -1;
+}
 #tailor-copy [data-context-ai] .ai-start[aria-expanded='true'] {
-  background: transparent;
-  font-size: 13px;
+  justify-self: end;
+  margin-block: 10px;
+}
+#tailor-copy [data-context-ai]:has(.ai-blocked) .ai-start[aria-expanded='true'] {
+  background: var(--ui-blue);
+  color: white;
 }
 #tailor-copy [data-context-ai] .ai-box {
   margin-top: 0;

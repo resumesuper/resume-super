@@ -4,6 +4,7 @@ import { phoneMarks } from './format'
 import { marks } from './marks'
 import type { Mark } from './model'
 import { restoreCaret } from './selection'
+import { reviewExit } from './review-exit'
 import { $, fields, icon } from './ui'
 import './ai-rewrite.css'
 
@@ -56,7 +57,7 @@ function requestFields(
     <label>${say('Job requirement (optional)', 'Persyaratan kerja (opsional)')}<textarea rows="2" class="ui-input" data-requirement spellcheck="false" autocomplete="off"></textarea><small></small></label>
     <p role="alert" hidden></p>
     <label class="rewrite-consent"><input type="checkbox" autocomplete="off" data-consent>
-      <span>${say('I agree to send these lines and my language to Cloudflare Workers AI for this rewrite. If the result fails the checks, the service may retry once automatically with the same text without using an extra credit.', 'Saya setuju mengirim teks di atas dan pilihan bahasa ke Cloudflare Workers AI untuk menulis ulang poin ini. Jika hasilnya tidak lolos pemeriksaan, layanan dapat mencoba lagi secara otomatis satu kali dengan teks yang sama tanpa memakai kredit tambahan.')}</span></label>`
+      <span>${say('I agree to send these lines and my language to Cloudflare Workers AI for this rewrite. If checks fail, it may retry once automatically with the same text without using another credit.', 'Saya setuju mengirim teks dan pilihan bahasa ini ke Cloudflare Workers AI untuk menulis ulang poin ini. Jika hasilnya tidak lolos pemeriksaan, layanan dapat mencoba lagi secara otomatis satu kali dengan teks yang sama tanpa kredit tambahan.')}</span></label>`
   const bullet = $<HTMLTextAreaElement>('[data-bullet]', host)
   const focus = $<HTMLTextAreaElement>('[data-requirement]', host)
   const consent = $<HTMLInputElement>('[data-consent]', host)
@@ -179,22 +180,35 @@ export function reviewBullet(
     <div data-rewrite-host></div>`
   document.body.append(dialog)
   dialog.showModal()
+  const host = $('[data-rewrite-host]', dialog)
+  // Only guard what the applicant wrote. An untouched suggestion can be
+  // dismissed immediately and a session ending must still clear AI output.
+  const guard = reviewExit(
+    dialog,
+    host,
+    () => {
+      const after = host.querySelector<HTMLTextAreaElement>('[data-after]')
+      return !!after && after.value !== after.defaultValue
+    },
+    {
+      question: say('Discard your edits to this bullet?', 'Buang perubahan pada poin ini?'),
+      keep: say('Keep editing', 'Lanjutkan mengedit'),
+      discard: say('Discard edits', 'Buang perubahan'),
+    },
+  )
   let dispose = () => {}
   const close = () => {
     window.removeEventListener('pagehide', close)
     dialog.onclose = null
+    guard.dispose()
     dispose()
     dialog.close()
     dialog.remove()
   }
-  $('header button', dialog).onclick = close
+  const dismiss = () => guard.exit(close)
+  $('header button', dialog).onclick = dismiss
   dialog.onclose = close
-  dialog.oncancel = (e) => {
-    e.preventDefault()
-    close()
-  }
   window.addEventListener('pagehide', close)
-  const host = $('[data-rewrite-host]', dialog)
   const edit = document.createElement('button')
   edit.className = 'ui-button ui-quiet'
   edit.type = 'button'
@@ -202,6 +216,7 @@ export function reviewBullet(
   edit.textContent = say('Edit it myself on this device', 'Edit sendiri di perangkat ini')
   const showManual = () => {
     dispose()
+    $('#rewrite-heading', dialog).textContent = say('Edit one bullet', 'Edit satu poin')
     host.innerHTML = '<div class="ai-tool"><div class="ai-box"><p></p><div class="ai-out"></div></div></div>'
     $('p', host).textContent = say(
       'Manual edit · Only on this device',
@@ -220,8 +235,8 @@ export function reviewBullet(
     isCurrent: current,
     rewrite: {
       explain: say(
-        'Remove names, contact details and private information. Choose the language of the bullet. The service checks the requirement and gives the model only terms already in your bullet.',
-        'Hapus nama, kontak, dan informasi pribadi. Pilih bahasa yang sama dengan poin. Layanan memeriksa persyaratan dan hanya memberikan istilah yang sudah ada di poin Anda kepada model.',
+        'Remove names and private details. The model sees your bullet or one sentence from it, plus up to six words shared with the job requirement.',
+        'Hapus nama dan data pribadi. Model menerima poin Anda atau satu kalimatnya, serta hingga enam kata yang juga ada dalam persyaratan kerja.',
       ),
       prepare: (host, changed, update) =>
         requestFields(host, reviewedExcerpt ?? before, requirement, changed, update),
@@ -238,7 +253,7 @@ export function reviewBullet(
       showPair(rewrite, slot, false)
     },
   })
-  host.append(edit)
+  $('[data-rewrite-request]', host).before(edit)
   function showPair(rewrite: string, slot: HTMLElement, local: boolean) {
     slot.innerHTML = `
         <div class="rewrite-pair">
@@ -272,8 +287,8 @@ export function reviewBullet(
     }
     const loss = $<HTMLInputElement>('[data-formatting]', slot)
     const alert = $('[role=alert]', slot)
-    after.value = rewrite
-    $('[data-keep]', slot).onclick = close
+    after.defaultValue = rewrite
+    $('[data-keep]', slot).onclick = dismiss
     const compare = () => {
       const next = after.value.trim()
       const kept = relocate(before, next, runs)

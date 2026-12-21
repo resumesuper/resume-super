@@ -228,7 +228,7 @@ export function startTailor(
         <button type="button" class="ui-button ui-primary" data-finish>${t('Finish practice', 'Selesai latihan')}</button>
       </div>
     </section>
-    <aside data-discard hidden><p></p><div class="copy-actions">
+    <aside data-discard hidden role="alertdialog" aria-modal="true" aria-labelledby="discard-copy"><p id="discard-copy"></p><div class="copy-actions">
       <button type="button" class="ui-button ui-primary" data-stay>${t('Keep reviewing', 'Lanjutkan peninjauan')}</button>
       <button type="button" class="ui-button" data-leave>${t('Discard edits', 'Buang perubahan')}</button>
     </div></aside>`
@@ -399,10 +399,12 @@ export function startTailor(
       examples: lines.map((line) => ({ text: originalText(line), section: line.section })),
       personal: [fullName, phone, address, email, website],
       current: () => dialog.open && step === 1 && source === sourceId && !changed().length,
-      expanded(show) {
-        get('[data-summary]').textContent = show
-          ? t('Choose what to share', 'Pilih teks yang akan dikirim')
-          : originalHeading
+      expanded(show, blocked) {
+        get('[data-summary]').textContent = blocked
+          ? t('You can still compare without AI', 'Anda tetap bisa membandingkan tanpa AI')
+          : show
+            ? t('Choose what to share', 'Pilih teks yang akan dikirim')
+            : originalHeading
         results.hidden = show
         get('[data-review]').hidden = show
         get('[data-next]').hidden = show
@@ -456,22 +458,31 @@ export function startTailor(
     else $('#dashboard:not([hidden]) [data-action=ai-tailor], .review-btn')?.focus()
   }
   const changed = () => [...lines, ...additions].filter((l) => l.change)
+  const pending = () => changed().length > 0 || !!title.value.trim()
+  let returnFocus: HTMLElement | null = null
+  let returnScroll = 0
   function confirmDiscard(next: () => void) {
-    if (saving) return
-    if (!changed().length) return next()
+    if (saving || !discard.hidden) return
+    if (!pending()) return next()
+    returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    returnScroll = dialog.scrollTop
     restart = next
     stages[step].hidden = true
     discard.hidden = false
     $('p', discard).textContent = t(
-      'Discard the edits you reviewed? No copy has been created yet.',
-      'Buang perubahan yang sudah ditinjau? Salinan belum dibuat.',
+      'Discard your changes? The new copy hasn’t been saved.',
+      'Buang perubahan Anda? Salinan baru belum disimpan.',
     )
     get('[data-stay]').focus()
   }
   function stay() {
     discard.hidden = true
     restart = undefined
-    stage(step)
+    stages[step].hidden = false
+    dialog.scrollTop = returnScroll
+    if (returnFocus && dialog.contains(returnFocus)) returnFocus.focus({ preventScroll: true })
+    else stage(step)
+    returnFocus = null
   }
   get('[data-stay]').onclick = stay
   get('[data-leave]').onclick = () => {
@@ -854,12 +865,28 @@ export function startTailor(
     get<HTMLDetailsElement>('[data-analysis-help]').open = false
     tools.refreshAI()
   }
-  dialog.oncancel = (e) => {
-    e.preventDefault()
+  function dismiss() {
     if (!discard.hidden) stay()
     else confirmDiscard(close)
   }
+  dialog.oncancel = (e) => {
+    e.preventDefault()
+    dismiss()
+  }
+  dialog.onkeydown = (e) => {
+    if (e.key !== 'Escape' || e.isComposing || e.defaultPrevented || (discard.hidden && !pending())) return
+    e.preventDefault()
+    e.stopPropagation()
+    if (!e.repeat) dismiss()
+  }
   dialog.onclose = close
+  window.addEventListener(
+    'beforeunload',
+    (event) => {
+      if (dialog.open && pending()) event.preventDefault()
+    },
+    { signal: lifetime.signal },
+  )
   window.addEventListener('pagehide', close, { signal: lifetime.signal })
   onStatus((_, reason) => {
     if (reason && analysis) {

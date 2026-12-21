@@ -8,7 +8,7 @@ type Preview = {
   rows: Requirement[]
   examples: { text: string; section: string }[]
   personal: string[]
-  expanded: (show: boolean) => void
+  expanded: (show: boolean, blocked?: boolean) => void
   current: () => boolean
   done: (matches: Map<Requirement, ContextMatch>, excerpts: Map<number, string>) => void
 }
@@ -29,7 +29,7 @@ export function mountContext(host: HTMLElement, preview: Preview) {
     label: id ? 'Cocokkan CV dengan AI' : 'Match my resume with AI',
     isCurrent: preview.current,
     context: {
-      expanded(open) {
+      expanded(open, blocked) {
         if (!open) {
           // Keep edits only in this comparison. A reopened panel still
           // requires new consent, including after a cancelled request.
@@ -37,11 +37,11 @@ export function mountContext(host: HTMLElement, preview: Preview) {
           snapshot = undefined
           sent = undefined
         }
-        preview.expanded(open)
+        preview.expanded(open, blocked)
       },
       explain: id
-        ? 'AI memeriksa bukti dan kekurangan pada baris pilihan Anda.'
-        : 'AI checks the selected lines for matches and gaps.',
+        ? 'AI hanya membandingkan baris yang Anda centang.'
+        : 'AI compares only the lines you check.',
       prepare(root, changed, update) {
         const selection = prepareSelection(
           root,

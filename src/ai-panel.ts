@@ -48,7 +48,7 @@ type Options<K extends keyof Results> = {
       read: () => { requirements: string[]; examples: string[]; consent: true } | null
       uncheck: () => void
     }
-    expanded: (open: boolean) => void
+    expanded: (open: boolean, blocked?: boolean) => void
   }
   rewrite?: {
     explain: string
@@ -103,7 +103,13 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     box.hidden = true
     options.context?.expanded(false)
     box.replaceChildren()
-    if (restore) trigger.focus({ preventScroll: true })
+    if (restore) {
+      trigger.focus({ preventScroll: true })
+      if (options.context) {
+        const dialog = root.closest('dialog')
+        if (dialog) dialog.scrollTop = 0
+      } else trigger.scrollIntoView({ block: 'nearest' })
+    }
   }
   function dispose() {
     disposed = true
@@ -114,8 +120,9 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
   function open() {
     if (disposed) return
     trigger.setAttribute('aria-expanded', 'true')
-    if (options.context) trigger.textContent = t('Compare privately instead', 'Bandingkan secara pribadi')
+    if (options.context) trigger.textContent = t('Compare on this device', 'Bandingkan di perangkat ini')
     box.hidden = false
+    box.classList.remove('ai-blocked')
     options.context?.expanded(true)
     const dialog = root.closest('dialog')
     const lifecycle = new AbortController()
@@ -175,7 +182,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     const status = $('.ai-status', box)
     const result = $('.ai-out', box)
     const auth = $('.ai-auth', box)
-    if (options.context) $('[data-context-request]', box).before(auth)
+    if (options.context || options.rewrite) box.prepend(auth, status)
     const run = $<HTMLButtonElement>('[data-generate]', box)
     const cancel = $<HTMLButtonElement>('[data-cancel]', box)
     const check = $<HTMLButtonElement>('[data-balance]', box)
@@ -227,8 +234,17 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     const review =
       options.rewrite?.prepare($('[data-rewrite-request]', box), changed, update) ??
       options.context?.prepare($('[data-context-request]', box), changed, update)
+    const consent = box.querySelector<HTMLInputElement>('[data-context-consent], [data-consent]')
     if (options.context)
       run.textContent = t('Compare selected lines · 1 credit', 'Bandingkan pilihan · 1 kredit')
+    if (options.rewrite) run.textContent = t('Rewrite · 1 credit', 'Tulis ulang · 1 kredit')
+    const action = run.textContent
+    function focusStatus() {
+      status.tabIndex = -1
+      status.focus({ preventScroll: true })
+      if (review && dialog) dialog.scrollTop = 0
+      else status.scrollIntoView({ block: 'nearest' })
+    }
     function update() {
       if (!live()) {
         if (options.rewrite && !signal.aborted && dialog?.open) {
@@ -243,7 +259,9 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
       const text = excerpt?.value.trim() ?? ''
       const empty = !!excerpt && !!text && text.length <= 2200 && options.hasContent?.(text) === false
       const invalid = !!excerpt && (!validExcerpt(text) || empty)
-      shorten.hidden = !priorText && (!invalid || !text || empty)
+      const blocked = !!balance && (!!balance.blocked || balance.remaining === 0)
+      const paused = blocked && !result.firstChild
+      shorten.hidden = paused || (!priorText && (!invalid || !text || empty))
       shorten.textContent = priorText
         ? t('Undo shortening', 'Batalkan peringkasan')
         : t('Pick key lines on this device', 'Pilih baris penting di perangkat ini')
@@ -259,13 +277,32 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
                   ' · Persingkat kutipan atau hapus kontak, tautan, dan markup.',
                 )
               : '')
-      run.hidden =
-        !balance || !signedIn() || !!balance.blocked || balance.remaining === 0 || !!result.firstChild
+      // Keep the reviewed fields mounted through temporary holds and retries.
+      // Permission is meaningful only when the account can make this request.
+      if (box.classList.contains('ai-blocked') !== paused) {
+        box.classList.toggle('ai-blocked', paused)
+        options.context?.expanded(true, paused)
+      }
+      run.hidden = !balance || !signedIn() || blocked || !!result.firstChild
       run.disabled = invalid || !!operation || (!!review && !review.read())
+      if (review)
+        run.textContent =
+          operation && generatingRequest
+            ? options.context
+              ? t('Comparing…', 'Membandingkan…')
+              : t('Rewriting…', 'Menulis ulang…')
+            : action
+      if (consent && (run.hidden || operation)) {
+        if (run.hidden && consent.checked) review?.uncheck()
+        consent.disabled = true
+      }
       check.hidden =
-        !signedIn() || !!operation || !!(balance?.remaining && !balance.pending && !balance.blocked)
+        !signedIn() ||
+        !!operation ||
+        !!(balance?.remaining && !balance.pending && !balance.blocked) ||
+        !!(options.rewrite && result.firstChild)
       logout.hidden = !signedIn()
-      cancel.hidden = !!review && !!result.firstChild
+      cancel.hidden = !!review && (!!result.firstChild || blocked)
       cancel.textContent = operation
         ? t('Cancel', 'Batal')
         : options.context
@@ -361,6 +398,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
       // approved Worker request. The browser never replays the submission.
       const timeout = window.setTimeout(() => controller.abort(), generating && review ? 26000 : 18000)
       update()
+      status.classList.remove('ai-failed')
       status.textContent = generating
         ? t('Generating…', 'Sedang membuat…')
         : t('Checking your allowance…', 'Memeriksa kuota Anda…')
@@ -374,15 +412,19 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
           const submission = review?.read()
           if ((kind === 'rewrite' || kind === 'tailor') && !submission) throw new APIError('invalid_input')
           review?.uncheck()
+          if (consent) consent.disabled = true
           const data = await generate(kind, { ...input, ...submission }, controller.signal)
           if (!live() || operation !== controller) return
           options.onResult(data, result, input.excerpt)
           if (signal.aborted) return
-          status.textContent = count()
+          status.textContent = options.rewrite
+            ? t('Rewrite ready. 1 credit used. ', 'Hasil siap ditinjau. 1 kredit terpakai. ') + count(false)
+            : count()
           if (result.closest('[hidden]')) return
           result.tabIndex = -1
           result.focus({ preventScroll: true })
-          result.scrollIntoView({ block: 'nearest' })
+          if (options.rewrite && dialog) dialog.scrollTop = 0
+          else result.scrollIntoView({ block: 'nearest' })
         } else {
           await quota(controller.signal)
           if (!live() || operation !== controller) return
@@ -394,7 +436,11 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
           review?.uncheck()
           result.replaceChildren()
         }
-        status.textContent = [failure(e), count(false)].filter(Boolean).join(' ')
+        const message = failure(e)
+        status.classList.toggle('ai-failed', !!message)
+        status.textContent = [message, count(false)].filter(Boolean).join(' ')
+        const active = document.activeElement
+        if (generating && (active === document.body || active === dialog || active === run)) focusStatus()
       } finally {
         clearTimeout(timeout)
         if (operation === controller) {
@@ -405,6 +451,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     }
     function changed() {
       review?.uncheck()
+      status.classList.remove('ai-failed')
       if (operation && generatingRequest) {
         operation.abort()
         operation = undefined
@@ -436,6 +483,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     }
     onStatus((value, reason) => {
       if (signal.aborted) return
+      status.classList.remove('ai-failed')
       balance = value
       const fromLogin = auth.contains(document.activeElement)
       login?.abort()
@@ -476,16 +524,14 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
         ? count()
         : t('Check your allowance before generating.', 'Periksa kuota sebelum mengirim permintaan.')
       update()
-      if (fromLogin) {
-        status.tabIndex = -1
-        status.focus({ preventScroll: true })
-      }
+      if (fromLogin) focusStatus()
     }, signal)
     root.querySelector('.ai-signed-out')?.remove()
     update()
     if (signedIn()) void perform('quota')
     else prompt()
-    box.scrollIntoView({ block: 'nearest' })
+    if ((options.context || options.rewrite) && dialog) dialog.scrollTop = 0
+    else box.scrollIntoView({ block: 'nearest' })
   }
   trigger.onclick = () => (box.hidden ? open() : collapse(true))
   if (options.rewrite) {

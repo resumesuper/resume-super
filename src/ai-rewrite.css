@@ -15,9 +15,19 @@
   margin-bottom: 12px;
 }
 #ai-rewrite [data-manual] {
-  margin-top: 12px;
+  justify-self: start;
+  min-height: 44px;
+  padding: 8px 10px;
   color: var(--ui-teal);
+  background: var(--ui-mint);
   white-space: normal;
+}
+#ai-rewrite [data-manual]:hover {
+  border-color: currentColor;
+}
+#ai-rewrite .ai-box.ai-blocked [data-manual] {
+  background: var(--ui-blue);
+  color: white;
 }
 #ai-rewrite:has(.ai-out:not(:empty)) [data-manual] {
   display: none;
@@ -31,8 +41,11 @@
 #ai-rewrite [data-rewrite-request],
 #ai-rewrite .ai-out:not(:empty) {
   display: grid;
-  gap: 14px;
+  gap: 10px;
   min-width: 0;
+}
+#ai-rewrite .ai-box.ai-blocked [data-rewrite-request] {
+  display: none;
 }
 #ai-rewrite textarea.ui-input {
   font-size: 16px;
@@ -96,6 +109,16 @@
 }
 #ai-rewrite textarea[data-after] {
   min-height: 9em;
+}
+@media (max-width: 510px) {
+  #ai-rewrite {
+    padding: 14px;
+  }
+  #ai-rewrite textarea[data-after] {
+    min-height: 7em;
+    field-sizing: content;
+    max-height: 14em;
+  }
 }
 @media (max-height: 600px) {
   #ai-rewrite {
