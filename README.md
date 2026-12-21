@@ -43,7 +43,7 @@ Try the [interactive example](http://127.0.0.1:5173/#ai) first. Swap between two
 
 For live AI, start the [local Worker](backend/README.md#local-worker-with-real-ai) on `http://127.0.0.1:18787`. Choose **Sign in** in [My documents](http://127.0.0.1:5173/dashboard/), the editor or an AI tool. Google sign-in only checks your balance. The account menu shows your remaining credits, local reset time and **Sign out**. The session stays in this tab for up to an hour and ends on reload. It never syncs drafts.
 
-**All five tools share three free credits per Google account per day.** Credits reset at midnight UTC. The Worker holds one credit while a request runs. Failed generations and results the Worker rejects use no credits. A result that passes the checks uses one credit, even if you choose **Keep original**. Separate [request limits](backend/README.md#free-tier-controls) can pause AI while you still have credits. You can keep editing and exporting privately.
+**All five tools share three free credits per Google account per day.** Credits reset at midnight UTC. The Worker holds one credit while a request runs. Failed generations and results the Worker rejects use no credits. A result that passes the checks uses one credit, even if you choose **Keep original**. The app also has a [shared daily budget](backend/README.md#free-tier-controls) of 9,000 Neurons on Workers Free. If there is too little left for your request, your credits stay intact. Shorter requests may still fit, and you can check the balance again when other requests finish. You can keep editing and exporting privately.
 
 ### Tailor for a job
 

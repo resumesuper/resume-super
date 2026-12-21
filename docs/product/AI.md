@@ -27,7 +27,7 @@ Use the ID in issues and commits. Link results in the last column. **Next** mean
 
 ### Signed-in additions
 
-One verified account has three credits per UTC day shared across all five actions. A validated result uses one credit even if the writer discards it. Rejected generations are free to the writer. The Worker limits model calls, including retries, to ten per account and 800 overall each UTC day. [Access and interruption rules](AI-FLOWS.md#access-and-interruption-rules) apply to every entry.
+One verified account has three credits per UTC day shared across all five actions. A validated result uses one credit even if the writer discards it. Rejected generations are free to the writer. The [shared budget](../../backend/README.md#free-tier-controls) targets 9,000 Neurons each UTC day. All model calls including retries count toward that budget and the ten-call account limit. [Access and interruption rules](AI-FLOWS.md#access-and-interruption-rules) apply to every entry.
 
 | ID | Status | Where it helps | Evidence needed to close |
 |---|---|---|---|

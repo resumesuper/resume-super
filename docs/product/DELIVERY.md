@@ -6,11 +6,23 @@
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
+## Shared AI budget
+
+All five actions draw from the same [9,000-Neuron budget](../../backend/README.md#free-tier-controls) each UTC day. The [ledger](../../backend/src/budget.ts) reserves a model-specific estimate and then replaces it with reported use, including for a rejected suggestion. A retry must fit after settling the first call. A response without usable cost data leaves its initial estimate in the ledger. Existing unmetered starts are conservatively priced when upgrading during a day.
+
+The pilot keeps three validated results per account, ten starts per account, request deduplication, a regional burst limit and an 8,000-start backstop for SQLite writes. The app may pause a request while cheaper actions still fit. Check the allowance again after a temporary pause. Editing and export stay available. Each Worker state meters only its own traffic. Direct development calls and other installations on the same account use the same provider allowance separately.
+
+**Capacity replay.** We repeated 192 fictional rewrite cases with recorded responses and costs through the local Worker and SQLite. The first refusal came after 1,260 requests and 1,298 model calls, including 38 retries. Of those requests, 1,228 returned validated suggestions and 32 used no credit. That covered three results each for 409 accounts and one for a 410th. The ledger recorded 8,949.662806 Neurons. The next rewrite needed a larger reservation than the 50.337194 left. This simulation consumed no live allowance. Actual capacity depends on the mix of requests.
+
+**End to end.** The [offline browser test](../../backend/tests/budget.browser.mjs) passed with a concurrent hold, a refused request and a smaller edit whose retry fit after settlement. A separate isolated Chrome run used a signed fictional identity, local SQLite and real Workers AI on the dedicated ResumeSuper Free account. The meter recorded 0.464175 Neurons for job analysis and 6.301177 for a rewrite after rounding up. Two simulated unsafe responses in between cost 8.75 Neurons in the test ledger and no user credit. The approved edit appeared in the PDF, the posting stayed out and the original reopened unchanged. The test bridge used its own timeout. A separate local Wrangler check confirmed both native AI calls with the Worker's timeout signal and usage reporting. Live Google sign-in was outside this test.
+
+**Verification.** Both verification suites passed with 88 backend checks and 788 browser checks across Chrome (382), WebKit (203) and Firefox (203). Initial JavaScript measured 34,040 gzip bytes at home, 49,330 on the dashboard and 44,238 in the example editor. The usual local servers refused unsigned access to the balance and all five actions. No deployment or billing change was made.
+
 ## Rewrite quality and credits
 
 The [local pilot](../../README.md#optional-ai-tools) shares three result credits per verified account across all five AI actions each UTC day. The [Worker](../../backend/src/api.ts) holds a credit before inference and charges it only after validation. A rejected response, provider error or timeout releases the hold. Choosing **Keep original** after a valid proposal still uses one credit. If the client loses the connection after settlement, check the balance again. The [ledger](../../backend/src/budget.ts) expires abandoned holds after 45 seconds. Earlier attempts stay counted until the next reset.
 
-**Abuse controls.** Each model call counts toward a separate ten per account and 800 overall daily limit, including failed calls. A retry uses the same hold but needs its own model allowance. Duplicate submissions cannot trigger another call. The local pilot retains the regional burst limit and the dedicated Workers Free account. The shared cap counts model calls. Actual usage can exhaust the Free allowance sooner. No paid fallback, public endpoint or billing change was added.
+**Earlier abuse controls.** This version limited model starts to ten per account and 800 overall per day. The [shared AI budget](#shared-ai-budget) supersedes the 800-call limit. Duplicate submissions cannot trigger another call. No paid fallback, public endpoint or billing change was added.
 
 **Rewriting.** The writer approves the exact input and one possible retry. The Worker can isolate an action sentence, then restore supporting sentences verbatim. It checks quantities, role, timing, tools, negative phrases and changes in meaning before returning the proposal. These checks can miss mistakes. The writer still reviews both versions before applying an edit. See the [bilingual results and limitations](AI-RESEARCH.md#bilingual-rewrite-checks).
 
