@@ -44,7 +44,7 @@ The [feature tracker](AI.md) records what is implemented. Guests can finish with
 
 ## A09 · Tailor a copy
 
-1. Pick a source resume. The editor starts with the open one. The dashboard lists eligible personal resumes. Practice uses fictional examples and creates no document.
+1. Pick a source resume. The editor starts with the open one. The dashboard lists eligible personal resumes. When there are no personal resumes, offer import and creation first. An explicit move into setup keeps pasted job text in memory in this tab. The writer can clear it or choose **Return to job**. Leaving the new draft, signing out or reloading clears the handoff. Practice uses fictional examples and creates no document. It never starts a live analysis, comparison or rewrite, even for a signed-in writer.
 2. Pick the role or passage to work on. Compare locally, review the lines to match with AI or redact a job excerpt for analysis. Returning to the job step retains the same selection and redactions. Reopen the result without another request. Changing the input clears stale results.
 3. Match each quote to a visible bullet. Skip, choose a different bullet, edit privately or request a rewrite. The same bullet can support several requirements. Approved edits remain provisional until the copy is saved.
 4. Review all changes, keep or revert each one and choose a name. Saving checks the original revision and reserves a distinct name together. A changed source blocks creation. The separate resume keeps the design and hidden sections, excludes the paired letter and never stores the posting. The PDF uses normal export checks. Back and Escape protect pending changes within the app.
@@ -91,7 +91,7 @@ Try local aliases in Template studio first. If there is no suitable match, let t
 
 ### F06 · Match the job with selected examples
 
-1. Start **Match my resume with AI** from the job step or before making edits in Match. A pasted posting can go straight to the local list of requirements. Job analysis is optional. Skipping sign-in or closing the preview leaves the local comparison available.
+1. Start **Match with AI** from the job step or **Match my resume with AI** before making edits in Match. A separate job analysis is available under **Need help finding the requirements?** A pasted posting can go straight to the local list of requirements. Job analysis is optional. Skipping sign-in or closing the preview leaves the local comparison available.
 2. Review the checkboxes and editable text. Show the first eligible lines within the limits. Exclude hidden entries, summaries, custom sections, contact fields, employer names in entry labels and job titles. Visible education and certificate titles may be checked as read-only evidence. Ask the applicant to remove any remaining identifiers from the text. Editing a line or changing the selection clears consent.
 3. With fresh consent, send 1–5 checked requirements and 1–12 checked examples, plus the interface language. The model sees numbered lines. Map the returned numbers back to the checked originals. Distinguish AI suggestions, gaps in the selection and private comparisons. A gap must never fall back silently to a weak word match.
 4. Ask writers to verify any AI suggestion before editing. They can override the suggestion or skip. The original stays on the device. A separate rewrite opens with the redacted example when available and requires fresh review and consent. Review, saving and PDF export use the ordinary local copy workflow.

@@ -1,5 +1,7 @@
 # From first visit to a second application
 
+See the [current journey audit and release checklist](UX-AUDIT.md) for the latest findings across guided writing, importing, comparison, editing and export.
+
 The UI/UX review covered `846a3c7` and informed the dashboard in `4113cc0`. The table links each goal to related automated checks. It also includes questions that require observation with applicants. See [delivery](DELIVERY.md) for executed checks and [validation](VALIDATION.md) for proposed applicant sessions.
 
 ## Using the shared interface

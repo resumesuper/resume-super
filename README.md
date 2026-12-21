@@ -1,6 +1,6 @@
 # ResumeSuper
 
-[Development handoff](ULTRA.md) · [Current build and checks](docs/product/DELIVERY.md) · [Product roadmap](ROADMAP.md) · [Research](docs/product/RESEARCH.md) · [Usability protocol](docs/product/VALIDATION.md)
+[Development handoff](ULTRA.md) · [Current build and checks](docs/product/DELIVERY.md) · [Product roadmap](ROADMAP.md) · [Research](docs/product/RESEARCH.md) · [Usability protocol](docs/product/VALIDATION.md) · [Journey audit and checklist](docs/product/UX-AUDIT.md)
 
 ResumeSuper is a local-first resume editor under development. Choose from 82 designs and write directly on the page. Create a cover letter on its own or match it to a resume. Download either document as a selectable PDF, editable Word file or plain text. Editing and exporting are free, with no login, page quota or watermark. Only the [optional AI tools](#optional-ai-tools) require sign-in. The public release, license choice and donation setup are pending.
 
@@ -47,10 +47,10 @@ For live AI, start the [local Worker](backend/README.md#local-worker-with-real-a
 
 ### Tailor for a job
 
-1. Open [Tailor for a job](http://127.0.0.1:5173/dashboard/?tailor=1) from the homepage, dashboard or editor. Choose a saved resume or practice with a fictional one. Practice clears when you finish.
+1. Open [Tailor for a job](http://127.0.0.1:5173/dashboard/?tailor=1) from the homepage, dashboard or editor. Choose a saved resume or start by importing or creating one. Pasted job text stays in this tab through setup. Choose **Return to job** to continue or use the close button beside it to forget the text. Leaving the new resume or reloading clears that temporary handoff. **Practice on this device** uses a fictional resume, consumes no credits and saves or downloads nothing.
 2. Paste a description or a public Greenhouse, Lever or SmartRecruiters link. For a link, choose **Load job**, check the editable preview and choose **Use this posting**. Select one role or highlight a passage if needed.
-3. Choose **Compare on this device** to work privately. For a job-only analysis, redact the excerpt first. **Pick key lines on this device** can shorten long excerpts. To compare the job directly with your experience, choose **Match my resume with AI**. You can skip job analysis and go straight to matching.
-4. Check the suggested bullet against the job posting. A shared topic can point to the wrong task. **Compare full examples** lets you read visible bullets in full and pick another, even one the tool missed. With six or more bullets you can search on your device. Confirm a close call before editing. You can skip a requirement or choose **New bullet** to describe work you actually did.
+3. Choose **Compare on this device** to work privately. For job analysis alone, open **Need help finding the requirements?** and redact the excerpt first. **Pick key lines on this device** can shorten long excerpts. To compare the job directly with your experience, choose **Match with AI**. You can skip job analysis and go straight to matching.
+4. Check the suggested bullet against the job posting. For longer lists, expand a requirement to review or edit its evidence. A shared topic can point to the wrong task. **Compare full examples** lets you read visible bullets in full and pick another, even one the tool missed. With six or more bullets you can search on your device. Confirm a close call before editing. You can skip a requirement or choose **New bullet** to describe work you actually did.
 5. Choose **Review copy** to check each edit, remove unwanted changes and see submission instructions. Name the copy. Choose **My design** or **Standard PDF** for a single column without images. The thumbnails show layout samples. **Create copy & download PDF** opens the new copy and exports it in one step. **Create copy** opens it for more editing without a download. The original, matching letter and posting stay separate. The PDF choice leaves the saved design intact. If another tab changed the original, reopen the latest version before copying.
 
 ### Six signed-in tools
@@ -59,7 +59,7 @@ For live AI, start the [local Worker](backend/README.md#local-worker-with-real-a
 |---|---|---|
 | **Guide me** at the optional follow-up, or **Writing help → Action verbs** | **Ask AI for a question** gives two prompts. **Another question** switches between them for free. Type a real detail and review it before adding it. | Task, setting and language |
 | **Tailor for a job**, **My profile → Find matches** or **Review → Compare a job description** | Job analysis labels up to six quoted passages and suggests related wording in both languages. Matching runs on your device. In My profile, review exclusions before filtering a copy and use **Undo filter** if needed. | The editable job excerpt and language |
-| **Tailor for a job → Match my resume with AI** | Review possible evidence and gaps in English or Indonesian. Confirm a suggestion, pick another example or skip. | 1–5 checked requirements, 1–12 checked examples, language and consent |
+| **Tailor for a job → Match with AI** | Review possible evidence and gaps in English or Indonesian. Confirm a suggestion, pick another example or skip. | 1–5 checked requirements, 1–12 checked examples, language and consent |
 | **Cover letter → Plan your letter** | **Plan with AI** suggests opening, example and closing questions. A paired resume can supply a private reminder. Only your approved paragraphs are appended. | Field of work, task and language |
 | **Template studio → Profession** | When a search has no matches, **Suggest professions with AI** offers up to two related section arrangements. The search, title and chosen design stay in place. | Task, setting and language |
 | **Rewrite with AI** in Tailor for a job, a bullet menu, Writing help or Review | Edit the lines to share, check the consent box and choose **Generate**. Compare **Before** and **After**, edit the suggestion and choose **Use rewrite** or **Keep original**. | One reviewed bullet, optional job requirement, language and consent including one possible retry |
