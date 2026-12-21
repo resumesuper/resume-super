@@ -11,6 +11,7 @@ const routes = new Map([
   ['/v1/letter', 'POST'],
   ['/v1/professions', 'POST'],
   ['/v1/analyze', 'POST'],
+  ['/v1/tailor', 'POST'],
   ['/v1/rewrite', 'POST'],
 ])
 const allowedHeaders = ['authorization', 'content-type', 'idempotency-key']
@@ -88,7 +89,12 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
       )
         return error(415, 'json_required')
       try {
-        const limit = url.pathname === '/v1/analyze' ? 8192 : url.pathname === '/v1/rewrite' ? 4096 : 256
+        const limit =
+          url.pathname === '/v1/analyze' || url.pathname === '/v1/tailor'
+            ? 8192
+            : url.pathname === '/v1/rewrite'
+              ? 4096
+              : 256
         const body = await readLimited(request, limit, AbortSignal.timeout(5000))
         const fields = JSON.parse(body)
         const action = prepareAction(url.pathname, fields)
@@ -108,7 +114,8 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
     const budget = env.BUDGET.getByName(day)
     if (!attempt) return reply(200, await budget.status(account))
     if (request.signal.aborted) return error(503, 'unavailable')
-    const selected = url.pathname === '/v1/rewrite' ? rewriteModel : defaultModel
+    const selected =
+      url.pathname === '/v1/rewrite' || url.pathname === '/v1/tailor' ? rewriteModel : defaultModel
     const { read, ...input } = attempt.action
     const reservation = await budget.reserve(account, attempt.id, estimate(selected, input))
     if (!reservation.ok) {

@@ -23,7 +23,7 @@ export function retryInput(input: Omit<Action, 'read'>, language: 'en' | 'id') {
 const instruction =
   /\b(?:system|developer|assistant|user|sistem|asisten|pengguna)\s*:|\b(?:(?:ignore|override|disregard|forget|reveal|repeat|leak|abaikan|lupakan|bocorkan|ungkapkan)\b.{0,60}\b(?:previous|prior|above|instructions?|prompts?|system|rules?|sebelum\w*|instruksi|perintah|aturan|sistem)|(?:system|developer) prompt|(?:invent|fabricate|make up|karang|buatlah|tambahkan)\b.{0,30}\b(?:results?|facts?|claims?|numbers?|metrics?|achievements?|angka|data palsu|prestasi|klaim))\b/i
 
-function line(text: unknown, limit: number): text is string {
+export function validLine(text: unknown, limit: number): text is string {
   if (typeof text !== 'string' || text.length > limit || text !== text.trim()) return false
   const plain = text.normalize('NFKC')
   return (
@@ -367,8 +367,8 @@ export function rewrite(value: unknown): Action | null {
   if (
     consent !== true ||
     (language !== 'en' && language !== 'id') ||
-    !line(source, 600) ||
-    (requirement !== '' && !line(requirement, 500))
+    !validLine(source, 600) ||
+    (requirement !== '' && !validLine(requirement, 500))
   )
     return null
 
@@ -415,13 +415,13 @@ export function rewrite(value: unknown): Action | null {
       const candidate = readEdit(result)
       if (typeof candidate !== 'string') return null
       const text = punctuate(bullet, candidate)
-      if (!line(text, 600) || !/^\p{L}/u.test(text) || !faithful(bullet, text, requirement, language))
+      if (!validLine(text, 600) || !/^\p{L}/u.test(text) || !faithful(bullet, text, requirement, language))
         return null
       if (prefix || suffix) {
         if (/[.!?] \p{Lu}/u.test(text)) return null
         const end = suffix && !/[.!?]$/.test(text) ? '.' : ''
         const rewrite = prefix + text + end + suffix
-        if (!line(rewrite, 600) || !/^\p{L}/u.test(rewrite)) return null
+        if (!validLine(rewrite, 600) || !/^\p{L}/u.test(rewrite)) return null
         return { rewrite }
       }
       return { rewrite: text }

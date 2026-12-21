@@ -15,6 +15,7 @@ import {
 } from './coaching.ts'
 import { analyze } from './analyze.ts'
 import { rewrite } from './rewrite.ts'
+import { tailor } from './tailor.ts'
 
 export type Action = {
   messages: { role: 'system' | 'user'; content: string }[]
@@ -254,6 +255,7 @@ function professions(input: Coaching): Action {
 // after inference only, and is never passed to the provider.
 export function prepareAction(path: string, value: unknown): Action | null {
   if (path === '/v1/rewrite') return rewrite(value)
+  if (path === '/v1/tailor') return tailor(value)
   if (path === '/v1/letter') return letter(value)
   if (path === '/v1/analyze') return analyze(value)
   const input = parseCoaching(value)
