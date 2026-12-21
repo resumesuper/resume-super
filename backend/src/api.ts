@@ -3,8 +3,8 @@ import { prepareAction, type Action } from './actions.ts'
 import { accountKey, verifyGoogle } from './identity.ts'
 import { budgetDay, isRequestId } from './usage.ts'
 import { rewriteModel, retryInput, retryModel } from './rewrite.ts'
+import { defaultModel, estimate, measured, type Model } from './neurons.ts'
 
-const model = '@cf/ibm-granite/granite-4.0-h-micro'
 const routes = new Map([
   ['/v1/quota', 'GET'],
   ['/v1/coach', 'POST'],
@@ -107,32 +107,52 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
     const account = await accountKey(subject, day, env.QUOTA_SECRET)
     const budget = env.BUDGET.getByName(day)
     if (!attempt) return reply(200, await budget.status(account))
-    const reservation = await budget.reserve(account, attempt.id)
+    if (request.signal.aborted) return error(503, 'unavailable')
+    const selected = url.pathname === '/v1/rewrite' ? rewriteModel : defaultModel
+    const { read, ...input } = attempt.action
+    const reservation = await budget.reserve(account, attempt.id, estimate(selected, input))
     if (!reservation.ok) {
       const { reason, ok: _, ...balance } = reservation
       return reply(reason === 'duplicate' ? 409 : 429, { error: reason, ...balance })
     }
 
-    // One credit hold covers a single approved request. The second model
-    // needs its own allowance for compute. Never retry a transport failure.
-    const { read, ...input } = attempt.action
-    let output: object | null = null
-    try {
-      const selected = url.pathname === '/v1/rewrite' ? rewriteModel : model
-      const result = await env.AI.run(selected, input, { signal: AbortSignal.timeout(10_000) })
-      output = read(result)
-      if (!output && attempt.retryLanguage && !request.signal.aborted) {
-        const retry = await budget.retry(account, attempt.id)
-        if (retry.ok) {
-          const second = retryInput(input, attempt.retryLanguage)
-          output = read(await env.AI.run(retryModel, second, { signal: AbortSignal.timeout(10_000) }))
-        }
+    // All starts are pre-authorized in SQLite. Read usage before validation
+    // so that an invalid result is still accounted for. Do not retry a
+    // transport error, disclose provider errors or send a rejected edit.
+    const run = async (model: Model, infer: (options: { signal: AbortSignal }) => Promise<unknown>) => {
+      // Cancellation can arrive during either reservation RPC. This is the
+      // only point where we know the provider has not received this call.
+      if (request.signal.aborted) return { output: null, cost: 'not_started' as const, completed: false }
+      let cost: number | null = null
+      try {
+        const result = await infer({ signal: AbortSignal.timeout(10_000) })
+        cost = measured(model, result)
+        return { output: request.signal.aborted ? null : read(result), cost, completed: true }
+      } catch {
+        return { output: null, cost, completed: false }
       }
-    } catch {
-      // Provider errors can contain request details. Do not forward or log them.
     }
-    if (request.signal.aborted) output = null
-    const balance = await budget.settle(account, attempt.id, !!output)
+    const first = await run(selected, (options) => env.AI.run(selected, input, options))
+    let output = first.output
+    const second =
+      !output && first.completed && !request.signal.aborted && attempt.retryLanguage
+        ? retryInput(input, attempt.retryLanguage)
+        : undefined
+    let balance = await budget.settle(account, attempt.id, {
+      retry: false,
+      success: !!output,
+      measured: first.cost,
+      nextHold: second && estimate(retryModel, second),
+    })
+    if (balance.retry && second) {
+      const result = await run(retryModel, (options) => env.AI.run(retryModel, second, options))
+      output = result.output
+      balance = await budget.settle(account, attempt.id, {
+        retry: true,
+        success: !!output,
+        measured: result.cost,
+      })
+    }
     if (output) return reply(200, { ...output, ...balance })
     return reply(503, {
       error: url.pathname === '/v1/coach' ? 'coaching_unavailable' : 'ai_unavailable',

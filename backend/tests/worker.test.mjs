@@ -1,164 +1,16 @@
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
-import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { build } from 'esbuild'
-import { exportJWK, generateKeyPair, SignJWT } from 'jose'
-import { Miniflare } from 'miniflare'
-import ts from 'typescript'
+import { prepareAction } from '../src/actions.ts'
 import { readLimited } from '../src/body.ts'
+import { DAILY_BUDGET, defaultModel, estimate } from '../src/neurons.ts'
+import { retryInput, retryModel, rewriteModel } from '../src/rewrite.ts'
 
-const { config, error } = ts.parseConfigFileTextToJson(
-  'wrangler.jsonc',
-  readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'),
-)
-assert.equal(error, undefined)
-const origin = config.vars.APP_ORIGIN
-const client = '123-demo.apps.googleusercontent.com'
-const body = { language: 'en', setting: 'family', topic: 'orders' }
-const questions = ['What did you do after receiving an order?', 'How did you check an order?']
-const { privateKey, publicKey } = await generateKeyPair('RS256')
-const jwk = { ...(await exportJWK(publicKey)), alg: 'RS256', kid: 'mock' }
+import { body, credential, ledgerFor, meter, origin, questions, sandbox } from './worker-fixture.mjs'
 
-function credential(subject, audience = client) {
-  return new SignJWT({})
-    .setProtectedHeader({ alg: 'RS256', kid: 'mock', typ: 'JWT' })
-    .setIssuer('https://accounts.google.com')
-    .setSubject(subject)
-    .setAudience(audience)
-    .setIssuedAt()
-    .setExpirationTime('5m')
-    .sign(privateKey)
-}
-
-// Exercise the shipped Worker, including the real SQLite Durable Object. The
-// signing-key endpoint and the AI binding are replaced only in the test bundle.
-const bundle = await build({
-  stdin: {
-    resolveDir: process.cwd(),
-    contents: `
-      import worker, { DailyBudget } from './src/index.ts'
-      export { DailyBudget }
-      export default {
-        fetch(request, env) {
-          const BUDGET = env.BREAK_LEDGER === 'yes' ? {getByName(){throw new Error('private failure')}} : env.BUDGET
-          const AI = {
-            run(model, input, options) {
-              return env.FIXTURE.fetch('https://model.invalid/', {
-                method: 'POST', body: JSON.stringify({ model, input, timed: Boolean(options?.signal) }),
-              }).then(r => {
-                if (!r.ok) throw new Error('private model failure')
-                return r.json()
-              })
-            }
-          }
-          return worker.fetch(request, {...env, AI, BUDGET})
-        }
-      }
-    `,
-  },
-  bundle: true,
-  format: 'esm',
-  external: ['cloudflare:workers'],
-  write: false,
-})
-
-async function sandbox(t, { enabled = 'true', limit, quotaSecret = 'test'.repeat(8), broken = false } = {}) {
-  const calls = []
-  const requests = []
-  const outputs = []
-  const [rate] = config.ratelimits
-  const [budget] = config.durable_objects.bindings
-  const mf = new Miniflare({
-    host: '127.0.0.1',
-    port: 0,
-    cf: false,
-    logRequests: false,
-    enableDevRegistry: false,
-    unsafeInspectDurableObjects: true,
-    telemetry: { enabled: false },
-    workers: [
-      {
-        config: {
-          name: config.name,
-          compatibilityDate: config.compatibility_date,
-          compatibilityFlags: config.compatibility_flags,
-          manifest: {
-            mainModule: 'worker.mjs',
-            modulesRoot: process.cwd(),
-            modules: { 'worker.mjs': { type: 'esm', contents: bundle.outputFiles[0].text } },
-          },
-          env: {
-            APP_ORIGIN: { type: 'text', value: origin },
-            GOOGLE_CLIENT_ID: { type: 'text', value: client },
-            QUOTA_SECRET: { type: 'text', value: quotaSecret },
-            ENABLE_COACHING: { type: 'text', value: enabled },
-            BREAK_LEDGER: { type: 'text', value: broken ? 'yes' : 'no' },
-            [budget.name]: { type: 'durable-object', worker: config.name, exportName: budget.class_name },
-            [rate.name]: {
-              type: 'rate-limit',
-              namespace: rate.namespace_id,
-              simple: { ...rate.simple, limit: limit ?? rate.simple.limit },
-            },
-            FIXTURE: {
-              type: 'fetcher',
-              handler: async (request) => {
-                calls.push(await request.json())
-                const output = outputs.shift()
-                if (output === null) return new Response(null, { status: 503 })
-                return Response.json({
-                  choices: [
-                    {
-                      finish_reason: 'stop',
-                      message: { role: 'assistant', content: output ?? JSON.stringify(questions) },
-                    },
-                  ],
-                })
-              },
-            },
-          },
-          exports: { [budget.class_name]: { type: 'durable-object', storage: 'sqlite' } },
-        },
-        dev: {
-          rootPath: process.cwd(),
-          outboundService: {
-            type: 'fetcher',
-            handler: async (request) => {
-              requests.push([request.url, request.method, request.headers.has('authorization')])
-              return Response.json({ keys: [jwk] })
-            },
-          },
-        },
-      },
-    ],
-  })
-  t.after(async () => {
-    await mf.dispose()
-    for (const request of requests)
-      assert.deepEqual(request, ['https://www.googleapis.com/oauth2/v3/certs', 'GET', false])
-  })
-  const send = async (token, overrides = {}) => {
-    const { path = '/v1/coach', method = 'POST', headers = {}, data = JSON.stringify(body) } = overrides
-    const result = await mf.dispatchFetch('https://backend.invalid' + path, {
-      method,
-      headers: {
-        Origin: origin,
-        ...(token ? { Authorization: 'Bearer ' + token } : {}),
-        'Content-Type': 'application/json',
-        'Idempotency-Key': randomUUID(),
-        ...headers,
-      },
-      body: method === 'POST' ? data : undefined,
-    })
-    assert.equal(result.headers.get('cache-control'), 'no-store')
-    return {
-      status: result.status,
-      headers: result.headers,
-      data: result.status === 204 ? null : await result.json(),
-    }
-  }
-  const status = (token) => send(token, { path: '/v1/quota', method: 'GET' })
-  return { mf, send, calls, outputs, requests, status }
+function inputFor(path, data) {
+  const { read, ...input } = prepareAction(path, data)
+  return input
 }
 
 test('unconfigured installs do not contact signing or AI services', async (t) => {
@@ -209,6 +61,7 @@ test('preflight, guest, wrong origin, wrong audience and malformed input never s
   for (const data of [
     '{',
     JSON.stringify({ ...body, resume: 'private' }),
+    JSON.stringify({ ...body, usage: { neurons: 0 } }),
     JSON.stringify({ ...body, topic: 'phone' }),
     ' '.repeat(257) + JSON.stringify(body),
   ]) {
@@ -257,7 +110,7 @@ test('concurrent tabs share one quota, one retry key and an isolated model input
 })
 
 test('all AI actions require authentication and share one reservation budget across routes', async (t) => {
-  const { send, calls, outputs, status } = await sandbox(t)
+  const { mf, send, calls, outputs, usages, status } = await sandbox(t)
   const token = await credential('one-account')
   const actions = [
     [
@@ -285,10 +138,12 @@ test('all AI actions require authentication and share one reservation budget acr
     const headers = { 'Idempotency-Key': key }
     if (i > 0) assert.equal((await send(token, { path, data, headers })).status, 409)
     outputs.push(JSON.stringify(output))
+    usages.push({ neurons: 0.5 })
     const result = await send(token, { path, data, headers: i === 0 ? headers : {} })
     assert.equal(result.status, 200)
     assert.equal(result.data.remaining, 2 - i)
     assert.ok(result.data[property].length > 0)
+    assert.deepEqual(Object.keys(result.data).sort(), [property, 'remaining', 'resetAt'].sort())
     assert.equal(calls.length, i + 1)
     assert.deepEqual(Object.keys(calls[i].input).sort(), [
       'max_tokens',
@@ -300,6 +155,7 @@ test('all AI actions require authentication and share one reservation budget acr
   assert.equal((await send(token)).status, 429)
   assert.equal((await status(token)).data.remaining, 0)
   assert.equal(calls.length, 3)
+  assert.deepEqual(await meter(await ledgerFor(mf)), { cost: 1_500_000, starts: 3 })
   assert.doesNotMatch(JSON.stringify(calls), /one-account|Bearer|googleusercontent|@gmail/)
 })
 
@@ -362,11 +218,16 @@ const edit = {
 }
 const rejectedEdit = JSON.stringify({ rewrite: 'Saya memimpin tim dan mencatat 55 pesanan.' })
 const acceptedEdit = JSON.stringify({ rewrite: 'Mencatat 15 pesanan.' })
+const primary = inputFor(edit.path, JSON.parse(edit.data))
+const rewriteHold = estimate(rewriteModel, primary)
+const retryHold = estimate(retryModel, retryInput(primary, 'id'))
+const coachHold = estimate(defaultModel, inputFor('/v1/coach', body))
 
 test('one approved retry uses the original input and only one credit, even across concurrent replays', async (t) => {
-  const { send, outputs, status, calls } = await sandbox(t)
+  const { mf, send, outputs, usages, status, calls } = await sandbox(t)
   const token = await credential('retry')
   outputs.push(rejectedEdit, acceptedEdit)
+  usages.push({ neurons: 7.25 }, { neurons: 1.5 })
   const headers = { 'Idempotency-Key': randomUUID() }
   const results = await Promise.all([send(token, { ...edit, headers }), send(token, { ...edit, headers })])
   assert.deepEqual(results.map((r) => r.status).sort(), [200, 409])
@@ -379,16 +240,18 @@ test('one approved retry uses the original input and only one credit, even acros
   assert.notEqual(calls[0].input.messages[0].content, calls[1].input.messages[0].content)
   assert.doesNotMatch(JSON.stringify(calls), /Memimpin tim|55 pesanan|retry|consent|Bearer/)
   assert.equal((await status(token)).data.remaining, 2)
+  assert.deepEqual(await meter(await ledgerFor(mf)), { cost: 8_750_000, starts: 2 })
   outputs.push(acceptedEdit)
   assert.equal((await send(token, edit)).data.remaining, 1)
   assert.equal(calls.length, 3, 'a usable first result needs no second call')
 })
 
 test('rejected pairs release the hold, keep duplicate protection and eventually pause only this account', async (t) => {
-  const { send, outputs, status, calls } = await sandbox(t)
+  const { mf, send, outputs, usages, status, calls } = await sandbox(t)
   const token = await credential('safety')
   for (let i = 0; i < 5; i++) {
     outputs.push(rejectedEdit, rejectedEdit)
+    usages.push({ neurons: 8.25 }, { neurons: 1.75 })
     const headers = { 'Idempotency-Key': randomUUID() }
     const r = await send(token, { ...edit, headers })
     assert.equal(r.status, 503)
@@ -402,29 +265,32 @@ test('rejected pairs release the hold, keep duplicate protection and eventually 
   assert.equal(refused.data.error, 'safety_limit')
   assert.equal((await status(token)).data.remaining, 3)
   assert.equal(calls.length, 10)
+  assert.deepEqual(await meter(await ledgerFor(mf)), { cost: 50_000_000, starts: 10 })
   assert.equal((await send(await credential('another'))).data.remaining, 2)
 })
 
 test('unavailable models do not retry, and a failed second call also leaves credits intact', async (t) => {
-  const { send, outputs, calls } = await sandbox(t)
+  const { mf, send, outputs, usages, calls } = await sandbox(t)
   const token = await credential('outage')
   outputs.push(null, rejectedEdit, null, acceptedEdit)
+  usages.push(undefined, { neurons: 7.25 })
   assert.equal((await send(token, edit)).data.remaining, 3)
   assert.equal(calls.length, 1)
+  const ledger = await ledgerFor(mf)
+  assert.deepEqual(await meter(ledger), { cost: rewriteHold, starts: 1 })
   assert.equal((await send(token, edit)).data.remaining, 3)
   assert.equal(calls.length, 3)
+  assert.deepEqual(await meter(ledger), { cost: rewriteHold + 7_250_000 + retryHold, starts: 3 })
   assert.equal((await send(token, edit)).data.remaining, 2)
   assert.equal(calls.length, 4)
 })
 
-test('the final shared start cannot be retried or consume a credit for a rejected edit', async (t) => {
+test('a rejected edit with unknown cost may use the last shared budget but never a personal credit', async (t) => {
   const { send, outputs, calls, status, mf } = await sandbox(t)
   const token = await credential('last')
   await status(token)
-  const ledger = await mf.unsafeGetDurableObjectStorage(config.name, 'DailyBudget', {
-    name: new Date().toISOString().slice(0, 10),
-  })
-  await ledger.exec("INSERT INTO attempts(seq, account, request_id) VALUES (799, 'fixture', 'fixture')")
+  const ledger = await ledgerFor(mf)
+  await ledger.exec('UPDATE meter SET cost = ? WHERE id = 1', DAILY_BUDGET - rewriteHold)
   outputs.push(rejectedEdit, acceptedEdit)
   const result = await send(token, edit)
   assert.equal(result.status, 503)
@@ -432,6 +298,7 @@ test('the final shared start cannot be retried or consume a credit for a rejecte
   assert.equal(result.data.remaining, 3)
   assert.equal((await send(token, edit)).status, 429)
   assert.equal(calls.length, 1)
+  assert.deepEqual(await meter(ledger), { cost: DAILY_BUDGET, starts: 1 })
 })
 
 test('malformed model responses never reach the writer or trigger a retry', async (t) => {
@@ -459,15 +326,12 @@ test('a model outage counts for safety only and the same key cannot spend again'
   assert.equal(calls.length, 1)
 })
 
-test('competing accounts can use the final shared slot only once', async (t) => {
+test('competing accounts can spend the last available coaching hold only once', async (t) => {
   const { mf, send, calls, status } = await sandbox(t)
   const token = await credential('first')
   assert.equal((await status(token)).data.remaining, 3)
-  const ledger = await mf.unsafeGetDurableObjectStorage(config.name, 'DailyBudget', {
-    name: new Date().toISOString().slice(0, 10),
-  })
-  // Seed a nearly full day without issuing hundreds of calls.
-  await ledger.exec("INSERT INTO attempts(seq, account, request_id) VALUES (799, 'fixture', 'fixture')")
+  const ledger = await ledgerFor(mf)
+  await ledger.exec('UPDATE meter SET cost = ? WHERE id = 1', DAILY_BUDGET - coachHold)
   const candidates = await Promise.all(['left', 'right', 'third'].map((s) => credential(s)))
   const results = await Promise.all(candidates.map((token) => send(token)))
   assert.deepEqual(results.map((r) => r.status).sort(), [200, 429, 429])
@@ -475,10 +339,77 @@ test('competing accounts can use the final shared slot only once', async (t) => 
   assert.equal((await status(token)).data.remaining, 3)
   assert.equal((await status(token)).data.blocked, 'global_limit')
   assert.equal(calls.length, 1)
-  const rows = await ledger.exec('SELECT * FROM attempts WHERE seq > 799')
+  assert.deepEqual(await meter(ledger), { cost: DAILY_BUDGET, starts: 1 })
+  const rows = await ledger.exec('SELECT * FROM attempts')
   assert.equal(rows.length, 1)
   assert.deepEqual(Object.keys(rows[0]).sort(), ['account', 'request_id', 'seq'])
   assert.match(rows[0].account, /^[a-f0-9]{64}$/)
+})
+
+test('an expensive request can be refused while a cheaper one still fits, even beyond 800 calls', async (t) => {
+  const { mf, send, calls, status, usages } = await sandbox(t)
+  const token = await credential('lighter')
+  await status(token)
+  const ledger = await ledgerFor(mf)
+  const spent = DAILY_BUDGET - coachHold
+  assert.ok(rewriteHold > coachHold)
+  await ledger.exec('UPDATE meter SET cost = ?, starts = 800 WHERE id = 1', spent)
+  const denied = await send(token, edit)
+  assert.equal(denied.status, 429)
+  assert.deepEqual(denied.data, { error: 'budget_low', remaining: 3, resetAt: denied.data.resetAt })
+  assert.equal(calls.length, 0)
+  assert.deepEqual(await meter(ledger), { cost: spent, starts: 800 })
+  usages.push({ neurons: 0.375 })
+  const allowed = await send(token)
+  assert.equal(allowed.status, 200)
+  assert.equal(allowed.data.remaining, 2)
+  assert.equal(calls.length, 1)
+  assert.deepEqual(await meter(ledger), { cost: spent + 375_000, starts: 801 })
+})
+
+test('actual cost frees the unused part of a primary hold for a retry', async (t) => {
+  const { mf, send, outputs, usages, status, calls } = await sandbox(t)
+  const token = await credential('retry-from-released-budget')
+  await status(token)
+  const ledger = await ledgerFor(mf)
+  const spent = DAILY_BUDGET - rewriteHold
+  assert.ok(7_250_000 + retryHold <= rewriteHold)
+  await ledger.exec('UPDATE meter SET cost = ? WHERE id = 1', spent)
+  outputs.push(rejectedEdit, acceptedEdit)
+  usages.push({ neurons: 7.25 }, { neurons: 1.5 })
+  const result = await send(token, edit)
+  assert.equal(result.status, 200)
+  assert.equal(result.data.remaining, 2)
+  assert.equal(result.data.blocked, undefined)
+  assert.equal(calls.length, 2)
+  assert.deepEqual(await meter(ledger), { cost: spent + 8_750_000, starts: 2 })
+})
+
+test('usage in model-authored text cannot refund the shared budget', async (t) => {
+  const { mf, send, outputs, status } = await sandbox(t)
+  const token = await credential('untrusted-usage')
+  outputs.push(JSON.stringify({ usage: { neurons: 0.01 }, questions }))
+  const result = await send(token)
+  assert.equal(result.status, 503)
+  assert.equal(result.data.remaining, 3)
+  assert.deepEqual(Object.keys(result.data).sort(), ['error', 'remaining', 'resetAt'])
+  assert.deepEqual(Object.keys((await status(token)).data).sort(), ['remaining', 'resetAt'])
+  assert.deepEqual(await meter(await ledgerFor(mf)), { cost: coachHold, starts: 1 })
+})
+
+test('complete token counts price a response and incomplete usage keeps the estimate', async (t) => {
+  const { mf, send, usages } = await sandbox(t)
+  const token = await credential('token-pricing')
+  usages.push({ prompt_tokens: 100, completion_tokens: 35, total_tokens: 135 }, { prompt_tokens: 100 })
+  const first = await send(token)
+  assert.equal(first.status, 200)
+  assert.deepEqual(Object.keys(first.data).sort(), ['questions', 'remaining', 'resetAt'])
+  const ledger = await ledgerFor(mf)
+  const measured = 100 * 1542 + 35 * 10158
+  assert.deepEqual(await meter(ledger), { cost: measured, starts: 1 })
+  const second = await send(token)
+  assert.equal(second.data.remaining, 1)
+  assert.deepEqual(await meter(ledger), { cost: measured + coachHold, starts: 2 })
 })
 
 test('a burst is denied before reaching the signing-key service', async (t) => {
