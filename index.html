@@ -41,7 +41,7 @@
         </symbol>
         <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="3" /></symbol>
         <symbol id="spark" viewBox="0 0 24 24">
-          <path d="M10 4Q10 13 2 13Q10 13 10 22Q10 13 18 13Q10 13 10 4ZM19 2V8M16 5H22" />
+          <image href="/intelligence.svg" width="24" height="24" />
         </symbol>
         <symbol id="check" viewBox="0 0 24 24">
           <path d="m12 2 9 4c0 10-4 13-9 16C7 19 3 16 3 6Z M8.5 11l3 3 5-5" />
@@ -133,6 +133,10 @@
             </div>
           </div>
 
+          <a class="ai-nav" href="#ai">
+            <svg aria-hidden="true"><use href="#spark" /></svg>
+            <span data-id="Fitur AI">AI tools</span>
+          </a>
           <a href="#free" data-id="Harga">Pricing</a>
           <div class="nav-group">
             <button aria-expanded="false" aria-controls="help-links">
@@ -187,19 +191,32 @@
             </p>
             <div class="actions">
               <a
-                class="primary ui-button ui-primary"
+                href="/editor/"
+                class="ui-button ui-large ui-primary primary"
+                data-continue
+                id="continue-editing"
+                hidden
+              >
+                <span data-id="Lanjutkan">Continue editing</span>
+                <svg aria-hidden="true"><use href="#arrow" /></svg>
+              </a>
+              <a
+                class="primary ui-button ui-large ui-primary"
                 id="create"
                 href="/editor/?start=blank&amp;template=rail"
-                ><span data-id="Buat CV saya">Create my resume</span>
-                <svg aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-              <a class="ui-button" href="/editor/?import=1"
-                ><svg aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="M12 16V3m-6 6 6-6 6 6M3 15v4q0 2 2 2h14q2 0 2-2v-4" /></svg
-                ><span data-id="Impor PDF atau Word">Import PDF or Word</span></a
               >
+                <span data-id="Buat CV saya">Create my resume</span>
+                <svg aria-hidden="true"><use href="#arrow" /></svg>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" /></svg>
+                <span data-id="CV baru">New resume</span>
+              </a>
+              <a id="home-import" class="ui-button ui-large" href="/editor/?import=1">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M12 16V3m-6 6 6-6 6 6M3 15v4q0 2 2 2h14q2 0 2-2v-4" />
+                </svg>
+                <span data-id="Impor PDF atau Word">Import PDF or Word</span>
+              </a>
             </div>
-
             <div class="pitch-links">
               <a class="home-guide" href="/dashboard/?guide=1">
                 <svg aria-hidden="true"><use href="#pen" /></svg>
@@ -208,25 +225,11 @@
                   <strong data-id="Pandu saya">Guide me</strong>
                 </span>
               </a>
-              <a href="/editor/" data-continue hidden>
-                <svg aria-hidden="true"><use href="#archive" /></svg>
-                <span data-id="Lanjutkan">Continue editing</span>
-              </a>
             </div>
             <div class="privacy">
               <svg aria-hidden="true"><use href="#check" /></svg
               ><span data-id="Draf hanya tersimpan di peramban ini."
                 >Drafts are saved only in this browser.</span
-              >
-            </div>
-            <div class="tailor-links">
-              <a href="/dashboard/?tailor=1"
-                ><svg aria-hidden="true"><use href="#split" /></svg
-                ><span data-id="Sesuaikan CV">Tailor to a job</span></a
-              >
-              <a href="#ai"
-                ><svg aria-hidden="true"><use href="#spark" /></svg
-                ><span data-id="Coba demo AI">Try the AI demo</span></a
               >
             </div>
           </div>
@@ -245,7 +248,7 @@
                 ><svg><use href="#zoom" /></svg
               ></span>
             </div>
-            <div class="style-picker ui-tabs">
+            <div class="style-picker ui-tabs ui-segmented">
               <button class="rotation" aria-label="Pause examples" type="button">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M8 6v12m8-12v12" stroke-width="3.5" />
@@ -314,7 +317,7 @@
         </div>
         <div class="filter-bar" id="gallery-filters">
           <div
-            class="filters ui-tabs"
+            class="filters ui-tabs ui-segmented"
             role="group"
             aria-label="Template collections"
             data-id-aria="Koleksi templat"
@@ -462,7 +465,7 @@
             One resume, two designs. Change either template to see how the same words fit.
           </p>
           <div
-            class="ui-tabs pair-switch"
+            class="ui-tabs ui-segmented pair-switch"
             role="group"
             aria-label="Show template"
             data-id-aria="Tampilkan templat"
@@ -494,6 +497,26 @@
           <section id="copies" class="shell story" aria-labelledby="copies-title" hidden></section>
           <section id="comparison" class="shell" aria-labelledby="comparison-title" hidden></section>
           <section id="ai" class="shell" aria-labelledby="ai-title" hidden></section>
+        </div>
+        <div class="ai-invitation shell">
+          <div class="ai-copy">
+            <svg aria-hidden="true"><use href="#spark" /></svg>
+            <div>
+              <b translate="no">ResumeSuper AI</b>
+              <p data-id="Lihat bagaimana satu pengalaman bisa ditulis untuk dua lowongan berbeda.">
+                See how one experience can fit two different jobs.
+              </p>
+            </div>
+          </div>
+          <div class="tailor-links">
+            <a class="ui-button ui-ai" href="#ai"
+              ><span data-id="Coba demo AI">Try the AI demo</span>
+              <svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+            <a class="ui-button" href="/dashboard/?tailor=1"
+              ><span data-id="Sesuaikan CV">Tailor to a job</span></a
+            >
+          </div>
         </div>
         <section id="industries" class="shell" aria-labelledby="industries-title"></section>
         <section id="letters" aria-labelledby="letter-title">

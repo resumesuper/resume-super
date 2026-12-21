@@ -305,3 +305,16 @@ nav a:hover,
     }
   }
 }
+.ai-nav {
+  gap: 6px;
+  color: var(--ai-ink);
+  font-weight: 650;
+}
+.ai-nav svg {
+  width: 23px;
+  height: 23px;
+}
+.ai-nav:hover {
+  color: var(--ai-ink);
+  background: var(--ai-surface);
+}

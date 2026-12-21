@@ -80,12 +80,12 @@ export function initAIExample(root: HTMLElement) {
     const disclosure = root.querySelector('details')?.open
     root.innerHTML = `
       <div class="ai-intro">
-        <div class="ai-kicker"><svg aria-hidden="true"><use href="#spark"/></svg>${t('Optional AI tools', 'Fitur AI opsional')}</div>
+        <div class="ai-kicker"><svg aria-hidden="true"><use href="#spark"/></svg><span translate="no">ResumeSuper AI</span></div>
         <h2 id="ai-title">${t('One bullet, two job openings', 'Satu poin CV, dua lowongan')}</h2>
-        <p>${t('Switch jobs to see which skill Maya puts first. This demo runs in your browser with prewritten examples and uses no credits.', 'Ganti lowongan dan lihat keahlian yang ditonjolkan Maya. Demo ini berjalan di peramban dengan contoh siap pakai, tanpa mengurangi kredit.')}</p>
+        <p>${t('Switch jobs to see which skill Maya puts first. This demo uses prewritten examples and no credits. Live AI is optional.', 'Ganti lowongan dan lihat keahlian yang ditonjolkan Maya. Demo ini memakai contoh siap pakai tanpa mengurangi kredit. Penggunaan AI opsional.')}</p>
       </div>
       <div class="ai-sample">
-        <div class="ai-role ui-tabs" role="group" aria-label="${t('Choose a sample role', 'Pilih contoh posisi')}">
+        <div class="ai-role ui-tabs ui-segmented" role="group" aria-label="${t('Choose a sample role', 'Pilih contoh posisi')}">
           ${roles.map((item) => `<button type="button">${item.name}</button>`).join('')}
         </div>
         <div class="ai-requirement" aria-live="polite" aria-atomic="true">

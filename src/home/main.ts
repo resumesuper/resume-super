@@ -150,12 +150,25 @@ function revealExamples() {
 
 function returning() {
   const resume = document.querySelector<HTMLElement>('[data-continue]')!
+  const create = document.querySelector<HTMLAnchorElement>('#create')!
+  const importFile = document.querySelector<HTMLAnchorElement>('#home-import')!
+  const links = document.querySelector<HTMLElement>('.pitch-links')!
+  const skip = document.querySelector<HTMLAnchorElement>('.skip')!
   let request = 0
   async function check() {
     const version = ++request
     const found = await hasDraft()
     if (version !== request) return
+    if (found === !resume.hidden) return
+    // Keep one link per destination, in reading and keyboard order.
     resume.hidden = !found
+    create.classList.toggle('ui-primary', !found)
+    create.classList.toggle('primary', !found)
+    skip.setAttribute('href', '#' + (found ? resume.id : create.id))
+    if (found) links.prepend(importFile)
+    else create.after(importFile)
+    importFile.classList.toggle('ui-button', !found)
+    importFile.classList.toggle('ui-large', !found)
   }
   window.addEventListener('pageshow', check)
   document.addEventListener('visibilitychange', () => {
@@ -166,14 +179,20 @@ function returning() {
 // Start the extra typefaces a screen ahead of the design and writing examples.
 function prepareFonts() {
   const examples = document.getElementById('why')!
-  new IntersectionObserver(
-    ([entry], observer) => {
-      if (!entry.isIntersecting) return
-      examples.classList.add('sample-fonts')
-      observer.disconnect()
+  function enable() {
+    examples.classList.add('sample-fonts')
+    observer.disconnect()
+    examples.removeEventListener('focusin', enable)
+  }
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) enable()
     },
     { rootMargin: '850px 0px' },
-  ).observe(examples)
+  )
+  // Keyboard and fragment navigation can reach the controls before a scroll.
+  examples.addEventListener('focusin', enable)
+  observer.observe(examples)
 }
 
 const action = editorAction()

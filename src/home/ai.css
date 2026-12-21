@@ -13,12 +13,13 @@
   display: flex;
   align-items: center;
   gap: var(--s2);
-  color: var(--ui-teal);
-  font: 670 15px/1.4 var(--ui-font);
+  color: var(--ai-ink);
+  font: var(--ui-heading);
+  letter-spacing: -0.035em;
 }
 .ai-kicker svg {
-  width: 22px;
-  height: 22px;
+  width: 36px;
+  height: 36px;
 }
 #ai-title {
   margin: var(--s3) 0 var(--s4);
@@ -34,9 +35,7 @@
   grid-area: sample;
   align-self: center;
   min-width: 0;
-  background:
-    radial-gradient(ellipse 70% 75% at 90% 83%, #9aebda, transparent),
-    linear-gradient(145deg, #e9f6ff, #b7dcff);
+  background: var(--ai-wash);
   padding: clamp(20px, 2.7vw, 40px);
   border-radius: 28px;
 }
@@ -176,12 +175,6 @@
   }
 }
 @media (max-width: 530px) {
-  .tailor-links {
-    font-size: 13px;
-  }
-  .tailor-links a {
-    gap: var(--s1);
-  }
   .ai-sample {
     padding: var(--s3);
     border-radius: var(--ui-card);
@@ -203,5 +196,65 @@
 @media (max-width: 375px) {
   .ai-launch a {
     width: 100%;
+  }
+}
+
+/* Keep optional assistance beside the practice tools, clear of personal starts. */
+.ai-invitation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s5);
+  padding: var(--s6) clamp(20px, 3vw, 40px);
+  margin-bottom: clamp(36px, 5vw, 72px);
+  border-radius: var(--ui-card);
+  background: var(--ai-wash);
+}
+.examples:has(#ai:not([hidden])) + .ai-invitation {
+  display: none;
+}
+.ai-copy {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+}
+.ai-copy svg {
+  width: 56px;
+  height: 56px;
+  flex: none;
+}
+.ai-copy b {
+  color: var(--ui-ink);
+  font: var(--ui-heading);
+  letter-spacing: -0.035em;
+}
+.ai-copy p {
+  margin-top: var(--s1);
+  font: var(--ui-body);
+  text-wrap: pretty;
+}
+.tailor-links {
+  display: flex;
+  gap: var(--s3);
+  flex: none;
+}
+@media (max-width: 900px) {
+  .ai-invitation {
+    flex-direction: column;
+    text-align: center;
+  }
+  .ai-copy {
+    flex-direction: column;
+    gap: var(--s2);
+  }
+  .ai-copy p {
+    text-wrap: balance;
+  }
+}
+@media (max-width: 470px) {
+  .tailor-links {
+    flex-direction: column;
+    width: 100%;
+    gap: var(--s2);
   }
 }

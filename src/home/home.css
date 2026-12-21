@@ -78,7 +78,7 @@ body {
 }
 :focus-visible:not(option),
 .language:has(select:focus-visible) {
-  outline: 3px solid var(--ui-focus);
+  outline: var(--ui-ring);
   outline-offset: 3px;
 }
 .skip {
@@ -159,7 +159,7 @@ p {
 .actions a,
 .primary {
   padding: var(--s2) var(--s5);
-  min-height: 52px;
+  min-height: var(--ui-control-large);
   font-size: 16px;
   letter-spacing: -0.016em;
 }
@@ -189,13 +189,6 @@ h2 {
   align-items: center;
   justify-content: space-between;
   gap: var(--s2);
-}
-.ui-tabs {
-  background: var(--ui-surface);
-  border: 1px solid var(--ui-line);
-  border-radius: calc(var(--ui-radius) + var(--s1));
-  padding: var(--s1);
-  box-shadow: var(--ui-shadow);
 }
 .ui-tabs button:focus-visible,
 .arrows button:focus-visible {
@@ -235,16 +228,9 @@ h3 {
 dialog {
   width: min(700px, 94%);
   max-width: none;
-  border: 0;
-  border-radius: var(--ui-card);
   padding: var(--s4) var(--s6) var(--s6);
-  box-shadow: var(--ui-pop-shadow);
-  color: inherit;
   max-height: 94vh;
   max-height: 94dvh;
-}
-dialog::backdrop {
-  background: rgba(18, 23, 52, 0.65);
 }
 body:has(dialog[open]) {
   overflow: hidden;
@@ -476,7 +462,7 @@ details p {
     font-size: 16px;
     width: min(100%, 340px);
   }
-  .actions a:nth-child(2) {
+  .actions a:not(.ui-primary) {
     font-size: 15px;
   }
   .privacy {

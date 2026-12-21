@@ -45,7 +45,7 @@ export function why(root: HTMLElement, language: 'en' | 'id') {
       </div>
     </div>
     <div class="benefit-example">
-      <div class="benefit-options ui-tabs" role="group" aria-label="${t('Compare resume examples', 'Bandingkan contoh CV')}">
+      <div class="benefit-options ui-tabs ui-segmented" role="group" aria-label="${t('Compare resume examples', 'Bandingkan contoh CV')}">
         <button type="button" aria-controls="benefit-pages">${t('Before &amp; after', 'Sebelum &amp; sesudah')}</button>
         <button type="button" aria-controls="benefit-pages">${t('PDF text order', 'Urutan teks PDF')}</button>
       </div>

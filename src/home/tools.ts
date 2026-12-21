@@ -91,11 +91,7 @@ const illustrations = {
       <rect x="60" y="52" width="34" height="34" rx="10" stroke="white" fill="url(#tool-mint)"/>
       <path d="M69 69h16m-8-8v16" stroke="white" stroke-width="5"/>
     </g>`,
-  ai: `<use href="#tool-resume" transform="rotate(-6 46 42)" fill="url(#tool-paper)" color="#69a3d9"/>
-    <g class="tool-detail">
-      <path d="M68 20Q70 50 97 53Q70 56 68 84Q65 56 39 53Q65 50 68 20Z" fill="url(#tool-mint)" stroke="white" stroke-width="3"/>
-      <path d="M88 4Q89 15 99 16Q89 18 88 29Q86 18 76 16Q86 15 88 4Z" fill="url(#tool-blue)"/>
-    </g>`,
+  ai: `<use href="#spark" x="8" y="2" width="88" height="88"/>`,
   benefits: `<rect x="9" y="51" width="86" height="32" rx="9" fill="url(#tool-deep)"/>
     <g class="tool-detail">
       <path d="M24 71V14q0-8 8-8h31l17 17v48Z" fill="url(#tool-paper)" stroke="#9fc6ee"/>

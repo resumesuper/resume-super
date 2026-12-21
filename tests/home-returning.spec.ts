@@ -33,7 +33,7 @@ test('home can reopen a draft without displaying, sending or changing it', async
   await expect(page.locator('.fullName')).toHaveText(name)
 })
 
-test('guidance and returning to a draft have separate, aligned tap targets in both languages', async ({
+test('the primary start follows saved work, with aligned secondary links in both languages', async ({
   page,
 }) => {
   await page.goto('/')
@@ -41,17 +41,36 @@ test('guidance and returning to a draft have separate, aligned tap targets in bo
   await expect(guide).toHaveAccessibleName('Unsure what to write? Guide me')
   await expect(guide).toHaveAttribute('href', '/dashboard/?guide=1')
   await expect(returning(page)).toBeHidden()
+  const primary = page.locator('.pitch .ui-primary:visible')
+  const skip = page.locator('.skip').first()
+  await expect(primary).toHaveAttribute('id', 'create')
+  await expect(page.locator('.pitch .actions a:visible')).toHaveCount(2)
+  await expect(skip).toHaveAttribute('href', '#create')
   await savedDraft(page, 'Dara Lake')
   await page.goto('/')
   await expect(returning(page)).toBeVisible()
+  await expect(primary).toHaveAttribute('id', 'continue-editing')
+  await expect(page.locator('.pitch .actions a:visible').first()).toHaveAttribute('href', '/editor/')
+  await expect(page.locator('.pitch-links a').first()).toHaveAttribute('href', '/editor/?import=1')
+  await skip.press('Enter')
+  await expect(primary).toBeFocused()
   for (const language of ['en', 'id']) {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.locator('#language').selectOption(language)
     await expect(guide).toHaveAccessibleName(language === 'en' ? 'Guide me' : 'Pandu saya')
     await expect(returning(page)).toHaveAccessibleName(language === 'en' ? 'Continue editing' : 'Lanjutkan')
-    for (const width of [1440, 820, 320]) {
+    await expect(page.locator('#create')).toHaveAccessibleName(language === 'en' ? 'New resume' : 'CV baru')
+    for (const width of [1440, 820, 390, 320]) {
       await page.setViewportSize({ width, height: 800 })
-      const [help, resume] = await page.locator('.pitch-links a').evaluateAll(async (links) => {
+      const [resume, start] = await page.locator('.pitch .actions a:visible').evaluateAll(async (links) => {
+        await document.fonts.ready
+        return links.map((link) => link.getBoundingClientRect().toJSON())
+      })
+      expect(resume.height).toBeGreaterThanOrEqual(44)
+      expect(start.height).toBe(resume.height)
+      if (width < 530) expect(start.top - resume.bottom).toBeGreaterThanOrEqual(8)
+      else expect(start.left - resume.right).toBeGreaterThanOrEqual(8)
+      const [file, help] = await page.locator('.pitch-links a').evaluateAll(async (links) => {
         await document.fonts.ready
         return links.map((link) => {
           const { top, left, right, height } = link.getBoundingClientRect()
@@ -59,11 +78,11 @@ test('guidance and returning to a draft have separate, aligned tap targets in bo
         })
       })
       expect(help.height).toBeGreaterThanOrEqual(44)
-      expect(resume.height).toBe(help.height)
-      expect(resume.top).toBe(help.top)
-      expect(resume.left - help.right).toBeGreaterThanOrEqual(24)
-      expect(help.left).toBeGreaterThanOrEqual(0)
-      expect(resume.right).toBeLessThanOrEqual(width)
+      expect(file.height).toBe(help.height)
+      expect(file.top).toBe(help.top)
+      expect(help.left - file.right).toBeGreaterThanOrEqual(24)
+      expect(file.left).toBeGreaterThanOrEqual(0)
+      expect(help.right).toBeLessThanOrEqual(width)
     }
   }
 })
@@ -132,6 +151,9 @@ test('home updates after the last saved draft moves into or out of Trash', async
   await expect(editor.locator('.empty-list')).toBeVisible()
   await page.evaluate(() => window.dispatchEvent(new Event('pageshow')))
   await expect(returning(page)).toBeHidden()
+  await expect(page.locator('.pitch .ui-primary:visible')).toHaveAttribute('id', 'create')
+  await expect(page.locator('.pitch .actions #home-import')).toBeVisible()
+  await expect(page.locator('.skip').first()).toHaveAttribute('href', '#create')
   await editor.locator('[data-action=trashed]').click()
   await editor.locator('.doc-row [data-action=recover]').first().click()
   await expect(editor.locator('.doc-row [data-action=doc-actions]')).toBeVisible()

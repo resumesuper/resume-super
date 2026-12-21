@@ -15,12 +15,15 @@ test('discover all six tools and tailor a fictional bullet without using a reque
       external.push(url.pathname)
   })
   await page.goto('/')
-  const hero = page.locator('.tailor-links')
-  await expect(hero.getByRole('link', { name: 'Tailor to a job' })).toHaveAttribute(
+  const invitation = page.locator('.tailor-links')
+  await expect(page.locator('.pitch .tailor-links')).toHaveCount(0)
+  await expect(page.locator('.ai-nav')).toHaveAttribute('href', '#ai')
+  await expect(page.locator('.ai-invitation')).toContainText('ResumeSuper AI')
+  await expect(invitation.getByRole('link', { name: 'Tailor to a job' })).toHaveAttribute(
     'href',
     '/dashboard/?tailor=1',
   )
-  await hero.getByRole('link', { name: 'Try the AI demo' }).press('Enter')
+  await invitation.getByRole('link', { name: 'Try the AI demo' }).press('Enter')
   const demo = page.locator('#ai')
   await expect(demo.getByRole('heading')).toBeInViewport()
   await expect(demo.locator('.ai-guide li')).toHaveCount(6)

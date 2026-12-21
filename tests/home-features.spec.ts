@@ -1,5 +1,17 @@
 import { expect, test } from '@playwright/test'
 
+test('the chosen typeface works when keyboard focus reaches the sample before it scrolls into view', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const font = page.locator('[name=sample-font][value=Lora]')
+  await expect(font).not.toBeInViewport()
+  await font.evaluate((input: HTMLInputElement) => input.focus({ preventScroll: true }))
+  await page.keyboard.press('Space')
+  await expect(font).toBeChecked()
+  await expect(page.locator('.custom-paper')).toHaveCSS('font-family', /Lora/)
+})
+
 test('keyboard choices update the preview and writing example across languages', async ({ page }) => {
   await page.goto('/#customize')
   const design = page.locator('#customize')

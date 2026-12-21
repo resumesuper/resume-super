@@ -1,21 +1,22 @@
 .pitch-links {
-  --link-gap: var(--s6);
   display: flex;
   align-items: center;
-  gap: var(--link-gap);
+  gap: var(--s6);
   margin-top: var(--s2);
-  font: 600 15px/1.4 var(--ui-font);
+  font: var(--ui-label);
 }
 .pitch-links a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--ui-control-height);
   gap: var(--s2);
   color: var(--ui-blue);
-  border-radius: var(--s1);
+  border-radius: var(--ui-radius-inner);
 }
 .pitch-links svg {
   flex: none;
+  width: 18px;
+  height: 18px;
 }
 .guide-prompt {
   color: var(--ui-text);
@@ -23,16 +24,6 @@
 }
 .pitch-links strong {
   font-weight: inherit;
-}
-.pitch-links:has([data-continue]:not([hidden])) .guide-prompt {
-  display: none;
-}
-.pitch-links [data-continue] {
-  padding-inline: var(--s3);
-  border-radius: var(--ui-radius);
-  color: var(--ui-teal);
-  background: var(--ui-mint);
-  font-weight: 680;
 }
 .pitch-links a:hover {
   color: var(--ui-blue-hover);
@@ -42,6 +33,22 @@
 .pitch-links + .privacy {
   margin-top: var(--s2);
 }
+#create.primary :is(span:last-child, svg:last-of-type),
+#create:not(.primary) :is(span:first-child, svg:first-of-type),
+.pitch-links:has(#home-import) .guide-prompt {
+  display: none;
+}
+@media (max-width: 360px) {
+  .pitch-links a {
+    gap: var(--s1);
+    font-size: 13px;
+  }
+  .pitch-links svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
 .showcase {
   flex: 1;
   min-width: 0;
@@ -174,9 +181,6 @@
   }
 }
 @media (max-width: 985px) {
-  .pitch-links {
-    font-size: 14px;
-  }
   .magnifier {
     width: 32px;
     height: 32px;
@@ -216,40 +220,5 @@
     from {
       opacity: 0.1;
     }
-  }
-}
-
-/* Optional methods stay below the document actions. */
-.tailor-links {
-  display: flex;
-  width: fit-content;
-  gap: var(--s6);
-  margin-top: var(--s6);
-  padding-top: var(--s2);
-  border-top: 1px solid #cfdfdf;
-  color: var(--ui-teal);
-  font: 600 14px/1.4 var(--ui-font);
-}
-.tailor-links a {
-  display: flex;
-  gap: var(--s2);
-  align-items: center;
-  min-height: 44px;
-  border-radius: var(--s1);
-}
-.tailor-links a + a {
-  color: var(--ui-text);
-}
-.tailor-links a:hover {
-  text-decoration: underline;
-  text-underline-offset: var(--s1);
-}
-.tailor-links svg {
-  flex: none;
-}
-@media (max-width: 785px) {
-  .tailor-links {
-    margin: var(--s3) auto 0;
-    padding-top: var(--s1);
   }
 }
