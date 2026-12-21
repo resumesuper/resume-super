@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test.use({ reducedMotion: 'reduce' })
 
-test('discover all five tools and tailor a fictional bullet without using a request or a saved draft', async ({
+test('discover all six tools and tailor a fictional bullet without using a request or a saved draft', async ({
   page,
 }) => {
   const external: string[] = []
@@ -23,7 +23,8 @@ test('discover all five tools and tailor a fictional bullet without using a requ
   await hero.getByRole('link', { name: 'Try the AI demo' }).press('Enter')
   const demo = page.locator('#ai')
   await expect(demo.getByRole('heading')).toBeInViewport()
-  await expect(demo.locator('.ai-guide li')).toHaveCount(5)
+  await expect(demo.locator('.ai-guide li')).toHaveCount(6)
+  await expect(demo.locator('.ai-guide')).toContainText('Resume matching')
   await expect(demo).toContainText('3 credits per Google account per UTC day')
   await expect(demo).toContainText('Only results that pass our checks use a credit')
   await expect(demo).toContainText('a shared daily AI budget')
@@ -53,6 +54,7 @@ test('discover all five tools and tailor a fictional bullet without using a requ
   await expect(after).toHaveValue(/^Answered customer/)
   await demo.locator('summary').press('Enter')
   await expect(demo.locator('details')).toContainText('explicit consent each time')
+  await expect(demo.locator('details')).toContainText('only checked job lines and resume examples')
   await expect(demo.locator('details')).toContainText('may retry once with the same text')
   await expect(demo.locator('details')).toContainText('one credit even if you keep the original')
   await expect(tailor).toHaveAttribute('href', '/dashboard/?tailor=1')

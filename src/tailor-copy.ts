@@ -1,4 +1,6 @@
 import { aiAvailable, onStatus } from './ai-session'
+import { mountContext, type ContextMatch } from './ai-context'
+import { t as translate } from './locale'
 import { reviewPrompt, tailor } from './ai-tailor'
 import { negated } from './job-evidence'
 import { example as describeBullet, rank } from './job-ranking'
@@ -7,7 +9,7 @@ import { renderPaper } from './paper-preview'
 import { standardDesign } from './templates'
 import { LIMITS } from './backup'
 import { reviewBullet } from './ai-rewrite'
-import { createResume, isText, type Entry, type Mark } from './model'
+import { createResume, isText, kinds, type Entry, type Mark } from './model'
 import { put } from './marks'
 import { copyDraft, ConflictError, makeDraft, type Draft } from './storage'
 import { $, all, icon } from './ui'
@@ -19,22 +21,38 @@ type Line = {
   entry: Entry
   at: number
   label: string
+  section: string
+  qualification?: string
   keys: ReturnType<typeof describeBullet>
   change?: Change
   added?: boolean
 }
+const originalText = (line: Line) => line.qualification ?? line.entry.lines[line.at] ?? ''
 function bullets(draft: Draft) {
   const lines: Line[] = []
   for (const section of draft.data.sections) {
-    if (section.hidden || isText(section.kind)) continue
+    if (section.hidden || section.kind === 'custom' || section.kind === 'summary') continue
     for (const entry of section.entries) {
       if (entry.hidden) continue
+      if ((section.kind === 'school' || section.kind === 'certificate') && entry.title.trim()) {
+        // A named qualification may support a requirement, but it is not a
+        // bullet to rewrite. Never infer expertise from a job title.
+        lines.push({
+          entry,
+          at: -1,
+          label: section.label,
+          section: translate(kinds[section.kind]),
+          qualification: entry.title,
+          keys: describeBullet(''),
+        })
+      }
       entry.lines.forEach((text, at) => {
         if (!text.trim()) return
         lines.push({
           entry,
           at,
-          label: entry.title || section.label,
+          label: isText(section.kind) ? section.label : entry.title || section.label,
+          section: translate(kinds[section.kind]),
           keys: describeBullet(text),
         })
       })
@@ -78,7 +96,7 @@ function examplePicker(choice: HTMLSelectElement, lines: Line[], ranked: ReturnT
     const query = search.value.trim().toLowerCase()
     for (const { i } of ranked) {
       const line = lines[i]
-      const text = line.change?.text ?? line.entry.lines[line.at]
+      const text = line.change?.text ?? originalText(line)
       if (query && !(line.label + ' ' + text).toLowerCase().includes(query)) continue
       const button = document.createElement('button')
       button.type = 'button'
@@ -158,6 +176,7 @@ export function startTailor(
       <p role="alert" data-input-error></p>
       <div class="copy-actions" data-ways>
         <button type="button" class="ui-button ui-primary" data-compare>${t('Compare on this device', 'Bandingkan di perangkat ini')}${icon('next')}</button>
+        <button type="button" class="ui-button" data-context-start hidden>${icon('spark')}${t('Match my resume with AI', 'Cocokkan CV dengan AI')}</button>
         <div data-job-ai></div>
       </div>
       <div data-job-local></div>
@@ -169,6 +188,7 @@ export function startTailor(
         <button type="button" class="ui-button" data-back-job>${icon('back')}${t('Job', 'Lowongan')}</button>
         <button type="button" class="ui-button ui-primary" data-review>${t('Review copy', 'Tinjau salinan')} <span data-count></span>${icon('next')}</button>
       </div>
+      <div data-context-ai></div>
       <div data-results></div>
       <button type="button" class="ui-button ui-primary" data-next>${t('Review copy', 'Tinjau salinan')}${icon('next')}</button>
     </section>
@@ -205,6 +225,15 @@ export function startTailor(
   const stages = all('[data-stage]', dialog)
   const error = get('[data-input-error]')
   const results = get('[data-results]')
+  const contextHost = get('[data-context-ai]')
+  const contextStart = get('[data-context-start]')
+  let disposeContext: (() => void) | undefined
+  function clearContext() {
+    disposeContext?.()
+    disposeContext = undefined
+    contextHost.replaceChildren()
+    contextHost.hidden = true
+  }
   const discard = get('[data-discard]')
   const lifetime = new AbortController()
   let lines: Line[] = []
@@ -224,6 +253,7 @@ export function startTailor(
     get<HTMLInputElement>('[name=copy-layout]').checked = true
     title.placeholder = source.data.name.slice(0, 69) + t(' – Copy', ' – Salinan')
     lines = bullets(source)
+    contextStart.hidden = !aiAvailable || !lines.length
     additions.length = 0
     destinations = source.data.sections.flatMap((section) =>
       section.hidden || isText(section.kind)
@@ -287,13 +317,60 @@ export function startTailor(
               'No visible bullets to edit yet. You can create a copy and add examples in the editor.',
               'Belum ada poin yang terlihat. Buat salinan dan tambahkan contoh di editor.',
             )
-      renders.length = 0
-      results.replaceChildren()
-      for (const row of rows) results.append(card(row))
-      refreshLines()
+      showRows(rows)
+      offerContext(rows)
       stage(1)
     },
   })
+  function showRows(
+    rows: Requirement[],
+    reviewed?: Map<Requirement, ContextMatch>,
+    excerpts?: Map<number, string>,
+  ) {
+    renders.length = 0
+    // Signing out clears the AI recommendations and rebuilds the local
+    // comparison. Keep approved new bullets for the copy review.
+    additions.splice(0, additions.length, ...additions.filter((item) => item.change))
+    results.replaceChildren()
+    for (const row of rows) results.append(card(row, reviewed?.get(row), excerpts))
+    refreshLines()
+  }
+  function offerContext(rows: Requirement[]) {
+    clearContext()
+    if (!aiAvailable) return
+    const { fullName, phone, address, email, website } = source.data.profile
+    const originalHeading = get('[data-summary]').textContent
+    const sourceId = source
+    disposeContext = mountContext(contextHost, {
+      rows,
+      examples: lines.map((line) => ({ text: originalText(line), section: line.section })),
+      personal: [fullName, phone, address, email, website],
+      current: () => dialog.open && step === 1 && source === sourceId && !changed().length,
+      expanded(show) {
+        get('[data-summary]').textContent = show
+          ? t('Choose what to share', 'Pilih teks yang akan dikirim')
+          : originalHeading
+        results.hidden = show
+        get('[data-review]').hidden = show
+        get('[data-next]').hidden = show
+        get('[data-how]').hidden = show
+      },
+      done(reviewed, excerpts) {
+        clearContext()
+        analysis = true
+        showRows(rows, reviewed, excerpts)
+        const gaps = [...reviewed.values()].filter((match) => match.index === null).length
+        const count = reviewed.size - gaps
+        get('[data-summary]').textContent = t('Check the AI matches', 'Periksa kecocokan AI')
+        get('[data-how]').textContent = t(
+          `AI suggested evidence for ${count} of ${reviewed.size} selected requirements. Check each example before editing. Other lines were compared on this device.`,
+          `AI mengusulkan bukti untuk ${count} dari ${reviewed.size} persyaratan pilihan Anda. Periksa tiap contoh sebelum mengedit. Baris lain dibandingkan di perangkat ini.`,
+        )
+        stage(1)
+      },
+    })
+    contextHost.hidden = !disposeContext
+  }
   function compare() {
     if (tools.focusImport()) return
     const text = tools.inScope()
@@ -313,6 +390,7 @@ export function startTailor(
   function close() {
     if (lifetime.signal.aborted) return
     lifetime.abort()
+    clearContext()
     tools.clear()
     dialog.onclose = null
     dialog.close()
@@ -348,6 +426,7 @@ export function startTailor(
     next?.()
   }
   function reset() {
+    clearContext()
     analysis = false
     instructions = []
     renders.length = 0
@@ -362,9 +441,10 @@ export function startTailor(
   const renders: (() => void)[] = []
   function refreshLines() {
     for (const render of renders) render()
+    if (disposeContext) contextHost.hidden = changed().length > 0
     get('[data-count]').textContent = '(' + changed().length + ')'
   }
-  function card(row: Requirement) {
+  function card(row: Requirement, context?: ContextMatch, excerpts?: Map<number, string>) {
     const card = document.createElement('article')
     const levels = {
       required: t('Required', 'Wajib'),
@@ -376,10 +456,10 @@ export function startTailor(
     card.innerHTML = '<small></small><h4></h4>'
     card.dataset.level = row.level
     $('small', card).textContent = levels[row.level]
-    $('h4', card).textContent = row.quote
+    $('h4', card).textContent = context?.requirement ?? row.quote
     if (row.level === 'instruction' || negated(row.quote) || !(lines.length || destinations.length))
       return card
-    if (row.local || (row.phrase && row.translation)) {
+    if (!context && (row.local || (row.phrase && row.translation))) {
       const note = document.createElement('small')
       note.textContent = row.local
         ? t('Found on this device', 'Ditemukan di perangkat ini')
@@ -390,7 +470,21 @@ export function startTailor(
       row,
       lines.map((line) => line.keys),
     )
-    const match = ranked[0]?.score > 0
+    // A zero from the model is a gap in the reviewed selection. Do not
+    // replace that decision with the keyword match from private mode.
+    const suggested = context ? context.index : ranked[0]?.score > 0 ? ranked[0].i : null
+    const match = suggested !== null
+    const verdict = document.createElement('small')
+    if (excerpts) {
+      verdict.dataset.contextVerdict = context ? (match ? 'match' : 'gap') : 'local'
+      verdict.textContent = context
+        ? match
+          ? t(`AI suggestion · Example ${suggested + 1}`, `Saran AI · Contoh ${suggested + 1}`)
+          : t('AI found no evidence in the selected lines.', 'AI tidak menemukan bukti dalam baris pilihan.')
+        : t('Compared on this device', 'Dibandingkan di perangkat ini')
+      card.append(verdict)
+    }
+    const initialVerdict = verdict.textContent
     card.insertAdjacentHTML(
       'beforeend',
       `
@@ -409,7 +503,7 @@ export function startTailor(
     const extras = new Map<string, Line>()
     for (const { entry, label } of destinations) {
       const value = 'add-' + extras.size
-      const addition = { entry, label, added: true, at: -1, keys: describeBullet('') }
+      const addition = { entry, label, section: label, added: true, at: -1, keys: describeBullet('') }
       extras.set(value, addition)
       additions.push(addition)
       choice.add(new Option(t('New bullet · ', 'Poin baru · ') + label.slice(0, 80), value))
@@ -418,12 +512,12 @@ export function startTailor(
       const line = lines[i]
       choice.add(
         new Option(
-          i + 1 + ' · ' + line.label.slice(0, 44) + ' · ' + line.entry.lines[line.at].slice(0, 60),
+          i + 1 + ' · ' + line.label.slice(0, 44) + ' · ' + originalText(line).slice(0, 60),
           String(i),
         ),
       )
     }
-    if (match) choice.value = String(ranked[0].i)
+    if (match) choice.value = String(suggested)
     const refreshPicker =
       lines.length > 1 || (lines.length === 1 && !match) ? examplePicker(choice, lines, ranked) : undefined
     const current = () =>
@@ -436,17 +530,27 @@ export function startTailor(
     function render() {
       refreshPicker?.()
       const line = current()
+      if (context) {
+        verdict.textContent =
+          line && (context.index === null || lines[context.index] !== line)
+            ? t('Your choice', 'Pilihan Anda')
+            : !line && context.index !== null
+              ? t('Skipped', 'Dilewati')
+              : initialVerdict
+      }
       $('[data-candidate]', card).hidden = !line
       if (!line) return
       const fresh = line.added && !line.change
-      rewrite.hidden = !aiAvailable || !!fresh
+      const fromAI = context?.index != null && lines[context.index] === line
+      rewrite.hidden = !aiAvailable || !!fresh || !!line.qualification
+      editSelf.hidden = !!line.qualification
       const full =
         fresh &&
         line.entry.lines.filter((text) => text.trim()).length +
           additions.filter((item) => item.entry === line.entry && item.change).length >=
           LIMITS.lines
       const result = ranked.find((r) => lines[r.i] === line)
-      check.hidden = !result?.uncertain || !!line.change
+      check.hidden = (!fromAI && (!result?.uncertain || !!line.change)) || !!line.qualification
       const pending = !check.hidden && !confirmed.checked
       editSelf.disabled = !!full || pending
       rewrite.toggleAttribute('disabled', pending)
@@ -454,7 +558,7 @@ export function startTailor(
         icon('pencil') + (fresh ? t('Write an example', 'Tulis contoh') : t('Edit myself', 'Edit sendiri'))
       undo.hidden = !line.change
       const quote = $('blockquote', card)
-      quote.textContent = line.change?.text ?? line.entry.lines[line.at] ?? ''
+      quote.textContent = line.change?.text ?? originalText(line)
       quote.hidden = !!fresh
       quote.classList.toggle('edited', !!line?.change)
       const reason = $('[data-reason]', card)
@@ -466,6 +570,16 @@ export function startTailor(
         )
       else if (line.added) reason.textContent = t('New bullet · ', 'Poin baru · ') + line.label
       else if (line.change) reason.textContent = t('Edited for this copy', 'Diedit untuk salinan ini')
+      else if (line.qualification)
+        reason.textContent = t(
+          'Check the qualification in your copy. Edit it in the editor.',
+          'Periksa kualifikasi dalam salinan. Sunting di editor.',
+        )
+      else if (fromAI)
+        reason.textContent = t(
+          'Did you do the work described in this requirement?',
+          'Apakah Anda melakukan tugas dalam persyaratan ini?',
+        )
       else if (result?.score) {
         const labels = [...new Set(result.reasons.map((pair) => t(...pair)))].slice(0, 2)
         const label = result.viaAI
@@ -480,20 +594,21 @@ export function startTailor(
     }
     function edit(manual: boolean) {
       const line = current()
-      if (!line || (!check.hidden && !confirmed.checked)) return
+      if (!line || line.qualification || (!check.hidden && !confirmed.checked)) return
       const previous = line.change
       reviewBullet(
-        previous?.text ?? line.entry.lines[line.at] ?? '',
+        previous?.text ?? originalText(line),
         previous?.runs ?? line.entry.format?.[line.at] ?? [],
-        row.quote,
+        context?.requirement ?? row.quote,
         () => dialog.open && card.isConnected && step === 1 && current() === line && previous === line.change,
         (text, runs) => {
-          line.change = text === line.entry.lines[line.at] ? undefined : { text, runs }
+          line.change = text === originalText(line) ? undefined : { text, runs }
           refreshLines()
           choice.focus()
         },
         false,
         manual,
+        !previous ? excerpts?.get(lines.indexOf(line)) : undefined,
       )
     }
     confirmed.onchange = render
@@ -554,7 +669,7 @@ export function startTailor(
       const article = document.createElement('article')
       article.innerHTML = `<small>${t('Before', 'Sebelum')}</small><p></p><small>${t('After', 'Sesudah')}</small><blockquote class="edited"></blockquote>
         <button type="button" class="ui-button ui-quiet">${t('Keep original', 'Pertahankan teks asli')}</button>`
-      $('p', article).textContent = line.entry.lines[line.at] ?? ''
+      $('p', article).textContent = originalText(line)
       if (line.added) {
         $('small', article).textContent = t('New bullet · ', 'Poin baru · ') + line.label
         $('p', article).remove()
@@ -630,6 +745,20 @@ export function startTailor(
     }
   }
   get('[data-compare]').onclick = compare
+  contextStart.onclick = () => {
+    compare()
+    if (step !== 1) return
+    const trigger = contextHost.querySelector<HTMLButtonElement>('.ai-start')
+    if (trigger) {
+      trigger.click()
+      trigger.focus()
+    } else {
+      get('[data-how]').textContent = t(
+        'No task to send. Check the posting or continue privately.',
+        'Tidak ada tugas untuk dikirim. Periksa lowongan atau lanjutkan secara pribadi.',
+      )
+    }
+  }
   get('[data-review]').onclick = get('[data-next]').onclick = review
   get('[data-back]').onclick = () => stage(1)
   get('[data-back-job]').onclick = () => confirmDiscard(reset)
@@ -665,6 +794,7 @@ export function startTailor(
   window.addEventListener('pagehide', close, { signal: lifetime.signal })
   onStatus((_, reason) => {
     if (reason && analysis) {
+      clearContext()
       results.replaceChildren()
       analysis = false
       renders.length = 0

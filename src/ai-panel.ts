@@ -14,6 +14,7 @@ import { $, escape, icon } from './ui'
 import './ai-panel.css'
 
 type Results = {
+  tailor: { matches: number[] }
   rewrite: { rewrite: string }
   coach: { questions: string[] }
   letter: { questions: string[] }
@@ -35,8 +36,20 @@ type Options<K extends keyof Results> = {
   excerpt?: () => string
   shorten?: (text: string) => { context: string; quote: string }[]
   hasContent?: (text: string) => boolean
-  // Rewriting opens its own dialog. The only request built from a resume
-  // needs an editable preview and fresh consent for this exact submission.
+  // These two requests share reviewed excerpts. Each submission
+  // needs a fresh decision about the exact text to send.
+  context?: {
+    explain: string
+    prepare: (
+      host: HTMLElement,
+      changed: () => void,
+      update: () => void,
+    ) => {
+      read: () => { requirements: string[]; examples: string[]; consent: true } | null
+      uncheck: () => void
+    }
+    expanded: (open: boolean) => void
+  }
   rewrite?: {
     explain: string
     prepare: (
@@ -87,6 +100,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     release = () => {}
     trigger.setAttribute('aria-expanded', 'false')
     box.hidden = true
+    options.context?.expanded(false)
     box.replaceChildren()
     if (restore) trigger.focus({ preventScroll: true })
   }
@@ -100,6 +114,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     if (disposed) return
     trigger.setAttribute('aria-expanded', 'true')
     box.hidden = false
+    options.context?.expanded(true)
     const dialog = root.closest('dialog')
     const lifecycle = new AbortController()
     const signal = lifecycle.signal
@@ -126,24 +141,26 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
       operation?.abort()
       observer.disconnect()
     }
-    const fields = [
-      ...options.fields,
-      {
-        key: 'language',
-        label: t('Output language', 'Bahasa hasil'),
-        options: [
-          ['en', 'English'],
-          ['id', 'Bahasa Indonesia'],
-        ],
-        initial: id ? 'id' : 'en',
-      },
-    ] as AIField[]
+    const fields = options.context
+      ? []
+      : ([
+          ...options.fields,
+          {
+            key: 'language',
+            label: t('Output language', 'Bahasa hasil'),
+            options: [
+              ['en', 'English'],
+              ['id', 'Bahasa Indonesia'],
+            ],
+            initial: id ? 'id' : 'en',
+          },
+        ] as AIField[])
     const analyze = kind === 'analyze'
     box.innerHTML = `
-      <p class="ai-explain">${options.rewrite ? escape(options.rewrite.explain) : analyze ? t('Only the excerpt below and your language go to Cloudflare Workers AI. Remove personal details first.', 'Hanya kutipan di bawah dan bahasa yang dikirim ke Cloudflare Workers AI. Hapus data pribadi dahulu.') : t('Only these choices go to Cloudflare Workers AI. Your writing stays on this device.', 'Hanya pilihan ini yang dikirim ke Cloudflare Workers AI. Tulisan Anda tetap di perangkat ini.')}</p>
-      ${options.rewrite ? '<div data-rewrite-request></div>' : ''}
+      <p class="ai-explain">${options.context ? escape(options.context.explain) : options.rewrite ? escape(options.rewrite.explain) : analyze ? t('Only the excerpt below and your language go to Cloudflare Workers AI. Remove personal details first.', 'Hanya kutipan di bawah dan bahasa yang dikirim ke Cloudflare Workers AI. Hapus data pribadi dahulu.') : t('Only these choices go to Cloudflare Workers AI. Your writing stays on this device.', 'Hanya pilihan ini yang dikirim ke Cloudflare Workers AI. Tulisan Anda tetap di perangkat ini.')}</p>
+      ${options.rewrite ? '<div data-rewrite-request></div>' : options.context ? '<div data-context-request></div>' : ''}
       ${analyze ? `<label>${t('Job excerpt to send', 'Kutipan lowongan yang dikirim')}<textarea class="ui-input" rows="6" autocomplete="off" spellcheck="false"></textarea><small data-length></small></label>` : ''}
-      <div class="ai-fields">${fields.map((field) => `<label>${escape(field.label)}<select class="ui-input" aria-label="${escape(field.label)}" data-choice="${field.key}">${field.options.map(([key, label]) => `<option value="${escape(key)}"${field.initial === key ? ' selected' : ''}>${escape(label)}</option>`).join('')}</select></label>`).join('')}</div>
+      <div class="ai-fields" ${fields.length ? '' : 'hidden'}>${fields.map((field) => `<label>${escape(field.label)}<select class="ui-input" aria-label="${escape(field.label)}" data-choice="${field.key}">${field.options.map(([key, label]) => `<option value="${escape(key)}"${field.initial === key ? ' selected' : ''}>${escape(label)}</option>`).join('')}</select></label>`).join('')}</div>
       <div class="ai-auth"></div>
       <p class="ai-status" role="status" aria-live="polite"></p>
       <div class="ai-out"></div>
@@ -204,10 +221,14 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
       }
     }
     const selects = Array.from(box.querySelectorAll('select'))
-    const review = options.rewrite?.prepare($('[data-rewrite-request]', box), changed, update)
+    const review =
+      options.rewrite?.prepare($('[data-rewrite-request]', box), changed, update) ??
+      options.context?.prepare($('[data-context-request]', box), changed, update)
+    if (options.context)
+      run.textContent = t('Compare selected lines · 1 credit', 'Bandingkan pilihan · 1 kredit')
     function update() {
       if (!live()) {
-        if (review && !signal.aborted && dialog?.open) {
+        if (options.rewrite && !signal.aborted && dialog?.open) {
           run.disabled = true
           status.textContent = t(
             'This bullet changed. Reopen the rewrite tool.',
@@ -244,9 +265,11 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
       cancel.hidden = !!review && !!result.firstChild
       cancel.textContent = operation
         ? t('Cancel', 'Batal')
-        : signedIn()
-          ? t('Close AI', 'Tutup AI')
-          : t('Continue without AI', 'Lanjut tanpa AI')
+        : options.context
+          ? t('Compare privately', 'Bandingkan secara pribadi')
+          : signedIn()
+            ? t('Close AI', 'Tutup AI')
+            : t('Continue without AI', 'Lanjut tanpa AI')
     }
     function count(explain = true) {
       if (!balance) return ''
@@ -260,7 +283,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
       if (balance.blocked) return [available, notice, reset].join(' ')
       if (!balance.remaining && !balance.pending)
         return t('Daily limit reached. ', 'Batas harian tercapai. ') + reset
-      const rule = review
+      const rule = options.rewrite
         ? t(
             'A rewrite that passes our checks uses one credit, even if you keep the original.',
             'Hasil yang lolos pemeriksaan memakai satu kredit meski Anda tetap memakai teks asli.',
@@ -273,12 +296,17 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     }
     function failure(e: unknown) {
       const code = e instanceof APIError ? e.message : 'unavailable'
-      if (review && code === 'invalid_input')
+      if (options.context && code === 'invalid_input')
+        return t(
+          'Remove private details, links or instructions from your selection.',
+          'Hapus data pribadi, tautan, atau perintah dari pilihan Anda.',
+        )
+      if (options.rewrite && code === 'invalid_input')
         return t(
           'Check both lines for private details, links or instructions.',
           'Periksa data pribadi, tautan, atau perintah pada kedua baris.',
         )
-      if (review && code === 'ai_unavailable')
+      if (options.rewrite && code === 'ai_unavailable')
         return t(
           'No usable rewrite came back. No credit was used. Your original is unchanged.',
           'Tidak ada saran yang dapat digunakan. Kredit Anda tidak berkurang. Teks asli tetap sama.',
@@ -339,12 +367,14 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
             selects.map((s) => [s.dataset.choice!, s.value]),
           )
           if (excerpt) input.excerpt = excerpt.value.trim()
+          if (options.context) input.language = id ? 'id' : 'en'
           const submission = review?.read()
-          if (kind === 'rewrite' && !submission) throw new APIError('invalid_input')
+          if ((kind === 'rewrite' || kind === 'tailor') && !submission) throw new APIError('invalid_input')
           review?.uncheck()
           const data = await generate(kind, { ...input, ...submission }, controller.signal)
           if (!live() || operation !== controller) return
           options.onResult(data, result, input.excerpt)
+          if (signal.aborted) return
           status.textContent = count()
           if (result.closest('[hidden]')) return
           result.tabIndex = -1

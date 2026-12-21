@@ -204,7 +204,9 @@ export function tailor(root: HTMLElement, input: HTMLTextAreaElement, options: O
       releaseAI = mountAI(ai, {
         kind: 'analyze',
         id,
-        label: say('Analyze requirements with AI', 'Analisis persyaratan dengan AI'),
+        label: options.review
+          ? say('Analyze the job only with AI', 'Analisis lowongan saja dengan AI')
+          : say('Analyze requirements with AI', 'Analisis persyaratan dengan AI'),
         fields: [],
         excerpt: () => selected,
         isCurrent: () => active && input.value === original && excerpt === selected && input.isConnected,

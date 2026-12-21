@@ -9,6 +9,7 @@ export async function mockAI(
     status?: number
     expires?: number
     rewrite?: string
+    matches?: number[]
     wording?: [string, string]
     firstError?: 'ai_unavailable' | 'safety_limit' | 'global_limit' | 'budget_low'
     blocked?: 'safety_limit' | 'global_limit'
@@ -16,7 +17,7 @@ export async function mockAI(
     initialHold?: boolean
   } = {},
 ) {
-  const calls: Record<string, string | boolean>[] = []
+  const calls: Record<string, string | boolean | string[]>[] = []
   let remaining = options.remaining ?? 3
   let blocked = options.blocked
   let held = options.initialHold
@@ -64,6 +65,7 @@ export async function mockAI(
     if (options.status && options.status !== 200)
       return route.fulfill({ headers, status: options.status, json: { error: 'unavailable' } })
     const results: Record<string, unknown> = {
+      tailor: { matches: options.matches ?? [] },
       rewrite: {
         rewrite: options.rewrite ?? 'Checked orders each morning and recorded changes in a spreadsheet.',
       },

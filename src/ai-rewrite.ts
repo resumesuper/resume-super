@@ -167,6 +167,7 @@ export function reviewBullet(
   accept: (text: string, formatting: Mark[]) => void,
   phone = false,
   manual = false,
+  reviewedExcerpt?: string,
 ) {
   if (!current() || document.getElementById('ai-rewrite')) return
   const dialog = document.createElement('dialog')
@@ -222,7 +223,8 @@ export function reviewBullet(
         'Remove names, contact details and private information. Choose the language of the bullet. The service checks the requirement and gives the model only terms already in your bullet.',
         'Hapus nama, kontak, dan informasi pribadi. Pilih bahasa yang sama dengan poin. Layanan memeriksa persyaratan dan hanya memberikan istilah yang sudah ada di poin Anda kepada model.',
       ),
-      prepare: (host, changed, update) => requestFields(host, before, requirement, changed, update),
+      prepare: (host, changed, update) =>
+        requestFields(host, reviewedExcerpt ?? before, requirement, changed, update),
       close,
     },
     onResult: ({ rewrite }, slot) => {

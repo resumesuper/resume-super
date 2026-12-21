@@ -35,6 +35,13 @@ export function initAIExample(root: HTMLElement) {
     ]
     const tools = [
       [
+        t('Resume matching', 'Pencocokan CV'),
+        t(
+          'Check selected examples against job requirements.',
+          'Cocokkan contoh pilihan dengan persyaratan kerja.',
+        ),
+      ],
+      [
         t('Job analysis', 'Analisis lowongan'),
         t('Find requirements in a posting.', 'Temukan persyaratan di lowongan.'),
       ],
@@ -101,8 +108,8 @@ export function initAIExample(root: HTMLElement) {
         <p>${
           aiAvailable
             ? t(
-                'All five AI tools share 3 credits per Google account per UTC day. Only results that pass our checks use a credit. Request limits and a shared daily AI budget also apply.',
-                'Kelima fitur AI berbagi 3 kredit per akun Google per hari UTC. Hanya hasil yang lolos pemeriksaan yang memakai satu kredit. Ada juga batas permintaan dan kuota AI harian bersama.',
+                'All six AI tools share 3 credits per Google account per UTC day. Only results that pass our checks use a credit. Request limits and a shared daily AI budget also apply.',
+                'Keenam fitur AI berbagi 3 kredit per akun Google per hari UTC. Hanya hasil yang lolos pemeriksaan yang memakai satu kredit. Ada juga batas permintaan dan kuota AI harian bersama.',
               )
             : t(
                 'Live AI is unavailable here. You can still use local tools.',
@@ -111,8 +118,8 @@ export function initAIExample(root: HTMLElement) {
         }</p>
         <details ${disclosure ? 'open' : ''}>
           <summary>${t('What goes to Cloudflare Workers AI?', 'Apa yang dikirim ke Cloudflare Workers AI?')}</summary>
-          <p>${t('Review each request before choosing Generate. All five tools send your language choice. The coach, letter planner and related roles use fixed menu choices. Your answers stay in this browser.', 'Tinjau setiap permintaan sebelum memilih Buat. Semua fitur mengirim pilihan bahasa. Panduan menulis, kerangka surat, dan profesi terkait memakai pilihan menu. Jawaban Anda tetap di peramban ini.')}</p>
-          <p>${t('Job analysis sends the excerpt you review. A rewrite sends one bullet and an optional requirement with your explicit consent each time. If the result fails the checks, the service may retry once with the same text. Remove names, contacts and confidential details first. Check every suggestion before using it.', 'Analisis lowongan mengirim kutipan yang Anda tinjau. Penulisan ulang mengirim satu poin dan persyaratan opsional dengan persetujuan Anda setiap kali. Jika hasilnya tidak lolos pemeriksaan, layanan dapat mencoba lagi satu kali dengan teks yang sama. Hapus nama, kontak, dan informasi rahasia dahulu. Periksa setiap saran sebelum memakainya.')}</p>
+          <p>${t('Review what you’ll share before sending. Each request includes your language choice. The coach, letter planner and related roles use fixed menu choices. Your answers stay in this browser.', 'Tinjau pilihan Anda sebelum mengirim. Semua fitur mengirim pilihan bahasa. Panduan menulis, kerangka surat, dan profesi terkait memakai pilihan menu. Jawaban Anda tetap di peramban ini.')}</p>
+          <p>${t('Job analysis sends the excerpt you review. Resume matching sends only checked job lines and resume examples with your consent. A rewrite sends one bullet and an optional requirement with your explicit consent each time. If the result fails the checks, the service may retry once with the same text. Remove names, contacts and confidential details first. Check every suggestion before using it.', 'Analisis lowongan mengirim kutipan yang Anda tinjau. Pencocokan CV hanya mengirim persyaratan dan contoh dari CV yang Anda centang dan setujui. Penulisan ulang mengirim satu poin dan persyaratan opsional dengan persetujuan Anda setiap kali. Jika hasilnya tidak lolos pemeriksaan, layanan dapat mencoba lagi satu kali dengan teks yang sama. Hapus nama, kontak, dan informasi rahasia dahulu. Periksa setiap saran sebelum memakainya.')}</p>
           <p>${t('A valid suggestion uses one credit even if you keep the original. Signing in, failed checks and automatic retries use no extra credits.', 'Saran yang lolos pemeriksaan memakai satu kredit meski Anda tetap memakai teks asli. Masuk, hasil yang ditolak, dan percobaan ulang otomatis tidak memakai kredit tambahan.')}</p>
         </details>
       </div>`

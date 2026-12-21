@@ -1,0 +1,85 @@
+.tailor-selection {
+  display: grid;
+  gap: var(--s3);
+  grid-template-columns: minmax(0, 1fr);
+}
+.tailor-selection fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.tailor-selection legend {
+  padding: 0;
+  font: 650 16px/1.5 var(--ui-display);
+  color: var(--ui-ink);
+}
+.tailor-selection legend span {
+  white-space: nowrap;
+  color: var(--ui-teal);
+  font: 600 13px/1.5 var(--ui-font);
+}
+.tailor-selection fieldset > div {
+  margin-top: var(--s1);
+}
+.ai-tool .tailor-selection fieldset label,
+.ai-tool .tailor-selection .selection-consent {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 42px;
+  cursor: pointer;
+}
+.tailor-selection input[type='checkbox'] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--ui-teal);
+}
+.tailor-selection small,
+.tailor-selection .selection-total {
+  color: var(--ui-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 450;
+}
+.tailor-selection small {
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+.tailor-selection textarea.ui-input {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  max-height: 24rem;
+  resize: vertical;
+  field-sizing: content;
+  padding: var(--s2) var(--s3);
+  font: 400 16px/1.45 var(--ui-font);
+  overflow-wrap: anywhere;
+}
+.tailor-selection textarea:disabled {
+  background: var(--ui-canvas);
+  color: var(--ui-muted);
+  opacity: 1;
+}
+.tailor-selection [role='alert'] {
+  color: var(--ui-danger);
+}
+.tailor-selection [role='alert']:empty {
+  display: none;
+}
+.ai-tool .tailor-selection .selection-consent {
+  align-items: start;
+  background: var(--ui-mint);
+  padding: var(--s3);
+  border-radius: var(--ui-radius);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.tailor-selection .selection-consent:has(:disabled) {
+  background: var(--ui-canvas);
+  color: var(--ui-muted);
+  cursor: not-allowed;
+}

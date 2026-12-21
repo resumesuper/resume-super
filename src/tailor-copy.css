@@ -245,6 +245,30 @@
   color: var(--ui-blue);
   background: var(--ui-tint);
 }
+#tailor-copy [data-context-start],
+#tailor-copy [data-context-ai] .ai-start {
+  color: var(--ui-teal);
+  background: var(--ui-mint);
+}
+#tailor-copy [data-context-ai] .ai-start svg,
+#tailor-copy [data-context-start] svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+#tailor-copy [data-context-verdict] {
+  display: block;
+  margin-top: 8px;
+}
+#tailor-copy [data-context-verdict='match'] {
+  color: var(--ui-teal);
+}
+#tailor-copy [data-context-verdict='gap'] {
+  color: #805114;
+}
+#tailor-copy [data-context-verdict='local'] {
+  color: var(--ui-muted);
+}
 #tailor-copy [data-name] {
   margin-block: 20px;
 }
@@ -366,6 +390,11 @@
   }
   .copy-nav {
     gap: 4px;
+  }
+}
+@media (max-width: 360px) {
+  .copy-steps li span {
+    display: none;
   }
 }
 @media print {
