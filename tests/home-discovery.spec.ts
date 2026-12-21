@@ -65,6 +65,35 @@ test('the PDF comparison uses the same experience, explains the real check and k
   await expect(sample('pdf-text')).toBeHidden()
 })
 
+test('an enlarged industry example carries its role through comparison only for that layout', async ({
+  page,
+}) => {
+  await page.goto('/#industries')
+  const section = page.locator('#industries')
+  const dialog = page.locator('#preview')
+  const start = dialog.getByRole('link')
+  const industry = '/dashboard/?studio=1&role=financial-analyst&template=ledger'
+  await section.getByRole('radio', { name: 'Finance' }).press('Space')
+  await section.locator('.industry-page').press('Enter')
+  await expect(start).toHaveAttribute('href', industry)
+  await dialog.locator('[data-next]').press('Enter')
+  await expect(start).toHaveAttribute('href', /^\/editor\/\?template=/)
+  await dialog.locator('[data-previous]').press('Enter')
+  await expect(start).toHaveAttribute('href', industry)
+  await dialog.locator('.compare-trigger').press('Enter')
+  const pair = page.locator('#template-pair')
+  await expect(pair.getByRole('link', { name: 'Use Ledger' })).toHaveAttribute('href', industry)
+  await expect(pair.getByRole('link').last()).toHaveAttribute('href', /^\/editor\/\?template=/)
+  await page.keyboard.press('Escape')
+  await page.keyboard.press('Escape')
+  await page.locator('#gallery').getByRole('button', { name: 'Preview Ledger', exact: true }).press('Enter')
+  await expect(start).toHaveAttribute('href', '/editor/?template=ledger')
+  await page.keyboard.press('Escape')
+  await section.locator('.industry-page').press('Enter')
+  await start.press('Enter')
+  await expect(page.locator('.studio-caption')).toContainText('Financial analyst · Ledger')
+})
+
 test('industry choices stay separate from gallery filters, keep their layout across languages and start clean', async ({
   page,
 }) => {

@@ -2,11 +2,12 @@ export const id: Record<string, string> = {
   'This resume is not linked to My profile.': 'CV ini tidak tertaut ke Profil saya.',
   'Source resume': 'CV utama',
   'Guide me': 'Pandu saya',
-  'Turn everyday work into a resume': 'Susun CV dari kegiatan sehari-hari',
+  'Build a resume one question at a time': 'Jawab pertanyaan untuk menyusun CV',
   'Template studio': 'Studio templat',
   'Explore designs by profession': 'Jelajahi desain menurut profesi',
   'My profile': 'Profil saya',
-  'Tailor a copy for each job': 'Sesuaikan salinan untuk tiap lamaran',
+  'Keep all your experience in one resume': 'Simpan semua pengalaman dalam satu CV',
+  'Match a copy to a job posting': 'Sesuaikan salinan CV dengan lowongan',
 
   'My Resume': 'CV Saya',
   'My documents': 'Dokumen saya',
@@ -143,6 +144,8 @@ export const id: Record<string, string> = {
   'Open resume': 'Buka CV',
   More: 'Lainnya',
   'Start with a template': 'Mulai dengan templat',
+  'Matching templates': 'Templat yang sesuai',
+  'Skip templates': 'Lewati templat',
   'Browse templates': 'Lihat templat',
   'All templates': 'Semua templat',
   'One column': 'Satu kolom',
@@ -159,8 +162,8 @@ export const id: Record<string, string> = {
   'Create your first resume': 'Buat CV pertama Anda',
   'Your previous work is in Trash. You can restore it at any time.':
     'Dokumen sebelumnya ada di Sampah. Anda bisa memulihkannya kapan saja.',
-  'Start with a blank page or bring your own file. You can change the design as you write.':
-    'Mulai dengan halaman kosong atau impor berkas Anda. Desain bisa diganti saat Anda menulis.',
+  'Start blank, import a file or answer a few questions with Guide me.':
+    'Mulai dengan CV kosong, impor berkas, atau jawab pertanyaan di Pandu saya.',
   'Search by title, name, job or tag': 'Cari judul, nama, posisi, atau tag',
   'Search documents': 'Cari dokumen',
   'Sort documents': 'Urutkan dokumen',

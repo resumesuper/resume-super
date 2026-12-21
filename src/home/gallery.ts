@@ -2,6 +2,7 @@ import { symbols as illustrations, introductions } from './specialties'
 import { notes, editions } from '../design-copy'
 import { descriptions } from '../template-id'
 import { initHero } from './hero'
+import { templateLink, type IndustryChoice } from './industries'
 import { collections, galleryDesigns as templates } from '../template-collections'
 import { initComparison } from './compare'
 import { isColumns } from '../catalog'
@@ -63,6 +64,7 @@ export function initGallery() {
   const previous = document.querySelector<HTMLButtonElement>('#templates [data-previous]')!
   const next = document.querySelector<HTMLButtonElement>('#templates [data-next]')!
   let compare: ReturnType<typeof initComparison> | undefined
+  let industry: IndustryChoice | undefined
   const cards = templates.map(({ name, id, accent }, index) => {
     const item = document.createElement('li')
     item.style.setProperty('--paper-ink', accent ?? '#2c58c7')
@@ -74,6 +76,7 @@ export function initGallery() {
        <a class="ui-button" href="/editor/?template=${id}"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>`
     item.querySelector('button')!.onclick = () => {
       paired = false
+      industry = undefined
       choices = filtered
       preview(index)
       dialog.showModal()
@@ -210,7 +213,7 @@ export function initGallery() {
   followCollection()
   previous.onclick = () => gallery.scrollBy({ left: -step() })
   next.onclick = () => gallery.scrollBy({ left: step() })
-  function compareFrom(i: number, options: number[]) {
+  function compareFrom(i: number, options: number[], choice?: IndustryChoice) {
     // Prefer a contrasting layout in the current selection. One result can
     // still be compared with a design from the wider collection.
     const pool = options.length > 1 ? options : indices
@@ -219,7 +222,7 @@ export function initGallery() {
     const first = templates[i].id
     const other = rest.find((j) => isColumns(first) !== isColumns(templates[j].id)) ?? rest[0]
     compare ??= initComparison()
-    compare(first, templates[other].id)
+    compare(first, templates[other].id, choice)
   }
   document.querySelector<HTMLButtonElement>('.gallery-intro .compare-trigger')!.onclick = () =>
     compareFrom(filtered[position(interval())] ?? filtered[0], filtered)
@@ -255,7 +258,7 @@ export function initGallery() {
   let paired = false
   let current = 0
   const comparePreview = dialog.querySelector<HTMLButtonElement>('.compare-trigger')!
-  comparePreview.onclick = () => compareFrom(current, choices)
+  comparePreview.onclick = () => compareFrom(current, choices, industry)
   function preview(i: number) {
     comparePreview.hidden = paired
     current = i
@@ -286,7 +289,7 @@ export function initGallery() {
       imageTag.alt = ''
       imageTag.src = image(current)
       description.textContent = isID ? descriptions[id] : notes[id]
-      link.href = '/editor/?template=' + id
+      link.href = templateLink(id, industry)
     }
     for (const direction of ['previous', 'next']) {
       const control = dialog.querySelector<HTMLButtonElement>('[data-' + direction + ']')!
@@ -320,8 +323,9 @@ export function initGallery() {
       advance(e.key === 'ArrowLeft' ? -1 : 1)
     }
   }
-  function showTemplate(template: string) {
+  function showTemplate(template: string, choice?: IndustryChoice) {
     paired = false
+    industry = choice
     choices = indices
     preview(templates.findIndex((item) => item.id === template))
     dialog.showModal()

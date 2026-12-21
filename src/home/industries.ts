@@ -1,11 +1,21 @@
 import './industries.css'
 
+export type IndustryChoice = { template: string; slug: string }
+
+// Keep the same starting sections when a writer enlarges an example or
+// compares designs. Other layouts still open with neutral section choices.
+export function templateLink(template: string, choice?: IndustryChoice) {
+  return choice?.template === template
+    ? '/dashboard/?studio=1&role=' + choice.slug + '&template=' + template
+    : '/editor/?template=' + template
+}
+
 // These examples use the same fictional applications as the template gallery.
 // Pass only catalog identifiers to the studio.
 export function industries(
   root: HTMLElement,
   language: 'en' | 'id',
-  showTemplate: (template: string) => void,
+  showTemplate: (template: string, choice: IndustryChoice) => void,
 ) {
   const t = (en: string, id: string) => (language === 'id' ? id : en)
   const examples = [
@@ -168,9 +178,10 @@ export function industries(
     select.value = template
     root.querySelector('h3')!.textContent = role
     root.querySelector('.industry-caption p')!.textContent = tip
-    root.querySelector('a')!.href = '/dashboard/?studio=1&role=' + slug + '&template=' + template
+    const choice = { template, slug }
+    root.querySelector('a')!.href = templateLink(template, choice)
     preview.setAttribute('aria-label', t('Enlarge resume', 'Perbesar CV') + ', ' + role)
-    preview.onclick = () => showTemplate(template)
+    preview.onclick = () => showTemplate(template, choice)
     image.src = '/previews/' + template + '.webp'
   }
   choices.forEach((radio, index) => (radio.onchange = () => choose(index)))

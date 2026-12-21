@@ -65,6 +65,43 @@ test('from home, keyboard users can cancel setup, import and restore without cre
   }
 })
 
+test('the empty dashboard distinguishes the source from a job copy and lets keyboard users skip the template rail', async ({
+  page,
+  browserName,
+}) => {
+  await page.setViewportSize({ width: 320, height: 680 })
+  const tab = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab'
+  for (const lang of ['en', 'id']) {
+    await page.goto('/dashboard/')
+    if (lang === 'id') {
+      await action(page, 'language').press('Enter')
+      await page.locator('[data-language=id]').press('Enter')
+    }
+    const id = lang === 'id'
+    await expect(action(page, 'profile')).toHaveAccessibleDescription(
+      id ? 'Simpan semua pengalaman dalam satu CV' : 'Keep all your experience in one resume',
+    )
+    await expect(action(page, 'ai-tailor')).toHaveAccessibleDescription(
+      id ? 'Sesuaikan salinan CV dengan lowongan' : 'Match a copy to a job posting',
+    )
+    const output = page.locator('.desk-scroll output')
+    await expect(output).toHaveAccessibleName(id ? 'Templat yang sesuai' : 'Matching templates')
+    await expect(output).toHaveText(String(templates.length))
+    const fields = page.locator('.desk-templates .family-select')
+    await fields.selectOption('academic')
+    await expect(output).toHaveText(String(templates.filter((t) => t.family === 'academic').length))
+    await fields.press(tab)
+    const skip = page.getByRole('button', { name: id ? 'Lewati templat' : 'Skip templates' })
+    await expect(skip).toBeFocused()
+    await expect(skip).toBeInViewport()
+    await skip.press('Enter')
+    await expect(page.locator('.desk-footer')).toBeFocused()
+    await expect(page.locator('.desk-footer')).toBeInViewport()
+    await expect(page).toHaveURL(/\/dashboard\/$/)
+    expect(await draftCount(page)).toBe(0)
+  }
+})
+
 test('a keyboard template choice brings only its layout into the first saved resume', async ({ page }) => {
   const samples = watchSamples(page)
   await page.goto('/dashboard/')

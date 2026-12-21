@@ -68,6 +68,20 @@ test('guidance and returning to a draft have separate, aligned tap targets in bo
   }
 })
 
+test('Guide me keeps a deliberately chosen style across a language switch', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const guide = page.locator('.home-guide')
+  await expect(guide).toHaveAttribute('href', '/dashboard/?guide=1')
+  await page.locator('[data-layout=signal]').press('Enter')
+  await page.locator('#language').selectOption('id')
+  await expect(guide).toHaveAttribute('href', '/dashboard/?guide=1&template=signal')
+  await guide.press('Enter')
+  await expect(page.getByRole('dialog')).toHaveAccessibleName('Pandu saya')
+  await expect(page.locator('#interview-preview > span > b')).toHaveText('Signal')
+  await expect(page.locator('.doc-main')).toHaveCount(0)
+})
+
 test('starting again from home retains both applications in the editable backup', async ({ page }) => {
   await savedDraft(page, 'Taylor Rivers')
   await page.goto('/')

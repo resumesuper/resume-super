@@ -226,6 +226,34 @@
 .desk-templates {
   margin-top: var(--s10);
 }
+.desk-scroll output {
+  background: var(--ui-mint);
+  color: var(--ui-teal);
+  border-radius: 99px;
+  text-align: center;
+  min-width: 36px;
+  font: 650 14px/28px var(--ui-font);
+  font-variant-numeric: tabular-nums;
+}
+.desk-skip {
+  position: absolute;
+  margin: var(--s4) var(--s2);
+  z-index: 1;
+}
+.desk-skip:not(:focus) {
+  clip-path: inset(100%);
+  pointer-events: none;
+}
+.desk-footer:focus-visible {
+  outline: 3px solid var(--ui-focus);
+  outline-offset: 4px;
+}
+@media (max-width: 380px) {
+  .desk-templates .desk-line,
+  .desk-scroll {
+    gap: var(--s1);
+  }
+}
 .desk-scroll .ui-icon,
 .desk-layout .ui-icon,
 .layout-inspector .ui-icon {

@@ -1,10 +1,12 @@
 import { notes } from '../design-copy'
 import { templates, isColumns } from '../catalog'
 import { descriptions } from '../template-id'
+import { templateLink, type IndustryChoice } from './industries'
 
 // The two paper images are renders of one fictional resume. Only opening
 // comparison requests them, even if the template gallery has already loaded.
 export function initComparison() {
+  let industry: IndustryChoice | undefined
   const dialog = document.querySelector<HTMLDialogElement>('#template-pair')!
   const switches = dialog.querySelector<HTMLElement>('.pair-switch')!
   const pages = dialog.querySelector<HTMLElement>('.pair-pages')!
@@ -62,12 +64,13 @@ export function initComparison() {
       img.alt = design.name + '. ' + (id ? descriptions[design.id] : notes[design.id])
       panel.style.setProperty('--paper-ink', design.accent ?? '#2c58c7')
       const start = panel.querySelector('a')!
-      start.href = '/editor/?template=' + design.id
+      start.href = templateLink(design.id, industry)
       start.querySelector('span')!.textContent = (id ? 'Pakai ' : 'Use ') + design.name
     })
   }
   dialog.querySelector('button')!.onclick = () => dialog.close()
-  return (first: string, second: string) => {
+  return (first: string, second: string, choice?: IndustryChoice) => {
+    industry = choice
     panels[0].select.value = first
     panels[1].select.value = second
     show(0)

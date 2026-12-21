@@ -23,10 +23,10 @@ function paths() {
   return `<div class="desk-paths">
     ${(
       [
-        ['guide', 'pencil', 'Guide me', 'Turn everyday work into a resume'],
+        ['guide', 'pencil', 'Guide me', 'Build a resume one question at a time'],
         ['studio', 'design', 'Template studio', 'Explore designs by profession'],
-        ['profile', 'profile', 'My profile', 'Tailor a copy for each job'],
-        ['ai-tailor', 'spark', 'Tailor for a job', 'Compare, rewrite and save a copy'],
+        ['profile', 'profile', 'My profile', 'Keep all your experience in one resume'],
+        ['ai-tailor', 'spark', 'Tailor for a job', 'Match a copy to a job posting'],
       ] as const
     )
       .map(
@@ -121,11 +121,14 @@ function display(drafts: Draft[], letters: boolean, profile?: string) {
 function starter() {
   return `<section class="desk-templates" aria-labelledby="desk-layouts">
     <div class="desk-line"><h2 id="desk-layouts">Start with a template</h2>
-      <div class="desk-scroll"><button class="ui-icon" data-scroll="earlier" aria-label="Previous layouts">${icon('back')}</button>
+      <div class="desk-scroll"><output aria-label="Matching templates"></output>
+      <button class="ui-icon" data-scroll="earlier" aria-label="Previous layouts">${icon('back')}</button>
       <button class="ui-icon" data-scroll="later" aria-label="Next layouts">${icon('next')}</button></div>
     </div>
     <div class="layout-filters"><div class="layout-filter ui-tabs" role="group" aria-labelledby="desk-layouts"><button aria-pressed="true" data-columns="all">All templates</button><button aria-pressed="false" data-columns="one">One column</button><button aria-pressed="false" data-columns="two">Two columns</button></div>
-    ${familySelect()}</div><div class="desk-rail"></div></section>`
+    ${familySelect()}</div>
+    <button class="ui-button desk-skip">Skip templates</button>
+    <div class="desk-rail"></div></section>`
 }
 function layoutTiles(columns: string, family: string) {
   return layouts
@@ -179,7 +182,7 @@ export function dashboard(
         ? `<div class="desk-welcome empty-list">
         <div>
           <h1 tabindex="-1">${letters ? 'Write a cover letter' : warning ? title : count ? 'Start a new resume' : 'Create your first resume'}</h1>
-          <p>${letters ? (!hasResumes ? 'Start a letter on its own. You can add a matching letter to any resume you create later.' : 'Start with a blank letter or match a resume you’ve already written. You can download each one separately.') : count ? 'Your previous work is in Trash. You can restore it at any time.' : 'Start with a blank page or bring your own file. You can change the design as you write.'}</p>
+          <p>${letters ? (!hasResumes ? 'Start a letter on its own. You can add a matching letter to any resume you create later.' : 'Start with a blank letter or match a resume you’ve already written. You can download each one separately.') : count ? 'Your previous work is in Trash. You can restore it at any time.' : 'Start blank, import a file or answer a few questions with Guide me.'}</p>
           ${start(letters, true)}
           <div class="welcome-files">${letters ? `<button class="ui-button ui-quiet" data-action="new">${icon('plus')}New resume</button>` : `<button class="ui-button ui-quiet" data-action="import-file">${icon('upload')}Import PDF or Word</button>`}${restore}</div>
         </div><img class="desk-art" src="${letters ? guide('letter') : '/desk.svg'}" alt="">
@@ -197,7 +200,7 @@ export function dashboard(
               : `<div class="desk-none empty-list">${icon('delete')}Trash is empty.<button class="ui-button" data-action="library">Back to documents</button></div>`
         }`
     }
-    <div class="desk-footer"><div>${icon('lock')}<span>${snapshot ? 'Stored in this browser. Back up your work before clearing site data or changing devices.' : 'Local saving is unavailable. Download an editable backup before leaving.'}</span></div>
+    <div class="desk-footer" tabindex="-1"><div>${icon('lock')}<span>${snapshot ? 'Stored in this browser. Back up your work before clearing site data or changing devices.' : 'Local saving is unavailable. Download an editable backup before leaving.'}</span></div>
       ${drafts.length && snapshot ? `<button class="ui-button ui-quiet" data-action="all-backups">${icon('download')}${warning ? 'Back up readable documents' : 'Back up all'}</button>` : ''}
       ${empty ? '' : restore}
       ${snapshot && (drafts.length || warning || snapshot.achievements) ? '<button class="ui-button ui-quiet" data-action="clear-local">Clear device</button>' : ''}
@@ -206,6 +209,7 @@ export function dashboard(
   document.title = t(title) + ' | ResumeSuper'
   if (empty && !letters) {
     const rail = $('.desk-rail')
+    $('.desk-skip').onclick = () => $('.desk-footer').focus()
     const prev = $<HTMLButtonElement>('[data-scroll=earlier]')
     const next = $<HTMLButtonElement>('[data-scroll=later]')
     const edges = () => {
@@ -226,6 +230,7 @@ export function dashboard(
     function filter(button: HTMLElement) {
       for (const child of all('[data-columns]')) child.setAttribute('aria-pressed', String(child === button))
       rail.innerHTML = layoutTiles(button.dataset.columns!, families.value)
+      $('.desk-scroll output').textContent = String(rail.childElementCount)
       rail.scrollLeft = 0
       edges()
     }

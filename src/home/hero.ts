@@ -7,6 +7,8 @@ export function initHero(preview: (template: string) => void) {
   const styles = Array.from(hero.querySelectorAll<HTMLButtonElement>('[data-layout]'))
   const papers = Array.from(hero.querySelectorAll<HTMLButtonElement>('[data-paper]'))
   const toggle = hero.querySelector<HTMLButtonElement>('.rotation')!
+  const guide = hero.querySelector<HTMLAnchorElement>('.home-guide')!
+  const guideStart = guide.getAttribute('href')!
   const starts = document.querySelectorAll<HTMLAnchorElement>('#create, .finish .primary')
   const fan = document.querySelectorAll<HTMLImageElement>('.fan img')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -66,6 +68,7 @@ export function initHero(preview: (template: string) => void) {
     )
     if (!enabled || hovering || !onscreen || document.hidden || reduced.matches) return
     timer = window.setTimeout(() => {
+      guide.href = guideStart
       show((current + 1) % styles.length)
       schedule()
     }, 6000)
@@ -74,19 +77,23 @@ export function initHero(preview: (template: string) => void) {
     enabled = false
     schedule()
   }
+  // Guide me should remember a style the writer picked, even after a
+  // language change. A rotating example is not a selection.
+  function choose(i: number) {
+    pause()
+    show(i)
+    guide.href = guideStart + '&template=' + styles[i].dataset.layout
+  }
   toggle.onclick = () => {
     enabled = !enabled
     schedule()
   }
   styles.forEach((button, i) => {
-    button.onclick = () => {
-      pause()
-      show(i)
-    }
+    button.onclick = () => choose(i)
     papers[i].onclick = () => {
-      pause()
-      if (i === current) preview(button.dataset.layout!)
-      else show(i)
+      const enlarged = i === current
+      choose(i)
+      if (enlarged) preview(button.dataset.layout!)
     }
   })
   hero.addEventListener('focusin', (e) => {
