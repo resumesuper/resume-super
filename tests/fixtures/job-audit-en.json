@@ -1,0 +1,1367 @@
+[
+  {
+    "id": "audit-en-001",
+    "language": "en",
+    "posting": "Customer service agent\nPrior experience handling billing complaints is preferred.",
+    "quote": "Prior experience handling billing complaints is preferred.",
+    "level": "preferred",
+    "lines": [
+      "Memberikan informasi paket berlangganan kepada calon pelanggan.",
+      "Menangani keluhan pelanggan tentang tagihan ganda.",
+      "Memperbarui alamat pengiriman setelah memverifikasi data pemesan."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-002",
+    "language": "en",
+    "posting": "Marketing assistant\nExperience sending newsletters through Mailchimp or Brevo is required.",
+    "quote": "Experience sending newsletters through Mailchimp or Brevo is required.",
+    "level": "alternative",
+    "lines": [
+      "Sent a monthly customer newsletter using Brevo.",
+      "Updated customer mailing preferences from support requests.",
+      "Wrote summaries of new features for the company's help center."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-003",
+    "language": "en",
+    "posting": "Office administrator\nArrange travel for senior managers.",
+    "quote": "Arrange travel for senior managers.",
+    "level": "unclear",
+    "lines": [
+      "Maintained security passes for office visitors.",
+      "Organized an on-site staff lunch for the management team.",
+      "Reserved meeting rooms for department reviews."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-004",
+    "language": "en",
+    "posting": "Dispatch clerk\nYou must have experience planning delivery routes.",
+    "quote": "You must have experience planning delivery routes.",
+    "level": "required",
+    "lines": [
+      "Called drivers to confirm their arrival times at the depot.",
+      "Matched signed delivery receipts to the right order numbers.",
+      "Planned daily van routes for neighborhood deliveries."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-005",
+    "language": "en",
+    "posting": "Help desk technician\nSet up workstations for incoming employees.",
+    "quote": "Set up workstations for incoming employees.",
+    "level": "unclear",
+    "lines": [
+      "Answered chat requests about the employee timesheet portal.",
+      "Connected monitors and configured laptops at new starters' desks.",
+      "Ordered replacement keyboards and tracked supplies in the stockroom."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-006",
+    "language": "en",
+    "posting": "Events assistant\nRegister attendees at the venue entrance.",
+    "quote": "Register attendees at the venue entrance.",
+    "level": "unclear",
+    "lines": [
+      "Compiled feedback from participants after the closing session.",
+      "Set up directional signs and tested microphones before the event.",
+      "Checked guests in at the conference entrance."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-007",
+    "language": "en",
+    "posting": "Barista\nExperience steaming milk for espresso drinks is a plus.",
+    "quote": "Experience steaming milk for espresso drinks is a plus.",
+    "level": "preferred",
+    "lines": [
+      "Weighed coffee beans and adjusted the grinder before opening.",
+      "Steamed milk for lattes and cappuccinos.",
+      "Took orders for hot drinks and pastries at the counter."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-008",
+    "language": "en",
+    "posting": "Technical support intern\nApplicants must have supported users on either Windows or macOS.",
+    "quote": "Applicants must have supported users on either Windows or macOS.",
+    "level": "alternative",
+    "lines": [
+      "Mencatat nomor seri ponsel kantor untuk inventaris.",
+      "Membantu karyawan mengatasi masalah koneksi dan aplikasi di komputer Windows.",
+      "Memeriksa kondisi kabel jaringan di ruang rapat."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-009",
+    "language": "en",
+    "posting": "Graphic designer\nPlease include a link to your design portfolio with your application.",
+    "quote": "Please include a link to your design portfolio with your application.",
+    "level": "instruction",
+    "lines": [
+      "Prepared posters for a student art exhibition.",
+      "Edited photographs for an online clothing catalog.",
+      "Designed product sheets for the sales team."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-010",
+    "language": "en",
+    "posting": "Junior product designer\nYou should be able to make interactive prototypes in either Figma or Sketch.",
+    "quote": "You should be able to make interactive prototypes in either Figma or Sketch.",
+    "level": "alternative",
+    "lines": [
+      "Membuat prototipe interaktif alur pendaftaran di Figma.",
+      "Menggambar ilustrasi untuk halaman bantuan aplikasi.",
+      "Mencatat masukan pengguna selama sesi uji coba fitur baru."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-011",
+    "language": "en",
+    "posting": "E-commerce assistant\nYou must have managed product listings in Shopify or WooCommerce.",
+    "quote": "You must have managed product listings in Shopify or WooCommerce.",
+    "level": "alternative",
+    "lines": [
+      "Updated product listings and prices in Shopify.",
+      "Reviewed customer photos to document damage to online orders.",
+      "Checked stock levels with suppliers ahead of a weekend promotion."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-012",
+    "language": "en",
+    "posting": "Web developer\nYou must be able to deploy websites to AWS.",
+    "quote": "You must be able to deploy websites to AWS.",
+    "level": "required",
+    "lines": [
+      "Menerbitkan situs portofolio melalui GitHub Pages.",
+      "Menguji tautan formulir kontak dalam lingkungan lokal.",
+      "Membuat halaman profil perusahaan dengan HTML dan CSS."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-013",
+    "language": "en",
+    "posting": "Classroom assistant\nWe prefer candidates with experience tutoring students in math.",
+    "quote": "We prefer candidates with experience tutoring students in math.",
+    "level": "preferred",
+    "lines": [
+      "Ran an after-school reading club for primary school students.",
+      "Recorded daily absences in the school portal.",
+      "Set up classroom materials for a science project."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-014",
+    "language": "en",
+    "posting": "Junior developer\nCandidates must be comfortable resolving merge conflicts in Git.",
+    "quote": "Candidates must be comfortable resolving merge conflicts in Git.",
+    "level": "required",
+    "lines": [
+      "Menyelesaikan konflik saat menggabungkan perubahan kode di Git.",
+      "Menyiapkan data contoh untuk pengujian fitur pendaftaran.",
+      "Meninjau penamaan variabel dalam kode anggota tim."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-015",
+    "language": "en",
+    "posting": "Mobile developer\nWe accept experience building mobile apps with either Flutter or React Native.",
+    "quote": "We accept experience building mobile apps with either Flutter or React Native.",
+    "level": "alternative",
+    "lines": [
+      "Checked app store listings for broken links and outdated screenshots.",
+      "Built a recipe app in Flutter for a student project.",
+      "Designed mobile checkout mockups in Figma."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-016",
+    "language": "en",
+    "posting": "Office assistant\nBook meeting rooms for internal events.",
+    "quote": "Book meeting rooms for internal events.",
+    "level": "unclear",
+    "lines": [
+      "Circulated minutes from the weekly department meeting.",
+      "Reserved conference rooms for staff workshops.",
+      "Collected dietary preferences ahead of the annual planning day."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-017",
+    "language": "en",
+    "posting": "Order fulfillment assistant\nYou must be able to pack orders for shipment.",
+    "quote": "You must be able to pack orders for shipment.",
+    "level": "required",
+    "lines": [
+      "Mencocokkan nomor resi dengan catatan penjemputan kurir.",
+      "Mengemas pesanan dengan pelindung tambahan sebelum dikirim.",
+      "Mengecek ketersediaan barang sesuai daftar pesanan di gudang."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-018",
+    "language": "en",
+    "posting": "Receptionist\nThe role requires experience managing a shared calendar.",
+    "quote": "The role requires experience managing a shared calendar.",
+    "level": "required",
+    "lines": [
+      "Welcomed visitors and issued temporary passes at the front desk.",
+      "Routed calls to the correct department using a multi-line phone system.",
+      "Maintained the shared appointments calendar for six consultants."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-019",
+    "language": "en",
+    "posting": "Housekeeping attendant\nReport damage in guest rooms to the maintenance team.",
+    "quote": "Report damage in guest rooms to the maintenance team.",
+    "level": "unclear",
+    "lines": [
+      "Memeriksa persediaan perlengkapan mandi di setiap lantai.",
+      "Melaporkan kerusakan fasilitas kamar tamu ke tim pemeliharaan.",
+      "Mengganti seprai dan handuk setelah tamu keluar."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-020",
+    "language": "en",
+    "posting": "Medical receptionist\nYou must have booked patient appointments by phone or through an online portal.",
+    "quote": "You must have booked patient appointments by phone or through an online portal.",
+    "level": "alternative",
+    "lines": [
+      "Scanned referral letters into the clinic's records system.",
+      "Booked clinic visits for patients over the phone.",
+      "Explained the check-in process to walk-in patients at reception."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-021",
+    "language": "en",
+    "posting": "School office assistant\nWe require experience keeping attendance records.",
+    "quote": "We require experience keeping attendance records.",
+    "level": "required",
+    "lines": [
+      "Updated daily attendance registers for six classes.",
+      "Managed the sign-out sheet for school sports equipment.",
+      "Prepared copies of term reports for parent meetings."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-022",
+    "language": "en",
+    "posting": "Sales development representative\nCall potential customers to arrange product demos.",
+    "quote": "Call potential customers to arrange product demos.",
+    "level": "unclear",
+    "lines": [
+      "Prepared demo accounts for the sales team before each presentation.",
+      "Phoned prospects to schedule software demonstrations.",
+      "Researched company sizes and industries for the sales database."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-023",
+    "language": "en",
+    "posting": "Junior marketer\nExperience managing paid search ads is a must.",
+    "quote": "Experience managing paid search ads is a must.",
+    "level": "required",
+    "lines": [
+      "Scheduled sponsored posts on Instagram.",
+      "Updated a weekly report on email open rates.",
+      "Wrote product descriptions for organic search traffic."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-024",
+    "language": "en",
+    "posting": "Junior recruiter\nWe need someone who has sourced candidates through LinkedIn or job fairs.",
+    "quote": "We need someone who has sourced candidates through LinkedIn or job fairs.",
+    "level": "alternative",
+    "lines": [
+      "Found prospective hires at university job fairs.",
+      "Checked references for candidates who reached the final round.",
+      "Collected hiring feedback from managers after panel interviews."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-025",
+    "language": "en",
+    "posting": "Sales associate\nWe require experience taking payments by cash or card.",
+    "quote": "We require experience taking payments by cash or card.",
+    "level": "alternative",
+    "lines": [
+      "Menjelaskan cara memakai kupon belanja kepada pelanggan baru.",
+      "Memeriksa kelengkapan barang sebelum toko dibuka.",
+      "Menerima pembayaran dengan kartu debit melalui mesin EDC."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-026",
+    "language": "en",
+    "posting": "Preschool assistant\nYou must have experience supervising children during outdoor play.",
+    "quote": "You must have experience supervising children during outdoor play.",
+    "level": "required",
+    "lines": [
+      "Menyiapkan alat gambar untuk kegiatan seni di kelas.",
+      "Menyampaikan jadwal kegiatan mingguan kepada orang tua murid.",
+      "Mengawasi anak-anak saat bermain di halaman sekolah."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-027",
+    "language": "en",
+    "posting": "Hotel reservations clerk\nExperience handling bookings in Opera or Cloudbeds is required.",
+    "quote": "Experience handling bookings in Opera or Cloudbeds is required.",
+    "level": "alternative",
+    "lines": [
+      "Answered questions about hotel amenities from potential guests.",
+      "Coordinated room cleaning priorities with the housekeeping supervisor.",
+      "Entered group bookings in Cloudbeds."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-028",
+    "language": "en",
+    "posting": "Marketing assistant\nPlease apply through our online careers portal.",
+    "quote": "Please apply through our online careers portal.",
+    "level": "instruction",
+    "lines": [
+      "Membuat jadwal kampanye promosi di media sosial.",
+      "Menyiapkan konten untuk halaman karier perusahaan.",
+      "Menyusun laporan jumlah pengunjung situs setiap bulan."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-029",
+    "language": "en",
+    "posting": "Finance intern\nFamiliarity with bank reconciliation is preferred.",
+    "quote": "Familiarity with bank reconciliation is preferred.",
+    "level": "preferred",
+    "lines": [
+      "Reconciled monthly bank statements with ledger entries.",
+      "Prepared a chart showing how department expenses changed over time.",
+      "Entered staff mileage claims into the accounting system."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-030",
+    "language": "en",
+    "posting": "Data intern\nAttach your most recent academic transcript.",
+    "quote": "Attach your most recent academic transcript.",
+    "level": "instruction",
+    "lines": [
+      "Reviewed survey data for missing responses.",
+      "Shared research findings with a student advisory group.",
+      "Used spreadsheets to summarize course enrollment trends."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-031",
+    "language": "en",
+    "posting": "Accounts receivable clerk\nYou must have experience following up on overdue invoices.",
+    "quote": "You must have experience following up on overdue invoices.",
+    "level": "required",
+    "lines": [
+      "Mengirim salinan faktur baru kepada bagian keuangan pelanggan.",
+      "Menghubungi pelanggan untuk menagih faktur yang sudah jatuh tempo.",
+      "Mencatat pembayaran yang diterima dari pelanggan ke buku kas."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-032",
+    "language": "en",
+    "posting": "Teaching assistant\nGive students feedback on written assignments.",
+    "quote": "Give students feedback on written assignments.",
+    "level": "unclear",
+    "lines": [
+      "Recorded test marks in the school gradebook each Friday.",
+      "Helped students choose topics for their class presentations.",
+      "Left comments on students' essays to help them revise."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-033",
+    "language": "en",
+    "posting": "Travel consultant\nThe position requires experience booking flights for customers.",
+    "quote": "The position requires experience booking flights for customers.",
+    "level": "required",
+    "lines": [
+      "Memesan tiket pesawat sesuai jadwal perjalanan pelanggan.",
+      "Mengurus permintaan perubahan kamar hotel dari peserta tur.",
+      "Menyiapkan daftar tempat wisata untuk paket liburan keluarga."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-034",
+    "language": "en",
+    "posting": "Junior backend developer\nFamiliarity with writing unit tests in Python would be a plus.",
+    "quote": "Familiarity with writing unit tests in Python would be a plus.",
+    "level": "preferred",
+    "lines": [
+      "Updated endpoint descriptions in the API reference.",
+      "Wrote unit tests with pytest for the Python billing module.",
+      "Used a shell script to archive old application logs."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-035",
+    "language": "en",
+    "posting": "School assistant\nProvide two professional references when applying.",
+    "quote": "Provide two professional references when applying.",
+    "level": "instruction",
+    "lines": [
+      "Helped teachers prepare materials for reading lessons.",
+      "Supervised pupils during morning recess.",
+      "Assisted students with library searches for a research project."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-036",
+    "language": "en",
+    "posting": "Retail assistant\nExperience training new cashiers would be helpful.",
+    "quote": "Experience training new cashiers would be helpful.",
+    "level": "preferred",
+    "lines": [
+      "Sorted returned merchandise before restocking the sales floor.",
+      "Operated a till during weekend sales.",
+      "Explained the store's rewards program to new customers."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-037",
+    "language": "en",
+    "posting": "Analytics intern\nYou must know how to join tables in SQL.",
+    "quote": "You must know how to join tables in SQL.",
+    "level": "required",
+    "lines": [
+      "Plotted sales by store location in a spreadsheet.",
+      "Used SQL joins to combine customer and order records for a retention report.",
+      "Checked the weekly signup report for missing email addresses."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-038",
+    "language": "en",
+    "posting": "Accounts payable clerk\nExperience matching invoices to purchase orders is mandatory.",
+    "quote": "Experience matching invoices to purchase orders is mandatory.",
+    "level": "required",
+    "lines": [
+      "Prepared a weekly list of payments due for the accounts team.",
+      "Updated supplier contact information after receiving change requests.",
+      "Matched supplier invoices against purchase orders."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-039",
+    "language": "en",
+    "posting": "Customer service associate\nYou must have handled support requests in either Zendesk or Freshdesk.",
+    "quote": "You must have handled support requests in either Zendesk or Freshdesk.",
+    "level": "alternative",
+    "lines": [
+      "Answered product questions in person at the service counter.",
+      "Recorded phone complaints in a paper log during peak hours.",
+      "Managed a shared Outlook inbox for order inquiries."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-040",
+    "language": "en",
+    "posting": "Reporting analyst\nCandidates must have experience creating dashboards in either Tableau or Power BI.",
+    "quote": "Candidates must have experience creating dashboards in either Tableau or Power BI.",
+    "level": "alternative",
+    "lines": [
+      "Scheduled the overnight refresh of our sales database.",
+      "Cleaned up duplicate product IDs in CSV files using Python.",
+      "Built a Tableau dashboard showing sales and returns by region."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-041",
+    "language": "en",
+    "posting": "Marketing analyst\nYou must have run A/B tests on landing pages.",
+    "quote": "You must have run A/B tests on landing pages.",
+    "level": "required",
+    "lines": [
+      "Menjalankan uji A/B pada dua versi halaman promosi.",
+      "Membandingkan angka penjualan bulanan dari empat cabang.",
+      "Melacak biaya iklan per klik untuk beberapa kampanye pencarian."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-042",
+    "language": "en",
+    "posting": "Sales support assistant\nPrior experience preparing price quotations for clients is required.",
+    "quote": "Prior experience preparing price quotations for clients is required.",
+    "level": "required",
+    "lines": [
+      "Entered approved orders and tracked their progress to delivery.",
+      "Prepared customer quotes from the current price list.",
+      "Compiled product specifications for the sales team's reference guide."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-043",
+    "language": "en",
+    "posting": "Payroll clerk\nWe require payroll processing experience with either QuickBooks or Xero.",
+    "quote": "We require payroll processing experience with either QuickBooks or Xero.",
+    "level": "alternative",
+    "lines": [
+      "Mengecek permohonan lembur sebelum diserahkan ke manajer.",
+      "Memasukkan data gaji bulanan ke lembar kerja Excel.",
+      "Mencatat perubahan rekening bank karyawan."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-044",
+    "language": "en",
+    "posting": "Content writer\nExperience optimizing articles for search engines is desirable.",
+    "quote": "Experience optimizing articles for search engines is desirable.",
+    "level": "preferred",
+    "lines": [
+      "Checked product names and prices against the latest sales sheet.",
+      "Interviewed store owners for a series on neighborhood businesses.",
+      "Revised blog headings and metadata to improve search rankings."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-045",
+    "language": "en",
+    "posting": "Payroll assistant\nYou must have experience checking employee timesheets.",
+    "quote": "You must have experience checking employee timesheets.",
+    "level": "required",
+    "lines": [
+      "Distributed monthly payslips through the company portal.",
+      "Answered questions about sick leave and holiday entitlements.",
+      "Reviewed staff timesheets for missing hours before payroll."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-046",
+    "language": "en",
+    "posting": "Junior developer\nPlease send a link to a code sample.",
+    "quote": "Please send a link to a code sample.",
+    "level": "instruction",
+    "lines": [
+      "Built a small scheduling tool for a student club.",
+      "Fixed broken navigation links on a company website.",
+      "Reviewed pull requests with a senior engineer."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-047",
+    "language": "en",
+    "posting": "Design intern\nA background in preparing files for print would be helpful.",
+    "quote": "A background in preparing files for print would be helpful.",
+    "level": "preferred",
+    "lines": [
+      "Set up bleeds and crop marks for brochure print runs.",
+      "Organized approved logo files by color and format in the team library.",
+      "Reworked the careers page layout for smaller screens."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-048",
+    "language": "en",
+    "posting": "Dental receptionist\nCall patients to remind them of upcoming appointments.",
+    "quote": "Call patients to remind them of upcoming appointments.",
+    "level": "unclear",
+    "lines": [
+      "Answered incoming calls about parking and office hours.",
+      "Sent monthly account statements by mail.",
+      "Collected payments at the dental office front desk."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-049",
+    "language": "en",
+    "posting": "Receptionist\nPrior experience using a multi-line telephone system is desirable.",
+    "quote": "Prior experience using a multi-line telephone system is desirable.",
+    "level": "preferred",
+    "lines": [
+      "Mengecek persediaan formulir pendaftaran di meja depan.",
+      "Menyambut tamu dan mencatat tujuan kunjungan.",
+      "Menjawab pertanyaan pelanggan melalui WhatsApp."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-050",
+    "language": "en",
+    "posting": "School librarian assistant\nExperience checking books out to students is a plus.",
+    "quote": "Experience checking books out to students is a plus.",
+    "level": "preferred",
+    "lines": [
+      "Membuat daftar judul baru untuk dipajang di papan pengumuman sekolah.",
+      "Menata buku di rak sesuai nomor klasifikasi.",
+      "Mencatat peminjaman buku oleh siswa di sistem perpustakaan."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-051",
+    "language": "en",
+    "posting": "Video production assistant\nPrevious work recording voice-overs would be an advantage.",
+    "quote": "Previous work recording voice-overs would be an advantage.",
+    "level": "preferred",
+    "lines": [
+      "Menata lampu studio sebelum pengambilan gambar.",
+      "Memilih musik latar dari koleksi audio tim.",
+      "Menambahkan teks terjemahan pada video promosi."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-052",
+    "language": "en",
+    "posting": "HR assistant\nExperience coordinating job interviews would be an asset.",
+    "quote": "Experience coordinating job interviews would be an asset.",
+    "level": "preferred",
+    "lines": [
+      "Arranged interview times with candidates and hiring managers.",
+      "Reviewed applications for missing documents before shortlisting.",
+      "Drafted welcome emails for employees starting the following week."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-053",
+    "language": "en",
+    "posting": "Warehouse worker\nA valid forklift operator certificate is required.",
+    "quote": "A valid forklift operator certificate is required.",
+    "level": "required",
+    "lines": [
+      "Memindahkan kardus dengan troli dari gudang ke area pengepakan.",
+      "Mengecek kondisi palet kayu sebelum digunakan.",
+      "Mengelompokkan barang berdasarkan tujuan pengiriman."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-054",
+    "language": "en",
+    "posting": "Customer support representative\nWe're looking for someone who has answered support requests by phone or live chat.",
+    "quote": "We're looking for someone who has answered support requests by phone or live chat.",
+    "level": "alternative",
+    "lines": [
+      "Investigated damaged packages using photos from the warehouse.",
+      "Updated the support team's list of common product questions.",
+      "Handled customer calls about delayed deliveries."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-055",
+    "language": "en",
+    "posting": "Marketing intern\nYou must have written copy for email campaigns.",
+    "quote": "You must have written copy for email campaigns.",
+    "level": "required",
+    "lines": [
+      "Sorted the mailing list by signup source before a product launch.",
+      "Reviewed weekly ad spending with the campaign manager.",
+      "Wrote subject lines and body copy for promotional emails."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-056",
+    "language": "en",
+    "posting": "Junior web developer\nYou must be able to build responsive pages with CSS.",
+    "quote": "You must be able to build responsive pages with CSS.",
+    "level": "required",
+    "lines": [
+      "Wrote JavaScript to flag invalid dates on the booking page.",
+      "Updated page titles and descriptions across the product catalog.",
+      "Used CSS media queries to adapt a booking form for phones and desktops."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-057",
+    "language": "en",
+    "posting": "Kitchen assistant\nBake bread for the breakfast buffet.",
+    "quote": "Bake bread for the breakfast buffet.",
+    "level": "unclear",
+    "lines": [
+      "Membersihkan peralatan dapur setelah jam makan.",
+      "Menyiapkan bahan sup untuk menu makan siang.",
+      "Menata buah potong dan minuman di meja sarapan."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-058",
+    "language": "en",
+    "posting": "Kitchen assistant\nYou must have experience following food labeling procedures.",
+    "quote": "You must have experience following food labeling procedures.",
+    "level": "required",
+    "lines": [
+      "Washed and portioned produce for the lunch service.",
+      "Checked refrigerator temperatures at the start of each shift.",
+      "Labeled prepared meals with dates and allergens per kitchen guidelines."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-059",
+    "language": "en",
+    "posting": "Warehouse assistant\nExperience using handheld barcode scanners is preferred.",
+    "quote": "Experience using handheld barcode scanners is preferred.",
+    "level": "preferred",
+    "lines": [
+      "Logged damage to parcels in the receiving team's incident book.",
+      "Wrapped outbound pallets and marked them with their destination.",
+      "Scanned incoming cartons with a handheld barcode reader."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-060",
+    "language": "en",
+    "posting": "Junior frontend developer\nExperience building reusable components in React is required.",
+    "quote": "Experience building reusable components in React is required.",
+    "level": "required",
+    "lines": [
+      "Menguji tampilan situs di Chrome dan Safari.",
+      "Menyusun panduan penggunaan portal untuk tim layanan pelanggan.",
+      "Membuat komponen tombol dan formulir React yang digunakan di beberapa halaman."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-061",
+    "language": "en",
+    "posting": "Customer care associate\nYou must have experience processing refunds.",
+    "quote": "You must have experience processing refunds.",
+    "level": "required",
+    "lines": [
+      "Issued refunds for returned orders through the store's payment system.",
+      "Checked order status for customers who had missed a delivery.",
+      "Explained warranty terms to shoppers at the service counter."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-062",
+    "language": "en",
+    "posting": "Design assistant\nExperience designing logos is a plus.",
+    "quote": "Experience designing logos is a plus.",
+    "level": "preferred",
+    "lines": [
+      "Drew floor plans for a trade show exhibit.",
+      "Created animated text for short promotional videos.",
+      "Cropped product photos for a seasonal catalog."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-063",
+    "language": "en",
+    "posting": "Operations assistant\nExperience writing standard operating procedures is a plus.",
+    "quote": "Experience writing standard operating procedures is a plus.",
+    "level": "preferred",
+    "lines": [
+      "Wrote step-by-step procedures for processing returned stock.",
+      "Tracked the average time between order placement and delivery.",
+      "Collected weekly staffing requests from the warehouse team."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-064",
+    "language": "en",
+    "posting": "Community coordinator\nRespond to comments on our social media channels.",
+    "quote": "Respond to comments on our social media channels.",
+    "level": "unclear",
+    "lines": [
+      "Menyusun jadwal unggahan untuk promosi kegiatan bulanan.",
+      "Merekap jumlah peserta yang mendaftar lewat tautan di profil komunitas.",
+      "Membalas komentar pengikut di akun media sosial komunitas."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-065",
+    "language": "en",
+    "posting": "Classroom assistant\nHelp small groups of pupils practice reading.",
+    "quote": "Help small groups of pupils practice reading.",
+    "level": "unclear",
+    "lines": [
+      "Led reading practice with groups of four pupils.",
+      "Accompanied the class to the library and checked books back in.",
+      "Prepared materials for a classroom exercise on fractions."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-066",
+    "language": "en",
+    "posting": "QA trainee\nDocument steps to reproduce defects found during testing.",
+    "quote": "Document steps to reproduce defects found during testing.",
+    "level": "unclear",
+    "lines": [
+      "Sorted the team's open tickets by severity before stand-up.",
+      "Added exact steps, expected behavior and screenshots to bug reports in Jira.",
+      "Ran the release checklist on three Android devices."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-067",
+    "language": "en",
+    "posting": "Data analyst\nExperience writing SQL queries is required.",
+    "quote": "Experience writing SQL queries is required.",
+    "level": "required",
+    "lines": [
+      "Presented monthly sales trends at store manager meetings.",
+      "Compared customer survey scores across regions using Python.",
+      "Prepared weekly charts in Excel from sales spreadsheets."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-068",
+    "language": "en",
+    "posting": "Warehouse clerk\nExperience recording goods received in an inventory system is required.",
+    "quote": "Experience recording goods received in an inventory system is required.",
+    "level": "required",
+    "lines": [
+      "Menata barang di rak berdasarkan kategori dan tanggal kedaluwarsa.",
+      "Mencetak label untuk pengiriman pesanan ke luar kota.",
+      "Mencatat barang masuk di sistem persediaan gudang."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-069",
+    "language": "en",
+    "posting": "Retail associate\nList your available shifts on the application form.",
+    "quote": "List your available shifts on the application form.",
+    "level": "instruction",
+    "lines": [
+      "Helped customers find products in the home goods department.",
+      "Covered weekend shifts at a grocery store.",
+      "Counted incoming stock before the shop opened."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-070",
+    "language": "en",
+    "posting": "Purchasing assistant\nCompare price quotes from suppliers.",
+    "quote": "Compare price quotes from suppliers.",
+    "level": "unclear",
+    "lines": [
+      "Membandingkan harga penawaran dari tiga pemasok alat kantor.",
+      "Memeriksa jumlah barang yang datang sesuai surat jalan.",
+      "Menghubungi pemasok untuk memastikan jadwal pengiriman."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-071",
+    "language": "en",
+    "posting": "Graphic design assistant\nYou must be able to edit photos in either Photoshop or Affinity Photo.",
+    "quote": "You must be able to edit photos in either Photoshop or Affinity Photo.",
+    "level": "alternative",
+    "lines": [
+      "Retouched catalog photos in Photoshop.",
+      "Designed a set of packaging icons in Illustrator for the winter range.",
+      "Prepared print-ready price cards for three store openings."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-072",
+    "language": "en",
+    "posting": "Bookkeeping assistant\nPrepare monthly profit and loss statements.",
+    "quote": "Prepare monthly profit and loss statements.",
+    "level": "unclear",
+    "lines": [
+      "Checked petty cash against receipts at the end of each day.",
+      "Issued receipts to customers for cash purchases.",
+      "Updated staff tax forms after address changes."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-073",
+    "language": "en",
+    "posting": "Medical records clerk\nScan paper charts into the electronic records system.",
+    "quote": "Scan paper charts into the electronic records system.",
+    "level": "unclear",
+    "lines": [
+      "Menyusun berkas pasien di rak berdasarkan nomor rekam medis.",
+      "Mencatat peminjaman dokumen oleh petugas poliklinik.",
+      "Memeriksa formulir persetujuan untuk memastikan ada tanda tangan pasien."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-074",
+    "language": "en",
+    "posting": "Sales trainee\nInclude your salary expectations in the application.",
+    "quote": "Include your salary expectations in the application.",
+    "level": "instruction",
+    "lines": [
+      "Menghubungi calon pembeli setelah pameran produk.",
+      "Mendampingi tim penjualan saat kunjungan ke toko.",
+      "Memperbarui daftar harga untuk pelanggan grosir."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-075",
+    "language": "en",
+    "posting": "Web content assistant\nExperience publishing articles in WordPress is a plus.",
+    "quote": "Experience publishing articles in WordPress is a plus.",
+    "level": "preferred",
+    "lines": [
+      "Mengumpulkan ide topik dari pertanyaan pembaca di media sosial.",
+      "Menata dan menerbitkan artikel mingguan melalui WordPress.",
+      "Mengedit foto produk agar ukurannya sesuai dengan panduan situs."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-076",
+    "language": "en",
+    "posting": "Customer support representative\nUse the job title as the subject line of your application email.",
+    "quote": "Use the job title as the subject line of your application email.",
+    "level": "instruction",
+    "lines": [
+      "Updated help articles about shipping options.",
+      "Resolved customer issues by email.",
+      "Recorded return requests in the support queue."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-077",
+    "language": "en",
+    "posting": "Service desk agent\nExperience escalating unresolved tickets to technical teams would be a plus.",
+    "quote": "Experience escalating unresolved tickets to technical teams would be a plus.",
+    "level": "preferred",
+    "lines": [
+      "Tagged new cases by product area in the service queue.",
+      "Sent follow-up surveys to customers after their cases closed.",
+      "Passed unresolved login tickets to engineering with diagnostic notes."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-078",
+    "language": "en",
+    "posting": "Retail sales assistant\nReplenish shelves throughout the day.",
+    "quote": "Replenish shelves throughout the day.",
+    "level": "unclear",
+    "lines": [
+      "Guided customers to items on their shopping lists.",
+      "Restocked grocery aisles between busy periods.",
+      "Changed shelf labels to reflect the week's special offers."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-079",
+    "language": "en",
+    "posting": "Clinic assistant\nExperience checking patients' insurance eligibility is desirable.",
+    "quote": "Experience checking patients' insurance eligibility is desirable.",
+    "level": "preferred",
+    "lines": [
+      "Verified patient coverage with insurers before visits.",
+      "Sent appointment reminders to patients by text message.",
+      "Recorded changes to emergency contacts at the front desk."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-080",
+    "language": "en",
+    "posting": "Junior developer\nHands-on experience developing Android apps is essential.",
+    "quote": "Hands-on experience developing Android apps is essential.",
+    "level": "required",
+    "lines": [
+      "Tested payment flows in an iPhone app.",
+      "Updated a restaurant's website with a mobile-friendly menu.",
+      "Built a desktop expense tracker in Java."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-081",
+    "language": "en",
+    "posting": "UX research assistant\nInterview customers to understand where they struggle during checkout.",
+    "quote": "Interview customers to understand where they struggle during checkout.",
+    "level": "unclear",
+    "lines": [
+      "Interviewed shoppers about problems completing online purchases.",
+      "Recruited volunteers for a research session on product search.",
+      "Observed how visitors used the store locator during a usability study."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-082",
+    "language": "en",
+    "posting": "Hotel receptionist\nApplicants must be able to assist guests in French or Spanish.",
+    "quote": "Applicants must be able to assist guests in French or Spanish.",
+    "level": "alternative",
+    "lines": [
+      "Prepared room key envelopes before group arrivals.",
+      "Reconciled the lobby shop's cash receipts at closing.",
+      "Answered visitor questions in English and German."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-083",
+    "language": "en",
+    "posting": "Customer success assistant\nWalk new clients through their first setup.",
+    "quote": "Walk new clients through their first setup.",
+    "level": "unclear",
+    "lines": [
+      "Tracked upcoming renewals and sent reminders to existing clients.",
+      "Guided new subscribers through account setup on video calls.",
+      "Collected product suggestions after the quarterly customer webinar."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-084",
+    "language": "en",
+    "posting": "Social media assistant\nApplicants must have managed a TikTok or YouTube channel.",
+    "quote": "Applicants must have managed a TikTok or YouTube channel.",
+    "level": "alternative",
+    "lines": [
+      "Membuat desain sampul buletin bulanan.",
+      "Menulis keterangan foto untuk promosi di Facebook.",
+      "Mengelola jadwal unggahan di akun Instagram toko."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-085",
+    "language": "en",
+    "posting": "Data analyst\nRemove duplicate entries from customer datasets.",
+    "quote": "Remove duplicate entries from customer datasets.",
+    "level": "unclear",
+    "lines": [
+      "Membersihkan data pelanggan dengan menggabungkan entri ganda berdasarkan nomor anggota.",
+      "Mengelompokkan pelanggan menurut wilayah untuk laporan bulanan.",
+      "Membuat grafik pertumbuhan jumlah anggota tiap cabang."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-086",
+    "language": "en",
+    "posting": "Data assistant\nExperience using pivot tables in Excel is preferred.",
+    "quote": "Experience using pivot tables in Excel is preferred.",
+    "level": "preferred",
+    "lines": [
+      "Summarized monthly expenses by department with Excel pivot tables.",
+      "Built a slide deck on quarterly spending for the finance lead.",
+      "Combined duplicate vendor records in an Excel workbook."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-087",
+    "language": "en",
+    "posting": "Restaurant host\nState your earliest possible start date in your cover letter.",
+    "quote": "State your earliest possible start date in your cover letter.",
+    "level": "instruction",
+    "lines": [
+      "Menjawab telepon untuk pemesanan meja.",
+      "Mendampingi tamu ke tempat duduk yang tersedia.",
+      "Mengatur daftar tunggu tamu saat restoran penuh."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-088",
+    "language": "en",
+    "posting": "Hotel front desk agent\nExperience checking guests in is required.",
+    "quote": "Experience checking guests in is required.",
+    "level": "required",
+    "lines": [
+      "Verified reservations and issued room keys to arriving guests.",
+      "Arranged airport transfers for groups leaving the hotel.",
+      "Logged maintenance requests when guests reported faulty air conditioning."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-089",
+    "language": "en",
+    "posting": "Insurance office assistant\nExperience reviewing claim forms for completeness is desirable.",
+    "quote": "Experience reviewing claim forms for completeness is desirable.",
+    "level": "preferred",
+    "lines": [
+      "Mengarsipkan salinan polis berdasarkan bulan penerbitan.",
+      "Menjelaskan manfaat polis kepada calon nasabah melalui telepon.",
+      "Memeriksa kelengkapan formulir klaim sebelum diproses."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-090",
+    "language": "en",
+    "posting": "HR coordinator\nOrganize orientation sessions for new employees.",
+    "quote": "Organize orientation sessions for new employees.",
+    "level": "unclear",
+    "lines": [
+      "Memperbarui bagan organisasi setelah perpindahan staf antardivisi.",
+      "Menyusun rekap permohonan cuti untuk manajer personalia.",
+      "Mengatur sesi orientasi untuk karyawan baru setiap bulan."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-091",
+    "language": "en",
+    "posting": "Retail associate\nVisual merchandising experience would be an advantage.",
+    "quote": "Visual merchandising experience would be an advantage.",
+    "level": "preferred",
+    "lines": [
+      "Explained sizing options to shoppers in the fitting area.",
+      "Arranged window displays for seasonal promotions.",
+      "Updated the staff roster to cover extended holiday opening hours."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-092",
+    "language": "en",
+    "posting": "Administrative assistant\nUpload your resume as a PDF.",
+    "quote": "Upload your resume as a PDF.",
+    "level": "instruction",
+    "lines": [
+      "Managed bookings for the training room.",
+      "Converted meeting notes into PDF handouts.",
+      "Sorted receipts by project for the office manager."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-093",
+    "language": "en",
+    "posting": "Restaurant server\nExperience taking food orders at tables is essential.",
+    "quote": "Experience taking food orders at tables is essential.",
+    "level": "required",
+    "lines": [
+      "Mengantarkan hidangan dari dapur ke meja sesuai nomor pesanan.",
+      "Mencatat pesanan makanan langsung di meja tamu.",
+      "Menata alat makan dan mengganti taplak sebelum jam makan siang."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-094",
+    "language": "en",
+    "posting": "Office clerk\nExperience handling incoming mail is a plus.",
+    "quote": "Experience handling incoming mail is a plus.",
+    "level": "preferred",
+    "lines": [
+      "Mengarsipkan salinan kontrak berdasarkan tanggal berakhirnya.",
+      "Menyiapkan paket alat tulis untuk karyawan baru.",
+      "Menyortir surat masuk dan membagikannya ke tiap bagian."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-095",
+    "language": "en",
+    "posting": "Hospital ward clerk\nApplicants need experience updating either paper or electronic patient records.",
+    "quote": "Applicants need experience updating either paper or electronic patient records.",
+    "level": "alternative",
+    "lines": [
+      "Mengarahkan keluarga pasien ke loket pendaftaran pengunjung.",
+      "Memperbarui data pasien pada rekam medis elektronik.",
+      "Mengatur jadwal kerja staf administrasi ruang rawat inap."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-096",
+    "language": "en",
+    "posting": "Social media coordinator\nWe'd prefer someone who has scheduled posts for Instagram.",
+    "quote": "We'd prefer someone who has scheduled posts for Instagram.",
+    "level": "preferred",
+    "lines": [
+      "Answered questions about delivery times in direct messages.",
+      "Scheduled Instagram posts a week ahead in Meta Business Suite.",
+      "Tracked the number of visitors from social media to the online store."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-097",
+    "language": "en",
+    "posting": "Administrative assistant\nPrior experience preparing expense reports is a must.",
+    "quote": "Prior experience preparing expense reports is a must.",
+    "level": "required",
+    "lines": [
+      "Menyusun laporan pengeluaran perjalanan dinas dari bukti pembayaran.",
+      "Memesan tiket kereta dan penginapan untuk staf yang bertugas ke luar kota.",
+      "Mencatat jadwal kunjungan klien di kalender kantor."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-098",
+    "language": "en",
+    "posting": "Inventory clerk\nApplicants need experience with either cycle counts or full physical inventories.",
+    "quote": "Applicants need experience with either cycle counts or full physical inventories.",
+    "level": "alternative",
+    "lines": [
+      "Prepared purchase requests for items below the reorder point.",
+      "Assigned bin locations to new product lines in the stock system.",
+      "Performed weekly cycle counts of spare parts."
+    ],
+    "best": 2
+  },
+  {
+    "id": "audit-en-099",
+    "language": "en",
+    "posting": "Video editor\nExperience adding subtitles to video is essential.",
+    "quote": "Experience adding subtitles to video is essential.",
+    "level": "required",
+    "lines": [
+      "Adjusted voice levels and removed background noise in recorded lessons.",
+      "Added timed captions to training videos.",
+      "Cut short clips from longer interviews for the recruitment team."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-100",
+    "language": "en",
+    "posting": "Dental office assistant\nExperience sterilizing dental instruments would be welcome.",
+    "quote": "Experience sterilizing dental instruments would be welcome.",
+    "level": "preferred",
+    "lines": [
+      "Checked the supply cabinet for gloves and other disposable items.",
+      "Sterilized dental tools in an autoclave after each visit.",
+      "Set up the reception area and printed the day's appointment list."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-101",
+    "language": "en",
+    "posting": "IT support assistant\nHands-on experience resetting user passwords is required.",
+    "quote": "Hands-on experience resetting user passwords is required.",
+    "level": "required",
+    "lines": [
+      "Kept a register of laptop loans and returns.",
+      "Reset staff passwords after checking caller identity on the help desk.",
+      "Installed printer drivers for new hires in two offices."
+    ],
+    "best": 1
+  },
+  {
+    "id": "audit-en-102",
+    "language": "en",
+    "posting": "Logistics assistant\nCandidates need experience preparing shipping documents for air or sea freight.",
+    "quote": "Candidates need experience preparing shipping documents for air or sea freight.",
+    "level": "alternative",
+    "lines": [
+      "Planned routes for local bicycle couriers.",
+      "Checked vehicle mileage reports for the van fleet.",
+      "Counted cartons delivered to the warehouse each morning."
+    ],
+    "best": null
+  },
+  {
+    "id": "audit-en-103",
+    "language": "en",
+    "posting": "Data entry clerk\nPrior work checking scanned forms for transcription errors is an advantage.",
+    "quote": "Prior work checking scanned forms for transcription errors is an advantage.",
+    "level": "preferred",
+    "lines": [
+      "Compared typed application records with scanned originals and corrected mistakes.",
+      "Filed completed paperwork by submission date.",
+      "Sent applicants reminders about missing signatures."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-104",
+    "language": "en",
+    "posting": "Store cashier\nPrevious experience balancing a cash drawer is essential.",
+    "quote": "Previous experience balancing a cash drawer is essential.",
+    "level": "required",
+    "lines": [
+      "Counted the till against recorded sales at closing.",
+      "Helped shoppers redeem discount codes at self-checkout.",
+      "Collected online pickup orders from the stockroom for waiting customers."
+    ],
+    "best": 0
+  },
+  {
+    "id": "audit-en-105",
+    "language": "en",
+    "posting": "Project assistant\nApplicants must have tracked project tasks using either Asana or Trello.",
+    "quote": "Applicants must have tracked project tasks using either Asana or Trello.",
+    "level": "alternative",
+    "lines": [
+      "Memantau status tugas proyek di papan Trello.",
+      "Menulis ringkasan hasil rapat mingguan untuk klien.",
+      "Mengumpulkan kuitansi pembelian bahan untuk laporan biaya proyek."
+    ],
+    "best": 0
+  }
+]

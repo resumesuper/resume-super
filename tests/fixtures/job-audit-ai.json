@@ -1,0 +1,2816 @@
+[
+  {
+    "id": "audit-en-001",
+    "cost": 650991,
+    "requirements": [
+      {
+        "quote": "Prior experience handling billing complaints is preferred.",
+        "level": "preferred",
+        "phrase": "Handled billing complaints",
+        "translation": "Mengelola komplain pembayaran"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-002",
+    "cost": 687632,
+    "requirements": [
+      {
+        "quote": "Experience sending newsletters through Mailchimp or Brevo is required.",
+        "level": "unclear",
+        "phrase": "send newsletters via Mailchimp",
+        "translation": "mengirim newsletter melalui Mailchimp"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-003",
+    "cost": 970524,
+    "requirements": [
+      {
+        "quote": "Office administrator",
+        "level": "unclear",
+        "phrase": "performed administrative tasks",
+        "translation": "melakukan tugas administratif"
+      },
+      {
+        "quote": "Arrange travel for senior managers.",
+        "level": "preferred",
+        "phrase": "organized senior manager travel",
+        "translation": "mengatur perjalanan para manajer senior"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-004",
+    "cost": 983766,
+    "requirements": [
+      {
+        "quote": "Dispatch clerk",
+        "level": "required",
+        "phrase": "dispatch clerk duties",
+        "translation": "tugas karyawan pengiriman"
+      },
+      {
+        "quote": "You must have experience planning delivery routes.",
+        "level": "required",
+        "phrase": "planning delivery routes experience",
+        "translation": "pengalaman merencanakan jalur pengiriman"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-005",
+    "cost": 671307,
+    "requirements": [
+      {
+        "quote": "Set up workstations for incoming employees.",
+        "level": "unclear",
+        "phrase": "configured employee workstations",
+        "translation": "mengatur workstation untuk karyawan baru"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-006",
+    "cost": 618974,
+    "requirements": [
+      {
+        "quote": "Register attendees at the venue entrance.",
+        "level": "unclear",
+        "phrase": "registered attendees",
+        "translation": "mendaftar peserta"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-007",
+    "cost": 937599,
+    "requirements": [
+      { "quote": "Barista", "level": "unclear", "phrase": "Barista role", "translation": "posisi Barista" },
+      {
+        "quote": "Experience steaming milk for espresso drinks is a plus.",
+        "level": "preferred",
+        "phrase": "steamed milk for espresso",
+        "translation": "memasak susu untuk kopi es"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-008",
+    "cost": 635299,
+    "requirements": [
+      {
+        "quote": "Applicants must have supported users on either Windows or macOS.",
+        "level": "unclear",
+        "phrase": "provided technical support",
+        "translation": "memberikan dukungan teknis"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-009",
+    "cost": 657157,
+    "requirements": [
+      {
+        "quote": "Please include a link to your design portfolio with your application.",
+        "level": "required",
+        "phrase": "provide design portfolio link",
+        "translation": "tambahkan link portfolio desain"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-010",
+    "cost": 671941,
+    "requirements": [
+      {
+        "quote": "You should be able to make interactive prototypes in either Figma or Sketch.",
+        "level": "unclear",
+        "phrase": "create interactive prototypes",
+        "translation": "membuat prototipe interaktif"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-011",
+    "cost": 706407,
+    "requirements": [
+      {
+        "quote": "You must have managed product listings in Shopify or WooCommerce.",
+        "level": "unclear",
+        "phrase": "managed product listings",
+        "translation": "menyelenggarakan pengelolaan daftar produk"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-012",
+    "cost": 654074,
+    "requirements": [
+      {
+        "quote": "You must be able to deploy websites to AWS.",
+        "level": "required",
+        "phrase": "deploy websites to AWS",
+        "translation": "mengdeploy situs ke AWS"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-013",
+    "cost": 633757,
+    "requirements": [
+      {
+        "quote": "We prefer candidates with experience tutoring students in math.",
+        "level": "preferred",
+        "phrase": "provided math tutoring",
+        "translation": "mengajar matematika"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-014",
+    "cost": 694707,
+    "requirements": [
+      {
+        "quote": "Candidates must be comfortable resolving merge conflicts in Git.",
+        "level": "required",
+        "phrase": "resolve Git merge conflicts",
+        "translation": "menyelesaikan konflik merge di Git"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-015",
+    "cost": 739966,
+    "requirements": [
+      {
+        "quote": "We accept experience building mobile apps with either Flutter or React Native.",
+        "level": "unclear",
+        "phrase": "require mobile app development experience",
+        "translation": "menginginkan pengalaman pengembangan aplikasi mobile"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-016",
+    "cost": 781507,
+    "requirements": [
+      {
+        "quote": "Book meeting rooms for internal events.",
+        "level": "unclear",
+        "phrase": "reservasi ruang perhitungan internal",
+        "translation": "menyewa ruang perhitungan internal untuk acara internal"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-017",
+    "cost": 684549,
+    "requirements": [
+      {
+        "quote": "You must be able to pack orders for shipment.",
+        "level": "unclear",
+        "phrase": "pack orders for shipment",
+        "translation": "memasang pesanan untuk pengiriman"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-018",
+    "cost": 964990,
+    "requirements": [
+      {
+        "quote": "Receptionist",
+        "level": "unclear",
+        "phrase": "performs receptionist duties",
+        "translation": "melakukan tugas receptionist"
+      },
+      {
+        "quote": "The role requires experience managing a shared calendar.",
+        "level": "preferred",
+        "phrase": "manages shared calendar",
+        "translation": "mengelola kalender berbagi"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-019",
+    "cost": 1029024,
+    "requirements": [
+      {
+        "quote": "Housekeeping attendant",
+        "level": "unclear",
+        "phrase": "performed housekeeping tasks",
+        "translation": "melakukan tugas pelayanan rumah tangga"
+      },
+      {
+        "quote": "Report damage in guest rooms to the maintenance team.",
+        "level": "required",
+        "phrase": "reported room damage",
+        "translation": "melaporkan kerusakan ruang tamu"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-020",
+    "cost": 994557,
+    "requirements": [
+      {
+        "quote": "Medical receptionist",
+        "level": "required",
+        "phrase": "booked patient appointments",
+        "translation": "mengatur jam kesimpuan pasien"
+      },
+      {
+        "quote": "You must have booked patient appointments by phone or through an online portal.",
+        "level": "unclear",
+        "phrase": "phone or online appointment booking",
+        "translation": "pemesanan telepon atau portal online"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-021",
+    "cost": 710399,
+    "requirements": [
+      {
+        "quote": "We require experience keeping attendance records.",
+        "level": "required",
+        "phrase": "maintain attendance records",
+        "translation": "menyisipkan catatan hadir-tidak hadir"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-022",
+    "cost": 924357,
+    "requirements": [
+      {
+        "quote": "Sales development representative",
+        "level": "unclear",
+        "phrase": "contacted prospects",
+        "translation": "menghubungi pelanggan potensial"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-023",
+    "cost": 683007,
+    "requirements": [
+      {
+        "quote": "Experience managing paid search ads is a must.",
+        "level": "required",
+        "phrase": "managed paid search ads",
+        "translation": "mengelola iklan pembayaran online"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-024",
+    "cost": 639924,
+    "requirements": [
+      {
+        "quote": "We need someone who has sourced candidates through LinkedIn or job fairs.",
+        "level": "unclear",
+        "phrase": "sourced candidates",
+        "translation": "mencari kandidat"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-025",
+    "cost": 654074,
+    "requirements": [
+      {
+        "quote": "We require experience taking payments by cash or card.",
+        "level": "unclear",
+        "phrase": "process cash payments",
+        "translation": "mengelola pembayaran tunai"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-026",
+    "cost": 675932,
+    "requirements": [
+      {
+        "quote": "You must have experience supervising children during outdoor play.",
+        "level": "required",
+        "phrase": "supervised children outdoors",
+        "translation": "menyesali anak di luar rumah"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-027",
+    "cost": 1064124,
+    "requirements": [
+      {
+        "quote": "Hotel reservations clerk",
+        "level": "unclear",
+        "phrase": "managed hotel reservations",
+        "translation": "menjaga pemesanan hotel"
+      },
+      {
+        "quote": "Experience handling bookings in Opera or Cloudbeds is required.",
+        "level": "unclear",
+        "phrase": "experience with Opera or Cloudbeds bookings",
+        "translation": "pengalaman dengan pemesanan di Opera atau Cloudbeds"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-028",
+    "cost": 620516,
+    "requirements": [
+      {
+        "quote": "Please apply through our online careers portal.",
+        "level": "unclear",
+        "phrase": "apply online",
+        "translation": "mengajukan secara online"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-029",
+    "cost": 642374,
+    "requirements": [
+      {
+        "quote": "Familiarity with bank reconciliation is preferred.",
+        "level": "preferred",
+        "phrase": "review bank statements",
+        "translation": "mengkaji laporan bank"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-030",
+    "cost": 639291,
+    "requirements": [
+      {
+        "quote": "Attach your most recent academic transcript.",
+        "level": "unclear",
+        "phrase": "submit academic transcript",
+        "translation": "kirim surat academic transcript"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-031",
+    "cost": 695341,
+    "requirements": [
+      {
+        "quote": "Accounts receivable clerk",
+        "level": "required",
+        "phrase": "follow up overdue invoices",
+        "translation": "mengikuti tagihan yang berlaju"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-032",
+    "cost": 679924,
+    "requirements": [
+      {
+        "quote": "Give students feedback on written assignments.",
+        "level": "required",
+        "phrase": "provide written assignment feedback",
+        "translation": "memberi umpan balik tugas tulis"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-033",
+    "cost": 985307,
+    "requirements": [
+      {
+        "quote": "Travel consultant",
+        "level": "required",
+        "phrase": "book flights",
+        "translation": "mengejar tiket penerbangan"
+      },
+      {
+        "quote": "The position requires experience booking flights for customers.",
+        "level": "required",
+        "phrase": "experience booking flights",
+        "translation": "pengalaman dalam mengejar tiket penerbangan"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-034",
+    "cost": 670399,
+    "requirements": [
+      {
+        "quote": "Familiarity with writing unit tests in Python would be a plus.",
+        "level": "preferred",
+        "phrase": "wrote unit tests in Python",
+        "translation": "menulis tes unit di Python"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-035",
+    "cost": 629132,
+    "requirements": [
+      {
+        "quote": "Provide two professional references when applying.",
+        "level": "required",
+        "phrase": "provide professional references",
+        "translation": "tunjukkan referensi profesional"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-036",
+    "cost": 642374,
+    "requirements": [
+      {
+        "quote": "Experience training new cashiers would be helpful.",
+        "level": "preferred",
+        "phrase": "trained new cashiers",
+        "translation": "melatih karyawan baru"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-037",
+    "cost": 654074,
+    "requirements": [
+      {
+        "quote": "You must know how to join tables in SQL.",
+        "level": "required",
+        "phrase": "join tables SQL",
+        "translation": "menggabungkan tabel SQL"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-038",
+    "cost": 1118907,
+    "requirements": [
+      {
+        "quote": "Accounts payable clerk",
+        "level": "required",
+        "phrase": "match invoices to purchase orders",
+        "translation": "menyetujui fakturan dengan surat pesanan pembelian"
+      },
+      {
+        "quote": "Experience matching invoices to purchase orders is mandatory.",
+        "level": "required",
+        "phrase": "experience matching invoices to purchase orders",
+        "translation": "pengalaman menyetujui fakturan dengan surat pesanan pembelian"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-039",
+    "cost": 670399,
+    "requirements": [
+      {
+        "quote": "You must have handled support requests in either Zendesk or Freshdesk.",
+        "level": "unclear",
+        "phrase": "handled support requests",
+        "translation": "mengelola permintaan dukungan"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-040",
+    "cost": 651624,
+    "requirements": [
+      {
+        "quote": "Candidates must have experience creating dashboards in either Tableau or Power BI.",
+        "level": "unclear",
+        "phrase": "created dashboards",
+        "translation": "membuat lataran data"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-041",
+    "cost": 645457,
+    "requirements": [
+      {
+        "quote": "You must have run A/B tests on landing pages.",
+        "level": "required",
+        "phrase": "conducted A/B tests",
+        "translation": "melakukan tes A/B"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-042",
+    "cost": 633757,
+    "requirements": [
+      {
+        "quote": "Prior experience preparing price quotations for clients is required.",
+        "level": "required",
+        "phrase": "prepared price quotes",
+        "translation": "membuat tagihan harga"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-043",
+    "cost": 637474,
+    "requirements": [
+      {
+        "quote": "Payroll clerk",
+        "level": "required",
+        "phrase": "Process payroll",
+        "translation": "Mengelola gaji"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-044",
+    "cost": 873566,
+    "requirements": [
+      {
+        "quote": "Content writer",
+        "level": "required",
+        "phrase": "write content",
+        "translation": "menulis konten"
+      },
+      {
+        "quote": "Experience optimizing articles for search engines is desirable.",
+        "level": "preferred",
+        "phrase": "optimize articles for SEO",
+        "translation": "optimalkan artikel untuk SEO"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-045",
+    "cost": 672849,
+    "requirements": [
+      {
+        "quote": "You must have experience checking employee timesheets.",
+        "level": "required",
+        "phrase": "checked employee timesheets",
+        "translation": "menguji jam kerja karyawan"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-046",
+    "cost": 662691,
+    "requirements": [
+      {
+        "quote": "Please send a link to a code sample.",
+        "level": "unclear",
+        "phrase": "send code sample link",
+        "translation": "kirim tautan contoh kode"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-047",
+    "cost": 665774,
+    "requirements": [
+      {
+        "quote": "A background in preparing files for print would be helpful.",
+        "level": "unclear",
+        "phrase": "prepared files for print",
+        "translation": "membuat file untuk cetakan"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-048",
+    "cost": 986849,
+    "requirements": [
+      {
+        "quote": "Dental receptionist",
+        "level": "unclear",
+        "phrase": "received patients calls",
+        "translation": "memanggil pelanggan untuk mengingat jam tanya"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-049",
+    "cost": 937599,
+    "requirements": [
+      {
+        "quote": "Receptionist",
+        "level": "unclear",
+        "phrase": "welcomes visitors",
+        "translation": "mengutamakan para pengunjung"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-050",
+    "cost": 684549,
+    "requirements": [
+      {
+        "quote": "Experience checking books out to students is a plus.",
+        "level": "unclear",
+        "phrase": "checked out books to students",
+        "translation": "mengambil buku kepada murid"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-051",
+    "cost": 645457,
+    "requirements": [
+      {
+        "quote": "Previous work recording voice-overs would be an advantage.",
+        "level": "preferred",
+        "phrase": "recorded voice overs",
+        "translation": "merekam overs suara"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-052",
+    "cost": 713482,
+    "requirements": [
+      {
+        "quote": "Experience coordinating job interviews would be an asset.",
+        "level": "preferred",
+        "phrase": "coordinated job interviews",
+        "translation": "mengkoordinasikan wawancara pekerjaan"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-053",
+    "cost": 674391,
+    "requirements": [
+      {
+        "quote": "A valid forklift operator certificate is required.",
+        "level": "required",
+        "phrase": "operated forklift",
+        "translation": "mengoperasikan forklift"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-054",
+    "cost": 977324,
+    "requirements": [
+      {
+        "quote": "Customer support representative",
+        "level": "required",
+        "phrase": "answered support requests",
+        "translation": "menjawab permintaan dukungan"
+      },
+      {
+        "quote": "We're looking for someone who has answered support requests by phone or live chat.",
+        "level": "unclear",
+        "phrase": "phone or live chat support",
+        "translation": "support melalui telepon atau live chat"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-055",
+    "cost": 642374,
+    "requirements": [
+      {
+        "quote": "You must have written copy for email campaigns.",
+        "level": "required",
+        "phrase": "written copy creation",
+        "translation": "membuat tulisan menulis"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-056",
+    "cost": 645457,
+    "requirements": [
+      {
+        "quote": "You must be able to build responsive pages with CSS.",
+        "level": "required",
+        "phrase": "build responsive pages",
+        "translation": "membuat halaman responsif"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-057",
+    "cost": 669766,
+    "requirements": [
+      {
+        "quote": "Bake bread for the breakfast buffet.",
+        "level": "unclear",
+        "phrase": "prepared breakfast bread",
+        "translation": "membuat roti untuk buffet pagi"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-058",
+    "cost": 683007,
+    "requirements": [
+      {
+        "quote": "You must have experience following food labeling procedures.",
+        "level": "required",
+        "phrase": "follow food labeling",
+        "translation": "mengikuti prosedur labeling makanan"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-059",
+    "cost": 681466,
+    "requirements": [
+      {
+        "quote": "Experience using handheld barcode scanners is preferred.",
+        "level": "preferred",
+        "phrase": "operated barcode scanner",
+        "translation": "mengoperasikan skanner kode barres"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-060",
+    "cost": 713482,
+    "requirements": [
+      {
+        "quote": "Experience building reusable components in React is required.",
+        "level": "required",
+        "phrase": "built reusable React components",
+        "translation": "membuat komponen React yang dapat digunakan ulang"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-061",
+    "cost": 629132,
+    "requirements": [
+      {
+        "quote": "You must have experience processing refunds.",
+        "level": "required",
+        "phrase": "processed refunds",
+        "translation": "mengproses pengembalian"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-062",
+    "cost": 608816,
+    "requirements": [
+      {
+        "quote": "Experience designing logos is a plus.",
+        "level": "unclear",
+        "phrase": "designed logos",
+        "translation": "desain logo"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-063",
+    "cost": 622057,
+    "requirements": [
+      {
+        "quote": "Experience writing standard operating procedures is a plus.",
+        "level": "unclear",
+        "phrase": "wrote SOPs",
+        "translation": "menulis SOP"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-064",
+    "cost": 672849,
+    "requirements": [
+      {
+        "quote": "Respond to comments on our social media channels.",
+        "level": "required",
+        "phrase": "Monitor social media comments",
+        "translation": "Memantau komentar di media sosial"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-065",
+    "cost": 661149,
+    "requirements": [
+      {
+        "quote": "Help small groups of pupils practice reading.",
+        "level": "unclear",
+        "phrase": "assisted reading practice",
+        "translation": "membantu latihan membaca"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-066",
+    "cost": 743957,
+    "requirements": [
+      {
+        "quote": "Document steps to reproduce defects found during testing.",
+        "level": "unclear",
+        "phrase": "document defect reproduction steps",
+        "translation": "menyunting langkah-langkah pemulai ulang kesalahan"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-067",
+    "cost": 618974,
+    "requirements": [
+      {
+        "quote": "Experience writing SQL queries is required.",
+        "level": "required",
+        "phrase": "wrote SQL queries",
+        "translation": "menulis query SQL"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-068",
+    "cost": 957915,
+    "requirements": [
+      {
+        "quote": "Warehouse clerk",
+        "level": "unclear",
+        "phrase": "performed warehouse duties",
+        "translation": "melakukan tugas gudang"
+      },
+      {
+        "quote": "Experience recording goods received in an inventory system is required.",
+        "level": "required",
+        "phrase": "recorded goods in inventory",
+        "translation": "merekam barang di stok"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-069",
+    "cost": 632216,
+    "requirements": [
+      {
+        "quote": "List your available shifts on the application form.",
+        "level": "required",
+        "phrase": "Provide shift availability",
+        "translation": "Tentukan shift tersedia"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-070",
+    "cost": 647907,
+    "requirements": [
+      {
+        "quote": "Compare price quotes from suppliers.",
+        "level": "required",
+        "phrase": "evaluate supplier pricing",
+        "translation": "mengukur harga suplai"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-071",
+    "cost": 641466,
+    "requirements": [
+      {
+        "quote": "You must be able to edit photos in either Photoshop or Affinity Photo.",
+        "level": "unclear",
+        "phrase": "edit photos Photoshop",
+        "translation": "mengedit foto di Photoshop"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-072",
+    "cost": 710399,
+    "requirements": [
+      {
+        "quote": "Prepare monthly profit and loss statements.",
+        "level": "required",
+        "phrase": "prepare monthly financial reports",
+        "translation": "membuat laporan keuntungan dan rugian bulanan"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-073",
+    "cost": 956374,
+    "requirements": [
+      {
+        "quote": "Medical records clerk",
+        "level": "unclear",
+        "phrase": "performed administrative tasks",
+        "translation": "melakukan tugas administratif"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-074",
+    "cost": 640832,
+    "requirements": [
+      {
+        "quote": "Include your salary expectations in the application.",
+        "level": "unclear",
+        "phrase": "state salary expectations",
+        "translation": "nyatakan harapan gaji"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-075",
+    "cost": 632216,
+    "requirements": [
+      {
+        "quote": "Experience publishing articles in WordPress is a plus.",
+        "level": "preferred",
+        "phrase": "published articles on WordPress",
+        "translation": "menulis artikel di WordPress"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-076",
+    "cost": 932065,
+    "requirements": [
+      {
+        "quote": "Customer support representative",
+        "level": "unclear",
+        "phrase": "Respond to customer inquiries",
+        "translation": "Mengatasi pertanyaan pelanggan"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-077",
+    "cost": 718107,
+    "requirements": [
+      {
+        "quote": "Experience escalating unresolved tickets to technical teams would be a plus.",
+        "level": "unclear",
+        "phrase": "escalate tickets to technical teams",
+        "translation": "melanjutkan tugas ke tim teknis"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-078",
+    "cost": 650991,
+    "requirements": [
+      {
+        "quote": "Replenish shelves throughout the day.",
+        "level": "unclear",
+        "phrase": "restock shelves",
+        "translation": "mengisi meja stok"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-079",
+    "cost": 662691,
+    "requirements": [
+      {
+        "quote": "Experience checking patients' insurance eligibility is desirable.",
+        "level": "preferred",
+        "phrase": "verified insurance coverage",
+        "translation": "verifikasi pemadaman jasa pasien"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-080",
+    "cost": 632216,
+    "requirements": [
+      {
+        "quote": "Hands-on experience developing Android apps is essential.",
+        "level": "required",
+        "phrase": "develop Android apps",
+        "translation": "membuat aplikasi Android"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-081",
+    "cost": 654074,
+    "requirements": [
+      {
+        "quote": "Interview customers to understand where they struggle during checkout.",
+        "level": "required",
+        "phrase": "conduct customer interviews",
+        "translation": "melakukan wawancara pelanggan"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-082",
+    "cost": 991474,
+    "requirements": [
+      {
+        "quote": "Hotel receptionist",
+        "level": "required",
+        "phrase": "greet guests",
+        "translation": "terimakasih kehadiran tamu"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-083",
+    "cost": 701782,
+    "requirements": [
+      {
+        "quote": "Walk new clients through their first setup.",
+        "level": "required",
+        "phrase": "guided initial client setup",
+        "translation": "mengajarkan pengaturan awal bagi client baru"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-084",
+    "cost": 665774,
+    "requirements": [
+      {
+        "quote": "Applicants must have managed a TikTok or YouTube channel.",
+        "level": "unclear",
+        "phrase": "managed TikTok channel",
+        "translation": "mengelola acak TikTok"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-085",
+    "cost": 679924,
+    "requirements": [
+      {
+        "quote": "Remove duplicate entries from customer datasets.",
+        "level": "unclear",
+        "phrase": "remove duplicate customer entries",
+        "translation": "hapus entri pelanggan yang duplikat"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-086",
+    "cost": 672849,
+    "requirements": [
+      {
+        "quote": "Experience using pivot tables in Excel is preferred.",
+        "level": "preferred",
+        "phrase": "Utilized pivot tables in Excel",
+        "translation": "Menggunakan tabel pivot di Excel"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-087",
+    "cost": 957915,
+    "requirements": [
+      {
+        "quote": "Restaurant host",
+        "level": "unclear",
+        "phrase": "greet guests",
+        "translation": "mengutip tamu"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-088",
+    "cost": 669766,
+    "requirements": [
+      {
+        "quote": "Experience checking guests in is required.",
+        "level": "required",
+        "phrase": "checked guest check-in",
+        "translation": "mengotak data check-in tamu"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-089",
+    "cost": 652532,
+    "requirements": [
+      {
+        "quote": "Experience reviewing claim forms for completeness is desirable.",
+        "level": "preferred",
+        "phrase": "review claim forms",
+        "translation": "mengkaji formulir klaim"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-090",
+    "cost": 691624,
+    "requirements": [
+      {
+        "quote": "Organize orientation sessions for new employees.",
+        "level": "required",
+        "phrase": "planned orientation sessions",
+        "translation": "mengatur sesi orientasi untuk pekerja baru"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-091",
+    "cost": 664232,
+    "requirements": [
+      {
+        "quote": "Visual merchandising experience would be an advantage.",
+        "level": "preferred",
+        "phrase": "arranged store displays",
+        "translation": "mengatur pameran toko"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-092",
+    "cost": 629132,
+    "requirements": [
+      {
+        "quote": "Upload your resume as a PDF.",
+        "level": "unclear",
+        "phrase": "upload resume PDF",
+        "translation": "unggah CV sebagai PDF"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-093",
+    "cost": 1015782,
+    "requirements": [
+      {
+        "quote": "Restaurant server",
+        "level": "unclear",
+        "phrase": "serve food at restaurant",
+        "translation": "melayani makanan di restoran"
+      },
+      {
+        "quote": "Experience taking food orders at tables is essential.",
+        "level": "required",
+        "phrase": "take food orders at tables",
+        "translation": "mengambil pesanan makanan di meja"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-094",
+    "cost": 943132,
+    "requirements": [
+      {
+        "quote": "Office clerk",
+        "level": "unclear",
+        "phrase": "performed office duties",
+        "translation": "melaksanakan tugas kantor"
+      },
+      {
+        "quote": "Experience handling incoming mail is a plus.",
+        "level": "preferred",
+        "phrase": "handled incoming mail",
+        "translation": "mengelola pos masuk"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-095",
+    "cost": 1061040,
+    "requirements": [
+      {
+        "quote": "Hospital ward clerk",
+        "level": "unclear",
+        "phrase": "performs administrative tasks",
+        "translation": "melaksanakan tugas administratif"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-096",
+    "cost": 686091,
+    "requirements": [
+      {
+        "quote": "We'd prefer someone who has scheduled posts for Instagram.",
+        "level": "preferred",
+        "phrase": "scheduled Instagram posts",
+        "translation": "menjadikan postingan Instagram sesuai jadwal"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-097",
+    "cost": 662691,
+    "requirements": [
+      {
+        "quote": "Prior experience preparing expense reports is a must.",
+        "level": "required",
+        "phrase": "prepared expense reports",
+        "translation": "membuat laporan pengeluaran"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-098",
+    "cost": 981315,
+    "requirements": [
+      {
+        "quote": "Inventory clerk",
+        "level": "unclear",
+        "phrase": "performed inventory tasks",
+        "translation": "melakukan tugas stok"
+      },
+      {
+        "quote": "Applicants need experience with either cycle counts or full physical inventories.",
+        "level": "unclear",
+        "phrase": "experienced in inventory counting",
+        "translation": "berpengalaman dalam penghitungan stok"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-099",
+    "cost": 872024,
+    "requirements": [
+      {
+        "quote": "Video editor",
+        "level": "required",
+        "phrase": "edit videos",
+        "translation": "mengedit video"
+      },
+      {
+        "quote": "Experience adding subtitles to video is essential.",
+        "level": "required",
+        "phrase": "add subtitles to videos",
+        "translation": "menambahkan subtitle ke video"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-100",
+    "cost": 703324,
+    "requirements": [
+      {
+        "quote": "Experience sterilizing dental instruments would be welcome.",
+        "level": "unclear",
+        "phrase": "sterilized dental instruments",
+        "translation": "mengsterilisasi alat gigi"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-101",
+    "cost": 642374,
+    "requirements": [
+      {
+        "quote": "Hands-on experience resetting user passwords is required.",
+        "level": "required",
+        "phrase": "reset user passwords",
+        "translation": "mereset sandi pengguna"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-102",
+    "cost": 657157,
+    "requirements": [
+      {
+        "quote": "Candidates need experience preparing shipping documents for air or sea freight.",
+        "level": "unclear",
+        "phrase": "prepared shipping documents",
+        "translation": "membuat dokumen pengiriman"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-103",
+    "cost": 950840,
+    "requirements": [
+      {
+        "quote": "Data entry clerk",
+        "level": "required",
+        "phrase": "perform data entry",
+        "translation": "melakukan pengisian data"
+      },
+      {
+        "quote": "Prior work checking scanned forms for transcription errors is an advantage.",
+        "level": "preferred",
+        "phrase": "check scanned forms",
+        "translation": "menguji bentuk yang didigitalisasi"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-104",
+    "cost": 662691,
+    "requirements": [
+      {
+        "quote": "Previous experience balancing a cash drawer is essential.",
+        "level": "required",
+        "phrase": "balanced cash drawer",
+        "translation": "mengelola drawer uang tunai"
+      }
+    ]
+  },
+  {
+    "id": "audit-en-105",
+    "cost": 700874,
+    "requirements": [
+      {
+        "quote": "Applicants must have tracked project tasks using either Asana or Trello.",
+        "level": "unclear",
+        "phrase": "tracked project tasks",
+        "translation": "menyuruh pengumpulan tugas proyek"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-001",
+    "cost": 1305474,
+    "requirements": [
+      {
+        "quote": "Penata Visual Toko",
+        "level": "required",
+        "phrase": "Design store display",
+        "translation": "Merancang tampilan toko"
+      },
+      {
+        "quote": "Mengatur tampilan etalase sesuai tema promosi musiman.",
+        "level": "preferred",
+        "phrase": "Arrange seasonal display",
+        "translation": "Mengatur tampilan sesuai promosi musiman"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-002",
+    "cost": 682099,
+    "requirements": [
+      {
+        "quote": "Menjalankan siaran langsung untuk mengenalkan produk baru.",
+        "level": "unclear",
+        "phrase": "hosted live broadcast",
+        "translation": "melaksanakan acara langsung"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-003",
+    "cost": 678107,
+    "requirements": [
+      {
+        "quote": "Wajib terbiasa mencatat peminjaman dan pengembalian buku.",
+        "level": "required",
+        "phrase": "record book loans",
+        "translation": "mengcatat pinjaman buku"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-004",
+    "cost": 1088157,
+    "requirements": [
+      {
+        "quote": "Desainer Produk Digital",
+        "level": "required",
+        "phrase": "Design digital products",
+        "translation": "Mendesain produk digital"
+      },
+      {
+        "quote": "Kandidat yang pernah melakukan uji kegunaan dengan pengguna akan diutamakan.",
+        "level": "preferred",
+        "phrase": "Prioritize candidates who conducted usability testing with users",
+        "translation": "Mendahului kandidat yang melakukan uji kegunaan dengan pengguna"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-005",
+    "cost": 1114007,
+    "requirements": [
+      {
+        "quote": "Lowongan Tutor Matematika",
+        "level": "required",
+        "phrase": "Math tutor required",
+        "translation": "Turun tutorial matematika diperlukan"
+      },
+      {
+        "quote": "Wajib berpengalaman mengajar matematika tingkat SMP.",
+        "level": "required",
+        "phrase": "Experienced in teaching math at SMP level",
+        "translation": "Menyebut pengalaman mengajar matematika di tingkat SMP"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-006",
+    "cost": 678107,
+    "requirements": [
+      {
+        "quote": "Wajib bisa membuat tampilan web yang menyesuaikan ukuran layar.",
+        "level": "required",
+        "phrase": "Design responsive web layouts",
+        "translation": "Membuat desain web responsif"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-007",
+    "cost": 692257,
+    "requirements": [
+      {
+        "quote": "Diutamakan yang pernah membuat API untuk aplikasi seluler.",
+        "level": "preferred",
+        "phrase": "Developed mobile app API",
+        "translation": "Membuat API untuk aplikasi seluler"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-008",
+    "cost": 722732,
+    "requirements": [
+      {
+        "quote": "Gabungkan CV dan surat lamaran menjadi satu berkas.",
+        "level": "unclear",
+        "phrase": "combine CV and cover letter",
+        "translation": "gabungkan CV dan surat lamaran"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-009",
+    "cost": 785224,
+    "requirements": [
+      {
+        "quote": "Menjelaskan cara menukar barang yang ukurannya tidak sesuai.",
+        "level": "unclear",
+        "phrase": "explained how to exchange mismatched items",
+        "translation": "menerangkan cara mengganti barang yang ukurannya tidak sesuai"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-010",
+    "cost": 1313182,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Admin Pembelian.",
+        "level": "required",
+        "phrase": "procurement administrator needed",
+        "translation": "diperlukan administrator pembelian"
+      },
+      {
+        "quote": "Pernah membuat pesanan pembelian (PO) merupakan syarat wajib.",
+        "level": "required",
+        "phrase": "must have PO order experience",
+        "translation": "memiliki pengalaman membuat pesanan pembelian"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-011",
+    "cost": 1341482,
+    "requirements": [
+      {
+        "quote": "Barista",
+        "level": "required",
+        "phrase": "Prepare coffee beverages",
+        "translation": "Membuat kopi dan minuman panas lainnya"
+      },
+      {
+        "quote": "Bawa salinan ijazah saat datang ke wawancara.",
+        "level": "preferred",
+        "phrase": "Bring a copy of diploma",
+        "translation": "Bawakan salinan surat lulusan"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-012",
+    "cost": 655616,
+    "requirements": [
+      {
+        "quote": "Wajib pernah melakukan stok opname.",
+        "level": "required",
+        "phrase": "performed stock take",
+        "translation": "melakukan penambahan stok"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-013",
+    "cost": 1548998,
+    "requirements": [
+      {
+        "quote": "Kami membuka lowongan untuk posisi Staf Bimbingan Belajar.",
+        "level": "required",
+        "phrase": "Open position for Learning Guidance Staff",
+        "translation": "Membuka lowongan untuk posisi Staf Bimbingan Belajar"
+      },
+      {
+        "quote": "Menyampaikan perkembangan belajar siswa kepada orang tua secara berkala.",
+        "level": "preferred",
+        "phrase": "Communicate student learning progress to parents regularly",
+        "translation": "Mengingatkan perkembangan belajar siswa kepada orang tua secara berkala"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-014",
+    "cost": 756924,
+    "requirements": [
+      {
+        "quote": "Calon staf perlu menguasai minimal satu aplikasi akuntansi, Accurate atau Jurnal.",
+        "level": "unclear",
+        "phrase": "required proficiency in at least one accounting software",
+        "translation": "mampu menggunakan software akuntansi minimal satu"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-015",
+    "cost": 1390457,
+    "requirements": [
+      {
+        "quote": "Kami membuka lowongan untuk posisi Asisten Pelatihan.",
+        "level": "required",
+        "phrase": "Open training assistant position",
+        "translation": "Membuka lowongan posisi Asisten Pelatihan"
+      },
+      {
+        "quote": "Pengalaman memfasilitasi orientasi pegawai baru menjadi nilai tambah.",
+        "level": "preferred",
+        "phrase": "Facilitate new employee orientation",
+        "translation": "Mengfacilitasikan orientasi pegawai baru"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-016",
+    "cost": 1094324,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Asisten Guru.",
+        "level": "required",
+        "phrase": "Hire a teacher assistant",
+        "translation": "Menyuruh Asisten Guru"
+      },
+      {
+        "quote": "Pengalaman mendampingi siswa dalam kegiatan praktikum sains menjadi nilai tambah.",
+        "level": "preferred",
+        "phrase": "Experience assisting students in science practice activities",
+        "translation": "Berpengalaman membantu siswa dalam kegiatan praktikum sains"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-017",
+    "cost": 683641,
+    "requirements": [
+      {
+        "quote": "Tuliskan kode posisi CS01 pada subjek email lamaran.",
+        "level": "unclear",
+        "phrase": "write CS01 position code",
+        "translation": "menulis kode posisi CS01"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-018",
+    "cost": 683641,
+    "requirements": [
+      {
+        "quote": "Isi formulir pendaftaran paling lambat hari Jumat.",
+        "level": "instruction",
+        "phrase": "complete registration form",
+        "translation": "lengkapkan formulir pendaftaran"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-019",
+    "cost": 948115,
+    "requirements": [
+      {
+        "quote": "Kami membuka lowongan untuk posisi Petugas Layanan Nasabah.",
+        "level": "unclear",
+        "phrase": "Handle customer service",
+        "translation": "Mengelola pelayanan pelanggan"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-020",
+    "cost": 712574,
+    "requirements": [
+      {
+        "quote": "Harus terbiasa membuat jadwal produksi mingguan.",
+        "level": "unclear",
+        "phrase": "prepare weekly production schedule",
+        "translation": "membuat jadwal produksi mingguan"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-021",
+    "cost": 1066299,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Asisten Akuntan.",
+        "level": "required",
+        "phrase": "Accountant assistant needed",
+        "translation": "Dibutuhkan Asisten Akuntan"
+      },
+      {
+        "quote": "Harus sudah pernah menyusun laporan arus kas.",
+        "level": "required",
+        "phrase": "Experience in preparing cash flow report",
+        "translation": "Sudah pernah menyusun laporan arus kas"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-022",
+    "cost": 759374,
+    "requirements": [
+      {
+        "quote": "Diutamakan yang pernah mengingatkan pasien tentang jadwal kontrol.",
+        "level": "preferred",
+        "phrase": "reminded patients of follow-up appointments",
+        "translation": "mengingatkan pasien tentang jam kontrol berikutnya"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-023",
+    "cost": 710124,
+    "requirements": [
+      {
+        "quote": "Menguji dua versi judul email untuk melihat mana yang lebih sering dibuka.",
+        "level": "unclear",
+        "phrase": "tested two email subject versions",
+        "translation": "menguji dua versi judul email"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-024",
+    "cost": 749216,
+    "requirements": [
+      {
+        "quote": "Pengalaman memasang iklan berbayar di Instagram lebih disukai.",
+        "level": "preferred",
+        "phrase": "Managed paid Instagram ads experience",
+        "translation": "Menyusun pengalaman dengan iklan Instagram bayi"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-025",
+    "cost": 646999,
+    "requirements": [
+      {
+        "quote": "Pengalaman membuat latte art lebih disukai.",
+        "level": "preferred",
+        "phrase": "created latte art",
+        "translation": "membuat latte art"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-026",
+    "cost": 1078632,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Petugas Kontrol Kualitas.",
+        "level": "required",
+        "phrase": "Quality Control Officer needed",
+        "translation": "Dibutuhkan Petugas Kontrol Kualitas"
+      },
+      {
+        "quote": "Harus bisa menggunakan jangka sorong atau mikrometer untuk mengukur komponen.",
+        "level": "unclear",
+        "phrase": "Operate caliper or micrometer",
+        "translation": "Mengoperasikan caliper atau mikrometer"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-027",
+    "cost": 1075549,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Admin Ekspor.",
+        "level": "required",
+        "phrase": "Admin Export needed",
+        "translation": "Dibutuhkan Admin Ekspor"
+      },
+      {
+        "quote": "Wajib bisa menyiapkan daftar kemasan untuk pengiriman ekspor.",
+        "level": "required",
+        "phrase": "Prepare packaging list for export shipment",
+        "translation": "Membuat daftar pemasangan untuk pengiriman ekspor"
+      }
+    ]
+  },
+  { "id": "audit-id-028", "cost": 1579474, "requirements": null },
+  { "id": "audit-id-029", "cost": 1156815, "requirements": null },
+  {
+    "id": "audit-id-030",
+    "cost": 713207,
+    "requirements": [
+      {
+        "quote": "Kandidat yang terbiasa memesan tiket perjalanan dinas lebih diutamakan.",
+        "level": "preferred",
+        "phrase": "Booked business class tickets",
+        "translation": "Membeli tiket perjalanan bisnis"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-031",
+    "cost": 752299,
+    "requirements": [
+      {
+        "quote": "Pengalaman menangani gangguan jaringan Wi-Fi kantor menjadi nilai tambah.",
+        "level": "preferred",
+        "phrase": "handled office Wi-Fi network issues",
+        "translation": "menangani gangguan jaringan Wi-Fi kantor"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-032",
+    "cost": 682099,
+    "requirements": [
+      {
+        "quote": "Wajib berpengalaman menulis unit test untuk kode JavaScript.",
+        "level": "required",
+        "phrase": "write unit tests for JavaScript code",
+        "translation": "menulis unit test untuk kode JavaScript"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-033",
+    "cost": 1024757,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Asisten Rekrutmen.",
+        "level": "required",
+        "phrase": "Recruitment Assistant needed",
+        "translation": "Dibutuhkan Asisten Rekrutmen"
+      },
+      {
+        "quote": "Mengatur jadwal wawancara antara pelamar dan kepala bagian.",
+        "level": "preferred",
+        "phrase": "Arrange interview schedule",
+        "translation": "Mengatur jadwal wawancara"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-034",
+    "cost": 1119265,
+    "requirements": [
+      {
+        "quote": "Kami membuka lowongan untuk posisi Staf Legal Junior.",
+        "level": "required",
+        "phrase": "open junior legal position position",
+        "translation": "membuka lowongan posisi Staf Legal Junior"
+      },
+      {
+        "quote": "Diutamakan berpengalaman meninjau isi kontrak sewa kantor.",
+        "level": "preferred",
+        "phrase": "experience evaluating office lease contracts preferred",
+        "translation": "berpengalaman meninjau isi kontrak sewa kantor"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-035",
+    "cost": 1109107,
+    "requirements": [
+      {
+        "quote": "Kami membuka lowongan untuk posisi Asisten Penjualan.",
+        "level": "required",
+        "phrase": "conduct sales prospecting calls",
+        "translation": "melakukan panggilan telepon untuk mencari pelanggan"
+      },
+      {
+        "quote": "Wajib pernah mencari calon pelanggan melalui panggilan telepon.",
+        "level": "required",
+        "phrase": "search for potential customers via phone calls",
+        "translation": "cari pelanggan melalui panggilan telepon"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-036",
+    "cost": 739057,
+    "requirements": [
+      {
+        "quote": "Harus bisa mengatur jadwal pengambilan sampel di rumah pasien.",
+        "level": "unclear",
+        "phrase": "schedule patient sample collection",
+        "translation": "mengatur pengumpulan sampel di rumah pasien"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-037",
+    "cost": 675024,
+    "requirements": [
+      {
+        "quote": "Harus mampu memantau tanggal kedaluwarsa obat.",
+        "level": "unclear",
+        "phrase": "monitor expired medication dates",
+        "translation": "melacak tanggal habis obat"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-038",
+    "cost": 986574,
+    "requirements": [
+      {
+        "quote": "Kami membuka lowongan untuk posisi Desainer Grafis.",
+        "level": "required",
+        "phrase": "design graphics",
+        "translation": "mendesain grafis"
+      },
+      {
+        "quote": "Wajib bisa membuat animasi dengan After Effects atau Blender.",
+        "level": "unclear",
+        "phrase": "create animations with After Effects or Blender",
+        "translation": "membuat animasi dengan After Effects atau Blender"
+      }
+    ]
+  },
+  { "id": "audit-id-039", "cost": 1098315, "requirements": null },
+  {
+    "id": "audit-id-040",
+    "cost": 718741,
+    "requirements": [
+      {
+        "quote": "Pengalaman menjalankan mesin pengemas otomatis menjadi keunggulan.",
+        "level": "preferred",
+        "phrase": "operated automatic packing machine",
+        "translation": "mengoperasikan mesin packing otomatis"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-041",
+    "cost": 686724,
+    "requirements": [
+      {
+        "quote": "Harus bisa menggambarkan alur proses kerja dalam bentuk diagram.",
+        "level": "unclear",
+        "phrase": "explain work process",
+        "translation": "menerangkan alur proses kerja"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-042",
+    "cost": 1086615,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Asisten Fotografer.",
+        "level": "required",
+        "phrase": "Aspiring Photographer needed",
+        "translation": "Dibutuhkan Asisten Fotografer"
+      },
+      {
+        "quote": "Wajib bisa mengolah foto dengan Lightroom atau Capture One.",
+        "level": "unclear",
+        "phrase": "Must process photos in Lightroom or Capture One",
+        "translation": "Harus memproses foto di Lightroom atau Capture One"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-043",
+    "cost": 673482,
+    "requirements": [
+      {
+        "quote": "Wajib berpengalaman menghitung upah lembur.",
+        "level": "required",
+        "phrase": "calculate overtime pay",
+        "translation": "menghitung upah lembur"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-044",
+    "cost": 686724,
+    "requirements": [
+      {
+        "quote": "Diutamakan yang mampu menggabungkan beberapa tabel dengan SQL.",
+        "level": "preferred",
+        "phrase": "combined tables using SQL",
+        "translation": "menggabungkan tabel menggunakan SQL"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-045",
+    "cost": 878824,
+    "requirements": [
+      {
+        "quote": "Wajib mampu mengurus pendaftaran pegawai ke BPJS Ketenagakerjaan.",
+        "level": "required",
+        "phrase": "manage employee registration to BPJS Ketenagakerjaan",
+        "translation": "mengelola pendaftaran karyawan ke BPJS Ketenagakerjaan"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-046",
+    "cost": 680557,
+    "requirements": [
+      {
+        "quote": "Pelamar harus bisa menyusun kalender konten bulanan.",
+        "level": "required",
+        "phrase": "create monthly content calendar",
+        "translation": "membuat kalender konten bulanan"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-047",
+    "cost": 737516,
+    "requirements": [
+      {
+        "quote": "Mengoordinasikan waktu pemasangan perlengkapan dengan vendor acara.",
+        "level": "unclear",
+        "phrase": "coordinate equipment setup timing",
+        "translation": "mengkoordinasikan waktu pengisian peralatan"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-048",
+    "cost": 646999,
+    "requirements": [
+      {
+        "quote": "Wajib mampu membuat notulen rapat.",
+        "level": "required",
+        "phrase": "take meeting minutes",
+        "translation": "membuat notulen rapat"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-049",
+    "cost": 754749,
+    "requirements": [
+      {
+        "quote": "Mengatur jadwal servis berkala untuk kendaraan perusahaan.",
+        "level": "unclear",
+        "phrase": "schedule regular vehicle maintenance",
+        "translation": "menyiapkan jadwal perawatan kendaraan rutin"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-050",
+    "cost": 1014599,
+    "requirements": [
+      {
+        "quote": "Kami membuka lowongan untuk posisi Staf Pengadaan.",
+        "level": "required",
+        "phrase": "Recruit procurement staff",
+        "translation": "Mengajukan staf pengadaan"
+      },
+      {
+        "quote": "Diutamakan mampu melakukan negosiasi harga dengan pemasok.",
+        "level": "preferred",
+        "phrase": "Negotiate prices with suppliers",
+        "translation": "Negosiasi harga dengan pemasok"
+      }
+    ]
+  },
+  { "id": "audit-id-051", "cost": 1236540, "requirements": null },
+  {
+    "id": "audit-id-052",
+    "cost": 1318715,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Asisten Humas.",
+        "level": "required",
+        "phrase": "Needed Public Relations Assistant",
+        "translation": "Dibutuhkan Asisten Humas"
+      },
+      {
+        "quote": "Pengalaman menulis siaran pers akan diutamakan.",
+        "level": "preferred",
+        "phrase": "Writing broadcast experience preferred",
+        "translation": "Penulisan acara pers diutamakan"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-053",
+    "cost": 632849,
+    "requirements": [
+      {
+        "quote": "Wajib bisa menggunakan pemindai barcode atau alat baca RFID.",
+        "level": "unclear",
+        "phrase": "use barcode scanner",
+        "translation": "menggunakan scanner barcode"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-054",
+    "cost": 1436624,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Staf Layanan Tamu Hotel.",
+        "level": "required",
+        "phrase": "Needed hotel reception staff",
+        "translation": "Dibutuhkan staf layanan tamu hotel"
+      },
+      {
+        "quote": "Membantu tamu mengatur transportasi dari bandara ke hotel.",
+        "level": "preferred",
+        "phrase": "Assisted guests with airport to hotel transport",
+        "translation": "Membantu tamu mengatur transportasi dari bandara ke hotel"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-055",
+    "cost": 1009974,
+    "requirements": [
+      {
+        "quote": "Kami membuka lowongan untuk posisi Staf Penjualan.",
+        "level": "unclear",
+        "phrase": "open sales staff position",
+        "translation": "membuka posisi Staf Penjualan"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-056",
+    "cost": 729807,
+    "requirements": [
+      {
+        "quote": "Menerima dan memproses pengajuan garansi produk.",
+        "level": "unclear",
+        "phrase": "received and processed product warranty claims",
+        "translation": "menerima dan mengelola klaim garansi produk"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-057",
+    "cost": 1049065,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Penulis Konten.",
+        "level": "required",
+        "phrase": "Write content required",
+        "translation": "Menulis konten yang diperlukan"
+      },
+      {
+        "quote": "Menyesuaikan artikel lama dengan kata kunci yang dicari pembaca.",
+        "level": "preferred",
+        "phrase": "Adapt old articles with sought keywords",
+        "translation": "Ubah artikel lama dengan kata kunci yang dicari"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-058",
+    "cost": 779691,
+    "requirements": [
+      {
+        "quote": "Menindaklanjuti tagihan pelanggan yang sudah lewat jatuh tempo.",
+        "level": "unclear",
+        "phrase": "follow up overdue customer invoices",
+        "translation": "mengikuti tagihan pelanggan yang melewati jatuh tempo"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-059",
+    "cost": 1062307,
+    "requirements": [
+      {
+        "quote": "Kami membuka lowongan untuk posisi Staf Pembelian Hotel.",
+        "level": "required",
+        "phrase": "performed hotel procurement staff duties",
+        "translation": "melaksanakan tanggung jawab Staf Pembelian Hotel"
+      },
+      {
+        "quote": "Wajib memiliki pengalaman menilai kinerja vendor.",
+        "level": "required",
+        "phrase": "assessed vendor performance",
+        "translation": "mengukur kinerja vendor"
+      }
+    ]
+  },
+  { "id": "audit-id-060", "cost": 1598882, "requirements": null },
+  {
+    "id": "audit-id-061",
+    "cost": 951474,
+    "requirements": [
+      {
+        "quote": "Lowongan Desainer Grafis",
+        "level": "required",
+        "phrase": "designer recruitment",
+        "translation": "pemecakan desainer grafis"
+      },
+      {
+        "quote": "Sertakan tautan portofolio saat mengirim lamaran.",
+        "level": "preferred",
+        "phrase": "include portfolio link",
+        "translation": "termasilkan link portofolio"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-062",
+    "cost": 728899,
+    "requirements": [
+      {
+        "quote": "Diutamakan pernah memproses pengembalian dana untuk pembelian daring.",
+        "level": "unclear",
+        "phrase": "processed online purchase refunds",
+        "translation": "mengelola pengembalian dana pembelian daring"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-063",
+    "cost": 992465,
+    "requirements": [
+      {
+        "quote": "Kami membuka lowongan untuk posisi Desainer Grafis Junior.",
+        "level": "required",
+        "phrase": "design graphics",
+        "translation": "menggambar grafis"
+      },
+      {
+        "quote": "Wajib menguasai setidaknya satu aplikasi desain vektor, yaitu CorelDRAW atau Adobe Illustrator.",
+        "level": "unclear",
+        "phrase": "proficient in vector design software",
+        "translation": "mampu menggunakan software desain vektor"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-064",
+    "cost": 715657,
+    "requirements": [
+      {
+        "quote": "Pelamar harus terbiasa menyusun rute pengantaran harian.",
+        "level": "unclear",
+        "phrase": "prepared daily escort routes",
+        "translation": "menerbangka jalur pengantaran harian"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-065",
+    "cost": 1107565,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Admin Rumah Sakit.",
+        "level": "required",
+        "phrase": "Manage hospital housekeeping",
+        "translation": "Mengelola kebersihan rumah sakit"
+      },
+      {
+        "quote": "Wajib menguasai proses pengajuan klaim ke asuransi swasta.",
+        "level": "required",
+        "phrase": "Handle private insurance claim processing",
+        "translation": "Mengelola proses pemberian klaim asuransi swasta"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-066",
+    "cost": 714116,
+    "requirements": [
+      {
+        "quote": "Membandingkan harga jual produk sejenis dari beberapa pesaing.",
+        "level": "unclear",
+        "phrase": "compared competitor product prices",
+        "translation": "mengbandingkan harga produk kompetitor"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-067",
+    "cost": 1048157,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Petugas Penerimaan Siswa.",
+        "level": "required",
+        "phrase": "Student receptionist",
+        "translation": "Petugas Penerimaan Siswa"
+      },
+      {
+        "quote": "Diutamakan pernah menyelenggarakan tur sekolah untuk calon siswa.",
+        "level": "preferred",
+        "phrase": "Organized school tours for prospective students",
+        "translation": "Mengadakan wisita sekolah bagi calon siswa"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-068",
+    "cost": 1129424,
+    "requirements": [
+      {
+        "quote": "Kami membuka lowongan untuk posisi Admin Logistik.",
+        "level": "required",
+        "phrase": "Admin Logistic position opening",
+        "translation": "Lowongan posisi Admin Logistik"
+      },
+      {
+        "quote": "Melacak kiriman yang belum tiba sampai melewati perkiraan waktu pengantaran.",
+        "level": "preferred",
+        "phrase": "Track shipments from dispatch to delivery estimate",
+        "translation": "Mengikuti pengiriman dari pengiriman hingga estimasi waktu pengantaran"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-069",
+    "cost": 705499,
+    "requirements": [
+      {
+        "quote": "Harus bisa menyusun rencana perjalanan wisata beberapa hari.",
+        "level": "unclear",
+        "phrase": "prepare travel itinerary",
+        "translation": "membuat rencana perjalanan wisata"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-070",
+    "cost": 1196540,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Staf Dukungan Teknis.",
+        "level": "required",
+        "phrase": "Technical Support Staff needed",
+        "translation": "Dibutuhkan Staf Dukungan Teknis"
+      },
+      {
+        "quote": "Wajib dapat memandu pelanggan memasang perangkat lunak dari jarak jauh.",
+        "level": "required",
+        "phrase": "Must guide customers to install software remotely",
+        "translation": "Harus mengarahkan pelanggan untuk menginstal perangkat lunak jarak jauh"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-071",
+    "cost": 664866,
+    "requirements": [
+      {
+        "quote": "Pengalaman membungkus kado untuk pelanggan akan diutamakan.",
+        "level": "preferred",
+        "phrase": "packaged customer gifts",
+        "translation": "mengemas kado pelanggan"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-072",
+    "cost": 644549,
+    "requirements": [
+      {
+        "quote": "Wajib punya pengalaman menyunting video pendek untuk TikTok.",
+        "level": "required",
+        "phrase": "edited short videos",
+        "translation": "mengedit video pendek"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-073",
+    "cost": 1053690,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Staf Teknologi Informasi.",
+        "level": "required",
+        "phrase": "Information Technology Staff needed",
+        "translation": "Dibutuhkan Staff Teknologi Informasi"
+      },
+      {
+        "quote": "Harus mampu memulihkan berkas dari salinan cadangan.",
+        "level": "required",
+        "phrase": "Ability to restore files from backups",
+        "translation": "Mampu merestorasi file dari backup"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-074",
+    "cost": 1090332,
+    "requirements": [
+      {
+        "quote": "Kami membuka lowongan untuk posisi Admin Kursus Bahasa.",
+        "level": "required",
+        "phrase": "handle new student enrollment",
+        "translation": "mengelola pendaftaran peserta kelas baru"
+      },
+      {
+        "quote": "Wajib mampu menangani pendaftaran peserta kelas baru.",
+        "level": "required",
+        "phrase": "manage new student enrollment",
+        "translation": "mengelola pendaftaran peserta kelas baru"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-075",
+    "cost": 1129424,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Petugas Tata Graha.",
+        "level": "required",
+        "phrase": "Needed Front Office Staff",
+        "translation": "Dibutuhkan Petugas Tata Graha"
+      },
+      {
+        "quote": "Pelamar wajib memiliki pengalaman menyiapkan kamar untuk tamu berikutnya.",
+        "level": "required",
+        "phrase": "Required experience in preparing rooms for guests",
+        "translation": "Diperlukan pengalaman dalam mempersiapkan ruang untuk tamu"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-076",
+    "cost": 1065390,
+    "requirements": [
+      {
+        "quote": "Kami membuka lowongan untuk posisi Admin Sekolah.",
+        "level": "unclear",
+        "phrase": "administer school position duties",
+        "translation": "menjalankan tanggung jawab posisi Admin Sekolah"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-077",
+    "cost": 928707,
+    "requirements": [
+      {
+        "quote": "Kami membuka lowongan untuk posisi Admin Marketplace.",
+        "level": "required",
+        "phrase": "admin marketplace duties",
+        "translation": "tugas admin marketplace"
+      },
+      {
+        "quote": "Wajib terbiasa memperbarui harga produk di toko daring.",
+        "level": "required",
+        "phrase": "regular product price updates",
+        "translation": "mengupdate harga produk secara rutin"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-078",
+    "cost": 614074,
+    "requirements": [
+      {
+        "quote": "Pelamar harus dapat menyunting video dengan Adobe Premiere Pro atau DaVinci Resolve.",
+        "level": "unclear",
+        "phrase": "edit videos",
+        "translation": "mengedit video"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-079",
+    "cost": 1050607,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Staf Penjualan Online.",
+        "level": "required",
+        "phrase": "Online Sales Staff needed",
+        "translation": "Dibutuhkan Staf Penjualan Online"
+      },
+      {
+        "quote": "Diutamakan pernah mengelola program afiliasi toko daring.",
+        "level": "preferred",
+        "phrase": "Managed online store affiliate program",
+        "translation": "Mengelola Program Afiliasi Toko Daring"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-080",
+    "cost": 1486507,
+    "requirements": [
+      {
+        "quote": "Kami membuka lowongan untuk posisi Analis Data Pemasaran.",
+        "level": "required",
+        "phrase": "Recruit Marketing Analyst position",
+        "translation": "Mengumurkan posisi Analis Data Pemasaran"
+      },
+      {
+        "quote": "Kemampuan memperkirakan penjualan dengan model deret waktu lebih disukai.",
+        "level": "preferred",
+        "phrase": "Preferred forecasting sales with time series model",
+        "translation": "Disukai kemampuan memperkirakan penjualan dengan model deret waktu"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-081",
+    "cost": 1034282,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Admin Personalia.",
+        "level": "required",
+        "phrase": "admin personnel needed",
+        "translation": "diperlukan admin personalia"
+      },
+      {
+        "quote": "Wajib memiliki pengalaman merekap kehadiran karyawan.",
+        "level": "required",
+        "phrase": "required experience in tracking employee attendance",
+        "translation": "wajib pengalaman dalam mengambil hadirnya karyawan"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-082",
+    "cost": 952382,
+    "requirements": [
+      {
+        "quote": "Diutamakan yang terbiasa menerima telepon dalam bahasa Inggris.",
+        "level": "preferred",
+        "phrase": "Preferred to handle phone calls in English",
+        "translation": "Disarankan untuk mengatur panggilan telepon dalam bahasa Inggris"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-083",
+    "cost": 681191,
+    "requirements": [
+      {
+        "quote": "Pengalaman memberikan pelatihan penggunaan aplikasi kepada klien lebih disukai.",
+        "level": "preferred",
+        "phrase": "Conducted software training",
+        "translation": "Mengajar pelatihan aplikasi"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-084",
+    "cost": 1456032,
+    "requirements": [
+      {
+        "quote": "Kami membuka lowongan untuk posisi Staf Penjualan Lapangan.",
+        "level": "required",
+        "phrase": "Hire field sales staff",
+        "translation": "Mengupas lowongan Staf Penjualan Lapangan"
+      },
+      {
+        "quote": "Mengunjungi toko mitra untuk mencatat kebutuhan stok berikutnya.",
+        "level": "preferred",
+        "phrase": "Visit merchant stores",
+        "translation": "Mengunjungi toko mitra untuk mencatat kebutuhan stok berikutnya"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-085",
+    "cost": 924990,
+    "requirements": [
+      {
+        "quote": "Kreator Konten",
+        "level": "required",
+        "phrase": "created accounts",
+        "translation": "membuat akun"
+      },
+      {
+        "quote": "Pelamar wajib bisa memotret produk untuk katalog.",
+        "level": "required",
+        "phrase": "photographed products for catalog",
+        "translation": "mengambil foto produk untuk katalog"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-086",
+    "cost": 1013965,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Guru Pendamping.",
+        "level": "required",
+        "phrase": "Required tutor",
+        "translation": "Dibutuhkan Guru Pendamping"
+      },
+      {
+        "quote": "Lampirkan hasil pindai transkrip nilai bersama CV.",
+        "level": "preferred",
+        "phrase": "Attach transcript results with CV",
+        "translation": "Ikutkan hasil pindai transkrip bersama CV"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-087",
+    "cost": 731349,
+    "requirements": [
+      {
+        "quote": "Pengalaman menggunakan aplikasi kasir Moka menjadi nilai plus.",
+        "level": "unclear",
+        "phrase": "experience using Moka cash register application",
+        "translation": "pengalaman menggunakan aplikasi kasir Moka"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-088",
+    "cost": 799099,
+    "requirements": [
+      {
+        "quote": "Wajib mampu menghitung dan mencocokkan uang tunai saat pergantian sif.",
+        "level": "required",
+        "phrase": "count and match cash payments during shift change",
+        "translation": "menghitung dan mencocokkan tunai saat ganti shift"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-089",
+    "cost": 698424,
+    "requirements": [
+      {
+        "quote": "Diutamakan pernah menyiapkan bahan masakan dalam porsi besar.",
+        "level": "preferred",
+        "phrase": "prepared large quantities of food",
+        "translation": "membuat banyak bahan makanan"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-090",
+    "cost": 943490,
+    "requirements": [
+      {
+        "quote": "Kami membuka lowongan untuk posisi Petugas Gudang.",
+        "level": "required",
+        "phrase": "operate forklift",
+        "translation": "mampu menggunakan forklift"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-091",
+    "cost": 813249,
+    "requirements": [
+      {
+        "quote": "Pengalaman memperagakan penggunaan alat rumah tangga menjadi nilai tambah.",
+        "level": "unclear",
+        "phrase": "experienced in promoting household appliance usage",
+        "translation": "berpengalaman dalam meningkatkan penggunaan alat rumah tangga"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-092",
+    "cost": 1203615,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Agen Pusat Bantuan.",
+        "level": "required",
+        "phrase": "Required Support Center Agent",
+        "translation": "Dibutuhkan Agen Pusat Bantuan"
+      },
+      {
+        "quote": "Pelamar harus terbiasa menggunakan Zendesk atau Freshdesk untuk menangani tiket bantuan.",
+        "level": "unclear",
+        "phrase": "Familiar with Zendesk or Freshdesk for handling support tickets",
+        "translation": "Mahir menggunakan Zendesk atau Freshdesk untuk menangani tiket bantuan"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-093",
+    "cost": 645457,
+    "requirements": [
+      {
+        "quote": "Membersihkan mesin espresso pada akhir hari.",
+        "level": "unclear",
+        "phrase": "clean espresso machine",
+        "translation": "membersihkan mesin espresso"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-094",
+    "cost": 696882,
+    "requirements": [
+      {
+        "quote": "Wajib terbiasa menyiapkan lembar latihan kosakata.",
+        "level": "required",
+        "phrase": "prepare vocabulary training sheets",
+        "translation": "membuat lembar latihan kata kerja"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-095",
+    "cost": 1063215,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Programmer Junior.",
+        "level": "required",
+        "phrase": "Hire Junior Programmer",
+        "translation": "Menyuruh Programmer Junior diangguni"
+      },
+      {
+        "quote": "Cantumkan tautan profil GitHub pada formulir lamaran.",
+        "level": "preferred",
+        "phrase": "Include GitHub profile link in application form",
+        "translation": "Tambahkan link profil GitHub pada formulir lamaran"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-096",
+    "cost": 656249,
+    "requirements": [
+      {
+        "quote": "Wajib bisa mengoperasikan salah satu sistem hotel, Opera atau VHP.",
+        "level": "unclear",
+        "phrase": "operate hotel system",
+        "translation": "mengoperasikan sistem hotel"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-097",
+    "cost": 672574,
+    "requirements": [
+      {
+        "quote": "Pelamar wajib berpengalaman menangani keluhan lewat obrolan langsung.",
+        "level": "required",
+        "phrase": "Handle customer complaints",
+        "translation": "Mengatasi keluhan pelanggan"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-098",
+    "cost": 1099857,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Staf Pelaporan.",
+        "level": "required",
+        "phrase": "Required Reporting Staff",
+        "translation": "Dibutuhkan Staf Pelaporan"
+      },
+      {
+        "quote": "Pelamar wajib mampu mengolah data dengan PivotTable di Excel.",
+        "level": "required",
+        "phrase": "Must be able to process data with PivotTable in Excel",
+        "translation": "Harus mampu mengolah data dengan PivotTable di Excel"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-099",
+    "cost": 724907,
+    "requirements": [
+      {
+        "quote": "Kandidat harus menguasai salah satu alat visualisasi data, Tableau atau Power BI.",
+        "level": "unclear",
+        "phrase": "proficient in data visualization tool",
+        "translation": "mampu menggunakan alat visualisasi data"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-100",
+    "cost": 759374,
+    "requirements": [
+      {
+        "quote": "Memeriksa apakah ada data pelanggan yang tercatat lebih dari sekali.",
+        "level": "unclear",
+        "phrase": "checked for duplicate customer records",
+        "translation": "mengacaukan rekam mesin pelanggan berulang"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-101",
+    "cost": 1448957,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Petugas Pendaftaran Klinik.",
+        "level": "required",
+        "phrase": "Required clinic registration staff",
+        "translation": "Dibutuhkan Petugas Pendaftaran Klinik"
+      },
+      {
+        "quote": "Memastikan kepesertaan BPJS pasien masih aktif sebelum pasien dilayani.",
+        "level": "preferred",
+        "phrase": "Verify BPJS patient eligibility before service",
+        "translation": "Verifikasi keaktifan BPJS pasien sebelum layanan"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-102",
+    "cost": 808624,
+    "requirements": [
+      {
+        "quote": "Kirimkan lamaran hanya melalui alamat email resmi klinik.",
+        "level": "instruction",
+        "phrase": "Send application only via clinic's official email address",
+        "translation": "Kirim lamaran hanya melalui alamat email klinik resmi"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-103",
+    "cost": 951474,
+    "requirements": [
+      {
+        "quote": "Dibutuhkan Admin Penjualan.",
+        "level": "unclear",
+        "phrase": "Manage sales administration",
+        "translation": "Mengelola administrasi penjualan"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-104",
+    "cost": 749849,
+    "requirements": [
+      {
+        "quote": "Mencatat permintaan khusus tamu terkait bahan makanan yang perlu dihindari.",
+        "level": "unclear",
+        "phrase": "recorded special guest requests",
+        "translation": "menghitung permintaan tamu khusus"
+      }
+    ]
+  },
+  {
+    "id": "audit-id-105",
+    "cost": 1009974,
+    "requirements": [
+      {
+        "quote": "Kami membuka lowongan untuk posisi Staf Administrasi.",
+        "level": "unclear",
+        "phrase": "open administrative position position",
+        "translation": "membuka posisi Staf Administrasi"
+      },
+      {
+        "quote": "Kirim CV dalam format PDF melalui portal karier perusahaan.",
+        "level": "instruction",
+        "phrase": "",
+        "translation": ""
+      }
+    ]
+  }
+]
