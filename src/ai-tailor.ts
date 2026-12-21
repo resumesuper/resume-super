@@ -23,6 +23,31 @@ type Options = {
 const say = (en: string, id: string) => (document.documentElement.lang === 'id' ? id : en)
 const linkOnly = /^(?:https?:\/\/|www\.)\S+$/i
 
+// The writer can check the original quote and the visible example together.
+export function reviewPrompt(row: Requirement, match: ReturnType<typeof rank>[number]) {
+  if (row.level === 'alternative')
+    return say('Which option does this example support?', 'Pilihan mana yang didukung oleh contoh ini?')
+  if (match.viaAI)
+    return say(
+      'Does the example fit the original job wording?',
+      'Apakah contoh ini sesuai dengan teks asli lowongan?',
+    )
+  if (match.conflict)
+    return say(
+      'The topic is similar. Did you do the same task?',
+      'Topiknya serupa. Apakah Anda melakukan tugas yang sama?',
+    )
+  if (match.close)
+    return say(
+      'Several examples are close. Which one best shows your work?',
+      'Beberapa contoh serupa. Mana yang paling jelas menunjukkan pekerjaan Anda?',
+    )
+  return say(
+    'Does this example show what you did yourself?',
+    'Apakah contoh ini menjelaskan pekerjaan yang Anda lakukan sendiri?',
+  )
+}
+
 function renderRequirements(slot: HTMLElement, rows: Requirement[], options: Options, ai: boolean) {
   const names: Record<Requirement['level'], string> = {
     required: say('Required', 'Wajib'),
@@ -80,9 +105,11 @@ function renderRequirements(slot: HTMLElement, rows: Requirement[], options: Opt
       )
       continue
     }
-    const hint = candidates[0].reasons.some(([name]) => name === 'Order processing')
-      ? say('What did you do after receiving an order?', 'Apa yang Anda lakukan setelah menerima pesanan?')
-      : say('Does your experience support this?', 'Apakah pengalaman Anda mendukung hal ini?')
+    const hint = candidates[0].uncertain
+      ? reviewPrompt(row, candidates[0])
+      : candidates[0].reasons.some(([name]) => name === 'Order processing')
+        ? say('What did you do after receiving an order?', 'Apa yang Anda lakukan setelah menerima pesanan?')
+        : say('Does your experience support this?', 'Apakah pengalaman Anda mendukung hal ini?')
     card.insertAdjacentHTML(
       'beforeend',
       '<small>' + say('Possible evidence', 'Contoh yang mungkin sesuai') + ' · ' + hint + '</small>',

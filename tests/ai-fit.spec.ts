@@ -64,6 +64,7 @@ test('Smart Fit waits for the last chosen example, stays out of print and clears
   const candidates = await compare(page)
   const watch = candidates.getByRole('button', { name: 'Watch with Smart Fit' })
   const confirm = candidates.getByRole('button', { name: 'Confirm match' })
+  await expect(page.locator('[data-job-local]')).toContainText('Several examples are close.')
   await expect(confirm).toHaveCount(2)
   await expect(watch).toHaveCount(0)
   await confirm.first().click()

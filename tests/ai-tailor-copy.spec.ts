@@ -257,6 +257,17 @@ test('Indonesian phone practice clears on exit and never creates a document', as
   await flow.locator('[data-sample]').click()
   await flow.locator('[data-compare]').click()
   await expect(rows(page).first().locator('blockquote')).toContainText('24 pesanan')
+  const first = rows(page).first()
+  await first.getByText('Bandingkan contoh lengkap', { exact: false }).click()
+  await expect(first.locator('[data-options] button')).toHaveCount(2)
+  const heading = first.locator('[data-options] button small').first()
+  expect(await heading.evaluate((el) => el.clientWidth / el.parentElement!.clientWidth)).toBeGreaterThan(0.75)
+  expect(await flow.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
+  await first.locator('[data-skip]').click()
+  await expect(first.locator('select')).toHaveValue('')
+  await expect(first.locator('blockquote')).toBeHidden()
+  await first.locator('summary').click()
+  await first.getByRole('button', { name: /24 pesanan/ }).click()
   await manual(page, 'Memeriksa 24 pesanan setiap pagi dan mencatat perubahan di lembar kerja.')
   expect(await flow.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
   await flow.locator('[data-review]').click()
@@ -264,6 +275,50 @@ test('Indonesian phone practice clears on exit and never creates a document', as
   await flow.locator('[data-finish]').click()
   await expect(flow).toHaveCount(0)
   await expect(page.locator('.doc-main')).toHaveCount(0)
+})
+
+test('keyboard search can choose a full unranked example privately and keep the original intact', async ({
+  page,
+}) => {
+  const sent: string[] = []
+  page.on('request', (req) => {
+    if (req.url().startsWith('http') && new URL(req.url()).port !== '4180') sent.push(req.url())
+  })
+  await prepare(page)
+  const bullets = page.locator('#resume [data-kind=work] .bullet .body')
+  const other =
+    'Worked with the warehouse team on the returns desk during the busy season to reconcile manifests.'
+  for (const text of ['Weighed boxes.', 'Set up displays.', 'Drove a van.', 'Collected tickets.', other]) {
+    await bullets.last().press('End')
+    await bullets.last().press('Enter')
+    await bullets.last().fill(text)
+  }
+  await expect(page.locator('#status')).toHaveText('Saved locally')
+  await local(page)
+  const card = rows(page).first()
+  await expect(rows(page).last().locator('summary')).toHaveCount(0)
+  await card.locator('summary').press('Enter')
+  const search = card.getByRole('searchbox')
+  await search.fill('private-search-only')
+  await expect(card.getByRole('status')).toContainText('No examples found')
+  await search.fill('MANIFESTS')
+  await card.getByRole('button', { name: /reconcile manifests/ }).press('Enter')
+  await expect(card.locator('select')).toBeFocused()
+  await expect(card.locator('blockquote')).toHaveText(other)
+  await expect(card.locator('[data-reason]')).toBeHidden()
+  const revised = 'Reconciled manifests at the warehouse returns desk.'
+  await manual(page, revised)
+  await card.locator('summary').press('Enter')
+  await expect(search).toHaveValue('')
+  await expect(card.locator('[aria-current=true]')).toContainText(revised)
+  await box(page).locator('[data-review]').press('Enter')
+  await expect(box(page).locator('[data-comparison] p')).toHaveText(other)
+  await expect(box(page).locator('[data-comparison] blockquote')).toHaveText(revised)
+  await expect(bullets.last()).toHaveText(other)
+  expect(JSON.stringify(await page.context().storageState({ indexedDB: true }))).not.toContain(
+    'private-search-only',
+  )
+  expect(sent).toEqual([])
 })
 
 test('a Lever link through a guest edit to a standard PDF keeps the application checklist private', async ({
@@ -449,6 +504,7 @@ test('a possible match from bilingual wording needs confirmation and stays local
   await expect(card).toContainText(wording.join(' / '))
   await expect(card.locator('blockquote')).toHaveText(original)
   await expect(card.locator('[data-reason]')).toContainText('Possible match from AI wording')
+  await expect(card.locator('[data-reason]')).toContainText('Does the example fit the original job wording?')
   const check = card.getByRole('checkbox')
   await expect(card.locator('[data-edit]')).toBeDisabled()
   await expect(card.locator('[data-rewrite]')).toBeDisabled()

@@ -1,5 +1,5 @@
 import { aiAvailable, onStatus } from './ai-session'
-import { tailor } from './ai-tailor'
+import { reviewPrompt, tailor } from './ai-tailor'
 import { negated } from './job-evidence'
 import { example as describeBullet, rank } from './job-ranking'
 import { localRequirements, type Requirement } from './job-requirements'
@@ -41,6 +41,69 @@ function bullets(draft: Draft) {
     }
   }
   return lines
+}
+// A native select truncates long examples, especially on a phone. Only build
+// the full list for an open comparison and use the same selection as the menu.
+function examplePicker(choice: HTMLSelectElement, lines: Line[], ranked: ReturnType<typeof rank>) {
+  const panel = document.createElement('details')
+  panel.className = 'copy-examples'
+  panel.innerHTML = `<summary>${t('Compare full examples', 'Bandingkan contoh lengkap')} (${lines.length})</summary>
+    <div>
+      <label class="copy-label" hidden>${t('Find in your resume', 'Cari di CV Anda')}<input type="search" class="ui-input" autocomplete="off" spellcheck="false"></label>
+      <div data-options></div>
+      <p role="status"></p>
+      <button type="button" class="ui-button ui-quiet" data-skip>${t('Skip this requirement', 'Lewati persyaratan ini')}</button>
+    </div>`
+  const search = $<HTMLInputElement>('input', panel)
+  const list = $('[data-options]', panel)
+  const status = $('[role=status]', panel)
+  $('label', panel).hidden = lines.length < 6
+  function choose(value: string) {
+    panel.open = false
+    if (choice.value !== value) {
+      choice.value = value
+      choice.dispatchEvent(new Event('change'))
+    }
+    choice.focus({ preventScroll: true })
+    choice.scrollIntoView({ block: 'center' })
+  }
+  $('[data-skip]', panel).onclick = () => choose('')
+  function draw() {
+    list.replaceChildren()
+    status.textContent = ''
+    if (!panel.open) {
+      search.value = ''
+      return
+    }
+    const query = search.value.trim().toLowerCase()
+    for (const { i } of ranked) {
+      const line = lines[i]
+      const text = line.change?.text ?? line.entry.lines[line.at]
+      if (query && !(line.label + ' ' + text).toLowerCase().includes(query)) continue
+      const button = document.createElement('button')
+      button.type = 'button'
+      const label = document.createElement('small')
+      const selected = choice.value === String(i)
+      const parts = [i + 1, line.label]
+      if (line.change) parts.push(t('Edited for this copy', 'Diedit untuk salinan ini'))
+      if (selected) {
+        parts.push(t('Selected', 'Dipilih'))
+        button.setAttribute('aria-current', 'true')
+      }
+      label.textContent = parts.join(' · ')
+      button.append(label, text)
+      button.onclick = () => choose(String(i))
+      list.append(button)
+    }
+    if (!list.childElementCount)
+      status.textContent = t('No examples found. Try another word.', 'Tidak ada contoh. Coba kata lain.')
+  }
+  panel.ontoggle = draw
+  search.oninput = draw
+  choice.closest('label')!.after(panel)
+  return () => {
+    if (panel.open) draw()
+  }
 }
 function practice() {
   const data = createResume(false)
@@ -344,14 +407,13 @@ export function startTailor(
     const choice = $<HTMLSelectElement>('select', card)
     choice.add(new Option(t('Skip this requirement', 'Lewati persyaratan ini'), ''))
     const extras = new Map<string, Line>()
-    if (!match || ranked[0]?.uncertain)
-      for (const { entry, label } of destinations) {
-        const value = 'add-' + extras.size
-        const addition = { entry, label, added: true, at: -1, keys: describeBullet('') }
-        extras.set(value, addition)
-        additions.push(addition)
-        choice.add(new Option(t('New bullet · ', 'Poin baru · ') + label.slice(0, 80), value))
-      }
+    for (const { entry, label } of destinations) {
+      const value = 'add-' + extras.size
+      const addition = { entry, label, added: true, at: -1, keys: describeBullet('') }
+      extras.set(value, addition)
+      additions.push(addition)
+      choice.add(new Option(t('New bullet · ', 'Poin baru · ') + label.slice(0, 80), value))
+    }
     for (const { i } of ranked) {
       const line = lines[i]
       choice.add(
@@ -362,6 +424,8 @@ export function startTailor(
       )
     }
     if (match) choice.value = String(ranked[0].i)
+    const refreshPicker =
+      lines.length > 1 || (lines.length === 1 && !match) ? examplePicker(choice, lines, ranked) : undefined
     const current = () =>
       choice.value === '' ? undefined : (extras.get(choice.value) ?? lines[Number(choice.value)])
     const undo = $('[data-revert]', card)
@@ -370,6 +434,7 @@ export function startTailor(
     const check = $('[data-check-match]', card)
     const confirmed = $<HTMLInputElement>('input', check)
     function render() {
+      refreshPicker?.()
       const line = current()
       $('[data-candidate]', card).hidden = !line
       if (!line) return
@@ -408,7 +473,8 @@ export function startTailor(
           : result.uncertain
             ? t('Check this possible match', 'Periksa kemungkinan kecocokan ini')
             : t('Related to', 'Terkait')
-        reason.textContent = [label, ...labels].join(' · ')
+        const summary = [label, ...labels].join(' · ')
+        reason.textContent = result.uncertain ? summary + ' · ' + reviewPrompt(row, result) : summary
       }
       reason.hidden = !reason.textContent
     }

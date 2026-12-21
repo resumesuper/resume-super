@@ -21,6 +21,9 @@ test('postings count once, quote both languages and surface one visible line wit
   await line.fill(text)
   await expect(page.locator('#status')).toHaveText('Saved locally')
   const dialog = await open(page)
+  // WebKit can focus the dialog before fetching its self-hosted font.
+  // Observe every request from the first posting edit through comparison.
+  await page.evaluate(() => document.fonts.ready)
   const requests: string[] = []
   page.on('request', (r) => requests.push(r.url()))
   await dialog

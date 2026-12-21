@@ -193,6 +193,54 @@
   background: var(--ui-mint);
   color: var(--ui-teal);
 }
+#tailor-copy .copy-examples summary {
+  color: var(--ui-blue);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 10px 0;
+  min-height: 42px;
+}
+#tailor-copy .copy-examples > div {
+  background: var(--ui-canvas);
+  border-radius: 12px;
+  padding: 10px;
+}
+#tailor-copy .copy-examples label {
+  margin: 0 0 8px;
+}
+#tailor-copy .copy-examples [data-options] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  max-height: 46dvh;
+  overflow: auto;
+  padding: 4px;
+}
+#tailor-copy [data-options] button {
+  display: block;
+  width: 100%;
+  text-align: start;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-line);
+  border-radius: 10px;
+  color: var(--ui-ink);
+  padding: 10px 12px;
+  font: inherit;
+  cursor: pointer;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#tailor-copy [data-options] button:is([aria-current], :hover) {
+  border-color: var(--ui-blue);
+  background: var(--ui-tint);
+}
+#tailor-copy [data-options] small {
+  display: block;
+  margin-bottom: 4px;
+}
+#tailor-copy .copy-examples p:empty {
+  margin: 0;
+}
 #tailor-copy [data-rewrite] {
   color: var(--ui-blue);
   background: var(--ui-tint);
