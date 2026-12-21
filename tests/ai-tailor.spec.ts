@@ -192,7 +192,7 @@ test('a long Greenhouse posting stays intact, shares only a highlighted passage 
     })
   })
   const load = async () => {
-    await page.getByRole('button', { name: 'Import Greenhouse link' }).click()
+    await page.getByRole('button', { name: 'Import job link' }).click()
     await page
       .getByLabel('Public job link')
       .fill('https://job-boards.greenhouse.io/example/jobs/123456?source=discard')

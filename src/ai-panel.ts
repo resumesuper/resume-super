@@ -32,6 +32,8 @@ type Options<K extends keyof Results> = {
   label: string
   fields: AIField[]
   excerpt?: () => string
+  shorten?: (text: string) => { context: string; quote: string }[]
+  hasContent?: (text: string) => boolean
   // Rewriting opens its own dialog. The only request built from a resume
   // needs an editable preview and fresh consent for this exact submission.
   rewrite?: {
@@ -47,7 +49,18 @@ type Options<K extends keyof Results> = {
     close: () => void
   }
   isCurrent?: () => boolean
-  onResult: (data: Results[K], slot: HTMLElement) => void
+  onResult: (data: Results[K], slot: HTMLElement, sentExcerpt?: string) => void
+}
+
+function validExcerpt(text: string) {
+  return (
+    !!text &&
+    text.length <= 2200 &&
+    new TextEncoder().encode(text).length <= 4096 &&
+    !/@|:\/\/|www\.|[<>\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ud800-\udfff\ufeff]|\b[a-z0-9-]+\.(?:com|org|net|id|io|co|dev|edu|gov|app|me|jobs|ly)\b|(?:\d[ ()+.-]*){8}|\S{241}/iu.test(
+      text,
+    )
+  )
 }
 export function mountAI<K extends keyof Results>(host: HTMLElement, options: Options<K>): () => void {
   if (!aiAvailable) return () => {}
@@ -149,6 +162,46 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     const excerpt = analyze ? box.querySelector('textarea') : null
     if (excerpt) excerpt.value = pendingExcerpt ?? options.excerpt?.() ?? ''
     pendingExcerpt = undefined
+    const shorten = document.createElement('button')
+    let priorText = ''
+    if (excerpt && options.shorten) {
+      shorten.className = 'ui-button'
+      shorten.type = 'button'
+      excerpt.parentElement!.after(shorten)
+      shorten.onclick = () => {
+        // Work only from the edited text. Never restore a pre-redaction
+        // value from the original posting or submit the result on click.
+        const current = excerpt.value
+        if (priorText) {
+          excerpt.value = priorText
+          priorText = ''
+        } else {
+          let next = ''
+          let lastHeading = ''
+          for (const { context, quote } of options.shorten!(current)) {
+            const candidate = [next, context !== lastHeading ? context : '', quote].filter(Boolean).join('\n')
+            if (validExcerpt(candidate)) {
+              next = candidate
+              lastHeading = context
+            }
+          }
+          if (!next || next === current) {
+            status.textContent = t(
+              'Select a shorter passage from the posting.',
+              'Pilih kutipan yang lebih singkat dari lowongan.',
+            )
+            excerpt.focus()
+            return
+          }
+          priorText = current
+          excerpt.value = next
+        }
+        changed()
+        excerpt.focus()
+        excerpt.setSelectionRange(0, 0)
+        excerpt.scrollTop = 0
+      }
+    }
     const selects = Array.from(box.querySelectorAll('select'))
     const review = options.rewrite?.prepare($('[data-rewrite-request]', box), changed, update)
     function update() {
@@ -163,23 +216,24 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
         return
       }
       const text = excerpt?.value.trim() ?? ''
-      const invalid =
-        !!excerpt &&
-        (!text ||
-          text.length > 2200 ||
-          new TextEncoder().encode(text).length > 4096 ||
-          /@|:\/\/|www\.|[<>]|\b[a-z0-9-]+\.(?:com|org|net|id|io|co|dev|edu|gov|app|me|jobs|ly)\b|(?:\d[ ()+.-]*){8}|\S{241}/i.test(
-            text,
-          ))
+      const empty = !!excerpt && !!text && text.length <= 2200 && options.hasContent?.(text) === false
+      const invalid = !!excerpt && (!validExcerpt(text) || empty)
+      shorten.hidden = !priorText && (!invalid || !text || empty)
+      shorten.textContent = priorText
+        ? t('Undo shortening', 'Batalkan peringkasan')
+        : t('Pick key lines on this device', 'Pilih baris penting di perangkat ini')
+      shorten.disabled = !!operation && generatingRequest
       if (excerpt)
         $('[data-length]', box).textContent =
           `${text.length} / 2200` +
-          (invalid
-            ? t(
-                ' · Shorten the excerpt or remove contact details, links and markup.',
-                ' · Persingkat kutipan atau hapus kontak, tautan, dan markup.',
-              )
-            : '')
+          (empty
+            ? t(' · Include a responsibility or requirement.', ' · Tambahkan tugas atau persyaratan.')
+            : invalid
+              ? t(
+                  ' · Shorten the excerpt or remove contact details, links and markup.',
+                  ' · Persingkat kutipan atau hapus kontak, tautan, dan markup.',
+                )
+              : '')
       run.hidden =
         !balance || !signedIn() || !!balance.blocked || balance.remaining === 0 || !!result.firstChild
       run.disabled = invalid || !!operation || (!!review && !review.read())
@@ -289,7 +343,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
           review?.uncheck()
           const data = await generate(kind, { ...input, ...submission }, controller.signal)
           if (!live() || operation !== controller) return
-          options.onResult(data, result)
+          options.onResult(data, result, input.excerpt)
           status.textContent = count()
           if (result.closest('[hidden]')) return
           result.tabIndex = -1
@@ -330,7 +384,11 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
       update()
     }
     for (const select of selects) select.onchange = changed
-    if (excerpt) excerpt.oninput = changed
+    if (excerpt)
+      excerpt.oninput = () => {
+        priorText = ''
+        changed()
+      }
     check.onclick = () => void perform('quota')
     run.onclick = () => void perform('generate')
     cancel.onclick = () => (options.rewrite ? options.rewrite.close() : collapse(true))

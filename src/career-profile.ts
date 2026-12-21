@@ -4,8 +4,9 @@ import { canBeProfile } from './profile-store'
 import { kinds, type Resume } from './model'
 import { t } from './locale'
 import { $, escape, icon } from './ui'
-import { terms } from './job-match'
-import { negated, tailor } from './ai-tailor'
+import { terms } from './job-terms'
+import { tailor } from './ai-tailor'
+import { negated } from './job-evidence'
 import { renderPaper } from './paper-preview'
 import { applicationCopy, profileSelection, type Selection } from './career-copy'
 import './career-profile.css'
@@ -495,12 +496,12 @@ function choices(root: HTMLElement, groups: Selection[], update: () => void) {
     }
   }
   const comparison = tailor(root, description, {
-    terms,
     reset: clear,
     lines: () => rows.map(({ item }) => item).filter((item) => !headings.has(item)),
     keep: retain,
   })
   $('[data-find]', root).onclick = () => {
+    if (comparison.focusImport()) return
     const excerpt = comparison.inScope()
     if (!excerpt) {
       const selector = comparison.chooseRole()

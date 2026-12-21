@@ -1,115 +1,30 @@
 import { mountAI } from './ai-panel'
 import { mountJobImport } from './ai-import'
 import { $, escape } from './ui'
+import { evidenceKeys, evidenceScore, negated } from './job-evidence'
+import { terms } from './job-terms'
+import {
+  roles,
+  localRequirements,
+  reviewedRequirements,
+  keyLines,
+  hasJobText,
+  type Requirement,
+} from './job-requirements'
 import './ai-tailor.css'
 
-type Level = 'required' | 'preferred' | 'instruction' | 'unclear' | 'alternative'
-export type Requirement = { quote: string; level: Level; phrase?: string }
 type Evidence = { text: string; actions?: (slot: HTMLElement, quote: string, confirm: () => void) => void }
 type Options = {
   lines: () => Evidence[]
-  terms: (value: string, description: boolean) => Iterable<{ key: string }>
   reset: () => void
   review?: (rows: Requirement[], fromAI: boolean) => void
   keep?: (line: Evidence) => void
 }
 const say = (en: string, id: string) => (document.documentElement.lang === 'id' ? id : en)
-const role = /^(?:[-*•]\s*|\d+[.)]\s*)?(?:role|position|job title|posisi|jabatan|lowongan)\s*[:–-]\s*(.+)$/i
-const instruction =
-  /\b(?:pdf|docx?|deadline|subject line|email subject|subject(?=:)|file ?name|portfolio|work sample|apply (?:by|via|before)|submit|do not use ai|no ai|ai tools|batas waktu|paling lambat|subjek|subyek|nama (?:berkas|file)|portofolio|contoh karya|kirim(?:kan)?|dilarang menggunakan ai)\b/i
-const required =
-  /\b(?:required|must|essential|mandatory|minimum|at least|requirements?|wajib|harus|minimal|persyaratan|diperlukan)\b/i
-const preferred =
-  /\b(?:preferred|desirable|optional|nice[- ]to[- ]have|a plus|diutamakan|nilai (?:tambah|plus)|lebih disukai|opsional)\b/i
-const alternative = /\b(?:or|atau|alternatively|sebagai alternatif)\b/i
-
-// Only positive statements from visible lines can be offered as experience.
-// Err on the side of omission.
-export function negated(text: string) {
-  return /\b(?:no|never|not|without|lack(?:s|ed|ing)?|[a-z]+n['’]t|belum|bukan|tak|tanpa|tidak)\b/i.test(text)
-}
-
-function roles(text: string) {
-  const list: { name: string; start: number }[] = []
-  for (const line of text.matchAll(/[^\n]+/g)) {
-    const name = role.exec(line[0].trim())?.[1]
-    if (name && name.length <= 120) list.push({ name, start: line.index })
-  }
-  return list.length < 2 || list.length > 100
-    ? []
-    : list.map(({ name, start }, i) => ({
-        name,
-        text: text.slice(start, list[i + 1]?.start).trim(),
-      }))
-}
-
-export function localRequirements(text: string, limit = 8): Requirement[] {
-  const rows: Requirement[] = []
-  let heading: Level = 'unclear'
-  for (const line of text.split(/\n+|(?<=[.!?;])\s+|(?<=\b(?:required|preferred|wajib|diutamakan)),\s+/i)) {
-    const quote = line.replace(/^[\s•*-]+/, '').trim()
-    if (!quote || role.test(quote)) continue
-    const must = required.test(quote)
-    const nice = preferred.test(quote)
-    const condition = must === nice || negated(quote) ? 'unclear' : must ? 'required' : 'preferred'
-    if (
-      /^(?:requirements?|required|preferred|qualifications|nice[- ]to[- ]have|persyaratan|wajib|diutamakan|kualifikasi|nilai tambah):?$/i.test(
-        quote,
-      )
-    ) {
-      heading = condition
-      continue
-    }
-    if (quote.endsWith(':')) {
-      heading = 'unclear'
-      continue
-    }
-    const level = instruction.test(quote)
-      ? 'instruction'
-      : alternative.test(quote)
-        ? 'alternative'
-        : must || nice || negated(quote)
-          ? condition
-          : heading
-    rows.push({ quote, level })
-  }
-  // Keep ambiguous lines available without burying explicit instructions in
-  // introductions. Bound both the number and length of rendered excerpts.
-  const order: Level[] = ['required', 'preferred', 'alternative', 'instruction', 'unclear']
-  return rows
-    .filter(({ quote }) => quote.length <= 360)
-    .sort((a, b) => order.indexOf(a.level) - order.indexOf(b.level))
-    .slice(0, limit)
-}
-
-// Related wording prompts a question only. It never changes a selection
-// unless the writer explicitly keeps the underlying line.
-const related = [
-  /\b(?:order processing|(?:take|took|taking|receive[ds]?|receiving|process(?:ed|ing)?|check(?:ed|ing)?|record(?:ed|ing)?) (?:\d+ )?(?:customer )?orders?|(?:menerima|mencatat|memproses|memasukkan|pemrosesan|pengolahan|memeriksa|mengecek) (?:\d+ )?pesanan)\b/i,
-  /\b(?:cash handling|(?:handled|handling|accepted|took) (?:cash|payments?)|(?:menerima|menangani|memproses) (?:pembayaran|uang tunai)|kasir)\b/i,
-  /\b(?:inventory (?:control|management)|stock control|(?:checked|counted) stock|(?:memeriksa|menghitung|mengelola|pengelolaan|manajemen) stok)\b/i,
-  /\b(?:customer (?:service|support|care)|(?:helped|served|assisted) customers|(?:melayani|membantu|pelayanan|layanan|dukungan) pelanggan)\b/i,
-  /\b(?:data entry|entered data|(?:input|entri|memasukkan) data)\b/i,
-  /\b(?:event (?:planning|coordination)|(?:planned|organized) events?|(?:mengatur|merencanakan|perencanaan|koordinasi) acara)\b/i,
-]
-export function relatedTopics(text: string) {
-  return related.flatMap((pattern, index) => (pattern.test(text) ? [index] : []))
-}
-const skip = new Set(
-  'must mandatory essential have preferred optional desirable plus ability required before after always need needed additional only one wajib harus diutamakan mampu nilai tambah atau dan juga akan telah'.split(
-    ' ',
-  ),
-)
-
-// The guided copy and the editor comparison use the same vocabulary.
-// Scores sort possible lines only. They never change a document.
-export function evidenceKeys(text: string, description: boolean, terms: Options['terms']) {
-  const words = Array.from(terms(text, description), (t) => t.key).filter((key) => !skip.has(key))
-  return new Set([...words, ...relatedTopics(text).map((i) => '#' + i)])
-}
+const linkOnly = /^(?:https?:\/\/|www\.)\S+$/i
 
 function renderRequirements(slot: HTMLElement, rows: Requirement[], options: Options, ai: boolean) {
-  const names: Record<Level, string> = {
+  const names: Record<Requirement['level'], string> = {
     required: say('Required', 'Wajib'),
     preferred: say('Preferred', 'Diutamakan'),
     alternative: say('Alternative', 'Alternatif'),
@@ -118,11 +33,11 @@ function renderRequirements(slot: HTMLElement, rows: Requirement[], options: Opt
   }
   const lines = options
     .lines()
-    .filter((line) => line.text.trim() && !negated(line.text))
+    .filter((line) => line.text.trim())
     .sort((a, b) => Number(!!b.actions) - Number(!!a.actions))
     .map((line) => ({
       line,
-      words: evidenceKeys(line.text, false, options.terms),
+      words: evidenceKeys(line.text, false, terms),
     }))
   const block = document.createElement('div')
   block.className = 'tailor-results'
@@ -153,8 +68,11 @@ function renderRequirements(slot: HTMLElement, rows: Requirement[], options: Opt
         'beforeend',
         '<small>' + say('Related wording · ', 'Istilah terkait · ') + escape(phrase) + '</small>',
       )
-    const keys = evidenceKeys(row.quote + '\n' + phrase, true, options.terms)
-    const candidates = lines.filter(({ words }) => [...keys].some((key) => words.has(key)))
+    const keys = evidenceKeys(row.quote, true, terms)
+    const candidates = lines
+      .map(({ line, words }) => ({ line, score: evidenceScore(keys, words) }))
+      .filter(({ score }) => score > 0)
+      .sort((a, b) => b.score - a.score)
     if (!candidates.length) {
       card.insertAdjacentHTML(
         'beforeend',
@@ -229,7 +147,7 @@ export function tailor(root: HTMLElement, input: HTMLTextAreaElement, options: O
   )
   imported.before(hint, selection)
   let releaseAI: (() => void) | undefined
-  let releaseImport: (() => void) | undefined
+  let releaseImport: ReturnType<typeof mountJobImport> | undefined
   let excerpt = ''
   let active = false
   function reset() {
@@ -250,7 +168,17 @@ export function tailor(root: HTMLElement, input: HTMLTextAreaElement, options: O
         fields: [],
         excerpt: () => selected,
         isCurrent: () => active && input.value === original && excerpt === selected && input.isConnected,
-        onResult: (response, slot) => {
+        shorten: keyLines,
+        hasContent: hasJobText,
+        onResult: (response, slot, sent) => {
+          const rows = reviewedRequirements(sent ?? '', response.requirements)
+          if (!rows.length) {
+            slot.textContent = say(
+              'AI returned headings only and used one credit. Compare the job on this device for free.',
+              'AI hanya menemukan judul dan memakai satu kredit. Bandingkan lowongan di perangkat ini secara gratis.',
+            )
+            return
+          }
           if (options.review) {
             // Back can reopen this exact analysis. The panel clears the
             // result (and this handler) on redaction, scope change or logout.
@@ -259,10 +187,14 @@ export function tailor(root: HTMLElement, input: HTMLTextAreaElement, options: O
             resume.className = 'ui-button'
             resume.textContent = say('Review these suggestions again', 'Tinjau saran ini lagi')
             const review = options.review
-            resume.onclick = () => review(response.requirements, true)
+            resume.onclick = () => {
+              connectImport()
+              review(rows, true)
+            }
             slot.replaceChildren(resume)
-            review(response.requirements, true)
-          } else renderRequirements(slot, response.requirements, options, true)
+            connectImport()
+            review(rows, true)
+          } else renderRequirements(slot, rows, options, true)
         },
       })
     }
@@ -281,6 +213,13 @@ export function tailor(root: HTMLElement, input: HTMLTextAreaElement, options: O
       'Sorot bagian yang ingin dibandingkan. Anda dapat kembali ke teks lengkap.',
     )
     scope.replaceChildren()
+    // A pasted URL can only prepare the import form. Never analyze a URL
+    // as job text, fetch it automatically or forward it to the AI panel.
+    if (linkOnly.test(text)) {
+      choose('')
+      releaseImport?.prefill(text)
+      return
+    }
     const choices = roles(text)
     if (!choices.length) {
       choose(text)
@@ -298,6 +237,7 @@ export function tailor(root: HTMLElement, input: HTMLTextAreaElement, options: O
     choose('')
   }
   function highlighted() {
+    if (linkOnly.test(input.value.trim())) return ''
     return input.value.slice(input.selectionStart, input.selectionEnd).trim()
   }
   function updateSelection() {
@@ -368,8 +308,15 @@ export function tailor(root: HTMLElement, input: HTMLTextAreaElement, options: O
     detach,
     clear,
     inScope: () => excerpt,
+    focusImport: () => {
+      if (!linkOnly.test(input.value.trim())) return false
+      if (!imported.querySelector('input')) releaseImport?.prefill(input.value.trim())
+      imported.querySelector<HTMLButtonElement>('[data-load]:not([hidden]),[data-use]:not([hidden])')?.focus()
+      return true
+    },
     chooseRole: () => scope.querySelector('select'),
     compare: () => {
+      if (options.review) connectImport()
       // Leaving the job step for a local comparison cancels a pending
       // request or sign-in. Collapse keeps the writer's redacted text.
       if (options.review && !ai.querySelector('.ai-out > *'))

@@ -258,6 +258,16 @@ export function reviewBullet(
         'Periksa kalimat dan gunakan hanya rincian yang bisa Anda jelaskan.',
       )
     const apply = $<HTMLButtonElement>('[data-apply]', slot)
+    if (local && !before) {
+      $('#rewrite-heading', dialog).textContent = say('Write an example', 'Tulis contoh')
+      $('.rewrite-pair section', slot).remove()
+      after.parentElement!.firstChild!.textContent = say(
+        'What did you do, and what changed?',
+        'Apa yang Anda lakukan dan apa hasilnya?',
+      )
+      apply.textContent = say('Add bullet', 'Tambahkan poin')
+      $('[data-keep]', slot).textContent = say('Cancel', 'Batal')
+    }
     const loss = $<HTMLInputElement>('[data-formatting]', slot)
     const alert = $('[role=alert]', slot)
     after.value = rewrite

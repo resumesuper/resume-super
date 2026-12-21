@@ -118,6 +118,7 @@ function showAccount(opener?: HTMLElement) {
 }
 
 const files = library({
+  exportCopy: (standard) => requestExport(standard ? 'standard' : 'download'),
   importFile: openImport,
   modal,
   toast,

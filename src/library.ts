@@ -22,6 +22,7 @@ import { templates } from './templates'
 
 export const getTemplate = (id: string) => templates.find((t) => t.id === id) ?? templates[0]
 type Hooks = {
+  exportCopy: (standard: boolean) => void
   importFile: () => void
   modal: (title: string, html: string) => void
   toast: (message: string) => void
@@ -295,7 +296,7 @@ export function library(hooks: Hooks) {
       case 'ai-tailor':
         if (await ready()) {
           const { startTailor } = await import('./tailor-copy')
-          startTailor(desk.hidden ? [session.draft] : listed.drafts, open, el)
+          startTailor(desk.hidden ? [session.draft] : listed.drafts, open, el, hooks.exportCopy)
         }
         return
       case 'profile':

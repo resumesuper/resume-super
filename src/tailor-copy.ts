@@ -1,7 +1,12 @@
 import { aiAvailable, onStatus } from './ai-session'
-import { evidenceKeys, negated, tailor, type Requirement } from './ai-tailor'
+import { tailor } from './ai-tailor'
+import { evidenceKeys, evidenceScore, matchedTopics, negated, topics } from './job-evidence'
+import { localRequirements, type Requirement } from './job-requirements'
+import { renderPaper } from './paper-preview'
+import { standardDesign } from './templates'
+import { LIMITS } from './backup'
 import { reviewBullet } from './ai-rewrite'
-import { terms } from './job-match'
+import { terms } from './job-terms'
 import { createResume, isText, type Entry, type Mark } from './model'
 import { put } from './marks'
 import { copyDraft, ConflictError, makeDraft, type Draft } from './storage'
@@ -16,6 +21,7 @@ type Line = {
   label: string
   keys: Set<string>
   change?: Change
+  added?: boolean
 }
 function bullets(draft: Draft) {
   const lines: Line[] = []
@@ -29,7 +35,7 @@ function bullets(draft: Draft) {
           entry,
           at,
           label: entry.title || section.label,
-          keys: negated(text) ? new Set() : evidenceKeys(text, false, terms),
+          keys: evidenceKeys(text, false, terms),
         })
       })
     }
@@ -56,7 +62,12 @@ function practice() {
 
 // A comparison is ephemeral. Even approved edits are held separately from the
 // source until the final, revision-checked creation of an independent copy.
-export function startTailor(drafts: Draft[], open: (doc: Draft) => void, origin: HTMLElement) {
+export function startTailor(
+  drafts: Draft[],
+  open: (doc: Draft) => void,
+  origin: HTMLElement,
+  exportCopy: (standard: boolean) => void,
+) {
   if (document.getElementById('tailor-copy')) return
   const choices = drafts.filter((d) => !d.trashed && !d.kind && !d.sample && !d.needsReview)
   const example = practice()
@@ -78,14 +89,15 @@ export function startTailor(drafts: Draft[], open: (doc: Draft) => void, origin:
           <button type="button" class="ui-button" data-new="new">${t('New resume', 'CV baru')}</button>
         </div>
       </div>
-      <label class="copy-label">${t('Job description', 'Deskripsi pekerjaan')}<textarea id="tailor-post" class="ui-input" rows="5" autocomplete="off" spellcheck="false" placeholder="${t('Paste the responsibilities and requirements here…', 'Tempel tugas dan persyaratan di sini…')}"></textarea></label>
+      <label class="copy-label">${t('Job description or link', 'Deskripsi atau tautan lowongan')}<textarea id="tailor-post" class="ui-input" rows="5" autocomplete="off" spellcheck="false" placeholder="${t('Paste job text or a Greenhouse, Lever or SmartRecruiters link…', 'Tempel teks lowongan atau tautan Greenhouse, Lever, atau SmartRecruiters…')}"></textarea></label>
       <div data-job-scope></div>
       <div data-job-import></div>
       <p role="alert" data-input-error></p>
-      <div class="copy-actions">
+      <div class="copy-actions" data-ways>
         <button type="button" class="ui-button ui-primary" data-compare>${t('Compare on this device', 'Bandingkan di perangkat ini')}${icon('next')}</button>
+        <div data-job-ai></div>
       </div>
-      <div data-job-ai></div><div data-job-local></div>
+      <div data-job-local></div>
       <p class="copy-foot">${icon('lock')}${t('Your original stays unchanged. The posting clears on close. AI is optional and only uses the text you approve.', 'CV asli tetap utuh. Lowongan dihapus saat ditutup. AI bersifat opsional dan hanya menggunakan teks yang Anda setujui.')}</p>
     </section>
     <section data-stage hidden>
@@ -101,12 +113,21 @@ export function startTailor(drafts: Draft[], open: (doc: Draft) => void, origin:
       <h3 tabindex="-1" data-title></h3>
       <p data-description></p>
       <div data-comparison></div>
+      <aside data-directions hidden><strong>${t('Before you apply', 'Sebelum melamar')}</strong><ul></ul></aside>
       <label class="copy-label" data-name>${t('New copy name', 'Nama salinan baru')}<input class="ui-input" maxlength="80" autocomplete="off"></label>
+      <fieldset data-styles>
+        <legend>${t('PDF layout', 'Tata letak PDF')} · <span data-paper></span></legend>
+        <div>
+        <label><span data-thumb></span><span><input type="radio" name="copy-layout" checked>${t('My design', 'Desain saya')}</span><small>${t('Keep visible images and styling.', 'Sertakan gambar yang terlihat dan gaya CV.')}</small></label>
+        <label><span data-thumb></span><span><input type="radio" name="copy-layout" data-standard>${t('Standard PDF', 'PDF standar')}</span><small>${t('One column, no images. Keep text and links.', 'Satu kolom tanpa gambar. Teks dan tautan tetap ada.')}</small></label>
+        </div>
+      </fieldset>
+      <p data-empty hidden>${t('Add details in the editor before downloading a PDF.', 'Tambahkan detail di editor sebelum mengunduh PDF.')}</p>
       <p role="alert" data-error></p>
       <div class="copy-actions">
         <button type="button" class="ui-button" data-back>${icon('back')}${t('Matches', 'Kecocokan')}</button>
-        <button type="button" class="ui-button ui-primary" data-create>${t('Create copy', 'Buat salinan')}</button>
-        <button type="button" class="ui-button" data-pdf>${icon('download')}${t('Create copy & download PDF', 'Buat salinan dan unduh PDF')}</button>
+        <button type="button" class="ui-button" data-create>${t('Create copy', 'Buat salinan')}</button>
+        <button type="button" class="ui-button ui-primary" data-pdf>${icon('download')}${t('Create copy & download PDF', 'Buat salinan dan unduh PDF')}</button>
         <button type="button" class="ui-button ui-primary" data-finish>${t('Finish practice', 'Selesai latihan')}</button>
       </div>
     </section>
@@ -124,9 +145,12 @@ export function startTailor(drafts: Draft[], open: (doc: Draft) => void, origin:
   const discard = get('[data-discard]')
   const lifetime = new AbortController()
   let lines: Line[] = []
+  const additions: Line[] = []
+  let destinations: { entry: Entry; label: string }[] = []
   let step = 0
   let saving = false
   let analysis = false
+  let instructions: string[] = []
   let source = choices[0]
   let restart: (() => void) | undefined
   for (const item of choices) select.add(new Option(item.data.name))
@@ -134,8 +158,20 @@ export function startTailor(drafts: Draft[], open: (doc: Draft) => void, origin:
     source = choices[select.selectedIndex]
     get('[data-example]').hidden = source !== example
     title.value = ''
+    get<HTMLInputElement>('[name=copy-layout]').checked = true
     title.placeholder = source.data.name.slice(0, 69) + t(' – Copy', ' – Salinan')
     lines = bullets(source)
+    additions.length = 0
+    destinations = source.data.sections.flatMap((section) =>
+      section.hidden || isText(section.kind)
+        ? []
+        : section.entries
+            .filter((entry) => !entry.hidden && entry.lines.length < LIMITS.lines)
+            .map((entry, i) => ({
+              entry,
+              label: section.label + ' · ' + (entry.title || entry.subtitle || i + 1),
+            })),
+    )
   }
   function stage(n: number) {
     step = n
@@ -148,7 +184,6 @@ export function startTailor(drafts: Draft[], open: (doc: Draft) => void, origin:
   }
   const tools = tailor(dialog, post, {
     lines: () => [],
-    terms,
     reset: () => {
       error.textContent = ''
     },
@@ -162,18 +197,33 @@ export function startTailor(drafts: Draft[], open: (doc: Draft) => void, origin:
         return
       }
       analysis = ai
+      // Keep submission instructions on this device even if a short AI
+      // excerpt omitted them. Never copy a posting into the document.
+      const scoped = tools.inScope()
+      instructions = [
+        ...new Set(
+          [...rows, ...(scoped.length <= 30000 ? localRequirements(scoped, Infinity) : [])]
+            .filter((row) => row.level === 'instruction')
+            .map((row) => row.quote),
+        ),
+      ].slice(0, 5)
       get('[data-summary]').textContent = ai
         ? t('Check the AI suggestions', 'Periksa saran AI')
         : t('Check the matches', 'Periksa kecocokan')
       get('[data-how]').textContent = lines.length
         ? t(
-            'Check the job wording against your own examples. Edit a bullet yourself, or request one rewrite at a time.',
-            'Bandingkan persyaratan dengan contoh Anda. Edit sendiri atau minta AI menulis ulang satu poin setiap kali.',
+            'Check each suggestion against what you actually did. Only edits you approve go into the copy.',
+            'Pastikan setiap saran sesuai dengan pengalaman Anda. Hanya perubahan yang Anda setujui yang masuk ke salinan.',
           )
-        : t(
-            'No visible bullets to edit yet. You can create a copy and add examples in the editor.',
-            'Belum ada poin yang terlihat. Buat salinan dan tambahkan contoh di editor.',
-          )
+        : destinations.length
+          ? t(
+              'Choose where to add an example from your own experience.',
+              'Pilih tempat untuk menambahkan contoh pengalaman Anda.',
+            )
+          : t(
+              'No visible bullets to edit yet. You can create a copy and add examples in the editor.',
+              'Belum ada poin yang terlihat. Buat salinan dan tambahkan contoh di editor.',
+            )
       renders.length = 0
       results.replaceChildren()
       for (const row of rows) results.append(card(row))
@@ -182,14 +232,15 @@ export function startTailor(drafts: Draft[], open: (doc: Draft) => void, origin:
     },
   })
   function compare() {
+    if (tools.focusImport()) return
     const text = tools.inScope()
     if (!text || text.length > 30000 || /^https?:\/\/\S+$/i.test(text)) {
       error.textContent =
         !text && tools.chooseRole()
           ? t('Choose one role.', 'Pilih satu posisi.')
           : t(
-              'Paste up to 30,000 characters of job text or use Import Greenhouse link.',
-              'Tempel hingga 30.000 karakter teks atau pilih Impor tautan Greenhouse.',
+              'Paste a job link or select up to 30,000 characters of job text.',
+              'Tempel tautan lowongan atau pilih hingga 30.000 karakter teks.',
             )
       ;(tools.chooseRole() ?? post).focus()
       return
@@ -209,7 +260,7 @@ export function startTailor(drafts: Draft[], open: (doc: Draft) => void, origin:
     if (origin.isConnected) origin.focus()
     else $('.review-btn')?.focus()
   }
-  const changed = () => lines.filter((l) => l.change)
+  const changed = () => [...lines, ...additions].filter((l) => l.change)
   function confirmDiscard(next: () => void) {
     if (saving) return
     if (!changed().length) return next()
@@ -235,9 +286,12 @@ export function startTailor(drafts: Draft[], open: (doc: Draft) => void, origin:
   }
   function reset() {
     analysis = false
+    instructions = []
     renders.length = 0
     results.replaceChildren()
     get('[data-comparison]').replaceChildren()
+    get('[data-directions] ul').replaceChildren()
+    for (const el of all('[data-thumb]', dialog)) el.replaceChildren()
     updateSource()
     // Keep the exact job scope and any manual redactions when going back.
     stage(0)
@@ -257,24 +311,26 @@ export function startTailor(drafts: Draft[], open: (doc: Draft) => void, origin:
       instruction: t('How to apply', 'Cara melamar'),
     }
     card.innerHTML = '<small></small><h4></h4>'
+    card.dataset.level = row.level
     $('small', card).textContent = levels[row.level]
     $('h4', card).textContent = row.quote
-    if (row.level === 'instruction' || negated(row.quote) || !lines.length) return card
-    const keys = [...evidenceKeys(row.quote + ' ' + (row.phrase ?? ''), true, terms)]
+    if (row.level === 'instruction' || negated(row.quote) || !(lines.length || destinations.length))
+      return card
+    const keys = evidenceKeys(row.quote, true, terms)
     const ranked = lines
       .map((line, i) => ({
         i,
-        score: keys.reduce((sum, key) => sum + (line.keys.has(key) ? (key.startsWith('#') ? 3 : 1) : 0), 0),
+        score: evidenceScore(keys, line.keys),
       }))
       .sort((a, b) => b.score - a.score)
-    const match = ranked[0].score > 0
+    const match = ranked[0]?.score > 0
     card.insertAdjacentHTML(
       'beforeend',
       `
-      <label class="copy-label">${match ? t('Possible evidence', 'Bukti yang mungkin sesuai') : t('No clear match. Choose an example if relevant.', 'Tidak ada kecocokan jelas. Pilih contoh jika sesuai.')}<select class="ui-input"></select></label>
-      <div data-candidate><blockquote></blockquote>
+      <label class="copy-label">${match ? t('Possible evidence', 'Bukti yang mungkin sesuai') : t('No clear match. Choose or add an example if relevant.', 'Tidak ada kecocokan jelas. Pilih atau tambahkan contoh jika sesuai.')}<select class="ui-input"></select></label>
+      <div data-candidate><small data-reason></small><blockquote></blockquote>
         <div class="copy-actions">
-          <button type="button" class="ui-button" data-edit>${icon('pencil')}${t('Edit myself', 'Edit sendiri')}</button>
+          <button type="button" class="ui-button" data-edit></button>
           <button type="button" class="ui-button" data-rewrite>${icon('spark')}${t('Rewrite with AI', 'Tulis ulang dengan AI')}</button>
           <button type="button" class="ui-button ui-quiet" data-revert>${t('Undo edit', 'Urungkan perubahan')}</button>
         </div>
@@ -282,6 +338,15 @@ export function startTailor(drafts: Draft[], open: (doc: Draft) => void, origin:
     )
     const choice = $<HTMLSelectElement>('select', card)
     choice.add(new Option(t('Skip this requirement', 'Lewati persyaratan ini'), ''))
+    const extras = new Map<string, Line>()
+    if (!match)
+      for (const { entry, label } of destinations) {
+        const value = 'add-' + extras.size
+        const addition = { entry, label, added: true, at: -1, keys: new Set<string>() }
+        extras.set(value, addition)
+        additions.push(addition)
+        choice.add(new Option(t('New bullet · ', 'Poin baru · ') + label.slice(0, 80), value))
+      }
     for (const { i } of ranked) {
       const line = lines[i]
       choice.add(
@@ -292,22 +357,53 @@ export function startTailor(drafts: Draft[], open: (doc: Draft) => void, origin:
       )
     }
     if (match) choice.selectedIndex = 1
-    const current = () => (choice.value === '' ? undefined : lines[Number(choice.value)])
+    const current = () =>
+      choice.value === '' ? undefined : (extras.get(choice.value) ?? lines[Number(choice.value)])
     const undo = $('[data-revert]', card)
+    const editSelf = $<HTMLButtonElement>('[data-edit]', card)
+    const rewrite = $('[data-rewrite]', card)
     function render() {
       const line = current()
       $('[data-candidate]', card).hidden = !line
-      undo.hidden = !line?.change
+      if (!line) return
+      const fresh = line.added && !line.change
+      rewrite.hidden = !aiAvailable || !!fresh
+      const full =
+        fresh &&
+        line.entry.lines.filter((text) => text.trim()).length +
+          additions.filter((item) => item.entry === line.entry && item.change).length >=
+          LIMITS.lines
+      editSelf.disabled = !!full
+      editSelf.innerHTML =
+        icon('pencil') + (fresh ? t('Write an example', 'Tulis contoh') : t('Edit myself', 'Edit sendiri'))
+      undo.hidden = !line.change
       const quote = $('blockquote', card)
-      quote.textContent = line?.change?.text ?? (line ? line.entry.lines[line.at] : '')
+      quote.textContent = line.change?.text ?? line.entry.lines[line.at] ?? ''
+      quote.hidden = !!fresh
       quote.classList.toggle('edited', !!line?.change)
+      const reason = $('[data-reason]', card)
+      reason.textContent = ''
+      if (full)
+        reason.textContent = t(
+          'This entry is full. Choose another entry.',
+          'Entri ini penuh. Pilih entri lain.',
+        )
+      else if (line.added) reason.textContent = t('New bullet · ', 'Poin baru · ') + line.label
+      else if (line.change) reason.textContent = t('Edited for this copy', 'Diedit untuk salinan ini')
+      else if (evidenceScore(keys, line.keys)) {
+        const labels = matchedTopics(keys, line.keys).map((i) => t(...topics[i]))
+        const words = [...keys].filter((k) => !k.startsWith('#') && line.keys.has(k))
+        const shared = labels.length ? labels.slice(0, 3) : words.slice(0, 3)
+        reason.textContent = t('Related to · ', 'Terkait · ') + shared.join(' · ')
+      }
+      reason.hidden = !reason.textContent
     }
     function edit(manual: boolean) {
       const line = current()
       if (!line) return
       const previous = line.change
       reviewBullet(
-        previous?.text ?? line.entry.lines[line.at],
+        previous?.text ?? line.entry.lines[line.at] ?? '',
         previous?.runs ?? line.entry.format?.[line.at] ?? [],
         row.quote,
         () => dialog.open && card.isConnected && step === 1 && current() === line && previous === line.change,
@@ -321,9 +417,7 @@ export function startTailor(drafts: Draft[], open: (doc: Draft) => void, origin:
       )
     }
     choice.onchange = render
-    $('[data-edit]', card).onclick = () => edit(true)
-    const rewrite = $('[data-rewrite]', card)
-    rewrite.hidden = !aiAvailable
+    editSelf.onclick = () => edit(true)
     rewrite.onclick = () => edit(false)
     undo.onclick = () => {
       const line = current()
@@ -333,6 +427,22 @@ export function startTailor(drafts: Draft[], open: (doc: Draft) => void, origin:
     }
     renders.push(render)
     return card
+  }
+  // Clone the draft and edit targets together so the copied entries retain
+  // their identity, even if a legacy backup reused an entry ID.
+  function editedCopy() {
+    const { draft, edits } = structuredClone({ draft: source, edits: changed() })
+    delete draft.data.letter
+    for (const { entry, at, change, added } of edits) {
+      let index = at
+      if (added) {
+        index = entry.lines.findIndex((text) => !text.trim())
+        if (index < 0) index = entry.lines.length
+      }
+      entry.lines[index] = change!.text
+      put({ owner: entry, key: String(index), value: change!.text }, change!.runs)
+    }
+    return draft
   }
   function review() {
     const pending = changed()
@@ -360,7 +470,12 @@ export function startTailor(drafts: Draft[], open: (doc: Draft) => void, origin:
       const article = document.createElement('article')
       article.innerHTML = `<small>${t('Before', 'Sebelum')}</small><p></p><small>${t('After', 'Sesudah')}</small><blockquote class="edited"></blockquote>
         <button type="button" class="ui-button ui-quiet">${t('Keep original', 'Pertahankan teks asli')}</button>`
-      $('p', article).textContent = line.entry.lines[line.at]
+      $('p', article).textContent = line.entry.lines[line.at] ?? ''
+      if (line.added) {
+        $('small', article).textContent = t('New bullet · ', 'Poin baru · ') + line.label
+        $('p', article).remove()
+        $('button', article).textContent = t('Remove new bullet', 'Hapus poin baru')
+      }
       $('blockquote', article).textContent = line.change!.text
       $('button', article).onclick = () => {
         line.change = undefined
@@ -369,7 +484,26 @@ export function startTailor(drafts: Draft[], open: (doc: Draft) => void, origin:
       }
       list.append(article)
     }
-    for (const el of all('[data-create],[data-pdf],[data-name]', dialog)) el.hidden = demo
+    const directions = get('[data-directions]')
+    directions.hidden = !instructions.length
+    $('ul', directions).replaceChildren(
+      ...instructions.map((text) => {
+        const item = document.createElement('li')
+        item.textContent = text
+        return item
+      }),
+    )
+    get('[data-create]').hidden = get('[data-name]').hidden = demo
+    const data = editedCopy().data
+    const [creative, standard] = all('[data-thumb]', dialog)
+    const printable = !demo && renderPaper(creative, data, data.design.template)
+    if (printable) {
+      const design = standardDesign(data.design)
+      renderPaper(standard, { ...data, design }, design.template)
+      get('[data-paper]').textContent = design.paper === 'letter' ? 'US Letter' : 'A4'
+    }
+    get('[data-empty]').hidden = demo || printable
+    get('[data-styles]').hidden = get('[data-pdf]').hidden = !printable
     get('[data-finish]').hidden = !demo
     get('[data-error]').textContent = ''
     stage(2)
@@ -381,26 +515,19 @@ export function startTailor(drafts: Draft[], open: (doc: Draft) => void, origin:
     stages[2].inert = true
     get('[data-error]').textContent = t('Saving copy…', 'Menyimpan salinan…')
     try {
-      const draft = structuredClone(source)
-      delete draft.data.letter
-      const updates = new Map<string, Line[]>()
-      for (const line of changed()) {
-        const edits = updates.get(line.entry.id) ?? []
-        edits.push(line)
-        updates.set(line.entry.id, edits)
-      }
-      for (const section of draft.data.sections)
-        for (const entry of section.entries) {
-          for (const { at, change } of updates.get(entry.id) ?? []) {
-            entry.lines[at] = change!.text
-            put({ owner: entry, key: String(at), value: change!.text }, change!.runs)
-          }
-        }
-      const saved = await copyDraft(draft, false, title.value.trim())
+      const standard = get<HTMLInputElement>('[data-standard]').checked
+      const saved = await copyDraft(
+        editedCopy(),
+        false,
+        title.value
+          .trim()
+          .replace(/\.pdf$/i, '')
+          .trim(),
+      )
       if (!dialog.open) return
       close()
       open(saved)
-      if (pdf) $('#download').click()
+      if (pdf) exportCopy(standard)
     } catch (e) {
       get('[data-error]').textContent =
         e instanceof ConflictError

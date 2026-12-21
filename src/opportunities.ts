@@ -1,5 +1,6 @@
-import { localRequirements, negated, relatedTopics } from './ai-tailor'
-import { terms } from './job-match'
+import { localRequirements } from './job-requirements'
+import { negated, relatedTopics, topics } from './job-evidence'
+import { terms } from './job-terms'
 import type { Resume } from './model'
 import { $, escape, icon } from './ui'
 import './opportunities.css'
@@ -11,16 +12,6 @@ type Skill = { label: string; postings: Map<number, Sources>; line?: string }
 const say = (en: string, id: string) => (document.documentElement.lang === 'id' ? id : en)
 const posting = (index: number) => say('Posting ', 'Lowongan ') + 'ABC'[index]
 
-// Same six bilingual groups as the single-posting matcher. Keep the quote
-// in its original language so an applicant can check every proposed link.
-const topics = [
-  ['Order processing', 'Pemrosesan pesanan'],
-  ['Cash handling', 'Penanganan uang tunai'],
-  ['Inventory control', 'Pengelolaan stok'],
-  ['Customer service', 'Layanan pelanggan'],
-  ['Data entry', 'Entri data'],
-  ['Event planning', 'Perencanaan acara'],
-] as const
 const ignore =
   /^(?:essential|mandatory|desirable|optional|nice|needed|advantage|bonus|additional|only|required|never|not|without|used|took|via|dan|nilai|tambah|tanpa|tidak|perlu|juga|melalui|telah|belum|pernah|menggunakan|disukai|opsional)$/i
 

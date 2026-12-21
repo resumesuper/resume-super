@@ -59,7 +59,7 @@ test('homepage to Greenhouse, redacted analysis, approved rewrite and PDF copy k
   await expect(flow).toBeVisible()
   await expect(page).toHaveURL(/\/dashboard\/$/)
   await expect(flow.locator('[data-source] option:checked')).toHaveText('My Resume')
-  await flow.getByRole('button', { name: 'Import Greenhouse link' }).click()
+  await flow.getByRole('button', { name: 'Import job link' }).click()
   await flow
     .getByLabel('Public job link')
     .fill('https://job-boards.greenhouse.io/demo/jobs/76543?utm_campaign=do-not-keep')
@@ -264,4 +264,166 @@ test('Indonesian phone practice clears on exit and never creates a document', as
   await flow.locator('[data-finish]').click()
   await expect(flow).toHaveCount(0)
   await expect(page.locator('.doc-main')).toHaveCount(0)
+})
+
+test('a Lever link through a guest edit to a standard PDF keeps the application checklist private', async ({
+  page,
+}) => {
+  const id = '12345678-1234-4000-a000-000000000001'
+  const sent: string[] = []
+  await page.route(/^https?:\/\/(?!127\.0\.0\.1:4180)/, async (route) => {
+    const url = route.request().url()
+    sent.push(url)
+    if (url !== 'https://api.lever.co/v0/postings/demo/' + id + '?mode=json') return route.abort()
+    await route.fulfill({
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      json: {
+        id,
+        text: 'Packing clerk',
+        lists: [
+          {
+            text: 'Requirements',
+            content: '<li>Pengendalian persediaan wajib.</li><li>Order processing required.</li>',
+          },
+        ],
+        additionalPlain: 'Send a PDF by Friday. Email subject: WIDGET-42.',
+      },
+    })
+  })
+  await prepare(page)
+  await page.goto('/dashboard/?tailor=1')
+  const flow = box(page)
+  await flow.locator('#tailor-post').fill('https://jobs.lever.co/demo/' + id + '/apply?ref=secret')
+  await flow.locator('#tailor-post').press('Control+Enter')
+  await expect(flow.locator('[data-load]')).toBeFocused()
+  expect(sent).toEqual([])
+  await flow.locator('[data-load]').press('Enter')
+  await flow.locator('[data-use]').click()
+  await flow.locator('[data-compare]').click()
+  const gap = rows(page).filter({ hasText: 'Pengendalian persediaan wajib.' })
+  await expect(gap.locator('select')).toHaveValue('')
+  await gap.locator('select').selectOption({ label: 'New bullet · Work Experience · 1' })
+  await expect(gap.locator('[data-rewrite]')).toBeHidden()
+  await gap.locator('[data-edit]').press('Enter')
+  const newLine = 'Counted shelf stock every Friday.'
+  await page.locator('#ai-rewrite [data-after]').fill(newLine)
+  await page.locator('#ai-rewrite [data-apply]').press('Enter')
+  const matched = rows(page).filter({ hasText: quote })
+  await expect(matched.locator('[data-reason]')).toContainText('Order processing')
+  await flow.locator('[data-review]').press('Enter')
+  await expect(flow.locator('[data-directions]')).toContainText('WIDGET-42')
+  await expect(flow.locator('[data-comparison] blockquote')).toHaveText(newLine)
+  await expect(flow.locator('[data-thumb] .paper-preview')).toHaveCount(2)
+  await flow.locator('[data-standard]').check()
+  await flow.locator('[data-name] input').fill('Ari clerk.pdf')
+  await flow.locator('[data-back]').click()
+  await flow.locator('[data-review]').click()
+  await expect(flow.locator('[data-standard]')).toBeChecked()
+  const [pdf] = await Promise.all([page.waitForEvent('download'), flow.locator('[data-pdf]').press('Enter')])
+  expect(pdf.suggestedFilename()).toBe('Ari clerk.pdf')
+  const doc = await getDocument({ data: new Uint8Array(await readFile(await pdf.path())) }).promise
+  const text = (await (await doc.getPage(1)).getTextContent()).items
+    .map((i) => ('str' in i ? i.str : ''))
+    .join(' ')
+    .replace(/\s+/g, ' ')
+  expect(text).toContain('Counted shelf stock every Friday')
+  expect(text).toContain('checking 24 orders')
+  expect(text).not.toMatch(/WIDGET-42|Pengendalian|Packing clerk|Order processing required/)
+  await expect(page.locator('#resume')).not.toHaveAttribute('data-standard', '')
+  await expect(page.locator('#doc-title')).toHaveText('Ari clerk')
+  await page.locator('[data-action=library]:visible').first().click()
+  await page.locator('.doc-main').filter({ hasText: 'My Resume' }).click()
+  await expect(page.locator('#resume')).not.toContainText(newLine)
+  expect(JSON.stringify(await page.context().storageState({ indexedDB: true }))).not.toMatch(
+    /WIDGET-42|Pengendalian|jobs.lever.co/,
+  )
+  expect(sent).toHaveLength(1)
+})
+
+test('Indonesian phone user imports SmartRecruiters, checks a bilingual match and exports only the approved edit', async ({
+  page,
+}) => {
+  await prepare(page)
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.addInitScript(() => localStorage.setItem('resumesuper:language', 'id'))
+  const id = '744000123456789'
+  await page.route('https://api.smartrecruiters.com/v1/companies/Demo/postings/' + id, async (route) =>
+    route.fulfill({
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      json: {
+        id,
+        name: 'Admin toko',
+        active: true,
+        visibility: 'PUBLIC',
+        company: { identifier: 'Demo' },
+        jobAd: {
+          sections: {
+            qualifications: { title: 'Persyaratan', text: '<li>Pemrosesan pesanan</li>' },
+            additionalInformation: { title: 'Cara melamar', text: '<p>Gunakan subjek SURAT-70.</p>' },
+          },
+        },
+      },
+    }),
+  )
+  await page.goto('/dashboard/?tailor=1')
+  const flow = box(page)
+  const fits = async () =>
+    expect(await flow.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
+  await flow.locator('#tailor-post').fill('https://jobs.smartrecruiters.com/Demo/' + id + '-admin-toko')
+  await fits()
+  await flow.locator('[data-load]').click()
+  await flow.locator('[data-use]').click()
+  await flow.locator('[data-compare]').click()
+  await expect(rows(page).first().locator('[data-reason]')).toContainText('Pemrosesan pesanan')
+  await fits()
+  const revised = 'Memeriksa 24 pesanan setiap pagi dan mencatat perubahan.'
+  await manual(page, revised)
+  await flow.locator('[data-review]').click()
+  await expect(flow.locator('[data-directions]')).toContainText('SURAT-70')
+  await fits()
+  const [pdf] = await Promise.all([page.waitForEvent('download'), flow.locator('[data-pdf]').click()])
+  const doc = await getDocument({ data: new Uint8Array(await readFile(await pdf.path())) }).promise
+  const text = (await (await doc.getPage(1)).getTextContent()).items
+    .map((i) => ('str' in i ? i.str : ''))
+    .join(' ')
+    .replace(/\s+/g, ' ')
+  expect(text).toContain('Memeriksa 24 pesanan')
+  expect(text).not.toMatch(/checking 24|SURAT-70|Pemrosesan pesanan/)
+  await expect(line(page)).toHaveText(revised)
+})
+
+test('long postings can be shortened locally without restoring redactions or using a credit', async ({
+  page,
+}) => {
+  const calls = await mockAI(page)
+  await prepare(page)
+  await page.goto('/dashboard/?tailor=1')
+  const flow = box(page)
+  const original =
+    'Team introduction. '.repeat(150) + '\nDo not send this marker.\n' + quote + '\nContact jobs@example.org.'
+  await flow.locator('#tailor-post').fill(original)
+  const ai = flow.locator('[data-job-ai]')
+  await ai.locator('.ai-start').click()
+  const input = ai.locator('textarea')
+  const redacted = original.replace('Do not send this marker.', '')
+  await input.fill(redacted)
+  await ai.getByRole('button', { name: 'Pick key lines on this device' }).click()
+  const compact = await input.inputValue()
+  expect(compact).toContain(quote)
+  expect(compact).not.toMatch(/marker|@/)
+  await ai.getByRole('button', { name: 'Undo shortening' }).click()
+  await expect(input).toHaveValue(redacted)
+  await ai.getByRole('button', { name: 'Pick key lines on this device' }).click()
+  await input.fill('SQL required.')
+  await expect(ai.getByRole('button', { name: 'Undo shortening' })).toHaveCount(0)
+  await signInAI(page)
+  expect(calls).toHaveLength(0)
+  await ai.locator('[data-generate]').click()
+  await expect(rows(page).first().locator('h4')).toHaveText('SQL required.')
+  // The mock model suggests 'order processing'. Only the quote can trigger a match.
+  await expect(rows(page).first().locator('select')).toHaveValue('')
+  await flow.locator('[data-back-job]').click()
+  await expect(input).toHaveValue('SQL required.')
+  await expect(flow.locator('#tailor-post')).toHaveValue(original)
+  expect(calls).toEqual([{ language: 'en', excerpt: 'SQL required.' }])
 })
