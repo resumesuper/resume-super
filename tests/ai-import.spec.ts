@@ -10,6 +10,7 @@ const cors = { 'Access-Control-Allow-Origin': '*' }
 async function comparison(page: Page) {
   await page.goto('/editor/?example=1')
   await page.locator('.review-btn').click()
+  await page.locator('.job-checks summary').press('Enter')
   await page.locator('dialog[open] [data-action=job-match]').click()
   return page.locator('#job-description')
 }

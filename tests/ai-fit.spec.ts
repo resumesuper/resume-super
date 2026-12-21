@@ -4,6 +4,7 @@ const quote = 'Order processing required.'
 const lines = (page: Page) => page.locator('#resume [data-kind=work] .bullet .body')
 async function compare(page: Page) {
   await page.locator('.review-btn').press('Enter')
+  await page.locator('.job-checks summary').press('Enter')
   await page.locator('dialog[open] [data-action=job-match]').press('Enter')
   const input = page.locator('#job-description')
   await input.fill(quote + '\nSubmit a PDF.')

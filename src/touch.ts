@@ -2,6 +2,7 @@ import { LIMITS } from './backup'
 import { resume } from './layout'
 import { t } from './locale'
 import { guidance } from './field-guidance'
+import { describeBullet } from './bullet-help'
 import { marks } from './marks'
 import type { Mark } from './model'
 import { phoneFormat } from './format'
@@ -25,7 +26,13 @@ export function initTouch(insert: AddBullet) {
   })
   resume.addEventListener('keydown', (event) => {
     const field = event.target as HTMLElement
-    if (event.key === 'Enter' && !event.isComposing && field.matches('.field') && editOnPhone(field))
+    if (
+      !event.defaultPrevented &&
+      event.key === 'Enter' &&
+      !event.isComposing &&
+      field.matches('.field') &&
+      editOnPhone(field)
+    )
       event.preventDefault()
   })
 }
@@ -62,6 +69,8 @@ export function editOnPhone(field: HTMLElement) {
     </header>
     <form>
       <div class="touch-tools">
+        <button type="button" class="ui-button" data-skip-section hidden>Skip section</button>
+        <button type="button" class="ui-button" data-bullet-help aria-keyshortcuts="Alt+Enter" aria-haspopup="dialog" hidden></button>
         <button type="button" id="touch-actions" class="icon-btn">${icon('more')}</button>
         <button type="button" data-writing-help class="icon-btn" aria-label="Writing help">${icon('tip')}</button>
       </div>
@@ -74,12 +83,14 @@ export function editOnPhone(field: HTMLElement) {
       </footer>
     </form>`
   const [back, next, actions, cancel, add, done] = sheet.querySelectorAll<HTMLButtonElement>(
-    'button:not([data-writing-help])',
+    'button:not([data-writing-help], [data-bullet-help], [data-skip-section])',
   )
   const form = $('form', sheet)
   const guide = $('#touch-guide', sheet)
   const error = $('#touch-error', sheet)
   const tools = $('.touch-tools', sheet)
+  const skip = $('[data-skip-section]', sheet)
+  const help = $('[data-bullet-help]', sheet)
   const fields = all('.field', resume)
   let control: HTMLInputElement | HTMLTextAreaElement
   let inserting = false
@@ -129,6 +140,19 @@ export function editOnPhone(field: HTMLElement) {
     const organization = record?.querySelector('.subtitle')
     const steps = group ? all('.field:not(.section-name)', group) : all('[data-field^="letter."]', resume)
     const index = steps.indexOf(target)
+    // Skipping is only navigation. It never hides a section or deletes a field.
+    const following =
+      !newBullet &&
+      group?.matches('.part') &&
+      index === 0 &&
+      steps.every((step) => !step.textContent?.trim()) &&
+      fields
+        .slice(fields.indexOf(target) + 1)
+        .find((step) => !group.contains(step) && !step.matches('.section-name'))
+    skip.onclick = () => {
+      if (following && !control.value.trim()) show(following)
+    }
+    help.hidden = !bullet
     context.textContent = [
       !newBullet && index >= 0 && steps.length > 1 ? `${index + 1}/${steps.length}` : '',
       !group ? t('Cover letter') : group.matches('.personal') ? t('Personal Details') : '',
@@ -165,6 +189,8 @@ export function editOnPhone(field: HTMLElement) {
     function checkText() {
       error.textContent = ''
       const empty = !control.value.trim()
+      skip.hidden = !following || !empty
+      if (bullet) describeBullet(help, control.value)
       done.disabled = newBullet && empty
       add.disabled = empty
     }
@@ -251,6 +277,11 @@ export function editOnPhone(field: HTMLElement) {
   sheet.onkeydown = (event) => {
     // Keep native text undo scoped to the editor until Done.
     event.stopPropagation()
+    if (!event.isComposing && event.altKey && event.key === 'Enter' && !help.hidden) {
+      event.preventDefault()
+      help.click()
+      return
+    }
     if (!event.isComposing && (event.ctrlKey || event.metaKey) && ['Enter', 's'].includes(event.key)) {
       event.preventDefault()
       done.click()

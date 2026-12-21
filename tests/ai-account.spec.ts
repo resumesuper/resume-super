@@ -65,6 +65,7 @@ test('editor sign-in shares allowance across nested analysis and rewrite without
   await page.keyboard.press('Escape')
   await expect(trigger(page)).toBeFocused()
   await page.locator('.review-btn').press('Enter')
+  await page.locator('.job-checks summary').press('Enter')
   await page.locator('dialog[open] [data-action=job-match]').press('Enter')
   const posting = page.locator('#job-description')
   await posting.fill('Contact Mira. Order processing required.')
@@ -108,6 +109,7 @@ test('a nested sign-in uses one frame and resumes the outer comparison with its 
   const calls = await mockAI(page)
   await edit(page)
   await page.locator('.review-btn').press('Enter')
+  await page.locator('.job-checks summary').press('Enter')
   await page.locator('dialog[open] [data-action=job-match]').press('Enter')
   const posting = page.locator('#job-description')
   await posting.fill('Contact Mira. Order processing required.')
@@ -203,7 +205,7 @@ test('the editor keeps the document name and account control accessible at table
     }
     for (const width of [961, 1024, 1101, 1141, 1241, 1281]) {
       await page.setViewportSize({ width, height: 844 })
-      await expect(trigger(page)).toHaveAccessibleName(loggedIn ? /AI account.*3\/3/ : 'Sign in')
+      await expect(trigger(page)).toHaveAccessibleName(loggedIn ? /AI account.*3\/3/ : 'Sign in for AI')
       await expect(trigger(page)).toBeInViewport({ ratio: 0.99 })
       await expect
         .poll(() => page.locator('#doc-title').evaluate((el) => el.scrollWidth - el.clientWidth))

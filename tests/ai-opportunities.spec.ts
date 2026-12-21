@@ -5,6 +5,7 @@ async function open(page: Page) {
   // to load before sending a keyboard event to the toolbar.
   await expect(page.locator('#resume .fullName')).toBeVisible()
   await page.locator('.review-btn').press('Enter')
+  await page.locator('.job-checks summary').press('Enter')
   await page.locator('dialog[open] [data-action=opportunities]').press('Enter')
   const dialog = page.locator('#opportunities')
   await expect(dialog.locator('textarea').first()).toBeFocused()
@@ -58,6 +59,8 @@ test('postings count once, quote both languages and surface one visible line wit
   expect(requests).toEqual([])
   await dialog.getByRole('button', { name: 'Back to review' }).click()
   await expect(dialog).toHaveCount(0)
+  await expect(page.locator('.job-checks')).toHaveJSProperty('open', true)
+  await expect(page.locator('dialog[open] [data-action=opportunities]')).toBeFocused()
   await page.locator('dialog[open] [data-action=opportunities]').click()
   await expect(dialog.getByLabel('Posting A')).toHaveValue('')
   await expect(output).toBeEmpty()

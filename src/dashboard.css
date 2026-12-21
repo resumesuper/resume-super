@@ -991,11 +991,19 @@ dialog [data-action='trash'] {
     margin-inline: calc(-1 * var(--s2));
   }
 }
-@media (max-width: 365px) {
+@media (max-width: 410px) {
+  .desk-nav #ai-access:has(b:empty) svg {
+    display: none;
+  }
   .desk-nav [data-action='language'].ui-button {
     padding-inline: var(--s1);
     gap: var(--s1);
     min-width: var(--ui-control-height);
+  }
+}
+@media (max-width: 365px) {
+  .desk-nav .desk-width:has(#ai-access) > a {
+    font-size: 15px;
   }
   .desk-nav nav .ui-button,
   .desk-body .layout-filter button {

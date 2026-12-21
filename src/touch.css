@@ -81,7 +81,30 @@
   font: var(--ui-body);
 }
 #touch-editor textarea {
-  height: clamp(52px, calc(var(--visible-height) - 245px), 190px);
+  height: 88px;
+  max-height: clamp(52px, calc(var(--visible-height) - 245px), 190px);
+}
+@supports (field-sizing: content) {
+  #touch-editor:not(.short-screen) textarea {
+    field-sizing: content;
+    height: auto;
+    min-height: 76px;
+  }
+}
+#touch-editor .format-bar button:disabled,
+#touch-editor
+  .touch-tools:has(.format-bar button:first-child:enabled)
+  :is([data-bullet-help], [data-skip-section]),
+#touch-editor.landscape-keyboard :is([data-bullet-help], [data-skip-section]) {
+  display: none;
+}
+#touch-editor :is([data-bullet-help], [data-skip-section]) {
+  color: var(--ui-blue-hover);
+  background: var(--ui-tint);
+  padding: 4px 8px;
+  white-space: normal;
+  line-height: 1.25;
+  font-size: 13px;
 }
 #touch-editor :is(input, textarea):focus {
   border-color: var(--ui-blue);

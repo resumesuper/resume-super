@@ -134,10 +134,22 @@ export const id: Record<string, string> = {
   'Compare job postings': 'Bandingkan lowongan',
   'Interview practice': 'Latihan wawancara',
   'Rewrite with AI': 'Tulis ulang dengan AI',
+  'Sign in for AI': 'Masuk untuk AI',
+  'Pin actions': 'Sematkan tindakan',
+  'Unpin actions': 'Lepas sematan tindakan',
+  'Show writing tips': 'Tampilkan tips menulis',
   'Other ways to start': 'Cara lain untuk memulai',
-  'Sign in': 'Masuk',
+  'Preparing PDF…': 'Menyiapkan PDF…',
+  'Press Alt + Enter in a bullet for help with that line.':
+    'Tekan Alt + Enter pada poin untuk mendapatkan bantuan.',
+  'Help me start': 'Bantu mulai',
+  'Improve this bullet': 'Perbaiki poin',
+  'Skip section': 'Lewati bagian',
+  'Keyword and job comparisons': 'Perbandingan kata kunci dan lowongan',
+  'Add education, a project or skills to round out your resume.':
+    'Lengkapi CV dengan pendidikan, proyek, atau keahlian.',
   'AI account': 'Akun AI',
-  'Tailor for a job': 'Sesuaikan CV',
+  'Tailor a copy': 'Sesuaikan salinan CV',
   'Compare, rewrite and save a copy': 'Bandingkan, ubah, dan simpan salinan',
   'Find skills shared by two or three jobs.': 'Cari keahlian yang sama di dua atau tiga lowongan.',
   'Explain a bullet or try a work sample.': 'Jelaskan satu poin atau coba latihan kerja.',
@@ -366,24 +378,17 @@ export const id: Record<string, string> = {
     'Masukkan tanggal akhir atau tulis “Sekarang” jika masih berjalan.',
   'The end year comes before the start year.': 'Tahun akhir mendahului tahun awal.',
 
-  'Use the name you want employers to know you by. A photo is optional.':
-    'Gunakan nama yang Anda pakai untuk melamar kerja. Foto tidak wajib.',
-  'Use the title of the job you want, such as Receptionist.':
-    'Tulis posisi yang diinginkan, misalnya Resepsionis.',
-  'Use an email you check often. A phone number works too.':
-    'Gunakan email yang sering Anda periksa. Nomor telepon juga bisa digunakan.',
-  'Include your country code if applying abroad. You can skip this if you added an email.':
-    'Cantumkan kode negara jika melamar ke luar negeri. Anda bisa melewati kolom ini jika sudah mengisi email.',
-  'City and region are enough. Leave your street address out.':
-    'Kota dan provinsi sudah cukup. Alamat lengkap tidak diperlukan.',
-  'A portfolio or professional profile is optional. Leave this blank to skip it.':
-    'Portofolio atau profil profesional bersifat opsional. Kosongkan jika tidak ada.',
+  'Use your preferred professional name.': 'Gunakan nama Anda untuk melamar kerja.',
+  'Target role, such as Receptionist.': 'Posisi yang diinginkan, misalnya Resepsionis.',
+  'Use an email you check often.': 'Gunakan email yang sering Anda periksa.',
+  'Applying abroad? Include your country code.': 'Melamar ke luar negeri? Sertakan kode negara.',
+  'City and region are enough.': 'Kota dan provinsi sudah cukup.',
+  'A portfolio or professional profile is optional.': 'Portofolio atau profil profesional tidak wajib.',
   'Rename this heading to describe the section. Empty sections stay out of your PDF.':
     'Ganti judul sesuai isi bagian ini. Bagian kosong tidak muncul di PDF.',
   'Name your degree, diploma or course. You can include studies in progress.':
     'Tuliskan gelar, ijazah, atau pelatihan, termasuk yang sedang ditempuh.',
-  'Give your project a short name. A class project or club event counts.':
-    'Beri nama singkat untuk proyek Anda. Tugas kuliah atau acara organisasi juga bisa dicantumkan.',
+  'A class project or club event counts.': 'Tugas kuliah atau acara organisasi juga bisa.',
   'Describe your role, such as event volunteer or club treasurer.':
     'Jelaskan peran Anda, misalnya relawan acara atau bendahara organisasi.',
   'Enter the name printed on your certificate.': 'Tuliskan nama sesuai sertifikat.',
@@ -391,8 +396,8 @@ export const id: Record<string, string> = {
     'Gunakan jabatan yang pernah Anda pegang, misalnya Staf Penjualan.',
   'Enter the school, college or training provider.':
     'Masukkan nama sekolah, kampus, atau penyedia pelatihan.',
-  'Name the school or group behind the project. Skip this for a personal project.':
-    'Tulis nama sekolah atau kelompok yang mengadakan proyek. Kosongkan untuk proyek pribadi.',
+  'Which school or group? Skip for personal projects.':
+    'Sekolah atau kelompok mana? Lewati untuk proyek pribadi.',
   'Name the organization that issued your certificate.': 'Tuliskan nama lembaga penerbit sertifikat.',
   'Name the employer or organization. For independent work, you can use “Self-employed”.':
     'Masukkan nama perusahaan atau organisasi. Jika bekerja mandiri, tulis “Wiraswasta”.',
@@ -410,14 +415,12 @@ export const id: Record<string, string> = {
     'Tuliskan keahlian, alat, atau bahasa yang Anda gunakan. Pisahkan dengan koma.',
   'Add a language and your level, such as “French (conversational)”.':
     'Tambahkan bahasa dan tingkat penguasaan, misalnya “Bahasa Prancis (percakapan)”.',
-  'What did you organize, build or improve? Describe your part and who benefited.':
-    'Apa yang Anda atur, buat, atau perbaiki? Jelaskan peran Anda dan siapa yang merasakan manfaatnya.',
+  'What did you organize, build or improve?': 'Apa yang Anda atur, buat, atau perbaiki?',
   'Mention relevant classes, awards or activities.':
     'Sebutkan mata pelajaran, penghargaan, atau kegiatan yang relevan.',
   'Describe what you want the reader to know. Start a new line for each point.':
     'Tuliskan informasi yang perlu diketahui pembaca. Gunakan baris baru untuk setiap poin.',
-  'Start with an action. What changed, and who benefited? Include a number only if you know it.':
-    'Awali dengan kata kerja. Apa yang berubah dan siapa yang terbantu? Cantumkan angka hanya jika Anda tahu pasti.',
+  'What did you do, and who benefited?': 'Apa yang Anda lakukan dan siapa yang terbantu?',
   'Leave this empty to keep it out of your PDF.': 'Kosongkan agar tidak muncul di PDF.',
   'Make a copy': 'Buat salinan',
   'Open example': 'Buka contoh',

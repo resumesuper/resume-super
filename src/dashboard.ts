@@ -28,7 +28,7 @@ function paths(welcome = false) {
         ['guide', 'pencil', 'Guide me', 'Build a resume one question at a time'],
         ['studio', 'design', 'Template studio', 'Explore designs by profession'],
         ['profile', 'profile', 'My profile', 'Keep all your experience in one resume'],
-        ['ai-tailor', 'spark', 'Tailor for a job', 'Match a copy to a job posting'],
+        ['ai-tailor', 'spark', 'Tailor a copy', 'Match a copy to a job posting'],
       ] as const
     )
       .filter(([action]) => !welcome || action !== 'guide')

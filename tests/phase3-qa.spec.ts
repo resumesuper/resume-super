@@ -114,6 +114,7 @@ test('leaving a page clears the comparison before a browser can cache it for Bac
   page,
 }) => {
   await page.locator('.review-btn').press('Enter')
+  await page.locator('.job-checks summary').press('Enter')
   await page.locator('dialog[open] [data-action=job-match]').press('Enter')
   const input = page.locator('#job-description')
   const match = page.locator('#job-match')
@@ -132,6 +133,7 @@ test('leaving a page clears the comparison before a browser can cache it for Bac
   expect(cached).toEqual({ value: '', keptTerms: false })
   await expect(match).toHaveCount(0)
   await page.locator('.review-btn').press('Enter')
+  await page.locator('.job-checks summary').press('Enter')
   await page.locator('dialog[open] [data-action=job-match]').press('Enter')
   await expect(input).toHaveValue('')
   await expect(match.locator('#job-results')).toBeHidden()

@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 
 async function openComparison(page: Page) {
   await page.locator('.review-btn').press('Enter')
+  await page.locator('.job-checks summary').press('Enter')
   const entry = page.locator('dialog[open] [data-action=job-match]')
   await expect(entry).toBeVisible()
   await entry.press('Enter')
@@ -117,6 +118,7 @@ test.describe('Indonesian phone comparison', () => {
     await page.goto('/editor/?example=1')
     await page.locator('[data-kind=skills] .body').fill('Layanan pelanggan, Excel')
     await page.locator('.review-btn').tap()
+    await page.locator('.job-checks summary').tap()
     await page.locator('dialog[open] [data-action=job-match]').tap()
     await page
       .getByLabel('Deskripsi pekerjaan', { exact: true })

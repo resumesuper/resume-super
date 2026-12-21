@@ -388,8 +388,12 @@
   }
 }
 @media screen and (max-width: 390px) {
+  .bar #download {
+    padding-inline: 5px;
+    gap: 3px;
+  }
   .bar #download svg {
-    display: none;
+    width: 16px;
   }
   .tools .review-btn {
     padding-inline: 4px;
@@ -505,21 +509,25 @@
     border-top: 0;
   }
 }
-@media screen and (max-width: 1239px) {
-  #sidebar .tabs {
+@media screen {
+  #companion [data-action='pin-tools'] {
+    color: var(--ui-blue-hover);
+    margin-bottom: var(--s3);
+  }
+  #sidebar .tabs:has([data-action='utilities']:not([hidden])) {
     gap: 2px;
     margin-left: var(--s4);
   }
   @media (min-width: 961px) {
-    #sidebar .tabs {
+    #sidebar .tabs:has([data-action='utilities']:not([hidden])) {
       margin-right: var(--s4);
     }
   }
-  #sidebar .tabs button {
+  #sidebar .tabs:has([data-action='utilities']:not([hidden])) button {
     padding-inline: 2px;
     font-size: 13px;
   }
-  #sidebar .tabs svg {
+  #sidebar .tabs:has([data-action='utilities']:not([hidden])) svg {
     display: none;
   }
 }

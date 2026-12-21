@@ -130,6 +130,7 @@ test('job comparison keeps visible phrases separate from partial matches and cle
   await action(page, 'start-first')
   await page.locator('[data-kind=skills] .body').fill('First aid, Excel, JavaScript')
   await action(page, 'review')
+  await page.locator('.job-checks summary').press('Enter')
   await action(page, 'job-match')
   const posting = page.locator('#job-description')
   await posting.fill('First aid, Excel, event planning, Java')

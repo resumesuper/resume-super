@@ -147,6 +147,7 @@ test('job comparison leaves IndexedDB unchanged while open and after closing', a
   expect(before).toContain('Ari Lee')
   expect(before).toContain('"version"')
   await action(page, 'review')
+  await page.locator('.job-checks summary').press('Enter')
   await action(page, 'job-match')
   await page.locator('#job-description').fill('Thistledown customer service agent')
   await page.locator('#job-compare').click()

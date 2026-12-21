@@ -144,9 +144,11 @@ export function reviewHtml(data: Resume, starts: string[], cover = false) {
     cover
       ? ''
       : `<h3 class="review-heading">Job applications</h3><div class="review-tools">
-    ${choice('ai-tailor', 'spark', 'Tailor for a job', 'data-note="Compare, rewrite and save a copy"')}
+    ${choice('ai-tailor', 'spark', 'Tailor a copy', 'data-note="Compare, rewrite and save a copy"')}
+    <details class="review-more job-checks"><summary>Keyword and job comparisons</summary>
     ${choice('job-match', 'work', 'Compare a job description', 'data-note="See which terms appear in your resume."')}
     ${choice('opportunities', 'copy', 'Compare job postings', 'data-note="Find skills shared by two or three jobs."')}
+    </details>
     ${choice('practice', 'volunteer', 'Interview practice', 'data-note="Explain a bullet or try a work sample."')}
     </div>`
   }`

@@ -24,6 +24,7 @@ const icons = {
   minus: lucide.Minus,
   plus: lucide.Plus,
   fit: lucide.Maximize,
+  pin: lucide.Pin,
   panel: lucide.PanelLeft,
   grip: lucide.GripVertical,
   profile: lucide.UserRound,

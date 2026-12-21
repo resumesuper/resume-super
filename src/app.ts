@@ -59,16 +59,27 @@ const panel = $('#controls')
 const companion = $('#companion')
 const wide = matchMedia('(min-width: 1240px)')
 let tab: 'content' | 'design' | 'utilities' = 'content'
+let pinned = false
+const pin = $('[data-action=pin-tools]')
+const docked = () => wide.matches && pinned
 function dockTools() {
-  if (wide.matches && tab === 'utilities') tab = 'content'
-  if (wide.matches) $('main').append(companion)
-  else panel.after(companion)
+  const focused = $(':focus', companion)
+  if (docked() && tab === 'utilities') tab = 'content'
+  if (docked()) $('main').append(companion)
+  else if (companion.previousElementSibling !== panel) panel.after(companion)
+  pin.hidden = !wide.matches
+  $('span', pin).textContent = pinned ? 'Unpin actions' : 'Pin actions'
   selectTab()
+  if (focused) {
+    const fallback = btn('open-panel').offsetWidth ? 'open-panel' : 'utilities'
+    const target = focused.offsetWidth ? focused : btn(fallback)
+    target.focus({ preventScroll: true })
+  }
 }
 function selectTab() {
   panel.hidden = tab === 'utilities'
-  companion.hidden = !wide.matches && !panel.hidden
-  btn('utilities').hidden = wide.matches
+  companion.hidden = !docked() && !panel.hidden
+  btn('utilities').hidden = docked()
   for (const item of all('.tabs button'))
     item.setAttribute('aria-pressed', String(tab === item.dataset.action))
 }
@@ -91,7 +102,6 @@ const photoInput = $<HTMLInputElement>('#photo-file')
 const btn = (action: string) => $<HTMLButtonElement>('[data-action="' + action + '"]')
 let data: Resume
 let checkFit: ((resume?: Resume) => void) | undefined
-dockTools()
 let cancelDrag: (() => void) | undefined
 let preview = false,
   exporting = false,
@@ -106,10 +116,12 @@ let loaded = false,
   cover = false
 try {
   tip = !localStorage.getItem('resumesuper:tip')
+  pinned = !!localStorage.getItem('resumesuper:pin')
 } catch {
   /* local preferences are optional */
 }
 
+dockTools()
 for (const i of all('[data-icon]')) i.outerHTML = icon(i.dataset.icon as Parameters<typeof icon>[0])
 
 const account = $('#ai-access')
@@ -117,13 +129,13 @@ account.hidden = !aiAvailable
 window.addEventListener('ai-status', (event) => {
   const status = (event as CustomEvent).detail
   // Let the locale observer retain the original when switching languages.
-  $('span', account).textContent = status ? 'AI account' : 'Sign in'
+  $('span', account).textContent = status ? 'AI account' : 'Sign in for AI'
   $('b', account).textContent = status?.remaining == null ? '' : status.remaining + '/3'
 })
 
 function showAccount(opener?: HTMLElement) {
   if (aiAvailable)
-    loadTool('Sign in', async () => {
+    loadTool('Sign in for AI', async () => {
       const { showAccount } = await import('./ai-account')
       return () => showAccount(opener)
     })
@@ -330,6 +342,7 @@ function draw() {
   resume.classList.toggle('letter', cover)
   $('span', btn('review-end')).textContent = cover ? 'Review cover letter' : 'Review resume'
   resume.innerHTML = render(data, cover)
+  $('#sidebar [data-bullet-help]').hidden = true
   if (preview) lockFields(true)
   else resume.setAttribute('aria-label', cover ? 'Editable cover letter' : 'Editable resume')
   prepareTemplate(data)
@@ -489,6 +502,13 @@ function setPreview(on: boolean) {
   preview = on
   document.body.classList.toggle('previewing', on)
   $('#empty-preview').hidden = !on || hasPhoto() || hasDetails()
+  if (
+    on &&
+    !cover &&
+    hasDetails() &&
+    !all('.part .field:not(.section-name)', resume).some((el) => el.textContent?.trim())
+  )
+    toast('Add education, a project or skills to round out your resume.')
   setPanel(false)
   resume.classList.toggle('preview', on)
   lockFields(on)
@@ -526,7 +546,12 @@ function showReview(restore = '') {
     const { reviewHtml } = await import('./review')
     return () => {
       modal(title, reviewHtml(data, output.map(excerpt), cover))
-      if (restore) $('[data-action=' + restore + ']', dialog)?.focus()
+      if (restore) {
+        const button = $('[data-action=' + restore + ']', dialog)
+        const group = button?.closest('details')
+        if (group) group.open = true
+        button?.focus()
+      }
     }
   })
 }
@@ -1225,12 +1250,37 @@ document.addEventListener('click', (e) => {
     case 'close-panel':
       closePanel()
       break
+    case 'pin-tools':
+      pinned = !pinned
+      if (!pinned) tab = 'utilities'
+      dockTools()
+      sidebar()
+      pin.focus()
+      try {
+        if (pinned) localStorage.setItem('resumesuper:pin', '1')
+        else localStorage.removeItem('resumesuper:pin')
+      } catch {
+        /* This session can still use the preference. */
+      }
+      break
     case 'content':
     case 'utilities':
     case 'design':
       tab = action
       sidebar()
       panel.scrollTop = 0
+      break
+    case 'show-tips':
+      tip = true
+      tab = 'content'
+      sidebar()
+      panel.scrollTop = 0
+      btn('content').focus()
+      try {
+        localStorage.removeItem('resumesuper:tip')
+      } catch {
+        /* optional preference */
+      }
       break
     case 'dismiss':
       tip = false
@@ -1496,8 +1546,10 @@ document.addEventListener('click', (e) => {
         <p>Press Enter in a short field to move to the next detail. Tab also reaches buttons and headings.</p>
         <p>Drag the six dots to reorder sections or click them for more options. Use the eye to hide a section without deleting it.</p>
         <p>Select text to format it. Use Ctrl/⌘ B for bold, I for italics and K for links. Press F1 in a field for writing help.</p>
+        <p>Press Alt + Enter in a bullet for help with that line.</p>
         <p>Undo with Ctrl/⌘ Z. Redo with Ctrl/⌘ Shift Z.</p>
         <p>Your draft stays in this browser. Clearing site data removes it. Preview hides empty fields before export.</p>` +
+          (tip ? '' : choice('show-tips', 'tip', 'Show writing tips')) +
           choice('options', 'settings', 'Document options'),
       )
       break
@@ -1676,7 +1728,15 @@ function hasDetails() {
 }
 type ExportMode = 'print' | 'download' | 'standard' | 'word' | 'txt'
 function exportName() {
-  return data.name + (cover && !standalone() ? ' – ' + t('Cover letter') : '')
+  const name = data.profile.fullName.trim()
+  const untitled = data.name === 'My Resume' || data.name === 'CV Saya'
+  const stem =
+    !cover && name && untitled && !files.session.draft.sample
+      ? name.replace(/\s+/g, ' ').slice(0, 65) +
+        ' – ' +
+        (document.documentElement.lang === 'id' ? 'CV' : 'Resume')
+      : data.name
+  return stem + (cover && !standalone() ? ' – ' + t('Cover letter') : '')
 }
 function requestExport(mode: ExportMode, name = exportName()) {
   if (cover && !data.letter?.body.trim()) return toast('Write the letter body before exporting.')
@@ -1781,7 +1841,11 @@ async function download(word = false, name = exportName(), standard = false) {
   let recovery = ''
   button.disabled = btn('formats').disabled = true
   button.setAttribute('aria-busy', 'true')
-  button.innerHTML = icon('spinner') + '<span>Exporting…</span>'
+  const busy = word ? 'Exporting…' : 'Preparing PDF…'
+  button.setAttribute('aria-label', busy)
+  button.innerHTML = icon('spinner') + '<span>' + busy + '</span>'
+  toast(busy)
+  clearTimeout(toastTimer)
   resume.classList.add('preview')
   $('main').inert = true
   let restore: (() => void) | undefined
@@ -1836,9 +1900,11 @@ async function download(word = false, name = exportName(), standard = false) {
     exporting = false
     button.disabled = btn('formats').disabled = false
     button.removeAttribute('aria-busy')
+    button.setAttribute('aria-label', 'Download PDF')
     button.innerHTML = icon('download') + '<span>Download PDF</span>'
     if (restoreFocus || recovery) (restoreFocus ?? button).focus({ preventScroll: true })
     if (recovery) {
+      $('#toast').hidden = true
       modal(word ? 'Word export' : 'Use browser PDF export', recovery)
       for (const option of all('.choice', dialog)) {
         option.dataset.filename = name
@@ -1850,6 +1916,7 @@ async function download(word = false, name = exportName(), standard = false) {
 resize()
 installGuidance(() => data)
 function installInputs() {
+  inputs.installBulletHelp(closePanel)
   inputs.desktopFormat((field, caret, runs) => {
     if (preview || exporting || files.busy || trial) return
     const origin = { ...position(field), caret }

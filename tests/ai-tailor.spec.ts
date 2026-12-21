@@ -5,6 +5,7 @@ import { mockAI, signInAI } from './ai-mock'
 
 async function compare(page: Page) {
   await page.locator('.review-btn').press('Enter')
+  await page.locator('.job-checks summary').press('Enter')
   await page.locator('dialog[open] [data-action=job-match]').press('Enter')
   return page.locator('#job-description')
 }

@@ -170,9 +170,6 @@
 #touch-editor .format-bar button:last-child {
   margin-left: auto;
 }
-#touch-editor:not(.short-screen) textarea {
-  height: clamp(54px, calc(var(--visible-height) - 300px), 190px);
-}
 #touch-editor.short-screen .format-bar button {
   min-height: 34px;
 }

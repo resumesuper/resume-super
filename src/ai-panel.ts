@@ -182,7 +182,10 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     const status = $('.ai-status', box)
     const result = $('.ai-out', box)
     const auth = $('.ai-auth', box)
-    if (options.context || options.rewrite) box.prepend(auth, status)
+    if (options.context || options.rewrite) {
+      box.classList.add('ai-review')
+      box.prepend(auth, status)
+    }
     const run = $<HTMLButtonElement>('[data-generate]', box)
     const cancel = $<HTMLButtonElement>('[data-cancel]', box)
     const check = $<HTMLButtonElement>('[data-balance]', box)
@@ -235,8 +238,29 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
       options.rewrite?.prepare($('[data-rewrite-request]', box), changed, update) ??
       options.context?.prepare($('[data-context-request]', box), changed, update)
     const consent = box.querySelector<HTMLInputElement>('[data-context-consent], [data-consent]')
-    if (options.context)
-      run.textContent = t('Compare selected lines · 1 credit', 'Bandingkan pilihan · 1 kredit')
+    // Browsers without field-sizing still need to show every checked line,
+    // including a previously hidden example or a newly wrapped translation.
+    if (review && !CSS.supports('field-sizing', 'content')) {
+      const widths = new WeakMap<HTMLTextAreaElement, number>()
+      const fit = (field: HTMLTextAreaElement) => {
+        field.style.height = 'auto'
+        field.style.height = field.scrollHeight + 2 + 'px'
+      }
+      const observer = new ResizeObserver((entries) => {
+        for (const { target, contentRect } of entries) {
+          const field = target as HTMLTextAreaElement
+          if (!contentRect.width || widths.get(field) === contentRect.width) continue
+          widths.set(field, contentRect.width)
+          fit(field)
+        }
+      })
+      for (const field of box.querySelectorAll('textarea')) {
+        observer.observe(field)
+        field.addEventListener('input', () => fit(field), { signal })
+      }
+      signal.addEventListener('abort', () => observer.disconnect(), { once: true })
+    }
+    if (options.context) run.textContent = t('Match lines · 1 credit', 'Cocokkan · 1 kredit')
     if (options.rewrite) run.textContent = t('Rewrite · 1 credit', 'Tulis ulang · 1 kredit')
     const action = run.textContent
     function focusStatus() {
@@ -302,14 +326,14 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
         !!(balance?.remaining && !balance.pending && !balance.blocked) ||
         !!(options.rewrite && result.firstChild)
       logout.hidden = !signedIn()
-      cancel.hidden = !!review && (!!result.firstChild || blocked)
+      // These reviews already have a private action and a close button.
+      // Keep Cancel for an in-flight request only.
+      cancel.hidden = !!review && (!operation || !generatingRequest)
       cancel.textContent = operation
         ? t('Cancel', 'Batal')
-        : options.context
-          ? t('Compare privately', 'Bandingkan secara pribadi')
-          : signedIn()
-            ? t('Close AI', 'Tutup AI')
-            : t('Continue without AI', 'Lanjut tanpa AI')
+        : signedIn()
+          ? t('Close AI', 'Tutup AI')
+          : t('Continue without AI', 'Lanjut tanpa AI')
     }
     function count(explain = true) {
       if (!balance) return ''
@@ -323,15 +347,10 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
       if (balance.blocked) return [available, notice, reset].join(' ')
       if (!balance.remaining && !balance.pending)
         return t('Daily limit reached. ', 'Batas harian tercapai. ') + reset
-      const rule = options.rewrite
-        ? t(
-            'A rewrite that passes our checks uses one credit, even if you keep the original.',
-            'Hasil yang lolos pemeriksaan memakai satu kredit meski Anda tetap memakai teks asli.',
-          )
-        : t(
-            'Only a result that passes our checks uses one credit.',
-            'Hanya hasil yang lolos pemeriksaan yang memakai satu kredit.',
-          )
+      const rule = t(
+        'A result that passes checks costs 1 credit, even if unused.',
+        'Hasil yang lolos pemeriksaan memakai 1 kredit meski tidak dipakai.',
+      )
       return [available, notice, explain && balance.remaining && rule].filter(Boolean).join(' ')
     }
     function failure(e: unknown) {
@@ -419,7 +438,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
           if (signal.aborted) return
           status.textContent = options.rewrite
             ? t('Rewrite ready. 1 credit used. ', 'Hasil siap ditinjau. 1 kredit terpakai. ') + count(false)
-            : count()
+            : t('1 credit used. ', '1 kredit terpakai. ') + count(false)
           if (result.closest('[hidden]')) return
           result.tabIndex = -1
           result.focus({ preventScroll: true })
@@ -475,7 +494,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     cancel.onclick = () => (options.rewrite ? options.rewrite.close() : collapse(true))
     logout.onclick = signOut
     function prompt(defer = false) {
-      auth.innerHTML = `<p>${t('Sign in with Google for 3 AI credits per day. Signing in uses none.', 'Masuk dengan Google untuk 3 kredit AI per hari. Masuk tidak memakai kredit.')}</p>`
+      auth.innerHTML = `<p>${t('Sign in with Google to check your 3 daily credits. Only a valid AI result costs 1 credit.', 'Masuk dengan Google untuk mengecek 3 kredit harian. Hanya hasil AI yang valid memakai 1 kredit.')}</p>`
       const host = document.createElement('div')
       auth.append(host)
       login = new AbortController()
