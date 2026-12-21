@@ -2,10 +2,28 @@
 // someone meets a requirement or infer a missing tool, degree or duration.
 type Terms = (value: string, description: boolean) => Iterable<{ key: string; label?: string }>
 
+// "Helpful but not required" is an invitation to show relevant experience.
+// A bare waiver ("not required") still supplies no evidence to match.
+export function optionalWording(value: string) {
+  return value
+    .replace(
+      /\b(helpful|preferred|beneficial|desirable|a plus|an advantage)[, ]+(?:but )?not (?:required|essential|mandatory)\b/gi,
+      '$1',
+    )
+    .replace(
+      /\b(diutamakan|nilai tambah|lebih disukai)[, ]+(?:tetapi |tapi |namun )?(?:tidak|bukan) (?:wajib|keharusan|persyaratan)\b/gi,
+      '$1',
+    )
+}
+
 export function negated(text: string) {
   return /\b(?:no|never|not|without|neither|cannot|unable|unfamiliar|lack(?:s|ed|ing)?|[a-z]+n['’]t|zero experience|belum|bukan|tak|tanpa|tidak|nggak|gak)\b/i.test(
-    text
+    optionalWording(text)
       .normalize('NFKC')
+      .replace(
+        /\b(?:(?:paket|kiriman|barang) yang belum (?:diterima|tiba|sampai)|(?:barang|ukuran|ukurannya) (?:yang )?tidak (?:sesuai|cocok)|(?:agar|supaya) tidak (?:bentrok|bertabrakan|tumpang tindih)|tanpa (?:bentrok|kesalahan|pengawasan|konflik|kendala)|without (?:overlap|errors|conflicts)|(?:pelanggan|nasabah) yang belum membayar|(?:tagihan|faktur) yang belum dibayar|printer yang tidak (?:bisa|dapat) mencetak)\b/gi,
+        (match) => match.replace(/\b(?:tanpa|without|tidak|belum)\b/gi, ''),
+      )
       // A customer's access problem describes the task. Retain denials by
       // the applicant, including any other negative in the same sentence.
       .replace(
@@ -293,8 +311,8 @@ const vocabulary = [
   activity(
     'Payment collection',
     'Penagihan pembayaran',
-    /follow(?:ed|ing)? up|called|contact(?:ed|ing)?|remind(?:ed|ers?|ing)?|collect(?:ed|ing)?|menagih|menindaklanjuti|menghubungi|mengingatkan/,
-    /overdue|outstanding|unpaid|past due|late payments|jatuh tempo|menunggak|tunggakan|belum dibayar/,
+    /follow(?:ed|ing)? up|called|contact(?:ed|ing)?|remind(?:ed|ers?|ing)?|collect(?:ed|ing)?|menagih|menindaklanjuti|menghubungi|mengingatkan|mengejar|chase|chasing|chased/,
+    /overdue|outstanding|unpaid|past due|belum membayar|tenggat faktur|late payments|jatuh tempo|menunggak|tunggakan|belum dibayar/,
   ),
   activity(
     'Teaching mathematics',
@@ -419,50 +437,88 @@ const aliases = new Map([
   ['vuejs', 'vue'],
   ['postgres', 'postgresql'],
   ['golang', 'go'],
+  ['msword', 'word'],
+  ['korea', 'korean'],
+  ['jepang', 'japanese'],
+  ['jerman', 'german'],
+  ['spanyol', 'spanish'],
+  ['prancis', 'french'],
+  ['arab', 'arabic'],
+  ['belanda', 'dutch'],
+  ['italia', 'italian'],
+  ['portugis', 'portuguese'],
+  ['vietnam', 'vietnamese'],
   ['powerbi', 'power bi'],
   ['ui/ux', 'ux/ui'],
 ])
-const tools = new Set(
+export const tools = new Set(
   `
 excel sql nosql mysql postgresql mongodb oracle sqlite tableau python java javascript typescript
 c c++ c# f# go r ruby rust php kotlin swift dart .net asp.net react node.js vue angular laravel docker
-kubernetes git github aws azure gcp linux html css figma canva photoshop illustrator indesign
+coreldraw opera cloudbeds vhp bpjs kubernetes git github aws azure gcp linux html css figma canva photoshop illustrator indesign
 zendesk freshdesk jira hubspot notion trello asana slack playwright cypress selenium postman jest gitlab
 flask fastapi django spring rails ruby symfony jquery nuxt svelte elasticsearch hadoop kafka terraform
 flutter firebase redis graphql express next.js sketch capcut autocad solidworks blender wordpress shopify
-forklift powerpoint salesforce quickbooks sap xlookup vlookup hlookup
+amadeus sabre galileo mailchimp brevo klaviyo accurate jurnal inkscape audacity garageband lightroom premiere davinci
+googlemeet microsoftteams aftereffects obs odoo xero zoho midtrans woocommerce shopee tokopedia outlook powerquery looker pandas spss stata matlab zoom
+windows macos android ios forklift powerpoint salesforce quickbooks sap xlookup vlookup hlookup
+korean japanese mandarin cantonese french german spanish arabic thai dutch italian vietnamese portuguese
 `
     .trim()
     .split(/\s+/),
 )
 for (const name of ['power bi', 'google sheets', 'google docs', 'microsoft office', 'ci/cd']) tools.add(name)
 
-export function evidenceKeys(text: string, description: boolean, terms: Terms) {
-  const keys = new Set<string>()
+export function evidenceText(text: string, description: boolean) {
   // Keep the action, but never credit a task that someone no longer has to do.
   if (!description)
     text = text.split(
-      /\s+(?:(?:agar|supaya)\s+(?:\p{L}+\s+){0,3}tidak perlu|so\s+(?:[a-z]+\s+){0,3}(?:would not|did not|wouldn['’]t|didn['’]t) have to)\b/iu,
+      /\s+(?:(?:agar|supaya)\s+(?:\p{L}+\s+){0,3}tidak (?:perlu|terjadi|terpakai|rusak|pecah|berbenturan|bentrok|bertabrakan|hilang|tercampur|terlambat)|so\s+(?:[a-z]+\s+){0,3}(?:would not|did not|wouldn['’]t|didn['’]t) have to)\b/iu,
       1,
     )[0]
-  if (negated(text)) return keys
+  if (negated(text)) return ''
   if (
     !description &&
-    /\b(?:(?:want|hope|plan|willing|eager) to learn|interested in learning|tertarik untuk belajar|(?:ingin|mau|akan) (?:belajar|mempelajari))\b/i.test(
+    /\b(?:(?:want|hope|plan|willing|eager|would like|wish) to learn|interested in learning|tertarik untuk belajar|(?:ingin|mau|akan) (?:belajar|mempelajari))\b/i.test(
       text,
     )
   )
-    return keys
-  const wording = plain(text)
+    return ''
+  if (!description)
+    text = text.replace(
+      /\b(?:(?:prepared|created|drafted|recorded|designed|submitted|provided|checked|completed|compiled) by|written by|made by|taken by|(?:yang )?(?:dibuat|disusun|ditulis|disiapkan|diperiksa|dicatat|dikerjakan) (?:oleh|sekretaris|rekan|atasan|anggota|ketua|teman|tim|kolega|supervisor|manajer))\b.*/i,
+      '',
+    )
+  return plain(text)
+    .replace(
+      /\b(?:to|with|for) (?:the )?(?:already )?(?:shortlisted|selected|screened) (applicants|candidates)\b/gi,
+      '$1',
+    )
     .replace(/\bgoogle (?:spreadsheets?|sheet)\b/gi, 'Google Sheets')
     .replace(/\bms\.? office\b/gi, 'Microsoft Office')
     .replace(/\bnode js\b/gi, 'Node.js')
     .replace(/(?<!\.)\bJS\b/g, 'JavaScript')
+    .replace(/\bgoogle meet\b/gi, 'GoogleMeet')
+    .replace(/\b(?:microsoft|ms) teams\b/gi, 'MicrosoftTeams')
+    .replace(/\b(?:accurate|jurnal)\b/gi, (word) =>
+      /\b(?:akuntansi|pembukuan|keuangan|transaksi|laporan|kas|penjualan|pembelian|software|accounting|bookkeeping|accurate online)\b/i.test(
+        text,
+      )
+        ? word
+        : ' ',
+    )
+    .replace(/\b(?:adobe )?after effects\b/gi, 'AfterEffects')
+}
+
+export function evidenceKeys(text: string, description: boolean, terms: Terms) {
+  const keys = new Set<string>()
+  const wording = evidenceText(text, description)
+  if (!wording) return keys
   for (const { key, label } of terms(wording, description)) {
     if (key === 'go' && label === 'go') continue
     if (!generic.has(key)) keys.add(aliases.get(key) ?? key)
   }
-  const matches = relatedTopics(text)
+  const matches = relatedTopics(wording)
   // A more precise action should not lose to a broad channel mention.
   const hasCalendar = matches.includes(calendar)
   const focused = description && matches.some((i) => vocabulary[i].both)
