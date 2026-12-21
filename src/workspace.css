@@ -551,7 +551,7 @@ dialog:has(.start-summary) h2 {
 }
 .start-setup {
   display: grid;
-  grid-template-columns: minmax(170px, 32%) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(170px, 32%);
   gap: var(--s6);
 }
 .start-summary {
@@ -559,8 +559,8 @@ dialog:has(.start-summary) h2 {
   flex-direction: column;
   justify-content: center;
   align-items: stretch;
-  background: var(--ui-tint);
-  border-radius: 16px;
+  background: var(--ui-canvas);
+  border-radius: var(--ui-radius);
   padding: 13px 9px 8px;
   gap: 2px;
 }
@@ -1318,7 +1318,7 @@ dialog:has(.reading) {
 [data-action='style-studio'] {
   margin-bottom: 12px;
 }
-@media (max-width: 650px) {
+@media (max-width: 620px) {
   .start-summary {
     display: grid;
     grid-template-columns: 1.25fr 1fr;

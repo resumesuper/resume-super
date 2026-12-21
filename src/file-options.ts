@@ -19,7 +19,7 @@ export function formats(name: string, paired: boolean) {
   return `<div class="file-choices">
     <label>File name<input id="export-name" value="${escape(name)}" maxlength="120" autocomplete="off" spellcheck="false" translate="no"></label>
     <div class="pdf-options">
-      ${pdf('download', 'Creative PDF', 'Your current design, including any visible images.')}
+      ${pdf('download', 'My design PDF', 'Your current design, including any visible images.')}
       ${pdf('standard', 'Standard PDF', 'Same text and links in one column, without images.')}
     </div>
     ${files
@@ -29,9 +29,9 @@ export function formats(name: string, paired: boolean) {
       <span>${label}<small>${hint}</small></span>${icon('download')}</button>`,
       )
       .join('')}
-    <hr>
-    <button data-shortcut="backup">${icon('library')}<span>Download editable backup<small>${paired ? 'Includes both documents, hidden details and photos.' : 'Includes hidden details and photos. Open it in ResumeSuper.'}</small></span>${icon('download')}</button>
     <button data-shortcut="print">${icon('print')}Print or save as PDF</button>
+    <h3 class="review-heading">Private backup</h3>
+    <button data-shortcut="backup">${icon('library')}<span>Download editable backup<small>${paired ? 'Includes both documents, hidden details and photos.' : 'Includes hidden details and photos. Open it in ResumeSuper.'}</small></span>${icon('download')}</button>
   </div>`
 }
 

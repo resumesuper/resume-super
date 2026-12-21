@@ -194,7 +194,7 @@ test.describe('phone', () => {
     await page.locator('#touch-editor [type=submit]').tap()
     await page.locator('#preview').click()
     await openOptions(page)
-    await expect(page.locator('[data-format=download]')).toContainText('PDF kreatif')
+    await expect(page.locator('[data-format=download]')).toContainText('PDF desain saya')
     await expect(page.locator('[data-format=standard]')).toContainText('PDF standar')
     expect(await page.locator('.pdf-options').evaluate((el) => el.scrollWidth <= el.clientWidth)).toBeTruthy()
     const standard = await readDownload(await save(page, 'standard'))

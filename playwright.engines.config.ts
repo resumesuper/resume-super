@@ -8,6 +8,7 @@ export default defineConfig({
   outputDir: 'test-results/engines',
   testMatch: [
     'ai-*.spec.ts',
+    'refine-*.spec.ts',
     'studio.spec.ts',
     'specialties.spec.ts',
     'creative.spec.ts',

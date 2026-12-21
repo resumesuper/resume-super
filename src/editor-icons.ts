@@ -11,7 +11,7 @@ const icons = {
   review: lucide.FileCheck2,
   volunteer: lucide.HandHeart,
   pencil: lucide.Pencil,
-  saved: lucide.CloudCheck,
+  saved: lucide.HardDrive,
   undo: lucide.Undo2,
   redo: lucide.Redo2,
   eye: lucide.Eye,

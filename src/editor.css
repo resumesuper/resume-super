@@ -305,7 +305,7 @@
 }
 
 dialog:has(.review-summary) {
-  width: min(500px, calc(100% - 24px));
+  width: min(540px, calc(100% - 24px));
 }
 .review-summary {
   background: var(--ui-tint);
@@ -359,26 +359,19 @@ dialog .review-note {
 }
 .review-tools {
   display: grid;
-  gap: 6px;
-  padding-block: 8px;
+  padding-top: var(--s2);
 }
-.review-tools button {
-  border: 1px solid #dbe3f3;
-  border-radius: 10px;
-  font-weight: 600;
-  color: #21396c;
-  background: #f7faff;
+.review-tools .choice {
+  padding: 9px var(--s2);
+  font-weight: 570;
+  color: var(--ui-ink);
 }
-.review-tools button:hover {
-  background: #edf3ff;
-  border-color: #a2b6de;
+.review-tools .choice:hover {
+  color: var(--ui-blue-hover);
+  background: var(--ui-canvas);
 }
 .review-tools .choice svg:first-child {
-  color: #244fac;
-}
-.review-tools ~ .fine {
-  margin-top: 0;
-  padding-inline: 10px;
+  color: var(--ui-blue);
 }
 .pdf-verdict strong,
 .pdf-verdict h3 {

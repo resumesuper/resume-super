@@ -48,7 +48,7 @@ export function documentActions(doc: Draft, paired: boolean) {
       ? '<p>This letter shares a name, tags and backup with its resume. Make a separate copy to edit it independently.</p>' +
         choice('separate-letter', 'copy', 'Save letter as a separate copy', attrs)
       : choice('rename-doc', 'pencil', letter ? 'Rename letter' : 'Rename resume', attrs) +
-        choice('copy', 'copy', letter ? 'Duplicate letter' : 'Tailor a copy', attrs)) +
+        choice('copy', 'copy', letter ? 'Duplicate letter' : 'Make a copy', attrs)) +
     choice('edit-tags', 'project', 'Edit tags', attrs) +
     choice(
       'doc-backup',

@@ -138,15 +138,6 @@ export function library(hooks: Hooks) {
       'Start a new resume',
       `<p class="start-note">You’ll start with no example text or photo. Your other resumes stay here.</p>
       <div class="start-setup">
-        <div class="start-summary">
-          <button type="button" data-action="browse-start" aria-label="Change template" aria-describedby="start-design" aria-haspopup="dialog">
-            <img src="${guide(selected)}" alt="">
-            <span><strong id="start-design">${design.name}</strong><span class="change-link">Change template</span></span>
-          </button>
-          <button type="button" data-action="guide" data-template="${selected}">${icon('tip')}Guide me</button>
-          <button type="button" data-action="studio" data-template="${selected}">${icon('design')}Template studio</button>
-          <button type="button" data-writing-help aria-haspopup="dialog">${icon('page')}See examples</button>
-        </div>
         <div class="start-options" role="group" aria-labelledby="start-title" aria-describedby="start-tip">
           <h3 id="start-title">Choose your starting sections</h3>
           <p id="start-tip">You can rearrange the sections later.</p>
@@ -155,6 +146,15 @@ export function library(hooks: Hooks) {
           ${choice('start-work', 'work', 'Experienced', 'data-note="Work and achievements"')}
           ${choice('start-freelance', 'project', 'Freelancer', 'data-note="Client projects and skills"')}
           ${design.family ? '' : choice('start-skip', 'page', 'Start with default sections')}
+        </div>
+        <div class="start-summary">
+          <button type="button" data-action="browse-start" aria-label="Change template" aria-describedby="start-design" aria-haspopup="dialog">
+            <img src="${guide(selected)}" alt="">
+            <span><strong id="start-design">${design.name}</strong><span class="change-link">Change template</span></span>
+          </button>
+          <button type="button" data-action="guide" data-template="${selected}">${icon('tip')}Guide me</button>
+          <button type="button" data-action="studio" data-template="${selected}">${icon('design')}Template studio</button>
+          <button type="button" data-writing-help aria-haspopup="dialog">${icon('page')}See examples</button>
         </div>
       </div>
       <div class="start-files">

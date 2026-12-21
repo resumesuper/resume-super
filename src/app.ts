@@ -73,6 +73,20 @@ function selectTab() {
     item.setAttribute('aria-pressed', String(tab === item.dataset.action))
 }
 wide.addEventListener('change', dockTools)
+// Keep a single pair of history controls, including across rotation. On
+// phones they travel with the writing actions so save status stays legible.
+const smallScreen = matchMedia(
+  '(max-width: 760px) and (min-height: 501px), (max-width: 540px) and (min-height: 320px)',
+)
+function dockHistory() {
+  const buttons = $('.history')
+  const focused = buttons.querySelector<HTMLElement>(':focus')
+  if (smallScreen.matches) $('.phone-start').append(buttons)
+  else $('#preview').before(buttons)
+  focused?.focus({ preventScroll: true })
+}
+smallScreen.addEventListener('change', dockHistory)
+dockHistory()
 const photoInput = $<HTMLInputElement>('#photo-file')
 const btn = (action: string) => $<HTMLButtonElement>('[data-action="' + action + '"]')
 let data: Resume
@@ -298,7 +312,7 @@ function sidebar(restore?: string) {
   }
   $('[data-shortcut="tailor"] span', companion).textContent = standalone()
     ? 'Duplicate letter'
-    : 'Tailor a copy'
+    : 'Make a copy'
   for (const button of all('.resume-only', companion)) button.hidden = cover
   selectTab()
   if (!tip) $('#hint')?.remove()
@@ -1492,7 +1506,7 @@ document.addEventListener('click', (e) => {
         'Document options',
         choice('rename', 'pencil', standalone() ? 'Rename letter' : 'Rename resume') +
           choice('new', 'fresh', 'New resume') +
-          choice('tailor', 'copy', standalone() ? 'Duplicate letter' : 'Tailor a copy') +
+          choice('tailor', 'copy', standalone() ? 'Duplicate letter' : 'Make a copy') +
           choice('word', 'download', 'Download editable Word file') +
           choice('import-file', 'upload', 'Import PDF or Word') +
           (standalone() ? '' : choice('letter', 'email', cover ? 'Back to resume' : 'Cover letter')) +

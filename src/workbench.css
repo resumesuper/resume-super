@@ -22,17 +22,20 @@
     border-top: 1px solid #dae4f0;
   }
   main > #companion .companion-group {
-    padding: var(--s4) var(--s2) var(--s3);
-    background: var(--ui-surface);
-    border-radius: 16px;
-    box-shadow: var(--ui-shadow);
-    border: 1px solid #dfe8f2;
-    margin: 0 0 18px;
+    margin-inline: var(--s1);
+    padding-block: var(--s4);
+    border-color: #ccd9e6;
+  }
+  main > #companion .companion-group:first-child {
+    border-top: none;
+    padding-top: var(--s2);
   }
   #companion h2 {
     margin: 0 var(--s2) var(--s2);
     font-size: 14px;
-    font-weight: 650;
+    font-weight: 680;
+    color: var(--ui-ink);
+    letter-spacing: -0.015em;
   }
   .companion-group button {
     width: 100%;
@@ -42,35 +45,35 @@
     line-height: 1.4;
     min-height: 44px;
     border-radius: 9px;
-    padding: 7px 6px;
+    padding: var(--s2);
     white-space: normal;
     color: var(--ui-text);
     gap: 10px;
   }
   .companion-group button:hover {
-    background: #eef6ff;
+    background: #fff;
     color: var(--ui-blue-hover);
   }
+  #sidebar .companion-group button:hover {
+    background: var(--ui-canvas);
+  }
   .companion-group button svg {
-    width: 29px;
-    height: 29px;
-    padding: 6px;
+    width: 18px;
+    height: 18px;
     flex-shrink: 0;
-    color: var(--ui-blue);
-    background: #eaf1ff;
-    border-radius: 9px;
+    color: var(--ui-muted);
   }
-  .companion-group:first-child button:nth-of-type(even) svg {
-    background: #e0f7f2;
-    color: var(--ui-teal);
+  .companion-group small {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ui-muted);
   }
-  .companion-group:first-child button:nth-of-type(3) svg {
-    background: #f0edfc;
-    color: #6c4cb1;
-  }
-  .companion-group + .companion-group button svg {
-    color: #486483;
-    background: #f1f5fa;
+  .companion-group [data-shortcut='ai-tailor'],
+  .companion-group [data-shortcut='ai-tailor'] svg {
+    color: var(--ui-blue-hover);
+    font-weight: 620;
   }
   .bar #download {
     border-radius: 11px 0 0 11px;
@@ -113,14 +116,12 @@
   .bar .btn.primary#file-formats:not(.example-mode *) {
     border-left-color: #ffffff54;
   }
-  #workspace {
-    background: linear-gradient(150deg, #ecf5fa, #eef2fa 52%, #e7f5f4);
-  }
-  main:has(> #companion) {
-    background: linear-gradient(#edf3fb, #e7f5f4);
+  #workspace,
+  main:has(> #companion),
+  #workspace .tools {
+    background: #eff4f8;
   }
   #workspace .tools {
-    background: #edf4fb;
     gap: 6px;
   }
   .tools .page-info {
@@ -146,7 +147,7 @@
     background: #c3ece4;
   }
   .design-links button,
-  .phone-start button {
+  .phone-start > button {
     color: var(--ui-text);
     font-size: 12.5px;
     font-weight: 570;
@@ -156,13 +157,13 @@
     min-height: 36px;
   }
   .design-links svg,
-  .phone-start svg {
+  .phone-start > button svg {
     width: 16px;
     height: 16px;
     color: #3462c3;
   }
   .design-links button:hover,
-  .phone-start button:hover {
+  .phone-start > button:hover {
     background: #eef4ff;
     color: var(--ui-blue-hover);
   }
@@ -178,7 +179,7 @@
   }
   #controls #hint:first-child,
   .shared-note {
-    background: linear-gradient(125deg, #e1f7f3 0%, #eaf2ff);
+    background: var(--ui-canvas);
     color: #23465f;
     line-height: 1.55;
   }
@@ -229,11 +230,6 @@
     width: 100%;
     font-size: 16px;
     font-weight: 450;
-  }
-  .file-choices hr {
-    border: 0;
-    border-top: 1px solid var(--border);
-    margin: 10px 0;
   }
   .file-choices button {
     width: 100%;
@@ -340,14 +336,14 @@
     align-items: center;
     justify-content: center;
   }
-  .phone-start button {
+  .phone-start > button {
     background: #fff;
     border: 1px solid #d5e1ef;
     min-height: 44px;
     flex: 1;
     padding-inline: 3px;
   }
-  .phone-start [data-action] {
+  .phone-start > [data-action] {
     color: #184cb7;
     background: var(--ui-tint);
     border-color: #c5d9f9;
@@ -397,7 +393,95 @@
     padding-inline: 4px;
   }
 }
-@media screen and (max-height: 500px) {
+/* Keep writing controls in reach on a long page. Reserve their height
+   outside the scrollport, including the phone's safe area. */
+@media screen and (max-width: 760px) and (min-height: 501px),
+  screen and (max-width: 540px) and (min-height: 320px) {
+  body:not(.previewing) {
+    --edit-bar: calc(60px + env(safe-area-inset-bottom));
+  }
+  body:not(.previewing) #workspace {
+    margin-bottom: var(--edit-bar);
+  }
+  body:not(.previewing) .phone-start {
+    position: fixed;
+    z-index: 1;
+    inset: auto 0 0;
+    height: var(--edit-bar);
+    margin: 0;
+    padding: 7px var(--s3) calc(8px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--ui-line);
+    background: var(--ui-surface);
+  }
+  .phone-start .history {
+    padding: 0;
+  }
+  .phone-start .history::after {
+    display: none;
+  }
+  .phone-start .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .phone-start > button {
+    font-size: 13px;
+  }
+  .phone-start > button:first-child {
+    background: var(--ui-blue);
+    color: white;
+    border-color: var(--ui-blue);
+  }
+  .phone-start > button:first-child svg {
+    color: inherit;
+  }
+  .phone-start > button:first-child:hover {
+    background: var(--ui-blue-hover);
+  }
+  body:not(.previewing):has(#dashboard[hidden]) :is(#toast, #notice) {
+    bottom: calc(var(--edit-bar) + 10px);
+  }
+  body:not(.previewing) #notice:not([hidden]) ~ #toast {
+    bottom: calc(var(--edit-bar) + 108px);
+  }
+  .bar :is(#download, #preview, #file-formats, #ai-access, .library-link) {
+    min-height: 44px;
+  }
+  .bar #file-formats {
+    min-width: 38px;
+  }
+  .bar #preview {
+    width: 42px;
+  }
+  .bar #status:not(.error) {
+    color: var(--ui-teal);
+  }
+  @media (max-width: 365px) {
+    .phone-start > button svg {
+      display: none;
+    }
+    .phone-start .icon-btn {
+      width: 40px;
+    }
+  }
+}
+@media screen and (min-width: 761px) and (max-width: 960px) {
+  .bar .draft-state {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    min-width: 0;
+  }
+  .bar #rename {
+    max-width: 100%;
+  }
+  .bar #status {
+    padding-inline: 0;
+  }
+  .bar #status span {
+    display: inline;
+  }
+}
+@media screen and (max-height: 500px) and (min-width: 541px), screen and (max-height: 319px) {
   body:not(.previewing) .phone-start {
     display: none;
   }

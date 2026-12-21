@@ -74,6 +74,29 @@ export function reviewHtml(data: Resume, starts: string[], cover = false) {
       field: 'letter.body',
     })
   const id = document.documentElement.lang === 'id'
+  if (!cover && !list.length) {
+    let first = ''
+    const filled = data.sections.some(
+      (s) =>
+        !s.hidden &&
+        s.entries.some((e, i) => {
+          if (e.hidden) return false
+          const text = isText(s.kind)
+          first ||= s.id + '-' + i + '-' + (text ? '0' : 'title')
+          return (text ? e.lines : [e.title, e.subtitle, e.dates, e.location, ...e.lines]).some((v) =>
+            v.trim(),
+          )
+        }),
+    )
+    if (!filled)
+      list.push({
+        label: id ? 'Tambahkan isi CV' : 'Add details below your contact information',
+        detail: id
+          ? 'Ceritakan pendidikan, proyek, atau keahlian Anda.'
+          : 'Include your education, a project or skills.',
+        field: first,
+      })
+  }
   const pageCount = id ? pages + ' halaman' : pages + (pages === 1 ? ' page' : ' pages')
   const count = list.length
     ? id
@@ -84,7 +107,7 @@ export function reviewHtml(data: Resume, starts: string[], cover = false) {
       : 'No suggestions'
   const issues = list.map(
     (x) =>
-      `<button class="choice issue" data-action="fix" data-target="${escape(x.field)}">${icon('warning')}<span>${escape(x.label)}<small>${escape(x.detail)}</small></span>${icon('next')}</button>`,
+      `<button class="choice issue" data-action="${x.field ? 'fix' : 'add-section'}" data-target="${escape(x.field)}">${icon('warning')}<span>${escape(x.label)}<small>${escape(x.detail)}</small></span>${icon('next')}</button>`,
   )
   const remaining = issues.length - 3
   return `<div class="review-summary${pages > 1 ? ' fit-card' : ''}">
@@ -111,21 +134,22 @@ export function reviewHtml(data: Resume, starts: string[], cover = false) {
   }</p>
   ${issues.slice(0, 3).join('')}
   ${remaining > 0 ? `<details class="review-more"><summary>${id ? remaining + ' saran lainnya' : remaining + (remaining === 1 ? ' more suggestion' : ' more suggestions')}</summary>${issues.slice(3).join('')}</details>` : ''}
+  <h3 class="review-heading">${id ? 'Sebelum mengirim' : 'Before you send'}</h3>
+  <div class="review-tools">
+    ${cover ? '' : choice('inspect', 'review', 'Readability and writing', 'data-note="Check headings, bullets, spacing and PDF text."')}
+    ${choice('plain-text', 'content', 'Check text order')}
+    ${choice('formats', 'download', 'Download options', 'data-note="PDF, Word or plain text"')}
+  </div>
   ${
     cover
       ? ''
-      : `<h3 class="review-heading">${id ? 'Perbaiki dan sesuaikan CV' : 'Refine and tailor your resume'}</h3><div class="review-tools">
-    ${choice('inspect', 'review', 'Readability and writing', 'data-note="Check headings, bullets, spacing and PDF text."')}
+      : `<h3 class="review-heading">Job applications</h3><div class="review-tools">
     ${choice('ai-tailor', 'spark', 'Tailor for a job', 'data-note="Compare, rewrite and save a copy"')}
     ${choice('job-match', 'work', 'Compare a job description', 'data-note="See which terms appear in your resume."')}
     ${choice('opportunities', 'copy', 'Compare job postings', 'data-note="Find skills shared by two or three jobs."')}
     ${choice('practice', 'volunteer', 'Interview practice', 'data-note="Explain a bullet or try a work sample."')}
     </div>`
-  }
-  <h3 class="review-heading">${id ? 'Teks dan format file' : 'Text and file formats'}</h3>
-  ${choice('plain-text', 'content', 'Check text order')}
-  ${choice('word', 'download', 'Download editable Word file')}
-  <p class="fine">Word uses a single column for easy editing. Page breaks and fonts may change.</p>`
+  }`
 }
 
 export async function reviewTool(

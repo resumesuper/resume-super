@@ -132,7 +132,9 @@
         <nav class="tabs" aria-label="Editor controls">
           <button data-action="content" aria-pressed="true"><i data-icon="content"></i>Content</button>
           <button data-action="design" aria-pressed="false"><i data-icon="design"></i>Design</button>
-          <button data-action="utilities" aria-pressed="false" aria-controls="companion" hidden>Tools</button>
+          <button data-action="utilities" aria-pressed="false" aria-controls="companion" hidden>
+            Actions
+          </button>
         </nav>
         <div id="controls"></div>
         <div class="foot">
@@ -218,18 +220,26 @@
         <div class="companion-group">
           <h2>Writing tools</h2>
           <button data-shortcut="achievements"><i data-icon="library"></i>Saved content</button>
-          <button data-shortcut="job-match" class="resume-only"><i data-icon="work"></i>Compare a job</button>
-          <button data-shortcut="ai-tailor" class="resume-only" aria-haspopup="dialog">
-            <i data-icon="spark"></i>Tailor for a job
-          </button>
           <button data-shortcut="inspect" class="resume-only">
             <i data-icon="review"></i>Readability and writing
           </button>
           <button data-shortcut="plain-text"><i data-icon="summary"></i>Text preview</button>
         </div>
+        <div class="companion-group resume-only">
+          <h2>Job applications</h2>
+          <button data-shortcut="ai-tailor" aria-haspopup="dialog">
+            <i data-icon="spark"></i><span>Tailor for a job<small>Match and edit a copy</small></span>
+          </button>
+          <button data-shortcut="job-match" aria-describedby="compare-note">
+            <i data-icon="work"></i
+            ><span
+              >Compare a job<small id="compare-note" aria-hidden="true">Check keywords privately</small></span
+            >
+          </button>
+        </div>
         <div class="companion-group">
           <h2>Manage</h2>
-          <button data-shortcut="tailor"><i data-icon="copy"></i><span>Tailor a copy</span></button>
+          <button data-shortcut="tailor"><i data-icon="copy"></i><span>Make a copy</span></button>
           <button data-shortcut="versions"><i data-icon="reset"></i>Version history</button>
           <button data-shortcut="import-file"><i data-icon="upload"></i>Import PDF or Word</button>
           <button data-shortcut="backup"><i data-icon="download"></i>Save a backup</button>

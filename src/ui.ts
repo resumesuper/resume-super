@@ -146,7 +146,7 @@ export function design(data: Resume, cover = false, shared = false) {
   return `${shared ? '<p class="shared-note">Changes to contact details and design also update the resume.</p>' : ''}<h2>Template</h2>
   <button class="active-design" data-action="templates"><span class="paper-thumb" aria-hidden="true" data-layout="${current.id}"><img src="${guide(current.id, cover)}" alt=""></span><span><b>${current.name}</b><small>Change template</small></span>${icon('next')}</button>
   ${current.id !== data.design.template ? '<p class="fine">Saved template unavailable. Showing Classic until you choose another.</p>' : ''}
-  <button class="btn wide" data-shortcut="formats" aria-haspopup="dialog">${icon('download')}Creative or standard PDF</button>
+  <button class="btn wide" data-shortcut="formats" aria-haspopup="dialog">${icon('download')}PDF download options</button>
   <div id="presets"></div>
   <h2>Page size</h2>
   <div class="size-switch">${['a4', 'letter'].map((key) => `<button data-action="paper" data-paper="${key}" aria-pressed="${data.design.paper === key}">${key === 'a4' ? 'A4' : 'US Letter'}</button>`).join('')}</div>
