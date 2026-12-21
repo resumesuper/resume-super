@@ -2,21 +2,29 @@
   display: grid;
   grid-template-columns: 44% minmax(0, 1fr);
   grid-template-areas: 'intro sample' 'guide sample';
-  gap: 20px 6%;
-  padding-block: 32px;
+  gap: var(--s5) 6%;
+  padding-block: var(--s6) clamp(48px, 6vw, 80px);
   overflow-wrap: anywhere;
 }
 .ai-intro {
   grid-area: intro;
-  align-self: end;
 }
 .ai-kicker {
-  color: var(--ui-blue);
-  font-weight: 620;
-  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  color: var(--ui-teal);
+  font: 670 15px/1.4 var(--ui-font);
+}
+.ai-kicker svg {
+  width: 22px;
+  height: 22px;
 }
 #ai-title {
-  margin: 12px 0 16px;
+  margin: var(--s3) 0 var(--s4);
+  font: 700 clamp(32px, 3vw, 44px)/1.1 var(--ui-display);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 .ai-intro p {
   font-size: clamp(16px, 1.3vw, 19px);
@@ -25,113 +33,95 @@
 .ai-sample {
   grid-area: sample;
   align-self: center;
-  background: var(--paper);
-  padding: clamp(24px, 3vw, 44px);
-}
-#ai:has(details[open]) .ai-sample {
-  align-self: start;
+  min-width: 0;
+  background:
+    radial-gradient(ellipse 70% 75% at 90% 83%, #9aebda, transparent),
+    linear-gradient(145deg, #e9f6ff, #b7dcff);
+  padding: clamp(20px, 2.7vw, 40px);
+  border-radius: 28px;
 }
 .ai-role {
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
 .ai-role button {
-  min-height: 44px;
-  font: 560 15px/1.25 var(--ui-font);
-  padding: 6px 8px;
-  border-bottom: 2px solid var(--ui-line);
-  border-radius: 0;
-  color: var(--ui-text);
-}
-.ai-role button:hover {
-  color: var(--ui-blue);
-  border-color: var(--ui-muted);
-}
-.ai-role button[aria-pressed='true'] {
-  border-color: var(--ui-blue);
-  color: var(--ui-blue);
-  font-weight: 660;
+  line-height: 1.25;
+  padding: 6px var(--s2);
 }
 .ai-requirement {
   display: grid;
-  gap: 6px;
-  margin-block: 24px;
+  gap: var(--s1);
+  margin: var(--s5) var(--s2);
 }
 .ai-requirement q {
-  font: italic 500 clamp(21px, 1.75vw, 27px)/1.22 var(--serif);
-  letter-spacing: -0.025em;
+  font-weight: 540;
+  line-height: 1.5;
 }
-/* Keep the actions in place when a brief rewrite replaces the editing field. */
 .ai-paper {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-.ai-paper :is([data-edit], [data-preview]) {
-  grid-area: 1 / 1;
-}
-.ai-paper [inert] {
-  visibility: hidden;
+  background: white;
+  padding: clamp(20px, 2vw, 32px);
+  border-radius: var(--ui-card);
+  box-shadow: 0 9px 32px #18385c1a;
 }
 .ai-paper b,
 .ai-paper label,
 .ai-requirement b {
   display: block;
   font-size: 14px;
-  color: var(--ui-text);
+  color: var(--ui-muted);
   font-weight: 650;
 }
 .ai-paper label {
-  color: var(--ui-blue);
-  margin-top: 20px;
+  color: var(--ui-teal);
+  margin-top: var(--s5);
 }
 .ai-paper p {
-  margin-top: 4px;
+  margin-top: var(--s1);
 }
 .ai-paper textarea {
   display: block;
   width: 100%;
-  margin-top: 8px;
-  border-color: #758096;
+  margin-top: var(--s2);
   resize: vertical;
-  field-sizing: content;
-  min-height: calc(4.35em + 24px);
-  max-height: 16em;
+  color: var(--ui-ink);
+  background: #f0fbf8;
+  border-color: #83c4b9;
 }
 .ai-example-actions,
 .ai-launch {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--s1);
   flex-wrap: wrap;
 }
 .ai-example-actions {
-  margin: 16px 0 12px;
+  margin: var(--s4) 0 var(--s3);
 }
 .ai-example-actions button,
 .ai-launch a {
   white-space: normal;
-  padding-block: 8px;
+  padding-block: var(--s2);
 }
 .ai-paper small {
   display: block;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.5;
-  color: var(--ui-text);
+  color: var(--ui-muted);
 }
 .ai-person {
-  margin: 16px 0 4px;
+  margin: var(--s4) 0 var(--s1);
   font: 700 28px/1.1 var(--ui-display);
   letter-spacing: -0.035em;
 }
 .ai-paper [data-title] {
   color: var(--ui-blue-hover);
   border-bottom: 1px solid var(--ui-line);
-  padding-bottom: 16px;
-  margin-bottom: 16px;
+  padding-bottom: var(--s4);
+  margin-bottom: var(--s4);
 }
 .ai-paper ul {
-  padding-left: 20px;
-  margin: 8px 0 24px;
+  padding-left: var(--s5);
+  margin: var(--s2) 0 var(--s6);
   line-height: 1.6;
   white-space: pre-wrap;
 }
@@ -156,9 +146,9 @@
   margin-right: var(--s1);
 }
 .ai-guide p {
-  margin: 12px 0 0;
-  font-size: 15px;
-  color: var(--ui-text);
+  margin: var(--s2) 0 0;
+  font-size: 14px;
+  color: var(--ui-muted);
 }
 .ai-guide .ui-quiet {
   color: var(--ui-blue);
@@ -167,62 +157,51 @@
   border: 0;
 }
 .ai-guide summary {
-  color: var(--ui-blue);
+  color: var(--ui-teal);
   font-size: 15px;
   line-height: 1.45;
   justify-content: flex-start;
-  gap: 10px;
-  padding-block: 12px;
+  gap: var(--s2);
+  padding-block: var(--s3);
   min-height: 44px;
 }
-.ai-guide summary:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.ai-guide summary:after {
-  color: inherit;
-}
 .ai-guide details p {
-  margin: 0 0 12px;
+  margin: 0 0 var(--s3);
 }
 @media (max-width: 900px) {
   #ai {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: 'intro' 'sample' 'guide';
     max-width: 560px;
-    padding-block: 20px;
   }
 }
 @media (max-width: 530px) {
+  .tailor-links {
+    font-size: 13px;
+  }
+  .tailor-links a {
+    gap: var(--s1);
+  }
   .ai-sample {
-    padding: 12px 16px 18px;
+    padding: var(--s3);
+    border-radius: var(--ui-card);
   }
   .ai-role button {
     font-size: 14px;
   }
-  .ai-requirement {
-    margin-block: 16px;
+  .ai-paper {
+    padding: var(--s4);
+    border-radius: var(--ui-radius);
   }
-  .ai-example-actions button,
-  .ai-launch a {
-    padding-inline: 10px;
+  .ai-example-actions button {
+    flex: 1 1 100%;
   }
   .ai-paper textarea {
-    min-height: calc(7.25em + 24px);
+    min-height: 166px;
   }
 }
 @media (max-width: 375px) {
-  .ai-example-actions button,
   .ai-launch a {
     width: 100%;
-  }
-  .ai-paper textarea {
-    min-height: calc(8.7em + 24px);
-  }
-}
-
-@media (forced-colors: active) {
-  .ai-role button[aria-pressed='true'] {
-    border-color: Highlight;
   }
 }

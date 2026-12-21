@@ -120,7 +120,8 @@ export function industries(
     },
   ]
   const industry = t('Industry', 'Bidang')
-  root.innerHTML = `<h2 id="industries-title">${t('Resume examples <em>by field</em>', 'Contoh CV <em>menurut bidang</em>')}</h2>
+  root.innerHTML = `<h2 id="industries-title">${t('Resume examples by field', 'Contoh CV menurut bidang')}</h2>
+    <p>${t('See what to highlight for each role. Use the layout with your own experience.', 'Lihat pengalaman yang bisa Anda tonjolkan untuk tiap posisi. Gunakan tata letaknya untuk CV Anda.')}</p>
     <div class="industry-browser">
       <div class="industry-list" role="radiogroup" aria-label="${industry}">
         ${examples
@@ -147,9 +148,6 @@ export function industries(
           <svg aria-hidden="true"><use href="#zoom"/></svg>
         </button>
         <div class="industry-caption">
-          <svg class="margin-arrow" viewBox="0 0 126 70" aria-hidden="true">
-            <path d="M120 66C83 4 22 51 41 60S77 12 5 16M20 3Q14 10 4 16L21 26"/>
-          </svg>
           <div aria-live="polite" aria-atomic="true"><h3></h3><p></p></div>
           <a class="primary ui-button ui-primary">${t('Use this layout', 'Pakai tata letak ini')}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>

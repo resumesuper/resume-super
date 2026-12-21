@@ -33,9 +33,9 @@ The six collection icons are [original inline SVGs](src/home/specialties.ts). Th
 
 The matching fictional examples live in [press](scripts/press-examples.mjs), [study](scripts/study-examples.mjs) and [stage](scripts/stage-examples.mjs). The press examples include original miniature project covers. These scripts run during local generation. Their example entries are never inserted into new drafts. The guide and preview generators also accept individual design IDs to refresh just those files.
 
-## Writing hand
+## Writing hand in the earlier homepage study
 
-The [writing hand](public/writing-hand.webp) was created for the local homepage using the built-in image generation tool. The transparent source was reduced to a 720 × 480 WebP (102,896 bytes) locally. The live resume preview, blue pen stroke, halftone disk and yellow headline mark are separate elements. Only the isolated illustration is generated. See [homepage decisions](docs/product/HOMEPAGE.md).
+The first homepage study at `d0f45bb` included `public/writing-hand.webp`. The isolated illustration came from the built-in image generation tool. The transparent source was reduced locally to a 720 × 480 WebP (102,896 bytes). The preview, blue pen stroke, halftone disk and yellow mark were separate elements. The [current homepage](docs/product/HOMEPAGE.md) uses the original stack of resumes and omits this file.
 
 ### Generation prompt
 

@@ -141,6 +141,28 @@ test('the feature index reaches each example and every chapter has a heading', a
   }
 })
 
+test('waves respond to scrolling and stop when reduced motion is enabled', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+  const wave = page.locator('.tide path').first()
+  const drift = () => wave.evaluate((node) => getComputedStyle(node).transform)
+  await expect.poll(drift).not.toBe('none')
+  const first = await drift()
+  await page.evaluate(() => window.scrollBy({ top: 300, behavior: 'instant' }))
+  await expect.poll(drift).not.toBe(first)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect.poll(drift).toBe('none')
+  await expect
+    .poll(() =>
+      page.locator('.tide').evaluate((svg) => (svg as SVGSVGElement).style.getPropertyValue('--drift')),
+    )
+    .toBe('')
+  await page.locator('.tour-index [href="#fit"]').press('Enter')
+  await expect(page.locator('#fit')).toBeVisible()
+  await expect(page.locator('.finish-draft use').first()).toHaveCSS('transform', 'none')
+})
+
 test('switching tools keeps edits, follows browser history and stops motion on request', async ({
   page,
   browserName,

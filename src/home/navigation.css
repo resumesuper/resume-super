@@ -9,8 +9,8 @@ html {
   z-index: 4;
   height: var(--bar);
   margin-bottom: calc(-1 * var(--bar));
-  background: var(--paper);
-  border-bottom: 1px solid #111d381a;
+  background: var(--ui-surface);
+  border-bottom: 1px solid var(--ui-line);
   pointer-events: none;
 }
 header.shell {
@@ -20,7 +20,7 @@ header.shell {
   width: min(96%, 1232px);
   height: 100%;
   font-size: clamp(14px, 1.1vw, 16px);
-  font-weight: 530;
+  font-weight: 560;
   letter-spacing: -0.018em;
   pointer-events: auto;
 }
@@ -38,7 +38,7 @@ nav {
   flex: 1;
   margin: 0 14px 0 clamp(16px, 2.1vw, 36px);
   justify-content: center;
-  gap: clamp(4px, 1.2vw, 20px);
+  gap: clamp(2px, 0.45vw, 8px);
 }
 nav a,
 .nav-group button,
@@ -97,7 +97,7 @@ nav a:hover,
   grid-template-columns: auto auto;
 }
 #feature-links svg {
-  color: var(--ui-blue);
+  color: var(--ui-teal);
   width: 20px;
   height: 20px;
   stroke-width: 1.7;
@@ -106,12 +106,12 @@ nav a:hover,
   grid-column: 1/-1;
   justify-content: center;
   margin-top: 4px;
-  background: var(--ui-tint);
-  color: var(--ui-blue);
+  background: var(--ui-mint);
+  color: var(--ui-teal);
   font-weight: 620;
 }
 #feature-links a:last-child:hover {
-  background: #d8e5ff;
+  background: #c4f4e9;
 }
 .language {
   position: relative;
@@ -121,16 +121,15 @@ nav a:hover,
   position: absolute;
   inset: 0;
   width: 100%;
-  max-width: 100%;
   min-width: 0;
   opacity: 0;
 }
 .right a {
   gap: var(--s2);
   padding-inline: clamp(16px, 1.5vw, 24px);
-  background: transparent;
-  color: var(--ui-ink);
-  border-color: var(--ui-ink);
+  background: var(--ui-tint);
+  color: var(--ui-blue-hover);
+  border-color: transparent;
   white-space: nowrap;
 }
 .right a:hover {
@@ -171,7 +170,6 @@ nav a:hover,
     padding-right: var(--s2);
   }
   header .menu {
-    background: transparent;
     display: grid;
     order: 3;
     border: 0;

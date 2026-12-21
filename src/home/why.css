@@ -20,13 +20,13 @@
   width: clamp(36px, 3.5vw, 48px);
   height: auto;
   padding: 8px;
-  background: var(--ui-mint);
+  background: linear-gradient(135deg, #e0faf6, #b7efdf);
   color: #026e66;
   stroke-width: 1.8;
   border-radius: 32%;
 }
 .benefit-guide > div + div svg {
-  background: var(--ui-tint);
+  background: linear-gradient(135deg, #e6f5ff, #c5dafa);
   color: #17528a;
 }
 .benefit-guide h3 {
@@ -68,6 +68,18 @@
   gap: var(--gutter);
   margin: 22px auto 18px;
 }
+#benefit-pages::before {
+  content: '';
+  z-index: -1;
+  position: absolute;
+  inset: -8% 0;
+  background:
+    linear-gradient(#fff9 1px, transparent 1px) center / 12% 20%,
+    linear-gradient(90deg, #fff9 1px, transparent 1px) center / 12% 20%,
+    radial-gradient(ellipse at 28% 58%, #b2cafa, transparent 63%),
+    radial-gradient(ellipse at 74% 48%, #78e5d1, transparent 63%);
+  mask-image: radial-gradient(ellipse closest-side, black 40%, transparent);
+}
 #benefit-pages > svg {
   position: absolute;
   z-index: 2;
@@ -80,7 +92,7 @@
   border-radius: 50%;
   border: 1px solid white;
   box-shadow: 0 4px 15px #113b6033;
-  background: var(--sun);
+  background: linear-gradient(142deg, #efffff, #8aebd1);
   color: #0b605d;
   stroke-width: 1.7;
 }

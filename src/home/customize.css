@@ -138,9 +138,25 @@
   container-type: inline-size;
   isolation: isolate;
   overflow: hidden;
-  background: #e8edff;
-  background-image: radial-gradient(#4359a12e 0.9px, transparent 1px);
-  background-size: 6px 6px;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse 65% 90% at 0 100%, #b6f7df, transparent),
+    radial-gradient(ellipse 97% 80% at 96% 8%, #c6ecff, transparent),
+    linear-gradient(148deg, #6fc8cc, #8ab6ed 62%, #a6b4f2);
+}
+.custom-stage:before,
+.custom-stage:after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 44% -46% -50%;
+  transform: rotate(18deg);
+  border-radius: 50%;
+  border-top: 1px solid #ffffffda;
+  background: linear-gradient(#fff5, transparent 46%);
+}
+.custom-stage:after {
+  top: 57%;
 }
 .custom-paper {
   margin: 6cqw auto;
@@ -149,7 +165,7 @@
   padding: 5cqw 5.5cqw;
   background: white;
   color: #34465a;
-  border-radius: 2px;
+  border-radius: 1.4cqw;
   box-shadow:
     0 0.8cqw 1.5cqw #15314d0a,
     0 3cqw 7cqw #13356838;

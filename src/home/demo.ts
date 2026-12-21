@@ -41,10 +41,10 @@ export function initDemo(root: HTMLElement, language: 'en' | 'id') {
   root.setAttribute('aria-labelledby', 'demo-heading')
   root.innerHTML = `<div class="demo-guide">
       <h2 id="demo-heading">${copy('How it works', 'Cara kerjanya')}</h2>
-      <ol>${steps.map(([title, text], n) => `<li><span aria-hidden="true">0${n + 1}</span><div><h3>${title}</h3><p>${text}</p></div></li>`).join('')}</ol>
+      <ol>${steps.map(([title, text], n) => `<li><span aria-hidden="true">${n + 1}</span><div><h3>${title}</h3><p>${text}</p></div></li>`).join('')}</ol>
     </div>
     <div class="demo-stage">
-      <div class="demo-controls" role="group" aria-label="${copy('Example design', 'Desain contoh')}">
+      <div class="demo-controls ui-tabs" role="group" aria-label="${copy('Example design', 'Desain contoh')}">
         ${layouts.map((name, n) => `<button type="button" data-demo-design="${name.toLowerCase()}" aria-pressed="${n === 0}">${name}</button>`).join('')}
       </div>
       <article id="practice-page" data-demo-paper data-template="classic" aria-label="${copy('Sample resume', 'Contoh CV')}">

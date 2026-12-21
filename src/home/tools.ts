@@ -1,26 +1,122 @@
 import './tools.css'
 
-// Keep each demonstration addressable and leave its edits in place when switching tools.
+// Share the paper, enamel and metallic finishes across the little desk objects.
+const materials = `<svg class="tool-materials" aria-hidden="true"><defs>
+  <linearGradient id="tool-blue" x1=".1" x2=".8" y2="1">
+    <stop stop-color="#87d8ff"/><stop offset=".5" stop-color="#4a9eed"/><stop offset="1" stop-color="#4057bb"/>
+  </linearGradient>
+  <linearGradient id="tool-mint" x1=".1" x2=".85" y2="1">
+    <stop stop-color="#93fbe0"/><stop offset=".46" stop-color="#34d6ba"/><stop offset="1" stop-color="#029780"/>
+  </linearGradient>
+  <linearGradient id="tool-deep" x2="1" y2="1">
+    <stop stop-color="#347cbb"/><stop offset="1" stop-color="#143365"/>
+  </linearGradient>
+  <linearGradient id="tool-paper" x1=".35" x2=".65" y2="1">
+    <stop stop-color="white"/><stop offset=".72" stop-color="#edf6ff"/><stop offset="1" stop-color="#c3ddf9"/>
+  </linearGradient>
+  <linearGradient id="tool-metal" x2="0" y2="1">
+    <stop stop-color="#83a6cc"/><stop offset=".4" stop-color="#effaff"/><stop offset="1" stop-color="#83a5d4"/>
+  </linearGradient>
+  <g id="tool-swatch">
+    <rect x="13" y="7" width="26" height="79" rx="6" stroke="#fff" stroke-opacity=".8"/>
+    <path d="M14 28h24v18H14Z" fill="#fff" opacity=".18"/>
+    <path d="M14 46h24v18H14Z" fill="#fff" opacity=".4"/>
+    <path d="M14 28h24M14 46h24M14 64h24" stroke="white"/>
+  </g>
+  <g id="tool-resume">
+    <rect x="22" y="10" width="50" height="65" rx="6" stroke="#ffffffcf" />
+    <circle cx="35" cy="25" r="7" fill="currentColor"/>
+    <path d="M49 22h13M49 28h8M32 41h29M32 49h29M32 57h18" stroke="currentColor" stroke-width="4"/>
+  </g>
+</defs></svg>`
+
+const illustrations = {
+  customize: `<use href="#tool-swatch" transform="rotate(82 26 73)" fill="url(#tool-deep)"/>
+    <use href="#tool-swatch" transform="rotate(54 26 73)" fill="url(#tool-blue)"/>
+    <use href="#tool-swatch" transform="rotate(26 26 73)" fill="url(#tool-mint)"/>
+    <g class="tool-detail">
+      <use href="#tool-swatch" transform="rotate(-3 26 73)" fill="url(#tool-paper)"/>
+      <path d="M18 26l5-13h4l6 13m-12-4h9" fill="none" stroke="#235c9c" stroke-width="3"/>
+      <rect x="18" y="35" width="13" height="10" rx="2" fill="#406aca"/>
+      <rect x="19" y="50" width="13" height="10" rx="2" fill="#29c8ad"/>
+      <circle cx="26" cy="73" r="7" fill="url(#tool-metal)"/>
+      <circle cx="26" cy="73" r="4" fill="url(#tool-deep)"/>
+    </g>`,
+  writing: `<g transform="rotate(-7 44 44)">
+      <rect x="13" y="12" width="59" height="71" rx="7" fill="url(#tool-blue)"/>
+      <rect x="15" y="11" width="55" height="68" rx="5" fill="url(#tool-paper)" stroke="white"/>
+      <path d="M26 7v10M37 7v10M48 7v10M59 7v10" stroke="url(#tool-deep)" stroke-width="5"/>
+      <path d="M25 30h33M25 40h33M25 50h22" stroke="#94badd" stroke-width="4"/>
+      <path d="M24 67c21-19 11 6 6-1s16 0 17-2" fill="none" stroke="#406aca" stroke-width="3"/>
+    </g>
+    <g class="tool-detail"><g transform="rotate(37 73 45)">
+      <path d="M64 19q0-6 6-6h6q6 0 6 6v42l-9 17-9-17Z" fill="url(#tool-mint)" stroke="#007384" stroke-width="1"/>
+      <path d="M64 61h18l-9 17Z" fill="#ffe2b7"/>
+      <path d="M69 70h8l-4 8Z" fill="#173452"/>
+      <path d="M70 29v29" stroke="#fff9" stroke-width="4"/>
+      <path d="M64 22h18v6H64Z" fill="url(#tool-metal)"/>
+    </g></g>`,
+  fit: `<rect x="18" y="8" width="56" height="75" rx="7" fill="url(#tool-blue)" />
+    <rect x="22" y="12" width="48" height="67" rx="4" fill="url(#tool-paper)"/>
+    <path d="M32 21h28M32 29h16M32 62h28M32 70h16" stroke="#9dbbdd" stroke-width="4"/>
+    <g class="tool-detail" transform="rotate(-6 52 48)">
+      <rect x="6" y="35" width="92" height="23" rx="4" fill="url(#tool-mint)" stroke="#fff" stroke-width="1"/>
+      <path d="M16 37v9m9-9v5m9-5v9m9-9v5m9-5v9m9-9v5m9-5v9m9-9v5m9-5v9" stroke="#096b76" stroke-width="3"/>
+      <path d="M11 54h82" stroke="#fff" stroke-opacity=".5"/>
+    </g>`,
+  review: `<g transform="rotate(-6 46 45)">
+      <rect x="14" y="10" width="61" height="73" rx="8" fill="url(#tool-blue)"/>
+      <rect x="20" y="17" width="49" height="60" rx="4" fill="url(#tool-paper)"/>
+      <path d="M35 11a10 10 0 0 1 20 0h2q5 0 5 5v6H28v-6q0-5 5-5Z" fill="url(#tool-deep)"/>
+      <circle cx="45" cy="10" r="3" fill="white"/>
+      <path d="M42 34h17M42 47h17M42 60h9" stroke="#90afd7" stroke-width="4"/>
+      <path d="M26 33l3 3 5-6m-8 16 3 3 5-6m-8 16 3 3 5-6" stroke="#059b88" stroke-width="3" fill="none"/>
+    </g>
+    <g class="tool-detail">
+      <circle cx="75" cy="65" r="21" fill="url(#tool-mint)" stroke="#e5fff9"/>
+      <path d="M65 65l7 7 13-14" stroke="white" stroke-width="6" fill="none"/>
+    </g>`,
+  comparison: `<rect x="33" y="12" width="31" height="21" rx="6" stroke="url(#tool-deep)" stroke-width="7"/>
+    <rect x="8" y="24" width="81" height="52" rx="10" fill="url(#tool-deep)"/>
+    <path d="M8 35q0-11 11-11h59q11 0 11 11v9q-37 19-81 0Z" fill="url(#tool-blue)"/>
+    <rect x="39" y="45" width="14" height="15" rx="4" fill="url(#tool-metal)"/>
+    <g class="tool-detail">
+      <path d="M81 68l13 14" stroke="#124374" stroke-width="11"/>
+      <circle cx="71" cy="56" r="21" fill="url(#tool-mint)" stroke="url(#tool-metal)" stroke-width="4"/>
+      <path d="M56 58q11-14 29-9a15 15 0 0 0-29 9Z" fill="#fffa"/>
+    </g>`,
+  copies: `<use href="#tool-resume" transform="translate(-8 1) rotate(-10 46 42)" fill="url(#tool-blue)" color="#ebf8ff"/>
+    <use href="#tool-resume" transform="translate(10 2) rotate(9 46 42)" fill="url(#tool-paper)" color="#69a3d9"/>
+    <g class="tool-detail">
+      <rect x="60" y="52" width="34" height="34" rx="10" stroke="white" fill="url(#tool-mint)"/>
+      <path d="M69 69h16m-8-8v16" stroke="white" stroke-width="5"/>
+    </g>`,
+  ai: `<use href="#tool-resume" transform="rotate(-6 46 42)" fill="url(#tool-paper)" color="#69a3d9"/>
+    <g class="tool-detail">
+      <path d="M68 20Q70 50 97 53Q70 56 68 84Q65 56 39 53Q65 50 68 20Z" fill="url(#tool-mint)" stroke="white" stroke-width="3"/>
+      <path d="M88 4Q89 15 99 16Q89 18 88 29Q86 18 76 16Q86 15 88 4Z" fill="url(#tool-blue)"/>
+    </g>`,
+  benefits: `<rect x="9" y="51" width="86" height="32" rx="9" fill="url(#tool-deep)"/>
+    <g class="tool-detail">
+      <path d="M24 71V14q0-8 8-8h31l17 17v48Z" fill="url(#tool-paper)" stroke="#9fc6ee"/>
+      <path d="M63 6v11q0 6 6 6h11Z" fill="#8aafe3"/>
+      <path d="M52 24v30M40 43l12 12 12-12" stroke="url(#tool-mint)" stroke-width="8" fill="none"/>
+    </g>
+    <path d="M9 60h23q4 0 6 4l3 5h22l3-5q2-4 6-4h23v15q0 9-9 9H18q-9 0-9-9Z" fill="url(#tool-blue)" stroke="#ffffffa1"/>
+    <circle cx="82" cy="73" r="3" fill="#c2fff0"/>`,
+}
+
+// The same keys identify the illustrations, anchors and example panels.
 const chapters = [
-  [
-    'customize',
-    'Design',
-    'Desain',
-    'M12 3a9 9 0 0 0 0 18h1a2 2 0 0 0 1-4c-2-1 0-3 1-3h3c5 0 4-11-6-11ZM7 11h.1M10 7h.1M15 8h.1',
-  ],
-  ['writing', 'Writing', 'Menulis', 'M4 20h4L21 7l-4-4L4 16v4Zm10-14 4 4'],
-  ['fit', 'Page fit', 'Atur halaman', 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M8 10h8M8 14h5'],
-  ['review', 'Review', 'Periksa CV', 'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6M7 10l2 2 4-4'],
-  ['benefits', 'PDF layout', 'Format PDF', 'M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h4'],
-  ['copies', 'Copies', 'Salinan', 'M4 16V3h11M9 8h11v13H9z'],
-  ['comparison', 'Job match', 'Lowongan', 'M3 7h18v13H3zM8 7V4h8v3M3 12h18M12 11v3'],
-  [
-    'ai',
-    'Try the AI demo',
-    'Coba demo AI',
-    'M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3ZM19 2V8M16 5H22',
-  ],
-]
+  ['customize', 'Design', 'Desain'],
+  ['writing', 'Writing', 'Menulis'],
+  ['fit', 'Page fit', 'Atur halaman'],
+  ['review', 'Review', 'Periksa CV'],
+  ['benefits', 'PDF layout', 'Format PDF'],
+  ['copies', 'Copies', 'Salinan'],
+  ['comparison', 'Job match', 'Lowongan'],
+  ['ai', 'AI demo', 'Demo AI'],
+] as const
 
 export function initTools(root: HTMLElement) {
   const panels = chapters.map(([id]) => document.getElementById(id)!)
@@ -50,10 +146,17 @@ export function initTools(root: HTMLElement) {
   if (fragment() !== -1) window.addEventListener('load', () => requestAnimationFrame(follow), { once: true })
   return (language: 'en' | 'id') => {
     const id = language === 'id'
-    root.innerHTML = `<div class="tool-heading">
- <h2 id="tools-title">${id ? 'Fitur lainnya' : 'More tools'}</h2>
- <a href="/dashboard/?tailor=1">${id ? 'Sesuaikan CV' : 'Tailor to a job'}<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
- <ul class="tour-index" aria-labelledby="tools-title">${chapters.map(([key, en, local, d]) => `<li><a href="#${key}"><svg aria-hidden="true" viewBox="0 0 24 24" class="tool-art"><path d="${d}"/></svg>${id ? local : en}</a></li>`).join('')}</ul>`
+    const links = chapters.map(
+      ([key, english, indonesian]) => `
+      <li><a href="#${key}">
+        <svg class="tool-art" viewBox="0 0 104 92" aria-hidden="true">${illustrations[key]}</svg>
+        ${id ? indonesian : english}
+      </a></li>`,
+    )
+    root.innerHTML = `${materials}
+      <h2 id="tools-title">${id ? 'Coba fitur CV' : 'Try the resume tools'}</h2>
+      <p>${id ? 'Pilih fitur untuk mencobanya pada contoh CV. Draf Anda tetap aman.' : 'Choose a tool to try on a sample resume. Your own drafts stay unchanged.'}</p>
+      <ul class="tour-index" aria-labelledby="tools-title">${links.join('')}</ul>`
     select(current)
   }
 }

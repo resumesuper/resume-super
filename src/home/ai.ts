@@ -80,12 +80,12 @@ export function initAIExample(root: HTMLElement) {
     const disclosure = root.querySelector('details')?.open
     root.innerHTML = `
       <div class="ai-intro">
-        <div class="ai-kicker">${t('Optional AI tools', 'Fitur AI opsional')}</div>
+        <div class="ai-kicker"><svg aria-hidden="true"><use href="#spark"/></svg>${t('Optional AI tools', 'Fitur AI opsional')}</div>
         <h2 id="ai-title">${t('One bullet, two job openings', 'Satu poin CV, dua lowongan')}</h2>
         <p>${t('Switch jobs to see which skill Maya puts first. This demo runs in your browser with prewritten examples and uses no credits.', 'Ganti lowongan dan lihat keahlian yang ditonjolkan Maya. Demo ini berjalan di peramban dengan contoh siap pakai, tanpa mengurangi kredit.')}</p>
       </div>
       <div class="ai-sample">
-        <div class="ai-role" role="group" aria-label="${t('Choose a sample role', 'Pilih contoh posisi')}">
+        <div class="ai-role ui-tabs" role="group" aria-label="${t('Choose a sample role', 'Pilih contoh posisi')}">
           ${roles.map((item) => `<button type="button">${item.name}</button>`).join('')}
         </div>
         <div class="ai-requirement" aria-live="polite" aria-atomic="true">
@@ -144,7 +144,7 @@ export function initAIExample(root: HTMLElement) {
     const text = root.querySelector('textarea')!
     const key = () => language + role
     function showPreview(show: boolean) {
-      edit.inert = show
+      edit.hidden = show
       preview.hidden = !show
       toggle.setAttribute('aria-expanded', String(show))
       toggle.disabled = !text.value.trim()

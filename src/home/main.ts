@@ -2,6 +2,7 @@ import './features.css'
 import './closing.css'
 import { industries } from './industries'
 import { why } from './why'
+import { waves } from './waves'
 import { initTools } from './tools'
 import { tour } from './tour'
 import { templateId } from '../catalog'
@@ -142,7 +143,7 @@ function revealExamples() {
     { threshold: 0.24 },
   )
   for (const area of document.querySelectorAll(
-    '.exhibit, .custom-stage, .rewrite-pair, .receipt, .fit-pages',
+    '.exhibit, .papers, .demo-stage, #gallery, .fan, .vault, .custom-stage, .rewrite-pair, .receipt, .fit-pages',
   ))
     observer.observe(area)
 }
@@ -188,5 +189,6 @@ else {
     more.setAttribute('aria-expanded', String(more.getAttribute('aria-expanded') !== 'true'))
   languages()
   prepareFonts()
+  waves()
   returning()
 }

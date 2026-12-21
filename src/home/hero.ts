@@ -3,8 +3,7 @@
 export function initHero(preview: (template: string) => void) {
   const hero = document.querySelector<HTMLElement>('.hero')!
   const styles = Array.from(hero.querySelectorAll<HTMLButtonElement>('[data-layout]'))
-  const paper = hero.querySelector<HTMLButtonElement>('[data-paper]')!
-  const image = paper.querySelector('img')!
+  const papers = Array.from(hero.querySelectorAll<HTMLButtonElement>('[data-paper]'))
   const toggle = hero.querySelector<HTMLButtonElement>('.rotation')!
   const guide = hero.querySelector<HTMLAnchorElement>('.home-guide')!
   const guideStart = guide.getAttribute('href')!
@@ -19,18 +18,33 @@ export function initHero(preview: (template: string) => void) {
   let timer: number | undefined
 
   function show(index: number) {
+    if (index !== current) hero.querySelector('.deck')!.classList.add('changing')
     current = index
     const id = styles[index].dataset.layout!
-
-    styles.forEach((style, i) => style.setAttribute('aria-pressed', String(i === index)))
-    if (paper.dataset.paper !== id) {
-      paper.dataset.paper = id
-      image.src = '/previews/' + id + '.webp'
-    }
-    paper.setAttribute(
-      'aria-label',
-      (indonesian ? 'Perbesar contoh ' : 'Enlarge example, ') + styles[index].textContent,
-    )
+    styles.forEach((style, i) => {
+      const active = i === index
+      style.setAttribute('aria-pressed', String(active))
+      const paper = papers[i]
+      paper.classList.toggle('featured', active)
+      paper.tabIndex = active ? 0 : -1
+      paper.setAttribute(
+        'aria-label',
+        (active
+          ? indonesian
+            ? 'Perbesar contoh '
+            : 'Enlarge example, '
+          : indonesian
+            ? 'Pilih gaya '
+            : 'Select style, ') + style.textContent,
+      )
+      if (active) {
+        paper.removeAttribute('data-side')
+        paper.setAttribute('aria-haspopup', 'dialog')
+      } else {
+        paper.dataset.side = i === (index + 1) % styles.length ? 'right' : 'left'
+        paper.removeAttribute('aria-haspopup')
+      }
+    })
     fan[1].src = id === 'signal' ? '/previews/atlas.webp' : '/previews/signal.webp'
     fan[2].src = '/previews/' + id + '.webp'
     for (const link of starts) link.href = '/editor/?start=blank&template=' + id
@@ -74,15 +88,16 @@ export function initHero(preview: (template: string) => void) {
   }
   styles.forEach((button, i) => {
     button.onclick = () => choose(i)
+    papers[i].onclick = () => {
+      const enlarged = i === current
+      choose(i)
+      if (enlarged) preview(button.dataset.layout!)
+    }
   })
-  paper.onclick = () => {
-    choose(current)
-    preview(paper.dataset.paper!)
-  }
   hero.addEventListener('focusin', (e) => {
     if (e.target !== toggle) pause()
   })
-  for (const area of hero.querySelectorAll<HTMLElement>('.deck, .actions, .pitch-links, .style-picker')) {
+  for (const area of hero.querySelectorAll<HTMLElement>('.deck,.actions')) {
     area.onmouseenter = () => {
       hovering = true
       schedule()

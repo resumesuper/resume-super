@@ -19,8 +19,7 @@ test('home starts locally with the editor, conversions and PDF tools deferred', 
   let bytes = inline.reduce((total, code) => total + gzipSync(code).byteLength, 0)
   for (const url of scripts) bytes += gzipSync(await (await page.request.get(url)).body()).byteLength
   expect(bytes).toBeLessThanOrEqual(50000)
-  // The editorial headlines use the medium cut. The four sample faces are still deferred.
-  const sampleFonts = () => requests.filter((url) => /\/(lora|source-serif-4)-latin-(400|700)-/.test(url))
+  const sampleFonts = () => requests.filter((url) => /\/(lora|source-serif-4)-latin-/.test(url))
   expect(sampleFonts()).toEqual([])
   await page.locator('#customize').scrollIntoViewIfNeeded()
   await expect.poll(sampleFonts).toEqual(expect.arrayContaining([expect.stringContaining('/lora-latin-')]))

@@ -1,23 +1,6 @@
 @import '../system.css';
 @import './navigation.css';
 
-@import '@fontsource/source-serif-4/latin-500.css';
-@import '@fontsource/source-serif-4/latin-500-italic.css';
-
-:root {
-  --ui-ink: #111d38;
-  --ui-text: #343f54;
-  --ui-muted: #525e71;
-  --ui-blue: #2149da;
-  --ui-blue-hover: #1233ae;
-  --ui-line: #d8d9d8;
-  --ui-radius: 7px;
-  --ui-card: 12px;
-  --ui-shadow: none;
-  --paper: #faf8f1;
-  --sun: #ffcf36;
-  --serif: 'Source Serif 4', Georgia, serif;
-}
 @font-face {
   font-family: 'DM Sans';
   font-weight: 700;
@@ -129,21 +112,46 @@ svg {
 .intro {
   overflow: hidden;
   position: relative;
-  background: var(--paper);
-  border-bottom: 1px solid var(--ui-line);
+  background: #f2f8f8;
 }
-
+.hero {
+  position: relative;
+  z-index: 1;
+  gap: 4%;
+  padding-bottom: 32px;
+  align-items: center;
+}
+.pitch {
+  width: 50%;
+  padding: clamp(40px, 5vw, 76px) 0;
+  align-self: center;
+}
 h1,
 h2 {
+  font-family: var(--ui-display);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.09;
   margin: 0;
-  font: 500 clamp(36px, 3.75vw, 54px)/1.07 var(--serif);
-  text-wrap: balance;
-  letter-spacing: -0.052em;
+}
+h1 {
+  font-size: clamp(42px, 5vw, 70px);
+}
+h1 span:last-child {
+  color: var(--ui-teal);
 }
 p {
   margin: 0;
   color: var(--ui-text);
   line-height: 1.6;
+}
+.pitch p {
+  font-size: clamp(18px, 1.5vw, 22px);
+  letter-spacing: -0.018em;
+  line-height: 1.5;
+  max-width: 23em;
+  text-wrap: pretty;
+  margin: var(--s5) 0 var(--s6);
 }
 .actions {
   gap: var(--s3);
@@ -166,6 +174,11 @@ p {
 }
 .privacy svg {
   color: var(--ui-teal);
+}
+h2 {
+  font-size: clamp(34px, 3vw, 44px);
+  text-wrap: balance;
+  letter-spacing: -0.036em;
 }
 .block {
   padding-block: clamp(64px, 6vw, 94px);
@@ -348,6 +361,18 @@ details p {
   }
 }
 @media (max-width: 985px) {
+  .hero {
+    gap: 3%;
+  }
+  .pitch {
+    padding-block: 52px;
+  }
+  h1 {
+    font-size: 5vw;
+  }
+  .pitch p {
+    font-size: 17px;
+  }
   .actions {
     gap: 8px;
   }
@@ -377,6 +402,25 @@ details p {
     width: 31px;
     height: 31px;
   }
+  .hero {
+    flex-direction: column;
+    align-items: center;
+  }
+  .pitch {
+    width: 100%;
+    text-align: center;
+    padding: 42px 0 34px;
+    max-width: 550px;
+  }
+  h1 {
+    font-size: min(10.5vw, 58px);
+  }
+  .pitch p {
+    font-size: 17px;
+    max-width: 26em;
+    margin: 17px auto 18px;
+    text-wrap: balance;
+  }
   .actions,
   .privacy {
     justify-content: center;
@@ -392,7 +436,7 @@ details p {
     padding-inline: 18px;
   }
   h2 {
-    font-size: clamp(31px, 8.4vw, 42px);
+    font-size: clamp(30px, 6.6vw, 38px);
   }
   .block {
     padding-block: 52px;
@@ -416,6 +460,13 @@ details p {
   }
   dialog p {
     font-size: 14px;
+  }
+  .pitch {
+    padding-top: var(--s6);
+  }
+  .pitch p {
+    margin-block: var(--s3) var(--s5);
+    font-size: 16px;
   }
   .actions {
     flex-direction: column;
