@@ -82,11 +82,36 @@ For signed-in analysis, [Granite](../../backend/src/analyze.ts) sees the approve
 
 A case earns one point only for the exact target quote, the right priority and the right first bullet or a correct decision to suggest none. A missing model response earns zero in the assisted trial even if a separate offline comparison would work. Precision counts correct first suggestions divided by all first suggestions. Recall counts correct first suggestions divided by all cases with a supporting bullet. A suggestion that requires confirmation still counts. Application instructions and unsupported tasks test whether the assistant can leave the selection empty.
 
-Each new case contains a short job excerpt and three fictional bullets. Separate AI authors wrote the two languages without seeing the implementation. Each language in the second and third rounds has 75 supported tasks, including 25 where all the bullets are in the other language, 20 unsupported ones and ten application instructions. The real model saw the job text alone. We recorded its validated replies and ran the browser’s comparison functions against those replies offline. The assisted figures include lines recovered locally from the approved excerpt. They measure the combined flow, not the model in isolation.
+Each new case contains a short job excerpt and three fictional bullets. Separate AI authors wrote the two languages without seeing the implementation. Each language in rounds two through four has 75 supported tasks, including 25 where all the bullets are in the other language, 20 unsupported ones and ten application instructions. The real model saw the job text alone. We recorded its validated replies and ran the browser’s comparison functions against those replies offline. The assisted figures include lines recovered locally from the approved excerpt. They measure the combined flow, not the model in isolation.
 
-### Final unseen comparison
+### New comparison on unseen jobs
 
-The goal was at least 95 exact results per 105 in **each** language. The final test missed it. The matcher and the prompt were fixed before scoring this third set. The much stronger replays below include cases used to improve the task vocabulary.
+**The 90% goal remains open.** We kept [105 English cases](../../tests/fixtures/job-blind-en.json) and [105 Indonesian cases](../../tests/fixtures/job-blind-id.json) separate during development. Both versions saw the same excerpts and [recorded responses](../../tests/fixtures/job-blind-ai.json). We froze the matching rules before scoring this fourth round. Later, an existing end-to-end test caught a missed PDF submission instruction with an email subject. Correcting that regression left all four sets of scores in this round unchanged. We also updated the interface to make it easier to choose a different example.
+
+| Posting language and method | Correct priority | Exact | Correct first suggestion | Wrong suggestion | Supported but no suggestion | Precision | Recall |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| English, previous local (`d8bd866`) | 102 | 48 | 35 | 38 | 18 | 47.9% | 46.7% |
+| English, local | 101 | 49 | 37 | 36 | 19 | 50.7% | 49.3% |
+| English, previous assisted (`d8bd866`) | 102 | 48 | 36 | 43 | 14 | 45.6% | 48.0% |
+| English, assisted | 101 | **48/105 (45.7%)** | 37 | 39 | 17 | 48.7% | 49.3% |
+| Indonesian, previous local (`d8bd866`) | 98 | 47 | 37 | 42 | 13 | 46.8% | 49.3% |
+| Indonesian, local | 102 | 56 | 43 | 35 | 13 | 55.1% | 57.3% |
+| Indonesian, previous assisted (`d8bd866`) | 95 | 45 | 38 | 44 | 11 | 46.3% | 50.7% |
+| Indonesian, assisted | 98 | **51/105 (48.6%)** | 42 | 38 | 12 | 52.5% | 56.0% |
+
+**Where a writer still needs to intervene.** Of 20 tasks per language with no support, the assisted path proposed an example for 15 English and 16 Indonesian tasks. It also proposed examples for three English and one Indonesian application instructions. All 35 of these suggestions needed confirmation. On the 25 supported tasks in each language with the bullets in the other language, the right line came first 14 times in each. We also missed examples in the same language. In `blind-en-005`, the matcher picked a contact list used to distribute press releases and overlooked the line about drafting news releases. In `blind-id-009`, it selected a line about weighing coffee beans for sale and missed brewing with a V60.
+
+**Review load.** The assisted path requested confirmation for 60 of 76 English and 66 of 80 Indonesian first suggestions. These checks included 35 of 39 wrong English and 35 of 38 wrong Indonesian suggestions, up from 34 of 43 and 38 of 44. Seven wrong suggestions still lacked the extra check. Selection alone never changes a document. The full-example picker includes unranked visible bullets and lets writers skip a requirement. We have no applicant observations showing how often they correct a bad suggestion.
+
+**Use of AI.** The model returned usable results on all 105 English calls and 101 of 105 Indonesian calls. The browser recovered some lines locally. We counted the four unavailable responses as failures. Running the same cases entirely on the device gave one more exact result in English and five more in Indonesian. Treat the model's wording as optional help. There is no evidence in this trial that spending extra credits would improve the first choice.
+
+**Reproduce.** Run [`node scripts/measure-matches.mjs --blind`](../../scripts/measure-matches.mjs) from the project root. To reproduce the previous baseline, run the same script and inputs with the `src/job-*.ts` files from `d8bd866`. The 210 calls used fictional job excerpts only and recorded 162.189574 Neurons including conservative reservations for failures. Offline replays make no requests.
+
+**Development replay.** With the new rules, the third round below now scores 102/105 English and 99/105 Indonesian locally and **97/105 (92.4%)** and **98/105 (93.3%)** with assistance. Run `node scripts/measure-matches.mjs --field` to reproduce this replay. Those cases informed the changes to [actions](../../src/job-actions.ts), [methods and responsibility](../../src/job-conditions.ts), [work objects](../../src/job-skill-terms.ts) and priority detection. Their scores overstate performance on unfamiliar work. Keep the next evaluation independent and include real applicants checking cases where no example fits.
+
+### Earlier comparison on unseen jobs
+
+At `d8bd866`, the third round fell short of 95 exact results per 105 in **each** language. The matcher and the prompt were fixed before scoring this third set. The much stronger replays below include cases used to improve the task vocabulary.
 
 | Posting language and method | Correct priority | Exact | Correct first suggestion | Wrong suggestion | Supported but no suggestion | Precision | Recall |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -101,7 +126,7 @@ The goal was at least 95 exact results per 105 in **each** language. The final t
 
 **What the AI added.** Four replies per language were unavailable or failed validation. Against the local path, assistance corrected five English cases and six Indonesian cases and lost three in each language. The extra confirmation appeared on 32 of 70 English and 43 of 77 Indonesian first suggestions. It appeared for 11 of the 20 wrong English suggestions and 24 of the 35 wrong Indonesian suggestions. Even a suggestion without the extra check needs human review. No match changes a resume automatically.
 
-**Reproduce.** Run [`node scripts/measure-matches.mjs --field`](../../scripts/measure-matches.mjs) with the [English cases](../../tests/fixtures/job-field-en.json), [Indonesian cases](../../tests/fixtures/job-field-id.json) and [recorded replies](../../tests/fixtures/job-field-ai.json). The baseline uses the earlier matching functions on the same cases. These synthetic tests cover short excerpts and the first suggested bullet. They do not establish quality on full postings or real applications. Keep the matching pilot experimental. Future trials should include more adjacent duties, required methods and conflicting evidence. Reserve new examples before changing the matcher.
+**Reproduce.** For these historical results at `d8bd866`, run [`node scripts/measure-matches.mjs --field`](../../scripts/measure-matches.mjs) with the [English cases](../../tests/fixtures/job-field-en.json), [Indonesian cases](../../tests/fixtures/job-field-id.json) and [recorded replies](../../tests/fixtures/job-field-ai.json). The baseline uses the earlier matching functions on the same cases. These synthetic tests cover short excerpts and the first suggested bullet. They do not establish quality on full postings or real applications. Keep the matching pilot experimental. Future trials should include more adjacent duties, required methods and conflicting evidence. Reserve new examples before changing the matcher.
 
 ### Development sets
 

@@ -8,8 +8,9 @@
 2. Ask for a second application using a pasted post, then a Greenhouse, Lever or SmartRecruiters link. Include one irrelevant skill and two potential examples. Observe how the writer selects the right evidence, rejects a change and finds the downloaded PDF and original. Try an unsupported link, a missing example, a long post with distinct required and preferred sections and both PDF layouts.
 3. Repeat with sign-in blocked, then with a rejected AI response and with a source changed in a second tab. Check whether redactions survive returning to the same job, whether the writer distinguishes an automatic rejection from discarding a displayed suggestion and whether they can finish privately.
 4. With credits still available, pause the shared budget and then restore some capacity. Ask whether the writer can tell which limit applied, recheck without sharing any text and finish the application privately if AI stays unavailable.
+5. Include six or more visible bullets with similar openings and one hidden bullet. Use one task supported only by a line the matcher missed, another where a colleague did the work, and a third with no evidence. Observe whether the applicant finds the full examples, chooses the right line or skips the task without coaching. Repeat in the other language. Check that the hidden line never appears and that search terms stay out of the copy.
 
-Record completion, incorrect claims, unexpected changes to the original and time to first usable copy. See the [current engineering checks](DELIVERY.md#job-link-to-pdf). Physical devices and applicant sessions remain open.
+Record completion, misleading suggestions caught or accepted, incorrect claims, unexpected changes to the original and time to first usable copy. See the [matching trials](AI-RESEARCH.md#new-comparison-on-unseen-jobs) and [PDF checks](DELIVERY.md#job-link-to-pdf). Physical devices and applicant sessions remain open.
 
 ## One-bullet rewriting and local review
 
