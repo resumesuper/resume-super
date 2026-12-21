@@ -1,8 +1,9 @@
 import { type Resume } from './model'
 import { LIMITS } from './backup'
-import { $, escape } from './ui'
+import { $ } from './ui'
 import { coachFields, type AIField } from './ai-catalog'
 import { mountAI } from './ai-panel'
+import { reviewExit } from './review-exit'
 import './ai-letter.css'
 
 const fields: [string, string, string][] = [
@@ -48,11 +49,11 @@ export function planLetter(
         .map((x) => x.trim())
         .filter(Boolean)
   host.innerHTML = `
-    <p>${t('Write in your own words. Only the paragraphs you approve will be added.', 'Tulis dengan kata-kata sendiri. Hanya paragraf yang Anda setujui yang akan ditambahkan.')}</p>
+    <p>${t('Write in your own words. These paragraphs stay here until you add them to your letter.', 'Tulis dengan kata-kata sendiri. Paragraf ini tetap di sini sampai Anda menambahkannya ke surat.')}</p>
     <div data-plan></div>
     ${bullets.length ? `<label>${t('Example from your resume · stays here', 'Contoh dari CV · tetap di sini')}<select class="ui-input" data-example><option value="">${t('Choose a reminder (optional)', 'Pilih pengingat (opsional)')}</option></select></label><blockquote hidden></blockquote>` : ''}
-    ${steps.map(([title, prompt], i) => `<label><b>${i + 1}. ${title}</b><span>${prompt}</span><textarea rows="2" maxlength="4000" autocomplete="off" aria-label="${title}" class="ui-input"></textarea></label>`).join('')}
-    <div class="letter-approval" hidden><b>${t('Letter body after adding', 'Isi surat setelah ditambahkan')}</b><p class="letter-after"></p></div>
+    ${steps.map(([title, prompt], i) => `<label><b>${i + 1}. ${title}</b><span id="letter-step-${i}">${prompt}</span><textarea rows="2" maxlength="4000" autocomplete="off" aria-label="${title}" aria-describedby="letter-step-${i}" class="ui-input"></textarea></label>`).join('')}
+    <div class="letter-approval" hidden><b id="letter-preview">${t('Letter body after adding', 'Isi surat setelah ditambahkan')}</b><p class="letter-after" role="region" tabindex="0" aria-labelledby="letter-preview"></p></div>
     <p role="alert" hidden></p>
     <button type="button" class="ui-button ui-primary" data-append disabled>${t(original ? 'Append to letter' : 'Add to letter', original ? 'Tambahkan di akhir surat' : 'Tambahkan ke surat')}</button>`
   const example = host.querySelector<HTMLSelectElement>('[data-example]')
@@ -125,9 +126,24 @@ export function planLetter(
     if (!add.disabled) apply(next)
   }
   const dialog = host.closest('dialog')!
+  const guard = reviewExit(dialog, host, () => inputs.some((input) => input.value.trim()), {
+    question: t(
+      'Discard the paragraphs you haven’t added to your letter?',
+      'Buang paragraf yang belum ditambahkan ke surat?',
+    ),
+    keep: t('Keep writing', 'Lanjutkan menulis'),
+    discard: t('Discard paragraphs', 'Buang paragraf'),
+  })
+  const dismiss = $('[data-action="close"]', dialog)
+  dismiss.onclick = (event) => {
+    event.stopPropagation()
+    guard.exit()
+  }
   const close = () => {
     if (dialog.open && host.isConnected) return
     dialog.removeEventListener('close', close)
+    dismiss.onclick = null
+    guard.dispose()
     dispose()
     host.remove()
   }

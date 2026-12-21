@@ -51,6 +51,7 @@ test('Guide me offers local prompts, sends only the chosen categories and reuses
   await expect(panel.locator('.interview-paper')).not.toContainText('How did you')
   expect(calls).toEqual([{ language: 'en', setting: 'family', topic: 'orders' }])
   await click(panel, 'Cancel')
+  await click(page.getByRole('alertdialog'), 'Discard answers')
   await expect(panel).toHaveCount(0)
 })
 

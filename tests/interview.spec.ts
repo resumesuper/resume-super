@@ -152,7 +152,9 @@ test('family work builds a live resume, with only approved wording saved alongsi
   expect(urls.join(' ')).not.toMatch(/Priya|WhatsApp|River|orders|\/sample\.jpg/)
 })
 
-test('project notes are treated as plain text and Escape leaves no draft', async ({ page }) => {
+test('project notes stay plain text and Escape protects unsaved answers until discarded', async ({
+  page,
+}) => {
   await page.goto('/dashboard/?guide=1')
   await next(page)
   await guide(page).locator('[data-path=project]').click()
@@ -163,8 +165,42 @@ test('project notes are treated as plain text and Escape leaves no draft', async
   await next(page)
   await expect(guide(page).locator('.interview-suggestion p')).toContainText('<img')
   await expect(guide(page).locator('img')).toHaveCount(0)
+  const bullet = input(page, 'bullet')
+  await bullet.focus()
+  const confirm = page.getByRole('alertdialog')
   await page.keyboard.press('Escape')
+  await expect(confirm.getByRole('button', { name: 'Keep writing' })).toBeFocused()
+  expect(await stored(page)).toEqual([])
+  await page.keyboard.press('Escape')
+  await expect(bullet).toBeFocused()
+  await expect(bullet).toHaveValue(notes)
+  await page.keyboard.press('Escape')
+  await confirm.getByRole('button', { name: 'Discard answers' }).press('Enter')
   await expect(guide(page)).toHaveCount(0)
+  expect(await stored(page)).toEqual([])
+})
+
+test('first-step Back checks for edits and leaves a clean interview without interruption', async ({
+  page,
+}) => {
+  await page.goto('/dashboard/?guide=1')
+  const role = input(page, 'role')
+  const back = guide(page).getByRole('button', { name: 'Back', exact: true })
+  const leaving = () =>
+    page.evaluate(() => !window.dispatchEvent(new Event('beforeunload', { cancelable: true })))
+  await expect(role).toBeVisible()
+  expect(await leaving()).toBe(false)
+  await role.fill('Event assistant')
+  expect(await leaving()).toBe(true)
+  await back.press('Enter')
+  await page.getByRole('button', { name: 'Keep writing' }).press('Enter')
+  await expect(back).toBeFocused()
+  await expect(role).toHaveValue('Event assistant')
+  await role.fill('')
+  await back.press('Enter')
+  await expect(page.getByRole('alertdialog')).toHaveCount(0)
+  await expect(page.locator('#start-design')).toBeVisible()
+  expect(await leaving()).toBe(false)
   expect(await stored(page)).toEqual([])
 })
 
@@ -196,6 +232,7 @@ test('correcting an answer discards obsolete suggestions and flags hand edits fo
   await expect(bullet).toHaveValue('Ran a workshop for 14.')
   await expect(panel.locator('#interview-hint')).toContainText('You changed an answer')
   await panel.getByRole('button', { name: 'Cancel' }).click()
+  await page.getByRole('button', { name: 'Discard answers' }).click()
   await expect(panel).toHaveCount(0)
   expect(await stored(page)).toEqual([])
 })
@@ -212,6 +249,9 @@ test.describe('A first resume on a phone', () => {
     await next(page)
     await panel.locator('[data-path=study]').tap()
     await input(page, 'title').fill('Administrasi sekolah')
+    await panel.getByRole('button', { name: 'Batal', exact: true }).tap()
+    await page.getByRole('button', { name: 'Lanjutkan menulis' }).tap()
+    await expect(input(page, 'title')).toHaveValue('Administrasi sekolah')
     await panel.getByRole('button', { name: 'Pratinjau' }).tap()
     await expect(panel.locator('.interview-paper .paper-title')).toHaveText('Administrasi sekolah')
     await expect(panel.locator('.interview-paper .paper-title')).toBeInViewport()

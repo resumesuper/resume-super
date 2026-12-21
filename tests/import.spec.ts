@@ -113,6 +113,38 @@ test('DOCX review protects the original, preserves unfamiliar text and accepts c
   expect(unexpected).toEqual([])
 })
 
+test('unstructured imports explain how to make examples available and protect changes until discarded', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 590 })
+  await page.addInitScript(() => localStorage.setItem('resumesuper:language', 'id'))
+  await page.goto('/dashboard/')
+  await page.locator('#dashboard [data-action=import-file]:visible').first().click()
+  await choose(page, 'senin.docx', docx(['Rina Contoh', 'Melayani pengunjung toko.']))
+  const notice = page.locator('#import-guidance')
+  const review = page.locator('#import-review')
+  await expect(notice).toContainText('Pengalaman Kerja')
+  await expect(page.locator('#import-confirm')).toBeEnabled()
+  const fixed = 'Rina Contoh\nPengalaman Kerja\nAsisten toko\n- Melayani pengunjung toko.'
+  await review.fill(fixed)
+  await expect(notice).toBeHidden()
+  await page.keyboard.press('Escape')
+  const prompt = page.getByRole('alertdialog')
+  await expect(prompt.getByRole('button', { name: 'Lanjutkan mengedit' })).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(review).toBeFocused()
+  await expect(review).toHaveValue(fixed)
+  await page.locator('#import-map').uncheck()
+  await expect(notice).toContainText('satu blok')
+  await page.locator('#import-dialog header button').click()
+  await prompt.getByRole('button', { name: 'Lanjutkan mengedit' }).click()
+  await expect(page.locator('#import-map')).not.toBeChecked()
+  await page.locator('#import-cancel').click()
+  await prompt.getByRole('button', { name: 'Buang perubahan' }).click()
+  await expect(page.locator('#import-dialog')).toHaveCount(0)
+  await expect(page.locator('.doc-main')).toHaveCount(0)
+})
+
 test('PDF imports selectable text across pages into editable education and language fields on a phone', async ({
   browser,
 }) => {

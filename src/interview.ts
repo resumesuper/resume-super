@@ -7,6 +7,7 @@ import { renderPaper } from './paper-preview'
 import { $, escape, guide, icon } from './ui'
 import { mentionedSkills, original, setting, suggestBullet, type Facts } from './interview-writing'
 import { followUp } from './ai-coach'
+import { reviewExit } from './review-exit'
 
 type Path = 'work' | 'project' | 'family' | 'volunteer'
 type Story = Facts & { path: Path; item: Entry; recheck?: boolean }
@@ -113,7 +114,21 @@ export function interview(
   const form = $<HTMLFormElement>('form', root)
   const paper = $('.interview-paper', root)
   const toggle = $('.interview-toggle', root)
-  $('.interview-bar .ui-icon', root).onclick = () => dialog.close()
+  function hasAnswers() {
+    const keys = Object.keys(profile) as (keyof typeof profile)[]
+    return (
+      keys.some((key) => profile[key] !== data.profile[key]) ||
+      stories.length > 0 ||
+      [school, skills, story.item].some((item) => details(item).length) ||
+      !!(story.notes.trim() || story.context.trim() || story.result.trim())
+    )
+  }
+  const guard = reviewExit(dialog, root, hasAnswers, {
+    question: say('Leave without saving your answers?', 'Keluar tanpa menyimpan jawaban Anda?'),
+    keep: say('Keep writing', 'Lanjutkan menulis'),
+    discard: say('Discard answers', 'Buang jawaban'),
+  })
+  $('.interview-bar .ui-icon', root).onclick = () => guard.exit()
   toggle.onclick = () => {
     const active = root.classList.toggle('show-paper')
     toggle.setAttribute('aria-expanded', String(active))
@@ -124,6 +139,7 @@ export function interview(
       : icon('eye') + say('Preview', 'Pratinjau')
   }
   function cleanup() {
+    guard.dispose()
     stopQuestions?.()
     cancelAnimationFrame(frame)
     dialog.removeEventListener('close', cancel)
@@ -326,10 +342,11 @@ export function interview(
             ),
           previous: editing
             ? editingBack
-            : () => {
-                cleanup()
-                back()
-              },
+            : () =>
+                guard.exit(() => {
+                  cleanup()
+                  back()
+                }),
           next: () => progress(stories.length ? 'stories' : 'path'),
         }
       case 'path':

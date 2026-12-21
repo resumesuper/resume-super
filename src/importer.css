@@ -8,6 +8,15 @@
 #import-dialog .fine {
   margin: 0 0 12px;
 }
+#import-guidance:empty {
+  display: none;
+}
+#import-dialog #import-guidance {
+  padding: 12px;
+  border-radius: var(--ui-radius);
+  background: var(--ui-tint);
+  color: var(--ui-text);
+}
 #import-dialog label,
 #import-dialog summary {
   display: block;

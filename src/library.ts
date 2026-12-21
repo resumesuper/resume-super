@@ -293,6 +293,9 @@ export function library(hooks: Hooks) {
   async function perform(action: string, el: HTMLElement) {
     const doc = listed.drafts.find((d) => d.id === el.dataset.doc)
     switch (action) {
+      case 'import-file':
+        if (await ready()) hooks.importFile()
+        return
       case 'ai-tailor':
         if (await ready()) {
           const { startTailor } = await import('./tailor-copy')
@@ -634,10 +637,9 @@ export function library(hooks: Hooks) {
     if (busy || !hooks.canLeave()) return restore()
     // Dismiss transient tools through their own cancellation paths.
     for (const dialog of [...document.querySelectorAll('dialog[open]')].reverse()) {
-      if (dialog.dispatchEvent(new Event('cancel', { cancelable: true })))
-        (dialog as HTMLDialogElement).close()
-      // Discard confirmation still belongs to the source the writer saw.
-      if (dialog.matches('#tailor-copy[open]')) return restore()
+      if (dialog.dispatchEvent(new Event('cancel', { cancelable: true }))) {
+        ;(dialog as HTMLDialogElement).close()
+      } else if (dialog.matches('[open]')) return restore()
     }
     navigating = true
     setBusy(true)

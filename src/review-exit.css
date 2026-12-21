@@ -1,0 +1,18 @@
+dialog:has(> .review-exit) > :not(.review-exit) {
+  display: none !important;
+}
+.review-exit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}
+.review-exit h2 {
+  flex-basis: 100%;
+  line-height: 1.4;
+  margin-bottom: var(--s2);
+}
+.review-exit .ui-button {
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

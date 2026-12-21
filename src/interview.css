@@ -1,4 +1,4 @@
-dialog:has(> .interview) {
+dialog:has(> .interview):not(:has(> .review-exit)) {
   width: min(1040px, calc(100% - var(--s8)));
   max-width: none;
   max-height: none;
@@ -279,7 +279,7 @@ dialog:has(> .interview) {
 }
 
 @media (max-width: 750px) {
-  dialog:has(> .interview) {
+  dialog:has(> .interview):not(:has(> .review-exit)) {
     width: min(100%, 540px);
   }
   .interview {
@@ -320,7 +320,7 @@ dialog:has(> .interview) {
   }
 }
 @media (max-width: 540px) {
-  dialog:has(> .interview) {
+  dialog:has(> .interview):not(:has(> .review-exit)) {
     border-radius: 0;
   }
   .interview {

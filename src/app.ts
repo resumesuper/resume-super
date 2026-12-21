@@ -863,7 +863,7 @@ panel.addEventListener('input', (e) => {
   queueLayout()
 })
 dialog.addEventListener('click', (e) => {
-  if (e.target === dialog) dialog.close()
+  if (e.target === dialog && dialog.dispatchEvent(new Event('cancel', { cancelable: true }))) dialog.close()
 })
 dialog.addEventListener('submit', (e) => {
   e.preventDefault()
@@ -968,7 +968,7 @@ document.addEventListener('click', (e) => {
       break
     case 'import-start':
     case 'import-file':
-      openImport()
+      files.run('import-file', el)
       break
     case 'close':
       break

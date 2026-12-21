@@ -13,6 +13,14 @@ export const id: Record<string, string> = {
   'Put your name first and each heading on its own line. Leave a blank line between jobs.':
     'Tulis nama Anda di awal dan setiap judul pada baris tersendiri. Sisakan satu baris kosong di antara pekerjaan.',
   'Organize into editable fields': 'Susun dalam kolom yang bisa diedit',
+  'Discard your import edits? Your original file will stay unchanged.':
+    'Buang perubahan pada teks impor? Berkas asli Anda tetap utuh.',
+  'Keep editing': 'Lanjutkan mengedit',
+  'Discard edits': 'Buang perubahan',
+  'Your text will stay in one block. Turn on field detection to match individual examples to a job.':
+    'Teks Anda akan disimpan dalam satu blok. Centang opsi di atas untuk mencocokkan tiap contoh dengan lowongan.',
+  'No examples found for job matching. Put “Work Experience” or “Projects” on its own line and start each task with a dash. You can also edit later.':
+    'Belum ada contoh untuk dicocokkan dengan lowongan. Tulis “Pengalaman Kerja” atau “Proyek” di baris tersendiri lalu awali tiap tugas dengan tanda hubung. Anda juga bisa mengeditnya nanti.',
   'Preview detected fields': 'Pratinjau hasil pengelompokan',
   'Create new resume': 'Buat CV baru',
   'Add some text before creating a resume.': 'Tambahkan teks sebelum membuat CV.',
