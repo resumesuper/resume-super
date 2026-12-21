@@ -1,0 +1,530 @@
+[
+  {
+    "id": "context-en-01",
+    "language": "en",
+    "cross": false,
+    "requirements": [
+      "We need someone to reschedule patient visits by phone.",
+      "Check that referral letters are complete before the first visit.",
+      "Send patients reminders by text the day before their appointment.",
+      "Provide patients with itemized bills at checkout."
+    ],
+    "examples": [
+      "Welcomed walk-in patients and showed them where to wait.",
+      "Filed signed copies of invoices in the accounts archive.",
+      "Flagged missing signatures and dates on incoming referrals for new patients.",
+      "Sent next-day appointment alerts by SMS to more than 30 patients per shift.",
+      "Printed blank referral forms for the front desk before the clinic opened.",
+      "Called patients to move their visits to available time slots after schedule changes."
+    ],
+    "expected": [6, 3, 4, 0],
+    "cost": 14174973,
+    "matches": [6, 3, 4, 0]
+  },
+  {
+    "id": "context-en-02",
+    "language": "en",
+    "cross": false,
+    "requirements": [
+      "Approve refunds for disputed charges.",
+      "Own the weekly shift rota for front-of-house staff.",
+      "Investigate differences between cash receipts and drawer totals.",
+      "Coach new hires on using the till."
+    ],
+    "examples": [
+      "Swapped my weekend shift with another server when the rota changed.",
+      "Collected refund requests for the duty manager to decide.",
+      "Walked six new servers through ringing up orders and opening tabs on the register.",
+      "Traced cash shortages to a till key that recorded card payments as cash.",
+      "Planned which servers and hosts would work each shift for the coming week.",
+      "Posted the daily specials on the board before lunch."
+    ],
+    "expected": [0, 5, 4, 3],
+    "cost": 13983717,
+    "matches": [0, 5, 4, 3]
+  },
+  {
+    "id": "context-en-03",
+    "language": "en",
+    "cross": false,
+    "requirements": [
+      "Produce accessible captions for recorded talks.",
+      "Cut short promotional clips from long interviews.",
+      "Translate the captions into Indonesian.",
+      "Balance music and speech levels in the finished video."
+    ],
+    "examples": [
+      "Wrote timed subtitles with speaker labels and sound cues for recorded lectures.",
+      "Turned hour-long conversations with authors into 30-second video teasers.",
+      "Uploaded Indonesian subtitle files supplied by a translation agency.",
+      "Sorted raw footage by recording date and camera angle.",
+      "Lowered background tracks under narration so the voice stayed clear in each edit.",
+      "Edited transcripts of interviews for a printed anthology."
+    ],
+    "expected": [1, 2, 0, 5],
+    "cost": 13696833,
+    "matches": [1, 2, 3, 5]
+  },
+  {
+    "id": "context-en-04",
+    "language": "en",
+    "cross": false,
+    "requirements": [
+      "Keep an eye on moisture levels in seed trays.",
+      "Prepare plant orders for shipment.",
+      "Repair leaks in the irrigation lines.",
+      "Identify signs of pest damage during crop inspections."
+    ],
+    "examples": [
+      "Counted bags of compost on the loading dock at closing.",
+      "Watered new seedlings on a fixed schedule provided by the grower.",
+      "Spotted and reported leaves with aphid damage during daily greenhouse rounds.",
+      "Packed saplings into ventilated cartons with the roots protected for transit.",
+      "Checked how damp the soil was in propagation trays every morning.",
+      "Marked leaking hoses with tape for the maintenance crew."
+    ],
+    "expected": [5, 4, 0, 3],
+    "cost": 13696833,
+    "matches": [5, 4, 6, 3]
+  },
+  {
+    "id": "context-en-05",
+    "language": "en",
+    "cross": false,
+    "requirements": [
+      "Build a dashboard showing subscription renewals by month.",
+      "Forecast how many customers will cancel next quarter.",
+      "Remove duplicate accounts from the customer dataset.",
+      "Explain weekly trends to nontechnical colleagues."
+    ],
+    "examples": [
+      "Gave the sales team a plain-language recap of changes in demand each Friday.",
+      "Built an interactive dashboard of monthly membership renewal trends.",
+      "Reported the actual number of cancellations in the previous quarter.",
+      "Used a dashboard built by the analytics lead to check daily sales.",
+      "Checked that renewal payment dates matched the billing system.",
+      "Merged customer records belonging to the same person into one account."
+    ],
+    "expected": [2, 0, 6, 1],
+    "cost": 13728709,
+    "matches": [2, 3, 6, 1]
+  },
+  {
+    "id": "context-en-06",
+    "language": "en",
+    "cross": false,
+    "requirements": [
+      "Fit replacement zippers to garments.",
+      "Shorten trousers to the length requested by each customer.",
+      "Quote customers a price before starting an alteration.",
+      "Create paper patterns for custom garments."
+    ],
+    "examples": [
+      "Cut fabric using patterns supplied by the head tailor.",
+      "Sewed new zips into jackets after taking out the broken ones.",
+      "Hemmed suit pants to the measurements agreed at each fitting.",
+      "Collected payments for alterations after customers tried on the finished clothes.",
+      "Serviced the workshop sewing machines every month.",
+      "Estimated the cost of each repair and discussed it with the client before sewing."
+    ],
+    "expected": [2, 3, 6, 0],
+    "cost": 13633081,
+    "matches": [2, 3, 6, 0]
+  },
+  {
+    "id": "context-en-07",
+    "language": "en",
+    "cross": false,
+    "requirements": [
+      "Allocate a delivery route to each driver.",
+      "Calculate fuel reimbursements for drivers.",
+      "Verify proof of delivery before closing a job.",
+      "Call recipients to arrange a second delivery attempt."
+    ],
+    "examples": [
+      "Checked recipient signatures on drop-off slips before marking deliveries complete.",
+      "Collected petrol receipts and sent them to payroll for calculation.",
+      "Notified drivers when their expense claims had been paid.",
+      "Decided which courier would cover each neighborhood for the morning run.",
+      "Phoned customers who missed a parcel to agree on another drop-off time.",
+      "Sorted parcels into bins marked with the routes picked by dispatch."
+    ],
+    "expected": [4, 0, 1, 5],
+    "cost": 13760584,
+    "matches": [4, 2, 1, 5]
+  },
+  {
+    "id": "context-en-08",
+    "language": "en",
+    "cross": false,
+    "requirements": [
+      "Assess each pupil's reading level using a standardized test.",
+      "Run weekly reading groups for primary school pupils.",
+      "Give parents written updates on their child's progress.",
+      "Adapt worksheets for children with low vision."
+    ],
+    "examples": [
+      "Wrote brief learning summaries for each family at the end of term.",
+      "Led a weekly Friday book club for children aged seven to nine.",
+      "Met with parents in person to talk about school activities.",
+      "Helped pupils choose books to borrow over the holidays.",
+      "Prepared the test room and handed out reading assessment papers.",
+      "Reformatted class exercises with larger print and stronger contrast for partially sighted pupils."
+    ],
+    "expected": [0, 2, 1, 6],
+    "cost": 13951841,
+    "matches": [5, 2, 1, 6]
+  },
+  {
+    "id": "context-en-09",
+    "language": "en",
+    "cross": true,
+    "requirements": [
+      "Compare written bids from different suppliers.",
+      "Approve purchases above the departmental spending limit.",
+      "Negotiate longer payment terms with vendors.",
+      "Check arriving goods against the purchase order."
+    ],
+    "examples": [
+      "Mencocokkan jenis dan jumlah barang yang datang dengan surat pesanan pembelian.",
+      "Berunding dengan pemasok hingga jatuh tempo pembayaran mundur dari dua minggu menjadi satu bulan.",
+      "Mengarsipkan penawaran harga pemasok berdasarkan tanggal penerimaan.",
+      "Mengajukan permintaan pembelian di atas batas anggaran kepada kepala bagian untuk disetujui.",
+      "Mengirim pesanan yang sudah disetujui kepada pemasok.",
+      "Membandingkan harga dan syarat pengiriman dalam tiga penawaran tertulis dari pemasok."
+    ],
+    "expected": [6, 0, 2, 1],
+    "cost": 14429981,
+    "matches": [6, 4, 2, 1]
+  },
+  {
+    "id": "context-en-10",
+    "language": "en",
+    "cross": true,
+    "requirements": [
+      "Restore damaged picture frames.",
+      "Lead walking tours of the exhibition in English.",
+      "Document the condition of objects before a loan.",
+      "Design signs that direct visitors around the galleries."
+    ],
+    "examples": [
+      "Memandu pengunjung berkeliling ruang pamer sambil menjelaskan koleksi dalam bahasa Inggris.",
+      "Mencatat goresan dan kerusakan setiap benda koleksi sebelum dipinjamkan ke museum lain.",
+      "Memasang label judul di bawah setiap lukisan.",
+      "Merancang papan penunjuk arah untuk membantu pengunjung menemukan ruang pamer.",
+      "Membungkus bingkai yang retak agar aman saat dikirim ke bengkel restorasi.",
+      "Mencetak denah ruang pamer untuk dibagikan kepada rombongan yang datang."
+    ],
+    "expected": [0, 1, 2, 4],
+    "cost": 14493733,
+    "matches": [5, 1, 2, 4]
+  },
+  {
+    "id": "context-en-11",
+    "language": "en",
+    "cross": true,
+    "requirements": [
+      "Reproduce software defects reported by customers.",
+      "Write instructions for resetting a forgotten password.",
+      "Train colleagues to use the help desk system.",
+      "Develop automated tests for the login page."
+    ],
+    "examples": [
+      "Mengelompokkan tiket terkait akses akun berdasarkan tingkat urgensi.",
+      "Menguji halaman masuk secara manual dengan beberapa akun percobaan.",
+      "Melatih staf baru menggunakan aplikasi pengelolaan tiket bantuan.",
+      "Menyusun panduan bagi pengguna yang lupa kata sandi untuk membuat sandi baru.",
+      "Mengulangi langkah pengguna di komputer uji hingga galat yang dilaporkan muncul kembali.",
+      "Mengirim tautan panduan penggantian kata sandi kepada pengguna lewat surel."
+    ],
+    "expected": [5, 4, 3, 0],
+    "cost": 14079345,
+    "matches": [5, 4, 3, 2]
+  },
+  {
+    "id": "context-en-12",
+    "language": "en",
+    "cross": true,
+    "requirements": [
+      "Inspect rooms before releasing them to incoming guests.",
+      "Arrange airport pickups for hotel guests.",
+      "Set room rates for the holiday season.",
+      "Resolve guest complaints about room noise."
+    ],
+    "examples": [
+      "Menyiapkan laporan tingkat hunian hotel setiap malam.",
+      "Memasukkan tarif liburan yang ditentukan manajer ke sistem reservasi.",
+      "Memeriksa kebersihan dan kelengkapan kamar sebelum tamu baru masuk.",
+      "Menjelaskan cara naik bus umum dari bandara kepada calon tamu.",
+      "Memesan kendaraan untuk menjemput tamu hotel saat tiba di bandara.",
+      "Menangani keluhan suara bising dengan memindahkan tamu ke kamar yang lebih tenang."
+    ],
+    "expected": [3, 5, 0, 6],
+    "cost": 14047469,
+    "matches": [3, 5, 2, 6]
+  },
+  {
+    "id": "context-id-01",
+    "language": "id",
+    "cross": false,
+    "requirements": [
+      "Menyusun menu makan siang mingguan sesuai anggaran kantin.",
+      "Memantau suhu makanan siap saji sebelum dibagikan.",
+      "Memberikan pelatihan keamanan pangan kepada staf dapur.",
+      "Menghitung jumlah porsi berdasarkan daftar kehadiran siswa."
+    ],
+    "examples": [
+      "Menyiapkan ruangan dan alat peraga untuk pelatih keamanan pangan.",
+      "Mencatat jumlah paket tersisa setelah jam makan siang.",
+      "Mengikuti pelatihan kebersihan dan keamanan pangan bersama tim dapur.",
+      "Merancang pilihan lauk untuk lima hari sekolah dengan biaya per porsi sesuai batas belanja kantin.",
+      "Menentukan banyaknya paket makan dari rekap siswa yang hadir tiap pagi.",
+      "Mengukur panas hidangan matang dengan termometer sebelum waktu makan siang."
+    ],
+    "expected": [4, 6, 0, 5],
+    "cost": 14525609,
+    "matches": [4, 6, 1, 5]
+  },
+  {
+    "id": "context-id-02",
+    "language": "id",
+    "cross": false,
+    "requirements": [
+      "Menulis naskah iklan radio berdurasi singkat.",
+      "Menyunting rekaman wawancara menjadi episode siniar.",
+      "Mewawancarai narasumber dalam siaran langsung.",
+      "Meringkas tanggapan pendengar untuk rapat redaksi."
+    ],
+    "examples": [
+      "Mengatur jadwal tamu untuk acara bincang pagi.",
+      "Membacakan iklan yang ditulis produser saat jeda siaran.",
+      "Merangkum masukan dari pesan dan telepon pendengar sebagai bahan rapat tim redaksi.",
+      "Merekam percakapan dengan tamu untuk diserahkan kepada penyunting siniar.",
+      "Menyusun teks promosi sepanjang 20 detik untuk dibacakan penyiar radio.",
+      "Mengajukan pertanyaan kepada tamu saat acara bincang pagi disiarkan secara langsung."
+    ],
+    "expected": [5, 0, 6, 3],
+    "cost": 15067501,
+    "matches": [5, 4, 6, 3]
+  },
+  {
+    "id": "context-id-03",
+    "language": "id",
+    "cross": false,
+    "requirements": [
+      "Menetapkan suku bunga pinjaman koperasi.",
+      "Menilai kelayakan permohonan pinjaman anggota koperasi.",
+      "Menjelaskan skema angsuran kepada calon peminjam.",
+      "Menagih tunggakan melalui kunjungan langsung."
+    ],
+    "examples": [
+      "Menelaah penghasilan dan riwayat pembayaran untuk menilai kemampuan anggota melunasi pinjaman.",
+      "Mendatangi rumah anggota untuk meminta pelunasan cicilan yang sudah jatuh tempo.",
+      "Menerangkan besaran cicilan dan tanggal pembayaran kepada anggota sebelum akad kredit.",
+      "Menghitung bunga pinjaman berdasarkan tarif yang ditetapkan pengurus.",
+      "Memperbarui tabel bunga di loket setelah keputusan rapat pengurus.",
+      "Menghubungi penunggak melalui telepon untuk mengingatkan jadwal pembayaran."
+    ],
+    "expected": [0, 1, 3, 2],
+    "cost": 14812493,
+    "matches": [4, 1, 3, 2]
+  },
+  {
+    "id": "context-id-04",
+    "language": "id",
+    "cross": false,
+    "requirements": [
+      "Meracik minuman kopi dengan teknik seduh manual.",
+      "Menyesuaikan tingkat kehalusan gilingan untuk espresso.",
+      "Memanggang biji kopi mentah sesuai profil rasa yang ditentukan.",
+      "Memeriksa persediaan susu setiap pergantian jam kerja."
+    ],
+    "examples": [
+      "Menerima kiriman biji kopi yang sudah disangrai dari pemasok.",
+      "Menyetel jarak mata penggiling agar waktu ekstraksi espresso tetap stabil.",
+      "Membersihkan wadah biji kopi pada alat penggiling setiap malam.",
+      "Menghitung sisa susu di lemari pendingin saat serah terima sif.",
+      "Menyeduh kopi dengan menuangkan air panas secara bertahap ke bubuk kopi di atas kertas saring.",
+      "Membersihkan mesin espresso dan menyimpan susu setelah kedai tutup."
+    ],
+    "expected": [5, 2, 0, 4],
+    "cost": 15003748,
+    "matches": [5, 2, 0, 4]
+  },
+  {
+    "id": "context-id-05",
+    "language": "id",
+    "cross": false,
+    "requirements": [
+      "Mengumpulkan persetujuan tertulis dari responden sebelum survei.",
+      "Menerjemahkan kuesioner dari bahasa Inggris ke bahasa Indonesia.",
+      "Mengubah rekaman wawancara menjadi teks.",
+      "Menyamarkan identitas peserta dalam laporan penelitian."
+    ],
+    "examples": [
+      "Mengetik percakapan narasumber kata demi kata dari berkas audio.",
+      "Mencetak kuesioner berbahasa Indonesia yang sudah diterjemahkan oleh koordinator.",
+      "Meminta peserta menandatangani lembar persetujuan sebelum membagikan kuesioner.",
+      "Meringkas temuan wawancara untuk dipresentasikan pada rapat mingguan.",
+      "Mengalihbahasakan daftar pertanyaan berbahasa Indonesia ke bahasa Inggris untuk tim luar negeri.",
+      "Mengganti nama dan alamat responden dengan kode pada laporan hasil studi."
+    ],
+    "expected": [3, 0, 1, 6],
+    "cost": 15131253,
+    "matches": [3, 5, 1, 6]
+  },
+  {
+    "id": "context-id-06",
+    "language": "id",
+    "cross": false,
+    "requirements": [
+      "Mengatur pencahayaan untuk pemotretan produk di studio.",
+      "Menghapus latar belakang foto katalog.",
+      "Membuat versi gambar berukuran kecil untuk toko daring.",
+      "Merekam video demonstrasi penggunaan produk."
+    ],
+    "examples": [
+      "Memperkecil dimensi dan ukuran berkas foto produk sebelum diunggah ke etalase daring.",
+      "Menata lampu dan pemantul cahaya agar produk tidak berbayang saat difoto di studio.",
+      "Memotong bagian awal dan akhir video demonstrasi yang diterima dari juru kamera.",
+      "Memisahkan objek dari latar foto agar gambar barang memiliki latar transparan untuk katalog.",
+      "Menjaga peralatan tetap bersih saat tim video memperagakan cara memakai produk.",
+      "Menata daftar foto sesuai urutan kode produk."
+    ],
+    "expected": [2, 4, 1, 0],
+    "cost": 14812493,
+    "matches": [2, 4, 1, 3]
+  },
+  {
+    "id": "context-id-07",
+    "language": "id",
+    "cross": false,
+    "requirements": [
+      "Memeriksa tekanan ban sebelum sepeda disewakan.",
+      "Mengganti kampas rem sepeda yang sudah aus.",
+      "Menunjukkan cara memakai helm kepada penyewa.",
+      "Menentukan tarif sewa sepeda per jam."
+    ],
+    "examples": [
+      "Memperagakan cara memasang helm dan mengencangkan tali dagu kepada pelanggan.",
+      "Mencatat waktu pengembalian setiap sepeda ke tempat sewa.",
+      "Mengukur tekanan udara pada kedua roda sebelum menyerahkan sepeda kepada penyewa.",
+      "Menghitung biaya sewa berdasarkan durasi dan daftar harga dari pemilik.",
+      "Membagikan helm dengan ukuran yang sesuai untuk tiap pengunjung.",
+      "Memasang bantalan rem baru pada sepeda sewaan yang kampasnya sudah tipis."
+    ],
+    "expected": [3, 6, 1, 0],
+    "cost": 14525609,
+    "matches": [3, 6, 1, 4]
+  },
+  {
+    "id": "context-id-08",
+    "language": "id",
+    "cross": false,
+    "requirements": [
+      "Merundingkan besaran gaji dengan kandidat terpilih.",
+      "Memilih pelamar yang sesuai untuk masuk ke tahap wawancara.",
+      "Menjadwalkan wawancara antara kandidat dan kepala divisi.",
+      "Memandu sesi pengenalan bagi pegawai baru."
+    ],
+    "examples": [
+      "Mencatat harapan gaji pelamar pada formulir penyaringan awal.",
+      "Mencocokkan waktu luang pelamar dan pimpinan bagian untuk menentukan jadwal wawancara.",
+      "Membagikan materi orientasi sebelum pegawai baru memasuki ruang pelatihan.",
+      "Menyaring berkas lamaran berdasarkan kriteria posisi untuk membuat daftar pendek kandidat.",
+      "Memimpin orientasi hari pertama untuk karyawan yang baru bergabung.",
+      "Mengirim surat penawaran berisi nominal gaji yang sudah disepakati oleh manajer dan kandidat."
+    ],
+    "expected": [0, 4, 2, 5],
+    "cost": 15067501,
+    "matches": [6, 4, 2, 5]
+  },
+  {
+    "id": "context-id-09",
+    "language": "id",
+    "cross": true,
+    "requirements": [
+      "Mengelompokkan pakaian pelanggan berdasarkan jenis kain.",
+      "Menghilangkan noda sebelum proses pencucian utama.",
+      "Memastikan jumlah pakaian sesuai dengan nota sebelum penyerahan.",
+      "Memperbaiki mesin cuci yang mengalami gangguan."
+    ],
+    "examples": [
+      "Cleaned the detergent trays at the end of the day.",
+      "Counted clean garments against each collection slip before returning them to the customer.",
+      "Separated wool, linen and cotton garments into different wash loads.",
+      "Recorded stains reported by customers on the intake form.",
+      "Logged faulty washing machines in the service book for the repair technician.",
+      "Treated grease marks on shirts with stain remover before loading the washer."
+    ],
+    "expected": [3, 6, 2, 0],
+    "cost": 14111221,
+    "matches": [3, 6, 2, 5]
+  },
+  {
+    "id": "context-id-10",
+    "language": "id",
+    "cross": true,
+    "requirements": [
+      "Memandu jalannya acara sebagai pembawa acara.",
+      "Menyusun denah tempat duduk untuk acara pernikahan.",
+      "Mengonfirmasi kehadiran tamu melalui telepon.",
+      "Mengoordinasikan waktu kedatangan pemasok di lokasi acara."
+    ],
+    "examples": [
+      "Printed place cards from the chart provided by the wedding planner.",
+      "Agreed on arrival slots at the venue with florists, caterers and equipment suppliers.",
+      "Handed welcome gifts to guests as they arrived.",
+      "Designed seating charts that grouped wedding guests by family and table capacity.",
+      "Called invitees to find out who would attend the reception.",
+      "Prepared cue cards for the master of ceremonies."
+    ],
+    "expected": [0, 4, 5, 2],
+    "cost": 13983717,
+    "matches": [6, 4, 5, 2]
+  },
+  {
+    "id": "context-id-11",
+    "language": "id",
+    "cross": true,
+    "requirements": [
+      "Membuat gambar kerja untuk pembuatan lemari pesanan.",
+      "Menghitung kebutuhan kayu untuk setiap pesanan.",
+      "Mengoperasikan mesin pemotong kayu otomatis.",
+      "Memasang lemari di rumah pelanggan."
+    ],
+    "examples": [
+      "Fitted custom cabinets in kitchens at customer homes.",
+      "Marked cutting lines on timber for the automated saw operator.",
+      "Loaded finished cabinets into a van for delivery to customers.",
+      "Drew dimensioned workshop plans for made-to-order cabinets.",
+      "Estimated how many timber boards each cabinet order would require.",
+      "Cut small wooden parts by hand with a fine-toothed saw."
+    ],
+    "expected": [4, 5, 0, 1],
+    "cost": 13760584,
+    "matches": [4, 5, 2, 1]
+  },
+  {
+    "id": "context-id-12",
+    "language": "id",
+    "cross": true,
+    "requirements": [
+      "Menangani pengajuan pengembalian uang hingga dana dikembalikan.",
+      "Memberikan persetujuan akhir atas klaim garansi produk.",
+      "Menjelaskan status kiriman yang terlambat kepada pembeli.",
+      "Menyusun panduan jawaban untuk pertanyaan yang sering diajukan."
+    ],
+    "examples": [
+      "Processed approved customer refunds through to the transfer of funds back to their cards.",
+      "Sent automated refund confirmations after transfers were completed.",
+      "Wrote a reference sheet of suggested replies to recurring customer questions.",
+      "Checked warranty paperwork for missing documents before referring claims to a supervisor for approval.",
+      "Issued return labels for products going back to the warehouse.",
+      "Updated shoppers on the whereabouts of overdue packages and revised delivery dates."
+    ],
+    "expected": [1, 0, 6, 3],
+    "cost": 14398105,
+    "matches": [1, 4, 6, 3]
+  }
+]
