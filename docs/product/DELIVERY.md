@@ -6,6 +6,43 @@
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
+## Feature freeze review
+
+**Decision.** Recommend an observed local pilot. Keep public launch on hold. The [decision log and checklist](REFINEMENT.md) follows a first application, a second copy and recovery through the English and Indonesian interfaces. See the [design guide](DESIGN.md) and [applicant protocol](VALIDATION.md#moderated-sessions). The team reviewed the interface in isolated browsers, using fictional data and simulated AI services. No applicant, hardware phone, assistive technology or live provider session was part of this exercise.
+
+**Observed changes.** On a 390 × 844 Indonesian first visit, Create moved up 179 CSS pixels. At 375 × 667 with two documents, Open resume moved from 1,097px to 542px. A keyboard-accessible link skips 164 gallery actions. A short viewport can show the answer in the guide. Review prioritizes checks and file choices, with private backup separated. A zero-credit account can continue locally. Edited wording and pending profile changes ask before discard. These are interface observations. Completion time, comprehension and trust still require measurement with applicants.
+
+**Independent review.** Two reviewers checked the integrated interface. They found a redundant name prompt after guided creation, a misleading all-clear on a contact-only resume and a truncated status at 320 × 500. A separate code review identified delayed loads worth testing. Holding the documents module while another tab changed the library reproduced an editor losing its current session during a background refresh. The fix checks the current view again before replacing it. Additional tests cancel a delayed language change while preserving a later phone edit and confirm a restore even if loading the document list fails. The main remaining phone risk is proofreading a fit-to-width page at 37% on a 320px display.
+
+**Output.** Four pairs of downloaded A4 applications from the walkthroughs matched before and after in extracted text order and rendered pixels. The comparisons use a short fictional resume. The [broader output test](../../tests/templates.spec.ts) checks all 82 designs, A4 and US Letter at three lengths against both browser-generated PDF and print. It compares the visible text, positions, page boundaries, link annotations and photo placement where present. Word may reflow. Some scripts still require the system print path.
+
+**Initial loading.** Measured actual script requests on the local production preview and summed the gzip byte size of each distinct module per navigation. All measured entries stayed below the 50,000-byte JavaScript limit. The returning dashboard contained a saved draft and personal thumbnail.
+
+| Surface | English | Indonesian |
+|---|---:|---:|
+| Home | 34,157 | 34,157 |
+| Empty dashboard or blank setup | 44,194 | 45,552 |
+| Example editor | 46,437 | 47,795 |
+| Returning dashboard | 46,862 | 48,220 |
+
+The Indonesian editor and dashboard also fetch about 26.05 kB gzip of translated JSON from the same origin. This extra transfer matters on a slow connection and is excluded from the script totals. The catalog contains static interface copy. The [budget regression test](../../tests/refine-editor.spec.ts) checks the returning Indonesian library and request destinations. PDF and Word remain on demand. Vite still flags the large PDF modules.
+
+**Verification.** On the code in `8829a8e`, root `npm run verify` passed formatting, strict type checking, build and 943 browser checks. Chrome passed 449, WebKit 247 and Firefox 247. These include 18 new regression cases in each engine. Backend `npm run verify` passed 95 checks and `npm run test:browser` passed three local browser to Worker integrations. The total was 1,041, excluding targeted repetitions, walkthroughs and timings. The first keyboard run exposed an early Enter sent to a hidden toolbar in the static shell. Two tests now wait for a visible control before pressing Enter. Both passed three repetitions before the complete sequential run.
+
+**Lab timings.** `npm run measure` used desktop Chrome with a 390 × 844 viewport, 100 ms latency, 500 kB/s download and fourfold CPU slowdown. Median results from five cold visits per entry and paired exports follow. Input uses 100 edits on a three-page draft. The prior figures are from the previous [delivery record](#first-and-second-applications).
+
+| Measurement | Previous | This build |
+|---|---:|---:|
+| Home ready | 872 ms | 877 ms |
+| Dashboard ready | 990 ms | 1,036 ms |
+| Example editor ready | 625 ms | 729 ms |
+| Section selection to first editable field | 196 ms | 325 ms |
+| First PDF | 1,806 ms | 1,791 ms |
+| Repeat PDF | 355 ms | 352 ms |
+| Input to next frame, 95th percentile | 23.3 ms | 22.5 ms |
+
+Deferring editing code keeps the dashboard within budget and adds a request before first input. The first field took 129 ms longer in this sample. Timing differences on a desktop simulation do not predict performance on a physical phone. The 15 paired views are in the local `tmp/refine/comparisons.html` file. Evidence uses fictional data and stays out of version control.
+
 ## First and second applications
 
 **Decision.** Ready for an observed local pilot. The [audit and release checklist](UX-AUDIT.md) maps 16 journeys from the first visit through recovery. No applicant has taken the [timed tests](VALIDATION.md#moderated-sessions) yet. The first questions are whether applicants can finish a truthful PDF unaided, tailor a second application without changing the original and transfer an editable backup.

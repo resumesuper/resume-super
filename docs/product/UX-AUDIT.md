@@ -1,5 +1,7 @@
 # ResumeSuper journey audit and release checklist
 
+**Feature freeze.** The [refinement checklist](REFINEMENT.md) records the subsequent walkthroughs, decisions, evidence and open questions. This earlier audit remains a baseline.
+
 **21 December 2026 | Local pilot.** Start with the [first applicant test](../../tests/ai-first-application.spec.ts), [delivery evidence](DELIVERY.md#first-and-second-applications) or [applicant protocol](VALIDATION.md#moderated-sessions).
 
 **Decision.** Ready for an observed pilot. Keep public launch on hold. The outcome to measure is whether a first-time applicant can finish a truthful PDF, tailor a second application and still find the original. The next priority is observing where people get stuck.

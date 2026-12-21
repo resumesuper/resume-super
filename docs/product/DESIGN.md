@@ -2,6 +2,17 @@
 
 Use the same controls from the first visit through export. The resume is a separate document. Its paper size, type, margins and colors belong to the applicant.
 
+## Hierarchy during the feature freeze
+
+Use the [decision log](REFINEMENT.md) and [regression tests](../../tests/refine-editor.spec.ts) when changing the first screen or editor.
+
+- Give the page the most room. Show the free create action first. Import and the guide have distinct entry points. Keep optional matching and the demo below the storage note. Use a flat background, ink headings, cobalt actions and teal status text with a written label.
+- Adapt to the work already present. An empty library starts with writing or guidance. A populated library prioritizes finding and opening a document. Show a storage problem in place of any assurance that saving works.
+- Ask for an order of sections before secondary setup actions. Use the same order on screen and in the DOM. Keep the chosen design editable. After guided approval, only ask for a name when it is blank.
+- Keep one set of history controls. Place it by the writing actions on narrow phones and leave room for the save status. Reserve the dock height outside the scrolling workspace. Retain full-size editing and a visible escape from each dialog.
+- Distinguish **Make a copy**, **Compare a job** and **Tailor for a job**. Keep the private route visible when an AI action is unavailable. Confirm before discarding edited text. A successful last-credit rewrite starts with the result and still explains the reset.
+- Put preflight checks and downloads together in Review. Label the two PDFs **My design PDF** and **Standard PDF**. A private backup may include hidden details and photos. Keep it separate from employer-facing formats.
+
 ## Shared styles
 
 [system.css](../../src/system.css) provides the palette, spacing, motion, typography and control states to both entry points. The `reset` layer runs before `controls`. Page styles can change layout and density without overriding focus or selection. Prefer the existing classes when adding a control.
@@ -21,7 +32,7 @@ The common button target is 44 CSS pixels high. Compact toolbar icons have separ
 
 ## Template selection
 
-- **Browse by field.** Use the same [six field names](../../src/specialty-filter.ts) on the homepage, dashboard, in the studio and in the editor. Each field has a distinct illustration and a pressed state on the homepage. Keep the applicant’s words out of template searches. In the picker, render personal thumbnails as cards become visible or receive focus. Show the first match when a filter excludes the current layout and clear the sample for no matches.
+- **Browse by field.** Use the same [six field names](../../src/specialty-filter.ts) on the homepage, dashboard, in the studio and in the editor. Each field has a distinct illustration and a pressed state on the homepage. Group these options under **By field** on narrow screens. Keep **Skip template gallery** reachable in both row and grid views. Keep the applicant’s words out of template searches. In the picker, render personal thumbnails as cards become visible or receive focus. Show the first match when a filter excludes the current layout and clear the sample for no matches.
 - **Relevant prompts.** Use [suggested sections](../../src/specialty.ts) only for a fresh start. Keep saved section titles during a design change. Keep general interview answers under ordinary section names. Refresh entry prompts and accessible names when an applicant renames a heading.
 - **Spacing.** Give related links a flex or grid container with a shared gap and equal target heights. The [homepage links](../../src/home/hero.css) have a 44px minimum height and a divider when a draft is available. Use the same line height and icon size on both links. Verify the state after a draft is saved, in both languages.
 - **Focus.** Focus an actionable choice when opening Template studio. Returning from a nested view should restore the control that launched it. If a question or title must receive focus for announcement, use a static heading with `tabindex="-1"`. The shared rule applies only to non-editable headings. Keep keyboard outlines on interactive controls.
@@ -39,6 +50,6 @@ The common button target is 44 CSS pixels high. Compact toolbar icons have separ
 - [Workspace](../../src/workbench.css) positions the toolbar, writing actions, document choices and responsive tools. [Dashboard styles](../../src/dashboard.css) own the document grid and template browsing. [Homepage styles](../../src/home/home.css) own the tour and illustrations.
 - [Page controls](../../src/page-controls.css) apply to screen editing only. Heading actions reserve room inside their own column. Entry and bullet menus use the outside paper margin. Preview and export must return the full column to the applicant.
 - A two-column sidebar groups sections by their displayed column. Resolve a dragged row by its ID because the saved list may interleave columns. Use the same document history for pointer and keyboard changes. Cancel temporary drag state before replacing the sidebar.
-- Keep the 50,000 gzip byte budget for default initial JavaScript. Measure first visits, typing and PDF export with `npm run measure`. Run `npm run verify` after it finishes. Both use port 4180.
+- Keep the 50,000 gzip byte budget for default initial JavaScript. Count shared chunks and the modules for a populated dashboard. Report static language data separately. Measure first visits, typing and PDF export with `npm run measure`. Run `npm run verify` after it finishes. Both use port 4180.
 
-See the [interface checks](VALIDATION.md#interface-checks) and [latest results](DELIVERY.md#shared-interface-design).
+See the [interface checks](VALIDATION.md#interface-checks) and [latest results](DELIVERY.md#feature-freeze-review).

@@ -6,7 +6,11 @@
 
 The [local pilot](../../README.md#optional-ai-tools) uses a Google ID token and a shared allowance of three credits per UTC day. Writers can review, redact and share selected examples for matching or a single bullet with an optional job requirement for rewriting. Each request needs explicit consent. A public Greenhouse, Lever or SmartRecruiters lookup and job excerpt analysis are separate requests. Letter text, surrounding fields, typed answers, search terms and files stay on-device. See the [tracker](AI.md) for current status. There is no public deployment.
 
-## What happened in the current app
+## Feature freeze
+
+See the [experience checklist](REFINEMENT.md) and [consent and cancellation checks](../../tests/refine-trust.spec.ts). The matching panel offers **Compare on this device** throughout. An exhausted account sees the reset time and can continue locally without reviewing a disabled submission. Rewriting shows the one-credit cost on the action. A rejected request leaves the reviewed text available and requires fresh permission. A successful last use keeps the editable result first. Back, Escape and close protect manual edits. These changes leave the Worker, allowance and review boundaries intact.
+
+## Earlier observations
 
 Before the pilot, an isolated Chrome walkthrough used a fictional first-time applicant on a 1440 × 940 desktop and a separate Indonesian touch session at 360 × 720. These observations identify places to test, without establishing how real applicants behave.
 
@@ -31,7 +35,7 @@ The [feature tracker](AI.md) records what is implemented. Guests can finish with
 | Guide me → wording, Education, Skills, Contact and Review | Edit, use the local suggestion, keep original words, select mentioned skills and review before creating. A study-only start can skip experience. | Reuse a question about a class project if requested. No inferred skills, contact analysis, mandatory answer or automatic rewrite. |
 | Template studio → Profession | Search either language, choose general sections or pick a profession. Design choices remain independent. | **Explore related roles** only after unsuccessful search and only if local alias matching proves insufficient. Never offer this in design-only mode. F04. |
 | My profile → Tailor a resume | Select visible items, compare pasted words locally, preview, change design, optionally pair a letter, create an independent copy. | **Analyze requirements** next to Find matches. Distinguish required and preferred items, then review possible evidence before changing any checkboxes. F02. |
-| More → Tailor a copy | Duplicate a document safely without supplying a vacancy. | Leave the quick copy action alone. Offer the same comparison in the new resume’s editor when the writer asks. |
+| More → Make a copy | Duplicate a document safely without supplying a vacancy. | Leave the quick copy action alone. Offer the same comparison in the new resume’s editor when the writer asks. |
 | Writing help → Action verbs and Review → Readability and writing | Use F1 or Examples on a phone. Read tips and examples or jump to the flagged field. | Reuse F01 beside **Your line**. A review flag opens the field. Only a separate request runs AI. |
 | Review → Compare a job description | Review terms on the visible resume. Select a matching bullet with **Watch with Smart Fit** to keep checking it after closing. | Reuse F02 here. Offer **Rewrite with AI** on a matching bullet. Prefill the exact requirement and let the writer remove or edit it. F05 requires separate consent and uses a separate credit on success. |
 | Bullet menu and Writing help | Edit the bullet directly, compare local examples or use action verbs. | Offer **Rewrite with AI** for one nonempty bullet. The phone sheet remains pending until Done. |
@@ -85,7 +89,7 @@ Try local aliases in Template studio first. If there is no suitable match, let t
 ### F05 · Review one rewrite
 
 1. Start with a nonempty bullet on the open resume. Show the exact plain text to share, a separately editable optional job requirement, and the language. A public posting lookup or analysis gives no permission to send a bullet. Do not attach other fields or link targets.
-2. Ask the writer to remove confidential details. Require a fresh checkbox and **Generate** for each request. The Worker checks the requirement and sends the model the reviewed bullet or one sentence from it and up to six shared words. Any input or language change clears consent. The checkbox covers one automatic retry of the same input if the first candidate fails validation. Transport failures and discarding a displayed edit never trigger a retry.
+2. Ask the writer to remove confidential details. Require a fresh checkbox and **Rewrite · 1 credit** for each request. The Worker checks the requirement and sends the model the reviewed bullet or one sentence from it and up to six shared words. Any input or language change clears consent. The checkbox covers one automatic retry of the same input if the first candidate fails validation. Transport failures and discarding a displayed edit never trigger a retry.
 3. Show the original line beside an editable suggestion. Check responsibilities, quantities, tools and any redacted details. The writer can restore private details locally in **After**. Reattach only formatting with a clear destination and require approval for loss.
 4. **Keep original** discards the proposal. **Use rewrite** changes only the bound bullet. On phones, **Use in phone editor** changes the pending text, with **Done** or **Cancel** still available. Undo restores the committed line. Discard unapproved output when the session ends.
 
