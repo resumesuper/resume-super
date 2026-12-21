@@ -27,7 +27,7 @@ Use the ID in issues and commits. Link results in the last column. **Next** mean
 
 ### Signed-in additions
 
-One verified account has three attempts per UTC day shared across all five actions. The Worker also limits total reservations to 800 per UTC day. [Access and interruption rules](AI-FLOWS.md#access-and-interruption-rules) apply to every entry.
+One verified account has three credits per UTC day shared across all five actions. A validated result uses one credit even if the writer discards it. Rejected generations are free to the writer. The Worker limits model calls, including retries, to ten per account and 800 overall each UTC day. [Access and interruption rules](AI-FLOWS.md#access-and-interruption-rules) apply to every entry.
 
 | ID | Status | Where it helps | Evidence needed to close |
 |---|---|---|---|
@@ -35,7 +35,7 @@ One verified account has three attempts per UTC day shared across all five actio
 | F02 | Pilot | **Tailor for a job, My profile and Review** · Analyze a reviewed excerpt for requirements, related phrases and submission directions. Find possible evidence on the device. | [Comparison tests](../../tests/ai-tailor.spec.ts) cover scoped roles, bilingual matches, exclusions and undo. [Guided flow tests](../../tests/ai-tailor-copy.spec.ts) cover reusing the result after Back. Held-out accuracy assessment remains open. |
 | F03 | Pilot | **Cover letter** · Plan an opening, a real example and a close. A matching resume can provide a private reminder. | [Letter tests](../../tests/ai-letter.spec.ts) cover the two document types, preserving local notes, append, undo, exhaustion and errors. |
 | F04 | Pilot | **Template studio** · After local aliases fail, ask for one or two related section arrangements. | [Studio tests](../../tests/ai-studio.spec.ts) cover both languages, title and design preservation, Back and stale results. Test whether these outperform search alone. |
-| F05 | Pilot | **Rewrite one bullet** · Review and redact one line and an optional requirement, consent for one generation, then compare, edit and accept or discard. | [Editor tests](../../tests/ai-rewrite.spec.ts) cover consent, linked text, phone edits and undo. [Paired controls](../../backend/tests/quality.test.mjs) exercise factual checks. [Real samples](AI-RESEARCH.md#bilingual-rewrite-checks) show that useful edits may be rejected. |
+| F05 | Pilot | **Rewrite one bullet** · Review and redact one line and an optional requirement, consent to one request with up to one automatic retry, then compare, edit and accept or discard. | [Editor tests](../../tests/ai-rewrite.spec.ts) cover consent, linked text, phone edits and undo. [Paired controls](../../backend/tests/quality.test.mjs) exercise factual checks. [Real samples](AI-RESEARCH.md#bilingual-rewrite-checks) show that useful edits may be rejected. |
 
 ### Local tasks for everyone
 
@@ -62,9 +62,9 @@ The link workflow is **paste a supported public job URL → check the extracted 
 | H01 | Pilot | The writer can confirm category choices, look up a public Greenhouse job, analyze a job excerpt or share one bullet and optional requirement. | Each action needs separate confirmation. F05 adds a per-request consent box. No inference on login. Other fields, private notes and attachments stay local. |
 | H02 | Pilot | **Job URL import** · Read a public Greenhouse listing by board and ID. | [Import checks](../../tests/ai-import.spec.ts) cover the fixed host, dropped tracking data, inert preview and explicit replacement. Unsupported links fall back to paste. |
 | H03 | Pilot | **One hosted analysis** · Label up to six passages in a selected job excerpt. | The Worker resolves quotes from source IDs. A correct quote can still have the wrong label. [Further evaluation](AI-RESEARCH.md#how-to-decide) remains open. |
-| H04 | Pilot | **Require sign-in for every AI action.** Verify the Google token and reserve an attempt before inference. | [Checks](DELIVERY.md#ai-editor-integration) cover a real login and local quota, mocked cross-tab reset, request failures and rejected credentials. Verify incognito, switching accounts and public traffic before rollout. |
+| H04 | Pilot | **Require sign-in for every AI action.** Verify the Google token and hold a credit before inference and release it on failure. | [Checks](DELIVERY.md#ai-editor-integration) cover a real login and local quota, mocked cross-tab reset, request failures and rejected credentials. Verify incognito, switching accounts and public traffic before rollout. |
 | H05 | Later | **Sustainability.** Compare optional hosted capacity with support for self-hosted deployments. | Record observed repeat use, cost per completed application and an explicit owner decision before proposing a paid trial. See [commercial questions](AI-RESEARCH.md#commercial-questions-for-later). |
-| H06 | Pilot | **Direct sign-in.** Account controls in My documents and the editor show remaining attempts, reset time and sign-out. The homepage links to the account dialog. | [Account tests](../../tests/ai-account.spec.ts) cover explicit login, blocked providers, expiry, remaining uses and guest access. Check whether people can find the control and understand where drafts live. |
+| H06 | Pilot | **Direct sign-in.** Account controls in My documents and the editor show remaining credits, reset time and sign-out. The homepage links to the account dialog. | [Account tests](../../tests/ai-account.spec.ts) cover explicit login, blocked providers, expiry, remaining uses and guest access. Check whether people can find the control and understand where drafts live. |
 
 ## Earlier ideas and decisions
 

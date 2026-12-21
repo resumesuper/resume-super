@@ -4,7 +4,7 @@
 
 **Decision · 21 December 2026.** Everyone gets the full local workflow. **Every live AI action requires a signed-in account.** Offer extra help where a writer gets stuck, with the existing action still visible. Signing in alone checks the allowance. It never starts generation, shares a document or changes a draft.
 
-The [local pilot](../../README.md#optional-ai-tools) uses a Google ID token and a shared allowance of three attempts per UTC day. The only resume text eligible for inference is a single bullet that the writer reviews, can redact and explicitly agrees to share for one rewrite. A requirement from the posting is optional. A public Greenhouse lookup and job excerpt analysis are separate requests. Letter text, surrounding fields, typed answers, search terms and files stay on-device. See the [tracker](AI.md) for current status. There is no public deployment.
+The [local pilot](../../README.md#optional-ai-tools) uses a Google ID token and a shared allowance of three credits per UTC day. The only resume text eligible for inference is a single bullet that the writer reviews, can redact and explicitly agrees to share for one rewrite. A requirement from the posting is optional. A public Greenhouse lookup and job excerpt analysis are separate requests. Letter text, surrounding fields, typed answers, search terms and files stay on-device. See the [tracker](AI.md) for current status. There is no public deployment.
 
 ## What happened in the current app
 
@@ -33,7 +33,7 @@ The [feature tracker](AI.md) records what is implemented. Guests can finish with
 | My profile → Tailor a resume | Select visible items, compare pasted words locally, preview, change design, optionally pair a letter, create an independent copy. | **Analyze requirements** next to Find matches. Distinguish required and preferred items, then review possible evidence before changing any checkboxes. F02. |
 | More → Tailor a copy | Duplicate a document safely without supplying a vacancy. | Leave the quick copy action alone. Offer the same comparison in the new resume’s editor when the writer asks. |
 | Writing help → Action verbs and Review → Readability and writing | Use F1 or Examples on a phone. Read tips and examples or jump to the flagged field. | Reuse F01 beside **Your line**. A review flag opens the field. Only a separate request runs AI. |
-| Review → Compare a job description | Review terms on the visible resume. Select a matching bullet with **Watch with Smart Fit** to keep checking it after closing. | Reuse F02 here. Offer **Rewrite with AI** on a matching bullet. Prefill the exact requirement and let the writer remove or edit it. F05 requires separate consent and uses a separate attempt. |
+| Review → Compare a job description | Review terms on the visible resume. Select a matching bullet with **Watch with Smart Fit** to keep checking it after closing. | Reuse F02 here. Offer **Rewrite with AI** on a matching bullet. Prefill the exact requirement and let the writer remove or edit it. F05 requires separate consent and uses a separate credit on success. |
 | Bullet menu and Writing help | Edit the bullet directly, compare local examples or use action verbs. | Offer **Rewrite with AI** for one nonempty bullet. The phone sheet remains pending until Done. |
 | Review → Compare job postings | Paste two or three different listings. Check shared terms against their quoted wording. | Fully local for everyone. Clear text and results on exit. |
 | Review → Interview practice | Choose a visible bullet and rehearse the action and result, or try a short order exercise. | Fully local for everyone. Clear notes on close. No automatic claims. |
@@ -85,18 +85,18 @@ Try local aliases in Template studio first. If there is no suitable match, let t
 ### F05 · Review one rewrite
 
 1. Start with a nonempty bullet on the open resume. Show the exact plain text to share, a separately editable optional job requirement, and the language. A public posting lookup or analysis gives no permission to send a bullet. Do not attach other fields or link targets.
-2. Ask the writer to remove confidential details. Require a fresh checkbox and **Generate** for each attempt. The Worker checks the requirement and sends the model only the reviewed bullet and up to six shared words. Any input or language change clears consent. A failed or discarded response does not trigger another request.
+2. Ask the writer to remove confidential details. Require a fresh checkbox and **Generate** for each request. The Worker checks the requirement and sends the model the reviewed bullet or one sentence from it and up to six shared words. Any input or language change clears consent. The checkbox covers one automatic retry of the same input if the first candidate fails validation. Transport failures and discarding a displayed edit never trigger a retry.
 3. Show the original line beside an editable suggestion. Check responsibilities, quantities, tools and any redacted details. The writer can restore private details locally in **After**. Reattach only formatting with a clear destination and require approval for loss.
 4. **Keep original** discards the proposal. **Use rewrite** changes only the bound bullet. On phones, **Use in phone editor** changes the pending text, with **Done** or **Cancel** still available. Undo restores the committed line. Discard unapproved output when the session ends.
 
 ## Access and interruption rules
 
-Open **Sign in** from My documents or the editor. A homepage link only opens the local dialog. Loading Google requires an explicit action. **AI account** shows the shared remaining attempts, reset in local time and sign-out. The session stays in memory for at most an hour and ends on reload. Tabs share invalidation signals where supported. Tokens, writing and account details never travel over that channel.
+Open **Sign in** from My documents or the editor. A homepage link only opens the local dialog. Loading Google requires an explicit action. **AI account** shows the shared remaining credits, reset in local time and sign-out. The session stays in memory for at most an hour and ends on reload. Tabs share invalidation signals where supported. Tokens, writing and account details never travel over that channel.
 
 | State | Expected behavior |
 |---|---|
 | Guest asks for AI | Offer **Sign in** and **Continue without AI** inline. Preserve the same screen, answer, scroll position, selection, preview and keyboard focus on cancellation. No inference or allowance use. |
-| Sign-in succeeds | Return to the same step. Show the inputs, service, expected usage and remaining allowance. Require an explicit action before each new call. No automatic submission. |
+| Sign-in succeeds | Return to the same step. Show the inputs, service, expected usage and remaining allowance. Require an explicit action before each new request. No automatic submission. |
 | Request arrives at the server | Verify the current session and permitted action before reserving quota or contacting the model. Reject missing, invalid or expired sessions even if the UI is bypassed. Keep provider credentials server-side. A local profile or a browser flag proves nothing about identity. |
 | Busy, offline, out of uses or service disabled | Keep all local controls usable. Explain the relevant limit or outage once beside the action. Show the reset time when known. No silent retries, paid fallback or login loop. |
 | Answer changes, document changes, user backs out or cancels | Cancel pending work and discard late results. Never replace newer writing. Recheck the active document, revision, field and selection before applying. Preserve unsaved phone input and the original local task. |
@@ -104,7 +104,7 @@ Open **Sign in** from My documents or the editor. A homepage link only opens the
 
 **Implementation risk.** The shared [editor click handler](../../src/app.ts) closes an open dialog for generic actions. [Guide me](../../src/interview.ts) cleans up unsaved work on close. An authentication redirect or a replacement dialog could discard it. Keep sign-in separate from that handler. If the provider cannot preserve the screen, let the person continue locally. Never put unfinished answers or a job posting in a URL or persistent storage to resume sign-in.
 
-**Pilot allowance.** The five actions share three attempts per verified account per UTC day. An analysis and two rewrite attempts would use all three. A failed model call still counts. Show the cost before each request. Opening help, viewing a returned alternative, undoing, local comparison and exporting cost zero. See [capacity scenarios](AI-RESEARCH.md#how-much-fits-for-free) before setting any public allowance.
+**Pilot allowance.** The five actions share three credits per verified account per UTC day. The Worker holds a credit while generating and charges it once for a validated result. A rejected output or generation failure releases the hold. Choosing **Keep original** or undoing a valid edit does not refund the credit. Each model call counts toward the [separate safeguards](../../backend/README.md#free-tier-controls), including failed calls and retries. Help, local comparison and export cost zero.
 
 ## Verification protocol
 

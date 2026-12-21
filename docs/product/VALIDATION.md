@@ -4,22 +4,22 @@
 
 ## Guided tailoring and sign-in
 
-1. Start on the homepage with a fictional document. Ask the writer to try both roles in the demo, then find the account menu and explain where drafts live and when an attempt is used. Repeat on a narrow screen in Indonesian.
+1. Start on the homepage with a fictional document. Ask the writer to try both roles in the demo, then find the account menu and explain where drafts live and when a credit is used. Repeat on a narrow screen in Indonesian.
 2. Ask for a second application using a pasted post, then a supported Greenhouse link. Include one irrelevant skill and two potential examples. Observe how the writer selects the right evidence, rejects a change and finds the downloaded PDF and original.
-3. Repeat with sign-in blocked, then with a rejected AI response and with a source changed in a second tab. Check whether redactions survive returning to the same job, whether the writer recognizes a failed attempt and whether they can finish privately.
+3. Repeat with sign-in blocked, then with a rejected AI response and with a source changed in a second tab. Check whether redactions survive returning to the same job, whether the writer distinguishes an automatic rejection from discarding a displayed suggestion and whether they can finish privately.
 
 Record completion, incorrect claims, unexpected changes to the original and time to first usable copy. See the [current engineering checks](DELIVERY.md#guided-tailoring-and-sign-in). Physical devices and applicant sessions remain open.
 
 ## One-bullet rewriting and local review
 
-Use fresh browser profiles and fictional data. Run in English and Indonesian. Use a simulated response to test a misleading suggestion without spending an attempt. Record what the person actually notices before explaining the controls.
+Use fresh browser profiles and fictional data. Run in English and Indonesian. Use a simulated response to test a misleading suggestion without spending a credit. Record what the person actually notices before explaining the controls.
 
 1. Give the applicant “I helped check 24 orders every morning at Harbor Supplies.” Ask them to tailor a copy for an order processing role and keep the employer private. Before generation, ask which details leave the browser. Confirm they can remove the business name, change a requirement, renew consent and cancel without changing the original.
 2. Show a proposal that incorrectly says “Managed 30 orders.” Check whether the person catches both the responsibility and the number. Ask them to correct or reject it, accept a truthful version and undo it. Repeat on a phone with Done and Cancel.
 3. Without an account, compare two postings with different requirements. Watch one supporting example in Smart Fit, shorten it and decide whether to keep the edit. Try restoring the original as a separate line. Confirm the applicant can export in either state.
 4. Practice explaining that example and try the fictional order exercise. Ask what the applicant would call the exercise on a resume and where the practice notes are kept. Check that neither becomes a work claim.
 
-Record unsupported claims accepted, accidental disclosures, successful cancellations and recoveries, completion time and attempts used. Keep real applicant information out of fixtures and observations. See the [tracker](AI.md) and [current evidence](DELIVERY.md#bullet-rewriting-and-local-review).
+Record unsupported claims accepted, accidental disclosures, successful cancellations and recoveries, completion time, credits used and any safety limits reached. Keep real applicant information out of fixtures and observations. See the [tracker](AI.md) and [current evidence](DELIVERY.md#bullet-rewriting-and-local-review).
 
 ## Specialized collections
 

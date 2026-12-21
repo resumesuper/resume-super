@@ -1,6 +1,6 @@
 # ResumeSuper AI API
 
-This optional Worker supports the [five local pilot features](../README.md#optional-ai-tools). It verifies a Google ID token and reserves a shared daily attempt before calling Workers AI. The editor, draft storage, exports and manual alternatives work without it. There is no public route or automatic inference.
+This optional Worker supports the [five local pilot features](../README.md#optional-ai-tools). It verifies a Google ID token and holds one credit before calling Workers AI. Only a result that passes validation consumes that credit. The editor, draft storage, exports and manual alternatives work without it. There is no public route. Generating a result requires an explicit user action.
 
 ## Verify locally
 
@@ -38,16 +38,18 @@ Choosing **Sign in** on the dashboard or editor, or opening an AI control as a g
 
 All routes in the table expect `Authorization: Bearer <Google ID token>`. The Worker verifies the signature against [Google’s public keys](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) and checks the issuer, intended client, subject, timestamps and authorized party if supplied. The Worker sends only a public key request to Google. Keep the credential in memory. Do not put it in URLs, browser storage, backups or logs.
 
-| Request | Purpose | Cost |
-|---|---|---|
-| `GET /v1/quota` | Return `remaining` and `resetAt` as a count and a UTC timestamp. | No inference |
-| `POST /v1/coach` | Return two plain questions and the same allowance fields. | One attempt after validation and reservation |
-| `POST /v1/analyze` | Classify up to six passages in one previewed job excerpt and suggest related terms. | One attempt |
-| `POST /v1/letter` | Return three planning questions for a field and task. | One attempt |
-| `POST /v1/professions` | Rank up to two existing section arrangements and return reviewed reasons. | One attempt |
-| `POST /v1/rewrite` | Suggest a light edit of one reviewed bullet. Return `rewrite` with the allowance fields. | One attempt |
+| Request | Purpose |
+|---|---|
+| `GET /v1/quota` | Check the balance without inference or a credit hold. |
+| `POST /v1/coach` | Return two plain questions. |
+| `POST /v1/analyze` | Classify up to six passages in one previewed job excerpt and suggest related terms. |
+| `POST /v1/letter` | Return three planning questions for a field and task. |
+| `POST /v1/professions` | Rank up to two existing section arrangements and return reviewed reasons. |
+| `POST /v1/rewrite` | Suggest a light edit of one reviewed bullet in `rewrite`. |
 
-Send the configured origin, JSON content type and a fresh UUIDv4 in `Idempotency-Key` per deliberate POST. Keep the same key when determining whether an attempt was received. The coaching and profession routes take the same three catalog fields. The letter route replaces `setting` with `category`. These three routes have a 256-byte body limit.
+Successful responses include available credits in `remaining` and a UTC timestamp in `resetAt`. Active holds are excluded from `remaining` and counted in `pending` when present. A `blocked` value of `safety_limit` or `global_limit` means the account or shared daily model limit has been reached, even if credits remain. Use the Worker’s balance when supplied on an error. If the connection drops, check the balance again. A completed response can consume one credit even if the browser closes before receiving it.
+
+Send the configured origin, JSON content type and a fresh UUIDv4 in `Idempotency-Key` per deliberate POST. A reserved key stays spent for the account until midnight UTC, even if the Worker rejects the result. The coaching and profession routes take the same three catalog fields. The letter route replaces `setting` with `category`. These three routes have a 256-byte body limit.
 
 ```json
 { "topic": "orders", "setting": "family", "language": "en" }
@@ -62,20 +64,23 @@ Send the configured origin, JSON content type and a fresh UUIDv4 in `Idempotency
 
 Job analysis accepts only `language` and `excerpt`. The JSON body is limited to 8,192 bytes. The excerpt is limited to 2,200 UTF-16 units, 4,096 UTF-8 bytes and 80 source segments. The Worker rejects common contact details, links, markup and invisible controls. These checks cannot identify all personal data. Review the excerpt before sending. Quotes are taken from the previewed text by source ID. Explicit submission directions may be restored from that text when the model omits them. The browser looks for evidence in visible resume lines locally. The Worker never fetches a URL.
 
-Rewriting accepts exactly four fields in up to 4,096 JSON bytes. The required `bullet` and optional context in `requirement` must be trimmed, single lines of at most 600 and 500 UTF-16 units respectively. Send an empty string when there is no requirement. The editor must show the actual inputs, ask the writer to remove sensitive information and obtain new consent for each submission. The Worker rejects a missing or false flag before reservation. The flag alone cannot prove that a client showed a consent screen.
+Rewriting accepts the fields below in up to 4,096 JSON bytes. The required `bullet` and optional context in `requirement` must be trimmed, single lines of at most 600 and 500 UTF-16 units respectively. Send an empty string when there is no requirement. The editor must show the actual inputs, ask the writer to remove sensitive information and obtain new consent for each submission. The Worker requires `consent: true` before reservation. The flag alone cannot prove that a client showed a consent screen.
 
 ```json
 {
   "language": "en",
   "bullet": "I helped with testing the checkout page and wrote bug reports for the team.",
   "requirement": "Test checkout changes.",
-  "consent": true
+  "consent": true,
+  "retry": true
 }
 ```
 
-The Worker checks the optional requirement and selects up to six words already present in the bullet. It sends the model the approved bullet, those focus words and language-specific instructions. The original requirement stays out of the rewrite prompt. The validator rejects common contact details, instructions embedded in text, malformed output, unchanged wording and some changes to quantities, negations, responsibilities, roles and tools. It can miss inaccurate claims and reject valid improvements. Compare both versions, allow manual correction and require approval before applying a suggestion.
+The editor’s consent box covers one automatic retry. Send `retry: true` only with that permission. Omit `retry` for a single call, as older clients do. Any other value is invalid. If the first output fails validation and the request is still active, the Worker can try a second model once within the [daily limits](#free-tier-controls). Both calls use the same approved text, up to six words it shares with the requirement and model-specific instructions in the selected language. For a clearly separable multi-sentence bullet, the Worker selects the first sentence with a first-person reference, or the first sentence if there is none. It sends only that sentence to the model, then rejoins the unchanged surrounding text. Ambiguous boundaries can leave the whole bullet in scope. Neither the full requirement nor a rejected suggestion enters the prompt. A provider error or timeout ends the request without a retry.
 
-The [fictional input set](tests/quality-fixtures.mjs) covers six scenarios in English and Indonesian. The [paired tests](tests/quality.test.mjs) check that the validator accepts a faithful edit and rejects a misleading one for each case. These tests are offline. The [pilot results](../docs/product/DELIVERY.md#guided-tailoring-and-sign-in) report actual model behavior separately.
+The validator rejects common contact details, instructions embedded in text, malformed output, unchanged wording and some changes to quantities, negations, responsibilities, roles and tools. It can miss inaccurate claims and reject valid improvements. Compare both versions, allow manual correction and require approval before applying a suggestion. Choosing **Keep original** after a validated result still costs one credit.
+
+The [fictional input set](tests/quality-fixtures.mjs) covers six scenarios in English and Indonesian. The [paired tests](tests/quality.test.mjs) check that the validator accepts a faithful edit and rejects a misleading one for each case. These tests are offline. The [bilingual evaluation](../docs/product/AI-RESEARCH.md#bilingual-rewrite-checks) describes the three development sets of 40 and the independent 60-case check and reports actual model behavior separately.
 
 An example coaching response contains two fictional questions.
 
@@ -94,7 +99,7 @@ Display generated content as text. Only job analysis and rewriting accept free t
 | 400, 403, 404, 405, 415 | Check the request, origin and selected categories. Continue locally. |
 | 401 | Offer sign-in again. Never resubmit the previous action automatically. |
 | 409 | The same account already reserved this key today. No repeated inference or cached answer. |
-| 429 | Respect `resetAt` for daily exhaustion or `Retry-After` for a short burst. |
+| 429 | Check again shortly for pending holds. Respect `resetAt` for daily exhaustion or `Retry-After` for a short burst. |
 | 503 | Service disabled, dependency unavailable or output rejected. Keep manual editing usable. |
 
 Sign-out and account switching must clear the in-memory credential and outstanding responses in all tabs. Drop late responses after an edit, cancellation or identity change. This first API verifies each presented token independently. It has no refresh tokens or server logout. A copied valid token can be used until its expiration or one hour after issuance, whichever comes first. Verify the browser lifecycle before enabling public use.
@@ -102,10 +107,11 @@ Sign-out and account switching must clear the in-memory credential and outstandi
 ## Free-tier controls
 
 - A regional rate limiter allows approximately 30 requests per minute for a daily keyed network identifier. [Rate limits are approximate](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/). The spending decision is made separately.
-- One [SQLite Durable Object](https://developers.cloudflare.com/durable-objects/platform/pricing/) coordinates each UTC day. The transaction checks the request key, three attempts per Google account and 800 total attempts, then inserts one reservation. A second account still draws from the shared allowance. An unavailable ledger blocks inference.
-- Each record contains a sequence, a daily keyed digest of the Google subject and a UUID. A midnight alarm schedules deletion. A stale object rejects new reservations. Avoid planned key rotation during a day, as it changes account identifiers. A retry after midnight is a new attempt.
-- Each reservation permits a single fixed [Granite model](https://developers.cloudflare.com/workers-ai/models/granite-4.0-h-micro/) call. Output limits are 96 tokens for professions, 192 for coaching and letters, 256 for rewrites and 320 for analysis. The model deadline is ten seconds. Model errors, timeouts and rejected output still count. There are no automatic retries or paid fallbacks.
-- The 800-attempt ceiling counts requests. [Two measured examples](../docs/product/DELIVERY.md#coaching-backend) used less than one Neuron each. Longer answers and other usage on an account can exhaust the allowance earlier. [Workers Free](https://developers.cloudflare.com/workers-ai/platform/pricing/) provides the provider-side cutoff. A paid plan can charge overages. Never rely on this counter to prevent billing on a paid account.
+- One [SQLite Durable Object](https://developers.cloudflare.com/durable-objects/platform/pricing/) coordinates each UTC day. All five actions share **three credits per Google account**. An atomic reservation holds one credit across both calls when a retry is authorized. If no result passes validation, the Worker releases the hold. An abandoned hold expires after 45 seconds. Attempts recorded before this policy stay charged until reset.
+- Each model call needs its own reservation against **10 starts per account and 800 starts in total per UTC day**. Rejected outputs, retries, timeouts and errors count toward these limits. An unavailable ledger blocks inference.
+- The ledger stores sequence numbers, a daily keyed digest of the Google subject, the request UUID, hold status and expiry. A midnight alarm schedules deletion. A stale object rejects new reservations. Avoid planned key rotation during a day, as it changes account identifiers.
+- Rewrites use `@cf/aisingapore/gemma-sea-lion-v4-27b-it`, with `@cf/meta/llama-3.1-8b-instruct-fp8-fast` for an authorized retry. Both have a 256-token output limit. The other actions use [Granite](https://developers.cloudflare.com/workers-ai/models/granite-4.0-h-micro/) with 96 tokens for professions, 192 for coaching and letters, and 320 for analysis. Each call has a ten-second deadline. The editor waits up to 26 seconds for a rewrite.
+- The daily ceilings count starts. Model choice, input and output lengths and other account activity determine actual Neuron usage. The provider allowance may run out first. [Workers Free](https://developers.cloudflare.com/workers-ai/platform/pricing/) provides the provider-side cutoff. There is no paid fallback. A paid plan can charge overages. Never rely on the ledger to prevent billing on a paid account.
 
 ## Before any hosted pilot
 

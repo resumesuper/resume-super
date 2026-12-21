@@ -8,16 +8,37 @@
 
 The [twelve fictional cases](../../backend/tests/quality-fixtures.mjs) cover retail, student projects, administration, software work, volunteering and junior roles in English and Indonesian. Each has a [faithful edit and a misleading alternative](../../backend/tests/quality.test.mjs). The validator accepted all twelve faithful controls and rejected all twelve misleading controls. These examples were used during development.
 
-Three runs of the same twelve prompts used the dedicated Workers Free account and the Worker’s request builder and validator. Early results sometimes changed accepting orders to checking them or omitted a volunteer or intern role. The revised prompt keeps the job requirement out of the model input, supplying at most six shared words alongside the reviewed bullet. The validator checks for role, quantity, negation and tool changes, among other signals.
+**Original Granite baseline.** Three runs of the same twelve prompts used the dedicated Workers Free account and the Worker’s request builder and validator. Early results sometimes changed accepting orders to checking them or omitted a volunteer or intern role. The revised prompt keeps the job requirement out of the model input, supplying at most six shared words alongside the reviewed bullet. The validator checks for role, quantity, negation and tool changes, among other signals.
 
-| Final sample | Shown for review | Withheld |
+| Original sample | Shown for review | Withheld |
 |---|---:|---:|
 | English | 4 of 6 | 2 |
 | Indonesian | 2 of 6 | 4 |
 
 The six suggestions shown appeared consistent with the fictional inputs on review. Withheld answers included changed tasks, lost qualifications and one reasonable paraphrase of a negation. The last twelve calls averaged 1.37 seconds and used about 6.67 neurons in total. These figures describe a small development sample. They cannot predict quality, latency or capacity under public load.
 
-Before expanding, use unseen examples with varied writing styles and independent bilingual reviewers. Count changes in meaning that pass, useful edits that get blocked and how often a writer finishes without spending a second attempt. Compare the outcome with private editing on the same examples.
+**Revised pilot.** Rewrites use [Gemma SEA-LION v4 27B](https://developers.cloudflare.com/workers-ai/models/gemma-sea-lion-v4-27b-it/) for the first pass. A failed check can trigger one approved Llama 3.1 8B retry on the same text. A transport error ends the request. The other four actions still use Granite. Keep the optional job requirement out of both prompts and avoid adding anything from a rejected suggestion.
+
+**What the score means.** Each input gets one outcome. Count missing results as failures. Count an edit only if it improves clarity, brevity or emphasis in natural résumé language, keeps the facts and preserves who did the work. A natural removal of first person can qualify. A punctuation change alone cannot. Report automated acceptance separately from a second AI review of the before and after text. Both are provisional until bilingual writers and applicants review the results.
+
+**Development history.** The original twelve and the [first forty](../../backend/tests/rewrite-evaluation.mjs) guided early prompt choices. On [another forty](../../backend/tests/rewrite-validation.mjs), 18/20 in each language passed automated checks. Only 12 English and 14 Indonesian suggestions passed the wording review. One lost calendar management and another invented an assistant role. On the first [audit](../../backend/tests/rewrite-audit.mjs), reviewers rated 11/20 English and 15/20 Indonesian edits useful. Edits sometimes dropped frequency or left the opening phrase without a clear subject. A development replay after corrections scored 19/20 English and 18/20 Indonesian. Those cases were then used in development, including checks for an isolated verb at the end of a sentence and a suffix-only edit. They no longer measure unseen performance.
+
+**Longer examples.** A [separate set of sixty](../../backend/tests/rewrite-blind.mjs) was written without access to the prompts, results or earlier fixtures. On its first run the model passed automated checks on 26/30 English and 24/30 Indonesian inputs. A separate AI reviewer judged only 19/30 English and 14/30 Indonesian edits useful. Dropped subjects and altered duties in supporting sentences were recurring problems. The Worker now selects one action sentence when possible. All 22 multi-sentence examples retained the other sentence verbatim. The first replay scored 26/30 in each language. Further grammar checks and prompt revisions brought both to 27/30. The first-run scores are the independent evidence. The final figures below are development results.
+
+### Final development replay
+
+| Fictional inputs | English shown | English useful | Indonesian shown | Indonesian useful |
+|---|---:|---:|---:|---:|
+| Original twelve | 6/6 | 6/6 | 6/6 | 6/6 |
+| First forty | 19/20 | 17/20 | 20/20 | 19/20 |
+| Second forty | 19/20 | 19/20 | 20/20 | 20/20 |
+| Audit forty | 20/20 | 20/20 | 18/20 | 18/20 |
+| Longer set of sixty | 30/30 | 27/30 | 29/30 | 27/30 |
+| **Combined** | **94/96** | **89/96 (92.7%)** | **93/96** | **90/96 (93.8%)** |
+
+The runs used real Workers AI on the dedicated Free account with the [request builder and output checks](../../backend/src/rewrite.ts). Each row includes every input once. The Worker could seek one replacement after a rejection. A final replay of the checks caught a change from sending certificates to issuing them. The extra live retry also failed, so that case counts as withheld. In total 198 model calls including six retries used about 1,367 Neurons. The average provider time including retries was 0.66 seconds per input. These figures exclude earlier development calls, browser tests, sign-in and public load.
+
+Five inputs produced no suggestion. Eight suggestions passed automatic checks but failed review, including awkward word order, ambiguous references and needless substitutions. A second live call can differ even on identical input. Recheck each proposed edit before using it. The 90% target was reached on the replay. Before claiming that level for new applicants, run another preregistered unseen set with bilingual human reviewers and compare against private editing.
 
 ## Why these features
 
@@ -73,7 +94,7 @@ These examples were selected to expose limits. They cannot estimate an accuracy 
 2. Check field types, length, allowed categories and source quotes locally. Render as plain text. A valid quote can still be misclassified. Let the applicant correct or ignore it. On malformed output, timeout or quota failure, return to the local comparison without a silent retry.
 3. Keep results in memory for the active comparison. Match visible content locally, let the writer approve each change and create a separate copy only on confirmation. Clear the posting and analysis on close. Smart Fit keeps explicitly watched quotations and examples in memory until the writer clears the checks or leaves the resume. Keep them out of URLs, logs, drafts, analytics and backups.
 
-**One-bullet rewrite pilot (F05).** The writer may separately consent to send one edited bullet and an optional role requirement. The model receives only these lines and language-specific instructions. Test whether applicants keep qualifiers, notice missing details and reject unsupported responsibility. Include unchanged strong bullets, misleading job requirements, negations, links, numbers and both languages. Track rejected useful outputs alongside invented claims. The small [live check](DELIVERY.md#bullet-rewriting-and-local-review) tests feasibility only.
+**One-bullet rewrite pilot (F05).** The writer may separately consent to send one edited bullet and an optional role requirement. The model receives the approved bullet or one sentence from it, language-specific instructions and up to six words shared with the role requirement. The full requirement stays out of the model prompt. An approved retry uses the same text. Test whether applicants keep qualifiers, notice missing details and reject unsupported responsibility. Include unchanged strong bullets, misleading job requirements, negations, links, numbers and both languages. Track rejected useful outputs alongside invented claims. The small [live check](DELIVERY.md#bullet-rewriting-and-local-review) tests feasibility only.
 
 [Cloudflare documents](https://developers.cloudflare.com/workers-ai/platform/data-usage/) standard stateless inference, operational metadata, legal exceptions and storage when other features are enabled. A remote request still discloses the text. Prefer the direct Workers AI binding. Avoid content logging, prompt caches and stateful features. [AI Gateway logs](https://developers.cloudflare.com/ai-gateway/observability/logging/) default to enabled. Review provider settings and test with fictional markers before allowing any real use.
 
@@ -92,7 +113,7 @@ Use 8,000 Neurons as a **planning allowance** with 20% headroom. Estimated Neuro
 
 [IBM’s supported language list](https://huggingface.co/ibm-granite/granite-4.0-h-micro) includes English and omits Indonesian. [AI Singapore](https://huggingface.co/aisingapore/Gemma-SEA-LION-v4-27B-IT) includes Indonesian in post-training. Neither fact demonstrates extraction quality. Measure actual token use and accuracy in each language before choosing a model. A mix of models draws from the same pool. A longer answer, extra call or retry reduces reach.
 
-**H04 quota design.** The [pilot](../../backend/README.md#free-tier-controls) verifies the [Google account identifier](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) and shares three attempts per account per UTC day across all five AI features. A person can have multiple accounts. [Cloudflare rate limits are approximate](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/). One [SQLite-backed Durable Object](https://developers.cloudflare.com/durable-objects/platform/pricing/) limits total attempts to 800 per day. The ledger counts attempts, while the provider enforces the Free plan’s Neuron cutoff. Before a larger trial, measure costs per action and assess whether a separate reservation for the maximum Neurons is needed.
+**H04 quota design.** The [pilot](../../backend/README.md#free-tier-controls) verifies the [Google account identifier](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) and shares three credits per account per UTC day across all five AI features. A person can have multiple accounts. [Cloudflare rate limits are approximate](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/). One [SQLite-backed Durable Object](https://developers.cloudflare.com/durable-objects/platform/pricing/) holds one credit per active request and settles only after validation. A successful retry uses the same credit. Each model start, including a rejection or retry, counts against ten starts per account and 800 across the pilot per UTC day. The provider’s Free cutoff can stop AI sooner. Before a larger trial, measure costs per action and assess whether a separate reservation for the maximum Neurons is needed.
 
 ## How to decide
 

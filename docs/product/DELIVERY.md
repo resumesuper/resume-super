@@ -6,6 +6,23 @@
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
+## Rewrite quality and credits
+
+The [local pilot](../../README.md#optional-ai-tools) shares three result credits per verified account across all five AI actions each UTC day. The [Worker](../../backend/src/api.ts) holds a credit before inference and charges it only after validation. A rejected response, provider error or timeout releases the hold. Choosing **Keep original** after a valid proposal still uses one credit. If the client loses the connection after settlement, check the balance again. The [ledger](../../backend/src/budget.ts) expires abandoned holds after 45 seconds. Earlier attempts stay counted until the next reset.
+
+**Abuse controls.** Each model call counts toward a separate ten per account and 800 overall daily limit, including failed calls. A retry uses the same hold but needs its own model allowance. Duplicate submissions cannot trigger another call. The local pilot retains the regional burst limit and the dedicated Workers Free account. The shared cap counts model calls. Actual usage can exhaust the Free allowance sooner. No paid fallback, public endpoint or billing change was added.
+
+**Rewriting.** The writer approves the exact input and one possible retry. The Worker can isolate an action sentence, then restore supporting sentences verbatim. It checks quantities, role, timing, tools, negative phrases and changes in meaning before returning the proposal. These checks can miss mistakes. The writer still reviews both versions before applying an edit. See the [bilingual results and limitations](AI-RESEARCH.md#bilingual-rewrite-checks).
+
+**Quality.** Across 192 fictional inputs the final development replay produced 187 suggestions. A separate AI reviewer judged 89/96 English and 90/96 Indonesian edits useful, including missing responses in the denominator. All 12 original cases passed this time. The new set of sixty scored 19/30 and 14/30 on first exposure, then 27/30 per language after revisions. The replay cannot establish a 90% success rate for unseen inputs. Human review remains open.
+
+**End to end.** Isolated Chrome used a signed fictional identity, the bundled Worker in Miniflare and a temporary SQLite ledger. The test binding forwarded only verified fictional inputs to the real Workers AI API. No live Google sign-in or personal application credits were used in these runs.
+
+- English analysis left 2/3 credits. Two injected unsafe rewrite candidates left 2/3. The editor cleared consent and kept the original. Fresh approval and a real rewrite left 1/3. The exported PDF contained the approved line and excluded the job posting. The original reopened unchanged after sign-out.
+- At 360 × 760 CSS pixels in Indonesian, two real rejected outputs left 3/3. A different approved request produced a real proposal and left 2/3. It preserved the supporting sentence. Canceling the phone edit left the document unchanged. Another live run showed that a retry accepted during evaluation could instead be rejected. A controlled two-call success verified that an accepted retry costs one credit. This was browser emulation on a desktop.
+
+**Verification.** Both local verification suites passed. The backend passed 74 checks covering signed sessions, parallel requests, replay protection, refunds, abandoned holds, legacy records and the last shared call. Chrome passed 380 browser tests, WebKit 201 and Firefox 201. Initial JavaScript measured 34,018 gzip bytes at home, 49,322 on the dashboard and 44,229 in the example editor. Guest checks at the usual development origins returned 401 for the balance and all five protected actions.
+
 ## Guided tailoring and sign-in
 
 The [homepage example](http://127.0.0.1:5173/#ai) shows two ways to present the same fictional experience. Switching roles, editing and previewing use no requests. The [account dialog](../../src/ai-account.ts) opens from My documents or the editor. Its allowance and reset time come from the Worker. Google login checks the allowance and enables optional generation for up to an hour in that tab. Reload and sign-out end the session. Nothing syncs to an account.
@@ -158,7 +175,7 @@ An early job analysis treated a role heading as a requirement and missed a submi
 
 **Startup.** The default routes loaded 31,551 gzip bytes of JavaScript on home, 49,562 on the empty dashboard and 44,514 in the example editor. All three remain below 50,000 bytes. The optional PDF bundle still triggers Vite’s size warning. In `npm run measure`, five throttled Chrome samples had median times of 888 ms on home, 1,000 ms on the dashboard, 612 ms in the example editor, 186 ms to edit the first field, 1,802 ms for the first PDF and 369 ms for a repeat PDF. The median across 100 edits was 20.5 ms. These are desktop simulations.
 
-**Limits.** The local Worker reserves at most three attempts per verified Google account and 800 total per UTC day across all actions. These are request limits. A rejected answer or timeout can consume an attempt. The ledger runs on this machine. Sign-in and AI are restricted to local development. Real account switching, incognito, physical devices, public load and the [held-out accuracy comparison](AI-RESEARCH.md#how-to-decide) remain unverified. Applicant sessions and launch decisions remain open.
+**Earlier limits.** This version reserved at most three attempts per verified Google account and 800 total per UTC day. A rejected answer or timeout could consume an attempt. The [current credit policy](#rewrite-quality-and-credits) supersedes these limits. The ledger runs on this machine. Sign-in and AI are restricted to local development. Real account switching, incognito, physical devices, public load and the [held-out accuracy comparison](AI-RESEARCH.md#how-to-decide) remain unverified. Applicant sessions and launch decisions remain open.
 
 ## Coaching backend
 

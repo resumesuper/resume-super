@@ -39,9 +39,11 @@ The interview uses short rules and follow-up questions in English and Indonesian
 
 ## Optional AI tools
 
-Try the [interactive example](http://127.0.0.1:5173/#ai) first. Swap between two jobs, edit the suggested line and preview it. The examples are written in advance. They use no attempts and never change your documents.
+Try the [interactive example](http://127.0.0.1:5173/#ai) first. Swap between two jobs, edit the suggested line and preview it. The examples are written in advance. They use no credits and never change your documents.
 
-For live AI, start the [local Worker](backend/README.md#local-worker-with-real-ai) on `http://127.0.0.1:18787`. Choose **Sign in** in [My documents](http://127.0.0.1:5173/dashboard/) or the editor. The account menu shows your remaining attempts, local reset time and **Sign out**. You can also sign in inside an AI tool. Google sign-in only checks the allowance. All five tools share three attempts per verified account per UTC day. Failed generations can consume an attempt. The session stays in this tab for up to an hour and ends on reload. It never syncs drafts.
+For live AI, start the [local Worker](backend/README.md#local-worker-with-real-ai) on `http://127.0.0.1:18787`. Choose **Sign in** in [My documents](http://127.0.0.1:5173/dashboard/), the editor or an AI tool. Google sign-in only checks your balance. The account menu shows your remaining credits, local reset time and **Sign out**. The session stays in this tab for up to an hour and ends on reload. It never syncs drafts.
+
+**All five tools share three free credits per Google account per day.** Credits reset at midnight UTC. The Worker holds one credit while a request runs. Failed generations and results the Worker rejects use no credits. A result that passes the checks uses one credit, even if you choose **Keep original**. Separate [request limits](backend/README.md#free-tier-controls) can pause AI while you still have credits. You can keep editing and exporting privately.
 
 ### Tailor for a job
 
@@ -58,9 +60,11 @@ For live AI, start the [local Worker](backend/README.md#local-worker-with-real-a
 | **Tailor for a job**, **My profile → Find matches** or **Review → Compare a job description** | **Analyze requirements with AI** labels up to six quoted passages. Compare possible evidence locally. In My profile, review exclusions before filtering a copy and use **Undo filter** if needed. | The editable job excerpt and language |
 | **Cover letter → Plan your letter** | **Plan with AI** suggests opening, example and closing questions. A paired resume can supply a private reminder. Only your approved paragraphs are appended. | Field of work, task and language |
 | **Template studio → Profession** | When a search has no matches, **Suggest professions with AI** offers up to two related section arrangements. The search, title and chosen design stay in place. | Task, setting and language |
-| **Rewrite with AI** in Tailor for a job, a bullet menu, Writing help or Review | Edit the lines to share, check the consent box and choose **Generate**. Compare **Before** and **After**, edit the suggestion and choose **Use rewrite** or **Keep original**. | One reviewed bullet, optional job requirement, language and consent |
+| **Rewrite with AI** in Tailor for a job, a bullet menu, Writing help or Review | Edit the lines to share, check the consent box and choose **Generate**. Compare **Before** and **After**, edit the suggestion and choose **Use rewrite** or **Keep original**. | One reviewed bullet, optional job requirement, language and consent including one possible retry |
 
-**Before rewriting**, remove names, links, contact details and anything confidential from both fields. Changing either field or the language clears consent. The Worker passes the model your reviewed bullet and up to six words the bullet shares with the requirement. Check the facts, numbers and who did the work. Restore any private details locally in **After**. If the wording loses links or formatting, you must approve that too. A rejected suggestion may still use an attempt. You can always edit privately. Direct edits support Undo. From the phone editing sheet, finish with **Done** or discard with **Cancel**.
+**Before rewriting**, remove names, links, contact details and anything confidential from both fields. Changing either field or the language clears consent. The Worker receives both reviewed fields. When it can separate the sentences in a longer bullet, it sends one sentence for editing and restores the rest unchanged. Otherwise it sends the reviewed bullet. The model also sees up to six words shared with the requirement. If the first rewrite fails the checks, your consent allows one automatic retry with the same text at no extra cost. A new submission needs fresh consent.
+
+**Before applying a rewrite**, check the facts, numbers and who did the work. Restore any private details locally in **After**. If the wording loses links or formatting, you must approve that too. Direct edits support Undo. From the phone editing sheet, finish with **Done** or discard with **Cancel**.
 
 **Import Greenhouse link** is a separate, optional network request. **Load job** contacts the public [Greenhouse Job Board API](https://docs.greenhouse.io/job-board.html) with the board and job ID. Tracking parameters are dropped. Check the editable preview before replacing your text. Paste works for unsupported links. Importing uses no AI allowance.
 
