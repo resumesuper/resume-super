@@ -2,7 +2,12 @@ import { aiAvailable } from './ai-available'
 export { aiAvailable }
 // Never take an API origin from a URL, a draft or a message.
 export const api = 'http://127.0.0.1:18787'
-export type Balance = { remaining: number; resetAt: string }
+export type Balance = {
+  remaining: number
+  resetAt: string
+  pending?: number
+  blocked?: 'safety_limit' | 'global_limit'
+}
 type Session = { token: string; expires: number; balance?: Balance; pending?: boolean }
 type Reason = 'expired' | 'clear' | 'pagehide'
 let session: Session | undefined
@@ -71,16 +76,24 @@ export function signedIn() {
   return !!session
 }
 export class APIError extends Error {}
-function parseBalance(data: Balance): Balance {
+function parseBalance(data: Balance & { error?: string }): Balance {
+  // An account can have credits left after the separate request limits are
+  // reached. A 429 may name the limit in the error code alone.
+  const blocked =
+    data?.blocked ??
+    (data?.error === 'safety_limit' || data?.error === 'global_limit' ? data.error : undefined)
   if (
     !Number.isInteger(data?.remaining) ||
     data.remaining < 0 ||
     data.remaining > 3 ||
+    (data.pending !== undefined &&
+      (!Number.isInteger(data.pending) || data.pending < 0 || data.pending + data.remaining > 3)) ||
+    (blocked !== undefined && blocked !== 'safety_limit' && blocked !== 'global_limit') ||
     typeof data.resetAt !== 'string' ||
     !(Date.parse(data.resetAt) > Date.now())
   )
     throw new APIError('unavailable')
-  return { remaining: data.remaining, resetAt: data.resetAt }
+  return { remaining: data.remaining, resetAt: data.resetAt, pending: data.pending, blocked }
 }
 async function request(path: string, token: string, signal: AbortSignal, body?: object) {
   const headers = new Headers({ Authorization: 'Bearer ' + token })
@@ -102,7 +115,8 @@ async function request(path: string, token: string, signal: AbortSignal, body?: 
   const data = await response.json()
   if (signal.aborted) throw new APIError('cancel')
   if (!response.ok) {
-    // The worker can return a verified reservation even when inference failed.
+    // Display the settled balance after a rejected result. Never deduct or
+    // restore a credit in the browser based on an HTTP status.
     if (body && session?.token === token && data?.remaining !== undefined) notify(parseBalance(data))
     throw new APIError(data?.error)
   }
@@ -151,13 +165,14 @@ export async function quota(signal: AbortSignal) {
 }
 export async function generate(path: string, input: object, signal: AbortSignal) {
   const current = currentSession()
+  if (current.balance?.blocked) throw new APIError(current.balance.blocked)
   if (!current.balance?.remaining || Date.parse(current.balance.resetAt) <= Date.now()) {
     notify()
     throw new APIError('check')
   }
   current.pending = true
-  // Even a canceled request may have reserved an attempt. Keep the count
-  // unknown until the worker supplies a fresh one.
+  // Closing a panel can race with the Worker returning a valid result.
+  // Keep the count unknown until the Worker supplies a fresh one.
   notify()
   channel?.postMessage('check')
   try {

@@ -90,7 +90,7 @@ test('homepage to Greenhouse, redacted analysis, approved rewrite and PDF copy k
   await flow.locator('[data-name] input').fill('Clerk application')
   expect(calls).toEqual([
     { language: 'en', excerpt: quote },
-    { language: 'en', bullet: before, requirement: quote, consent: true },
+    { language: 'en', bullet: before, requirement: quote, consent: true, retry: true },
   ])
   await expect(page.locator('.doc-main')).toHaveCount(1)
   const [pdf] = await Promise.all([page.waitForEvent('download'), flow.locator('[data-pdf]').click()])

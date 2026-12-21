@@ -60,7 +60,7 @@ export function initAIExample(root: HTMLElement) {
       <div class="ai-intro">
         <div class="ai-kicker"><svg aria-hidden="true"><use href="#spark"/></svg>${t('Optional AI tools', 'Fitur AI opsional')}</div>
         <h3 id="ai-title">${t('One bullet, two job openings', 'Satu poin CV, dua lowongan')}</h3>
-        <p>${t('Pick a role and try putting the most relevant part of Maya’s work first. This fictional demo runs in your browser and uses no AI attempts.', 'Pilih posisi dan coba dahulukan bagian pekerjaan Maya yang paling relevan. Demo fiktif ini berjalan di peramban tanpa memakai kuota AI.')}</p>
+        <p>${t('Pick a role and try putting the most relevant part of Maya’s work first. This fictional demo runs in your browser and uses no AI credits.', 'Pilih posisi dan coba dahulukan bagian pekerjaan Maya yang paling relevan. Demo fiktif ini berjalan di peramban tanpa memakai kredit AI.')}</p>
       </div>
       <div class="ai-sample">
         <div class="ai-role ui-tabs" role="group" aria-label="${t('Choose a sample role', 'Pilih contoh posisi')}">
@@ -101,8 +101,8 @@ export function initAIExample(root: HTMLElement) {
         <p>${
           aiAvailable
             ? t(
-                'All five AI tools share up to 3 attempts per Google account per UTC day. Failed requests can count. Signing in uses none.',
-                'Kelima fitur AI berbagi kuota hingga 3 kali per akun Google per hari UTC. Permintaan yang gagal bisa memakai kuota. Masuk tidak memakai kuota.',
+                'All five AI tools share 3 credits per Google account per UTC day. Only results that pass our checks use a credit. Separate request limits apply.',
+                'Kelima fitur AI berbagi 3 kredit per akun Google per hari UTC. Hanya hasil yang lolos pemeriksaan yang memakai satu kredit. Batas permintaan berlaku terpisah.',
               )
             : t(
                 'Live AI is unavailable here. You can still use local tools.',
@@ -112,7 +112,8 @@ export function initAIExample(root: HTMLElement) {
         <details ${disclosure ? 'open' : ''}>
           <summary>${t('What goes to Cloudflare Workers AI?', 'Apa yang dikirim ke Cloudflare Workers AI?')}</summary>
           <p>${t('Review each request before choosing Generate. All five tools send your language choice. The coach, letter planner and related roles use fixed menu choices. Your answers stay in this browser.', 'Tinjau setiap permintaan sebelum memilih Buat. Semua fitur mengirim pilihan bahasa. Panduan menulis, kerangka surat, dan profesi terkait memakai pilihan menu. Jawaban Anda tetap di peramban ini.')}</p>
-          <p>${t('Job analysis sends the excerpt you review. A rewrite sends one bullet and an optional requirement with your explicit consent each time. Remove names, contacts and confidential details first. Check every suggestion before using it.', 'Analisis lowongan mengirim kutipan yang Anda tinjau. Penulisan ulang mengirim satu poin dan persyaratan opsional dengan persetujuan Anda setiap kali. Hapus nama, kontak, dan informasi rahasia dahulu. Periksa setiap saran sebelum memakainya.')}</p>
+          <p>${t('Job analysis sends the excerpt you review. A rewrite sends one bullet and an optional requirement with your explicit consent each time. If the result fails the checks, the service may retry once with the same text. Remove names, contacts and confidential details first. Check every suggestion before using it.', 'Analisis lowongan mengirim kutipan yang Anda tinjau. Penulisan ulang mengirim satu poin dan persyaratan opsional dengan persetujuan Anda setiap kali. Jika hasilnya tidak lolos pemeriksaan, layanan dapat mencoba lagi satu kali dengan teks yang sama. Hapus nama, kontak, dan informasi rahasia dahulu. Periksa setiap saran sebelum memakainya.')}</p>
+          <p>${t('A valid suggestion uses one credit even if you keep the original. Signing in, failed checks and automatic retries use no extra credits.', 'Saran yang lolos pemeriksaan memakai satu kredit meski Anda tetap memakai teks asli. Masuk, hasil yang ditolak, dan percobaan ulang otomatis tidak memakai kredit tambahan.')}</p>
         </details>
       </div>`
     const tabs = root.querySelectorAll<HTMLButtonElement>('.ai-role button')

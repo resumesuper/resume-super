@@ -37,6 +37,7 @@ test('only reviewed text is shared, consent resets on edits and an approved rewr
   const agree = box.locator('[data-consent]')
   const generate = box.locator('[data-generate]')
   await expect(bullet).toHaveValue(full)
+  await expect(agree).toHaveAccessibleName(/retry once automatically with the same text/)
   await expect(job).toBeEmpty()
   await expect(generate).toBeHidden()
   await signInAI(page)
@@ -58,7 +59,13 @@ test('only reviewed text is shared, consent resets on edits and an approved rewr
   await expect(box.locator('[data-after]')).toHaveValue(suggested)
   await expect(line).toHaveText(full)
   expect(calls).toEqual([
-    { language: 'en', bullet: original, requirement: 'Order processing required.', consent: true },
+    {
+      language: 'en',
+      bullet: original,
+      requirement: 'Order processing required.',
+      consent: true,
+      retry: true,
+    },
   ])
   const revised = 'Checked orders each morning and logged changes in a spreadsheet.'
   await box.locator('[data-after]').fill(revised)
@@ -77,6 +84,67 @@ test('only reviewed text is shared, consent resets on edits and an approved rewr
   await page.reload()
   await expect(firstLine(page)).toHaveText(revised)
 })
+test('rejection preserves the last credit and redactions until the writer explicitly tries again', async ({
+  page,
+}) => {
+  const calls = await mockAI(page, { remaining: 1, firstError: 'ai_unavailable' })
+  const full = 'At Harbor Supplies, ' + original
+  const line = await start(page, full)
+  const box = await open(page)
+  const bullet = box.locator('[data-bullet]')
+  const job = box.locator('[data-requirement]')
+  const consent = box.locator('[data-consent]')
+  const quote = 'Order processing required.'
+  await bullet.fill(original)
+  await job.fill(quote)
+  await signInAI(page)
+  await send(page)
+  await expect(box.locator('.ai-status')).toContainText('No credit was used')
+  await expect(box.locator('.ai-status')).toContainText('1 of 3')
+  await expect(page.locator('[data-account]')).toContainText('1/3')
+  await expect(consent).not.toBeChecked()
+  await expect(box.locator('[data-generate]')).toBeVisible()
+  await expect(box.locator('[data-generate]')).toBeDisabled()
+  await expect(box.locator('[data-after]')).toHaveCount(0)
+  await expect(bullet).toHaveValue(original)
+  await expect(job).toHaveValue(quote)
+  await expect(line).toHaveText(full)
+  const request = { language: 'en', bullet: original, requirement: quote, consent: true, retry: true }
+  expect(calls).toEqual([request])
+  await send(page)
+  await expect(box.locator('[data-after]')).toHaveValue(suggested)
+  await expect(box.locator('.ai-status')).toContainText('Daily limit reached')
+  await box.locator('[data-keep]').click()
+  await expect(page.locator('[data-account]')).toContainText('0/3')
+  await expect(line).toHaveText(full)
+  expect(calls).toEqual([request, request])
+})
+
+test('request protection pauses generation without zeroing credits and still offers private editing', async ({
+  page,
+}) => {
+  const calls = await mockAI(page, { firstError: 'safety_limit' })
+  await start(page)
+  const box = await open(page)
+  await signInAI(page)
+  await send(page)
+  await expect(box.locator('.ai-status')).toContainText('this account reached its daily request limit')
+  await expect(box.locator('.ai-status')).toContainText('Resets at')
+  await expect(box.locator('[data-generate]')).toBeHidden()
+  await expect(box.locator('[data-consent]')).not.toBeChecked()
+  await expect(page.locator('[data-account]')).toContainText('3/3')
+  await box.locator('[data-balance]').click()
+  await expect(box.locator('.ai-status')).toContainText('this account reached its daily request limit')
+  await expect(box.locator('[data-generate]')).toBeHidden()
+  await box.locator('[data-manual]').click()
+  await expect(box.locator('[data-after]')).toHaveValue(original)
+  await box.locator('[data-keep]').click()
+  await page.locator('[data-account]').click()
+  await expect(page.locator('#ai-account [data-description]')).toContainText('daily request limit')
+  await expect(page.locator('#ai-account [data-credits] [data-left]')).toHaveCount(3)
+  expect(calls).toHaveLength(1)
+})
+
 test('job comparison passes only the selected quote and dismissing a rewrite keeps the posting and line', async ({
   page,
 }) => {
@@ -95,6 +163,7 @@ test('job comparison passes only the selected quote and dismissing a rewrite kee
   await signInAI(page)
   await send(page)
   await box.getByRole('button', { name: 'Keep original' }).click()
+  await expect(page.locator('[data-account]')).toContainText('2/3')
   await expect(line).toHaveText('I took orders every morning.')
   await expect(input).toHaveValue(quote + '\nExcel preferred.\nSubmit a PDF.')
   await rewrite.click()
@@ -110,6 +179,7 @@ test('job comparison passes only the selected quote and dismissing a rewrite kee
       requirement: quote,
       language: 'en',
       consent: true,
+      retry: true,
     }),
   )
 })
@@ -139,7 +209,7 @@ test('links never enter the payload, and losing a marked phrase needs explicit a
   await page.keyboard.press('Control+z')
   await expect(line.locator('a strong')).toHaveText(original)
   await expect(line.locator('a')).toHaveAttribute('href', 'https://example.org/private-link')
-  expect(calls).toEqual([{ bullet: original, requirement: '', language: 'en', consent: true }])
+  expect(calls).toEqual([{ bullet: original, requirement: '', language: 'en', consent: true, retry: true }])
 })
 test('a linked word moves only when still intact and keeps its nested formatting', async ({ page }) => {
   await mockAI(page, { rewrite: 'Packed parts for exhibitions.' })
@@ -243,6 +313,7 @@ test('Indonesian phone approval keeps the edit pending and allows Cancel', async
   await page.locator('#writing-help').getByRole('button', { name: 'Tulis ulang dengan AI' }).click()
   await signInAI(page)
   const box = panel(page)
+  await expect(box.locator('[data-consent]')).toHaveAccessibleName(/mencoba lagi secara otomatis satu kali/)
   await send(page)
   await expect(box.locator('[data-before]')).toHaveText(local)
   await expect(box.locator('[data-after]')).toHaveValue(next)
@@ -252,5 +323,5 @@ test('Indonesian phone approval keeps the edit pending and allows Cancel', async
   await expect(line).toHaveText(initial)
   await page.keyboard.press('Escape')
   await expect(line).toHaveText(initial)
-  expect(calls).toEqual([{ language: 'id', consent: true, bullet: local, requirement: '' }])
+  expect(calls).toEqual([{ language: 'id', consent: true, retry: true, bullet: local, requirement: '' }])
 })

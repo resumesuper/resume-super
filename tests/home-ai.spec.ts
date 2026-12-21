@@ -24,7 +24,8 @@ test('discover all five tools and tailor a fictional bullet without using a requ
   const demo = page.locator('#ai')
   await expect(demo.getByRole('heading')).toBeInViewport()
   await expect(demo.locator('.ai-guide li')).toHaveCount(5)
-  await expect(demo).toContainText('3 attempts per Google account per UTC day')
+  await expect(demo).toContainText('3 credits per Google account per UTC day')
+  await expect(demo).toContainText('Only results that pass our checks use a credit')
   await expect(demo).toContainText('without signing in')
   await expect(demo.getByRole('link', { name: 'Sign in for AI' })).toHaveAttribute(
     'href',
@@ -51,6 +52,8 @@ test('discover all five tools and tailor a fictional bullet without using a requ
   await expect(after).toHaveValue(/^Answered customer/)
   await demo.locator('summary').press('Enter')
   await expect(demo.locator('details')).toContainText('explicit consent each time')
+  await expect(demo.locator('details')).toContainText('may retry once with the same text')
+  await expect(demo.locator('details')).toContainText('one credit even if you keep the original')
   await expect(tailor).toHaveAttribute('href', '/dashboard/?tailor=1')
   expect(await page.context().storageState({ indexedDB: true })).toEqual(initial)
   expect(external).toEqual([])
@@ -77,7 +80,8 @@ test.describe('Indonesian mobile demo', () => {
     await preview.tap()
     await expect(demo.locator('#ai-preview li')).toContainText('Contoh fiktif')
     await demo.locator('summary').tap()
-    await expect(demo).toContainText('3 kali per akun Google')
+    await expect(demo).toContainText('3 kredit per akun Google')
+    await expect(demo).toContainText('mencoba lagi satu kali dengan teks yang sama')
     await expect(demo.getByRole('link', { name: 'Masuk untuk AI' })).toHaveAttribute(
       'href',
       '/dashboard/?account=1',

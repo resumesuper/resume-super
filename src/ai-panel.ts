@@ -9,7 +9,7 @@ import {
   onStatus,
   type Balance,
 } from './ai-session'
-import { mountSignIn, resetTime } from './ai-account'
+import { creditNotice, mountSignIn, resetTime } from './ai-account'
 import { $, escape, icon } from './ui'
 import './ai-panel.css'
 
@@ -41,7 +41,7 @@ type Options<K extends keyof Results> = {
       changed: () => void,
       update: () => void,
     ) => {
-      read: () => { bullet: string; requirement: string; consent: true } | null
+      read: () => { bullet: string; requirement: string; consent: true; retry: true } | null
       uncheck: () => void
     }
     close: () => void
@@ -180,9 +180,11 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
                 ' · Persingkat kutipan atau hapus kontak, tautan, dan markup.',
               )
             : '')
-      run.hidden = !balance || !signedIn() || balance.remaining === 0 || !!result.firstChild
+      run.hidden =
+        !balance || !signedIn() || !!balance.blocked || balance.remaining === 0 || !!result.firstChild
       run.disabled = invalid || !!operation || (!!review && !review.read())
-      check.hidden = !signedIn() || !!operation || (balance?.remaining !== 0 && !!balance)
+      check.hidden =
+        !signedIn() || !!operation || !!(balance?.remaining && !balance.pending && !balance.blocked)
       logout.hidden = !signedIn()
       cancel.hidden = !!review && !!result.firstChild
       cancel.textContent = operation
@@ -191,15 +193,28 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
           ? t('Close AI', 'Tutup AI')
           : t('Continue without AI', 'Lanjut tanpa AI')
     }
-    function count() {
+    function count(explain = true) {
       if (!balance) return ''
       const next = resetTime(balance.resetAt, id)
-      return balance.remaining === 0
-        ? t('Daily limit reached. Resets at ', 'Batas harian tercapai. Diperbarui pukul ') + next
-        : t(
-            `${balance.remaining} of 3 left today. Generating uses one attempt, even if it fails.`,
-            `Tersisa ${balance.remaining} dari 3 hari ini. Setiap permintaan memakai satu kuota meski gagal.`,
+      const available = t(
+        `${balance.remaining} of 3 credits left.`,
+        `Tersisa ${balance.remaining} dari 3 kredit.`,
+      )
+      const notice = creditNotice(balance, id)
+      const reset = t('Resets at ', 'Diperbarui pada ') + next
+      if (balance.blocked) return [available, notice, reset].join(' ')
+      if (!balance.remaining && !balance.pending)
+        return t('Daily limit reached. ', 'Batas harian tercapai. ') + reset
+      const rule = review
+        ? t(
+            'A rewrite that passes our checks uses one credit, even if you keep the original.',
+            'Hasil yang lolos pemeriksaan memakai satu kredit meski Anda tetap memakai teks asli.',
           )
+        : t(
+            'Only a result that passes our checks uses one credit.',
+            'Hanya hasil yang lolos pemeriksaan yang memakai satu kredit.',
+          )
+      return [available, notice, explain && balance.remaining && rule].filter(Boolean).join(' ')
     }
     function failure(e: unknown) {
       const code = e instanceof APIError ? e.message : 'unavailable'
@@ -210,9 +225,11 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
         )
       if (review && code === 'ai_unavailable')
         return t(
-          'No usable rewrite came back. Your original is unchanged. Check your allowance before retrying.',
-          'Tidak ada saran yang dapat digunakan. Teks asli tetap sama. Periksa kuota sebelum mencoba lagi.',
+          'No usable rewrite came back. No credit was used. Your original is unchanged.',
+          'Tidak ada saran yang dapat digunakan. Kredit Anda tidak berkurang. Teks asli tetap sama.',
         )
+      if (code === 'ai_unavailable' || code === 'coaching_unavailable')
+        return t('AI is unavailable. No credit was used.', 'AI tidak tersedia. Kredit Anda tidak berkurang.')
       if (code === 'invalid_input')
         return t(
           'Check the choices or shorten the job excerpt.',
@@ -230,11 +247,13 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
         )
       if (code === 'expired' || code === 'sign_in_required')
         return t('Sign in again to continue.', 'Masuk kembali untuk melanjutkan.')
-      if (code === 'account_limit' || code === 'global_limit')
+      if (code === 'account_limit' || code === 'global_limit' || code === 'safety_limit') {
+        if (balance) return ''
         return t(
-          'No attempts left today. Check the allowance for the reset time.',
-          'Kuota hari ini habis. Periksa kuota untuk melihat waktu pembaruan.',
+          'AI is paused. Check your allowance to see when it resets.',
+          'AI dijeda. Periksa kuota untuk melihat waktu pembaruan.',
         )
+      }
       return t(
         'AI is unavailable. You can keep working locally.',
         'AI tidak tersedia. Anda tetap bisa menulis di perangkat ini.',
@@ -247,7 +266,9 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
       const controller = new AbortController()
       generatingRequest = generating
       operation = controller
-      const timeout = window.setTimeout(() => controller.abort(), 18000)
+      // One rewrite may include a second model call inside the same
+      // approved Worker request. The browser never replays the submission.
+      const timeout = window.setTimeout(() => controller.abort(), generating && review ? 26000 : 18000)
       update()
       status.textContent = generating
         ? t('Generating…', 'Sedang membuat…')
@@ -276,10 +297,11 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
         }
       } catch (e) {
         if (!live() || operation !== controller) return
-        const exhausted = balance?.remaining === 0
-        if (!exhausted) balance = undefined
-        if (generating) result.replaceChildren()
-        status.textContent = failure(e) + (exhausted ? ' ' + count() : '')
+        if (generating) {
+          review?.uncheck()
+          result.replaceChildren()
+        }
+        status.textContent = [failure(e), count(false)].filter(Boolean).join(' ')
       } finally {
         clearTimeout(timeout)
         if (operation === controller) {
@@ -309,7 +331,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     cancel.onclick = () => (options.rewrite ? options.rewrite.close() : collapse(true))
     logout.onclick = signOut
     function prompt(defer = false) {
-      auth.innerHTML = `<p>${t('Sign in with Google for 3 AI attempts per day. Signing in uses none.', 'Masuk dengan Google untuk 3 kesempatan AI per hari. Masuk tidak memakai kuota.')}</p>`
+      auth.innerHTML = `<p>${t('Sign in with Google for 3 AI credits per day. Signing in uses none.', 'Masuk dengan Google untuk 3 kredit AI per hari. Masuk tidak memakai kredit.')}</p>`
       const host = document.createElement('div')
       auth.append(host)
       login = new AbortController()

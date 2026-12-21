@@ -102,7 +102,7 @@ export function mountJobImport(host: HTMLElement, id: boolean, onImport: (text: 
     box.hidden = false
     box.innerHTML = `
       <label>${t('Public job link', 'Tautan lowongan publik')}<input class="ui-input" type="url" autocomplete="off" placeholder="https://job-boards.greenhouse.io/…"></label>
-      <p>${t('Load a public job from Greenhouse using only its board and job ID. No AI attempt is used.', 'Muat lowongan publik dari Greenhouse hanya dengan ID perusahaan dan lowongan. Kuota AI tidak terpakai.')}</p>
+      <p>${t('Load a public job from Greenhouse using only its board and job ID. No AI credit is used.', 'Muat lowongan publik dari Greenhouse hanya dengan ID perusahaan dan lowongan. Kredit AI tidak terpakai.')}</p>
       <p class="ai-status" role="status"></p>
       <label hidden>${t('Check the posting before replacing the current text', 'Periksa lowongan sebelum mengganti teks saat ini')}<textarea class="ui-input" rows="6" autocomplete="off" spellcheck="false"></textarea></label>
       <div class="ai-actions"><button type="button" class="ui-button ui-primary" data-load>${t('Load job', 'Muat lowongan')}</button>

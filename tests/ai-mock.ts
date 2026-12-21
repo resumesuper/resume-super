@@ -3,10 +3,21 @@ import { expect, type Page } from '@playwright/test'
 // Browser-only fixtures. No test identity or response is bundled into the app.
 export async function mockAI(
   page: Page,
-  options: { remaining?: number; delay?: number; status?: number; expires?: number; rewrite?: string } = {},
+  options: {
+    remaining?: number
+    delay?: number
+    status?: number
+    expires?: number
+    rewrite?: string
+    firstError?: 'ai_unavailable' | 'safety_limit' | 'global_limit'
+    blocked?: 'safety_limit' | 'global_limit'
+    initialHold?: boolean
+  } = {},
 ) {
   const calls: Record<string, string | boolean>[] = []
   let remaining = options.remaining ?? 3
+  let blocked = options.blocked
+  let held = options.initialHold
   await page.route('http://127.0.0.1:18787/v1/**', async (route) => {
     const req = route.request()
     const url = new URL(req.url())
@@ -26,10 +37,28 @@ export async function mockAI(
     }
     expect(req.headers().authorization).toMatch(/^Bearer fixture\./)
     const resetAt = new Date(Date.now() + 86400000).toISOString()
-    if (req.method() === 'GET') return route.fulfill({ headers, json: { remaining, resetAt } })
+    if (req.method() === 'GET') {
+      const pending = held ? 1 : 0
+      held = false
+      return route.fulfill({
+        headers,
+        json: { remaining: remaining - pending, resetAt, blocked, pending: pending || undefined },
+      })
+    }
     expect(req.headers()['idempotency-key']).toMatch(/^[0-9a-f-]{36}$/)
     const body = req.postDataJSON()
     calls.push(body)
+    const failure = calls.length === 1 && options.firstError
+    if (failure) {
+      if (failure !== 'ai_unavailable') blocked = failure
+      return route.fulfill({
+        headers,
+        status: blocked ? 429 : 503,
+        json: { error: failure, remaining, resetAt },
+      })
+    }
+    if (options.status && options.status !== 200)
+      return route.fulfill({ headers, status: options.status, json: { error: 'unavailable' } })
     const results: Record<string, unknown> = {
       rewrite: {
         rewrite: options.rewrite ?? 'Checked orders each morning and recorded changes in a spreadsheet.',
@@ -58,7 +87,6 @@ export async function mockAI(
     if (options.delay) await new Promise((resolve) => setTimeout(resolve, options.delay))
     await route.fulfill({
       headers,
-      status: options.status ?? 200,
       json: { ...(response as object), remaining: --remaining, resetAt },
     })
   })

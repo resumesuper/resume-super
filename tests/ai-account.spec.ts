@@ -29,7 +29,8 @@ test('opening an account URL is local, sign-in only checks quota and sign-out le
   expect(contacts).toEqual([])
   await box.locator('[data-login]').press('Enter')
   await signInAI(page)
-  await expect(box.locator('[data-remaining]')).toHaveText('3 of 3 AI attempts left')
+  await expect(box.locator('[data-remaining]')).toHaveText('3 of 3 AI credits left')
+  await expect(box.locator('[data-description]')).toContainText('Failed checks use none')
   await expect(trigger(page)).toContainText('3/3')
   await expect(box.locator('time')).toHaveAttribute('datetime', /T.*Z$/)
   expect(contacts).toEqual(['sign-in', 'quota'])
@@ -60,7 +61,7 @@ test('editor sign-in shares allowance across nested analysis and rewrite without
   await trigger(page).press('Enter')
   const box = account(page)
   await signInAI(page)
-  await expect(box.locator('[data-remaining]')).toHaveText('2 of 3 AI attempts left')
+  await expect(box.locator('[data-remaining]')).toHaveText('2 of 3 AI credits left')
   await page.keyboard.press('Escape')
   await expect(trigger(page)).toBeFocused()
   await page.locator('.review-btn').press('Enter')
@@ -88,12 +89,12 @@ test('editor sign-in shares allowance across nested analysis and rewrite without
   await expect(field).toHaveText('I took orders every morning.')
   await page.keyboard.press('Escape')
   await trigger(page).click()
-  await expect(box.locator('[data-remaining]')).toHaveText('0 of 3 AI attempts left')
+  await expect(box.locator('[data-remaining]')).toHaveText('0 of 3 AI credits left')
   await expect(box.locator('time')).toBeVisible()
   await expect(box.locator('iframe')).toHaveCount(0)
   expect(calls).toEqual([
     { language: 'en', excerpt: quote },
-    { language: 'en', bullet: 'I took orders.', requirement: quote, consent: true },
+    { language: 'en', bullet: 'I took orders.', requirement: quote, consent: true, retry: true },
   ])
   await page.reload()
   await trigger(page).press('Enter')
@@ -171,7 +172,7 @@ test('blocked sign-in can be retried in Indonesian on a narrow screen', async ({
   await expect(box.getByRole('status')).toContainText('AI tidak tersedia')
   await box.locator('[data-login]').click()
   await signInAI(page)
-  await expect(box.locator('[data-remaining]')).toHaveText('Tersisa 3 dari 3 kesempatan AI')
+  await expect(box.locator('[data-remaining]')).toHaveText('Tersisa 3 dari 3 kredit AI')
   expect(await box.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
   await box.getByRole('button', { name: 'Selesai' }).click()
   await expect(trigger(page)).toBeFocused()
@@ -201,6 +202,40 @@ test('the editor keeps the document name and account control accessible at table
         .toBeLessThanOrEqual(1)
     }
   }
+})
+
+test('the shared service limit is separate from remaining credits in Indonesian', async ({ page }) => {
+  const calls = await mockAI(page, { remaining: 2, blocked: 'global_limit' })
+  await page.setViewportSize({ width: 320, height: 590 })
+  await page.addInitScript(() => localStorage.setItem('resumesuper:language', 'id'))
+  await page.goto('/dashboard/')
+  await trigger(page).click()
+  await signInAI(page)
+  const box = account(page)
+  await expect(box.locator('[data-description]')).toContainText('batas permintaan harian bersama')
+  await expect(box.locator('[data-remaining]')).toContainText('2 dari 3 kredit AI')
+  await expect(box.locator('time')).toBeVisible()
+  await expect(trigger(page)).toContainText('2/3')
+  await box.locator('[data-logout]').click()
+  await expect(box.locator('[data-description]')).not.toContainText('batas permintaan harian bersama')
+  await expect(trigger(page)).not.toContainText('2/3')
+  expect(calls).toEqual([])
+})
+
+test('a temporary hold on the last credit can be checked without starting a new generation', async ({
+  page,
+}) => {
+  const calls = await mockAI(page, { remaining: 1, initialHold: true })
+  await page.goto('/dashboard/')
+  await trigger(page).click()
+  await signInAI(page)
+  const box = account(page)
+  await expect(box.locator('[data-description]')).toContainText('1 credit is on hold')
+  await expect(trigger(page)).toContainText('0/3')
+  await box.locator('[data-balance]').click()
+  await expect(box.locator('[data-description]')).not.toContainText('on hold')
+  await expect(trigger(page)).toContainText('1/3')
+  expect(calls).toEqual([])
 })
 
 test('local expiry hides the last balance and never reloads Google automatically', async ({ page }) => {

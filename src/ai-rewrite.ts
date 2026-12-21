@@ -56,7 +56,7 @@ function requestFields(
     <label>${say('Job requirement (optional)', 'Persyaratan kerja (opsional)')}<textarea rows="2" class="ui-input" data-requirement spellcheck="false" autocomplete="off"></textarea><small></small></label>
     <p role="alert" hidden></p>
     <label class="rewrite-consent"><input type="checkbox" autocomplete="off" data-consent>
-      <span>${say('I agree to send these lines and my language to Cloudflare Workers AI for this rewrite only.', 'Saya setuju mengirim teks di atas dan pilihan bahasa ke Cloudflare Workers AI hanya untuk penulisan ulang ini.')}</span></label>`
+      <span>${say('I agree to send these lines and my language to Cloudflare Workers AI for this rewrite. If the result fails the checks, the service may retry once automatically with the same text without using an extra credit.', 'Saya setuju mengirim teks di atas dan pilihan bahasa ke Cloudflare Workers AI untuk menulis ulang poin ini. Jika hasilnya tidak lolos pemeriksaan, layanan dapat mencoba lagi secara otomatis satu kali dengan teks yang sama tanpa memakai kredit tambahan.')}</span></label>`
   const bullet = $<HTMLTextAreaElement>('[data-bullet]', host)
   const focus = $<HTMLTextAreaElement>('[data-requirement]', host)
   const consent = $<HTMLInputElement>('[data-consent]', host)
@@ -97,7 +97,12 @@ function requestFields(
   return {
     read: () =>
       valid() && consent.checked
-        ? { bullet: bullet.value.trim(), requirement: focus.value.trim(), consent: true as const }
+        ? {
+            bullet: bullet.value.trim(),
+            requirement: focus.value.trim(),
+            consent: true as const,
+            retry: true as const,
+          }
         : null,
     uncheck: () => {
       consent.checked = false

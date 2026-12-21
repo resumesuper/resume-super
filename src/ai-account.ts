@@ -1,4 +1,14 @@
-import { aiAvailable, api, APIError, onStatus, quota, signedIn, signIn, signOut } from './ai-session'
+import {
+  aiAvailable,
+  api,
+  APIError,
+  onStatus,
+  quota,
+  signedIn,
+  signIn,
+  signOut,
+  type Balance,
+} from './ai-session'
 import { $, icon } from './ui'
 import './ai-account.css'
 
@@ -10,6 +20,22 @@ export function resetTime(resetAt: string, id: boolean) {
     minute: '2-digit',
     timeZoneName: 'short',
   })
+}
+
+export function creditNotice({ blocked, pending }: Balance, id: boolean) {
+  if (blocked === 'global_limit')
+    return id
+      ? 'AI dijeda karena batas permintaan harian bersama sudah tercapai. Anda tetap bisa mengedit di perangkat ini.'
+      : 'AI is paused because the shared daily request limit was reached. You can still edit privately.'
+  if (blocked === 'safety_limit')
+    return id
+      ? 'AI dijeda karena akun ini mencapai batas permintaan harian. Batas ini juga menghitung percobaan ulang.'
+      : 'AI is paused because this account reached its daily request limit. Retries count toward this limit.'
+  if (pending)
+    return id
+      ? `${pending} kredit ditahan sementara untuk permintaan yang masih diproses. Periksa lagi sebentar.`
+      : `${pending} credit${pending === 1 ? ' is' : 's are'} on hold while AI is working. Check again shortly.`
+  return ''
 }
 
 // A comparison can open a rewrite on top of an unsigned AI panel. Keep
@@ -196,10 +222,10 @@ export function showAccount(opener?: HTMLElement) {
   }
   function guest(defer: boolean) {
     actions(false)
-    heading.textContent = t('3 free AI attempts a day', '3 kesempatan AI gratis per hari')
+    heading.textContent = t('3 free AI credits a day', '3 kredit AI gratis per hari')
     description.textContent = t(
-      'Sign in with Google to check your allowance. Signing in uses no attempts.',
-      'Masuk dengan Google untuk memeriksa kuota. Masuk tidak memakai kuota.',
+      'Sign in with Google to check your balance. Signing in uses no credits.',
+      'Masuk dengan Google untuk memeriksa sisa kredit. Masuk tidak memakai kredit.',
     )
     login = new AbortController()
     mountSignIn(auth, status, id, login.signal, live, defer)
@@ -263,13 +289,16 @@ export function showAccount(opener?: HTMLElement) {
     active()
     if (value) {
       heading.textContent = t(
-        `${value.remaining} of 3 AI attempts left`,
-        `Tersisa ${value.remaining} dari 3 kesempatan AI`,
+        `${value.remaining} of 3 AI credits left`,
+        `Tersisa ${value.remaining} dari 3 kredit AI`,
       )
-      description.textContent = t(
-        'All AI tools share this daily allowance. A failed generation can still use an attempt.',
-        'Semua alat AI memakai kuota harian ini. Permintaan yang gagal tetap dapat memakai kuota.',
-      )
+      description.textContent =
+        creditNotice(value, id) ||
+        t(
+          'All AI tools share these credits. A result that passes our checks uses one credit, even if you keep your original. Failed checks use none. Separate request limits apply.',
+          'Semua fitur AI berbagi kredit ini. Hasil yang lolos pemeriksaan memakai satu kredit meski Anda tetap memakai teks asli. Hasil yang ditolak tidak memakai kredit. Batas permintaan berlaku terpisah.',
+        )
+      check.hidden = !value.pending
       credits.hidden = reset.hidden = false
       Array.from(credits.children).forEach((part, i) =>
         part.toggleAttribute('data-left', i < value.remaining),
