@@ -5,11 +5,11 @@
 ## Guided tailoring and sign-in
 
 1. Start on the homepage with a fictional document. Ask the writer to try both roles in the demo, then find the account menu and explain where drafts live and when a credit is used. Repeat on a narrow screen in Indonesian.
-2. Ask for a second application using a pasted post, then a supported Greenhouse link. Include one irrelevant skill and two potential examples. Observe how the writer selects the right evidence, rejects a change and finds the downloaded PDF and original.
+2. Ask for a second application using a pasted post, then a Greenhouse, Lever or SmartRecruiters link. Include one irrelevant skill and two potential examples. Observe how the writer selects the right evidence, rejects a change and finds the downloaded PDF and original. Try an unsupported link, a missing example, a long post with distinct required and preferred sections and both PDF layouts.
 3. Repeat with sign-in blocked, then with a rejected AI response and with a source changed in a second tab. Check whether redactions survive returning to the same job, whether the writer distinguishes an automatic rejection from discarding a displayed suggestion and whether they can finish privately.
 4. With credits still available, pause the shared budget and then restore some capacity. Ask whether the writer can tell which limit applied, recheck without sharing any text and finish the application privately if AI stays unavailable.
 
-Record completion, incorrect claims, unexpected changes to the original and time to first usable copy. See the [current engineering checks](DELIVERY.md#shared-ai-budget). Physical devices and applicant sessions remain open.
+Record completion, incorrect claims, unexpected changes to the original and time to first usable copy. See the [current engineering checks](DELIVERY.md#job-link-to-pdf). Physical devices and applicant sessions remain open.
 
 ## One-bullet rewriting and local review
 

@@ -48,9 +48,10 @@ For live AI, start the [local Worker](backend/README.md#local-worker-with-real-a
 ### Tailor for a job
 
 1. Open [Tailor for a job](http://127.0.0.1:5173/dashboard/?tailor=1) from the homepage, dashboard or editor. Choose a saved resume or practice with a fictional one. Practice clears when you finish.
-2. Paste the posting or review an imported public Greenhouse listing. Select one role when prompted. Choose **Compare on this device** or review and redact the job excerpt before asking AI to analyze it.
-3. Check possible matches against your visible bullets. Choose a different example, skip a requirement, edit privately or ask for one rewrite. Compare the original with the editable suggestion. Only changes you approve go into the review.
-4. Choose **Review copy**, undo any unwanted changes and name the new resume. Choose **Create copy** or **Create copy & download PDF**. The new document keeps the design and hidden sections. The source, paired letter and job posting stay separate. If another tab changed the source, reopen the latest version before making the copy.
+2. Paste a description or a public Greenhouse, Lever or SmartRecruiters link. For a link, choose **Load job**, check the editable preview and choose **Use this posting**. Select one role or highlight a passage if needed.
+3. Choose **Compare on this device** or review and redact the job excerpt before asking AI to analyze it. For a long excerpt, **Pick key lines on this device** suggests a shorter version from the text you have left. Check for omissions and remove private details before generating.
+4. Review the job wording and the suggested bullet. A related task or tool is a lead to check. Choose another example, edit privately or ask for one rewrite. If there is no clear match, skip it or choose **New bullet** under the right entry to describe something you actually did.
+5. Choose **Review copy** to check each edit, remove unwanted changes and see submission instructions. Name the copy. Choose **My design** or **Standard PDF** for a single column without images. The thumbnails show layout samples. **Create copy & download PDF** opens the new copy and exports it in one step. **Create copy** opens it for more editing without a download. The original, matching letter and posting stay separate. The PDF choice leaves the saved design intact. If another tab changed the original, reopen the latest version before copying.
 
 ### Five signed-in tools
 
@@ -66,7 +67,13 @@ For live AI, start the [local Worker](backend/README.md#local-worker-with-real-a
 
 **Before applying a rewrite**, check the facts, numbers and who did the work. Restore any private details locally in **After**. If the wording loses links or formatting, you must approve that too. Direct edits support Undo. From the phone editing sheet, finish with **Done** or discard with **Cancel**.
 
-**Import Greenhouse link** is a separate, optional network request. **Load job** contacts the public [Greenhouse Job Board API](https://docs.greenhouse.io/job-board.html) with the board and job ID. Tracking parameters are dropped. Check the editable preview before replacing your text. Paste works for unsupported links. Importing uses no AI allowance.
+**Import job link** uses the public [Greenhouse Job Board API](https://docs.greenhouse.io/job-board.html), [Lever Postings API](https://github.com/lever/postings-api) or [SmartRecruiters Posting API](https://developers.smartrecruiters.com/docs/endpoints). Only **Load job** contacts the selected board. The browser sends a request for a company and job ID without tracking parameters, credentials or resume content. This costs no AI credit. A board can see your network address and may refuse a request. Paste the listing text if the link is unsupported, blocked or expired.
+
+| Board | Supported public links |
+|---|---|
+| Greenhouse | `boards.greenhouse.io` or `job-boards.greenhouse.io` with `/{board}/jobs/{id}`, including EU hosts and `/embed/job_app?for={board}&token={id}` |
+| Lever | `jobs.lever.co/{company}/{uuid}` and `jobs.eu.lever.co`, including an optional `/apply` suffix. Access depends on the company's cross-origin settings. |
+| SmartRecruiters | `jobs.smartrecruiters.com/{company}/{numeric-id}` with an optional job title after the ID |
 
 For long postings, highlight the relevant text and choose **Use selected text**. Send only public job text you have permission to share. The editor sends no other resume fields, files, answers or search history with these requests. Sign out inside an AI control to clear the session. Local drafts remain available to anyone using that browser profile.
 

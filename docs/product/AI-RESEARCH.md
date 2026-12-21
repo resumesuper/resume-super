@@ -72,6 +72,37 @@ We tested the [job matcher](../../src/job-match.ts) directly at `9bca94a` and re
 
 These examples were selected to expose limits. They cannot estimate an accuracy rate. Reuse them as regression cases and reserve unseen examples for model selection.
 
+## Bilingual matching trials
+
+The [local comparison](../../src/job-requirements.ts) reads the selected role, keeps headings with their lines and reserves room for application instructions. The [matcher](../../src/job-evidence.ts) recognizes 75 groups of English and Indonesian phrases. For ambiguous work it checks the action and its object in the same sentence. Creating invoices, for example, does not demonstrate following up on overdue payments. If the post also names a tool, look for that tool. The suggested bullet still needs the writer's judgment about qualifications, experience and scope.
+
+When the writer chooses AI analysis, the reviewed excerpt is the only source for its quotes. A related phrase from the model can help explain a quote. The matcher ranks examples using the quote itself, so a generated phrase alone cannot supply a skill.
+
+**Development replay.** Each fictional case specifies a target quote, priority and two or three candidate bullets. A point requires the exact quote in the selected role, its correct priority and the expected first suggestion or no suggestion. Instructions should never suggest a bullet. The tests count cases by posting language, including some in which the best bullet uses the other language. Earlier code was replayed from `07225bc` with its original scoring rules.
+
+| [Test cases](../../tests/job-requirements.spec.ts) | Earlier English | Updated English | Earlier Indonesian | Updated Indonesian |
+|---|---:|---:|---:|---:|
+| [Initial set](../../tests/fixtures/job-tailoring-evaluation.json) | 6/12 | 12/12 | 3/12 | 12/12 |
+| [Activities](../../tests/fixtures/job-tailoring-activities.json) | 4/12 | 12/12 | 9/12 | 12/12 |
+| [Applications](../../tests/fixtures/job-tailoring-applications.json) | 8/12 | 12/12 | 7/12 | 12/12 |
+| [Similar tasks and distractors](../../tests/fixtures/job-tailoring-challenge.json) | 6/20 | 20/20 | 6/20 | 20/20 |
+| **Total** | **24/56** | **56/56** | **25/56** | **56/56** |
+
+Separate AI reviewers created these cases without reading the matcher. Another reviewer independently agreed with the initial 24 labels. We used failures to tune the rules, including the last 40 cases where the in-progress version scored only 13/40 on first exposure. The table records regression coverage. It cannot predict results on unfamiliar work or measure live AI extraction quality.
+
+**Unseen comparison.** After the final code changes a separate AI reviewer created [40 more fictional cases](../../tests/fixtures/job-tailoring-holdout.json) without seeing the implementation. Each language contains 14 supported tasks, four unsupported ones and two submission instructions. Five of the 14 supported tasks have their best example in the other language. We left the rules unchanged after scoring this set.
+
+| Posting language | Version | Correct label | Exact result | Correct bullet suggested | Wrong bullet suggested |
+|---|---|---:|---:|---:|---:|
+| English | Earlier | 15/20 | 5/20 | 4 | 8 |
+| English | Updated | 18/20 | 9/20 | 3 | 0 |
+| Indonesian | Earlier | 18/20 | 8/20 | 8 | 7 |
+| Indonesian | Updated | 20/20 | 10/20 | 7 | 3 |
+
+The new version proposed fewer wrong examples, but it also found two fewer correct ones. It left 18 of 28 supported tasks unselected. A bullet about recording decisions at a meeting, for example, went unrecognized as taking minutes. A reference to a REST API could still suggest the wrong kind of work. Keep the manual picker and check the quoted requirement against the original. These are small synthetic samples. Independent bilingual applicant review remains open.
+
+Run [`node scripts/measure-matches.mjs`](../../scripts/measure-matches.mjs) from the project root to replay this comparison on current code. The exact result includes correct decisions to leave a post unmatched. The last three output columns count correct suggestions, wrong suggestions and supported tasks for which no bullet was suggested. Reserve new cases for any future first-exposure estimate.
+
 ## When there is no example yet
 
 [Grinnell College’s career center](https://career.grinnell.edu/resources/independent-project-planning-resources/) recommends showing the results of independent projects in application materials. A08 tests whether a short exercise helps a first-time applicant who chooses “I haven’t done this yet.” Start with one role before creating a library.
@@ -86,7 +117,7 @@ These examples were selected to expose limits. They cannot estimate an accuracy 
 
 **If H01 permits generic choices.** For coaching (F01), a letter outline (F03) or a profession suggestion (F04), let the writer confirm a language and a few fixed categories. The server accepts only known values for the selected task. Keep names, typed titles, answers and document text on the device. Compare the results with reviewed local help on the same topics. Retire an AI action if the same static prompts work as well.
 
-**If H01 permits public link retrieval.** The [Greenhouse Job Board API](https://docs.greenhouse.io/job-board.html) exposes published job details via GET. Parse a supported board name and job ID locally. Show the destination and request only that listing from a fixed provider endpoint after approval. Ignore tracking parameters, refuse arbitrary destinations and redirects, and never use applicant credentials. Skip demographic fields and application submission. [Lever documents different constraints](https://github.com/lever/postings-api), including cross-origin access and unavailable custom questions. Confirm provider permissions and behavior before adding a source. Keep paste available even when a source fails.
+**Public link retrieval in the pilot.** The browser parses links for the [Greenhouse Job Board API](https://docs.greenhouse.io/job-board.html), [Lever Postings API](https://github.com/lever/postings-api) and [SmartRecruiters Posting API](https://developers.smartrecruiters.com/docs/endpoints). Approval sends a GET to a fixed provider host with only the company and listing identifiers. The [importer](../../src/job-providers.ts) omits credentials and tracking parameters, disallows redirects and extracts plain text for review. A provider may restrict cross-origin access. Use paste when a posting is unsupported or unreachable. No application is submitted.
 
 **If H01 separately permits hosted analysis.** Preserve the existing paste-and-compare path with zero network requests. Offer a distinct action that previews the selected posting excerpt and names Cloudflare before sending it. Exclude contact details, URLs, personal notes, profiles, answers, saved bullets and files. Let people remove text or cancel. Handle one selected role per call.
 

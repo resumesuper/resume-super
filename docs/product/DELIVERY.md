@@ -6,6 +6,20 @@
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
+## Job link to PDF
+
+**Import.** [Tailor for a job](../../README.md#tailor-for-a-job) accepts a description or public Greenhouse, Lever or SmartRecruiters link. Loading a job and accepting its editable preview are separate actions. A live check from the local build in an isolated Chrome profile loaded one listing each from Lever US, Lever EU, SmartRecruiters and Greenhouse EU. The four descriptions ranged from 2,262 to 6,502 characters and each reached local comparison. Board access varies by listing. The [import tests](../../tests/ai-import.spec.ts) use simulated responses to check unsupported links, dropped tracking data, expired posts and failures without losing existing text. Paste remains available.
+
+**Matching.** A writer can shorten a long excerpt on the device after redacting it. The local matcher uses the quoted requirement and visible examples. It distinguishes common tasks and tools across languages, flags submission instructions and explains the proposed match. See [bilingual results and limitations](AI-RESEARCH.md#bilingual-matching-trials). A person still checks each suggestion. A missing example can be skipped or added manually to a visible entry.
+
+**Review and export.** Compare each edit, undo it if necessary, check application instructions, name the copy and choose the saved design or a standard single-column PDF. The [guided checks](../../tests/ai-tailor-copy.spec.ts) cover keyboard use, a 320-pixel Indonesian viewport, guest edits, retrying after failure, stale drafts and PDF text. Submission reminders stay outside the saved document. The original keeps its design and content.
+
+**Worker integration.** The [browser test](../../backend/tests/budget.browser.mjs) runs a fictional account against the local Worker and temporary SQLite. A simulated Lever import, an Indonesian job excerpt, an English example and an approved rewrite led to a searchable standard PDF. Checking the allowance showed three credits initially, two after analysis and one after the rewrite. The PDF included only the approved change, and the original reopened unchanged. This run used simulated Google and model responses. It used no live AI allowance and changed no account, deployment or billing settings.
+
+**Unseen cases.** With 20 new fictional cases in each language, the expected label and first suggestion or correct blank rose from 5 to 9 in English and from 8 to 10 in Indonesian. Across both languages wrong suggestions fell from 15 to 3. The matcher found 10 of the 28 available examples and missed 18. The [replay script](../../scripts/measure-matches.mjs) reports these separately from the 112 development cases.
+
+**Verification.** Root and backend `npm run verify` passed with 815 checks across Chrome (397), WebKit (209) and Firefox (209) and 88 backend checks. Both additional browser-to-Worker tests passed. Initial JavaScript measured 34,040 gzip bytes on the homepage, 49,368 on the dashboard and 44,278 in the example editor. The larger PDF engine still loads on demand. In five runs of `npm run measure` with a throttled 390 × 844 browser, the example editor's median first PDF took 1.814 seconds and the next took 0.368 seconds. Tests used emulation and fictional documents. Real applicant sessions and physical device checks remain open.
+
 ## Shared AI budget
 
 All five actions draw from the same [9,000-Neuron budget](../../backend/README.md#free-tier-controls) each UTC day. The [ledger](../../backend/src/budget.ts) reserves a model-specific estimate and then replaces it with reported use, including for a rejected suggestion. A retry must fit after settling the first call. A response without usable cost data leaves its initial estimate in the ledger. Existing unmetered starts are conservatively priced when upgrading during a day.
