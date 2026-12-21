@@ -6,7 +6,7 @@ Use the same controls from the first visit through export. The resume is a separ
 
 Use the [decision log](REFINEMENT.md) and [regression tests](../../tests/refine-editor.spec.ts) when changing the first screen or editor.
 
-- Give the page the most room. Show the free create action first. Import and the guide have distinct entry points. Keep optional matching and the AI demo under Features and More tools. Keep storage next to the first actions. See the [homepage decision log](HOMEPAGE.md).
+- Give the page the most room. Show the free create action first. Import and the guide have distinct entry points. Keep the storage note by the first actions, just above the links for job matching and the AI demo. See the [homepage decision log](HOMEPAGE.md).
 - Adapt to the work already present. An empty library starts with writing or guidance. A populated library prioritizes finding and opening a document. Show a storage problem in place of any assurance that saving works.
 - Ask for an order of sections before secondary setup actions. Use the same order on screen and in the DOM. Keep the chosen design editable. After guided approval, only ask for a name when it is blank.
 - Keep one set of history controls. Place it by the writing actions on narrow phones and leave room for the save status. Reserve the dock height outside the scrolling workspace. Retain full-size editing and a visible escape from each dialog.
@@ -15,9 +15,9 @@ Use the [decision log](REFINEMENT.md) and [regression tests](../../tests/refine-
 
 ## Homepage art direction
 
-Keep the local [homepage palette](../../src/home/home.css) scoped to this entry. Use warm paper for the introduction and letter, white for browsing, deep ink behind the practice page and yellow at the last start action. The yellow mark under the headline is part of the composition. It carries no information. Keep the pencil clear of writing and the magnifier available on every selected sample. Check the longer Indonesian line separately.
+Keep the original [homepage](../../src/home/home.css) styling. Frame a stack of three working template previews with a pale background. Use navy headings, a teal price promise and blue primary actions. Keep the front sheet, magnifier, style selector and start links in sync. Place the editable example directly after the gallery and keep the eight illustrated choices together above the selected example. At phone widths use two columns of labeled controls.
 
-Keep the document, headings, examples and start controls independent of the decorative artwork. Preserve the local style, field and template choices. Use links to reveal one example at a time with an addressable fragment, keyboard focus on the heading and browser history. Respect a manual style choice, paused rotation and the system motion preference. See the [observation guide](VALIDATION.md#homepage-observation-guide) for the remaining usability questions.
+Keep the document, headings, examples and start controls independent of the decorative artwork. Preserve the local style, field and template choices. Use links to reveal one example at a time with an addressable fragment, keyboard focus on the heading and browser history. Respect a manual style choice, paused rotation and the system motion preference. Let the waves settle after scrolling and keep them still with reduced motion. See the [observation guide](VALIDATION.md#homepage-observation-guide) for the remaining usability questions.
 
 ## Shared styles
 
@@ -25,7 +25,7 @@ Keep the document, headings, examples and start controls independent of the deco
 
 | Need | Pattern |
 |---|---|
-| Text | Use `--ui-font` for forms and labels, `--ui-display` for the homepage wordmark and display headings in My documents. Home pairs Inter with local Source Serif 4 at weight 500 for section headings and the italic price promise. The editor wordmark uses the interface font to avoid fetching an unused resume typeface. All fonts are local. Use `--ui-ink` for titles, `--ui-text` for body copy and `--ui-muted` for secondary details. |
+| Text | Use `--ui-font` for forms and labels, `--ui-display` for display headings on home and My documents. The homepage uses local Inter and DM Sans. Load the extra resume typefaces as the examples approach. The editor wordmark uses the interface font to avoid fetching an unused resume typeface. All fonts are local. Use `--ui-ink` for titles, `--ui-text` for body copy and `--ui-muted` for secondary details. |
 | Spacing | The `--s` scale uses 4px steps. Start with `--s2` between related controls, `--s3` or `--s4` inside them and `--s6` between groups. Let longer labels reflow, especially in Indonesian. |
 | Actions | Use a link for a destination and a button for a command. Use `ui-button` with `ui-primary` for the main action or `ui-quiet` for a secondary action. `ui-icon` needs an accessible name. The existing `btn` class shares the same base. |
 | Filters | Use `ui-tabs` on a labeled group of buttons with `aria-pressed`. Keep the current filter distinct when hovering or focusing another. Navigation uses `aria-current`. |

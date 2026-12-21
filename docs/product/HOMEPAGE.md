@@ -1,8 +1,41 @@
 # ResumeSuper homepage · Design decisions and checklist
 
-Local baseline `07185aa`, implementation `d0f45bb`, December 2026. See [verification and limits](DELIVERY.md#homepage-design-review) and the [observation guide](VALIDATION.md#homepage-observation-guide). The assignment covers the homepage under feature freeze. The dashboard, editor, account flow, storage, catalog, output engines, services and launch decisions stay as delivered.
+## Current decision · Keep the original style
 
-## What the visit should prove
+The owner liked the visual style at `07185aa` and wanted new content with room to restructure the UI. The print studio study at `d0f45bb` changed too much of the identity. The revision at `8cb1a94` restores the familiar look and carries forward the parts of the study that make the product easier to understand. See the [verification record](DELIVERY.md#homepage-content-and-layout) and [applicant questions](VALIDATION.md#homepage-observation-guide).
+
+The original page showed the product unusually well. Its biggest problem was the reading order. Someone reading from top to bottom passed demonstrations of every editing tool before reaching the detailed download terms. Each was useful in isolation. Together they gave a first-time visitor too many decisions before the most important questions were answered.
+
+| Area | Current decision | Reason |
+|---|---|---|
+| First screen | Keep the two-color wordmark, teal promise, DM Sans headings, Inter controls, soft waves, upright resume and two angled sheets. Remove the print study’s hand and pencil. | The three designs are useful controls. They also make the connection to the editor immediately recognizable. |
+| Getting started | Keep create, import, guidance, returning work, local storage and optional job links together. Add **How it works** to the navigation. | State that PDF and Word are free without an account or watermark before visitors spend time writing. |
+| Designs | Keep the colored preview cards, layout and profession filters, comparison, enlargement and grid. Explain the same-text comparison and blank start. | Seeing the same wording in two layouts helps visitors choose. Example details must stay out of personal work. |
+| Practice | Follow the gallery with a three-step exercise about Jamie’s career fair. Edit one line and preview it. | A specific prompt illustrates the value of a writing suggestion and distinguishes practice from a real application. |
+| Tool examples | Reuse the original illustrations as labeled links above one active example. Use eight columns on wide screens, four on tablets and two on phones. | Keep eight working examples within reach. Restore keyboard focus, direct links, browser history and practice state between choices. |
+| Work samples and letter | Give each occupation one writing tip. Keep the matching resume and letter inside the blue envelope with a full-size preview. | Show how one applicant can adapt a document for a particular opening. |
+| Price, storage and AI | Move the zero-cost receipt ahead of the shield. Include plain text and put file advice and transfer steps in disclosures. Keep the backup warning and AI limits visible. | Local editing and exports are free. Signing in for optional AI does not sync drafts. The practice demo sends no request. |
+| FAQ and close | Answer the account question first. Keep the selected design in the closing stack, offer create and import again, and describe open source as a plan. | Answer remaining concerns where people are ready to start. Avoid promising a release or a license. |
+
+### Revision checklist
+
+- [x] Compare the opening, controls, illustrations and typography against the original at desktop and phone sizes. Keep existing editor, dashboard, file, draft and consent behavior.
+- [x] Review the English and Indonesian text independently. Clarify how to compare designs and give the back portrait more space above the letter.
+- [x] Capture every requested width in both languages across three engines. Keep full pages, sections, alternate tools and return states in the local viewer at `tmp/homepage/familiar.html`. The original captures and print study remain separate.
+- [x] Create a fictional draft, return in both languages and reopen it. Check that personal details stay out of the homepage and no off-site requests occur.
+- [x] Check the budget, deferred fonts, keyboard, focus after reload, motion preferences and wave behavior. Check color over gradients as well as flat backgrounds.
+- [x] Record the sequential verification results and local implementation commit in [Delivery](DELIVERY.md#homepage-content-and-layout).
+- [ ] Observe discovery of the examples, price comprehension, practice versus real editing and the small-screen style chooser with real applicants when sessions are authorized.
+
+The English default at 1440px is now 7,393px tall, down from 12,426px. At 390px it is 8,681px, down from 15,481px. These figures describe the page geometry with reduced motion. The tradeoff is that a visitor must choose an example to see more than the initial design tool. On a short phone the style selector needs a scroll, and the sample documents still use English text in both languages. Browser checks cannot tell us how often visitors find these controls or whether they trust the free offer.
+
+---
+
+## Earlier exploration · Print studio
+
+The following audit, choices and evidence describe the first implementation at `d0f45bb`. The revision above supersedes its visual direction. The research, three alternatives and historical checklist are retained to explain how we got here.
+
+### What the visit should prove
 
 Someone looking for a resume builder should be able to tell what they can make, see a design they would actually send, try an edit and understand the cost before giving us any information. A returning writer should reach the right draft without exposing it on the homepage.
 
@@ -14,7 +47,7 @@ I followed a first application in an isolated browser at the development origin.
 
 Creative and art direction, senior UI design, brand identity, UX research and bilingual writing informed the initial review. Interaction and motion, frontend, mobile and accessibility specialists tested feasibility. One contributor owned gallery and industry files and another owned practice and AI examples. The lead owned the page structure, integration, shared interactions, acceptance and commits. Two further reviews challenged the rendered work independently. These are design judgments and observations in software. Applicant research is still open.
 
-## What we learned from other sites
+### What we learned from other sites
 
 We examined the public pages linked below during this review. Team members compared desktop and phone compositions in Chrome, including the way an interactive scene was cut down or rearranged. For Resume.io, Teal and Canva we used the official page content available through web search and reading tools. Challenges limited direct browser inspection of those three. We make no mobile behavior claims for them. All artwork, templates, copy and components in the implementation come from this project.
 
@@ -36,7 +69,7 @@ We examined the public pages linked below during this review. Team members compa
 
 The patterns we declined were interchangeable headline claims, undifferentiated feature tiles, social-proof strips without a source, a permanently moving background and miniaturized screenshots standing in for use. None answers the anxious question an applicant has just before download.
 
-## Three directions considered before implementation
+### Three directions considered before implementation
 
 **Print studio.** A warm sheet, tightly set ink headline and an italic cobalt answer to the price question. A halftone hand draws on a real layout. The same yellow reappears on the practice line, behind a field example and at the closing invitation. A paper receipt settles the price question.
 
@@ -58,7 +91,7 @@ The table records relative judgments before selection. Strong means a direct fit
 
 **Decision.** Choose the print studio. The hand only earns its place if the visitor can take over. The real design changes, the page enlarges, the highlighted line accepts an edit and the original application remains untouched. Use the useful part of the live desk for the practice lesson and the useful part of the specimen direction for the gallery. Keep the established logo and product controls. An identity replacement would have created a mismatch at the editor boundary.
 
-## Audit and decisions by section
+### Audit and decisions by section
 
 The old page was functional, specific and unusually generous with demonstrations. It repeated the same visual weight too often. At 1440px wide, the price section began 10,364px down a 12,426px page. At 390px it began 13,001px down a 15,481px page. A visitor got a short free claim early but had to travel a long way for the details. Height figures are CSS pixels in isolated English Chrome captures with reduced motion and the default gallery, measured at the local development origin. They are not completion or conversion measurements.
 
@@ -80,7 +113,7 @@ The old page was functional, specific and unusually generous with demonstrations
 | Final action and footer | Closing controls had little visual relation to the first screen. | Repeat the selected sheet and opening yellow with create and import. Finish with navy navigation, recovery, credits and the honest planned open-source status. No license or publication claim. |
 | Mobile | The tour grew to over 15,000px and scaled-down pages were hard to inspect. | Center the phone opening, stack actions below 370px, retain large touch surfaces, show a neighboring template, reflow tools to two columns, move guidance next to examples and allow full-page inspection. |
 
-## Review record and checklist
+### Review record and checklist
 
 - [x] Read the product brief, handoff, design and refinement guides, usability audit, delivery record, roadmap and validation protocol. Inspect a fresh and a returning session with fictional data.
 - [x] Capture before views, including every section and the design dialog, blank setup, editor and returning view. Keep this evidence local in the ignored `tmp/homepage/` directory.
