@@ -19,6 +19,8 @@ Use fresh browser profiles and fictional data. Run in English and Indonesian. Us
 2. Show a proposal that incorrectly says “Managed 30 orders.” Check whether the person catches both the responsibility and the number. Ask them to correct or reject it, accept a truthful version and undo it. Repeat on a phone with Done and Cancel.
 3. Without an account, compare two postings with different requirements. Watch one supporting example in Smart Fit, shorten it and decide whether to keep the edit. Try restoring the original as a separate line. Confirm the applicant can export in either state.
 4. Practice explaining that example and try the fictional order exercise. Ask what the applicant would call the exercise on a resume and where the practice notes are kept. Check that neither becomes a work claim.
+5. Compare an English posting against Indonesian bullets and then reverse the languages. Offer two close examples, an unsupported named tool and an application instruction. Check whether the writer can explain a suggested match, choose a different line and decline an uncertain one. Confirm that no bullet leaves the browser during analysis. Ask the writer what separate approval a rewrite would need.
+6. Replay the [recorded matching trials](AI-RESEARCH.md#bilingual-matching-trials) offline. Count omitted suggestions and unavailable replies. Report the first result on unseen cases separately from regression results.
 
 Record unsupported claims accepted, accidental disclosures, successful cancellations and recoveries, completion time, credits used and any safety limits reached. Keep real applicant information out of fixtures and observations. See the [tracker](AI.md) and [current evidence](DELIVERY.md#bullet-rewriting-and-local-review).
 

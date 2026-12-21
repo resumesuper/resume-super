@@ -53,7 +53,7 @@ Prioritize tasks that can change what an applicant actually submits, have an out
 
 The first target is the gap between finding familiar words and deciding what a person can truthfully claim. Multiple-job comparisons and interview practice have a weaker immediate connection to finishing a second application. Keep them behind that test.
 
-## What the current comparison can see
+## Earlier word comparison
 
 We tested the [job matcher](../../src/job-match.ts) directly at `9bca94a` and repeated the ten fictional cases at `6242ae4` with the same results. Each case used a blank title, one project line and no other content. “Found” means the matcher identified a source for the term, which is the purpose of the existing word comparison.
 
@@ -74,9 +74,43 @@ These examples were selected to expose limits. They cannot estimate an accuracy 
 
 ## Bilingual matching trials
 
-The [local comparison](../../src/job-requirements.ts) reads the selected role, keeps headings with their lines and reserves room for application instructions. The [matcher](../../src/job-evidence.ts) recognizes 75 groups of English and Indonesian phrases. For ambiguous work it checks the action and its object in the same sentence. Creating invoices, for example, does not demonstrate following up on overdue payments. If the post also names a tool, look for that tool. The suggested bullet still needs the writer's judgment about qualifications, experience and scope.
+The [local comparison](../../src/job-requirements.ts) reads the selected role, keeps headings with their lines and reserves room for application instructions. The [ranker](../../src/job-ranking.ts) uses [workplace tasks](../../src/job-tasks.ts), [Indonesian word forms](../../src/job-action-forms.ts), [related wording](../../src/job-wording.ts), named tools and exclusions. An action and its object must occur in the same sentence for an indexed task. Related activities may still be mistaken for each other. The writer should check what they actually did.
 
-When the writer chooses AI analysis, the reviewed excerpt is the only source for its quotes. A related phrase from the model can help explain a quote. The matcher ranks examples using the quote itself, so a generated phrase alone cannot supply a skill.
+For signed-in analysis, [Granite](../../backend/src/analyze.ts) sees the approved job excerpt. It returns source IDs, priority suggestions and short English and Indonesian descriptions in one call. The Worker maps IDs to original quotes. The browser gives the excerpt and its headings priority, identifies locally recovered lines, then compares visible bullets on the device. It checks for overlap with the quote before using suggested wording. A match that depends on a paraphrase, weak evidence or a near tie needs the writer’s confirmation. The checkbox never creates a job qualification or edits the document.
+
+### How to read the results
+
+A case earns one point only for the exact target quote, the right priority and the right first bullet or a correct decision to suggest none. A missing model response earns zero in the assisted trial even if a separate offline comparison would work. Precision counts correct first suggestions divided by all first suggestions. Recall counts correct first suggestions divided by all cases with a supporting bullet. A suggestion that requires confirmation still counts. Application instructions and unsupported tasks test whether the assistant can leave the selection empty.
+
+Each new case contains a short job excerpt and three fictional bullets. Separate AI authors wrote the two languages without seeing the implementation. Each language in the second and third rounds has 75 supported tasks, including 25 where all the bullets are in the other language, 20 unsupported ones and ten application instructions. The real model saw the job text alone. We recorded its validated replies and ran the browser’s comparison functions against those replies offline. The assisted figures include lines recovered locally from the approved excerpt. They measure the combined flow, not the model in isolation.
+
+### Final unseen comparison
+
+The goal was at least 95 exact results per 105 in **each** language. The final test missed it. The matcher and the prompt were fixed before scoring this third set. The much stronger replays below include cases used to improve the task vocabulary.
+
+| Posting language and method | Correct priority | Exact | Correct first suggestion | Wrong suggestion | Supported but no suggestion | Precision | Recall |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| English, previous local (`c93a2a2`) | 87/105 | 27/105 | 13 | 15 | 55 | 46.4% | 17.3% |
+| English, local | 101/105 | 63/105 | 48 | 23 | 18 | 67.6% | 64.0% |
+| English, AI assisted | 97/105 | **65/105 (61.9%)** | 50 | 20 | 19 | 71.4% | 66.7% |
+| Indonesian, previous local (`c93a2a2`) | 90/105 | 27/105 | 16 | 30 | 41 | 34.8% | 21.3% |
+| Indonesian, local | 99/105 | 49/105 | 38 | 34 | 19 | 52.8% | 50.7% |
+| Indonesian, AI assisted | 95/105 | **52/105 (49.5%)** | 42 | 35 | 13 | 54.5% | 56.0% |
+
+**Where errors came from.** Unfamiliar occupations and competing examples that mention the same object were difficult. Logging sales is different from forecasting them. Installing software on a laptop can mean something other than installing a printer driver. A PDF can be part of a regular duty or an application instruction. Some direction and scope details also matter, including who did the work and which language was the translation target.
+
+**What the AI added.** Four replies per language were unavailable or failed validation. Against the local path, assistance corrected five English cases and six Indonesian cases and lost three in each language. The extra confirmation appeared on 32 of 70 English and 43 of 77 Indonesian first suggestions. It appeared for 11 of the 20 wrong English suggestions and 24 of the 35 wrong Indonesian suggestions. Even a suggestion without the extra check needs human review. No match changes a resume automatically.
+
+**Reproduce.** Run [`node scripts/measure-matches.mjs --field`](../../scripts/measure-matches.mjs) with the [English cases](../../tests/fixtures/job-field-en.json), [Indonesian cases](../../tests/fixtures/job-field-id.json) and [recorded replies](../../tests/fixtures/job-field-ai.json). The baseline uses the earlier matching functions on the same cases. These synthetic tests cover short excerpts and the first suggested bullet. They do not establish quality on full postings or real applications. Keep the matching pilot experimental. Future trials should include more adjacent duties, required methods and conflicting evidence. Reserve new examples before changing the matcher.
+
+### Development sets
+
+- **Round one** used 110 cases per language. The previous local matcher at `c93a2a2` scored 42 in English and 44 in Indonesian. The first prototype scored 52 and 58 locally and 54 and 59 with assistance. Those replies predate the change to skip likely title lines. After tuning, the local replay scores 110 and 108, and the assisted replay scores 110 and 102. We retained two disputed priority labels and six unavailable Indonesian responses.
+- **Round two** used 105 new cases per language. The earlier matcher scored 52 in English and 51 in Indonesian. On first exposure the new local comparison scored 84 and 73, and assisted comparison scored 86 and 73. It proposed one wrong bullet in each language. We subsequently used these cases to refine Indonesian action forms, distinguish different kinds of work and improve submission instructions. Local replay now scores 105 and 105, and assisted replay scores 105 and 100. Five Indonesian calls had no usable response. Both rounds are development data.
+
+Run `node scripts/measure-matches.mjs` and `node scripts/measure-matches.mjs --audit` to reproduce the two development replays. These commands use saved replies and require no account.
+
+### Earlier regression sets
 
 **Development replay.** Each fictional case specifies a target quote, priority and two or three candidate bullets. A point requires the exact quote in the selected role, its correct priority and the expected first suggestion or no suggestion. Instructions should never suggest a bullet. The tests count cases by posting language, including some in which the best bullet uses the other language. Earlier code was replayed from `07225bc` with its original scoring rules.
 
@@ -90,7 +124,7 @@ When the writer chooses AI analysis, the reviewed excerpt is the only source for
 
 Separate AI reviewers created these cases without reading the matcher. Another reviewer independently agreed with the initial 24 labels. We used failures to tune the rules, including the last 40 cases where the in-progress version scored only 13/40 on first exposure. The table records regression coverage. It cannot predict results on unfamiliar work or measure live AI extraction quality.
 
-**Unseen comparison.** After the final code changes a separate AI reviewer created [40 more fictional cases](../../tests/fixtures/job-tailoring-holdout.json) without seeing the implementation. Each language contains 14 supported tasks, four unsupported ones and two submission instructions. Five of the 14 supported tasks have their best example in the other language. We left the rules unchanged after scoring this set.
+**Previously unseen comparison.** At `c93a2a2`, a separate AI reviewer created [40 more fictional cases](../../tests/fixtures/job-tailoring-holdout.json) without seeing the implementation. Each language contains 14 supported tasks, four unsupported ones and two submission instructions. Five of the 14 supported tasks have their best example in the other language. This table preserves the results at that time.
 
 | Posting language | Version | Correct label | Exact result | Correct bullet suggested | Wrong bullet suggested |
 |---|---|---:|---:|---:|---:|
@@ -99,9 +133,9 @@ Separate AI reviewers created these cases without reading the matcher. Another r
 | Indonesian | Earlier | 18/20 | 8/20 | 8 | 7 |
 | Indonesian | Updated | 20/20 | 10/20 | 7 | 3 |
 
-The new version proposed fewer wrong examples, but it also found two fewer correct ones. It left 18 of 28 supported tasks unselected. A bullet about recording decisions at a meeting, for example, went unrecognized as taking minutes. A reference to a REST API could still suggest the wrong kind of work. Keep the manual picker and check the quoted requirement against the original. These are small synthetic samples. Independent bilingual applicant review remains open.
+That version proposed fewer wrong examples, but it also found two fewer correct ones. It left 18 of 28 supported tasks unselected. A bullet about recording decisions at a meeting, for example, went unrecognized as taking minutes. A reference to a REST API could still suggest the wrong kind of work.
 
-Run [`node scripts/measure-matches.mjs`](../../scripts/measure-matches.mjs) from the project root to replay this comparison on current code. The exact result includes correct decisions to leave a post unmatched. The last three output columns count correct suggestions, wrong suggestions and supported tasks for which no bullet was suggested. Reserve new cases for any future first-exposure estimate.
+The [regression suite](../../tests/job-requirements.spec.ts) now checks all 152 earlier examples, including that set of 40. Manual selection is still available. Use fresh cases for any future first-exposure estimate.
 
 ## When there is no example yet
 
@@ -150,7 +184,7 @@ The table below is an earlier planning comparison for full posting analysis usin
 
 ## How to decide
 
-The [live coaching checks](DELIVERY.md#coaching-backend) used only catalog choices. [Additional model probes](DELIVERY.md#ai-editor-integration) used fictional job excerpts. The held-out comparisons and applicant trials below remain open.
+The [live coaching checks](DELIVERY.md#coaching-backend) used only catalog choices. [Additional model probes](DELIVERY.md#ai-editor-integration) used fictional job excerpts. The [matching trials](#bilingual-matching-trials) cover short fictional postings. Real applicant trials and longer multi-role comparisons remain open.
 
 1. **Fictional trial.** Create 12 unseen role scenarios in both languages, including informal work, a career change, multiple roles, alternative qualifications, mixed languages, negations and conflicting instructions. Have two reviewers label source lines and acceptable evidence independently, then resolve disagreements. Hold these cases out of prompt writing.
 2. **Compare fairly.** Run today's matcher, hand-written local prompts and reviewed model suggestions on the same 24 cases. If authorized later, add hosted extraction. Record correct labels, useful extra evidence, false suggestions, omitted instructions, time, calls, failures and retries by language. Require zero automatic additions, invented personal claims, hidden-content disclosures or role mix-ups. Adopt a more complex approach only if it finds more useful matches without increasing false suggestions in either language.
