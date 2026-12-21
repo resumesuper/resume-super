@@ -1,6 +1,6 @@
 .tailor-selection {
   display: grid;
-  gap: var(--s3);
+  gap: 10px;
   grid-template-columns: minmax(0, 1fr);
 }
 .tailor-selection fieldset {
@@ -20,7 +20,7 @@
   font: 600 13px/1.5 var(--ui-font);
 }
 .tailor-selection fieldset > div {
-  margin-top: var(--s1);
+  margin-top: 6px;
 }
 .ai-tool .tailor-selection fieldset label,
 .ai-tool .tailor-selection .selection-consent {
@@ -29,6 +29,14 @@
   gap: var(--s2);
   min-height: 42px;
   cursor: pointer;
+}
+.ai-tool .tailor-selection fieldset label {
+  min-height: 32px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+.tailor-selection fieldset > div:has(input:not(:checked)) textarea {
+  font-size: 14px;
 }
 .tailor-selection input[type='checkbox'] {
   flex: none;
@@ -51,12 +59,12 @@
 .tailor-selection textarea.ui-input {
   display: block;
   width: 100%;
-  min-height: 52px;
+  min-height: 39px;
   max-height: 24rem;
   resize: vertical;
   field-sizing: content;
-  padding: var(--s2) var(--s3);
-  font: 400 16px/1.45 var(--ui-font);
+  padding: 6px 9px;
+  font: 400 16px/1.35 var(--ui-font);
   overflow-wrap: anywhere;
 }
 .tailor-selection textarea:disabled {

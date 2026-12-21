@@ -44,6 +44,9 @@ const id: Record<string, string> = {
   'Creative or standard PDF': 'PDF kreatif atau standar',
   'Creative PDF': 'PDF kreatif',
   'Standard PDF': 'PDF standar',
+  'Job in this tab': 'Lowongan di tab ini',
+  'Return to job': 'Lanjutkan',
+  'Clear job description': 'Hapus deskripsi lowongan',
   Standard: 'Standar',
   'Your current design, including any visible images.': 'Desain saat ini, termasuk gambar yang terlihat.',
   'Same text and links in one column, without images.':

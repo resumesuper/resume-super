@@ -40,8 +40,8 @@ export function mountContext(host: HTMLElement, preview: Preview) {
         preview.expanded(open)
       },
       explain: id
-        ? 'Pilih persyaratan dan contoh dari CV Anda. AI mencari bukti dan menandai hal yang belum didukung. CV asli tetap utuh.'
-        : 'Choose job requirements and examples from your resume. AI looks for evidence and flags gaps. Your original stays unchanged.',
+        ? 'AI memeriksa bukti dan kekurangan pada baris pilihan Anda.'
+        : 'AI checks the selected lines for matches and gaps.',
       prepare(root, changed, update) {
         const selection = prepareSelection(
           root,

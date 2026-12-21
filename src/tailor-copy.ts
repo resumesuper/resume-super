@@ -1,4 +1,5 @@
 import { aiAvailable, onStatus } from './ai-session'
+import { holdJob, takeJob, type FollowSetup } from './tailor-return'
 import { mountContext, type ContextMatch } from './ai-context'
 import { t as translate } from './locale'
 import { reviewPrompt, tailor } from './ai-tailor'
@@ -148,10 +149,14 @@ export function startTailor(
   open: (doc: Draft) => void,
   origin: HTMLElement,
   exportCopy: (standard: boolean) => void,
+  followSetup: (follow?: FollowSetup) => void,
 ) {
   if (document.getElementById('tailor-copy')) return
+  const carried = takeJob()
+  let samplePost = ''
   const choices = drafts.filter((d) => !d.trashed && !d.kind && !d.sample && !d.needsReview)
   const example = practice()
+  const personal = choices.length > 0
   choices.push(example)
   const dialog = document.createElement('dialog')
   dialog.id = 'tailor-copy'
@@ -161,36 +166,45 @@ export function startTailor(
     <button type="button" class="ui-icon" aria-label="${t('Close', 'Tutup')}" data-exit>${icon('x')}</button></header>
     <ol class="copy-steps">${[t('Job', 'Lowongan'), t('Match', 'Cocokkan'), t('Review', 'Tinjau')].map((s, i) => `<li><span>${i + 1}</span>${s}</li>`).join('')}</ol>
     <section data-stage>
-      <label class="copy-label">${t('Start from', 'CV asal')}<select data-source class="ui-input"></select></label>
+      <label class="copy-label">${t('Resume to tailor', 'CV yang akan disesuaikan')}<select data-source class="ui-input"></select></label>
       <div data-example hidden>
-        <p>${t('Try the steps with sample bullets. Nothing will be saved. To make your own copy, start with a personal resume.', 'Coba langkahnya dengan contoh poin. Tidak ada yang disimpan. Gunakan CV pribadi untuk membuat salinan.')}</p>
+        <h3>${t('Start with your resume', 'Mulai dengan CV Anda')}</h3>
+        <p>${t('Import or create a resume to get a tailored PDF. Your job description stays in this tab during setup.', 'Impor atau buat CV untuk mengunduh PDF yang disesuaikan. Deskripsi lowongan tetap di tab ini selama persiapan.')}</p>
         <div class="copy-actions">
-          <button type="button" class="ui-button" data-sample>${t('Fill sample job', 'Isi contoh lowongan')}</button>
-          <button type="button" class="ui-button" data-new="import-file">${t('Import PDF or Word', 'Impor PDF atau Word')}</button>
-          <button type="button" class="ui-button" data-new="new">${t('New resume', 'CV baru')}</button>
+          <button type="button" class="ui-button ui-primary" data-new="import-file">${icon('upload')}${t('Import PDF or Word', 'Impor PDF atau Word')}</button>
+          <button type="button" class="ui-button" data-new="new">${icon('plus')}${t('New resume', 'CV baru')}</button>
         </div>
       </div>
-      <label class="copy-label">${t('Job description or link', 'Deskripsi atau tautan lowongan')}<textarea id="tailor-post" class="ui-input" rows="5" autocomplete="off" spellcheck="false" placeholder="${t('Paste job text or a Greenhouse, Lever or SmartRecruiters link…', 'Tempel teks lowongan atau tautan Greenhouse, Lever, atau SmartRecruiters…')}"></textarea></label>
+      <div data-no-examples hidden><p>${t('No examples to match yet. Add experience or skills in the editor, or compare privately and write an example.', 'Belum ada contoh untuk dicocokkan. Tambahkan pengalaman atau keahlian di editor, atau bandingkan secara pribadi lalu tulis contoh.')}</p><button type="button" class="ui-button" data-fill>${t('Edit resume and keep job', 'Edit CV dan simpan lowongan di tab ini')}</button></div>
+      <label class="copy-label">${t('Job description or link', 'Deskripsi atau tautan lowongan')}<textarea id="tailor-post" class="ui-input" rows="4" autocomplete="off" spellcheck="false" placeholder="${t('Paste job text or a Greenhouse, Lever or SmartRecruiters link…', 'Tempel teks lowongan atau tautan Greenhouse, Lever, atau SmartRecruiters…')}"></textarea></label>
       <div data-job-scope></div>
       <div data-job-import></div>
       <p role="alert" data-input-error></p>
-      <div class="copy-actions" data-ways>
-        <button type="button" class="ui-button ui-primary" data-compare>${t('Compare on this device', 'Bandingkan di perangkat ini')}${icon('next')}</button>
-        <button type="button" class="ui-button" data-context-start hidden>${icon('spark')}${t('Match my resume with AI', 'Cocokkan CV dengan AI')}</button>
-        <div data-job-ai></div>
+      <div data-practice-note>
+        <strong>${t('Practice with a fictional resume', 'Latihan dengan CV fiktif')}</strong>
+        <p>${t('Try this job or a sample. No credits, saved changes or downloads.', 'Coba lowongan ini atau gunakan contoh. Tanpa kredit, penyimpanan, atau unduhan.')}</p>
       </div>
+      <div class="copy-actions" data-ways>
+        <button type="button" class="ui-button ui-primary" data-compare><span></span>${icon('next')}</button>
+        <button type="button" class="ui-button" data-context-start hidden>${icon('spark')}${t('Match with AI · 1 credit', 'Cocokkan dengan AI · 1 kredit')}</button>
+        <button type="button" class="ui-button ui-quiet" data-sample>${t('Fill sample job', 'Isi contoh lowongan')}</button>
+      </div>
+      <details data-analysis-help><summary>${t('Need help finding the requirements?', 'Perlu bantuan menemukan persyaratan?')}</summary>
+        <p>${t('Extract key lines from the posting without sharing your resume. A valid analysis uses one credit.', 'Temukan persyaratan tanpa mengirim CV Anda. Hasil analisis yang valid memakai satu kredit.')}</p>
+        <div data-job-ai></div>
+      </details>
       <div data-job-local></div>
-      <p class="copy-foot">${icon('lock')}${t('Your original stays unchanged. The posting clears on close. AI is optional and only uses the text you approve.', 'CV asli tetap utuh. Lowongan dihapus saat ditutup. AI bersifat opsional dan hanya menggunakan teks yang Anda setujui.')}</p>
+      <p class="copy-foot">${icon('lock')}${t('Your original stays unchanged. Closing clears the job. Only text you approve goes to AI.', 'CV asli tetap utuh. Lowongan dihapus saat ditutup. AI bersifat opsional dan hanya menggunakan teks yang Anda setujui.')}</p>
     </section>
     <section data-stage hidden>
       <h3 tabindex="-1" data-summary></h3><p data-how></p>
       <div class="copy-actions copy-nav">
         <button type="button" class="ui-button" data-back-job>${icon('back')}${t('Job', 'Lowongan')}</button>
-        <button type="button" class="ui-button ui-primary" data-review>${t('Review copy', 'Tinjau salinan')} <span data-count></span>${icon('next')}</button>
+        <button type="button" class="ui-button ui-primary" data-review><span data-review-label></span> <span data-count></span>${icon('next')}</button>
       </div>
       <div data-context-ai></div>
       <div data-results></div>
-      <button type="button" class="ui-button ui-primary" data-next>${t('Review copy', 'Tinjau salinan')}${icon('next')}</button>
+      <button type="button" class="ui-button ui-primary" data-next><span data-review-label></span>${icon('next')}</button>
     </section>
     <section data-stage hidden>
       <h3 tabindex="-1" data-title></h3>
@@ -220,6 +234,7 @@ export function startTailor(
     </div></aside>`
   const get = <T extends HTMLElement = HTMLElement>(q: string) => $<T>(q, dialog)
   const select = get<HTMLSelectElement>('[data-source]')
+  select.parentElement!.hidden = !personal
   const post = get<HTMLTextAreaElement>('#tailor-post')
   const title = get<HTMLInputElement>('[data-name] input')
   const stages = all('[data-stage]', dialog)
@@ -227,6 +242,9 @@ export function startTailor(
   const results = get('[data-results]')
   const contextHost = get('[data-context-ai]')
   const contextStart = get('[data-context-start]')
+  post.addEventListener('input', () => {
+    get('[data-sample]').hidden = source !== example || !!post.value.trim()
+  })
   let disposeContext: (() => void) | undefined
   function clearContext() {
     disposeContext?.()
@@ -253,7 +271,23 @@ export function startTailor(
     get<HTMLInputElement>('[name=copy-layout]').checked = true
     title.placeholder = source.data.name.slice(0, 69) + t(' – Copy', ' – Salinan')
     lines = bullets(source)
-    contextStart.hidden = !aiAvailable || !lines.length
+    contextStart.hidden = !aiAvailable || !lines.length || source === example
+    get('[data-practice-note]').hidden = source !== example
+    get('[data-ways]').classList.toggle('is-practice', source === example)
+    get('[data-compare] span').textContent =
+      source === example
+        ? t('Practice on this device', 'Latihan di perangkat ini')
+        : t('Compare on this device', 'Bandingkan di perangkat ini')
+    get('[data-no-examples]').hidden = source === example || !!lines.length
+    for (const label of all('[data-review-label]', dialog))
+      label.textContent =
+        source === example ? t('Review practice', 'Tinjau latihan') : t('Review copy', 'Tinjau salinan')
+    if (!$('#dashboard').hidden) {
+      const button = get('[data-fill]')
+      button.dataset.action = 'open-doc'
+      button.dataset.doc = source.id
+    }
+    get('[data-sample]').hidden = source !== example || !!post.value.trim()
     additions.length = 0
     destinations = source.data.sections.flatMap((section) =>
       section.hidden || isText(section.kind)
@@ -273,9 +307,12 @@ export function startTailor(
       el.setAttribute('aria-current', i === n ? 'step' : 'false'),
     )
     dialog.scrollTop = 0
-    ;(n === 0 ? post : $('h3', stages[n])).focus({ preventScroll: true })
+    ;(n === 0 ? (!personal && !post.value ? get('[data-new]') : post) : $('h3', stages[n])).focus({
+      preventScroll: true,
+    })
   }
   const tools = tailor(dialog, post, {
+    allowAI: () => source !== example,
     lines: () => [],
     reset: () => {
       error.textContent = ''
@@ -332,12 +369,28 @@ export function startTailor(
     // comparison. Keep approved new bullets for the copy review.
     additions.splice(0, additions.length, ...additions.filter((item) => item.change))
     results.replaceChildren()
-    for (const row of rows) results.append(card(row, reviewed?.get(row), excerpts))
+    const compact = rows.filter((r) => r.level !== 'instruction').length >= 4
+    let first = true
+    for (const row of rows) {
+      const article = card(row, reviewed?.get(row), excerpts)
+      const label = article.querySelector('label.copy-label')
+      if (compact && label) {
+        const group = document.createElement('details')
+        const summary = document.createElement('summary')
+        group.className = 'copy-requirement'
+        while (article.firstChild && article.firstChild !== label) summary.append(article.firstChild)
+        group.append(summary, ...Array.from(article.childNodes))
+        group.open = first
+        first = false
+        article.append(group)
+      }
+      results.append(article)
+    }
     refreshLines()
   }
   function offerContext(rows: Requirement[]) {
     clearContext()
-    if (!aiAvailable) return
+    if (!aiAvailable || source === example) return
     const { fullName, phone, address, email, website } = source.data.profile
     const originalHeading = get('[data-summary]').textContent
     const sourceId = source
@@ -372,6 +425,7 @@ export function startTailor(
     contextHost.hidden = !disposeContext
   }
   function compare() {
+    if (source === example && !post.value.trim()) get('[data-sample]').click()
     if (tools.focusImport()) return
     const text = tools.inScope()
     if (!text || text.length > 30000 || /^https?:\/\/\S+$/i.test(text)) {
@@ -399,7 +453,7 @@ export function startTailor(
     renders.length = 0
     results.replaceChildren()
     if (origin.isConnected) origin.focus()
-    else $('.review-btn')?.focus()
+    else $('#dashboard:not([hidden]) [data-action=ai-tailor], .review-btn')?.focus()
   }
   const changed = () => [...lines, ...additions].filter((l) => l.change)
   function confirmDiscard(next: () => void) {
@@ -442,7 +496,7 @@ export function startTailor(
   function refreshLines() {
     for (const render of renders) render()
     if (disposeContext) contextHost.hidden = changed().length > 0
-    get('[data-count]').textContent = '(' + changed().length + ')'
+    get('[data-count]').textContent = changed().length ? '(' + changed().length + ')' : ''
   }
   function card(row: Requirement, context?: ContextMatch, excerpts?: Map<number, string>) {
     const card = document.createElement('article')
@@ -542,7 +596,7 @@ export function startTailor(
       if (!line) return
       const fresh = line.added && !line.change
       const fromAI = context?.index != null && lines[context.index] === line
-      rewrite.hidden = !aiAvailable || !!fresh || !!line.qualification
+      rewrite.hidden = source === example || !aiAvailable || !!fresh || !!line.qualification
       editSelf.hidden = !!line.qualification
       const full =
         fresh &&
@@ -661,10 +715,12 @@ export function startTailor(
     const list = get('[data-comparison]')
     list.replaceChildren()
     if (!pending.length)
-      list.textContent = t(
-        'No bullet changes yet. You can still edit your copy after creating it.',
-        'Belum ada perubahan poin. Salinan bisa diedit setelah dibuat.',
-      )
+      list.textContent = demo
+        ? t('No practice edits yet.', 'Belum ada perubahan dalam latihan.')
+        : t(
+            'No bullet changes yet. You can still edit your copy after creating it.',
+            'Belum ada perubahan poin. Salinan bisa diedit setelah dibuat.',
+          )
     for (const line of pending) {
       const article = document.createElement('article')
       article.innerHTML = `<small>${t('Before', 'Sebelum')}</small><p></p><small>${t('After', 'Sesudah')}</small><blockquote class="edited"></blockquote>
@@ -744,6 +800,11 @@ export function startTailor(
       dialog.removeAttribute('aria-busy')
     }
   }
+  get('[data-fill]').onclick = () => {
+    holdJob(post.value, followSetup, source.id)
+    close()
+    if ($('#dashboard').hidden) $('.review-btn')?.focus()
+  }
   get('[data-compare]').onclick = compare
   contextStart.onclick = () => {
     compare()
@@ -771,12 +832,16 @@ export function startTailor(
       'Order processing required.\nCustomer service preferred.\nSubmit a PDF.',
       'Pengolahan pesanan wajib.\nLayanan pelanggan diutamakan.\nKirim PDF.',
     )
+    samplePost = post.value
     post.dispatchEvent(new Event('input'))
     post.focus()
   }
   for (const btn of all('[data-new]', dialog)) {
     btn.dataset.action = btn.dataset.new
-    btn.onclick = close
+    btn.onclick = () => {
+      if (post.value && post.value !== samplePost) holdJob(post.value, followSetup)
+      close()
+    }
   }
   post.onkeydown = (e) => {
     if (e.key === 'Enter' && !e.isComposing && (e.ctrlKey || e.metaKey)) {
@@ -784,7 +849,11 @@ export function startTailor(
       compare()
     }
   }
-  select.onchange = updateSource
+  select.onchange = () => {
+    updateSource()
+    get<HTMLDetailsElement>('[data-analysis-help]').open = false
+    tools.refreshAI()
+  }
   dialog.oncancel = (e) => {
     e.preventDefault()
     if (!discard.hidden) stay()
@@ -810,6 +879,11 @@ export function startTailor(
   document.body.append(dialog)
   updateSource()
   tools.attach()
+  if (carried) {
+    post.value = carried
+    post.dispatchEvent(new Event('input'))
+    post.setSelectionRange(0, 0)
+  }
   dialog.showModal()
   stage(0)
 }

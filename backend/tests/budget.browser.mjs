@@ -163,6 +163,7 @@ test('approved job import through signed analysis and rewrite to an independent 
   await flow.locator('[data-load]').click()
   await flow.locator('[data-use]').click()
   assert.equal(lookups, 1)
+  await flow.locator('[data-analysis-help] summary').click()
   const analyze = flow.locator('[data-job-ai]')
   await analyze.locator('.ai-start').click()
   await analyze.locator('textarea').fill(quote)

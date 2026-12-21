@@ -69,6 +69,8 @@ export function library(hooks: Hooks) {
   function setBusy(value: boolean) {
     busy = value
     editor.inert = value
+    const bar = $('#return-job')
+    if (bar) bar.inert = value
     editor.setAttribute('aria-busy', String(value))
   }
   const file = $<HTMLInputElement>('#backup-file')
@@ -83,9 +85,11 @@ export function library(hooks: Hooks) {
   let started = false
   let currentPath = ''
   let currentId: string | undefined
+  let returnJob: import('./tailor-return').FollowSetup | undefined
   // Browser history stores only an internal key and navigation state. Back must resolve a fresh,
   // live revision, even if another tab has switched the active document.
-  function route(id?: string, letter = false) {
+  function route(id?: string, letter = false, fresh = false) {
+    returnJob?.(id, letter, fresh)
     const path = id ? '/editor/' : '/dashboard/'
     const push = started && !navigating && currentPath !== path
     history[push ? 'pushState' : 'replaceState']({ id, view, trash, letter }, '', path)
@@ -108,10 +112,10 @@ export function library(hooks: Hooks) {
   let selected = 'classic'
   let busy = false
 
-  const open = (doc: Draft, focus = false, letter = false) => {
+  const open = (doc: Draft, focus = false, letter = false, fresh = false) => {
     letter ||= doc.kind === 'letter'
     if ((view === 'letters' && !letter) || (view === 'resumes' && doc.kind)) view = 'all'
-    route(doc.id, letter)
+    route(doc.id, letter, fresh)
     setBusy(false)
     session.attach(doc)
     $('#example').hidden = !doc.sample
@@ -190,7 +194,7 @@ export function library(hooks: Hooks) {
       recovery()
       return
     }
-    open(saved, focus)
+    open(saved, focus, false, true)
   }
   async function importResume(data: Resume) {
     if (busy) return false
@@ -299,7 +303,9 @@ export function library(hooks: Hooks) {
       case 'ai-tailor':
         if (await ready()) {
           const { startTailor } = await import('./tailor-copy')
-          startTailor(desk.hidden ? [session.draft] : listed.drafts, open, el, hooks.exportCopy)
+          startTailor(desk.hidden ? [session.draft] : listed.drafts, open, el, hooks.exportCopy, (follow) => {
+            returnJob = follow
+          })
         }
         return
       case 'profile':
@@ -551,6 +557,7 @@ export function library(hooks: Hooks) {
       case 'forget':
         if (!listed.snapshot) return
         await tools!.forget(listed.snapshot)
+        returnJob?.(undefined, true)
         listed = { drafts: [], snapshot: { drafts: [] } }
         await showLibrary({ tab: 'all' })
         toast('Local data cleared.')
@@ -698,6 +705,7 @@ export function library(hooks: Hooks) {
     run,
     importResume,
     setLetter(letter: boolean) {
+      if (letter) returnJob?.(undefined, true)
       currentLetter = letter
       history.replaceState({ ...history.state, letter }, '', currentPath)
     },

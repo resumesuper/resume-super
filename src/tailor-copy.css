@@ -272,7 +272,149 @@
 #tailor-copy [data-name] {
   margin-block: 20px;
 }
-#tailor-copy [data-ways] [data-job-ai] {
+#tailor-copy [data-analysis-help]:not(:has(.ai-start)) {
+  display: none;
+}
+#tailor-copy [data-analysis-help] > summary {
+  color: var(--ui-teal);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  padding-block: 12px;
+}
+#tailor-copy [data-practice-note] {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ui-line);
+  color: var(--ui-ink);
+}
+#tailor-copy [data-example] h3 + p {
+  margin-top: 6px;
+}
+#tailor-copy [data-ways].is-practice [data-compare] {
+  background: var(--ui-mint);
+  color: var(--ui-teal);
+  border-color: transparent;
+}
+#tailor-copy [data-example] .ui-primary svg {
+  width: 18px;
+  height: 18px;
+}
+#tailor-copy .copy-requirement > summary {
+  display: block;
+  cursor: pointer;
+  position: relative;
+  padding-right: 22px;
+  scroll-margin-top: 78px;
+}
+#tailor-copy .copy-requirement > summary::-webkit-details-marker {
+  display: none;
+}
+#tailor-copy .copy-requirement > summary::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--ui-blue);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+#tailor-copy .copy-requirement[open] > summary::after {
+  transform: rotate(225deg);
+  top: 9px;
+}
+#tailor-copy article:has(> .copy-requirement[open]) {
+  border-color: var(--ui-blue);
+}
+#tailor-copy [data-context-ai] .ai-start[aria-expanded='true'] {
+  background: transparent;
+  font-size: 13px;
+}
+#tailor-copy [data-context-ai] .ai-box {
+  margin-top: 0;
+}
+#tailor-copy [data-context-ai] .ai-box p {
+  margin: 0;
+  font-size: 13px;
+}
+#tailor-copy [data-context-ai] .ai-box .ai-explain {
+  color: var(--ui-ink);
+  font-weight: 600;
+}
+#tailor-copy [data-context-ai] .ai-box {
+  gap: 10px;
+}
+#tailor-copy .copy-steps {
+  margin-bottom: 14px;
+}
+#tailor-copy .copy-actions button {
+  scroll-margin-top: 76px;
+}
+@media (max-width: 510px) {
+  #tailor-copy [data-ways] > button,
+  #tailor-copy [data-example] button {
+    width: 100%;
+  }
+  #tailor-copy [data-example] {
+    padding: 10px;
+  }
+  #tailor-copy .copy-steps {
+    margin-bottom: 10px;
+  }
+  #tailor-copy [data-context-ai] .ai-box {
+    padding: 10px;
+  }
+  #tailor-copy article {
+    padding: 12px;
+  }
+}
+#return-job {
+  background: var(--ui-mint);
+  color: var(--ui-teal);
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font: 600 13px/1.3 var(--ui-font);
+  border-bottom: 1px solid #b8ddd6;
+}
+#return-job button {
+  color: var(--ui-teal);
+  font: inherit;
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  min-width: 40px;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#return-job svg {
+  height: 18px;
+  width: 18px;
+}
+@media screen {
+  #return-job ~ #dashboard {
+    height: calc(100dvh - 44px);
+  }
+  body:not(.previewing):not(:has(#fit-status, #resume.letter)) #return-job ~ main {
+    height: calc(100dvh - var(--bar) - 44px);
+  }
+}
+body.previewing #return-job,
+body:has(#fit-status, #resume.letter):has(#dashboard[hidden]) #return-job {
+  display: none;
+}
+@media print {
+  #return-job {
+    display: none;
+  }
+}
+#tailor-copy [data-job-ai] {
   margin: 0;
   min-width: 0;
 }

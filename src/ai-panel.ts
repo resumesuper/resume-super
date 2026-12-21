@@ -99,6 +99,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     release()
     release = () => {}
     trigger.setAttribute('aria-expanded', 'false')
+    if (options.context) trigger.innerHTML = icon('spark') + escape(options.label)
     box.hidden = true
     options.context?.expanded(false)
     box.replaceChildren()
@@ -113,6 +114,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
   function open() {
     if (disposed) return
     trigger.setAttribute('aria-expanded', 'true')
+    if (options.context) trigger.textContent = t('Compare privately instead', 'Bandingkan secara pribadi')
     box.hidden = false
     options.context?.expanded(true)
     const dialog = root.closest('dialog')
@@ -173,6 +175,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     const status = $('.ai-status', box)
     const result = $('.ai-out', box)
     const auth = $('.ai-auth', box)
+    if (options.context) $('[data-context-request]', box).before(auth)
     const run = $<HTMLButtonElement>('[data-generate]', box)
     const cancel = $<HTMLButtonElement>('[data-cancel]', box)
     const check = $<HTMLButtonElement>('[data-balance]', box)

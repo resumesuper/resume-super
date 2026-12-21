@@ -6,7 +6,30 @@ const copy = (page: Page) => page.locator('#tailor-copy')
 const panel = (page: Page) => copy(page).locator('[data-context-ai]')
 const cards = (page: Page) => copy(page).locator('[data-results] article')
 
-async function practice(page: Page) {
+async function personal(page: Page, id = false) {
+  await page.goto('/editor/?start=blank')
+  await page.locator('[data-action=start-work]').click()
+  const bullets = page.locator('#resume [data-kind=work] .bullet .body')
+  await bullets
+    .first()
+    .fill(
+      id
+        ? 'Memeriksa 24 pesanan setiap pagi.'
+        : 'I was responsible for checking 24 orders every morning and recording changes in a spreadsheet.',
+    )
+  await bullets.first().press('End')
+  await bullets.first().press('Enter')
+  await bullets
+    .nth(1)
+    .fill(
+      id
+        ? 'Melayani pembeli di toko.'
+        : 'I helped customers find products and also restocked 12 shelves before closing.',
+    )
+  await expect(page.locator('#status')).toHaveText(id ? 'Disimpan lokal' : 'Saved locally')
+}
+async function startMatching(page: Page) {
+  await personal(page)
   await page.goto('/dashboard/?tailor=1')
   await copy(page).locator('#tailor-post').fill(job)
   await copy(page).locator('[data-context-start]').press('Enter')
@@ -86,7 +109,7 @@ test('only the checked, redacted lines leave a real draft after consent and sign
 
 test('invalid selections cannot be shared and a failed request can continue privately', async ({ page }) => {
   const calls = await mockAI(page, { firstError: 'ai_unavailable' })
-  await practice(page)
+  await startMatching(page)
   await signInAI(page)
   const ai = panel(page)
   const examples = ai.locator('[data-context-example]')
@@ -120,7 +143,7 @@ test('changing a pending comparison cancels its result and a new selection needs
 }) => {
   const options = { matches: [1], delay: 600 }
   const calls = await mockAI(page, options)
-  await practice(page)
+  await startMatching(page)
   await signInAI(page)
   const ai = panel(page)
   const consent = ai.locator('[data-context-consent]')
@@ -144,15 +167,18 @@ test('changing a pending comparison cancels its result and a new selection needs
   expect(calls.map((c) => c.requirements)).toEqual([[job], [updated]])
 })
 
-test('an Indonesian phone user can review a match and a gap without saving the practice resume', async ({
+test('an Indonesian phone user can review a match and a gap and keep the source unchanged', async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 320, height: 600 })
   await page.addInitScript(() => localStorage.setItem('resumesuper:language', 'id'))
   const calls = await mockAI(page, { matches: [1, 0] })
+  await personal(page, true)
+  await page.setViewportSize({ width: 320, height: 600 })
   await page.goto('/dashboard/?tailor=1')
   const flow = copy(page)
-  await flow.locator('[data-sample]').click()
+  await flow
+    .locator('#tailor-post')
+    .fill('Pengolahan pesanan wajib.\nLayanan pelanggan diutamakan.\nKirim PDF.')
   await flow.locator('[data-compare]').click()
   const ai = panel(page)
   await ai.locator('.ai-start').click()
@@ -172,8 +198,8 @@ test('an Indonesian phone user can review a match and a gap without saving the p
   expect(await flow.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
   await flow.locator('[data-review]').click()
   await expect(flow.locator('[data-directions]')).toContainText('Kirim PDF.')
-  await flow.locator('[data-finish]').click()
-  await expect(page.locator('.doc-main')).toHaveCount(0)
+  await flow.locator('[data-exit]').click()
+  await expect(page.locator('.doc-main')).toHaveCount(1)
   expect(calls).toHaveLength(1)
   expect(calls[0].language).toBe('id')
   expect(JSON.stringify(calls)).not.toContain('Kirim PDF.')
@@ -181,7 +207,7 @@ test('an Indonesian phone user can review a match and a gap without saving the p
 
 test('an approved new example survives sign-out without keeping AI matches', async ({ page }) => {
   const calls = await mockAI(page, { matches: [0] })
-  await practice(page)
+  await startMatching(page)
   await signInAI(page)
   await panel(page).locator('[data-context-consent]').check()
   await panel(page).locator('[data-generate]').click()
@@ -204,7 +230,7 @@ test('an approved new example survives sign-out without keeping AI matches', asy
 
 test('a malformed result cannot select text outside the consented subset', async ({ page }) => {
   const calls = await mockAI(page, { matches: [2] })
-  await practice(page)
+  await startMatching(page)
   await signInAI(page)
   const ai = panel(page)
   await ai.getByRole('checkbox', { name: /^Example 2/ }).uncheck()

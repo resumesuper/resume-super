@@ -35,7 +35,7 @@ function instruction(quote: string) {
     if (/^(?:portfolio|portofolio|cv|r[eé]sum[eé]|cover letter)\b/i.test(quote)) return true
     if (/^(?:pdf|docx?)(?: (?:or|atau) (?:pdf|docx?))?(?: only| saja)[.!]?$/i.test(quote)) return true
     if (
-      /^(?:please |silakan |harap |mohon )?(?:send|submit|attach|upload|email|kirim(?:kan)?|unggah|lampirkan) (?:(?:a|one|single|satu|berkas|file) ){0,3}(?:pdf|docx?)(?: files?)?(?:\s+(?:by|via|to|before|only|melalui|ke|sebelum|paling lambat)\b|[.!?]?$)/i.test(
+      /^(?:please |silakan |harap |mohon )?(?:send|submit|attach|upload|email|kirim(?:kan)?|unggah|lampirkan) (?:(?:a|your|one|single|satu|berkas|file) ){0,3}(?:pdf|docx?)(?: files?| Anda)?(?:\s+(?:by|via|to|before|only|melalui|ke|sebelum|paling lambat)\b|[.!?]?$)/i.test(
         quote,
       )
     )

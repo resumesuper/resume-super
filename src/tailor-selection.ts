@@ -48,7 +48,7 @@ export function prepareSelection(
   const redact = redactor(personal, marker)
   host.classList.add('tailor-selection')
   host.innerHTML = `
-    <p>${t('Review each checked line. Remove names and private details we missed. Edits here only change what you send.', 'Periksa setiap baris yang dicentang. Hapus nama dan data pribadi yang terlewat. Perubahan di sini hanya berlaku untuk teks yang akan dikirim.')}</p>
+    <p>${t('Check each line and remove private details. Edits here won’t change your resume.', 'Cek tiap baris dan hapus data pribadi. Perubahan di sini tidak mengubah CV Anda.')}</p>
     <fieldset><legend>${t('Job requirements', 'Persyaratan kerja')} <span></span></legend></fieldset>
     <fieldset><legend>${t('Resume examples', 'Contoh dari CV')} <span></span></legend></fieldset>
     <div class="selection-total"></div>

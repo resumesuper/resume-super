@@ -18,6 +18,7 @@ type Options = {
   lines: () => Evidence[]
   reset: () => void
   review?: (rows: Requirement[], fromAI: boolean) => void
+  allowAI?: () => boolean
   keep?: (line: Evidence) => void
 }
 const say = (en: string, id: string) => (document.documentElement.lang === 'id' ? id : en)
@@ -198,7 +199,7 @@ export function tailor(root: HTMLElement, input: HTMLTextAreaElement, options: O
     options.reset()
   }
   function connectAI() {
-    if (active && excerpt) {
+    if (active && excerpt && options.allowAI?.() !== false) {
       const original = input.value
       const selected = excerpt
       releaseAI = mountAI(ai, {
@@ -349,6 +350,10 @@ export function tailor(root: HTMLElement, input: HTMLTextAreaElement, options: O
     attach,
     detach,
     clear,
+    refreshAI: () => {
+      reset()
+      connectAI()
+    },
     inScope: () => excerpt,
     focusImport: () => {
       if (!linkOnly.test(input.value.trim())) return false

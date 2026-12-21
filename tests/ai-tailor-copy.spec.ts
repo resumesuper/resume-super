@@ -67,6 +67,7 @@ test('homepage to Greenhouse, redacted analysis, approved rewrite and PDF copy k
   await flow.locator('[data-use]').click()
   await expect(flow.locator('#tailor-post')).toHaveValue('Clerk\n' + quote)
   expect(jobs).toEqual(['https://boards-api.greenhouse.io/v1/boards/demo/jobs/76543'])
+  await flow.locator('[data-analysis-help] summary').click()
   const ai = flow.locator('[data-job-ai]')
   await ai.locator('.ai-start').click()
   await ai.locator('textarea').fill(quote)
@@ -175,6 +176,7 @@ test('Back keeps the selected role and redactions, and reopening a result uses n
     .fill('Role: Clerk\nContact Mira.\n' + quote + '\nRole: Designer\nMake posters.')
   const role = flow.locator('[data-job-scope] select')
   await role.selectOption({ index: 1 })
+  await flow.locator('[data-analysis-help] summary').click()
   const ai = flow.locator('[data-job-ai]')
   await ai.locator('.ai-start').click()
   await ai.locator('textarea').fill(quote)
@@ -457,6 +459,7 @@ test('long postings can be shortened locally without restoring redactions or usi
   const original =
     'Team introduction. '.repeat(150) + '\nDo not send this marker.\n' + quote + '\nContact jobs@example.org.'
   await flow.locator('#tailor-post').fill(original)
+  await flow.locator('[data-analysis-help] summary').click()
   const ai = flow.locator('[data-job-ai]')
   await ai.locator('.ai-start').click()
   const input = ai.locator('textarea')
@@ -497,6 +500,7 @@ test('a possible match from bilingual wording needs confirmation and stays local
   const flow = box(page)
   const excerpt = 'Wildlife census experience preferred.'
   await flow.locator('#tailor-post').fill(excerpt)
+  await flow.locator('[data-analysis-help] summary').click()
   await flow.locator('[data-job-ai] .ai-start').click()
   await signInAI(page)
   await flow.locator('[data-generate]').click()
