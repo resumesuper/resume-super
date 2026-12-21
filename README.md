@@ -39,17 +39,28 @@ The interview uses short rules and follow-up questions in English and Indonesian
 
 ## Optional AI tools
 
-The [local Worker](backend/README.md#local-worker-with-real-ai) supports five actions in English and Indonesian. Start the Worker on `http://127.0.0.1:18787` and open the [editor](http://127.0.0.1:5173/). Open an AI control, sign in with Google, check the inputs and select **Generate**. Signing in checks your remaining allowance. All five actions share three attempts per Google account per UTC day. Failed generations can consume an attempt.
+Try the [interactive example](http://127.0.0.1:5173/#ai) first. Swap between two jobs, edit the suggested line and preview it. The examples are written in advance. They use no attempts and never change your documents.
 
-| Where | What to try | What goes to Workers AI |
+For live AI, start the [local Worker](backend/README.md#local-worker-with-real-ai) on `http://127.0.0.1:18787`. Choose **Sign in** in [My documents](http://127.0.0.1:5173/dashboard/) or the editor. The account menu shows your remaining attempts, local reset time and **Sign out**. You can also sign in inside an AI tool. Google sign-in only checks the allowance. All five tools share three attempts per verified account per UTC day. Failed generations can consume an attempt. The session stays in this tab for up to an hour and ends on reload. It never syncs drafts.
+
+### Tailor for a job
+
+1. Open [Tailor for a job](http://127.0.0.1:5173/dashboard/?tailor=1) from the homepage, dashboard or editor. Choose a saved resume or practice with a fictional one. Practice clears when you finish.
+2. Paste the posting or review an imported public Greenhouse listing. Select one role when prompted. Choose **Compare on this device** or review and redact the job excerpt before asking AI to analyze it.
+3. Check possible matches against your visible bullets. Choose a different example, skip a requirement, edit privately or ask for one rewrite. Compare the original with the editable suggestion. Only changes you approve go into the review.
+4. Choose **Review copy**, undo any unwanted changes and name the new resume. Choose **Create copy** or **Create copy & download PDF**. The new document keeps the design and hidden sections. The source, paired letter and job posting stay separate. If another tab changed the source, reopen the latest version before making the copy.
+
+### Five signed-in tools
+
+| Where | What to try | What goes to the Worker |
 |---|---|---|
 | **Guide me** at the optional follow-up, or **Writing help → Action verbs** | **Ask AI for a question** gives two prompts. **Another question** switches between them for free. Type a real detail and review it before adding it. | Task, setting and language |
-| **My profile → Find matches** or **Review → Compare a job description** | **Analyze requirements with AI** labels up to six quoted passages. Compare possible evidence locally. Review exclusions before filtering a copy and use **Undo filter** if needed. | The editable job excerpt and language |
+| **Tailor for a job**, **My profile → Find matches** or **Review → Compare a job description** | **Analyze requirements with AI** labels up to six quoted passages. Compare possible evidence locally. In My profile, review exclusions before filtering a copy and use **Undo filter** if needed. | The editable job excerpt and language |
 | **Cover letter → Plan your letter** | **Plan with AI** suggests opening, example and closing questions. A paired resume can supply a private reminder. Only your approved paragraphs are appended. | Field of work, task and language |
 | **Template studio → Profession** | When a search has no matches, **Suggest professions with AI** offers up to two related section arrangements. The search, title and chosen design stay in place. | Task, setting and language |
-| **Bullet menu → Rewrite with AI**, **Writing help** or a matching bullet in **Review → Compare a job description** | Edit the text to share, check the consent box and choose **Generate**. Compare **Before** and **After**, edit the suggestion and choose **Use rewrite** or **Keep original**. | One reviewed bullet, optional job requirement and language |
+| **Rewrite with AI** in Tailor for a job, a bullet menu, Writing help or Review | Edit the lines to share, check the consent box and choose **Generate**. Compare **Before** and **After**, edit the suggestion and choose **Use rewrite** or **Keep original**. | One reviewed bullet, optional job requirement, language and consent |
 
-**Before rewriting**, remove names, links, contact details and anything confidential from both fields. Changing either field or the language clears consent. The original stays in the editor until you approve. Check any details you removed for privacy, the facts, numbers and who did the work. If the wording loses links or formatting you must approve that too. Undo restores the original. From the phone editing sheet, finish with **Done** or discard with **Cancel**.
+**Before rewriting**, remove names, links, contact details and anything confidential from both fields. Changing either field or the language clears consent. The Worker passes the model your reviewed bullet and up to six words the bullet shares with the requirement. Check the facts, numbers and who did the work. Restore any private details locally in **After**. If the wording loses links or formatting, you must approve that too. A rejected suggestion may still use an attempt. You can always edit privately. Direct edits support Undo. From the phone editing sheet, finish with **Done** or discard with **Cancel**.
 
 **Import Greenhouse link** is a separate, optional network request. **Load job** contacts the public [Greenhouse Job Board API](https://docs.greenhouse.io/job-board.html) with the board and job ID. Tracking parameters are dropped. Check the editable preview before replacing your text. Paste works for unsupported links. Importing uses no AI allowance.
 

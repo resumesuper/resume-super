@@ -2,7 +2,7 @@
 
 [Feature tracker](AI.md) · [Research and costs](AI-RESEARCH.md) · [Current app](../../README.md#three-ways-to-get-started) · [Delivery](DELIVERY.md#guest-flow-audit)
 
-**Decision · 20 December 2026.** Everyone gets the full local workflow. **Every live AI action requires a signed-in account.** Offer extra help where a writer gets stuck, with the existing action still visible. Signing in alone checks the allowance. It never starts generation, shares a document or changes a draft.
+**Decision · 21 December 2026.** Everyone gets the full local workflow. **Every live AI action requires a signed-in account.** Offer extra help where a writer gets stuck, with the existing action still visible. Signing in alone checks the allowance. It never starts generation, shares a document or changes a draft.
 
 The [local pilot](../../README.md#optional-ai-tools) uses a Google ID token and a shared allowance of three attempts per UTC day. The only resume text eligible for inference is a single bullet that the writer reviews, can redact and explicitly agrees to share for one rewrite. A requirement from the posting is optional. A public Greenhouse lookup and job excerpt analysis are separate requests. Letter text, surrounding fields, typed answers, search terms and files stay on-device. See the [tracker](AI.md) for current status. There is no public deployment.
 
@@ -20,11 +20,12 @@ Before the pilot, an isolated Chrome walkthrough used a fictional first-time app
 
 ## Where help belongs
 
-This table describes the design goals for each surface. See the [feature tracker](AI.md) for implementation status. The baseline stays available to **both** account states. Guests can finish without seeing a login dialog. Sign-in appears inside each AI control, away from Next, Create and Download.
+The [feature tracker](AI.md) records what is implemented. Guests can finish without seeing a login dialog. The dashboard and editor have an account button. Individual AI tools also offer sign-in where needed.
 
 | Existing surface | Guest and signed-in baseline | Optional signed-in addition |
 |---|---|---|
-| Home, setup and My documents | Start blank, import, start guided, try a profession, open existing work or return to editing. | No automatic AI. Put account controls outside **My profile**, which points to a local source resume. No “sync” or cloud recovery implication. |
+| Home, setup and My documents | Start blank, import, start guided, try a profession, practice with the interactive example, open existing work or return to editing. | The homepage links to the account dialog. **Sign in** and **AI account** are separate from **My profile**, which points to a local source resume. |
+| Tailor for a job | Paste a posting or confirm a public Greenhouse import, compare locally, edit a visible bullet and review an independent copy before saving or downloading it. | F02 labels quoted requirements. F05 rewrites one reviewed bullet. A request for one never starts the other. |
 | Homepage examples and dashboard layout guides | Browse fictional applications, enlarge a resume or letter guide and choose a layout without creating a draft. | Keep browsing local. Carry a chosen profession into Guide me. Use F01 there only if requested. Never turn a sample applicant’s details into suggested personal claims. |
 | Guide me → Goal and Experience | Choose a role or skip. Describe paid work, family work, a project, volunteering or study. The live page follows the writer. | **Ask AI for a question** at the optional follow-up, after the writer has tried describing a task. Keep the six-part sequence and existing preview. See F01 below. |
 | Guide me → wording, Education, Skills, Contact and Review | Edit, use the local suggestion, keep original words, select mentioned skills and review before creating. A study-only start can skip experience. | Reuse a question about a class project if requested. No inferred skills, contact analysis, mandatory answer or automatic rewrite. |
@@ -40,6 +41,13 @@ This table describes the design goals for each surface. See the [feature tracker
 | Cover letter → Letter body | Write from scratch, use an example or reuse saved text. A standalone letter has its own details. | **Plan with AI** offers a short outline. Choose an example locally and write the paragraph. F03. |
 | Import, design, preview and output | Review detected fields before creation. Try layouts and spacing, check PDF order and export the chosen file. | No AI during file handling. After import, ordinary Writing help is available. If shortening for page fit removes the last supporting line, reuse the active comparison to warn locally. Keep the warning outside the document and allow export. |
 | Versions, backups, Trash, conflicts and restore | Recover local work, check revisions and transfer a backup without an account. | No AI. Account changes never clear local drafts or authorize a restore or overwrite. |
+
+## A09 · Tailor a copy
+
+1. Pick a source resume. The editor starts with the open one. The dashboard lists eligible personal resumes. Practice uses fictional examples and creates no document.
+2. Pick the role or passage to work on. Compare locally or redact an excerpt before generating an analysis. Returning to the job step retains the same selection and redactions. Reopen the result without another request. Changing the input clears stale results.
+3. Match each quote to a visible bullet. Skip, choose a different bullet, edit privately or request a rewrite. The same bullet can support several requirements. Approved edits remain provisional until the copy is saved.
+4. Review all changes, keep or revert each one and choose a name. Saving checks the original revision and reserves a distinct name together. A changed source blocks creation. The separate resume keeps the design and hidden sections, excludes the paired letter and never stores the posting. The PDF uses normal export checks. Back and Escape protect pending changes within the app.
 
 ## Five pilot interactions
 
@@ -77,11 +85,13 @@ Try local aliases in Template studio first. If there is no suitable match, let t
 ### F05 · Review one rewrite
 
 1. Start with a nonempty bullet on the open resume. Show the exact plain text to share, a separately editable optional job requirement, and the language. A public posting lookup or analysis gives no permission to send a bullet. Do not attach other fields or link targets.
-2. Ask the writer to remove confidential details. Require a fresh checkbox and **Generate** for each attempt. Any input or language change clears consent. A failed or discarded response does not trigger another request.
+2. Ask the writer to remove confidential details. Require a fresh checkbox and **Generate** for each attempt. The Worker checks the requirement and sends the model only the reviewed bullet and up to six shared words. Any input or language change clears consent. A failed or discarded response does not trigger another request.
 3. Show the original line beside an editable suggestion. Check responsibilities, quantities, tools and any redacted details. The writer can restore private details locally in **After**. Reattach only formatting with a clear destination and require approval for loss.
 4. **Keep original** discards the proposal. **Use rewrite** changes only the bound bullet. On phones, **Use in phone editor** changes the pending text, with **Done** or **Cancel** still available. Undo restores the committed line. Discard unapproved output when the session ends.
 
 ## Access and interruption rules
+
+Open **Sign in** from My documents or the editor. A homepage link only opens the local dialog. Loading Google requires an explicit action. **AI account** shows the shared remaining attempts, reset in local time and sign-out. The session stays in memory for at most an hour and ends on reload. Tabs share invalidation signals where supported. Tokens, writing and account details never travel over that channel.
 
 | State | Expected behavior |
 |---|---|

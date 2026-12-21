@@ -2,9 +2,29 @@
 
 [Roadmap](../../ROADMAP.md) · [M2 acceptance criteria](M2.md) · [Test protocol](VALIDATION.md)
 
-**20 December 2026 · Local development build**
+**21 December 2026 · Local development build**
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
+
+## Guided tailoring and sign-in
+
+The [homepage example](http://127.0.0.1:5173/#ai) shows two ways to present the same fictional experience. Switching roles, editing and previewing use no requests. The [account dialog](../../src/ai-account.ts) opens from My documents or the editor. Its allowance and reset time come from the Worker. Google login checks the allowance and enables optional generation for up to an hour in that tab. Reload and sign-out end the session. Nothing syncs to an account.
+
+**Tailor for a job.** The [guided workflow](../../src/tailor-copy.ts) takes a pasted description or a confirmed public Greenhouse import. The writer selects one role or passage, then compares on-device or reviews the excerpt for a separate AI request. A match points to a visible bullet. Each proposed edit needs approval. Going back to the same job retains redactions and provides access to the existing analysis without another generation. Review allows removing individual changes before saving an independent resume or saving and downloading its PDF. The original revision and new name are checked in the same transaction. The copy preserves hidden sections, omits a paired letter and excludes the posting. Practice creates no draft.
+
+**Real model and local integration.** The dedicated ResumeSuper account showed Workers Free. An isolated Chrome run with a signed fictional identity used the Worker in Miniflare, the SQLite allowance ledger and two real Granite calls on that account. The test substituted the identity provider and connected the test AI binding to the Workers AI API for exactly the two expected fictional inputs. Both requests returned 200. Analysis used about 0.46 neurons and the rewrite used 0.48. The balance went from three to one. The approved line appeared in the exported PDF, the posting stayed out and the original reopened unchanged after sign-out. This run used a separate test ledger. It did not consume personal login attempts.
+
+The regular development site opened the isolated Google sign-in frame and completed the guest practice path in personal Chrome. Browser approval review blocked access to the Google account picker, so this round did not complete the new path with a real Google identity. See the [earlier live login and Greenhouse checks](#ai-editor-integration). We did not use company accounts, change the existing paid plan or enable public hosting.
+
+**Rewrite quality.** At `96b1a00` all 59 backend checks passed. The [bilingual trial](AI-RESEARCH.md#bilingual-rewrite-checks) used the same twelve fictional inputs three times during revision. The final round showed four English and two Indonesian edits for review. Six were withheld, including a valid paraphrase. The Worker now sends the reviewed bullet and up to six shared words to the model. The optional requirement goes to the Worker for validation and word selection. Checks can still miss factual changes. Editing privately remains available when a generation fails.
+
+**Interface checks.** The [homepage](../../tests/home-ai.spec.ts), [account](../../tests/ai-account.spec.ts) and [copy](../../tests/ai-tailor-copy.spec.ts) tests use simulated external services. They cover mobile layouts, keyboard use, sign-in interruption, shared attempts, redaction, consent, approval, cancellation, competing revisions and text read from an actual PDF. A touch regression exposed clipping of the example name at tablet widths. Keeping the home icon in place of the full wordmark at intermediate sizes fixed it. A separate Chrome sweep checked the toolbar and example name at 32 widths from 320 to 1,440 CSS pixels, in English and Indonesian, signed out and with a simulated balance. The compact account button retains an accessible name. Storage and backup dialogs now load on demand. Cold Chrome sessions loaded 33,785 gzip bytes of initial JavaScript on the homepage, 49,327 on the dashboard and 44,234 in the example editor. All three fit the 50,000-byte budget.
+
+**Verification.** At `bf78dcd`, `npm run verify` passed formatting, TypeScript, the build and all 770 browser tests. Chrome passed 376, WebKit 197 and Firefox 197. This includes reading order and page breaks for all 82 designs in Chrome. On the usual local ports, the Worker allowed the app’s preflights and refused unsigned quota reads and generation requests on all five routes.
+
+**Performance.** The final `npm run measure` used five isolated Chrome runs at 390 × 844 with a 4× CPU slowdown and throttled network. Median times were 853 ms for home, 985 ms for the dashboard, 613 ms for the example editor and 201 ms to the first field after starting. First and repeat PDF downloads took 1,784 and 351 ms. The 95th percentile of 100 edits was 22.1 ms.
+
+**Remaining work.** Physical devices, new applicant sessions and unseen bilingual examples remain open. The [validation tasks](VALIDATION.md#guided-tailoring-and-sign-in) cover those limits. A deployment, public authentication, paid services and spending decisions are outside this pilot.
 
 ## Who owns what
 
@@ -83,7 +103,7 @@ Default initial JavaScript measured 24,153 gzip bytes on the homepage, 43,685 in
 
 **20 December 2026 · Local pilot.** The [tracker](AI.md) now includes five signed-in actions. F05 is the only action that accepts resume text. Public hosting, paid inference and a standalone account control remain deferred.
 
-**Rewrite one bullet.** Open the bullet menu, Writing help or a matching example in Review. The [editor](../../src/ai-rewrite.ts) previews the plain text and optional requirement, accepts redactions and requires fresh consent after any change or submission. Only the reviewed fields, language and consent flag go in the request body. The [Worker](../../backend/src/rewrite.ts) supplies the language-specific instructions and passes the two text values to the model. The writer compares the original with an editable proposal and chooses whether to use it. Uniquely matched phrases can keep their formatting. Ambiguous formatting or link loss needs separate approval. The phone sheet still offers Done and Cancel. Unapproved proposals are discarded on sign-out or expiry.
+**Rewrite one bullet.** Open the bullet menu, Writing help or a matching example in Review. The [editor](../../src/ai-rewrite.ts) previews the plain text and optional requirement, accepts redactions and requires fresh consent after any change or submission. Only the reviewed fields, language and consent flag go in the request body. This earlier Worker passed both text values to the model. The [current pilot](#guided-tailoring-and-sign-in) restricts the requirement context. The writer compares the original with an editable proposal and chooses whether to use it. Uniquely matched phrases can keep their formatting. Ambiguous formatting or link loss needs separate approval. The phone sheet still offers Done and Cancel. Unapproved proposals are discarded on sign-out or expiry.
 
 **Local tools for guests and signed-in writers**
 

@@ -2,7 +2,22 @@
 
 [Feature tracker](AI.md) · [Guest and signed-in journeys](AI-FLOWS.md) · [Current development brief](../../ULTRA.md#three-flagship-experiences) · [Applicant tasks](VALIDATION.md#three-flagship-experiences)
 
-**Reviewed 20 December 2026.** This desk research and small local comparison used fictional text. See the [delivery record](DELIVERY.md#bullet-rewriting-and-local-review) for the subsequent consented rewrite pilot and model checks. Applicant sessions, paid services and commercial tests remain outside this research.
+**Updated 21 December 2026.** The [delivery record](DELIVERY.md#guided-tailoring-and-sign-in) separates local automated tests from provider checks using fictional text. Applicant sessions, paid services and commercial tests remain open.
+
+## Bilingual rewrite checks
+
+The [twelve fictional cases](../../backend/tests/quality-fixtures.mjs) cover retail, student projects, administration, software work, volunteering and junior roles in English and Indonesian. Each has a [faithful edit and a misleading alternative](../../backend/tests/quality.test.mjs). The validator accepted all twelve faithful controls and rejected all twelve misleading controls. These examples were used during development.
+
+Three runs of the same twelve prompts used the dedicated Workers Free account and the Worker’s request builder and validator. Early results sometimes changed accepting orders to checking them or omitted a volunteer or intern role. The revised prompt keeps the job requirement out of the model input, supplying at most six shared words alongside the reviewed bullet. The validator checks for role, quantity, negation and tool changes, among other signals.
+
+| Final sample | Shown for review | Withheld |
+|---|---:|---:|
+| English | 4 of 6 | 2 |
+| Indonesian | 2 of 6 | 4 |
+
+The six suggestions shown appeared consistent with the fictional inputs on review. Withheld answers included changed tasks, lost qualifications and one reasonable paraphrase of a negation. The last twelve calls averaged 1.37 seconds and used about 6.67 neurons in total. These figures describe a small development sample. They cannot predict quality, latency or capacity under public load.
+
+Before expanding, use unseen examples with varied writing styles and independent bilingual reviewers. Count changes in meaning that pass, useful edits that get blocked and how often a writer finishes without spending a second attempt. Compare the outcome with private editing on the same examples.
 
 ## Why these features
 

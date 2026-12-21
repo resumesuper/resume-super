@@ -42,7 +42,7 @@ Try [Guide me](http://127.0.0.1:5173/dashboard/?guide=1), [Template studio](http
 
 ## AI assistance within existing flows
 
-The [five optional AI actions](README.md#optional-ai-tools) are available in local development. Rewriting shares one reviewed bullet and optional job requirement after explicit consent. The writer compares both versions and approves each change. Google sign-in and the shared daily allowance apply to generation. Smart Fit, comparing postings, interview practice and the order exercise work locally for everyone. Next, test whether people spot changes in meaning and can find sign-in without starting a generation. The [tracker](docs/product/AI.md) records these tasks and the [research plan](docs/product/AI-RESEARCH.md) describes the remaining bilingual evaluation. Public hosting and payment decisions are on hold.
+The [five optional AI actions](README.md#optional-ai-tools) are available in local development. The [homepage demo](http://127.0.0.1:5173/#ai) and **Tailor for a job** lead from one posting to an independent copy and PDF. Guests can compare and edit privately. Direct sign-in, the shared allowance, job analysis and consent for one bullet at a time are integrated. Next, [observe real applicants](docs/product/VALIDATION.md#guided-tailoring-and-sign-in) and assess missed claims and rejected improvements on [unseen bilingual examples](docs/product/AI-RESEARCH.md#bilingual-rewrite-checks). The [tracker](docs/product/AI.md) records remaining decisions. Public hosting and payments stay on hold.
 
 ## Shared interface design
 

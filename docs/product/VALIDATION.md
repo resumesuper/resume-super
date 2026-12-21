@@ -2,6 +2,14 @@
 
 [Roadmap](../../ROADMAP.md) · [Milestones](MILESTONES.md) · **Proposed targets. Applicant sessions have not run.**
 
+## Guided tailoring and sign-in
+
+1. Start on the homepage with a fictional document. Ask the writer to try both roles in the demo, then find the account menu and explain where drafts live and when an attempt is used. Repeat on a narrow screen in Indonesian.
+2. Ask for a second application using a pasted post, then a supported Greenhouse link. Include one irrelevant skill and two potential examples. Observe how the writer selects the right evidence, rejects a change and finds the downloaded PDF and original.
+3. Repeat with sign-in blocked, then with a rejected AI response and with a source changed in a second tab. Check whether redactions survive returning to the same job, whether the writer recognizes a failed attempt and whether they can finish privately.
+
+Record completion, incorrect claims, unexpected changes to the original and time to first usable copy. See the [current engineering checks](DELIVERY.md#guided-tailoring-and-sign-in). Physical devices and applicant sessions remain open.
+
 ## One-bullet rewriting and local review
 
 Use fresh browser profiles and fictional data. Run in English and Indonesian. Use a simulated response to test a misleading suggestion without spending an attempt. Record what the person actually notices before explaining the controls.
