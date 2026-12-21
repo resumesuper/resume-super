@@ -119,8 +119,10 @@
     border-color: var(--ui-blue);
     background: var(--ui-blue);
   }
-  .ui-button.ui-primary:hover,
-  .btn.primary:hover {
+  .ui-button.ui-primary:enabled:hover,
+  a.ui-button.ui-primary:hover,
+  .btn.primary:enabled:hover,
+  a.btn.primary:hover {
     background: var(--ui-blue-hover);
     border-color: var(--ui-blue-hover);
   }

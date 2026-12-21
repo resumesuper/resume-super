@@ -1,36 +1,36 @@
-/* Two real destinations in the hero. The example stays on this page. */
+/* Optional methods stay below the document actions. */
 .tailor-links {
-  display: inline-flex;
-  align-items: center;
-  max-width: 100%;
-  margin-bottom: var(--s4);
-  border-radius: 24px;
-  border: 1px solid #a6dcd6;
-  background: #ffffffcf;
-  box-shadow: var(--ui-shadow);
+  display: flex;
+  width: fit-content;
+  gap: var(--s6);
+  margin-top: var(--s6);
+  padding-top: var(--s2);
+  border-top: 1px solid #cfdfdf;
   color: var(--ui-teal);
-  font-weight: 650;
-  font-size: 14px;
-  letter-spacing: -0.015em;
+  font: 600 14px/1.4 var(--ui-font);
 }
 .tailor-links a {
   display: flex;
-  gap: 7px;
+  gap: var(--s2);
   align-items: center;
   min-height: 44px;
-  padding: var(--s2) 14px;
-  border-radius: inherit;
+  border-radius: var(--s1);
 }
 .tailor-links a + a {
-  color: var(--ui-blue-hover);
-  background-color: var(--ui-tint);
+  color: var(--ui-text);
 }
 .tailor-links a:hover {
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: var(--s1);
 }
 .tailor-links svg {
   flex: none;
+}
+@media (max-width: 785px) {
+  .tailor-links {
+    margin: var(--s3) auto 0;
+    padding-top: var(--s1);
+  }
 }
 #ai {
   display: grid;
@@ -212,10 +212,8 @@
 @media (max-width: 530px) {
   .tailor-links {
     font-size: 13px;
-    margin-bottom: var(--s3);
   }
   .tailor-links a {
-    padding-inline: 10px;
     gap: var(--s1);
   }
   .ai-sample {
@@ -237,9 +235,6 @@
   }
 }
 @media (max-width: 375px) {
-  .tailor-links a + a svg {
-    display: none;
-  }
   .ai-launch a {
     width: 100%;
   }

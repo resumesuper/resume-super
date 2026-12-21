@@ -29,6 +29,15 @@ export function reviewExit(
     if (!active()) return
     if (prompt) return stay()
     if (!changed()) return next()
+    confirm(() => {
+      dispose()
+      next()
+    }, labels)
+  }
+  // Losing an in-progress edit inside a step also needs a decision. Discarding
+  // just that edit leaves the exit guard active for the rest of the form.
+  function confirm(next: () => void, copy: typeof labels) {
+    if (!active() || prompt) return
     origin = document.activeElement instanceof HTMLElement ? document.activeElement : null
     scroll = dialog.scrollTop
     prompt = document.createElement('section')
@@ -36,22 +45,23 @@ export function reviewExit(
     prompt.translate = false
     prompt.setAttribute('role', 'alertdialog')
     prompt.setAttribute('aria-modal', 'true')
-    prompt.setAttribute('aria-label', labels.question)
+    prompt.setAttribute('aria-label', copy.question)
     const question = document.createElement('h2')
-    question.textContent = labels.question
+    question.textContent = copy.question
     const keep = document.createElement('button')
     keep.type = 'button'
     keep.className = 'ui-button ui-primary'
     keep.dataset.keep = ''
-    keep.textContent = labels.keep
+    keep.textContent = copy.keep
     keep.onclick = stay
     const discard = document.createElement('button')
     discard.type = 'button'
     discard.className = 'ui-button'
     discard.dataset.discard = ''
-    discard.textContent = labels.discard
+    discard.textContent = copy.discard
     discard.onclick = () => {
-      dispose()
+      prompt?.remove()
+      prompt = undefined
       next()
     }
     prompt.append(question, keep, discard)
@@ -101,5 +111,5 @@ export function reviewExit(
     },
     { signal },
   )
-  return { exit, dispose }
+  return { exit, confirm, dispose }
 }

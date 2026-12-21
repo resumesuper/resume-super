@@ -11,7 +11,7 @@
 .tide {
   z-index: 1;
   bottom: -1px;
-  height: clamp(100px, 12vw, 178px);
+  height: clamp(56px, 7vw, 104px);
   fill: #fff;
 }
 .tide path:first-child {

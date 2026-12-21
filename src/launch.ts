@@ -29,7 +29,7 @@ export async function launch(action: string, hooks: Hooks, template?: string, ro
     const names = new Set((await listDrafts().catch(() => [])).map((x) => x.data.name))
     const title = data.name
     for (let n = 2; names.has(data.name); n++) data.name = title.slice(0, 74) + ' ' + n
-    await hooks.saveNew(makeDraft(data), true)
+    await hooks.saveNew(makeDraft(data), !data.profile.fullName.trim())
   }
   const run = (work: () => Promise<void>) => {
     dialog.close()
@@ -79,7 +79,7 @@ export async function launch(action: string, hooks: Hooks, template?: string, ro
         hooks.toast(t('This resume is not linked to My profile.'))
         return
       }
-      open(saved, !source)
+      open(saved, !source && !data.profile.fullName.trim())
     }
     careerProfile(dialog, drafts, expected, {
       choose: (id) =>

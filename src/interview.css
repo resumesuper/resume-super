@@ -77,6 +77,14 @@ dialog:has(> .interview):not(:has(> .review-exit)) {
   border-radius: 4px;
   flex: 1;
 }
+.interview-progress i.current::before {
+  content: '';
+  display: block;
+  border-radius: inherit;
+  height: 100%;
+  width: calc(100% * var(--fraction));
+}
+.interview-progress i.current::before,
 .interview-progress i.done {
   background: #09867e;
 }
@@ -85,6 +93,9 @@ dialog:has(> .interview):not(:has(> .review-exit)) {
   scrollbar-width: thin;
   overscroll-behavior: contain;
   padding: var(--s5) var(--inset) var(--s6);
+}
+.interview-scroll :is(h3, input, textarea, button) {
+  scroll-margin-block: var(--s2);
 }
 .interview-scroll h3 {
   margin: 0;
@@ -226,28 +237,7 @@ dialog:has(> .interview):not(:has(> .review-exit)) {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 90% 5%, #d3f5ef, transparent 60%),
-    radial-gradient(ellipse at 0% 90%, #d8e5fa, transparent 70%), #edf5fc;
-}
-.interview-stage::before,
-.interview-stage::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  width: 150%;
-  aspect-ratio: 1;
-  border: 1px solid #ffffffcc;
-  border-radius: 50%;
-  top: -65%;
-  left: 15%;
-  box-shadow:
-    0 0 0 18px #ffffff12,
-    0 0 0 19px #ffffff5c;
-}
-.interview-stage::after {
-  top: 70%;
-  left: -70%;
+  background: var(--ui-canvas);
 }
 .interview-paper {
   width: min(81%, 379px, 59dvh);
@@ -342,7 +332,23 @@ dialog:has(> .interview):not(:has(> .review-exit)) {
     padding-inline: var(--s3);
   }
 }
-@media (max-height: 580px) {
+@media (max-height: 620px) {
+  .interview-scroll h3 {
+    font-size: 23px;
+  }
+  .interview-scroll > p {
+    margin-block: var(--s2) var(--s3);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .interview-scroll textarea.ui-input {
+    height: 80px;
+  }
+  .interview-suggestion {
+    margin-top: var(--s3);
+    padding: var(--s3);
+  }
+
   .interview-bar,
   .interview-nav {
     padding-block: var(--s1);
@@ -356,6 +362,21 @@ dialog:has(> .interview):not(:has(> .review-exit)) {
   }
   .interview-paper {
     width: min(78%, 44dvh);
+  }
+}
+/* With high zoom or a short landscape window, scroll the controls
+   together rather than leaving only a sliver for the question. */
+@media (max-height: 350px) {
+  .interview form {
+    display: block;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .interview-scroll {
+    overflow: visible;
+  }
+  .interview-nav {
+    margin-top: var(--s3);
   }
 }
 @media (prefers-reduced-motion: no-preference) {

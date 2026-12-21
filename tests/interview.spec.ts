@@ -267,5 +267,8 @@ test.describe('A first resume on a phone', () => {
     await expect(page.locator('#resume .fullName')).toHaveText('Sari Prasetya')
     await expect(page.locator('#resume [data-kind=school] .title')).toHaveText('Administrasi sekolah')
     await expect(page.locator('#resume')).not.toContainText('Olivia Bennett')
+    await expect(page.locator('#touch-editor')).not.toBeVisible()
+    await page.locator('#preview').tap()
+    await expect(page.locator('body')).toHaveClass(/previewing/)
   })
 })

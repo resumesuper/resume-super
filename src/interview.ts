@@ -86,6 +86,15 @@ export function interview(
     contact: 4,
     review: 5,
   }
+  const experienceSteps = {
+    path: say('Choose', 'Pilih'),
+    tasks: say('Task', 'Tugas'),
+    context: say('Context', 'Konteks'),
+    result: say('Result', 'Hasil'),
+    bullet: say('Wording', 'Kalimat'),
+    details: say('Details', 'Detail'),
+    stories: say('Review', 'Periksa'),
+  }
   let step: Step = 'goal'
   let stopQuestions: (() => void) | undefined
   const paths = {
@@ -114,6 +123,14 @@ export function interview(
   const form = $<HTMLFormElement>('form', root)
   const paper = $('.interview-paper', root)
   const toggle = $('.interview-toggle', root)
+  function revealAnswer() {
+    const focus = document.activeElement
+    if (focus instanceof HTMLElement && form.contains(focus)) {
+      focus.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+    }
+  }
+  const resize = new ResizeObserver(revealAnswer)
+  resize.observe(form)
   function hasAnswers() {
     const keys = Object.keys(profile) as (keyof typeof profile)[]
     return (
@@ -139,6 +156,7 @@ export function interview(
       : icon('eye') + say('Preview', 'Pratinjau')
   }
   function cleanup() {
+    resize.disconnect()
     guard.dispose()
     stopQuestions?.()
     cancelAnimationFrame(frame)
@@ -250,6 +268,33 @@ export function interview(
     story = structuredClone(saved)
     show(destination)
   }
+  // Only this entry is a working copy. Keep the rest of the guide intact.
+  function leaveStory(next: Button) {
+    const previous = stories.find((s) => s.item.id === story.item.id)
+    const values = (s: Story) => [
+      s.notes,
+      s.context,
+      s.result,
+      s.item.title,
+      s.item.subtitle,
+      s.item.dates,
+      s.item.lines[0],
+    ]
+    const prior = previous && values(previous)
+    const changed = values(story).some((text, i) => (prior ? text !== prior[i] : !!text.trim()))
+    function leave() {
+      story = emptyStory()
+      next()
+    }
+    if (!changed) return leave()
+    guard.confirm(leave, {
+      question: previous
+        ? say('Discard your changes to this experience?', 'Buang perubahan pada pengalaman ini?')
+        : say('Discard this unfinished experience?', 'Buang pengalaman yang belum selesai ini?'),
+      keep: say('Keep writing', 'Lanjutkan menulis'),
+      discard: say('Discard changes', 'Buang perubahan'),
+    })
+  }
   function removeStory(index: number) {
     removed = { index, entry: stories.splice(index, 1)[0] }
     show('stories')
@@ -356,30 +401,23 @@ export function interview(
             'Choose one to start. You can add more later.',
             'Pilih satu dulu. Anda bisa menambahkan yang lain nanti.',
           ),
-          body:
-            (Object.keys(paths) as Path[])
-              .map((key) =>
-                button(
-                  icon(key === 'family' ? 'profile' : key) + `<span>${paths[key]}</span>` + icon('next'),
-                  () => choose(key),
-                  'ui-button interview-path',
-                  `data-path="${key}"`,
-                ),
-              )
-              .join('') +
-            (!stories.length && !editing
-              ? button(
-                  icon('school') +
-                    `<span>${say('Start with my education', 'Mulai dari pendidikan')}</span>` +
-                    icon('next'),
-                  () => show('school'),
-                  'ui-button interview-path',
-                  'data-path="study"',
-                )
-              : ''),
-          previous: () => show(stories.length || editing ? 'stories' : 'goal'),
-          next: () => progress('school'),
-          primary: say('Skip experience', 'Lewati pengalaman'),
+          body: (Object.keys(paths) as Path[])
+            .map((key) =>
+              button(
+                icon(key === 'family' ? 'profile' : key) + `<span>${paths[key]}</span>` + icon('next'),
+                () => choose(key),
+                'ui-button interview-path',
+                `data-path="${key}"`,
+              ),
+            )
+            .join(''),
+          previous: () => leaveStory(() => show(stories.length || editing ? 'stories' : 'goal')),
+          next: () => leaveStory(() => progress('school')),
+          primary: editing
+            ? say('Back to review', 'Kembali ke ulasan')
+            : stories.length
+              ? say('Go to education', 'Ke pendidikan')
+              : say('Start with my education', 'Mulai dari pendidikan'),
         }
       case 'tasks':
         return {
@@ -419,10 +457,7 @@ export function interview(
               }[path],
               'textarea',
             ) + (prompt && data.profile.role === profile.role ? tip(prompt) : ''),
-          previous: () => {
-            if (saved) story = emptyStory()
-            show(saved ? 'stories' : 'path')
-          },
+          previous: () => (saved ? leaveStory(() => show('stories')) : show('path')),
           next: () =>
             show(
               story.notes.trim() ? 'context' : original(story) || item.lines[0].trim() ? 'bullet' : 'details',
@@ -713,10 +748,15 @@ export function interview(
     fields.length = 0
     const q = question()
     const i = stepIndex[step]
+    const phases = Object.keys(experienceSteps)
+    const substep = phases.indexOf(step)
+    const part =
+      substep >= 0 ? columns[i] + ' · ' + experienceSteps[step as keyof typeof experienceSteps] : columns[i]
+    const fraction = substep >= 0 ? (substep + 1) / phases.length : 1
     const previous = button(icon('back') + say('Back', 'Kembali'), q.previous, 'ui-button ui-quiet')
-    form.innerHTML = `<div class="interview-progress">
-      <b>${columns[i]}</b><span>${say('Part', 'Bagian')} ${i + 1} ${say('of', 'dari')} ${columns.length}</span>
-      <div>${columns.map((_, index) => `<i class="${index <= i ? 'done' : ''}"></i>`).join('')}</div>
+    form.innerHTML = `<div id="interview-progress" class="interview-progress" style="--fraction:${fraction}">
+      <b>${part}</b><span>${say('Part', 'Bagian')} ${i + 1} ${say('of', 'dari')} ${columns.length}</span>
+      <div>${columns.map((_, index) => `<i class="${index < i ? 'done' : index === i ? 'current' : ''}"></i>`).join('')}</div>
     </div>
     <div class="interview-scroll">
       <h3 tabindex="-1" id="interview-question">${q.title}</h3>
@@ -724,7 +764,7 @@ export function interview(
       ${q.body}
     </div>
     <div class="interview-nav">${previous}
-      <button class="ui-button ${step === 'path' ? 'ui-quiet' : 'ui-primary'}" type="submit"><span></span>${icon(step === 'review' ? 'check' : 'next')}</button>
+      <button class="ui-button ${step === 'path' ? 'ui-quiet' : 'ui-primary'}" ${step === 'path' && !editing ? 'data-path="study"' : ''} type="submit"><span></span>${icon(step === 'review' ? 'check' : 'next')}</button>
     </div>`
     const primary = $('button[type=submit] span', form)
     function updateLabel() {
@@ -742,7 +782,8 @@ export function interview(
     inputs.forEach((input, index) => {
       const field = fields[index]
       input.value = field.value
-      if (index === 0) input.setAttribute('aria-describedby', 'interview-question interview-hint')
+      if (index === 0)
+        input.setAttribute('aria-describedby', 'interview-progress interview-question interview-hint')
       input.oninput = () => {
         field.update(input.value)
         updateLabel()
@@ -768,7 +809,9 @@ export function interview(
     paint()
     if (!dialog.open) dialog.showModal()
     const focus = inputs[0] ?? $('h3', form)
+    if (!inputs.length) focus.setAttribute('aria-describedby', 'interview-progress interview-hint')
     focus.focus({ preventScroll: true })
+    revealAnswer()
   }
   show('goal')
 }

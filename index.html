@@ -165,37 +165,14 @@
         </svg>
         <div class="hero shell">
           <div class="pitch">
-            <div class="tailor-links">
-              <a href="/dashboard/?tailor=1"
-                ><svg aria-hidden="true"><use href="#spark" /></svg
-                ><span data-id="Sesuaikan CV">Tailor to a job</span></a
-              >
-              <a href="#ai"
-                ><span data-id="Coba demo AI">Try the AI demo</span
-                ><svg aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-            </div>
             <h1 id="intro-title">
-              <span data-id="Buat CV online">Free online</span><br /><span data-id="secara gratis"
-                >resume builder</span
+              <span data-id="Buat CV Anda">Build your resume</span><br /><span data-id="secara gratis."
+                >for free.</span
               >
             </h1>
-            <p
-              data-id="Pilih gaya, isi data Anda, lalu unduh CV dalam format PDF atau Word. Anda juga bisa membuat surat lamaran yang serasi."
-            >
-              Choose a style, add your details and download your resume as a PDF or Word file. You can make a
-              matching cover letter, too.
+            <p data-id="Tulis langsung di halaman CV. Unduh PDF atau Word tanpa akun dan tanpa tanda air.">
+              Write directly on the page. Download a PDF or Word file with no sign-up and no watermark.
             </p>
-            <ul class="perks">
-              <li>
-                <svg aria-hidden="true"><use href="#tick" /></svg
-                ><span data-id="Semua templat dan unduhan gratis">Every template and download is free</span>
-              </li>
-              <li>
-                <svg aria-hidden="true"><use href="#tick" /></svg
-                ><span data-id="Buat CV tanpa akun atau tanda air">Build without sign-up or watermarks</span>
-              </li>
-            </ul>
             <div class="actions">
               <a
                 class="primary ui-button ui-primary"
@@ -226,7 +203,19 @@
             </div>
             <div class="privacy">
               <svg aria-hidden="true"><use href="#check" /></svg
-              ><span data-id="Draf tersimpan di peramban ini.">Drafts are saved in this browser.</span>
+              ><span data-id="Draf tersimpan hanya di peramban ini."
+                >Drafts are saved only in this browser.</span
+              >
+            </div>
+            <div class="tailor-links">
+              <a href="/dashboard/?tailor=1"
+                ><svg aria-hidden="true"><use href="#split" /></svg
+                ><span data-id="Sesuaikan CV">Tailor to a job</span></a
+              >
+              <a href="#ai"
+                ><svg aria-hidden="true"><use href="#spark" /></svg
+                ><span data-id="Coba demo AI">Try the AI demo</span></a
+              >
             </div>
           </div>
           <div class="showcase" role="group" aria-label="Choose a resume style" data-id-aria="Pilih gaya CV">
@@ -286,15 +275,11 @@
               </span>
             </h2>
             <p class="field-intro"></p>
-            <p class="general-intro">
-              <span data-id="Semua 82 desain gratis.">All 82 designs are free.</span>
-              <a href="#creative" data-id="Jelajahi Koleksi Kreatif">Explore the Creative Collection</a>
+            <p class="general-intro" data-id="82 desain gratis. Mulai dari CV kosong.">
+              82 free designs. Start with a blank page.
             </p>
-            <p
-              class="creative-intro"
-              data-id="Pilih PDF kreatif untuk portofolio atau PDF standar satu kolom untuk portal kerja."
-            >
-              Choose a Creative PDF for your portfolio or a single-column Standard PDF for job sites.
+            <p class="creative-intro" data-id="Unduh sesuai desain atau pilih PDF satu kolom tanpa gambar.">
+              Download your design or choose a one-column PDF without pictures.
             </p>
           </div>
           <div class="gallery-actions">
@@ -312,8 +297,7 @@
             </button>
           </div>
         </div>
-        <div class="specialties" role="group" aria-label="Browse by field" data-id-aria="Pilih bidang"></div>
-        <div class="browse" id="gallery-filters">
+        <div class="filter-bar" id="gallery-filters">
           <div
             class="filters ui-tabs"
             role="group"
@@ -325,40 +309,52 @@
                 <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg
               ><span data-id="Semua">All</span>
             </button>
+            <button type="button" class="more-fields" aria-expanded="false" aria-controls="fields">
+              <span data-id="Bidang">By field</span><svg aria-hidden="true"><use href="#chevron" /></svg>
+            </button>
           </div>
-          <select
-            class="ui-input gallery-layout"
-            aria-label="Columns"
-            data-id-aria="Kolom"
-            autocomplete="off"
-          >
-            <option value="all" data-id="Tata letak">All layouts</option>
-            <option value="single" data-id="Satu kolom">One column</option>
-            <option value="columns" data-id="Dua kolom">Two columns</option>
-          </select>
-          <div class="arrows">
-            <span class="range" aria-live="polite"></span>
-            <button
-              class="ui-icon"
-              aria-label="Previous templates"
-              data-id-aria="Templat sebelumnya"
-              data-previous
+          <div
+            class="specialties"
+            id="fields"
+            role="group"
+            aria-label="Browse by field"
+            data-id-aria="Pilih bidang"
+          ></div>
+          <div class="browse">
+            <select
+              class="ui-input gallery-layout"
+              aria-label="Columns"
+              data-id-aria="Kolom"
+              autocomplete="off"
             >
-              <svg aria-hidden="true"><use href="#arrow" /></svg>
-            </button>
-            <button class="ui-icon" aria-label="Next templates" data-id-aria="Templat berikutnya" data-next>
-              <svg aria-hidden="true"><use href="#arrow" /></svg>
-            </button>
+              <option value="all" data-id="Tata letak">All layouts</option>
+              <option value="single" data-id="Satu kolom">One column</option>
+              <option value="columns" data-id="Dua kolom">Two columns</option>
+            </select>
+            <a class="skip skip-grid" href="#studio-start" data-id="Lewati galeri">Skip template gallery</a>
+            <div class="arrows">
+              <span class="range" aria-live="polite"></span>
+              <button
+                class="ui-icon"
+                aria-label="Previous templates"
+                data-id-aria="Templat sebelumnya"
+                data-previous
+              >
+                <svg aria-hidden="true"><use href="#arrow" /></svg>
+              </button>
+              <button class="ui-icon" aria-label="Next templates" data-id-aria="Templat berikutnya" data-next>
+                <svg aria-hidden="true"><use href="#arrow" /></svg>
+              </button>
+            </div>
           </div>
         </div>
-        <a class="skip skip-grid" href="#gallery-paths" data-id="Lewati galeri">Skip template gallery</a>
         <ul id="gallery"></ul>
         <div class="gallery-paths" id="gallery-paths">
           <a class="ui-button grid-return" href="#gallery-filters">
             <svg aria-hidden="true"><use href="#arrow" /></svg>
             <span data-id="Kembali ke filter">Back to filters</span>
           </a>
-          <a class="ui-button studio-link" href="/dashboard/?studio=1">
+          <a class="ui-button studio-link" id="studio-start" href="/dashboard/?studio=1">
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <path d="M3 7h18v13H3zM8 7V4h8v3M3 12q9 3 18 0m-9 0v3" />
             </svg>
@@ -627,9 +623,9 @@
                 <div>
                   <h3 data-id="PDF untuk melamar kerja">PDF for job applications</h3>
                   <p
-                    data-id="PDF kreatif mempertahankan desain CV. PDF standar memakai teks yang sama dalam satu kolom tanpa foto atau gambar."
+                    data-id="PDF desain saya mempertahankan desain CV. PDF standar memakai teks yang sama dalam satu kolom tanpa foto atau gambar."
                   >
-                    Creative PDF keeps your resume design. Standard PDF uses the same words in one column
+                    My design PDF keeps your resume design. Standard PDF uses the same words in one column
                     without photos or artwork.
                   </p>
                 </div>
@@ -708,11 +704,10 @@
                 How do I download PDF or Word?
               </summary>
               <p
-                data-id="Buka panah di samping Unduh PDF. Pilih PDF kreatif atau PDF standar satu kolom. Untuk .docx, buka Periksa lalu pilih Unduh dokumen Word. Unduh surat lamaran secara terpisah."
+                data-id="Buka panah di samping Unduh PDF. Pilih PDF desain saya atau PDF standar satu kolom. Pilih Word untuk berkas .docx yang dapat diedit. Unduh surat lamaran secara terpisah."
               >
-                Open the arrow beside Download PDF. Choose Creative PDF or single-column Standard PDF. For
-                .docx, open Review and choose Download editable Word file. Download your cover letter
-                separately.
+                Open the arrow beside Download PDF. Choose My design PDF or single-column Standard PDF. Choose
+                Word for an editable .docx file. Download your cover letter separately.
               </p>
             </details>
           </div>
@@ -749,10 +744,10 @@
             <details>
               <summary data-id="Bagaimana cara menyalin CV?">How do I make a copy for another job?</summary>
               <p
-                data-id="Buka CV Anda. Di bagian bawah panel alat, buka menu tiga titik dan pilih Sesuaikan salinan. Salinan langsung terbuka. Perubahan pada salinan tidak mengubah CV asli."
+                data-id="Buka CV Anda. Di bagian bawah panel alat, buka menu tiga titik dan pilih Buat salinan. Salinan langsung terbuka. Perubahan pada salinan tidak mengubah CV asli."
               >
-                Open your resume. In the three-dot menu at the bottom of the tools panel, choose Tailor a
-                copy. The copy opens right away. You can edit it without changing the original.
+                Open your resume. In the three-dot menu at the bottom of the tools panel, choose Make a copy.
+                The copy opens right away. You can edit it without changing the original.
               </p>
             </details>
             <details>

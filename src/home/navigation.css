@@ -1,7 +1,6 @@
-/* Let the sky show around the bar at the top. It floats above each
-   chapter as the visitor scrolls, without covering anchor destinations. */
+/* Keep section links and keyboard focus clear of the sticky header. */
 html {
-  --bar: 84px;
+  --bar: 76px;
   scroll-padding-top: calc(var(--bar) + 12px);
 }
 .masthead {
@@ -10,21 +9,16 @@ html {
   z-index: 4;
   height: var(--bar);
   margin-bottom: calc(-1 * var(--bar));
-  padding-top: var(--s4);
+  background: var(--ui-surface);
+  border-bottom: 1px solid var(--ui-line);
   pointer-events: none;
 }
 header.shell {
   position: relative;
   display: flex;
   align-items: center;
-  width: min(96%, 1350px);
+  width: min(96%, 1232px);
   height: 100%;
-  padding: 0 var(--s3) 0 clamp(16px, 2vw, 28px);
-  background: var(--ui-surface);
-  border-radius: var(--ui-card);
-  box-shadow:
-    var(--ui-shadow),
-    0 0 0 1px #1645660d;
   font-size: clamp(14px, 1.1vw, 16px);
   font-weight: 560;
   letter-spacing: -0.018em;
@@ -127,6 +121,7 @@ nav a:hover,
   position: absolute;
   inset: 0;
   width: 100%;
+  min-width: 0;
   opacity: 0;
 }
 .right a {
@@ -169,10 +164,7 @@ nav a:hover,
 }
 @media (max-width: 1030px) {
   html {
-    --bar: 72px;
-  }
-  .masthead {
-    padding-top: 10px;
+    --bar: 64px;
   }
   header.shell {
     padding-right: var(--s2);
@@ -265,10 +257,10 @@ nav a:hover,
 }
 @media (max-width: 530px) {
   html {
-    --bar: 66px;
+    --bar: 58px;
   }
   header.shell {
-    padding: 0 4px 0 12px;
+    padding: 0 var(--s1);
   }
   .right a {
     font-size: 13px;

@@ -107,6 +107,9 @@ export function initGallery() {
   const grid = document.querySelector<HTMLButtonElement>('.grid-toggle')!
   const groups = document.querySelector<HTMLElement>('.filters')!
   const all = groups.querySelector('button')!
+  const fields = groups.querySelector<HTMLButtonElement>('.more-fields')!
+  fields.onclick = () =>
+    fields.setAttribute('aria-expanded', String(fields.getAttribute('aria-expanded') !== 'true'))
   let selected = all
   const shelf = document.querySelector<HTMLElement>('.specialties')!
   const section = document.querySelector<HTMLElement>('#templates')!
@@ -133,8 +136,8 @@ export function initGallery() {
       button.innerHTML = icon + `<span data-id="${idLabel}">${en}</span>`
       button.dataset.filter = id
       button.setAttribute('aria-pressed', 'false')
-      const row = art ? shelf : groups
-      row.append(button)
+      if (art) shelf.append(button)
+      else fields.before(button)
       return button
     }),
   ]
@@ -169,6 +172,8 @@ export function initGallery() {
   }
   function filter(button: HTMLButtonElement) {
     selected = button
+    if (shelf.contains(document.activeElement) && fields.offsetWidth) fields.focus()
+    fields.setAttribute('aria-expanded', 'false')
     intro()
     for (const control of filters) control.setAttribute('aria-pressed', String(control === button))
     const group = collections.find((c) => c.id === button.dataset.filter)
