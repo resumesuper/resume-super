@@ -1,8 +1,8 @@
 import { mountAI } from './ai-panel'
 import { mountJobImport } from './ai-import'
 import { $, escape } from './ui'
-import { evidenceKeys, evidenceScore, negated } from './job-evidence'
-import { terms } from './job-terms'
+import { negated } from './job-evidence'
+import { example as describeBullet, rank } from './job-ranking'
 import {
   roles,
   localRequirements,
@@ -37,7 +37,7 @@ function renderRequirements(slot: HTMLElement, rows: Requirement[], options: Opt
     .sort((a, b) => Number(!!b.actions) - Number(!!a.actions))
     .map((line) => ({
       line,
-      words: evidenceKeys(line.text, false, terms),
+      words: describeBullet(line.text),
     }))
   const block = document.createElement('div')
   block.className = 'tailor-results'
@@ -59,20 +59,20 @@ function renderRequirements(slot: HTMLElement, rows: Requirement[], options: Opt
     const card = document.createElement('section')
     card.className = 'tailor-card'
     card.dataset.level = row.level
-    const phrase = row.phrase && !row.quote.toLowerCase().includes(row.phrase.toLowerCase()) ? row.phrase : ''
     card.innerHTML = '<span>' + names[row.level] + '</span><div>' + escape(row.quote) + '</div>'
     block.append(card)
     if (row.level === 'instruction' || negated(row.quote)) continue
-    if (phrase)
-      card.insertAdjacentHTML(
-        'beforeend',
-        '<small>' + say('Related wording · ', 'Istilah terkait · ') + escape(phrase) + '</small>',
-      )
-    const keys = evidenceKeys(row.quote, true, terms)
-    const candidates = lines
-      .map(({ line, words }) => ({ line, score: evidenceScore(keys, words) }))
-      .filter(({ score }) => score > 0)
-      .sort((a, b) => b.score - a.score)
+    if (row.local || (row.phrase && row.translation)) {
+      const hint = document.createElement('small')
+      hint.textContent = row.local
+        ? say('Found on this device', 'Ditemukan di perangkat ini')
+        : say('AI wording', 'Istilah AI') + ' · ' + [row.phrase, row.translation].join(' / ')
+      card.append(hint)
+    }
+    const candidates = rank(
+      row,
+      lines.map((item) => item.words),
+    ).filter(({ score }) => score > 0)
     if (!candidates.length) {
       card.insertAdjacentHTML(
         'beforeend',
@@ -80,14 +80,15 @@ function renderRequirements(slot: HTMLElement, rows: Requirement[], options: Opt
       )
       continue
     }
-    const hint = keys.has('#0')
+    const hint = candidates[0].reasons.some(([name]) => name === 'Order processing')
       ? say('What did you do after receiving an order?', 'Apa yang Anda lakukan setelah menerima pesanan?')
       : say('Does your experience support this?', 'Apakah pengalaman Anda mendukung hal ini?')
     card.insertAdjacentHTML(
       'beforeend',
       '<small>' + say('Possible evidence', 'Contoh yang mungkin sesuai') + ' · ' + hint + '</small>',
     )
-    for (const { line } of candidates.slice(0, 2)) {
+    for (const { i, uncertain } of candidates.slice(0, 2)) {
+      const { line } = lines[i]
       const example = document.createElement('div')
       example.className = 'tailor-line'
       example.setAttribute('role', 'group')
@@ -113,14 +114,26 @@ function renderRequirements(slot: HTMLElement, rows: Requirement[], options: Opt
         } else example.replaceChildren(result)
         result.focus()
       }
+      let revealed = false
+      const reveal = () => {
+        if (!revealed) {
+          revealed = true
+          line.actions?.(example, row.quote, confirm)
+        }
+      }
       const confirm = () => {
         if (!keep.parentNode) return
+        reveal()
         options.keep?.(line)
         finish(say('Confirmed', 'Dikonfirmasi') + ' · ' + line.text, true)
       }
       keep.onclick = confirm
       dismiss.onclick = () => finish(say('Dismissed', 'Diabaikan'))
-      line.actions?.(example, row.quote, confirm)
+      if (!uncertain) reveal()
+      else
+        keep.textContent = options.keep
+          ? say('Confirm and keep', 'Konfirmasi dan simpan')
+          : say('Confirm match', 'Konfirmasi kecocokan')
       card.append(example)
     }
   }

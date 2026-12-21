@@ -23,6 +23,7 @@ type Results = {
       quote: string
       level: 'required' | 'preferred' | 'unclear' | 'instruction'
       phrase: string
+      translation?: string
     }[]
   }
 }

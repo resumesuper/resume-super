@@ -169,7 +169,9 @@ test('approved job import through signed analysis and rewrite to an independent 
   await page.frameLocator('.ai-auth iframe').getByRole('button').click()
   assert.equal(calls.length, 0)
   outputs.push(
-    JSON.stringify([{ source: '1', level: 'unclear', phrase: 'Customer service' }]),
+    JSON.stringify([
+      { source: '1', level: 'unclear', english: 'Customer service', indonesian: 'Melayani pelanggan' },
+    ]),
     JSON.stringify({ rewrite: revised }),
   )
   usages.push({ neurons: 0.5 }, { neurons: 6.25 })

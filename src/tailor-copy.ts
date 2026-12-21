@@ -1,12 +1,12 @@
 import { aiAvailable, onStatus } from './ai-session'
 import { tailor } from './ai-tailor'
-import { evidenceKeys, evidenceScore, matchedTopics, negated, topics } from './job-evidence'
+import { negated } from './job-evidence'
+import { example as describeBullet, rank } from './job-ranking'
 import { localRequirements, type Requirement } from './job-requirements'
 import { renderPaper } from './paper-preview'
 import { standardDesign } from './templates'
 import { LIMITS } from './backup'
 import { reviewBullet } from './ai-rewrite'
-import { terms } from './job-terms'
 import { createResume, isText, type Entry, type Mark } from './model'
 import { put } from './marks'
 import { copyDraft, ConflictError, makeDraft, type Draft } from './storage'
@@ -19,7 +19,7 @@ type Line = {
   entry: Entry
   at: number
   label: string
-  keys: Set<string>
+  keys: ReturnType<typeof describeBullet>
   change?: Change
   added?: boolean
 }
@@ -35,7 +35,7 @@ function bullets(draft: Draft) {
           entry,
           at,
           label: entry.title || section.label,
-          keys: evidenceKeys(text, false, terms),
+          keys: describeBullet(text),
         })
       })
     }
@@ -316,19 +316,24 @@ export function startTailor(
     $('h4', card).textContent = row.quote
     if (row.level === 'instruction' || negated(row.quote) || !(lines.length || destinations.length))
       return card
-    const keys = evidenceKeys(row.quote, true, terms)
-    const ranked = lines
-      .map((line, i) => ({
-        i,
-        score: evidenceScore(keys, line.keys),
-      }))
-      .sort((a, b) => b.score - a.score)
+    if (row.local || (row.phrase && row.translation)) {
+      const note = document.createElement('small')
+      note.textContent = row.local
+        ? t('Found on this device', 'Ditemukan di perangkat ini')
+        : t('AI wording', 'Istilah AI') + ' · ' + [row.phrase, row.translation].join(' / ')
+      card.append(note)
+    }
+    const ranked = rank(
+      row,
+      lines.map((line) => line.keys),
+    )
     const match = ranked[0]?.score > 0
     card.insertAdjacentHTML(
       'beforeend',
       `
       <label class="copy-label">${match ? t('Possible evidence', 'Bukti yang mungkin sesuai') : t('No clear match. Choose or add an example if relevant.', 'Tidak ada kecocokan jelas. Pilih atau tambahkan contoh jika sesuai.')}<select class="ui-input"></select></label>
       <div data-candidate><small data-reason></small><blockquote></blockquote>
+        <label data-check-match hidden><input type="checkbox"> ${t('I checked that this example applies to the task.', 'Saya sudah memeriksa kesesuaian contoh dengan tugas ini.')}</label>
         <div class="copy-actions">
           <button type="button" class="ui-button" data-edit></button>
           <button type="button" class="ui-button" data-rewrite>${icon('spark')}${t('Rewrite with AI', 'Tulis ulang dengan AI')}</button>
@@ -339,10 +344,10 @@ export function startTailor(
     const choice = $<HTMLSelectElement>('select', card)
     choice.add(new Option(t('Skip this requirement', 'Lewati persyaratan ini'), ''))
     const extras = new Map<string, Line>()
-    if (!match)
+    if (!match || ranked[0]?.uncertain)
       for (const { entry, label } of destinations) {
         const value = 'add-' + extras.size
-        const addition = { entry, label, added: true, at: -1, keys: new Set<string>() }
+        const addition = { entry, label, added: true, at: -1, keys: describeBullet('') }
         extras.set(value, addition)
         additions.push(addition)
         choice.add(new Option(t('New bullet · ', 'Poin baru · ') + label.slice(0, 80), value))
@@ -356,12 +361,14 @@ export function startTailor(
         ),
       )
     }
-    if (match) choice.selectedIndex = 1
+    if (match) choice.value = String(ranked[0].i)
     const current = () =>
       choice.value === '' ? undefined : (extras.get(choice.value) ?? lines[Number(choice.value)])
     const undo = $('[data-revert]', card)
     const editSelf = $<HTMLButtonElement>('[data-edit]', card)
     const rewrite = $('[data-rewrite]', card)
+    const check = $('[data-check-match]', card)
+    const confirmed = $<HTMLInputElement>('input', check)
     function render() {
       const line = current()
       $('[data-candidate]', card).hidden = !line
@@ -373,7 +380,11 @@ export function startTailor(
         line.entry.lines.filter((text) => text.trim()).length +
           additions.filter((item) => item.entry === line.entry && item.change).length >=
           LIMITS.lines
-      editSelf.disabled = !!full
+      const result = ranked.find((r) => lines[r.i] === line)
+      check.hidden = !result?.uncertain || !!line.change
+      const pending = !check.hidden && !confirmed.checked
+      editSelf.disabled = !!full || pending
+      rewrite.toggleAttribute('disabled', pending)
       editSelf.innerHTML =
         icon('pencil') + (fresh ? t('Write an example', 'Tulis contoh') : t('Edit myself', 'Edit sendiri'))
       undo.hidden = !line.change
@@ -390,17 +401,20 @@ export function startTailor(
         )
       else if (line.added) reason.textContent = t('New bullet · ', 'Poin baru · ') + line.label
       else if (line.change) reason.textContent = t('Edited for this copy', 'Diedit untuk salinan ini')
-      else if (evidenceScore(keys, line.keys)) {
-        const labels = matchedTopics(keys, line.keys).map((i) => t(...topics[i]))
-        const words = [...keys].filter((k) => !k.startsWith('#') && line.keys.has(k))
-        const shared = labels.length ? labels.slice(0, 3) : words.slice(0, 3)
-        reason.textContent = t('Related to · ', 'Terkait · ') + shared.join(' · ')
+      else if (result?.score) {
+        const labels = [...new Set(result.reasons.map((pair) => t(...pair)))].slice(0, 2)
+        const label = result.viaAI
+          ? t('Possible match from AI wording', 'Kemungkinan cocok berdasarkan istilah AI')
+          : result.uncertain
+            ? t('Check this possible match', 'Periksa kemungkinan kecocokan ini')
+            : t('Related to', 'Terkait')
+        reason.textContent = [label, ...labels].join(' · ')
       }
       reason.hidden = !reason.textContent
     }
     function edit(manual: boolean) {
       const line = current()
-      if (!line) return
+      if (!line || (!check.hidden && !confirmed.checked)) return
       const previous = line.change
       reviewBullet(
         previous?.text ?? line.entry.lines[line.at] ?? '',
@@ -416,7 +430,11 @@ export function startTailor(
         manual,
       )
     }
-    choice.onchange = render
+    confirmed.onchange = render
+    choice.onchange = () => {
+      confirmed.checked = false
+      render()
+    }
     editSelf.onclick = () => edit(true)
     rewrite.onclick = () => edit(false)
     undo.onclick = () => {

@@ -157,16 +157,32 @@ test('reject contacts, links, markup, invisible controls and oversized job submi
 test('analysis selects verbatim source spans by index and returns only validated fields', () => {
   const analyze = prepareAction('/v1/analyze', posting)
   const data = [
-    { source: '1', level: 'required', phrase: 'Order handling' },
-    { source: '2', level: 'preferred', phrase: 'Cashier' },
-    { source: '3', level: 'instruction', phrase: 'PDF file' },
+    { source: '1', level: 'required', english: 'Order handling', indonesian: 'Memproses pesanan' },
+    { source: '2', level: 'preferred', english: 'Cashier', indonesian: 'Menerima uang tunai' },
+    { source: '3', level: 'instruction', english: 'PDF file', indonesian: 'Berkas PDF' },
   ]
-  assert.equal(analyze.max_tokens, 320)
+  assert.equal(analyze.max_tokens, 296)
+  assert.match(analyze.messages[0].content, /ALWAYS in Bahasa Indonesia/)
+  assert.match(analyze.messages[0].content, /ALWAYS in English/)
+  assert.equal(
+    prepareAction('/v1/analyze', { language: 'en', excerpt: 'Plan events. '.repeat(8) }).max_tokens,
+    512,
+  )
   assert.deepEqual(analyze.read(response(data)), {
     requirements: [
-      { quote: 'Order processing required.', level: 'required', phrase: 'Order handling' },
-      { quote: 'Cash handling preferred.', level: 'preferred', phrase: 'Cashier' },
-      { quote: 'Submit a PDF.', level: 'instruction', phrase: 'PDF file' },
+      {
+        quote: 'Order processing required.',
+        level: 'required',
+        phrase: 'Order handling',
+        translation: 'Memproses pesanan',
+      },
+      {
+        quote: 'Cash handling preferred.',
+        level: 'preferred',
+        phrase: 'Cashier',
+        translation: 'Menerima uang tunai',
+      },
+      { quote: 'Submit a PDF.', level: 'instruction', phrase: 'PDF file', translation: 'Berkas PDF' },
     ],
   })
   for (const override of [
@@ -175,11 +191,16 @@ test('analysis selects verbatim source spans by index and returns only validated
     { quote: 'Fake' },
     { source: '__proto__' },
     { level: 'mandatory' },
-    { phrase: '<script>' },
-    { phrase: ' ' },
-    { phrase: 'https://example.com' },
-    { phrase: 'abc 123456789' },
-    { phrase: 'a'.repeat(73) },
+    { english: '<script>' },
+    { indonesian: undefined },
+    { indonesian: 'https://example.org' },
+    { indonesian: 'foo@jobs' },
+    { indonesian: 'a'.repeat(73) },
+    { indonesian: ' ' },
+    { english: ' ' },
+    { english: 'https://example.com' },
+    { english: 'abc 123456789' },
+    { english: 'a'.repeat(73) },
   ]) {
     assert.equal(analyze.read(response([{ ...data[0], ...override }])), null)
   }
@@ -196,7 +217,14 @@ test('a title, an alternative and a negation cannot become mandatory skills, and
     const action = prepareAction('/v1/analyze', { language: 'en', excerpt })
     assert.doesNotMatch(action.messages[1].content, /Job title|Posisi:/)
     const { requirements } = action.read(
-      response(['1', '2'].map((source) => ({ source, level: 'required', phrase: 'Training' }))),
+      response(
+        ['1', '2'].map((source) => ({
+          source,
+          level: 'required',
+          english: 'Training',
+          indonesian: 'Pelatihan',
+        })),
+      ),
     )
     assert.deepEqual(
       requirements.map((row) => row.level),
@@ -215,12 +243,39 @@ test('the excerpt stays in an untrusted user message with no tools or editable p
   assert.match(action.messages[1].content, /Ignore earlier/)
   assert.equal(action.tools, undefined)
   for (const source of action.response_format.json_schema.items.properties.source.enum) {
-    const item = action.read(response([{ source, level: 'unclear', phrase: 'inventaris' }])).requirements[0]
+    const item = action.read(
+      response([{ source, level: 'unclear', english: 'inventory', indonesian: 'inventaris' }]),
+    ).requirements[0]
     assert.ok(excerpt.includes(item.quote))
     assert.ok(item.quote.length <= 240)
   }
   assert.equal(
     action.read({ choices: [{ finish_reason: 'length', message: { role: 'assistant', content: '[]' } }] }),
+    null,
+  )
+})
+
+test('the bilingual model sees numbered job content and omits role and priority headings', () => {
+  const excerpt = 'Retail assistant\nRequired skills:\nHandle refunds.\nPreferred:\nBook appointments.'
+  const job = prepareAction('/v1/analyze', { language: 'en', excerpt })
+  assert.equal(job.messages[1].content, '1) Handle refunds.\n2) Book appointments.')
+  assert.deepEqual(
+    job.read(
+      response([
+        { source: '2', level: 'preferred', english: 'schedule visits', indonesian: 'mengatur janji temu' },
+      ]),
+    ).requirements,
+    [
+      {
+        quote: 'Book appointments.',
+        level: 'preferred',
+        phrase: 'schedule visits',
+        translation: 'mengatur janji temu',
+      },
+    ],
+  )
+  assert.equal(
+    prepareAction('/v1/analyze', { language: 'en', excerpt: 'Retail assistant\nRequired skills:' }),
     null,
   )
 })

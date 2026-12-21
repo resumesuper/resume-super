@@ -427,3 +427,41 @@ test('long postings can be shortened locally without restoring redactions or usi
   await expect(flow.locator('#tailor-post')).toHaveValue(original)
   expect(calls).toEqual([{ language: 'en', excerpt: 'SQL required.' }])
 })
+
+test('a possible match from bilingual wording needs confirmation and stays local through editing', async ({
+  page,
+}) => {
+  const wording: [string, string] = ['recorded wildlife observations', 'mencatat pengamatan satwa']
+  const calls = await mockAI(page, { wording })
+  await prepare(page)
+  const original = 'Logged wildlife observations during island tours.'
+  await line(page).fill(original)
+  await expect(page.locator('#status')).toHaveText('Saved locally')
+  await page.locator('.review-btn').press('Enter')
+  await page.locator('dialog[open] [data-action=ai-tailor]').press('Enter')
+  const flow = box(page)
+  const excerpt = 'Wildlife census experience preferred.'
+  await flow.locator('#tailor-post').fill(excerpt)
+  await flow.locator('[data-job-ai] .ai-start').click()
+  await signInAI(page)
+  await flow.locator('[data-generate]').click()
+  const card = rows(page).first()
+  await expect(card).toContainText(wording.join(' / '))
+  await expect(card.locator('blockquote')).toHaveText(original)
+  await expect(card.locator('[data-reason]')).toContainText('Possible match from AI wording')
+  const check = card.getByRole('checkbox')
+  await expect(card.locator('[data-edit]')).toBeDisabled()
+  await expect(card.locator('[data-rewrite]')).toBeDisabled()
+  await check.press('Space')
+  await expect(card.locator('[data-edit]')).toBeEnabled()
+  const choice = card.locator('select')
+  await choice.selectOption('')
+  await choice.selectOption('0')
+  await expect(check).not.toBeChecked()
+  await expect(card.locator('[data-edit]')).toBeDisabled()
+  await check.check()
+  await manual(page, 'Logged wildlife sightings during island tours.')
+  await flow.locator('[data-review]').click()
+  await expect(flow.locator('[data-comparison]')).toContainText(original)
+  expect(calls).toEqual([{ language: 'en', excerpt }])
+})

@@ -9,6 +9,7 @@ export async function mockAI(
     status?: number
     expires?: number
     rewrite?: string
+    wording?: [string, string]
     firstError?: 'ai_unavailable' | 'safety_limit' | 'global_limit' | 'budget_low'
     blocked?: 'safety_limit' | 'global_limit'
     releaseSharedHold?: boolean
@@ -82,7 +83,12 @@ export async function mockAI(
       },
       analyze: {
         requirements: [
-          { quote: body.excerpt?.split('\n').at(-1), level: 'required', phrase: 'order processing' },
+          {
+            quote: body.excerpt?.split('\n').at(-1),
+            level: 'required',
+            phrase: options.wording?.[0] ?? 'order processing',
+            translation: options.wording?.[1] ?? 'memproses pesanan',
+          },
         ],
       },
     }

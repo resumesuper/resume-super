@@ -123,7 +123,7 @@ test('all AI actions require authentication and share one reservation budget acr
     [
       '/v1/analyze',
       { language: 'en', excerpt: 'SQL required.' },
-      [{ source: '1', level: 'required', phrase: 'SQL' }],
+      [{ source: '1', level: 'required', english: 'SQL', indonesian: 'SQL' }],
       'requirements',
     ],
   ]
