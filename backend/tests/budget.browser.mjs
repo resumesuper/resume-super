@@ -4,6 +4,8 @@ import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { test } from 'node:test'
+import { readFile } from 'node:fs/promises'
+import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { chromium, expect } from '@playwright/test'
 import { preview } from 'vite'
 import { prepareAction } from '../src/actions.ts'
@@ -29,23 +31,13 @@ function hold(bullet) {
   return estimate(rewriteModel, input)
 }
 
-test('browser → Worker → SQLite handles the last shared reservation, an oversized edit and a funded retry', async (t) => {
+async function editor(t) {
   const server = await preview({ root: '..', preview: { host: '127.0.0.1', port: 4180, strictPort: true } })
   t.after(() => server.close())
   const { mf, status, calls, outputs, usages } = await sandbox(t, { appOrigin })
   const token = await credential('fictional-writer')
   assert.equal((await status(token)).status, 200)
   const db = await ledgerFor(mf)
-  const { BUDGET } = await mf.getBindings('resumesuper-ai')
-  const ledger = BUDGET.getByName(budgetDay())
-  const other = 'e'.repeat(64)
-  const key = randomUUID()
-  const large = hold(full)
-  const small = hold(short)
-  assert.ok(large > small)
-  // Simulate one busy day and a concurrent account holding the rest.
-  await db.exec('UPDATE meter SET starts = 800, cost = ? WHERE id = 1', DAILY_BUDGET - large)
-  assert.equal((await ledger.reserve(other, key, large)).blocked, 'global_limit')
   const browser = await chromium.launch({
     channel: existsSync(chromium.executablePath()) ? undefined : 'chrome',
   })
@@ -79,6 +71,21 @@ test('browser → Worker → SQLite handles the last shared reservation, an over
   await page.goto('/editor/?start=blank')
   await page.locator('[data-action=start-work]').click()
   const line = page.locator('#resume [data-kind=work] .bullet .body').first()
+  return { page, line, db, mf, status, token, outputs, usages, codes, calls }
+}
+
+test('browser → Worker → SQLite handles the last shared reservation, an oversized edit and a funded retry', async (t) => {
+  const { page, line, db, mf, status, token, outputs, usages, codes, calls } = await editor(t)
+  const { BUDGET } = await mf.getBindings('resumesuper-ai')
+  const ledger = BUDGET.getByName(budgetDay())
+  const other = 'e'.repeat(64)
+  const key = randomUUID()
+  const large = hold(full)
+  const small = hold(short)
+  assert.ok(large > small)
+  // Simulate one busy day and a concurrent account holding the rest.
+  await db.exec('UPDATE meter SET starts = 800, cost = ? WHERE id = 1', DAILY_BUDGET - large)
+  assert.equal((await ledger.reserve(other, key, large)).blocked, 'global_limit')
   await line.fill(full)
   await page.locator('#resume [data-kind=work] [data-action=line-menu]').first().press('Enter')
   await page.locator('dialog[open] [data-action=rewrite]').press('Enter')
@@ -126,4 +133,74 @@ test('browser → Worker → SQLite handles the last shared reservation, an over
   await box.locator('[data-keep]').click()
   await expect(line).toHaveText(full)
   assert.equal((await status(token)).data.remaining, 2)
+})
+
+test('approved job import through signed analysis and rewrite to an independent standard PDF', async (t) => {
+  const { page, line, db, status, token, outputs, usages, codes, calls } = await editor(t)
+  const id = '12345678-1234-4000-a000-000000000001'
+  const quote = 'Layanan pelanggan wajib.'
+  let lookups = 0
+  await page.route('https://api.lever.co/v0/postings/demo/' + id + '?mode=json', (route) => {
+    lookups++
+    return route.fulfill({
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      json: {
+        id,
+        text: 'Counter assistant',
+        descriptionPlain: quote,
+        additionalPlain: 'Submit a PDF with subject KIOSK-18.',
+      },
+    })
+  })
+  await page.locator('#resume .fullName').fill('Fictional Writer')
+  await line.fill(short)
+  await expect(page.locator('#status')).toHaveText('Saved locally')
+  await page.locator('.review-btn').press('Enter')
+  await page.locator('dialog[open] [data-action=ai-tailor]').press('Enter')
+  const flow = page.locator('#tailor-copy')
+  await flow.locator('#tailor-post').fill('https://jobs.lever.co/demo/' + id + '?ref=ignored')
+  assert.equal(lookups, 0)
+  await flow.locator('[data-load]').click()
+  await flow.locator('[data-use]').click()
+  assert.equal(lookups, 1)
+  const analyze = flow.locator('[data-job-ai]')
+  await analyze.locator('.ai-start').click()
+  await analyze.locator('textarea').fill(quote)
+  await page.frameLocator('.ai-auth iframe').getByRole('button').click()
+  assert.equal(calls.length, 0)
+  outputs.push(
+    JSON.stringify([{ source: '1', level: 'unclear', phrase: 'Customer service' }]),
+    JSON.stringify({ rewrite: revised }),
+  )
+  usages.push({ neurons: 0.5 }, { neurons: 6.25 })
+  await analyze.locator('[data-generate]').click()
+  await expect(flow.locator('[data-results] article[data-level=required] blockquote')).toHaveText(short)
+  assert.equal((await status(token)).data.remaining, 2)
+  assert.ok(!JSON.stringify(calls).includes('12 shelves'))
+  await flow.locator('[data-rewrite]').click()
+  const edit = page.locator('#ai-rewrite')
+  await expect(edit.locator('[data-requirement]')).toHaveValue(quote)
+  await edit.locator('[data-consent]').check()
+  await edit.locator('[data-generate]').click()
+  await expect(edit.locator('[data-after]')).toHaveValue(revised)
+  await edit.locator('[data-apply]').click()
+  await flow.locator('[data-review]').click()
+  await expect(flow.locator('[data-directions]')).toContainText('KIOSK-18')
+  await flow.locator('[data-name] input').fill('Counter application')
+  await flow.locator('[data-standard]').check()
+  const [pdf] = await Promise.all([page.waitForEvent('download'), flow.locator('[data-pdf]').click()])
+  const file = await getDocument({ data: new Uint8Array(await readFile(await pdf.path())) }).promise
+  const text = (await (await file.getPage(1)).getTextContent()).items
+    .map((item) => ('str' in item ? item.str : ''))
+    .join(' ')
+    .replace(/\s+/g, ' ')
+  assert.ok(text.includes(revised))
+  assert.doesNotMatch(text, /KIOSK-18|Layanan pelanggan|I helped customers/)
+  assert.deepEqual(codes, [200, 200])
+  assert.equal((await status(token)).data.remaining, 1)
+  assert.deepEqual(await meter(db), { starts: 2, cost: 6.75 * MICRO })
+  assert.doesNotMatch(JSON.stringify(calls), /Fictional Writer|KIOSK-18|Counter assistant|jobs\.lever\.co/)
+  await page.locator('[data-action=library]:visible').first().click()
+  await page.locator('.doc-main').filter({ hasText: 'My Resume' }).click()
+  await expect(line).toHaveText(short)
 })

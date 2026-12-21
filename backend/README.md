@@ -14,7 +14,7 @@ npm run verify
 
 The command checks formatting, generates binding types, runs strict TypeScript, and tests the Worker in Miniflare with SQLite. It needs temporary loopback ports. The tests generate a signing key in memory, intercept all signing-key requests locally and substitute a fixture for the AI binding. They require no account or provider credentials. Test keys, fake responses and failure switches exist only in the tests. The type generator uses the project Wrangler binary with a temporary home, an empty environment file and no inherited Cloudflare credentials.
 
-For the optional [browser and Worker integration check](tests/budget.browser.mjs), build the site with `npm run build` at the project root. Then run `npm run test:browser` from `backend/` with port 4180 free. This uses temporary SQLite storage, an isolated Chromium profile, a signed test identity and simulated provider responses. Run it separately from the root browser suite.
+For the optional [browser and Worker integration checks](tests/budget.browser.mjs), build the site with `npm run build` at the project root. Then run `npm run test:browser` from `backend/` with port 4180 free. This uses temporary SQLite storage, an isolated Chromium profile, a signed test identity and simulated provider responses. The tests check recovery near the budget limit and an approved job import, analysis and rewrite through to a standard PDF. Run them separately from the root browser suite.
 
 Use the tests for offline development. A [real Workers AI binding](https://developers.cloudflare.com/workers-ai/configuration/bindings/) uses remote inference even during local development. Running a normal Wrangler development server with that binding can consume the active account’s allowance.
 
