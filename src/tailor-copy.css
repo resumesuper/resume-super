@@ -27,6 +27,15 @@
 #tailor-copy header {
   margin-bottom: 16px;
 }
+#tailor-copy header > div {
+  min-width: 0;
+}
+#tailor-copy [data-original] {
+  display: block;
+  color: var(--ui-muted);
+  margin-top: 3px;
+  font: var(--ui-caption);
+}
 #tailor-copy header h2,
 .copy-foot,
 .copy-actions,
@@ -169,18 +178,24 @@
 .copy-actions {
   flex-wrap: wrap;
 }
-.copy-nav {
-  justify-content: space-between;
+.copy-nav,
+.copy-forward {
   background: var(--ui-surface);
   padding: 10px 0;
 }
-#tailor-copy [data-stage]:has(.copy-requirement) .copy-nav:not(:has([data-review][hidden])) {
-  position: sticky;
-  top: 0;
-  z-index: 1;
+.copy-forward {
+  justify-content: flex-end;
+  border-top: 1px solid var(--ui-line);
 }
-#tailor-copy :is(select, input, textarea, summary) {
-  scroll-margin-top: 76px;
+@media (min-height: 440px) {
+  #tailor-copy .copy-forward {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+  }
+  #tailor-copy :is(select, input, textarea, summary, button) {
+    scroll-margin-bottom: 78px;
+  }
 }
 #tailor-copy article {
   border: 1px solid var(--ui-line);
@@ -328,7 +343,7 @@
   cursor: pointer;
   position: relative;
   padding-right: 22px;
-  scroll-margin-top: 78px;
+  scroll-margin-top: 8px;
 }
 #tailor-copy .copy-requirement > summary::-webkit-details-marker {
   display: none;
@@ -351,24 +366,26 @@
 #tailor-copy article:has(> .copy-requirement[open]) {
   border-color: var(--ui-blue);
 }
-/* Keep the two exits together while reviewing a selection, above the
-   potentially long list of examples and clear of its keyboard focus. */
-#tailor-copy [data-stage]:has([data-context-ai] .ai-start[aria-expanded='true']) {
+/* Keep both comparison choices together, above the list of examples. */
+#tailor-copy [data-stage]:has([data-context-ai]:not([hidden]) .ai-start) {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   column-gap: 8px;
 }
-#tailor-copy [data-context-ai]:has(.ai-start[aria-expanded='true']),
-#tailor-copy [data-context-ai] .ai-tool:has(.ai-start[aria-expanded='true']) {
+#tailor-copy [data-context-ai]:has(.ai-start),
+#tailor-copy [data-context-ai] .ai-tool:has(.ai-start) {
   display: contents;
 }
 #tailor-copy [data-summary],
+#tailor-copy [data-how],
+#tailor-copy [data-results],
+#tailor-copy .copy-forward,
 #tailor-copy [data-context-ai] .ai-box,
 #tailor-copy [data-context-ai] .ai-signed-out {
   grid-column: 1 / -1;
 }
-#tailor-copy [data-context-ai] .ai-start[aria-expanded='true'] {
+#tailor-copy [data-context-ai] .ai-start {
   justify-self: end;
   margin-block: 10px;
 }
@@ -398,6 +415,7 @@
 }
 @media (max-width: 510px) {
   #tailor-copy [data-ways] > button,
+  #tailor-copy [data-review],
   #tailor-copy [data-example] button {
     width: 100%;
   }

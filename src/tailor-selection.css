@@ -20,7 +20,16 @@
   font: 600 13px/1.5 var(--ui-font);
 }
 .tailor-selection fieldset > div {
-  margin-top: 6px;
+  display: grid;
+  align-items: start;
+  grid-template-columns: auto minmax(0, 1fr);
+  margin-top: 5px;
+}
+#tailor-copy .tailor-selection [data-more-lines] {
+  color: var(--ui-blue);
+  padding: 5px 0;
+  font-size: 13px;
+  min-height: 36px;
 }
 .ai-tool .tailor-selection fieldset label,
 .ai-tool .tailor-selection .selection-consent {
@@ -31,12 +40,11 @@
   cursor: pointer;
 }
 .ai-tool .tailor-selection fieldset label {
-  min-height: 32px;
+  width: 44px;
+  gap: 4px;
+  color: var(--ui-muted);
   font-size: 12px;
   line-height: 1.2;
-}
-.tailor-selection fieldset > div:has(input:not(:checked)) textarea {
-  font-size: 14px;
 }
 .tailor-selection input[type='checkbox'] {
   flex: none;
@@ -45,29 +53,29 @@
   margin: 0;
   accent-color: var(--ui-teal);
 }
-.tailor-selection small,
-.tailor-selection .selection-total {
+.tailor-selection small {
+  grid-column: 2;
   color: var(--ui-muted);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
   font-weight: 450;
-}
-.tailor-selection small {
   margin-inline-start: auto;
   white-space: nowrap;
 }
-.tailor-selection textarea.ui-input {
+.tailor-selection small:empty {
+  display: none;
+}
+.ai-box .tailor-selection textarea.ui-input {
   display: block;
   width: 100%;
-  min-height: 39px;
-  max-height: 24rem;
+  min-height: 42px;
   resize: vertical;
   field-sizing: content;
-  padding: 6px 9px;
+  padding: 9px 8px;
   font: 400 16px/1.35 var(--ui-font);
   overflow-wrap: anywhere;
 }
-.tailor-selection textarea:disabled {
+.ai-box .tailor-selection textarea:disabled {
   background: var(--ui-canvas);
   color: var(--ui-muted);
   opacity: 1;
@@ -81,7 +89,7 @@
 .ai-tool .tailor-selection .selection-consent {
   align-items: start;
   background: var(--ui-mint);
-  padding: var(--s3);
+  padding: var(--s2);
   border-radius: var(--ui-radius);
   font-weight: 500;
   line-height: 1.5;

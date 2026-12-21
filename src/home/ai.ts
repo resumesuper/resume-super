@@ -115,7 +115,7 @@ export function initAIExample(root: HTMLElement) {
       </div>
       <div class="ai-guide">
         <div class="ai-launch">
-          <a class="ui-button ui-primary" href="/dashboard/?tailor=1">${t('Tailor my resume', 'Sesuaikan CV saya')}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="ui-button ui-primary" href="/dashboard/?tailor=1">${t('Tailor a copy to a job', 'Sesuaikan salinan CV dengan lowongan')}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
           ${aiAvailable ? `<a class="ui-button ui-quiet" href="/dashboard/?account=1">${t('Sign in for AI', 'Masuk untuk AI')}</a>` : ''}
         </div>
         <p>${t('Compare your resume with a job posting, edit and download without signing in.', 'Bandingkan CV dengan lowongan, edit, dan unduh tanpa masuk.')}</p>

@@ -56,6 +56,7 @@ test('a first-time applicant can cancel import, bring a job through DOCX review 
   await expect(page.locator('#return-job')).toHaveCount(0)
   expect(calls).toEqual([])
   await modal.locator('[data-context-start]').click()
+  await expect(modal.locator('[data-original]')).toHaveText('From Ari')
   const picker = modal.locator('[data-context-ai]')
   await signInAI(page)
   await expect(picker.locator('[data-context-requirement]')).toHaveCount(4)

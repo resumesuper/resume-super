@@ -36,7 +36,7 @@ test('discover all six tools and tailor a fictional bullet without using a reque
     'href',
     '/dashboard/?account=1',
   )
-  const tailor = demo.getByRole('link', { name: 'Tailor my resume' })
+  const tailor = demo.getByRole('link', { name: 'Tailor a copy to a job' })
   const initial = await page.context().storageState({ indexedDB: true })
   const after = demo.getByLabel('After · edit the example')
   await expect(after).toHaveValue(/^Answered customer/)
@@ -93,7 +93,7 @@ test.describe('Indonesian mobile demo', () => {
       'href',
       '/dashboard/?account=1',
     )
-    await expect(demo.getByRole('link', { name: 'Sesuaikan CV saya' })).toHaveAttribute(
+    await expect(demo.getByRole('link', { name: 'Sesuaikan salinan CV dengan lowongan' })).toHaveAttribute(
       'href',
       '/dashboard/?tailor=1',
     )

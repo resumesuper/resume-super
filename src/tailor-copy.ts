@@ -162,14 +162,15 @@ export function startTailor(
   dialog.id = 'tailor-copy'
   dialog.translate = false
   dialog.setAttribute('aria-labelledby', 'tailor-title')
-  dialog.innerHTML = `<header><h2 id="tailor-title">${icon('spark')}${t('Tailor for a job', 'Sesuaikan CV')}</h2>
+  dialog.innerHTML = `<header><div><h2 id="tailor-title">${icon('spark')}${t('Tailor a copy', 'Sesuaikan salinan CV')}</h2>
+    <small data-original hidden translate="no"></small></div>
     <button type="button" class="ui-icon" aria-label="${t('Close', 'Tutup')}" data-exit>${icon('x')}</button></header>
     <ol class="copy-steps">${[t('Job', 'Lowongan'), t('Match', 'Cocokkan'), t('Review', 'Tinjau')].map((s, i) => `<li><span>${i + 1}</span>${s}</li>`).join('')}</ol>
     <section data-stage>
       <label class="copy-label">${t('Resume to tailor', 'CV yang akan disesuaikan')}<select data-source class="ui-input"></select></label>
       <div data-example hidden>
         <h3>${t('Start with your resume', 'Mulai dengan CV Anda')}</h3>
-        <p>${t('Import or create a resume to get a tailored PDF. Your job description stays in this tab during setup.', 'Impor atau buat CV untuk mengunduh PDF yang disesuaikan. Deskripsi lowongan tetap di tab ini selama persiapan.')}</p>
+        <p>${t('Import or create a resume to tailor and download. We’ll keep the job in this tab during setup.', 'Impor atau buat CV untuk disesuaikan dan diunduh. Lowongan tetap di tab ini selama persiapan.')}</p>
         <div class="copy-actions">
           <button type="button" class="ui-button ui-primary" data-new="import-file">${icon('upload')}${t('Import PDF or Word', 'Impor PDF atau Word')}</button>
           <button type="button" class="ui-button" data-new="new">${icon('plus')}${t('New resume', 'CV baru')}</button>
@@ -182,7 +183,7 @@ export function startTailor(
       <p role="alert" data-input-error></p>
       <div data-practice-note>
         <strong>${t('Practice with a fictional resume', 'Latihan dengan CV fiktif')}</strong>
-        <p>${t('Try this job or a sample. No credits, saved changes or downloads.', 'Coba lowongan ini atau gunakan contoh. Tanpa kredit, penyimpanan, atau unduhan.')}</p>
+        <p>${t('No credits, saved changes or downloads.', 'Tanpa kredit, penyimpanan, atau unduhan.')}</p>
       </div>
       <div class="copy-actions" data-ways>
         <button type="button" class="ui-button ui-primary" data-compare><span></span>${icon('next')}</button>
@@ -200,11 +201,12 @@ export function startTailor(
       <h3 tabindex="-1" data-summary></h3><p data-how></p>
       <div class="copy-actions copy-nav">
         <button type="button" class="ui-button" data-back-job>${icon('back')}${t('Job', 'Lowongan')}</button>
-        <button type="button" class="ui-button ui-primary" data-review><span data-review-label></span> <span data-count></span>${icon('next')}</button>
       </div>
       <div data-context-ai></div>
       <div data-results></div>
-      <button type="button" class="ui-button ui-primary" data-next><span data-review-label></span>${icon('next')}</button>
+      <div class="copy-actions copy-forward">
+        <button type="button" class="ui-button ui-primary" data-review data-next><span data-review-label></span> <span data-count></span>${icon('next')}</button>
+      </div>
     </section>
     <section data-stage hidden>
       <h3 tabindex="-1" data-title></h3>
@@ -302,6 +304,9 @@ export function startTailor(
   }
   function stage(n: number) {
     step = n
+    const original = get('[data-original]')
+    original.hidden = n === 0 || source === example
+    original.textContent = original.hidden ? '' : t('From ', 'Dari ') + source.data.name
     stages.forEach((el, i) => (el.hidden = n !== i))
     all('li', get('.copy-steps')).forEach((el, i) =>
       el.setAttribute('aria-current', i === n ? 'step' : 'false'),
@@ -338,12 +343,12 @@ export function startTailor(
         ),
       ].slice(0, 5)
       get('[data-summary]').textContent = ai
-        ? t('Check the AI suggestions', 'Periksa saran AI')
+        ? t('Job analysis · 1 credit used', 'Analisis lowongan · 1 kredit terpakai')
         : t('Check the matches', 'Periksa kecocokan')
       get('[data-how]').textContent = lines.length
         ? t(
-            'Check each suggestion against what you actually did. Only edits you approve go into the copy.',
-            'Pastikan setiap saran sesuai dengan pengalaman Anda. Hanya perubahan yang Anda setujui yang masuk ke salinan.',
+            'Check each example. Only approved edits go into your new copy.',
+            'Periksa setiap contoh. Hanya perubahan yang Anda setujui masuk ke salinan baru.',
           )
         : destinations.length
           ? t(
@@ -406,8 +411,7 @@ export function startTailor(
             ? t('Choose what to share', 'Pilih teks yang akan dikirim')
             : originalHeading
         results.hidden = show
-        get('[data-review]').hidden = show
-        get('[data-next]').hidden = show
+        get('.copy-forward').hidden = show
         get('[data-how]').hidden = show
       },
       done(reviewed, excerpts) {
@@ -416,10 +420,10 @@ export function startTailor(
         showRows(rows, reviewed, excerpts)
         const gaps = [...reviewed.values()].filter((match) => match.index === null).length
         const count = reviewed.size - gaps
-        get('[data-summary]').textContent = t('Check the AI matches', 'Periksa kecocokan AI')
+        get('[data-summary]').textContent = t('AI match · 1 credit used', 'Pencocokan AI · 1 kredit terpakai')
         get('[data-how]').textContent = t(
-          `AI suggested evidence for ${count} of ${reviewed.size} selected requirements. Check each example before editing. Other lines were compared on this device.`,
-          `AI mengusulkan bukti untuk ${count} dari ${reviewed.size} persyaratan pilihan Anda. Periksa tiap contoh sebelum mengedit. Baris lain dibandingkan di perangkat ini.`,
+          `AI found possible examples for ${count} of ${reviewed.size} selected requirements. Check each one. Other lines were compared on this device.`,
+          `AI menemukan kemungkinan contoh untuk ${count} dari ${reviewed.size} persyaratan pilihan Anda. Periksa tiap contoh. Baris lain dibandingkan di perangkat ini.`,
         )
         stage(1)
       },
@@ -671,7 +675,7 @@ export function startTailor(
           refreshLines()
           choice.focus()
         },
-        false,
+        source === example ? 'practice' : 'copy',
         manual,
         !previous ? excerpts?.get(lines.indexOf(line)) : undefined,
       )
@@ -831,7 +835,7 @@ export function startTailor(
       )
     }
   }
-  get('[data-review]').onclick = get('[data-next]').onclick = review
+  get('[data-review]').onclick = review
   get('[data-back]').onclick = () => stage(1)
   get('[data-back-job]').onclick = () => confirmDiscard(reset)
   get('[data-create]').onclick = () => void create(false)

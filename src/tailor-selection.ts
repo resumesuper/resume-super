@@ -1,4 +1,5 @@
 import { $ } from './ui'
+import { example, rank } from './job-ranking'
 import './tailor-selection.css'
 
 const encoder = new TextEncoder()
@@ -48,18 +49,16 @@ export function prepareSelection(
   const redact = redactor(personal, marker)
   host.classList.add('tailor-selection')
   host.innerHTML = `
-    <p>${t('Check each line and remove private details. Edits here won’t change your resume.', 'Cek tiap baris dan hapus data pribadi. Perubahan di sini tidak mengubah CV Anda.')}</p>
+    <p>${t('Remove private details. Edits here won’t change your resume.', 'Hapus data pribadi. Perubahan di sini tidak mengubah CV Anda.')}</p>
     <fieldset><legend>${t('Job requirements', 'Persyaratan kerja')} <span></span></legend></fieldset>
     <fieldset><legend>${t('Resume examples', 'Contoh dari CV')} <span></span></legend></fieldset>
-    <div class="selection-total"></div>
     <div role="alert"></div>
     <label class="selection-consent">
       <input type="checkbox" data-context-consent autocomplete="off">
-      <span>${t('I agree to send the checked job requirements, resume examples and interface language (English) to Cloudflare Workers AI for this comparison only.', 'Saya setuju mengirim persyaratan kerja dan contoh dari CV yang saya centang beserta bahasa antarmuka (Bahasa Indonesia) ke Cloudflare Workers AI hanya untuk perbandingan ini.')}</span>
+      <span>${t('I agree to send the checked job and resume lines and my language (English) to Cloudflare Workers AI for this comparison only.', 'Saya setuju mengirim baris lowongan dan CV yang dicentang beserta pilihan bahasa (Bahasa Indonesia) ke Cloudflare Workers AI hanya untuk perbandingan ini.')}</span>
     </label>`
   const consent = $<HTMLInputElement>('[data-context-consent]', host)
 
-  const total = $('.selection-total', host)
   const warning = $('[role=alert]', host)
   const [job, resume] = host.querySelectorAll('fieldset')
   let approved = ''
@@ -68,12 +67,15 @@ export function prepareSelection(
     const name = group === job ? t('Requirement', 'Persyaratan') : t('Example', 'Contoh')
     const title = [name + ' ' + (index + 1), section].filter(Boolean).join(' · ')
     const wrap = document.createElement('div')
-    wrap.innerHTML = `<label><input type="checkbox" autocomplete="off"><span></span><small aria-hidden="true"></small></label>
-      <textarea class="ui-input" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>`
+    wrap.innerHTML = `<label><input type="checkbox" autocomplete="off"><span aria-hidden="true">${index + 1}</span></label>
+      <textarea class="ui-input" rows="1" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+      <small aria-hidden="true"></small>`
     const check = $<HTMLInputElement>('input', wrap)
     const field = $<HTMLTextAreaElement>('textarea', wrap)
     const count = $('small', wrap)
-    $('span', wrap).textContent = title
+    check.setAttribute('aria-label', title)
+    field.id = (group === job ? 'job-line-' : 'resume-line-') + index
+    check.setAttribute('aria-describedby', field.id)
     field.setAttribute(group === job ? 'data-context-requirement' : 'data-context-example', String(index))
     field.setAttribute('aria-label', title)
     field.value = redact(text)
@@ -82,7 +84,7 @@ export function prepareSelection(
       changed()
     }
     group.append(wrap)
-    return { index, field, check, count }
+    return { index, field, check, count, wrap }
   }
   const groups = [
     { key: 'requirements', max: 5, host: job, rows: requirements.map((text, i) => row(job, i, text)) },
@@ -117,17 +119,46 @@ export function prepareSelection(
   const initial: Payload = { requirements: [], examples: [] }
   for (const group of groups) {
     const selected = initial[group.key]
-    for (const { field, check, index } of group.rows) {
+    // For a long resume, offer one strong candidate per requirement before
+    // filling the shortlist. Preserve document order and stable references.
+    const limit = group.key === 'examples' ? Math.max(4, initial.requirements.length) : group.max
+    let candidates = group.rows
+    if (!saved && group.key === 'examples' && candidates.length > limit) {
+      const profiles = candidates.map(({ field }) => example(field.value))
+      const ranked = initial.requirements.map((quote) => rank({ quote, level: 'required' }, profiles))
+      const suggested = ranked.flatMap((list) => list.slice(0, 1).filter((item) => item.score > 0))
+      const order = new Set([...suggested.map(({ i }) => i), ...candidates.map(({ index }) => index)])
+      candidates = Array.from(order, (i) => group.rows[i])
+    }
+    for (const { field, check, index } of candidates) {
       if (saved) {
         field.value = saved[group.key][index].text
         check.checked = saved[group.key][index].checked
         continue
       }
-      if (selected.length === group.max || problem(field.value, selected)) continue
+      if (selected.length === limit || problem(field.value, selected)) continue
       selected.push(field.value)
       const reserve = group.key === 'requirements' ? 1000 : 0
       if (size(initial) + reserve > maxBytes) selected.pop()
       else check.checked = true
+    }
+    if (group.rows.length > limit && group.rows.some(({ check }) => !check.checked)) {
+      const toggle = document.createElement('button')
+      toggle.type = 'button'
+      toggle.className = 'ui-button ui-quiet'
+      toggle.dataset.moreLines = group.key
+      const display = (all: boolean) => {
+        // Never collapse a selected field. Only reflow on explicit toggle,
+        // so unchecking a line won't pull focus away from its checkbox.
+        for (const { wrap, check } of group.rows) wrap.hidden = !all && !check.checked
+        toggle.setAttribute('aria-expanded', String(all))
+        toggle.textContent = all
+          ? t('Show selected only', 'Hanya tampilkan pilihan')
+          : t(`Show all ${group.rows.length}`, `Tampilkan semua (${group.rows.length})`)
+      }
+      $('legend', group.host).after(toggle)
+      toggle.onclick = () => display(toggle.getAttribute('aria-expanded') !== 'true')
+      display(!group.rows.some(({ check }) => check.checked))
     }
   }
 
@@ -139,7 +170,7 @@ export function prepareSelection(
       for (const { field, check, count } of group.rows) {
         const text = field.value.trim()
         field.disabled = !check.checked
-        count.textContent = check.checked ? text.length + ' / 300' : t('Excluded', 'Dikecualikan')
+        count.textContent = check.checked && text.length > 270 ? text.length + ' / 300' : ''
         const issue = check.checked && problem(text, selected)
         field.setAttribute('aria-invalid', String(!!issue))
         if (issue) error ||= issue
@@ -150,7 +181,6 @@ export function prepareSelection(
         error ||= t('Select 1–5 requirements and 1–12 examples.', 'Pilih 1–5 persyaratan dan 1–12 contoh.')
     }
     const bytes = size(data)
-    total.textContent = `${bytes} / ${maxBytes} ${t('bytes to compare', 'bita untuk dibandingkan')}`
     if (bytes > maxBytes || encoder.encode(JSON.stringify(JSON.stringify(data))).length > 4400)
       error ||= t(
         'Shorten the text or uncheck a line to fit.',
