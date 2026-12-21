@@ -55,14 +55,31 @@ function profile(lines: string[], p: Resume['profile']) {
   return other
 }
 
+// Some PDFs draw the bullet separately from the text. A sentence just below
+// a title can then be mistaken for an employer. Only suggest a change for
+// a standalone line, never a dated or delimited header.
+type ChooseBullet = (kind: Kind, title: string, line: string) => boolean
+function looksLikeTask(line: string) {
+  if (divider.test(line) || /\b(?:inc|ltd|co|corp|pt|tbk)\.$/i.test(line)) return false
+  const words = line.split(/\s+/)
+  if (words.length < 3) return false
+  const action = /^(?:[a-z]{3,}ed|led|built|ran|wrote|taught|sold|grew|made|me(?:n|m|l|r)[a-z]{3,})$/i
+  return (
+    (action.test(words[0]) && /^[\p{Ll}\d]/u.test(words[1])) ||
+    (words.length >= 5 && /[.!?]$/.test(line) && words.some((word) => /^\p{Ll}/u.test(word)))
+  )
+}
+
 // A header can be a single row ("Title · Dates · Employer · City"), or
 // span several lines. Keep ambiguous material as editable highlights.
-function records(kind: Kind, rows: string[]) {
+function records(kind: Kind, rows: string[], chooseBullet: ChooseBullet) {
   const entries: Entry[] = []
   let current: Entry | undefined
+  let reviewed: Entry | undefined
   for (const line of rows) {
     if (!line) {
-      if (current?.lines.length || current?.dates) current = undefined
+      // A field correction must not merge the following entry into this one.
+      if (current?.lines.length || current?.dates || current === reviewed) current = undefined
       continue
     }
     const isBullet = bullet.test(line)
@@ -77,6 +94,18 @@ function records(kind: Kind, rows: string[]) {
     }
     if (isBullet || current.lines.length || (current.title && current.subtitle && !hasDate)) {
       current.lines.push(line.replace(bullet, '') || line)
+      continue
+    }
+    if (
+      current.title &&
+      !current.subtitle &&
+      !hasDate &&
+      (kind === 'project' || kind === 'work' || kind === 'volunteer') &&
+      looksLikeTask(line)
+    ) {
+      reviewed = current
+      if (chooseBullet(kind, current.title, line)) current.lines.push(line)
+      else current.subtitle = line
       continue
     }
     for (let part of parts) {
@@ -95,7 +124,7 @@ function records(kind: Kind, rows: string[]) {
   return entries
 }
 
-export function mapResume(text: string, organize = true) {
+export function mapResume(text: string, organize = true, chooseBullet: ChooseBullet = () => true) {
   const data = createResume(false)
   if (!organize) {
     const block = section('custom', entry('custom', '', '', '', '', [text]))
@@ -118,7 +147,7 @@ export function mapResume(text: string, organize = true) {
       const kind = active?.kind ?? 'custom'
       const entries = isText(kind)
         ? [entry(kind, '', '', '', '', [rows.join('\n').trim()])]
-        : records(kind, rows)
+        : records(kind, rows, chooseBullet)
       if (entries.length > LIMITS.entries || entries.some((e) => e.lines.length > LIMITS.lines))
         throw new ImportError('Split long sections into smaller sections before importing.')
       const block = section(kind, ...entries)

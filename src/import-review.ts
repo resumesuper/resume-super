@@ -1,11 +1,12 @@
-import type { Resume } from './model'
+import { isText, type Resume } from './model'
 import { t } from './locale'
-import { $ } from './ui'
+import { $, escape } from './ui'
 import { ImportError, readFile, maxCharacters } from './read-file'
 import { mapResume } from './map-resume'
 import { reviewExit } from './review-exit'
 
 export type Save = (data: Resume) => Promise<boolean>
+type LineCheck = { key: string; kind: string; title: string; line: string }
 
 export async function reviewFile(dialog: HTMLDialogElement, file: File, save: Save, signal: AbortSignal) {
   try {
@@ -22,6 +23,8 @@ export async function reviewFile(dialog: HTMLDialogElement, file: File, save: Sa
 
 function showReview(dialog: HTMLDialogElement, text: string, filename: string, save: Save) {
   const title = $('#import-title', dialog)
+  const jobSelector = '#return-job [data-action=ai-tailor]'
+  const job = document.querySelector<HTMLButtonElement>(jobSelector)
   title.textContent = t('Review imported text')
   $('#import-select', dialog).remove()
   dialog.insertAdjacentHTML(
@@ -34,6 +37,10 @@ function showReview(dialog: HTMLDialogElement, text: string, filename: string, s
     <textarea id="import-review" rows="9" aria-describedby="import-hint" spellcheck="false" translate="no"></textarea>
     <p class="fine" id="import-hint">${t('Put your name first and each heading on its own line. Leave a blank line between jobs.')}</p>
     <label class="import-structure"><input type="checkbox" checked id="import-map"> ${t('Organize into editable fields')}</label>
+    <section id="import-checks" aria-labelledby="import-check-title" hidden>
+      <h3 id="import-check-title">${t('Check for missing bullets')}</h3>
+      <div></div>
+    </section>
     <p class="fine" id="import-guidance" role="status"></p>
     <details>
       <summary>${t('Preview detected fields')}</summary>
@@ -41,7 +48,8 @@ function showReview(dialog: HTMLDialogElement, text: string, filename: string, s
     </details>
     <footer>
       <button type="button" class="btn" id="import-cancel">${t('Cancel')}</button>
-      <button type="button" class="btn primary" id="import-confirm">${t('Create new resume')}</button>
+      <button type="button" class="btn${job ? '' : ' primary'}" id="import-confirm">${t(job ? 'Create and edit' : 'Create new resume')}</button>
+      ${job ? `<button type="button" class="btn primary" id="import-return">${t('Create resume and return to job')}</button>` : ''}
     </footer>`,
   )
   const name = $<HTMLInputElement>('#import-name', dialog)
@@ -49,17 +57,22 @@ function showReview(dialog: HTMLDialogElement, text: string, filename: string, s
   const review = $<HTMLTextAreaElement>('#import-review', dialog)
   review.value = text
   const map = $<HTMLInputElement>('#import-map', dialog)
+  const checks = $('#import-checks', dialog)
+  const choices = $('div', checks)
+  const organizations = new Set<string>()
   const fields = $('#import-fields', dialog)
   const guidance = $('#import-guidance', dialog)
   const error = $('#import-error', dialog)
   $('footer', dialog).before(error)
   const confirm = $<HTMLButtonElement>('#import-confirm', dialog)
+  const resumeJob = dialog.querySelector<HTMLButtonElement>('#import-return')
   const originalName = name.value
   const originalText = review.value
   const guard = reviewExit(
     dialog,
     dialog,
-    () => name.value !== originalName || review.value !== originalText || !map.checked,
+    () =>
+      name.value !== originalName || review.value !== originalText || !map.checked || !!organizations.size,
     {
       question: t('Discard your import edits? Your original file will stay unchanged.'),
       keep: t('Keep editing'),
@@ -67,6 +80,30 @@ function showReview(dialog: HTMLDialogElement, text: string, filename: string, s
     },
   )
   $('#import-cancel', dialog).onclick = $('header button', dialog).onclick = () => guard.exit()
+  let displayed: LineCheck[] = []
+  function showChecks(rows: LineCheck[]) {
+    checks.hidden = !rows.length
+    // Leave an active radio and the user's keyboard focus in place when only
+    // its value or unrelated text has changed.
+    if (displayed.length === rows.length && rows.every((row, i) => row.key === displayed[i].key)) return
+    displayed = rows
+    const groups = rows.map(({ key, kind, title, line }, index) => {
+      const group = document.createElement('fieldset')
+      const groupName = 'import-line-' + index
+      const useBullet = !organizations.has(key)
+      group.innerHTML = `
+        <legend translate="no"><strong>${escape(title)}</strong> ${escape(line)}</legend>
+        <label><input type="radio" name="${groupName}" value="bullet" ${useBullet ? 'checked' : ''}>${t('Use as bullet')}</label>
+        <label><input type="radio" name="${groupName}" value="organization" ${useBullet ? '' : 'checked'}>${t(kind === 'work' ? 'Use as company' : 'Use as organization')}</label>`
+      group.onchange = () => {
+        if ($<HTMLInputElement>('[value=bullet]', group).checked) organizations.delete(key)
+        else organizations.add(key)
+        update()
+      }
+      return group
+    })
+    choices.replaceChildren(...groups)
+  }
   function update() {
     const content = review.value.trim()
     try {
@@ -75,7 +112,19 @@ function showReview(dialog: HTMLDialogElement, text: string, filename: string, s
         throw new ImportError(
           'Choose a shorter resume. Import supports up to 30 PDF pages and 80,000 characters.',
         )
-      const data = mapResume(content, map.checked)
+      const seen = new Map<string, number>()
+      const rows: LineCheck[] = []
+      const data = mapResume(content, map.checked, (kind, title, line) => {
+        // Keep decisions on unrelated text edits. Identical tasks in separate
+        // entries can be classified independently.
+        const signature = JSON.stringify([kind, title, line])
+        const occurrence = seen.get(signature) ?? 0
+        seen.set(signature, occurrence + 1)
+        const key = occurrence + signature
+        rows.push({ key, kind, title, line })
+        return !organizations.has(key)
+      })
+      showChecks(rows)
       data.name = name.value.trim() || t('My Resume')
       fields.textContent = preview(data)
       const message = !map.checked
@@ -90,12 +139,15 @@ function showReview(dialog: HTMLDialogElement, text: string, filename: string, s
       if (guidance.textContent !== message) guidance.textContent = message
       error.textContent = ''
       confirm.disabled = false
+      if (resumeJob) resumeJob.disabled = false
       return data
     } catch (reason) {
       error.textContent = t(reason instanceof ImportError ? reason.message : 'Check the text and try again.')
       fields.textContent = ''
       guidance.textContent = ''
+      checks.hidden = true
       confirm.disabled = true
+      if (resumeJob) resumeJob.disabled = true
     }
   }
   let timer = 0
@@ -105,12 +157,29 @@ function showReview(dialog: HTMLDialogElement, text: string, filename: string, s
   }
   dialog.addEventListener('close', () => clearTimeout(timer))
   map.onchange = update
-  confirm.onclick = async () => {
+  async function create(returnToJob: boolean) {
     const data = update()
     if (!data) return
     guard.dispose()
     dialog.close()
-    await save(data)
+    const saved = await save(data)
+    // A failed save or a cleared posting must never open a different job.
+    if (saved && returnToJob && job && job === document.querySelector(jobSelector)) job.click()
+  }
+  confirm.onclick = () => create(false)
+  if (resumeJob && job) {
+    resumeJob.onclick = () => create(true)
+    // A sign-out in another tab can clear the posting during review.
+    const watch = new MutationObserver(() => {
+      if (job.isConnected) return
+      watch.disconnect()
+      if (document.activeElement === resumeJob) confirm.focus()
+      resumeJob.remove()
+      confirm.classList.add('primary')
+      confirm.textContent = t('Create new resume')
+    })
+    watch.observe(document.body, { childList: true })
+    dialog.addEventListener('close', () => watch.disconnect(), { once: true })
   }
   update()
   title.focus()
@@ -146,7 +215,10 @@ function preview(data: Resume) {
   const sections = data.sections.map((s) => {
     const details = s.entries
       .map((e) =>
-        [[e.title, e.dates, e.subtitle, e.location].filter(Boolean).join(' · '), ...e.lines]
+        [
+          [e.title, e.dates, e.subtitle, e.location].filter(Boolean).join(' · '),
+          ...e.lines.map((line) => (isText(s.kind) || !line ? line : '• ' + line)),
+        ]
           .filter(Boolean)
           .join('\n'),
       )

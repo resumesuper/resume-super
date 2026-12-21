@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { strToU8, zipSync } from 'fflate'
 import { createRequire } from 'node:module'
+import { readFile } from 'node:fs/promises'
 
 const { PDFDocument } = createRequire(import.meta.url)('pdf-lib') as typeof import('pdf-lib')
 
@@ -82,6 +83,8 @@ test('DOCX review protects the original, preserves unfamiliar text and accepts c
     const review = page.locator('#import-review')
     await expect(review).toHaveValue(/Managed the desk/)
     await expect(review).not.toHaveValue(/Deleted|Hidden/)
+    await expect(page.locator('#import-checks')).toBeHidden()
+    await expect(page.locator('#import-return')).toHaveCount(0)
     await expect(library.locator('.doc-main')).toContainText('Keep Original')
     if (cancel) {
       await page.keyboard.press('Escape')
@@ -111,6 +114,85 @@ test('DOCX review protects the original, preserves unfamiliar text and accepts c
   await page.locator('.doc-main').filter({ hasNotText: 'rivera' }).click()
   await expect(page.locator('.fullName')).toHaveText('Keep Original')
   expect(unexpected).toEqual([])
+})
+
+test('a two-column PDF keeps an unmarked project achievement separate from the organization', async ({
+  page,
+}) => {
+  const task = 'Scheduled 18 volunteers across two days.'
+  await page.goto('/editor/?start=blank&template=rail')
+  await page.locator('[data-action=start-first]').click()
+  await expect(page.locator('.fullName')).toBeFocused()
+  await page.locator('.fullName').fill('Mira West')
+  await page.locator('.role').fill('Events assistant')
+  await page.locator('.email').fill('mira@example.org')
+  const school = page.locator('[data-kind=school]')
+  await school.locator('.title').fill('Business diploma')
+  await school.locator('.subtitle').fill('North Coast College')
+  await school.locator('.dates').fill('2026')
+  const project = page.locator('[data-kind=project]')
+  await project.locator('.title').fill('Student fair')
+  await project.locator('.body').fill(task)
+  await page.locator('[data-kind=skills] .body').fill('Event planning, spreadsheets')
+  const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#download').click()])
+  await page.locator('[data-action=library]').click()
+  await page.locator('#dashboard [data-action=import-file]:visible').first().click()
+  await choose(page, 'events.pdf', await readFile(await download.path()))
+  const check = page.locator('#import-checks')
+  await expect(check.locator('fieldset')).toHaveCount(1)
+  await expect(check).toContainText(task)
+  const bullet = check.getByRole('radio', { name: 'Use as bullet' })
+  await expect(bullet).toBeChecked()
+  await page.locator('#import-dialog summary').click()
+  const preview = page.locator('#import-fields')
+  await expect(preview).toContainText('• ' + task)
+  await bullet.press('ArrowRight')
+  const organization = check.getByRole('radio', { name: 'Use as organization' })
+  await expect(organization).toBeFocused()
+  await expect(preview).toContainText('Student fair · ' + task)
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('alertdialog')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(organization).toBeFocused()
+  await organization.press('ArrowLeft')
+  await expect(bullet).toBeChecked()
+  await page.locator('#import-confirm').press('Enter')
+  await expect(project.locator('.bullet .body')).toHaveText(task)
+  await expect(project.locator('.subtitle')).toBeEmpty()
+  await expect(school.locator('.subtitle')).toHaveText('North Coast College')
+  await expect(page.locator('[data-kind=skills] .body')).toHaveText('Event planning, spreadsheets')
+})
+
+test('an Indonesian import lets the author override a guess and return to the job after saving', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 590 })
+  await page.addInitScript(() => localStorage.setItem('resumesuper:language', 'id'))
+  await page.goto('/dashboard/?tailor=1')
+  const posting = 'Mengelola gudang setiap Jumat.'
+  const job = page.locator('#tailor-copy #tailor-post')
+  await job.fill(posting)
+  await page.locator('#tailor-copy [data-new=import-file]').click()
+  const line = 'Melayani pengunjung toko.'
+  const source = ['Rina Contoh', 'Pengalaman Kerja', 'Asisten toko', line, '- Mengecek pesanan.']
+  await choose(page, 'senin.docx', docx(source))
+  const check = page.locator('#import-checks')
+  await expect(check.getByRole('radio', { name: 'Jadikan poin' })).toBeChecked()
+  const company = check.getByRole('radio', { name: 'Jadikan nama perusahaan' })
+  await company.check()
+  await page.locator('#import-review').fill([...source, 'Keahlian', 'Akuntansi'].join('\n'))
+  await expect(page.locator('#import-fields')).toContainText('Akuntansi')
+  await expect(company).toBeChecked()
+  const dialog = page.locator('#import-dialog')
+  expect(await dialog.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
+  await expect(dialog.locator('#import-confirm')).toHaveAccessibleName('Buat dan edit CV')
+  await dialog.getByRole('button', { name: 'Buat CV dan kembali ke lowongan' }).press('Enter')
+  await expect(job).toHaveValue(posting)
+  await expect(page.locator('#return-job')).toHaveCount(0)
+  await expect(page.locator('#tailor-copy [data-example]')).toBeHidden()
+  await expect(page.locator('[data-kind=work] .subtitle')).toHaveText(line)
+  await expect(page.locator('[data-kind=work] .bullet .body')).toHaveText('Mengecek pesanan.')
+  expect(JSON.stringify(await page.context().storageState({ indexedDB: true }))).not.toContain(posting)
 })
 
 test('unstructured imports explain how to make examples available and protect changes until discarded', async ({
@@ -162,6 +244,7 @@ test('PDF imports selectable text across pages into editable education and langu
       pdf.addPage().drawText(block, { x: 40, y: 770, size: 12 })
     }
     await page.goto('/editor/?start=blank')
+    await page.locator('.start-more summary').tap()
     await page.locator('dialog[open] [data-action=import-file]').tap()
     await page.locator('#import-file').setInputFiles({
       name: 'application.pdf',
@@ -190,6 +273,7 @@ test('scans, oversized or malformed Word archives and protected files fail witho
   page,
 }) => {
   await page.goto('/editor/?start=blank')
+  await page.locator('.start-more summary').click()
   await page.locator('dialog[open] [data-action=import-file]').click()
   const blank = await PDFDocument.create()
   blank.addPage().drawRectangle({ width: 200, height: 100 })

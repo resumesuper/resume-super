@@ -13,6 +13,10 @@ export const id: Record<string, string> = {
   'Put your name first and each heading on its own line. Leave a blank line between jobs.':
     'Tulis nama Anda di awal dan setiap judul pada baris tersendiri. Sisakan satu baris kosong di antara pekerjaan.',
   'Organize into editable fields': 'Susun dalam kolom yang bisa diedit',
+  'Check for missing bullets': 'Periksa poin yang mungkin terlewat',
+  'Use as bullet': 'Jadikan poin',
+  'Use as company': 'Jadikan nama perusahaan',
+  'Use as organization': 'Jadikan nama organisasi',
   'Discard your import edits? Your original file will stay unchanged.':
     'Buang perubahan pada teks impor? Berkas asli Anda tetap utuh.',
   'Keep editing': 'Lanjutkan mengedit',
@@ -23,6 +27,8 @@ export const id: Record<string, string> = {
     'Belum ada contoh untuk dicocokkan dengan lowongan. Tulis “Pengalaman Kerja” atau “Proyek” di baris tersendiri lalu awali tiap tugas dengan tanda hubung. Anda juga bisa mengeditnya nanti.',
   'Preview detected fields': 'Pratinjau hasil pengelompokan',
   'Create new resume': 'Buat CV baru',
+  'Create and edit': 'Buat dan edit CV',
+  'Create resume and return to job': 'Buat CV dan kembali ke lowongan',
   'Add some text before creating a resume.': 'Tambahkan teks sebelum membuat CV.',
   'Other text': 'Teks lainnya',
   'Check the text and try again.': 'Periksa teks dan coba lagi.',

@@ -24,7 +24,7 @@
   font-weight: 600;
   line-height: 1.5;
 }
-#import-dialog :is(input, textarea):not([type='checkbox']) {
+#import-dialog :is(#import-name, textarea) {
   display: block;
   width: 100%;
   border: 1px solid #8998b0;
@@ -41,8 +41,12 @@
   resize: vertical;
   tab-size: 3;
 }
+#import-dialog:has(#import-checks:not([hidden])) textarea {
+  height: clamp(110px, 19dvh, 190px);
+}
 #import-dialog summary,
-#import-dialog .import-structure {
+#import-dialog .import-structure,
+#import-checks label {
   cursor: pointer;
   min-height: 44px;
   display: flex;
@@ -53,11 +57,50 @@
   color: var(--blue);
   padding: 12px 0;
 }
-#import-dialog [type='checkbox'] {
+#import-dialog :is([type='checkbox'], [type='radio']) {
+  flex: none;
   width: 19px;
   height: 19px;
+  padding: 0;
   margin: 0 10px 0 0;
   accent-color: var(--blue);
+}
+#import-checks {
+  padding: 12px 12px 4px;
+  margin: 4px 0 8px;
+  border-radius: var(--ui-radius);
+  background: var(--ui-tint);
+  overflow-wrap: anywhere;
+}
+#import-checks h3 {
+  margin: 0 0 8px;
+  font: var(--ui-label);
+  color: var(--ui-blue);
+}
+#import-checks fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+#import-checks fieldset + fieldset {
+  margin-top: 8px;
+}
+#import-checks legend {
+  width: 100%;
+  padding: 0;
+  line-height: 1.5;
+}
+#import-checks strong {
+  display: block;
+  font: var(--ui-label);
+}
+#import-checks input:focus-visible {
+  outline: var(--ui-ring);
+  outline-offset: 2px;
 }
 #import-fields {
   padding: 12px;
@@ -73,6 +116,13 @@
   gap: 8px;
   flex-wrap: wrap;
   margin-top: 12px;
+}
+#import-dialog footer:has(#import-return) {
+  display: grid;
+  grid-template-columns: auto 1fr;
+}
+#import-return {
+  grid-column: 1 / -1;
 }
 #import-dialog .btn {
   min-height: 44px;
