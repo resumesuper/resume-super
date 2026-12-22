@@ -1,12 +1,10 @@
 import { aiAvailable } from '../ai-available'
 import './ai.css'
 
-// All examples are written in advance. Keep edits in this page only, separate
-// from saved resumes, sign-in and the actual AI request flow.
+// Changing roles shows prewritten examples without making an AI request.
 export function initAIExample(root: HTMLElement) {
-  const edits = new Map<string, string>()
   let role = 0
-  function display(language: 'en' | 'id') {
+  return function display(language: 'en' | 'id') {
     const t = (en: string, id: string) => (language === 'id' ? id : en)
     const before = t(
       'I helped at our family shop. I replied to customers’ WhatsApp messages about orders and counted stock when we closed.',
@@ -82,7 +80,6 @@ export function initAIExample(root: HTMLElement) {
         ),
       ],
     ]
-    const practiceOpen = root.querySelector('[data-how]')?.getAttribute('aria-expanded') === 'true'
     const guideOpen = root.querySelector('[data-terms]')?.getAttribute('aria-expanded') === 'true'
     root.innerHTML = `
       <div class="ai-intro">
@@ -93,7 +90,6 @@ export function initAIExample(root: HTMLElement) {
       <div class="ai-launch">
         <div class="tailor-links">
           <a class="ui-button ui-primary ui-large" href="/dashboard/?tailor=1">${t('Tailor my resume', 'Sesuaikan CV saya')}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <button type="button" data-how aria-controls="ai-try"><span></span><svg aria-hidden="true"><use href="#chevron"/></svg></button>
         </div>
         <p>${t('Edit and download a copy for free without signing in. Your original stays unchanged.', 'Edit dan unduh salinan CV gratis tanpa masuk. CV asli Anda tetap utuh.')}</p>
         <button type="button" data-terms aria-controls="ai-guide" aria-expanded="${guideOpen}">
@@ -130,49 +126,13 @@ export function initAIExample(root: HTMLElement) {
             <b>${t('After', 'Sesudah')}</b>
             <p><mark></mark> <span></span></p>
           </div>
-          <div id="ai-try" hidden>
-            <div data-edit>
-              <label for="ai-example">${t('After · edit the example', 'Sesudah · ubah contoh')}</label>
-              <textarea class="ui-input" rows="3" maxlength="300" spellcheck="false" autocomplete="off" autocorrect="off" id="ai-example" aria-describedby="ai-practice"></textarea>
-            </div>
-            <div data-preview id="ai-preview" hidden aria-live="polite">
-              <b>${t('Sample resume', 'Contoh CV')}</b>
-              <div class="ai-person">Maya Rahman</div>
-              <div data-title></div>
-              <strong>${t('Experience', 'Pengalaman')}</strong>
-              <ul><li dir="auto"></li></ul>
-            </div>
-            <div class="ai-example-actions">
-              <button type="button" class="ui-button" aria-controls="ai-preview" data-toggle></button>
-              <button type="button" class="ui-button ui-quiet" data-reset>${t('Reset example', 'Atur ulang')}</button>
-            </div>
-            <small id="ai-practice">${t('Practice only. Your edits stay on this page.', 'Hanya latihan. Perubahan Anda tetap di halaman ini.')}</small>
-          </div>
         </div>
         <small class="ai-disclosure">${t('Prewritten example. Nothing goes to AI and no credits are used.', 'Contoh siap pakai. Tanpa mengirim data ke AI atau memakai kredit.')}</small>
       </div>`
     const tabs = root.querySelectorAll<HTMLButtonElement>('.ai-role button')
-    const edit = root.querySelector<HTMLElement>('[data-edit]')!
-    const preview = root.querySelector<HTMLElement>('[data-preview]')!
-    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!
-    const text = root.querySelector('textarea')!
     const after = root.querySelector<HTMLElement>('[data-after]')!
-    const practice = root.querySelector<HTMLElement>('#ai-try')!
-    const how = root.querySelector<HTMLButtonElement>('[data-how]')!
     const terms = root.querySelector<HTMLButtonElement>('[data-terms]')!
     const guide = root.querySelector<HTMLElement>('#ai-guide')!
-    const key = () => language + role
-    function showPreview(show: boolean) {
-      edit.hidden = show
-      preview.hidden = !show
-      toggle.setAttribute('aria-expanded', String(show))
-      toggle.disabled = !text.value.trim()
-      toggle.textContent = show
-        ? t('Undo preview', 'Batalkan pratinjau')
-        : t('Preview change', 'Lihat perubahan')
-      preview.querySelector('li')!.textContent = show ? text.value.trim() : ''
-      preview.querySelector('[data-title]')!.textContent = roles[role].name
-    }
     function choose(i: number) {
       role = i
       const item = roles[role]
@@ -180,30 +140,6 @@ export function initAIExample(root: HTMLElement) {
       root.querySelector('q')!.textContent = item.requirement
       after.querySelector('mark')!.textContent = item.lead
       after.querySelector('span')!.textContent = item.rest
-      text.value = edits.get(key()) ?? item.lead + ' ' + item.rest
-      showPreview(false)
-    }
-    function showPractice(open: boolean) {
-      practice.hidden = !open
-      after.hidden = open
-      const label = open ? t('Close practice', 'Tutup latihan') : t('See how it works', 'Lihat cara kerjanya')
-      how.querySelector('span')!.textContent = label
-      how.setAttribute('aria-label', label + ' · ResumeSuper AI')
-      how.setAttribute('aria-expanded', String(open))
-      showPreview(false)
-    }
-    how.onclick = (event) => {
-      showPractice(practice.hidden)
-      if (!practice.hidden) {
-        if (!event.detail || how.matches(':focus-visible')) text.focus({ preventScroll: true })
-        practice.scrollIntoView({ block: 'nearest' })
-      }
-    }
-    practice.onkeydown = (event) => {
-      if (event.key !== 'Escape' || event.isComposing) return
-      event.preventDefault()
-      showPractice(false)
-      how.focus()
     }
     terms.onclick = () => {
       guide.hidden = !guide.hidden
@@ -211,25 +147,6 @@ export function initAIExample(root: HTMLElement) {
       if (!guide.hidden) terms.scrollIntoView({ block: 'start' })
     }
     tabs.forEach((button, i) => (button.onclick = () => choose(i)))
-    text.oninput = () => {
-      edits.set(key(), text.value)
-      toggle.disabled = !text.value.trim()
-    }
-    toggle.onclick = () => {
-      showPreview(preview.hidden)
-      const active = preview.hidden ? edit : preview
-      active.scrollIntoView({ block: 'nearest' })
-    }
-    root.querySelector<HTMLButtonElement>('[data-reset]')!.onclick = () => {
-      edits.delete(key())
-      choose(role)
-    }
     choose(role)
-    showPractice(practiceOpen)
   }
-  window.addEventListener('pagehide', () => {
-    edits.clear()
-    display(document.documentElement.lang === 'id' ? 'id' : 'en')
-  })
-  return display
 }

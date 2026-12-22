@@ -1,77 +1,137 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
-test('practice previews the chosen design and typed text in place without downloads', async ({ page }) => {
+async function openWalkthrough(page: Page) {
+  await page.clock.install()
+  await page.goto('/')
+  const demo = page.locator('#how-it-works')
+  await expect(demo.locator('.demo-track div')).toBeAttached()
+  await page.evaluate(() => document.fonts.ready)
+  const show = () => demo.evaluate((el) => el.scrollIntoView({ behavior: 'instant', block: 'center' }))
+  const progress = () => demo.locator('.demo-track div').evaluate((el) => (el as HTMLElement).style.transform)
+  return {
+    demo,
+    show,
+    progress,
+    button: demo.getByRole('button'),
+    caption: demo.locator('.demo-transport strong'),
+  }
+}
+
+test('the four scenes autoplay once on arrival, pause, resume and replay without changing the page or downloading', async ({
+  page,
+}) => {
   const downloads: string[] = []
   page.on('download', (file) => downloads.push(file.suggestedFilename()))
-  await page.setViewportSize({ width: 320, height: 640 })
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/#how-it-works')
-  const demo = page.locator('#how-it-works')
-  const line = demo.getByRole('textbox')
-  const preview = demo.locator('[data-demo-preview]')
-  const toggle = demo.locator('[data-demo-toggle]')
-  const custom = 'Welcomed <strong>guests</strong> 🌱'
-  await line.fill(custom)
-  await page.evaluate(() => document.fonts.ready)
-  const position = () => toggle.evaluate((button) => button.offsetTop)
-  const top = await position()
-  await toggle.press('Enter')
-  expect(await position()).toBe(top)
-  await expect(toggle).toHaveAccessibleName('Back to editing')
-  await expect(demo.getByRole('status')).toContainText('Resume preview shown')
-  await expect(line).toBeHidden()
-  await expect(demo.locator('[data-demo-improve]')).toBeHidden()
-  await expect(preview).toHaveText(custom)
-  await expect(preview.locator('strong')).toHaveCount(0)
-  await demo.getByRole('button', { name: 'Graduate' }).press('Space')
-  await expect(demo.getByRole('article')).toHaveAttribute('data-template', 'graduate')
-  await expect(preview).toHaveText(custom)
-  await toggle.press('Escape')
-  await expect(line).toBeFocused()
-  await expect(line).toHaveValue(custom)
-
-  const unbroken = 'W'.repeat(160)
-  await line.fill(unbroken)
-  await toggle.click()
-  expect(await position()).toBe(top)
-  await expect(preview).toHaveText(unbroken)
-  await expect(preview).toHaveAttribute('tabindex', '0')
-  await preview.press('End')
-  await expect.poll(() => preview.evaluate((el) => el.scrollTop)).toBeGreaterThan(0)
-  expect(
-    await demo.evaluate(
-      (el) => el.scrollWidth <= el.clientWidth && !el.getAnimations({ subtree: true }).length,
-    ),
-  ).toBe(true)
-  await toggle.press('Space')
-  await expect(line).toHaveValue(unbroken)
-  await line.fill('')
-  await toggle.press('Enter')
-  await expect(preview).toBeHidden()
-  await expect(toggle).toHaveAccessibleName('Back to editing')
-  expect(downloads).toHaveLength(0)
+  const { demo, show, progress, button, caption } = await openWalkthrough(page)
+  const storage = await page.context().storageState({ indexedDB: true })
+  await page.clock.fastForward(20000)
+  expect(await progress()).toBe('scaleX(0)')
+  await show()
+  await expect.poll(progress).not.toBe('scaleX(0)')
+  await expect(button).toHaveAccessibleName('Pause walkthrough')
+  await expect(caption).toHaveText('Choose a template')
+  const layout = () =>
+    demo.evaluate((section) =>
+      [
+        section,
+        section.querySelector('.demo-transport')!,
+        section.querySelector('a')!,
+        document.getElementById('ai')!,
+      ].map((el) => {
+        const { x, y, width, height } = el.getBoundingClientRect()
+        return [x, y, width, height]
+      }),
+    )
+  const initial = await layout()
+  await page.clock.fastForward(5500)
+  await expect(caption).toHaveText('Write directly on the page')
+  await button.press('Space')
+  await expect(button).toHaveAccessibleName('Play walkthrough')
+  const paused = await progress()
+  const text = await demo.locator('[data-bullet]').textContent()
+  await page.clock.fastForward(18000)
+  expect(await progress()).toBe(paused)
+  expect(await demo.locator('[data-bullet]').textContent()).toBe(text)
+  expect(await layout()).toEqual(initial)
+  await button.press('Enter')
+  await page.clock.fastForward(4900)
+  await expect(caption).toHaveText('Check the layout in Preview')
+  await expect(demo.locator('[data-bullet]')).toContainText('Checked in 120 students')
+  await expect(demo.locator('[data-field]')).toHaveCSS('opacity', '0')
+  await page.clock.fastForward(2600)
+  await expect(caption).toHaveText('Select Download PDF')
+  await page.clock.fastForward(3900)
+  await expect(caption).toHaveText('Jamie’s PDF is ready')
+  await expect(demo.locator('[data-saved]')).toHaveCSS('opacity', '1')
+  await expect(button).toHaveAccessibleName('Replay walkthrough')
+  await page.clock.fastForward(20000)
+  expect(await progress()).toBe('scaleX(1)')
+  expect(await layout()).toEqual(initial)
+  expect(await page.context().storageState({ indexedDB: true })).toEqual(storage)
+  expect(downloads).toEqual([])
+  await button.press('Space')
+  await expect(caption).toHaveText('Choose a template')
+  await expect(button).toHaveAccessibleName('Pause walkthrough')
 })
 
-test('the practice preview follows the language and resets on leaving', async ({ page }) => {
-  await page.goto('/#how-it-works')
-  const demo = page.locator('#how-it-works')
-  await demo.locator('[data-demo-design=studio]').click()
-  await demo.locator('[data-demo-improve]').click()
-  const toggle = demo.getByRole('button', { name: 'Preview resume' })
-  const top = await toggle.evaluate((button) => button.offsetTop)
-  await toggle.click()
-  expect(await demo.locator('[data-demo-toggle]').evaluate((button) => button.offsetTop)).toBe(top)
-  await page.locator('#language').selectOption('id')
-  await expect(demo.getByRole('article')).toHaveAttribute('data-template', 'studio')
-  await expect(demo.locator('[data-demo-preview]')).toHaveText(
-    'Mengatur pendaftaran 120 mahasiswa di bursa kerja kampus.',
+test('scrolling away suspends the walkthrough and a language change keeps its position and manual pause', async ({
+  page,
+}) => {
+  const { show, button, progress, caption } = await openWalkthrough(page)
+  await show()
+  await expect.poll(progress).not.toBe('scaleX(0)')
+  await page.clock.fastForward(4100)
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await expect(button).not.toBeInViewport()
+  // Allow the browser to report the intersection before advancing the clock.
+  await page.evaluate(
+    () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
   )
-  await demo.getByRole('button', { name: 'Kembali mengedit' }).press('Enter')
-  await expect(demo.getByRole('textbox')).toBeFocused()
-  await demo.getByRole('textbox').fill('Fictional practice only')
-  await demo.getByRole('button', { name: 'Pratinjau CV' }).click()
-  await expect(demo.locator('[data-demo-preview]')).toHaveText('Fictional practice only')
-  await page.evaluate(() => window.dispatchEvent(new Event('pagehide')))
-  await expect(demo.locator('[data-demo-preview]')).toBeEmpty()
-  await expect(demo.getByRole('textbox')).toHaveValue('Membantu di bursa kerja.')
+  const left = await progress()
+  await page.clock.fastForward(20000)
+  expect(await progress()).toBe(left)
+  await show()
+  await expect.poll(progress).not.toBe(left)
+  await button.click()
+  const paused = await progress()
+  await page.locator('#language').selectOption('id')
+  await show()
+  await page.clock.fastForward(20000)
+  expect(await progress()).toBe(paused)
+  await expect(button).toHaveAccessibleName('Putar panduan')
+  await expect(caption).toHaveText('Tulis langsung di halaman CV')
+})
+
+test.describe('reduced motion on an Indonesian phone', () => {
+  test.use({ viewport: { width: 320, height: 640 }, hasTouch: true, reducedMotion: 'reduce' })
+  test('starts still, permits deliberate playback without cursor motion, and honors preference changes', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => localStorage.setItem('resumesuper:language', 'id'))
+    const { demo, show, button, progress, caption } = await openWalkthrough(page)
+    await show()
+    await page.clock.fastForward(18000)
+    await expect(button).toHaveAccessibleName('Putar panduan')
+    expect(await progress()).toBe('scaleX(0)')
+    await expect(caption).toHaveText('Pilih templat')
+    await expect(demo.getByRole('link')).toBeInViewport({ ratio: 0.99 })
+    const start = await demo.getByRole('link').boundingBox()
+    await button.tap()
+    await expect(button).toHaveAccessibleName('Jeda panduan')
+    await page.clock.fastForward(4100)
+    await expect(demo.locator('[data-pointer]')).toHaveCSS('opacity', '0')
+    await expect(demo.locator('[data-bullet]')).toContainText('Mendata 120 mahasiswa')
+    await expect(caption).toHaveText('Tulis langsung di halaman CV')
+    expect(await demo.getByRole('link').boundingBox()).toEqual(start)
+    await page.clock.fastForward(13000)
+    await expect(button).toHaveAccessibleName('Putar ulang panduan')
+    await expect(caption).toHaveText('PDF Jamie sudah siap')
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await button.tap()
+    await page.clock.fastForward(1450)
+    await expect(demo.locator('[data-pointer]')).toHaveCSS('opacity', '1')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await expect(button).toHaveAccessibleName('Putar panduan')
+    await expect(demo.locator('[data-pointer]')).toHaveCSS('opacity', '0')
+  })
 })

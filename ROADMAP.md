@@ -68,7 +68,7 @@ The [signed-in comparison and implementation plan](docs/product/DOCUMENTS.md) in
 
 [Current build and test results](docs/product/DELIVERY.md) · [Local homepage](http://127.0.0.1:5173/) · [My documents](http://127.0.0.1:5173/dashboard/) · [Local editor](http://127.0.0.1:5173/editor/)
 
-The local dashboard organizes resumes, letters, copies and backups. The editor includes 82 layouts, guided writing and draft recovery. It exports PDF, Word and plain text files. The bilingual homepage provides clean starts, local import, saved work and an interactive practice page. Applicant sessions and physical device checks remain open. SEO, marketing, donations and deployment are paused.
+The local dashboard organizes resumes, letters, copies and backups. The editor includes 82 layouts, guided writing and draft recovery. It exports PDF, Word and plain text files. The bilingual homepage offers blank starts, local import, access to saved work and a short walkthrough from design to PDF. Applicant sessions and physical device checks remain open. SEO, marketing, donations and deployment are paused.
 
 [Product research](docs/product/RESEARCH.md) · [Milestones and acceptance criteria](docs/product/MILESTONES.md) · [M2 implementation backlog](docs/product/M2.md) · [Usability and launch checks](docs/product/VALIDATION.md)
 
@@ -104,7 +104,7 @@ The collection dialog has become [My documents](http://127.0.0.1:5173/dashboard/
 
 ## Phase five · Homepage and visual identity
 
-The [local homepage](http://127.0.0.1:5173/) connects the [phase five brief](ULTRA.md#phase-five-development-brief) to the editor. The [homepage revision](docs/product/HOMEPAGE.md) keeps the original three resumes, blue and teal controls and wave backgrounds. The opening explains free downloads and browser storage. The gallery leads to a practice edit, then eight selectable examples. The next product question is whether first-time users recognize the clean start, import and return paths in five seconds. See the [observation protocol](docs/product/VALIDATION.md#homepage-observation-guide).
+The [local homepage](http://127.0.0.1:5173/) connects the [phase five brief](ULTRA.md#phase-five-development-brief) to the editor. The [homepage revision](docs/product/HOMEPAGE.md) keeps the original three resumes, blue and teal controls and wave backgrounds. The opening explains free downloads and browser storage. The gallery leads to a 16-second walkthrough, the prewritten ResumeSuper AI comparison and eight selectable examples. The next product question is whether first-time users recognize the clean start, import and return paths in five seconds. See the [observation protocol](docs/product/VALIDATION.md#homepage-observation-guide).
 
 | Area | Acceptance check |
 |---|---|
@@ -112,7 +112,7 @@ The [local homepage](http://127.0.0.1:5173/) connects the [phase five brief](ULT
 | Navigation | Open Features and Help by keyboard or touch. Dismiss with Escape. Jump directly to examples, pricing or the FAQ. Keep the language and private return actions visible. |
 | Templates and examples | All 82 designs have large previews and direct starts. Filters and paging work together. Browse nine applications by field or career stage. Enlarge one and start with the same layout and empty fields. |
 | Why ResumeSuper | Compare the same job history before and after formatting. Show what the PDF text order check can reveal. Avoid promises about screening results. |
-| How it works | Choose a design, improve a line and preview the result in place. Starting a resume brings over only the layout. |
+| How it works | Watch design selection, writing, preview and PDF download. Check pause, resume, replay and the still view for reduced motion. Start with the featured design and empty fields at any time. |
 | Design and writing | Try all four fonts, twelve colors and one or two columns. Compare the draft and improved line in five fields. |
 | Fit, review and job comparison | Fit an example on one page and undo. Remove a duplicate and recheck. Switch between two job postings and highlight different terms. |
 | Letters and saved work | Enlarge both documents. Compare the order of experience on the original resume and two job applications. Keep the original visible. |
@@ -166,8 +166,8 @@ Keep existing drafts readable, protect originals on import and keep file process
 
 The first screen names the product, shows the result and explains what stays on this device. Novorésumé is a reference for ease of use. ResumeSuper uses its own layouts, illustrations, examples and copy. Assess both languages separately.
 
-- **Show a result people can imagine making.** Modern shows Olivia in Rail, Bold shows Nico in Signal and Simple shows Maya in Classic. Choosing a style pauses automatic changes and selects that starting template. The gallery includes all 82 designs, a larger view and zoom.
-- **Explain existing tools visually.** Give each demonstration a relevant example. Use Jamie’s volunteer work for practice and Alex’s work history for copies. Use Olivia for both the job comparison and the matching letter. Preserve choices when switching between examples. Let the background waves settle when scrolling stops. Keep meaning intact with motion disabled.
+- **Show a result people can imagine making.** Rail is the default. Selecting Rail, Signal or Classic sets the starting layout for the walkthrough’s start link and the other homepage invitations. The gallery includes all 82 designs, a larger view and zoom.
+- **Explain existing tools visually.** Use Jamie Lee’s resume for the walkthrough and Alex’s work history for copies. Use Olivia for both the job comparison and the matching letter. Preserve choices when switching between examples. Let the background waves settle when scrolling stops. Keep meaning intact with motion disabled.
 - **Give one clear next step.** Emphasize **Create my resume**. Offer **Import PDF or Word** alongside it. A returning visitor can continue on this device without putting a name, photo or document in public HTML. Starting fresh must leave existing work intact.
 - **Remove uncertainty before the first click.** Say that downloading is free, no account is required and drafts stay in this browser. Show how the page changes when someone edits a line. Keep template browsing optional and advanced settings inside the editor.
 - **Make the phone view equally useful.** Keep the action and a readable document excerpt on the first screen. Check keyboard order, large text, reduced motion and slow connections. Load the editor and file tools only when needed.

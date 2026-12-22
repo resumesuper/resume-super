@@ -157,6 +157,8 @@
 #gallery li {
   flex: 0 0 calc((100% + var(--gap)) / var(--across) - var(--gap));
   scroll-snap-align: start;
+  /* The entrance animation should never pull the walkthrough below it up the page. */
+  overflow-anchor: none;
   position: relative;
   display: flex;
   flex-direction: column;

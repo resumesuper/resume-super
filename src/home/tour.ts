@@ -5,7 +5,7 @@ import { copies } from './copies'
 
 type Translate = (en: string, id: string) => string
 
-// The homepage never passes these examples (or practice text) into a draft.
+// The homepage never passes these examples into a draft.
 function writing(root: HTMLElement, t: Translate) {
   const roles = [
     [

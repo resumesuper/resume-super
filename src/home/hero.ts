@@ -3,7 +3,6 @@ export function initHero(preview: (template: string) => void) {
   const styles = Array.from(hero.querySelectorAll<HTMLButtonElement>('[data-layout]'))
   const papers = Array.from(hero.querySelectorAll<HTMLButtonElement>('[data-paper]'))
   const guide = hero.querySelector<HTMLAnchorElement>('.home-guide')!
-  const starts = document.querySelectorAll<HTMLAnchorElement>('#create, .finish .primary')
   const fan = document.querySelectorAll<HTMLImageElement>('.fan img')
   let indonesian = false
   let current = 0
@@ -43,7 +42,10 @@ export function initHero(preview: (template: string) => void) {
     guide.href = '/dashboard/?guide=1&template=' + id
     fan[1].src = id === 'signal' ? '/previews/atlas.webp' : '/previews/signal.webp'
     fan[2].src = '/previews/' + id + '.webp'
-    for (const link of starts) link.href = '/editor/?start=blank&template=' + id
+    for (const link of document.querySelectorAll<HTMLAnchorElement>(
+      '#create, [data-demo-start], .finish .primary',
+    ))
+      link.href = '/editor/?start=blank&template=' + id
   }
   styles.forEach((button, i) => {
     button.onclick = () => choose(i)

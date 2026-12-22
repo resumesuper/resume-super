@@ -47,7 +47,7 @@ test('a first application from the live design chooser produces the applicant’
     await expect(showcase.locator('[data-layout][aria-pressed=true]')).toHaveCount(1)
     await expect(choice).toHaveAttribute('aria-pressed', 'true')
     await expect(showcase.locator('.featured img')).toHaveAttribute('src', '/previews/' + id + '.webp')
-    for (const start of ['#create', '.finish .primary'])
+    for (const start of ['#create', '[data-demo-start]', '.finish .primary'])
       await expect(page.locator(start)).toHaveAttribute('href', '/editor/?start=blank&template=' + id)
   }
   await showcase.locator('.featured').press('Enter')

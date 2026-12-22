@@ -16,7 +16,9 @@ Use the [decision log](REFINEMENT.md) and [regression tests](../../tests/refine-
 
 ## Homepage art direction
 
-Keep the original [homepage](../../src/home/home.css) styling. Frame a stack of three working template previews with a pale background. Use navy headings, a teal price promise and blue primary actions. Keep the front sheet, magnifier, style selector and start links in sync. Follow the gallery with one editable practice line and the ResumeSuper AI comparison. Keep the eight illustrated choices together. Open a topic on request. At phone widths use two columns of labeled controls.
+Keep the original [homepage](../../src/home/home.css) styling. Frame a stack of three working template previews with a pale background. Use navy headings, a teal price promise and blue primary actions. Keep the front sheet, magnifier, style selector and start links in sync. Follow the gallery with the walkthrough and the ResumeSuper AI comparison. Keep the eight illustrated choices together. Open a topic on request. At phone widths use two columns of labeled controls.
+
+Show Jamie Lee choosing a design, writing on the page, previewing the resume and downloading a PDF. Play the [walkthrough](../../src/home/demo.ts) once as it enters view. Keep the frame, playback controls and start link steady as the scene changes. Offer pause, resume and replay. With reduced motion, wait for the visitor to choose Play and show four still illustrations. Keep typing in the editor. The illustrated download leaves the visitor’s files untouched.
 
 Keep the document, headings, examples and start controls independent of the decorative artwork. Preserve the local style, field and template choices. Use links to reveal one example at a time with an addressable fragment, keyboard focus on the heading and browser history. Keep the chosen sheet still until the visitor selects another. Respect the system motion preference. Let the waves settle after scrolling and keep them still with reduced motion. See the [observation guide](VALIDATION.md#homepage-observation-guide) for the remaining usability questions.
 
@@ -41,11 +43,11 @@ Use `--ui-control-height` (44px) for standard buttons, fields and dialog actions
 
 ## ResumeSuper AI
 
-The [mark](../../public/intelligence.svg) accompanies AI tools, the practice example and account access. Use the name **ResumeSuper AI** on first introduction in both languages. Pair the mark with a clear action label or an accessible name. Use `--ai-ink` for text and `--ai-wash` for introductions and balances. Keep the gradient out of body text, ordinary editing and exported documents.
+The [mark](../../public/intelligence.svg) accompanies AI tools, the homepage comparison and account access. Use the name **ResumeSuper AI** on first introduction in both languages. Pair the mark with a clear action label or an accessible name. Use `--ai-ink` for text and `--ai-wash` for introductions and balances. Keep the gradient out of body text, ordinary editing and exported documents.
 
-Show the prewritten comparison immediately. Use **See how it works** (**Lihat cara kerjanya**) to reveal the practice editor. Give **Tailor my resume** (**Sesuaikan CV saya**) the strongest emphasis. Explain that edits go into a separate copy. Keep the allowance visible and group sign-in, credit rules and privacy in one expandable section.
+Show the prewritten comparison immediately. Let visitors switch roles to see which skill comes first. Keep both versions read-only. Give **Tailor my resume** (**Sesuaikan CV saya**) the strongest emphasis. Explain that edits go into a separate copy. Keep the allowance visible and group sign-in, credit rules and privacy in one expandable section.
 
-The mark identifies where assistance is available. It does not indicate that a request has run. A private comparison, prewritten practice and a live request must each explain what happens. Keep the option to continue locally visible. A live request still needs a review of the exact material and fresh consent. Preserve the credit details and the warning that sign-in does not sync drafts.
+The mark identifies where assistance is available. It does not indicate that a request has run. A private comparison, a prewritten example and a live request must each explain what happens. Keep the option to continue locally visible. A live request still needs a review of the exact material and fresh consent. Preserve the credit details and the warning that sign-in does not sync drafts.
 
 ## Template selection
 

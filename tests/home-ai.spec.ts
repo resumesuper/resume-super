@@ -3,7 +3,6 @@ import { expect, test, type Page } from '@playwright/test'
 test.use({ reducedMotion: 'reduce' })
 
 async function checkAILinks(page: Page, language: 'en' | 'id') {
-  const see = language === 'id' ? 'Lihat cara kerjanya' : 'See how it works'
   const tailor = language === 'id' ? 'Sesuaikan CV saya' : 'Tailor my resume'
   const brand = 'ResumeSuper AI'
   await expect(page.locator('header .ai-nav')).toHaveText(brand)
@@ -14,10 +13,7 @@ async function checkAILinks(page: Page, language: 'en' | 'id') {
   await expect(page.locator('#feature-links, .tour-index a[href="#ai"], .ai-invitation')).toHaveCount(0)
   await expect(page.locator('#how-it-works + #ai')).toBeVisible()
   await expect(page.locator('#ai .ai-kicker')).toHaveText(brand)
-  const example = page.locator('.tailor-links [data-how]')
-  await expect(example).toHaveText(see)
-  await expect(example).toHaveAccessibleName(see + ' · ' + brand)
-  await expect(example).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.locator('#ai textarea, #ai [data-how], #ai [contenteditable]')).toHaveCount(0)
   await expect(page.locator('#ai .ui-primary')).toHaveCount(1)
   await expect(page.locator('#ai .tailor-links .ui-primary')).toHaveAttribute('href', '/dashboard/?tailor=1')
   await expect(page.locator('a[href="/dashboard/?tailor=1"]')).toHaveText([tailor, tailor])
@@ -38,15 +34,12 @@ test('the AI name, comparison and My documents fit across navigation breakpoints
       expect(clipped, lang + ' width ' + width).toEqual([])
       await expect(page.locator('header .right a')).toBeInViewport({ ratio: 0.99 })
       await expect(page.locator('#ai mark')).toBeVisible()
-      await expect(page.locator('#ai-example')).toBeHidden()
-      await expect(page.locator('#ai-preview')).toBeHidden()
+      await expect(page.locator('#ai [data-after]')).toBeVisible()
     }
   }
 })
 
-test('compare prewritten results first, then optionally edit or inspect sharing without using a credit', async ({
-  page,
-}) => {
+test('compare prewritten results and inspect sharing without using a credit', async ({ page }) => {
   const external: string[] = []
   page.on('request', (request) => {
     const url = new URL(request.url())
@@ -79,7 +72,6 @@ test('compare prewritten results first, then optionally edit or inspect sharing 
     '3 free AI credits a day · Google sign-in and privacy',
   )
   await expect(example.locator('.ai-guide')).toBeHidden()
-  await expect(example.locator('#ai-example')).toBeHidden()
   const tailor = example.getByRole('link', { name: 'Tailor my resume' })
   const initial = await page.context().storageState({ indexedDB: true })
   const support = example.getByRole('button', { name: 'Customer support' })
@@ -88,34 +80,10 @@ test('compare prewritten results first, then optionally edit or inspect sharing 
   await expect(inventory).toHaveAttribute('aria-pressed', 'true')
   await expect(example.locator('mark')).toHaveText('Counted inventory at closing')
   await expect(example.locator('q')).toHaveText('Count stock at the end of the day.')
-  await expect(example.locator('#ai-example')).toBeHidden()
   await support.press('Enter')
-  const practice = example.locator('[data-how]')
-  await practice.press('Enter')
-  const after = example.getByLabel('After · edit the example')
-  await expect(after).toBeFocused()
-  await expect(after).toHaveValue(/^Handled customer/)
-  const marker = 'Practice-only <img src="/example-marker"> stock count.'
-  await after.fill(marker)
-  const preview = example.getByRole('button', { name: 'Preview change' })
-  await preview.press('Enter')
-  await expect(example.locator('#ai-preview li')).toHaveText(marker)
-  await expect(example.locator('img, iframe')).toHaveCount(0)
-  await example.getByRole('button', { name: 'Undo preview' }).press('Space')
-  await expect(after).toHaveValue(marker)
-  await inventory.press('Space')
-  await expect(after).toHaveValue(/^Counted inventory/)
-  await support.press('Enter')
-  await expect(after).toHaveValue(marker)
-  await after.press('Escape')
-  await expect(practice).toBeFocused()
-  await expect(after).toBeHidden()
+  await expect(support).toHaveAttribute('aria-pressed', 'true')
   await expect(example.locator('mark')).toHaveText('Handled customer order inquiries via WhatsApp')
-  await practice.press('Enter')
-  await expect(after).toHaveValue(marker)
-  await example.getByRole('button', { name: 'Reset example' }).click()
-  await expect(after).toHaveValue(/^Handled customer/)
-  await practice.click()
+  await expect(example.getByRole('textbox')).toHaveCount(0)
   await example.locator('[data-terms]').press('Enter')
   const guide = example.locator('.ai-guide')
   await expect(guide).toBeVisible()
@@ -140,7 +108,9 @@ test('compare prewritten results first, then optionally edit or inspect sharing 
 
 test.describe('Indonesian mobile example', () => {
   test.use({ hasTouch: true, viewport: { width: 320, height: 590 } })
-  test('supports touch, clears practice text on departure and exposes both routes', async ({ page }) => {
+  test('shows the role comparison without an edit form and exposes both routes on touch', async ({
+    page,
+  }) => {
     await page.addInitScript(() => localStorage.setItem('resumesuper:language', 'id'))
     await page.goto('/')
     await expect(page.locator('#create')).toBeInViewport({ ratio: 0.99 })
@@ -159,15 +129,8 @@ test.describe('Indonesian mobile example', () => {
     await example.getByRole('button', { name: 'Petugas stok' }).tap()
     await expect(example.locator('q')).toContainText('Hitung stok')
     await expect(example.locator('mark')).toContainText('Menghitung stok')
-    await expect(example.locator('#ai-example')).toBeHidden()
-    await example.getByRole('button', { name: 'Lihat cara kerjanya · ResumeSuper AI' }).tap()
-    const field = example.getByRole('textbox')
-    await field.fill(' ')
-    const preview = example.getByRole('button', { name: 'Lihat perubahan' })
-    await expect(preview).toBeDisabled()
-    await field.fill('Contoh fiktif ' + 'x'.repeat(100))
-    await preview.tap()
-    await expect(example.locator('#ai-preview li')).toContainText('Contoh fiktif')
+    await expect(example.getByRole('textbox')).toHaveCount(0)
+    await expect(example.locator('[data-after]')).toBeVisible()
     await example.locator('[data-terms]').tap()
     await expect(example).toContainText('3 kredit per akun Google')
     await expect(example).toContainText('kuota AI harian bersama')
@@ -182,9 +145,6 @@ test.describe('Indonesian mobile example', () => {
       '/dashboard/?tailor=1',
     )
     expect(await example.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
-    await page.evaluate(() => window.dispatchEvent(new Event('pagehide')))
-    await expect(field).toHaveValue(/^Menghitung stok/)
-    await expect(example).not.toContainText('Contoh fiktif')
     await example.getByRole('link', { name: 'Sesuaikan CV saya' }).tap()
     await expect(page.getByRole('dialog', { name: 'Sesuaikan CV saya' })).toBeVisible()
   })

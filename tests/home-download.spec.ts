@@ -157,7 +157,7 @@ test.describe('phone from home to PDF', () => {
 for (const phone of [false, true]) {
   test.describe('Indonesian homepage on ' + (phone ? 'phone' : 'desktop'), () => {
     if (phone) test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
-    test('use the practice design and download a clean CV with just the new details', async ({ page }) => {
+    test('start from the walkthrough and download a clean CV with just the new details', async ({ page }) => {
       await page.goto('/')
       if (phone) await page.getByRole('button', { name: 'Menu' }).tap()
       await page.locator('#language').selectOption('id')
@@ -165,11 +165,10 @@ for (const phone of [false, true]) {
       await nav.getByRole('button', { name: 'Sumber daya' }).click()
       await nav.getByRole('link', { name: 'Cara kerja' }).click()
       const sample = page.locator('#how-it-works')
-      await sample.getByRole('button', { name: 'Graduate' }).click()
-      await sample.getByRole('textbox').fill('Hanya untuk latihan')
-      await sample.getByRole('button', { name: 'Pratinjau CV' }).click()
+      await expect(sample).toHaveAccessibleName('Cara kerja')
+      await expect(sample.getByRole('textbox')).toHaveCount(0)
       await sample.getByRole('link', { name: 'Buat CV saya' }).click()
-      await expect(page.locator('#start-design')).toHaveText('Graduate')
+      await expect(page.locator('#start-design')).toHaveText('Rail')
       await page.getByRole('button', { name: 'Pekerjaan pertama' }).click()
       const fields = [
         ['.fullName', 'Mira Putri'],
@@ -194,7 +193,7 @@ for (const phone of [false, true]) {
       expect(file.suggestedFilename()).toBe('Mira Putri – CV.pdf')
       const text = await readPage(file)
       for (const [, value] of fields) expect(text).toContain(value)
-      expect(text).not.toMatch(/Jamie Lee|Hanya untuk latihan|Bursa Kerja|ResumeSuper/i)
+      expect(text).not.toMatch(/Jamie Lee|120 mahasiswa|Bursa Kerja|ResumeSuper/i)
     })
   })
 }

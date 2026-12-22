@@ -67,7 +67,7 @@ function menu() {
 function languages() {
   const pref = 'resumesuper:language'
   const select = document.querySelector<HTMLSelectElement>('#language')!
-  const demo = document.querySelector<HTMLElement>('#how-it-works')!
+  const demo = initDemo(document.querySelector<HTMLElement>('#how-it-works')!)
   const gallery = initGallery()
   const tools = initTools(document.getElementById('tools')!)
   const showAIExample = initAIExample(document.getElementById('ai')!)
@@ -89,7 +89,7 @@ function languages() {
     why(document.getElementById('benefits')!, language)
     tools(language)
     industries(document.getElementById('industries')!, language, gallery.showTemplate)
-    initDemo(demo, language)
+    demo(language)
     tour(language)
     showAIExample(language)
     revealExamples()

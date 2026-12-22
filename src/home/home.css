@@ -57,8 +57,7 @@ body {
     text-decoration: none;
   }
   button,
-  select,
-  textarea {
+  select {
     font: inherit;
     color: inherit;
   }

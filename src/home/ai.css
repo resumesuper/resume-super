@@ -48,34 +48,21 @@
   color: var(--ui-text);
   text-wrap: pretty;
 }
-.tailor-links,
-.ai-example-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--s1) var(--s5);
-}
-.tailor-links a,
-.ai-example-actions button {
+.tailor-links a {
   white-space: normal;
 }
-#ai [data-how],
 #ai [data-terms] {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   text-align: left;
   gap: 6px;
-  color: var(--ui-blue-hover);
-  font: var(--ui-label);
   border-radius: 6px;
-}
-#ai [data-terms] {
   margin-top: var(--s1);
   color: var(--ui-text);
   font: var(--ui-caption);
 }
-#ai :is([data-how], [data-terms]) svg {
+#ai [data-terms] svg {
   flex: none;
   width: 16px;
   height: 16px;
@@ -83,7 +70,7 @@
 #ai [aria-expanded='true'] svg {
   transform: rotate(180deg);
 }
-#ai :is([data-how], [data-terms]):hover span {
+#ai [data-terms]:hover span {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -135,7 +122,6 @@
   line-height: 1.45;
 }
 .ai-paper b,
-.ai-paper label,
 .ai-requirement b {
   font: var(--ui-label);
   color: var(--ui-muted);
@@ -154,8 +140,7 @@
 .ai-line[data-after] p {
   color: var(--ui-ink);
 }
-.ai-line[data-after] b,
-.ai-paper label {
+.ai-line[data-after] b {
   color: var(--ui-teal);
 }
 .ai-line mark {
@@ -171,48 +156,6 @@
   display: block;
   font: 400 13px/1.45 var(--ui-font);
   color: var(--ui-muted);
-}
-
-/* The practice controls replace the finished line only when requested. */
-#ai-try {
-  border-top: 1px solid var(--ui-line);
-  padding-top: var(--s3);
-}
-.ai-paper textarea {
-  display: block;
-  width: 100%;
-  margin-top: var(--s2);
-  resize: vertical;
-  color: var(--ui-ink);
-  background: #f0fbf8;
-  border-color: #83c4b9;
-  field-sizing: content;
-  min-height: 90px;
-}
-.ai-example-actions {
-  margin: var(--s3) 0 var(--s2);
-  gap: var(--s1);
-}
-.ai-example-actions [data-toggle] {
-  color: var(--ui-blue);
-  border-color: var(--ui-blue);
-}
-.ai-person {
-  margin: var(--s2) 0 var(--s1);
-  font: 700 24px/1.1 var(--ui-display);
-  letter-spacing: -0.035em;
-}
-.ai-paper [data-title] {
-  color: var(--ui-blue-hover);
-  border-bottom: 1px solid var(--ui-line);
-  padding-bottom: var(--s3);
-  margin-bottom: var(--s3);
-}
-.ai-paper ul {
-  padding-left: var(--s5);
-  margin: var(--s2) 0;
-  line-height: 1.5;
-  white-space: pre-wrap;
 }
 
 .ai-guide {
@@ -248,13 +191,6 @@
   line-height: 1.5;
 }
 @media (min-width: 901px) and (max-width: 1100px) {
-  .tailor-links {
-    gap: var(--s1) var(--s3);
-  }
-  .tailor-links .ui-large {
-    font-size: 15px;
-    padding-inline: var(--s3);
-  }
   .ai-requirement,
   .ai-line {
     grid-template-columns: 66px minmax(0, 1fr);
@@ -311,21 +247,14 @@
     margin-top: var(--s3);
     text-align: center;
   }
-  .tailor-links {
-    justify-content: center;
-  }
   #ai [data-terms] {
     margin-top: 0;
     text-align: center;
   }
-  .ai-paper textarea {
-    min-height: 140px;
-  }
 }
 @media (max-width: 420px) {
-  .tailor-links .ui-primary,
-  .ai-example-actions button {
-    flex: 1 1 100%;
+  .tailor-links .ui-primary {
+    width: 100%;
   }
 }
 @media (forced-colors: active) {

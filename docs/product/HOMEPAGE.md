@@ -7,12 +7,13 @@ Keep **Templates**, **ResumeSuper AI** and **Resources** in the main navigation.
 | Visitor’s question | What the homepage shows |
 |---|---|
 | Which design will I start with? | The featured sheet stays still until selected. A choice updates both start routes and the closing preview. The gallery keeps specialty filters under **By field**. |
-| What is editing like? | [One sample line](http://127.0.0.1:5173/#how-it-works), one hint and three design choices. **Create my resume** carries just this design into setup. Preview and practice are optional. |
-| How can AI help? | A [comparison](http://127.0.0.1:5173/#ai) shows how the same facts can lead with different skills. Highlight the relevant phrase. Keep the prewritten example, separate-copy promise and daily allowance visible. Let the visitor open practice or account details independently. |
+| What is editing like? | The [16-second walkthrough](http://127.0.0.1:5173/#how-it-works) shows Jamie Lee choosing a design, writing on the page, previewing the resume and downloading a PDF. It plays once in view. Visitors can pause, resume or replay it. With reduced motion, it starts still and visitors can follow the steps without animation. |
+| Can I start right away? | **Create my resume** opens blank setup at any point in the walkthrough. It uses Rail or the visitor’s selection at the top of the page. The walkthrough never enters text in a draft or downloads a file. |
+| How can AI help? | The [read-only comparison](http://127.0.0.1:5173/#ai) highlights a different skill when the visitor switches jobs. Keep the prewritten example, separate-copy promise and daily allowance visible. **Tailor my resume** opens the real workflow. |
 | Can I look around first? | Eight [topics](http://127.0.0.1:5173/#tools) open one example at a time. Return to the list or revisit a topic through browser history. Keep the FAQ, letter, download and storage information available without opening a topic. |
 | Will I lose my work? | Keep the browser storage warning near the start controls. Include a backup link under **Resources**. The paired document preview offers the action for the page being viewed. |
 
-See the [verification record](DELIVERY.md#shorter-bilingual-homepage) and [observation guide](VALIDATION.md#homepage-observation-guide).
+See the [walkthrough checks](DELIVERY.md#homepage-walkthrough), [homepage checks](DELIVERY.md#shorter-bilingual-homepage) and [observation guide](VALIDATION.md#homepage-observation-guide).
 
 ### Earlier revision · Shared controls and ResumeSuper AI
 

@@ -6,6 +6,14 @@
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
+## Homepage walkthrough
+
+[How it works](http://127.0.0.1:5173/#how-it-works) replaces the editable sample described below. Its [16-second illustration](../../src/home/demo-scene.ts) follows Jamie Lee from template selection through writing, preview and a simulated PDF download. It plays once in view and pauses offscreen or in a hidden tab. Visitors can pause, resume or replay it. Reduced motion starts with a still frame and offers four still scenes on request. **Create my resume** opens blank setup with the featured design at any time. The adjacent [ResumeSuper AI comparison](../../src/home/ai.ts) keeps the two roles and highlighted rewrites without asking visitors to type.
+
+The [playback tests](../../tests/home-preview.spec.ts) check keyboard and touch controls, language changes, motion preferences, layout stability and the absence of downloads or saved edits. The [layout tests](../../tests/home-demo.spec.ts) cover eight widths from 320px to 1440px in English and Indonesian. Firefox tracked a moving gallery card while entering this section. Excluding animated cards from scroll anchoring kept the page steady through two successive runs in Firefox and WebKit. The [download journeys](../../tests/home-download.spec.ts) check the contents of real desktop and emulated phone PDFs in both languages. Local captures and measurements live in `tmp/home-walkthrough/`. Physical phones and applicant sessions remain untested.
+
+`npm run verify` passed formatting, the build, 467 Chrome tests and 526 WebKit and Firefox tests. Both homepage languages loaded 35,652 gzip bytes of initial JavaScript. The largest measured startup was 49,572 bytes for the Indonesian example editor. In five runs under the [throttled phone profile](../../scripts/measure.mjs), `npm run measure` recorded medians of 883 ms for home, 1,037 ms for the dashboard, 769 ms for the example editor, 344 ms to the first field and 1,800 ms and 353 ms for first and repeat PDF downloads. The p95 for 100 edits was 24.6 ms.
+
 ## Stable homepage example
 
 At 1440px, switching from Classic to Graduate in [Try editing a resume](http://127.0.0.1:5173/#how-it-works) moved the design controls by 14px and the editable line by 29px. The [sample](../../src/home/demo.css) now reserves the two-line header and uses the same space for each heading, edit and preview. Long text scrolls inside the field or preview. The field still resizes manually. Tapping the sample controls no longer focuses the text field. Keyboard activation keeps the shortcut back to the field.
