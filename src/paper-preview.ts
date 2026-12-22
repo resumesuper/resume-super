@@ -25,6 +25,7 @@ function excerpt() {
   function write(parent: HTMLElement, name: string, value: string, runs?: Mark[]) {
     if (full() || !visible(value)) return
     const node = part(name, parent)
+    if (runs?.[0]?.justify) node.style.textAlign = 'justify'
     const text = value.slice(0, characters)
     characters -= text.length
     fields--
@@ -36,6 +37,12 @@ function excerpt() {
       const span = part('mark', node)
       if (run.bold) span.style.fontWeight = '700'
       if (run.italic) span.style.fontStyle = 'italic'
+      if (run.underline) span.style.textDecoration = 'underline'
+      if (run.subscript || run.superscript) {
+        span.style.fontSize = '0.75em'
+        span.style.lineHeight = '0'
+        span.style.verticalAlign = run.subscript ? '-0.24em' : '0.42em'
+      }
       if (run.href) span.classList.add('paper-link')
       span.textContent = text.slice(run.start, run.end)
       at = run.end

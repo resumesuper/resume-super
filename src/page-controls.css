@@ -5,13 +5,6 @@
     --paper-button: clamp(24px, var(--size) + 11px, 28px);
     --paper-gap: clamp(7px, var(--margin) - 28px, var(--s3));
 
-    /* A halo creates space for the caret without moving the text. */
-    .paragraph .field:focus {
-      box-shadow:
-        0 0 0 3px #f5f8ff,
-        0 0 0 4.5px var(--ui-focus);
-    }
-
     .inline-tools {
       position: absolute;
       z-index: 1;

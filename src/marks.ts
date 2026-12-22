@@ -3,7 +3,8 @@ import type { Formatted, Mark, Entry } from './model'
 // Plain text stays authoritative. Store sorted, disjoint runs of UTF-16 offsets,
 // measured in the same units as DOM ranges and textarea selections.
 export type Binding = { owner: Formatted; key: string; value: string }
-export type Effect = 'bold' | 'italic' | 'href'
+export const flags = ['bold', 'italic', 'underline', 'subscript', 'superscript', 'justify'] as const
+export type Effect = (typeof flags)[number] | 'href'
 export function safeLink(value: string) {
   if (!/^(https?:\/\/|mailto:)/i.test(value) || /[\s\\\p{Cc}]/u.test(value) || value.length > 2048)
     return false
@@ -28,14 +29,13 @@ export function put({ owner, key }: Binding, runs: Mark[]) {
   }
 }
 function add(runs: Mark[], run: Mark) {
-  if (run.end <= run.start || !(run.bold || run.italic || run.href)) return
+  if (run.end <= run.start || !(run.href || flags.some((key) => run[key]))) return
   const prev = runs.at(-1)
   if (
     prev &&
     prev.end === run.start &&
-    prev.bold === run.bold &&
-    prev.italic === run.italic &&
-    prev.href === run.href
+    prev.href === run.href &&
+    flags.every((key) => prev[key] === run[key])
   )
     prev.end = run.end
   else runs.push(run)
@@ -62,12 +62,23 @@ export function toggle(runs: Mark[], start: number, end: number, key: Effect, hr
     if (a >= start && b <= end) {
       if (off) delete run[key]
       else if (key === 'href') run.href = href
-      else run[key] = true
+      else {
+        if (key === 'subscript') delete run.superscript
+        if (key === 'superscript') delete run.subscript
+        run[key] = true
+      }
     }
     add(result, run)
   }
   return result
 }
+
+// Alignment belongs to the whole field. Fill gaps left by replacements,
+// reordered phrases and typing at the edges, without extending any links.
+export function justify(runs: Mark[], length: number) {
+  return covers(runs, 0, length, 'justify') ? runs : toggle(runs, 0, length, 'justify')
+}
+
 export function edited(
   runs: Mark[],
   old: string,
@@ -91,7 +102,7 @@ export function edited(
     else if (r.start < a) add(result, { ...r, end: a })
     else if (r.end > b) add(result, { ...r, start: b + delta, end: r.end + delta })
   }
-  return result
+  return runs[0].justify ? justify(result, value.length) : result
 }
 
 export function spliceLines(entry: Entry, index: number, count: number, ...lines: string[]) {
@@ -142,6 +153,9 @@ export function renderMarks(value: string, runs: Mark[], escape: (s: string) => 
     let text = escape(value.slice(run.start, run.end))
     if (run.bold) text = '<strong>' + text + '</strong>'
     if (run.italic) text = '<em>' + text + '</em>'
+    if (run.underline) text = '<u>' + text + '</u>'
+    if (run.subscript) text = '<sub>' + text + '</sub>'
+    if (run.superscript) text = '<sup>' + text + '</sup>'
     if (run.href && safeLink(run.href))
       text =
         '<a href="' +
@@ -152,5 +166,6 @@ export function renderMarks(value: string, runs: Mark[], escape: (s: string) => 
     result += text
     cursor = run.end
   }
-  return result + escape(value.slice(cursor))
+  result += escape(value.slice(cursor))
+  return runs[0]?.justify ? '<span class="justified">' + result + '</span>' : result
 }

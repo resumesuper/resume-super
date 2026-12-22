@@ -5,7 +5,7 @@ import { guidance } from './field-guidance'
 import { describeBullet } from './bullet-help'
 import { marks } from './marks'
 import type { Mark } from './model'
-import { phoneFormat } from './format'
+import { phoneFormat } from './format-input'
 import { $, all, icon, fields as bindings } from './ui'
 
 const phone = matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 1024px)')
@@ -206,7 +206,7 @@ export function editOnPhone(field: HTMLElement) {
     checkText()
     form.prepend(control)
     original = newBullet ? [] : marks(bindings.get(target.dataset.field!)!)
-    formatting = phoneFormat(control, original)
+    formatting = phoneFormat(control, original, target)
     tools.prepend($('.format-bar', form))
     if (!sheet.open) sheet.showModal()
     control.focus({ preventScroll: true })

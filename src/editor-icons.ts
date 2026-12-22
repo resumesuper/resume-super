@@ -4,6 +4,11 @@ import * as lucide from 'lucide'
 
 const icons = {
   link: lucide.Link2,
+  fieldLink: lucide.SquareArrowOutUpRight,
+  justify: lucide.AlignJustify,
+  dates: lucide.CalendarDays,
+  textStyle: lucide.TextCursorInput,
+  formatting: lucide.TypeOutline,
   library: lucide.FolderOpen,
   copy: lucide.Copy,
   upload: lucide.Upload,

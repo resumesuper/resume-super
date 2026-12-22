@@ -151,15 +151,6 @@
   font-family: Georgia, serif;
   font-weight: 600;
 }
-#selection-tools {
-  position: fixed;
-  z-index: 8;
-  padding: var(--s1);
-  background: var(--ui-surface);
-  border-radius: var(--ui-radius);
-  border: 1px solid var(--ui-line);
-  box-shadow: var(--ui-pop-shadow);
-}
 #touch-editor .format-bar {
   margin: 4px 0 0;
   gap: 6px;

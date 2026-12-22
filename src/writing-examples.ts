@@ -4,7 +4,7 @@ import { guidance } from './field-guidance'
 import { readCaret, restoreCaret } from './selection'
 import { $, escape, fields, icon } from './ui'
 import { LIMITS } from './backup'
-import { marks } from './marks'
+import { justify, marks } from './marks'
 import { followUp } from './ai-coach'
 import { aiAvailable } from './ai-available'
 import { showRewrite } from './ai-rewrite'
@@ -309,8 +309,10 @@ function showHelp(initial: Example, cover: boolean, role: string, field?: HTMLEl
             field.focus({ preventScroll: true })
             // Only append plain text. Existing marks keep exactly the same offsets.
             field.append(suffix)
-            field.dispatchEvent(new CustomEvent('input', { bubbles: true, detail: marks(binding) }))
             const end = line.length + suffix.length
+            const runs = marks(binding)
+            const detail = runs[0]?.justify ? justify(runs, end) : runs
+            field.dispatchEvent(new CustomEvent('input', { bubbles: true, detail }))
             restoreCaret(field, { anchor: end, focus: end })
             field.scrollIntoView({ block: 'nearest' })
           },

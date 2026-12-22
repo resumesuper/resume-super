@@ -125,17 +125,7 @@
     .paper-contacts {
       color: var(--reverse);
     }
-    @media screen {
-      .field[contenteditable='plaintext-only']:is(:hover, :focus) {
-        --reverse: white;
-        background: #16253d;
-        box-shadow: 0 0 0 3px #16253d;
-      }
-      .field[contenteditable='plaintext-only']:focus {
-        outline: 2px solid white;
-        outline-offset: 3px;
-      }
-    }
+    --field-line: var(--reverse);
   }
 }
 

@@ -1,4 +1,5 @@
 @import './system.css';
+@import './marks.css';
 
 @font-face {
   font-family: Inter;
@@ -531,21 +532,6 @@ h2 {
   content: attr(data-hint);
   color: #5b6f89;
   pointer-events: none;
-}
-.field:hover {
-  background: #eef4ff;
-  box-shadow: 0 0 0 3px #eef4ff;
-}
-.field:focus {
-  background: #f5f8ff;
-  box-shadow:
-    0 0 0 2px #f5f8ff,
-    0 0 0 4px #3462be;
-}
-@media (forced-colors: active) {
-  .field:focus {
-    outline: 2px solid Highlight;
-  }
 }
 .unit {
   position: relative;

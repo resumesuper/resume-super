@@ -1,6 +1,16 @@
 export type Kind =
   'summary' | 'work' | 'school' | 'skills' | 'project' | 'certificate' | 'language' | 'custom' | 'volunteer'
-export type Mark = { start: number; end: number; bold?: true; italic?: true; href?: string }
+export type Mark = {
+  start: number
+  end: number
+  bold?: true
+  italic?: true
+  underline?: true
+  subscript?: true
+  superscript?: true
+  justify?: true
+  href?: string
+}
 export type Formatted = { format?: Record<string, Mark[]> }
 export type Letter = {
   date: string

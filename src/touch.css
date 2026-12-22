@@ -72,8 +72,10 @@
 #touch-editor :is(input, textarea) {
   display: block;
   width: 100%;
-  border: 1px solid var(--ui-control-border);
-  border-radius: var(--ui-radius);
+  border: 0;
+  border-bottom: 2px solid var(--ui-control-border);
+  background: var(--ui-canvas);
+  border-radius: var(--ui-radius-inner) var(--ui-radius-inner) 0 0;
   margin: 0;
   padding: 12px;
   resize: none;
@@ -91,10 +93,6 @@
     min-height: 76px;
   }
 }
-#touch-editor .format-bar button:disabled,
-#touch-editor
-  .touch-tools:has(.format-bar button:first-child:enabled)
-  :is([data-bullet-help], [data-skip-section]),
 #touch-editor.landscape-keyboard :is([data-bullet-help], [data-skip-section]) {
   display: none;
 }
@@ -108,8 +106,16 @@
 }
 #touch-editor :is(input, textarea):focus {
   border-color: var(--ui-blue);
+  outline: none;
+}
+body:has(#resume.keyboard) #touch-editor :is(input, textarea):focus {
   outline: var(--ui-ring);
   outline-offset: 1px;
+}
+@media (forced-colors: active) {
+  #touch-editor :is(input, textarea):focus {
+    outline: 2px solid Highlight;
+  }
 }
 #touch-editor :is(input, textarea)[aria-invalid='true'] {
   border-color: var(--ui-danger);

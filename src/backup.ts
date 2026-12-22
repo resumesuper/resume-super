@@ -1,10 +1,11 @@
-import { safeLink } from './marks'
+import { covers, flags, safeLink } from './marks'
 import {
   createResume,
   emptyLetter,
   isDesignChoice,
   kinds,
   type Formatted,
+  type Mark,
   type Letter,
   type Entry,
   type Kind,
@@ -116,6 +117,7 @@ function range(n: unknown, min: number, max: number) {
   check(typeof n === 'number' && Number.isFinite(n) && n >= min && n <= max)
   return n
 }
+const allowedMark = 'start end href ' + flags.join(' ')
 function format(raw: unknown, values: Record<string, string>): Formatted {
   if (raw === undefined) return {}
   const result: NonNullable<Formatted['format']> = {}
@@ -123,24 +125,25 @@ function format(raw: unknown, values: Record<string, string>): Formatted {
     check(Object.hasOwn(values, key))
     let last = 0
     const value = values[key]
-    result[key] = list(spans, value.length).map((raw) => {
-      const span = fields(raw, 'start end bold italic href')
+    const runs = list(spans, value.length).map((raw) => {
+      const span = fields(raw, allowedMark)
       const start = integer(span.start, last, value.length)
       const end = integer(span.end, start + 1, value.length)
       check(!/[\uDC00-\uDFFF]/.test(value.charAt(start) + value.charAt(end)))
       last = end
-      check(span.bold === undefined || span.bold === true)
-      check(span.italic === undefined || span.italic === true)
+      check(!(span.subscript && span.superscript))
       check(span.href === undefined || (typeof span.href === 'string' && safeLink(span.href)))
-      check(span.bold || span.italic || span.href)
-      return {
-        start,
-        end,
-        ...(span.bold ? { bold: true as const } : {}),
-        ...(span.italic ? { italic: true as const } : {}),
-        ...(span.href ? { href: span.href } : {}),
+      const mark: Mark = { start, end }
+      for (const flag of flags) {
+        check(span[flag] === undefined || span[flag] === true)
+        if (span[flag]) mark[flag] = true
       }
+      if (span.href) mark.href = span.href
+      check(mark.href || flags.some((flag) => mark[flag]))
+      return mark
     })
+    if (runs.some((r) => r.justify)) check(covers(runs, 0, value.length, 'justify'))
+    result[key] = runs
   }
   return { format: result }
 }

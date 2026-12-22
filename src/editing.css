@@ -1,0 +1,304 @@
+/* The toolbar lives outside the scaled and paginated document. A field can
+   gain or lose focus without moving a line or covering its neighbours. */
+#format-dock {
+  display: none;
+}
+@media screen {
+  .canvas-rail {
+    position: sticky;
+    top: 0;
+    left: 0;
+    margin-inline: auto;
+    min-width: min(100%, 540px);
+    background: var(--ui-canvas);
+    z-index: 3;
+  }
+  .canvas-rail > .tools {
+    position: static;
+    width: 100%;
+  }
+  #resume:not(.preview) .field {
+    --rule-ink: var(--field-line, var(--ui-blue));
+    border-radius: 0;
+    caret-color: var(--rule-ink);
+  }
+  #resume:not(.preview) .field:hover {
+    box-shadow: 0 1px color-mix(in srgb, var(--rule-ink) 40%, transparent);
+  }
+  #resume:not(.preview) .field:focus {
+    box-shadow: 0 1.5px var(--rule-ink);
+  }
+  #resume.keyboard:not(.preview) .field:focus {
+    outline: 2px solid var(--rule-ink);
+    outline-offset: 2px;
+  }
+  #resume:not(.preview) .field::selection {
+    color: #0a1d44;
+    background: #bbd8ff;
+  }
+  @media (forced-colors: active) {
+    #resume:not(.preview) .field:focus {
+      outline: 2px solid Highlight;
+    }
+  }
+  /* Preserve line boxes and click targets, including keyboard entry.
+     Optional empty details fade away once an entry has real content. */
+  @media (hover: hover) and (min-width: 761px) {
+    #resume:not(.preview) .record:has(.field:not([data-blank])):not(:hover, :focus-within) {
+      :is(.dates, .location)[data-blank]::before,
+      .company:has(.location[data-blank]) .dot {
+        opacity: 0;
+      }
+    }
+    #resume:not(.preview)
+      .personal:not(:hover, :focus-within)
+      .contacts:has(.field:not([data-blank]))
+      .contact:has([data-blank]) {
+      opacity: 0;
+    }
+    #resume:not(.preview) .record:focus-within .field[data-blank]:not(:focus) {
+      background-image: repeating-linear-gradient(to right, currentColor 0 3px, transparent 3px 7px);
+      background-size: 100% 1px;
+      background-position: bottom;
+      background-repeat: no-repeat;
+    }
+    #resume:not(.preview) .part:not(:hover, :focus-within) .heading .inline-tools {
+      opacity: 0.45;
+      box-shadow: none;
+    }
+  }
+  @media (min-width: 961px) {
+    body:not(.previewing) .canvas-rail {
+      min-width: min(100%, 794px);
+    }
+  }
+  @media (min-width: 761px) and (pointer: fine), (min-width: 1025px) {
+    body:not(.previewing) #workspace {
+      scroll-padding-top: 118px;
+    }
+    body:not(.previewing) #format-dock {
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      color: var(--ui-muted);
+      gap: 8px;
+      height: 48px;
+      padding: 4px 10px;
+      border: 1px solid var(--ui-line);
+      border-radius: 10px 10px 0 0;
+      background: var(--ui-surface);
+      font: var(--ui-label);
+      font-size: 12px;
+      container-type: inline-size;
+    }
+    #format-dock .format-intro {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #format-dock kbd {
+      font: inherit;
+      margin-left: auto;
+      border: 1px solid var(--ui-line);
+      border-radius: 5px;
+      padding: 3px 6px;
+    }
+    #format-dock.editing :is(.format-intro, kbd),
+    #format-dock:not(.editing) :is(#selection-tools, .active-field, .record-commands) {
+      display: none;
+    }
+    #format-dock svg,
+    .format-bar svg {
+      width: 17px;
+      height: 17px;
+    }
+    #format-dock .active-field {
+      margin-inline: auto;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    #selection-tools,
+    .record-commands {
+      display: flex;
+      gap: 2px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    #selection-tools button,
+    .record-commands button {
+      height: 34px;
+      width: 34px;
+      color: var(--ui-text);
+      border-radius: 7px;
+    }
+    #selection-tools
+      button:is([data-formatting='left'], [data-formatting='href'], [data-action='achievements']) {
+      margin-left: 10px;
+      position: relative;
+    }
+    #selection-tools
+      button:is([data-formatting='left'], [data-formatting='href'], [data-action='achievements'])::before {
+      content: '';
+      position: absolute;
+      height: 18px;
+      width: 1px;
+      background: var(--ui-line);
+      left: -7px;
+    }
+    #selection-tools button:enabled[aria-pressed='true'],
+    #selection-tools button:enabled:hover,
+    .record-commands button:enabled:hover {
+      background: var(--ui-tint);
+      color: var(--ui-blue-hover);
+    }
+    #selection-tools .smart-trigger,
+    .record-commands button:has(span) {
+      padding: 0 9px;
+      gap: 6px;
+      width: auto;
+      background: var(--ui-tint);
+      font: var(--ui-label);
+      font-size: 12px;
+      color: var(--ui-blue-hover);
+    }
+    #selection-tools .smart-trigger {
+      margin-left: 9px;
+    }
+    #selection-tools .smart-trigger:hover,
+    .record-commands button:has(span):hover {
+      background: #dfeaff;
+    }
+    @container (max-width:730px) {
+      .record-commands button span,
+      #selection-tools .smart-trigger span {
+        display: none;
+      }
+      #selection-tools button,
+      .record-commands button {
+        width: 30px;
+      }
+    }
+  }
+  @media (max-width: 960px) {
+    .canvas-rail {
+      width: 100% !important;
+    }
+  }
+}
+
+.format-bar :is([data-formatting='subscript'], [data-formatting='superscript']) {
+  font-weight: 550;
+  gap: 0;
+}
+.format-bar :is(sub, sup) {
+  font-size: 11px;
+  line-height: 1;
+}
+.format-bar sub {
+  margin-top: 9px;
+}
+.format-bar sup {
+  margin-bottom: 9px;
+}
+#touch-editor .format-bar :is(.quick-marks, .more-marks) {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+#touch-editor .format-bar:not(.range, .expanded) .quick-marks,
+#touch-editor .format-bar.range:not(.expanded):has([data-smart]) [data-action='achievements'],
+#touch-editor .touch-tools:has(.range, .expanded) :is([data-bullet-help], [data-skip-section]),
+#touch-editor .touch-tools:has(.range) [data-writing-help],
+#touch-editor .format-bar.expanded button.smart-trigger,
+#touch-editor .touch-tools:has(.expanded) > button {
+  display: none;
+}
+#touch-editor .format-bar.expanded {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+#touch-editor .format-bar.expanded [data-formatting='more'] {
+  order: -1;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+@media (min-width: 320px) and (min-height: 400px) {
+  #touch-editor:not(.short-screen, .narrow-screen) .format-bar.expanded {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+}
+#touch-editor .format-bar .smart-trigger {
+  display: flex;
+  background: var(--ui-tint);
+  color: var(--ui-blue-hover);
+  width: auto;
+  padding: 0 9px;
+  font-size: 13px;
+}
+#touch-editor .smart-trigger span {
+  display: none;
+}
+#touch-editor .smart-trigger svg {
+  width: 18px;
+  height: 18px;
+}
+@media (min-width: 480px) {
+  #touch-editor:not(.landscape-keyboard) .format-bar:not(.range) .smart-trigger span {
+    display: inline;
+  }
+}
+#touch-editor .touch-tools:has([data-smart]) [data-skip-section]:not([hidden]) ~ [data-writing-help] {
+  display: none;
+}
+@media print {
+  .canvas-rail {
+    display: none !important;
+  }
+}
+
+@media screen and (min-width: 761px) {
+  dialog.at-field {
+    position: fixed;
+    margin: 0;
+    inset: var(--menu-top) auto auto var(--menu-left);
+    width: 300px;
+    max-height: calc(100dvh - 16px);
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid var(--ui-line);
+    box-shadow:
+      0 10px 28px #0d254c26,
+      0 2px 6px #0d254c0d;
+  }
+  dialog.at-field::backdrop {
+    background: transparent;
+  }
+  dialog.at-field header {
+    margin: 0 0 5px;
+    padding-left: 10px;
+  }
+  dialog.at-field h2 {
+    font-size: 15px;
+  }
+  dialog.at-field .choice {
+    min-height: 40px;
+    margin: 0;
+    padding-inline: 10px;
+    border: 0;
+    background: transparent;
+  }
+  dialog.at-field .choice:hover {
+    background: var(--ui-tint);
+  }
+  dialog.at-field .choice:last-child[data-action^='delete'] {
+    color: var(--ui-danger);
+  }
+  dialog.at-field .choice svg:last-child {
+    display: none;
+  }
+}

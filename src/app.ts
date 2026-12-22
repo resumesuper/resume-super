@@ -50,6 +50,7 @@ import './workspace.css'
 import './workbench.css'
 import './page-controls.css'
 import './touch.css'
+import './editing.css'
 import { readCaret, restoreCaret, type Caret } from './selection'
 
 type EditorPosition = { cover: boolean; field: string; caret?: Caret; top: number; left: number }
@@ -196,7 +197,8 @@ const files = library({
     insertPlainText(field, field.matches('.body') ? text : text.replace(/[\r\n]/g, ' '), true)
     field.scrollIntoView({ block: 'nearest' })
   },
-  canLeave: () => !exporting && !trial && !cancelDrag && !$('#touch-editor, #tailor-copy[aria-busy=true]'),
+  canLeave: () =>
+    !exporting && !trial && !cancelDrag && !$('#touch-editor, #smart-field, #tailor-copy[aria-busy=true]'),
   leave() {
     checkFit?.()
     setPanel(false)
@@ -463,6 +465,7 @@ function travel(redo: boolean) {
   toast(redo ? 'Change redone.' : 'Change undone.')
 }
 function modal(title: string, html: string) {
+  dialog.classList.remove('at-field')
   dialog.innerHTML = `<header><h2 id="dialog-title" tabindex="-1" autofocus>${escape(title)}</h2>${tool('close', 'x', 'Close')}</header>${html}`
   dialog.scrollTop = 0
   if (!dialog.open) dialog.showModal()
@@ -754,15 +757,21 @@ resume.addEventListener('input', (event) => {
     toast('This field is too long. Your previous text is still here.')
     return
   }
+  const style = inputs.typing.get(el)
   history.checkpoint(
     data,
     origin,
-    event instanceof CustomEvent || (event as InputEvent).inputType === 'insertReplacementText' ? '' : id,
+    event instanceof CustomEvent || (event as InputEvent).inputType === 'insertReplacementText'
+      ? ''
+      : id + (style?.key ?? ''),
   )
   const binding = fields.get(id)!
-  const formatted = marks(binding).length || el.querySelector('a,em,strong')
+  const formatted = style || marks(binding).length || el.querySelector('a,em,strong,u,sub,sup,.justified')
   if (event instanceof CustomEvent) put(binding, event.detail)
-  else if (formatted) put(binding, edited(marks(binding), binding.value, text, beforeInputCaret))
+  else if (formatted) {
+    const runs = edited(marks(binding), binding.value, text, beforeInputCaret)
+    put(binding, style?.apply(runs, binding.value, text, beforeInputCaret) ?? runs)
+  }
   set(text)
   if ((formatted || event instanceof CustomEvent) && !(event as InputEvent).isComposing) {
     const caret = readCaret(el)
@@ -932,7 +941,9 @@ dialog.addEventListener('submit', (e) => {
   }
 })
 
+document.addEventListener('pointerdown', () => resume.classList.remove('keyboard'), true)
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab' || e.key === 'Enter' || e.altKey) resume.classList.add('keyboard')
   if (e.key === 'Tab') $('#toast').hidden = true
   if (
     !loaded ||
@@ -980,6 +991,12 @@ document.addEventListener('click', (e) => {
   const el = (e.target as HTMLElement).closest<HTMLElement>('[data-action],[data-shortcut]')
   if (!el || exporting || !loaded || files.busy) return
   const action = el.dataset.action ?? el.dataset.shortcut!
+  execute(el, action)
+  if (dialog.open && ['entry-menu', 'line-menu', 'section-menu'].includes(action) && resume.contains(el)) {
+    inputs.anchorMenu(dialog, el)
+  }
+})
+function execute(el: HTMLElement, action: string) {
   if (dialog.open) dialog.close()
   if (el.closest('[data-id]')) active = context(el)
   const { id, section: s, index, record, at, line } = active || {}
@@ -1058,7 +1075,11 @@ document.addEventListener('click', (e) => {
           planLetter($('.ai-letter', dialog), source, standalone(), current, (text) => {
             if (!current()) return
             dialog.close()
-            update(() => ((data.letter ??= emptyLetter()).body = text))
+            update(() => {
+              const field = fields.get('letter.body')!
+              put(field, edited(marks(field), body, text))
+              ;(data.letter ??= emptyLetter()).body = text
+            })
             focusField('letter.body', false)
           })
         }
@@ -1454,9 +1475,17 @@ document.addEventListener('click', (e) => {
       photoInput.click()
       break
     case 'entry-up':
-    case 'entry-down':
-      update(() => move(s.entries, at, at + (action === 'entry-up' ? -1 : 1)))
+    case 'entry-down': {
+      const dest = at + (action === 'entry-up' ? -1 : 1)
+      const origin = position()
+      update(() => move(s.entries, at, dest))
+      if (el.dataset.field) {
+        const field = origin.field.replace(id + '-' + at + '-', () => id + '-' + dest + '-')
+        if (restorePosition({ ...origin, field }))
+          document.activeElement?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+      }
       break
+    }
     case 'duplicate-entry': {
       if (s.entries.length >= LIMITS.entries) return toast('This section has reached its entry limit.')
       const copy = structuredClone(record)
@@ -1554,13 +1583,7 @@ document.addEventListener('click', (e) => {
     case 'help':
       modal(
         'Help & shortcuts',
-        `<p>Click text to change it. Use the + beside a section heading for a new entry. Press Enter in a bullet to add another.</p>
-        <p>Press Enter in a short field to move to the next detail. Tab also reaches buttons and headings.</p>
-        <p>Drag the six dots to reorder sections or click them for more options. Use the eye to hide a section without deleting it.</p>
-        <p>Select text to format it. Use Ctrl/⌘ B for bold, I for italics and K for links. Press F1 in a field for writing help.</p>
-        <p>Press Alt + Enter in a bullet for help with that line.</p>
-        <p>Undo with Ctrl/⌘ Z. Redo with Ctrl/⌘ Shift Z.</p>
-        <p>Your draft stays in this browser. Clearing site data removes it. Preview hides empty fields before export.</p>` +
+        $('#shortcut-help').innerHTML +
           (tip ? '' : choice('show-tips', 'tip', 'Show writing tips')) +
           choice('options', 'settings', 'Document options'),
       )
@@ -1609,7 +1632,7 @@ document.addEventListener('click', (e) => {
     default:
       files.run(action, el)
   }
-})
+}
 
 let projectUpload: import('./model').Entry | undefined
 photoInput.addEventListener('change', async () => {
@@ -1930,17 +1953,29 @@ installGuidance(() => data)
 function installInputs() {
   inputs.installBulletHelp(closePanel)
   inputs.desktopFormat(
-    (field, caret, runs) => {
+    (field, caret, runs, value) => {
       if (preview || exporting || files.busy || trial) return
       const origin = { ...position(field), caret }
       const binding = fields.get(origin.field)!
-      update(() => put(binding, runs), undefined, origin)
+      update(
+        () => {
+          put(binding, runs)
+          if (value !== undefined) setters.get(origin.field)!(value)
+        },
+        undefined,
+        origin,
+      )
       restorePosition(origin)
     },
     // WebKit can clear the selection before focusout when opening Document options.
     (caret) => {
       lastCaret = caret
     },
+    (field, action) => {
+      if (field.isConnected && !preview && !exporting && !files.busy && !trial && !dialog.open)
+        execute(field, action)
+    },
+    toast,
   )
   inputs.initTouch((el, value, runs) => {
     const { record, line } = context(el)

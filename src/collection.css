@@ -127,15 +127,7 @@
   .paper-website svg {
     color: var(--ink-on-accent);
   }
-  :is(.field:hover, .field:focus) {
-    --ink-on-accent: white;
-    background: #14243b;
-    box-shadow: 0 0 0 3px #14243b;
-  }
-  .field:focus {
-    outline: 2px solid white;
-    outline-offset: 3px;
-  }
+  --field-line: var(--ink-on-accent);
 }
 
 /* Counsel — a traditional serif nameplate with fine rules above each topic. */

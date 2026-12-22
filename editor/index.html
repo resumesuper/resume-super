@@ -159,33 +159,44 @@
       </aside>
       <div id="shade" data-action="close-panel"></div>
       <section id="workspace" aria-label="Resume canvas">
-        <div class="tools">
-          <button class="mobile-tools" data-action="open-panel" aria-controls="sidebar" aria-expanded="false">
-            <i data-icon="panel"></i>Tools
-          </button>
-          <div class="design-links">
-            <button data-shortcut="templates" aria-haspopup="dialog">
-              <i data-icon="content"></i>Templates
+        <div class="canvas-rail">
+          <div class="tools">
+            <button
+              class="mobile-tools"
+              data-action="open-panel"
+              aria-controls="sidebar"
+              aria-expanded="false"
+            >
+              <i data-icon="panel"></i>Tools
             </button>
-            <button data-shortcut="fonts"><i data-icon="font"></i>Fonts</button>
-            <button data-shortcut="layout"><i data-icon="settings"></i>Layout</button>
+            <div class="design-links">
+              <button data-shortcut="templates" aria-haspopup="dialog">
+                <i data-icon="content"></i>Templates
+              </button>
+              <button data-shortcut="fonts"><i data-icon="font"></i>Fonts</button>
+              <button data-shortcut="layout"><i data-icon="settings"></i>Layout</button>
+            </div>
+            <span class="page-info"><i data-icon="page"></i><span id="page-count">Page 1 of 1</span></span>
+            <button class="review-btn" data-action="review"><i data-icon="review"></i>Review</button>
+            <div class="zoom">
+              <button class="icon-btn" data-action="out" aria-label="Zoom out" title="Zoom out">
+                <i data-icon="minus"></i>
+              </button>
+              <button class="scale" data-action="reset-zoom" title="Reset zoom" aria-label="Reset zoom">
+                100%
+              </button>
+              <button class="icon-btn" data-action="in" aria-label="Zoom in" title="Zoom in">
+                <i data-icon="plus"></i>
+              </button>
+              <span></span>
+              <button class="icon-btn" data-action="fit" aria-label="Fit page" title="Fit page">
+                <i data-icon="fit"></i>
+              </button>
+            </div>
           </div>
-          <span class="page-info"><i data-icon="page"></i><span id="page-count">Page 1 of 1</span></span>
-          <button class="review-btn" data-action="review"><i data-icon="review"></i>Review</button>
-          <div class="zoom">
-            <button class="icon-btn" data-action="out" aria-label="Zoom out" title="Zoom out">
-              <i data-icon="minus"></i>
-            </button>
-            <button class="scale" data-action="reset-zoom" title="Reset zoom" aria-label="Reset zoom">
-              100%
-            </button>
-            <button class="icon-btn" data-action="in" aria-label="Zoom in" title="Zoom in">
-              <i data-icon="plus"></i>
-            </button>
-            <span></span>
-            <button class="icon-btn" data-action="fit" aria-label="Fit page" title="Fit page">
-              <i data-icon="fit"></i>
-            </button>
+          <div id="format-dock">
+            <span class="format-intro"><i data-icon="textStyle"></i>Click a field to format text</span
+            ><kbd>Alt + F10</kbd>
           </div>
         </div>
         <div class="letter-nav">
@@ -252,6 +263,16 @@
         </div>
       </aside>
     </main>
+    <!-- prettier-ignore -->
+    <template id="shortcut-help">
+        <p>Click text to change it. Use the + beside a section heading for a new entry. Press Enter in a bullet to add another.</p>
+        <p>Press Enter in a short field to move to the next detail. Tab also reaches buttons and headings.</p>
+        <p>Drag the six dots to reorder sections or click them for more options. Use the eye to hide a section without deleting it.</p>
+        <p>Use Ctrl/⌘ B, I or U before typing or on selected text. Ctrl/⌘ K adds a link. Alt + F10 opens the formatting toolbar. Press F1 for writing help.</p>
+        <p>Press Alt + Enter in a bullet for help with that line.</p>
+        <p>Undo with Ctrl/⌘ Z. Redo with Ctrl/⌘ Shift Z.</p>
+        <p>Your draft stays in this browser. Clearing site data removes it. Preview hides empty fields before export.</p>
+    </template>
     <dialog aria-labelledby="dialog-title"></dialog>
     <div id="toast" role="status" hidden></div>
     <input id="backup-file" type="file" accept=".json,application/json" hidden />

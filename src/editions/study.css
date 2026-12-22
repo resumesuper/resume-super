@@ -553,16 +553,7 @@
     .paper-role {
       color: #f4d8a4;
     }
-    @media screen {
-      .field[contenteditable='plaintext-only']:is(:hover, :focus) {
-        box-shadow: 0 0 0 3px #17264b;
-        background: #17264b;
-      }
-      .field[contenteditable='plaintext-only']:focus {
-        outline: 2px solid white;
-        outline-offset: 3px;
-      }
-    }
+    --field-line: white;
   }
   .side-column,
   .paper-side {

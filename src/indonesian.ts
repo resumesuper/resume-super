@@ -331,6 +331,19 @@ export const id: Record<string, string> = {
   'Apply link': 'Terapkan tautan',
   'Enter an http or https address, or an email address.': 'Masukkan alamat http, https, atau email.',
   'Format selected text': 'Format teks yang dipilih',
+  'Click a field to format text': 'Klik kolom untuk memformat teks',
+  'Move entry up': 'Pindahkan entri ke atas',
+  'Move entry down': 'Pindahkan entri ke bawah',
+  'Underline (Ctrl/⌘ U)': 'Garis bawah (Ctrl/⌘ U)',
+  Subscript: 'Subskrip',
+  Superscript: 'Superskrip',
+  'Align left': 'Rata kiri',
+  Justify: 'Rata kiri kanan',
+  'Link field': 'Tautkan kolom',
+  'Pick dates': 'Pilih tanggal',
+  'Edit skills': 'Edit keterampilan',
+  'Set proficiency': 'Atur kemahiran',
+  'More formatting': 'Format lainnya',
   Bold: 'Tebal',
   'Bold (Ctrl/⌘ B)': 'Tebal (Ctrl/⌘ B)',
   Italic: 'Miring',
@@ -452,8 +465,8 @@ export const id: Record<string, string> = {
     'Klik teks untuk mengedit. Gunakan + di samping judul bagian untuk membuat entri. Tekan Enter pada poin untuk menambah poin baru.',
   'Drag the six dots to reorder sections or click them for more options. Use the eye to hide a section without deleting it.':
     'Seret enam titik untuk mengatur urutan bagian atau klik untuk opsi lain. Gunakan ikon mata untuk menyembunyikan bagian tanpa menghapusnya.',
-  'Select text to format it. Use Ctrl/⌘ B for bold, I for italics and K for links. Press F1 in a field for writing help.':
-    'Pilih teks untuk mengatur format. Gunakan Ctrl/⌘ B untuk teks tebal, I untuk miring, dan K untuk tautan. Tekan F1 di kolom untuk panduan menulis.',
+  'Use Ctrl/⌘ B, I or U before typing or on selected text. Ctrl/⌘ K adds a link. Alt + F10 opens the formatting toolbar. Press F1 for writing help.':
+    'Gunakan Ctrl/⌘ B, I atau U sebelum mengetik atau pada teks terpilih. Ctrl/⌘ K menambahkan tautan. Alt + F10 membuka bilah format. Tekan F1 untuk panduan menulis.',
   'Undo with Ctrl/⌘ Z. Redo with Ctrl/⌘ Shift Z.': 'Urungkan dengan Ctrl/⌘ Z. Ulangi dengan Ctrl/⌘ Shift Z.',
   'Your draft stays in this browser. Clearing site data removes it. Preview hides empty fields before export.':
     'Draf tersimpan di peramban ini dan ikut terhapus jika Anda menghapus data situs. Kolom kosong disembunyikan di pratinjau.',

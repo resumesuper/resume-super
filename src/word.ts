@@ -35,6 +35,9 @@ function runs(field: HTMLElement) {
     const element = node.parentElement!
     const style = getComputedStyle(element)
     const href = element.closest('a')?.href
+    const script = element.closest('sub,sup')
+    // Word scales script runs itself, using the source paragraph's size.
+    const fontSize = script ? getComputedStyle(script.parentElement!).fontSize : style.fontSize
     const text = node.data.replace(/[^\x09\x0a\x0d\x20-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu, '')
     const pieces = text.split(/\r\n?|\n/).map(
       (part, i) =>
@@ -45,8 +48,10 @@ function runs(field: HTMLElement) {
           italics: style.fontStyle === 'italic',
           font: /Source Serif 4|Lora/.test(style.fontFamily) ? 'Georgia' : 'Arial',
           color: color(style),
-          size: Math.round(parseFloat(style.fontSize) * 1.5),
-          underline: href ? {} : undefined,
+          size: Math.round(parseFloat(fontSize) * 1.5),
+          underline: href || element.closest('u') ? {} : undefined,
+          subScript: script?.matches('sub') || undefined,
+          superScript: script?.matches('sup') || undefined,
         }),
     )
     if (href && safeLink(href)) result.push(new ExternalHyperlink({ link: href, children: pieces }))
@@ -107,7 +112,11 @@ export async function exportWord(name: string, design: Resume['design']) {
         children,
         heading: heading ? HeadingLevel.HEADING_1 : name ? HeadingLevel.TITLE : undefined,
         alignment:
-          center && ['name', 'role', 'contacts'].includes(type) ? AlignmentType.CENTER : AlignmentType.LEFT,
+          fields.length === 1 && getComputedStyle(fields[0]).textAlign === 'justify'
+            ? AlignmentType.JUSTIFIED
+            : center && ['name', 'role', 'contacts'].includes(type)
+              ? AlignmentType.CENTER
+              : AlignmentType.LEFT,
         bullet: type === 'bullet' ? { level: 0 } : undefined,
         keepNext: heading || type === 'entry' || name,
         spacing: {

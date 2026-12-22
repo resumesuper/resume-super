@@ -1,7 +1,7 @@
 import { mountAI } from './ai-panel'
 import { aiAvailable } from './ai-available'
-import { phoneMarks } from './format'
-import { marks } from './marks'
+import { phoneMarks } from './format-input'
+import { justify, marks, toggle } from './marks'
 import { guidance } from './field-guidance'
 import { t } from './locale'
 import type { Mark } from './model'
@@ -188,6 +188,9 @@ export function reviewBullet(
   anchor?: HTMLElement,
 ) {
   if (!current() || document.getElementById('ai-rewrite')) return
+  // Alignment follows the paragraph. Only lost inline styles or links need review.
+  const aligned = runs[0]?.justify
+  const inline = aligned ? toggle(runs, 0, before.length, 'justify') : runs
   const dialog = document.createElement('dialog')
   dialog.id = 'ai-rewrite'
   dialog.translate = false
@@ -422,8 +425,8 @@ export function reviewBullet(
         ask.hidden = !next
         ask.disabled = /[\r\n]/.test(next)
       }
-      const kept = relocate(before, next, runs)
-      loss.parentElement!.hidden = kept.length === runs.length
+      const kept = relocate(before, next, inline)
+      loss.parentElement!.hidden = kept.length === inline.length
       apply.disabled =
         !next ||
         next === before ||
@@ -432,7 +435,7 @@ export function reviewBullet(
         (!loss.parentElement!.hidden && !loss.checked)
       alert.hidden = !/[\r\n]/.test(next)
       alert.textContent = say('Keep the new bullet on one line.', 'Gunakan satu baris untuk poin baru.')
-      return { next, kept }
+      return { next, kept: aligned ? justify(kept, next.length) : kept }
     }
     compare()
     after.oninput = () => {

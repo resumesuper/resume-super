@@ -1,5 +1,6 @@
 import { portfolio } from './catalog'
 import { emptyLetter, isText, type Entry, type Mark, type Resume, type Section } from './model'
+import { justify } from './marks'
 
 type Choice = { included: boolean; text: string }
 type Part = Choice & { offset: number; separator: string }
@@ -73,7 +74,7 @@ function selectedLine(source: Entry, { index, parts }: Line) {
     }
     value += part.text
   }
-  return { value, runs: kept }
+  return { value, runs: runs[0]?.justify ? justify(kept, value.length) : kept }
 }
 
 function selectedRecord({ source, heading, lines }: RecordChoice, projectImages: boolean): Entry[] {

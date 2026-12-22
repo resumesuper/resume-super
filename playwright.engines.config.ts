@@ -21,6 +21,7 @@ export default defineConfig({
     'workflows.spec.ts',
     'home-*.spec.ts',
     'dashboard*.spec.ts',
+    'editor-*-v2.spec.ts',
     'editor-writing.spec.ts',
     'editor-paths.spec.ts',
     'workbench.spec.ts',

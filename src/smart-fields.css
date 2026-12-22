@@ -1,0 +1,195 @@
+#smart-field {
+  position: fixed;
+  inset: auto;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius-group);
+  box-shadow:
+    0 14px 54px -12px #142f5f40,
+    var(--ui-shadow);
+  container-type: inline-size;
+}
+#smart-field[open] {
+  display: flex;
+  flex-direction: column;
+}
+#smart-field::backdrop {
+  background: #12345a14;
+}
+#smart-field header,
+#smart-field footer {
+  padding: 12px 18px;
+  margin: 0;
+  flex: none;
+}
+#smart-field h2 {
+  font-size: 19px;
+}
+#smart-field section {
+  padding: 2px 18px 18px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#smart-field footer {
+  border-top: 1px solid var(--ui-line);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+#smart-field footer .ui-primary {
+  min-width: 96px;
+}
+#smart-field.smart-short section {
+  overflow: visible;
+}
+#smart-field label {
+  display: grid;
+  font: var(--ui-label);
+  align-content: start;
+  min-width: 0;
+  gap: 6px;
+}
+#smart-field .ui-input {
+  margin: 0;
+  width: 100%;
+  font-size: 16px;
+}
+#smart-field .smart-date,
+#smart-field .smart-edit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+#smart-field .smart-date {
+  grid-template-columns: minmax(0, 3fr) minmax(94px, 2fr);
+}
+#smart-field .smart-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--ui-canvas);
+  padding: 4px;
+  border-radius: var(--ui-radius);
+}
+#smart-field .smart-options button {
+  font-size: 14px;
+  border-radius: var(--ui-radius-inner);
+  white-space: normal;
+  line-height: 1.25;
+  padding-inline: 5px;
+}
+#smart-field output {
+  display: block;
+  margin-top: 14px;
+  font: var(--ui-label);
+  color: var(--ui-teal);
+  background: var(--ui-mint);
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+#smart-field p {
+  margin-bottom: 12px;
+  font: var(--ui-caption);
+  overflow-wrap: anywhere;
+}
+#smart-field .invalid,
+#smart-field #smart-error:not(:empty) {
+  background: var(--ui-danger-tint);
+  color: var(--ui-danger);
+}
+#smart-field #smart-error:not(:empty) {
+  font: var(--ui-caption);
+  padding: 8px 18px;
+  flex: none;
+}
+#smart-field .smart-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 172px;
+  overflow: auto;
+  padding: 5px;
+  margin: -2px -5px 0;
+  scroll-padding: 6px;
+}
+#smart-field .smart-list button {
+  min-height: 36px;
+  padding: 6px 12px;
+  background: var(--ui-canvas);
+  color: var(--ui-text);
+  font-size: 13px;
+  font-weight: 540;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: 20px;
+  box-shadow: none;
+}
+#smart-field .smart-list button:hover {
+  border-color: var(--ui-control-hover);
+}
+#smart-field .smart-list button[aria-pressed='true'] {
+  background: var(--ui-tint);
+  border-color: var(--ui-blue);
+  color: var(--ui-blue-hover);
+}
+#smart-field .smart-list[hidden] + .smart-edit {
+  margin-top: 4px;
+}
+#smart-field .smart-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  margin-top: 12px;
+}
+#smart-field .smart-tools .ui-button {
+  margin-right: auto;
+  color: var(--ui-blue);
+  padding-inline: 10px;
+  gap: 6px;
+  white-space: normal;
+}
+#smart-field .smart-tools .ui-icon:enabled {
+  color: var(--ui-text);
+}
+#smart-field .smart-tools .ui-icon:last-child:enabled {
+  color: var(--ui-danger);
+}
+#smart-field .smart-tools .ui-icon:last-child:enabled:hover {
+  background: var(--ui-danger-tint);
+}
+#smart-field .smart-tools .ui-icon:not(:last-child) svg {
+  transform: rotate(-90deg);
+}
+@media (any-pointer: coarse) {
+  #smart-field .smart-list button {
+    min-height: 44px;
+  }
+}
+@container (max-width: 358px) {
+  #smart-field header,
+  #smart-field footer {
+    padding: 9px 12px;
+  }
+  #smart-field section {
+    padding: 4px 12px 12px;
+  }
+  #smart-field .smart-edit {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  #smart-field .smart-tools .ui-button {
+    font-size: 13px;
+    padding: 4px 6px;
+  }
+  #smart-field .smart-tools .ui-button svg {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  #smart-field [aria-pressed='true'] {
+    border: 2px solid Highlight;
+  }
+}

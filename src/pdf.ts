@@ -26,7 +26,7 @@ function fontKey(style: CSSStyleDeclaration) {
 
 async function embedFonts(pdf: PDFDocument) {
   const required = new Set(
-    all('.field, .field :is(strong, em, a), .page-number', resume)
+    all('.field, .field *, .page-number', resume)
       .filter(
         (el) =>
           el.getClientRects().length &&
@@ -138,24 +138,41 @@ export async function buildPdf(name: string) {
         const { font, descent, chars } = fonts.get(key)!
         const size = parseFloat(style.fontSize) * pt
         const href = container.closest('a')?.getAttribute('href')
+        const underline = !!href || !!container.closest('u')
+        const transform = (raw: string) => {
+          const text = raw.replace(/\u00a0/g, ' ').normalize('NFC')
+          return style.textTransform === 'uppercase' ? text.toUpperCase() : text
+        }
         for (const row of textRows(node)) {
-          let text = node.data
-            .slice(row.start, row.end)
-            .replace(/\u00a0/g, ' ')
-            .normalize('NFC')
-          if (style.textTransform === 'uppercase') text = text.toUpperCase()
+          const raw = node.data.slice(row.start, row.end)
+          const text = transform(raw)
           if (!text.trim()) continue
-          const letters = Array.from(text)
           // Route unsupported scripts to native print instead of silently losing glyphs.
-          if (letters.some((c) => !chars.has(c.codePointAt(0)!)))
+          if (Array.from(text).some((c) => !chars.has(c.codePointAt(0)!)))
             throw new Error('Browser font fallback required')
           const { page, x, y, width, height } = position(row.rect)
-          const spacing = (width - font.widthOfTextAtSize(text, size)) / letters.length
-          page.pushOperators(setCharacterSpacing(spacing))
           // The Range gives the font box. Use each bundled face's ascent/descent to find its baseline.
           const baseline = y + height * descent
           const ink = color(style.color)
-          page.drawText(text, { font, size, color: ink, x, y: baseline })
+          // Reuse the same PDF font resource for every word on a justified row.
+          page.setFont(font)
+          const draw = (word: string, left: number, span: number) => {
+            const spacing = (span - font.widthOfTextAtSize(word, size)) / Array.from(word).length
+            page.pushOperators(setCharacterSpacing(spacing))
+            page.drawText(word, { size, color: ink, x: left, y: baseline })
+          }
+          if (style.textAlign === 'justify' && /\s/.test(raw)) {
+            // Justification stretches spaces, not letters. Use the measured origin
+            // of each word and keep a single link hitbox across the whole row.
+            const range = new Range()
+            for (const word of raw.matchAll(/\S+/g)) {
+              const from = row.start + word.index
+              range.setStart(node, from)
+              range.setEnd(node, from + word[0].length)
+              const box = position(range.getBoundingClientRect())
+              draw(transform(word[0]), box.x, box.width)
+            }
+          } else draw(text, x, width)
           // A wrapped link gets a separate annotation for each rendered row.
           // Never let a URL cover a neighboring field or the gap between pages.
           if (href && safeLink(href)) {
@@ -175,10 +192,12 @@ export async function buildPdf(name: string) {
               },
             })
             page.node.addAnnot(pdf.context.register(annotation))
-            const underline = baseline - size * 0.14
+          }
+          if (underline) {
+            const line = baseline - size * 0.14
             page.drawLine({
-              start: { x, y: underline },
-              end: { x: x + width, y: underline },
+              start: { x, y: line },
+              end: { x: x + width, y: line },
               color: ink,
               thickness: size * 0.05,
             })
