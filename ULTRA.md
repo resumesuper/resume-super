@@ -1,5 +1,9 @@
 # ResumeSuper development handoff
 
+## Editor 2.1
+
+Keep the [document toolbar and sidebar](docs/product/DELIVERY.md#editor-21) compact. The toolbar changes in place when a field is active. Repeated section names get sidebar numbers only. Preserve the keyboard route and the full-size phone editor.
+
 ## Editor 2.0
 
 The owner reopened the editor after the initial freeze. Keep direct page editing, phone confirmation, free exports and local recovery intact. The [delivery record](docs/product/DELIVERY.md#editor-20) covers the toolbar, field tools, formatted exports and picker. Keep the current 82 templates. The proposed expansion to 100+ is separate.

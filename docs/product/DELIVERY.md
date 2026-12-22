@@ -6,6 +6,27 @@
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
+## Editor 2.1
+
+**Verification.** The code at `cbb3ec5` passed `npm run verify` in one run. Formatting, strict TypeScript and the production build passed, along with 1,138 browser tests. Chrome ran 496, WebKit 321 and Firefox 321. Each engine passed all six new layout tests and both [standalone application journeys](../../tests/home-download.spec.ts). Chrome also passed the [download and print comparisons](../../tests/templates.spec.ts) across the existing 82 templates, two paper sizes and three document lengths.
+
+**Document controls.** Desktop editing uses one row, reclaiming 48 CSS pixels above the paper. At rest, Design opens Templates, Fonts and Layout. While a field is active, text formatting takes that space. Writing help and Review stay available as icons. More tools (⋯) holds zoom, design shortcuts on wide screens and relevant entry commands. Alt + F10 reaches the toolbar and Escape returns to the field. The page count sits below the document and stays out of print. Fit page reserves space for the counter.
+
+**Sidebar.** The section list comes first. Tips sit below the controls, followed by Help, language and document options. Repeated headings get numbers in the sidebar and their accessible controls. Document text and exports retain the original headings. Desktop users can hover over a row or focus it to reveal its handle. Touch users see the handles directly.
+
+**Interaction checks.** New [toolbar](../../tests/editor-toolbar.spec.ts) and [sidebar](../../tests/editor-sidebar.spec.ts) checks cover the stationary paper, keyboard navigation, duplicate headings, print, tips, touch and Indonesian labels. A WebKit click initially dismissed the toolbar before More tools opened. Explicit focus during pointer activation fixed the issue. All 18 targeted WebKit checks then passed. The focused Chrome run passed 66 cases. A separate local inspection showed no horizontal toolbar overflow at 780, 980, 1,070, 1,200 and 1,440 pixels. These checks used isolated browser profiles and fictional documents. Physical phones and applicant sessions remain untested.
+
+**Startup and performance.** The production preview stayed within the initial JavaScript budget. The largest result leaves 190 gzip bytes. The totals exclude fonts, images and translation data.
+
+| Entry | English | Indonesian |
+|---|---:|---:|
+| Home | 35,661 | 35,661 |
+| Empty dashboard | 45,287 | 46,622 |
+| Returning dashboard | 48,073 | 49,408 |
+| Example or reopened editor | 48,475 | 49,810 |
+
+Five runs under the [same throttled Chrome profile](../../scripts/measure.mjs) gave medians of 887 ms for home, 1,054 ms for My documents, 748 ms for the example editor and 355 ms to the first field. Three-page downloads took 2,022 ms on first use and 574 ms on repeat. The 95th percentile across 100 edits was 40.6 ms. This was slower than the previous 24.8 ms result and below the 50 ms target. These local measurements do not isolate the cause of the difference.
+
 ## Editor 2.0
 
 The owner reopened editing and template selection after the December freeze. All 82 existing designs are available. Adding more designs, hosting and publishing the source are separate decisions.
