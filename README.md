@@ -207,6 +207,10 @@ npm run build
 npm run preview
 ```
 
+The static build lives in `dist/`. It expects a secure origin with the files at the site root. Serve the three directory indexes at `/`, `/dashboard/` and `/editor/` and keep the asset paths intact. The dashboard and editor share a document shell. Sending all routes to the homepage breaks direct links. A change of scheme, hostname or port gives the browser a separate draft store. Use an editable backup to transfer work.
+
+The [AI pilot](src/ai-available.ts) enables sign-in and generation only on the development and test origins. Elsewhere, the editor can compare pasted job text, tailor a copy and export without a Worker. The [standalone checks](tests/home-download.spec.ts) serve built files through Playwright at a simulated HTTPS origin, verify both PDFs and restore a backup in a fresh browser profile. To repeat just those checks after building, run `npx playwright test tests/home-download.spec.ts -g "static build"`, then `node scripts/test-engines.mjs tests/home-download.spec.ts -g "static build"`.
+
 For a fresh checkout, install the Playwright browsers once after `npm ci`. The local development server can stay on 5173. Leave port 4180 free for the test preview.
 
 ```sh

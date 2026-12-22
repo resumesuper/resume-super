@@ -1,4 +1,4 @@
-import { test, expect, type Download, type Page } from '@playwright/test'
+import { test, expect, type Download, type Page, type Route } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 
@@ -95,6 +95,17 @@ async function startFromHome(page: Page) {
   await page.locator('[data-action=start-first]').click()
 }
 
+async function enterDetails(page: Page, phone: boolean, fields: string[][]) {
+  for (const [selector, value] of fields) {
+    const field = page.locator('#resume ' + selector).first()
+    if (phone) {
+      if (selector !== '.fullName') await field.tap()
+      await sheet(page).getByRole('textbox').fill(value)
+      await sheet(page).locator('button[type=submit]').tap()
+    } else await field.fill(value)
+  }
+}
+
 test('guest desktop from home to PDF with a reversible tip and a private bullet', async ({ page }) => {
   await startFromHome(page)
   await page.locator('.fullName').fill('Mira West')
@@ -176,14 +187,7 @@ for (const phone of [false, true]) {
         ['[data-kind=project] .title', 'Pameran kampus'],
         ['[data-kind=project] .bullet .body', 'Mendata 18 relawan.'],
       ]
-      for (const [selector, value] of fields) {
-        const field = page.locator('#resume ' + selector).first()
-        if (phone) {
-          if (selector !== '.fullName') await field.tap()
-          await sheet(page).getByRole('textbox').fill(value)
-          await sheet(page).locator('button[type=submit]').tap()
-        } else await field.fill(value)
-      }
+      await enterDetails(page, phone, fields)
       await expect(page.locator('#status')).toHaveText('Disimpan lokal')
       await page.locator('#preview').click()
       await expect(page.locator('#resume.preview')).toContainText('Mendata 18 relawan.')
@@ -194,6 +198,115 @@ for (const phone of [false, true]) {
       const text = await readPage(file)
       for (const [, value] of fields) expect(text).toContain(value)
       expect(text).not.toMatch(/Jamie Lee|120 mahasiswa|Bursa Kerja|ResumeSuper/i)
+    })
+  })
+}
+
+// The preview origin enables the AI pilot. Serve only the built files at
+// a different origin to exercise the standalone editor without a network.
+const site = 'https://resumesuper.test'
+async function staticSite(route: Route) {
+  const request = route.request()
+  const url = new URL(request.url())
+  expect(url.origin).toBe(site)
+  expect(request.method()).toBe('GET')
+  expect(decodeURIComponent(url.search)).not.toMatch(/rivera|sam@|college|attendees|registration|friday/i)
+  const path = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname
+  await route.fulfill({ path: 'dist' + path })
+}
+
+for (const phone of [false, true]) {
+  test.describe('static build on ' + (phone ? 'Indonesian phone' : 'English desktop'), () => {
+    if (phone) test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+    test('export, privately tailor and move an editable copy without a backend', async ({
+      page,
+      browser,
+    }) => {
+      await page.route('**/*', staticSite)
+      await page.goto(site)
+      if (phone) {
+        await page.getByRole('button', { name: 'Menu' }).tap()
+        await page.locator('#language').selectOption('id')
+      }
+      await expect(page.locator('[data-terms]')).toContainText(phone ? 'AI tidak tersedia' : 'AI unavailable')
+      await expect(page.locator('a[href*="account=1"]')).toHaveCount(0)
+      await page.locator('#create').click()
+      await page.locator('[data-action=start-first]').click()
+      await expect(page.locator('html')).toHaveAttribute('lang', phone ? 'id' : 'en')
+      await expect(page.locator('#ai-access')).toBeHidden()
+      const original = 'Organized a campus event for 80 attendees and managed the signup desk.'
+      const revised = 'Managed registration for 80 attendees at a campus event.'
+      const fields = [
+        ['.fullName', 'Sam Rivera'],
+        ['.email', 'sam@example.com'],
+        ['[data-kind=school] .title', 'Business diploma'],
+        ['[data-kind=school] .subtitle', 'Central College'],
+        ['[data-kind=school] .dates', '2025'],
+        ['[data-kind=project] .title', 'Campus event'],
+        ['[data-kind=skills] .body', 'English and Spanish'],
+      ]
+      await enterDetails(page, phone, [...fields, ['[data-kind=project] .bullet .body', original]])
+      const first = page.waitForEvent('download')
+      await page.locator('#download').click()
+      const initial = await readPage(await first)
+      expect(initial).toContain(original)
+
+      await page.goto(site)
+      await page.locator('.tailor-links a[href*="tailor=1"]').click()
+      const flow = page.locator('#tailor-copy')
+      await flow.locator('#tailor-post').fill('Manage event registration.\nSend your PDF by Friday.')
+      await expect(flow.locator('[data-context-start]')).toBeHidden()
+      await expect(flow.locator('[data-analysis-help]')).toBeHidden()
+      await flow.locator('[data-compare]').click()
+      const match = flow.locator('[data-results] article').filter({ hasText: 'Manage event registration' })
+      await expect(match.locator('blockquote')).toHaveText(original)
+      await match.locator('[data-check-match] input').check()
+      await expect(match.locator('[data-rewrite]')).toBeHidden()
+      await match.locator('[data-edit]').click()
+      await page.locator('#ai-rewrite [data-after]').fill(revised)
+      await page.locator('#ai-rewrite [data-apply]').click()
+      await flow.locator('[data-review]').click()
+      await flow.locator('[data-name] input').fill('Events assistant')
+      await flow.locator('[data-standard]').check()
+      const second = page.waitForEvent('download')
+      await flow.locator('[data-pdf]').click()
+      const tailored = await readPage(await second)
+      expect(tailored).toContain(revised)
+      expect(tailored).not.toContain(original)
+      for (const text of [initial, tailored]) {
+        for (const [, value] of fields) expect(text.toLowerCase()).toContain(value.toLowerCase())
+        expect(text).not.toMatch(/Jamie Lee|Send your PDF|ResumeSuper|Olivia|Volunteer Experience/i)
+      }
+      await expect(page.locator('#doc-title')).toHaveText('Events assistant')
+      await page.locator('#status').click()
+      await page.locator('[data-action=backup]').click()
+      const backup = page.waitForEvent('download')
+      await page.locator('[data-action=save-json]').click()
+      const buffer = await readFile(await (await backup).path())
+      expect(buffer.toString()).not.toContain('Send your PDF')
+      await page.locator('[data-action=library]:visible').first().click()
+      await expect(page.locator('.doc-main')).toHaveCount(2)
+      await page.locator('.doc-main').filter({ hasNotText: 'Events assistant' }).click()
+      await expect(bullet(page)).toHaveText(original)
+
+      const other = await browser.newPage()
+      try {
+        await other.route('**/*', staticSite)
+        await other.goto(site)
+        await other.locator('#privacy summary').click()
+        await other.locator('#privacy a').click()
+        const chooser = other.waitForEvent('filechooser')
+        await other.locator('[data-action=choose-backup]').click()
+        await (await chooser).setFiles({ name: 'copy.json', mimeType: 'application/json', buffer })
+        await other.locator('[data-action=confirm-restore]').click()
+        await expect(bullet(other)).toHaveText(revised)
+        await bullet(other).fill('Coordinated event registration for 80 attendees.')
+        await expect(other.locator('#status')).toHaveText('Saved locally')
+        await other.reload()
+        await expect(bullet(other)).toHaveText('Coordinated event registration for 80 attendees.')
+      } finally {
+        await other.close()
+      }
     })
   })
 }
