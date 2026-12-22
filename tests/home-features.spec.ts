@@ -238,6 +238,19 @@ test('waves respond to scrolling and stop when reduced motion is enabled', async
   await expect(page.locator('.finish-draft use').first()).toHaveCSS('transform', 'none')
 })
 
+test('a topic bookmark leaves focus on a control reached during page load', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.addEventListener('load', () => document.querySelector<HTMLButtonElement>('#fit button')!.focus())
+  })
+  await page.goto('/#fit')
+  await page.evaluate(
+    () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+  )
+  await expect(page.locator('#fit button')).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#fit [role=status]')).toHaveText('1 page')
+})
+
 test('switching tools keeps edits, follows browser history and stops motion on request', async ({
   page,
   browserName,
@@ -246,6 +259,7 @@ test('switching tools keeps edits, follows browser history and stops motion on r
   await page.goto('/#fit')
   const fit = page.locator('#fit')
   await fit.getByRole('button', { name: 'Fit to one page' }).press('Enter')
+  await expect(fit.getByRole('status')).toHaveText('1 page')
   await expect(fit.locator('.fit-skills')).not.toHaveCSS('transition-duration', '0s')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(fit.locator('.fit-skills')).toHaveCSS('transition-duration', '0s')

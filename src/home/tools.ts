@@ -160,9 +160,18 @@ export function initTools(root: HTMLElement) {
   }
   // Bookmarks and browser history can open an example without visiting the index.
   window.addEventListener('hashchange', () => follow(true))
-  // On reload, let the browser finish its own fragment navigation before focusing the heading.
-  if (fragment() !== -1)
-    window.addEventListener('load', () => requestAnimationFrame(() => follow()), { once: true })
+  // Wait for native fragment navigation, but never take focus back from a control.
+  const initial = location.hash
+  if (current !== -1)
+    window.addEventListener(
+      'load',
+      () => {
+        requestAnimationFrame(() => {
+          if (location.hash === initial && document.activeElement === document.body) follow()
+        })
+      },
+      { once: true },
+    )
   return (language: 'en' | 'id') => {
     const id = language === 'id'
     const links = chapters.map(

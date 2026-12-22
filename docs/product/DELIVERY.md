@@ -12,6 +12,12 @@ Hovering over [PDF or Word](http://127.0.0.1:5173/#free) or [moving a draft](htt
 
 The [regression check](../../tests/home-features.spec.ts) opens each question and checks the icon, hover style and row height. Isolated Chrome, Firefox and WebKit sessions also checked English and Indonesian at widths of 1440, 875, 390 and 320 pixels. All 36 sampled rows kept their height and fit horizontally. Phone widths used touch emulation. Local screenshots and measurements are in `tmp/home-disclosures/`.
 
+### Keyboard focus on page load
+
+The first verification run exposed an intermittent Firefox failure on [Page fit](http://127.0.0.1:5173/#fit). In two of 25 isolated sessions, the heading took focus from the button just before Enter. The [bookmark handler](../../src/home/tools.ts) now waits for the first frame and checks that the destination is unchanged and no control has focus. All 25 repeat sessions kept the one-page choice through Back. A [regression test](../../tests/home-features.spec.ts) focuses the button during load and checks the first keypress.
+
+With both fixes in place, `npm run verify` passed formatting, the build, 471 Chrome tests and 534 WebKit and Firefox tests. Before the keyboard change, `npm run measure` recorded a median homepage time of 871 ms over five runs under the [throttled phone profile](../../scripts/measure.mjs).
+
 ## Explore the editor
 
 The [topic links](../../src/home/tools.ts) used to scroll straight past the selector. In Chrome, clicking **Page fit** put its top edge 40px above the desktop viewport and 114px above the emulated phone viewport. A click or tap now shows the example below the controls and updates the bookmark without moving the page. Selecting the same topic again adds no history entry. Back and Forward restore the position of the selected control. Enter focuses the example heading and reveals it if needed. Opening a shared link still goes directly to its example.
