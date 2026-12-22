@@ -6,6 +6,14 @@
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
+## Initial dialog focus
+
+Opening a new resume from home gave the Close button a blue keyboard outline on a fresh page in Chrome, WebKit and Firefox. WebKit also displayed that outline when opening template previews by pointer. Setup, shared editor and dashboard dialogs, template previews and comparisons, writing help, Smart Fit and the AI account and rewrite dialogs now use the title as the default focus target. Editors and tools that explicitly focus a field or choice retain that behavior.
+
+The [preview checks](../../tests/home-access.spec.ts) follow the controls in visual order and verify visible keyboard outlines. The [setup check](../../tests/refine-editor.spec.ts) verifies that the outline appears on Close when reached by Tab. [Writing help](../../tests/examples.spec.ts) and [PDF text order](../../tests/phase3-qa.spec.ts) cover a nested dialog and a change of content in an open dialog. Before and after captures in `tmp/dialog-focus/` use an English desktop and an Indonesian emulated phone with isolated browser profiles.
+
+All 73 focused checks passed. `npm run verify` passed formatting, TypeScript, the production build and 984 tests in Chrome (464), WebKit (260) and Firefox (260). The largest measured startup script total was 49,424 gzip bytes for the Indonesian example editor. Physical devices and screen reader announcements still need direct observation.
+
 ## Shorter bilingual homepage
 
 The [local homepage](http://127.0.0.1:5173/) puts Templates, ResumeSuper AI and Resources in the header. Resources groups examples, tools, free features and help. The compact menu applies through 985px. The featured design stays in sync with the quick start, guide and closing action. The letter preview leads to the letter collection. Specialty filters, full editor examples and extra FAQ content open on request.

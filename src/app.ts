@@ -463,10 +463,10 @@ function travel(redo: boolean) {
   toast(redo ? 'Change redone.' : 'Change undone.')
 }
 function modal(title: string, html: string) {
-  dialog.innerHTML = `<header><h2 id="dialog-title">${escape(title)}</h2>${tool('close', 'x', 'Close')}</header>${html}`
+  dialog.innerHTML = `<header><h2 id="dialog-title" tabindex="-1" autofocus>${escape(title)}</h2>${tool('close', 'x', 'Close')}</header>${html}`
   dialog.scrollTop = 0
   if (!dialog.open) dialog.showModal()
-  else $('header button', dialog).focus({ preventScroll: true })
+  else $('#dialog-title', dialog).focus({ preventScroll: true })
 }
 function lockFields(on: boolean) {
   resume.setAttribute(

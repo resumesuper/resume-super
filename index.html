@@ -341,6 +341,7 @@
         </div>
         <dialog id="preview" aria-labelledby="template-name" aria-describedby="description">
           <div class="section-nav">
+            <h3 id="template-name" tabindex="-1" autofocus aria-live="polite"></h3>
             <div class="arrows">
               <button
                 class="ui-icon"
@@ -354,7 +355,6 @@
                 <svg aria-hidden="true"><use href="#arrow" /></svg>
               </button>
             </div>
-            <h3 id="template-name" aria-live="polite"></h3>
             <div class="arrows">
               <button
                 class="zoom ui-icon"
@@ -364,12 +364,7 @@
               >
                 <svg aria-hidden="true"><use href="#zoom" /></svg>
               </button>
-              <button
-                class="close ui-icon"
-                autofocus
-                aria-label="Close preview"
-                data-id-aria="Tutup pratinjau"
-              >
+              <button class="close ui-icon" aria-label="Close preview" data-id-aria="Tutup pratinjau">
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></svg>
               </button>
             </div>
@@ -391,13 +386,12 @@
         </dialog>
         <dialog id="template-pair" aria-labelledby="pair-heading" aria-describedby="pair-note">
           <div class="section-nav">
-            <h3 id="pair-heading" data-id="Bandingkan desain">Compare designs</h3>
+            <h3 id="pair-heading" tabindex="-1" autofocus data-id="Bandingkan desain">Compare designs</h3>
             <button
               type="button"
               class="ui-icon"
               aria-label="Close comparison"
               data-id-aria="Tutup perbandingan"
-              autofocus
             >
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></svg>
             </button>

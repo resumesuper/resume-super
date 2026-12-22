@@ -95,7 +95,7 @@ function show(update: Update) {
     e.preventDefault()
     close()
   }
-  dialog.innerHTML = `<header><h2 id="fit-title">Smart Fit</h2><button type="button" class="icon-btn" aria-label="${t('Close', 'Tutup')}">${icon('x')}</button></header>
+  dialog.innerHTML = `<header><h2 id="fit-title" tabindex="-1" autofocus>Smart Fit</h2><button type="button" class="icon-btn" aria-label="${t('Close', 'Tutup')}">${icon('x')}</button></header>
     <p>${t('Checks for the exact bullets you chose. If you changed the wording, decide whether the new version still supports the requirement.', 'Memeriksa teks persis dari poin yang Anda pilih. Jika teks berubah, pastikan versi baru masih mendukung persyaratan.')}</p>
     <div data-watches></div>
     <button type="button" class="ui-button" data-stop>${t('Clear all checks', 'Hapus semua pemeriksaan')}</button>`

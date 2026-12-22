@@ -26,7 +26,15 @@ test('the skip link and gallery preview work from the keyboard and restore focus
   const dialog = page.getByRole('dialog')
   await expect(dialog).toHaveAccessibleName('Classic')
   await expect(dialog).toHaveAccessibleDescription(/\S+/)
-  await expect(dialog.getByRole('button', { name: 'Close preview' })).toBeFocused()
+  const heading = dialog.getByRole('heading')
+  await expect(heading).toBeFocused()
+  await expect(heading).toHaveCSS('outline-style', 'none')
+  for (const name of ['Previous design', 'Next design', 'Enlarge page', 'Close preview']) {
+    await page.keyboard.press(tab)
+    const action = dialog.getByRole('button', { name })
+    await expect(action).toBeFocused()
+    await expect(action).toHaveCSS('outline-style', 'solid')
+  }
   await dialog.getByRole('button', { name: 'Next design' }).press('Space')
   await expect(dialog).not.toHaveAccessibleName('Classic')
   await dialog.getByRole('button', { name: 'Previous design' }).press('Enter')
@@ -81,6 +89,8 @@ test.describe('Small homepage', () => {
     await expect(start).toBeInViewport({ ratio: 0.99 })
     await start.tap()
     await expect(page.getByRole('dialog')).toHaveAccessibleName('Buat CV baru')
+    await expect(page.locator('#dialog-title')).toBeFocused()
+    await expect(page.locator('dialog [data-action=close]')).toHaveCSS('outline-style', 'none')
     await page.getByRole('button', { name: 'Pekerjaan pertama' }).tap()
     await expect(
       page.locator('#touch-editor').getByRole('textbox', { name: 'Nama Anda', exact: true }),

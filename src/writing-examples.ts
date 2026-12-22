@@ -255,7 +255,7 @@ function showHelp(initial: Example, cover: boolean, role: string, field?: HTMLEl
   dialog.setAttribute('aria-labelledby', 'writing-title')
   dialog.setAttribute('aria-describedby', 'writing-note')
   dialog.innerHTML = `<header><div>
-    <h2 id="writing-title">Writing help</h2>
+    <h2 id="writing-title" tabindex="-1" autofocus>Writing help</h2>
     <p id="writing-note">${cover ? 'These fictional examples won’t change your letter. Use your own facts.' : 'These fictional examples won’t change your resume. Use your own facts.'}</p>
     </div><button type="button" class="icon-btn" aria-label="Close writing help">${icon('x')}</button></header>
     <div class="writing-options ui-tabs" role="group" aria-label="Choose an example">

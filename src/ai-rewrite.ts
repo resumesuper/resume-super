@@ -199,7 +199,7 @@ export function reviewBullet(
     phone: [say('Phone editor', 'Editor ponsel'), say('Use in editor', 'Pakai di editor')],
   }[destination]
   dialog.setAttribute('aria-describedby', 'rewrite-target')
-  dialog.innerHTML = `<header><div><small id="rewrite-target">${target}</small><h2 id="rewrite-heading">${say('Rewrite one bullet', 'Tulis ulang satu poin')}</h2></div>
+  dialog.innerHTML = `<header><div><small id="rewrite-target">${target}</small><h2 id="rewrite-heading" tabindex="-1" autofocus>${say('Rewrite one bullet', 'Tulis ulang satu poin')}</h2></div>
     <button type="button" class="icon-btn" aria-label="${say('Close rewrite', 'Tutup penulisan ulang')}">${icon('x')}</button></header>
     <div data-rewrite-host></div>`
   document.body.append(dialog)

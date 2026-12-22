@@ -21,6 +21,9 @@ test('Writing help offers both complete resumes and returns to a clean start', a
     await expect(example).toContainText(text)
   }
   await expect(example).not.toContainText('Work Experience')
+  await expect(dialog.locator('#writing-title')).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(dialog.getByRole('button', { name: 'Close writing help' })).toBeFocused()
   await page.keyboard.press('Tab')
   await page.keyboard.press('Tab')
   const experienced = dialog.getByRole('button', { name: 'Experienced' })

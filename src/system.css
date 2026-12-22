@@ -58,12 +58,13 @@
   --ui-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23334f74' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
 }
 
+/* A dialog can announce its title without highlighting an action. Keep this
+   above the page focus rules in the cascade, including on the homepage. */
+dialog :is(h2, h3)[tabindex='-1']:not([contenteditable]):focus {
+  outline: none;
+}
+
 @layer controls {
-  /* These labels receive programmatic focus so a screen reader announces the
-     new step. They are never Tab stops or interactive fields. */
-  dialog :is(h2, h3)[tabindex='-1']:not([contenteditable]):focus {
-    outline: none;
-  }
   select.ui-input {
     appearance: none;
     background: var(--ui-surface) var(--ui-chevron) no-repeat right var(--s3) center / 18px;

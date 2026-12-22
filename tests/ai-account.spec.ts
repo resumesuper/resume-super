@@ -24,6 +24,7 @@ test('opening an account URL is local, sign-in only checks quota and sign-out le
   await page.goto('/dashboard/?account=1')
   const box = account(page)
   await expect(box).toHaveAccessibleName('ResumeSuper AI')
+  await expect(box.locator('#ai-account-title')).toBeFocused()
   await expect(box).toContainText('Drafts stay in this browser')
   await expect(box.locator('iframe')).toHaveCount(0)
   expect(contacts).toEqual([])

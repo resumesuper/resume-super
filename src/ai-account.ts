@@ -160,7 +160,7 @@ export function showAccount(opener?: HTMLElement) {
   dialog.translate = false
   dialog.setAttribute('aria-labelledby', 'ai-account-title')
   dialog.innerHTML = `<header>
-    <h2 id="ai-account-title">${icon('spark')}ResumeSuper AI</h2>
+    <h2 id="ai-account-title" tabindex="-1" autofocus>${icon('spark')}ResumeSuper AI</h2>
     <button type="button" class="ui-icon" aria-label="${t('Close', 'Tutup')}">${icon('x')}</button>
   </header>
   <section data-summary>

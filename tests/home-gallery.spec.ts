@@ -93,6 +93,8 @@ test.describe('comparison on a phone', () => {
     await expect(page.locator('.range')).toHaveText('1 / 8')
     await page.locator('.gallery-intro .compare-trigger').tap()
     const dialog = page.getByRole('dialog', { name: 'Bandingkan desain' })
+    await expect(dialog.locator('#pair-heading')).toBeFocused()
+    await expect(dialog.locator('#pair-heading')).toHaveCSS('outline-style', 'none')
     await expect(dialog.locator('img:visible')).toHaveCount(1)
     await dialog.locator('.pair-switch button').last().tap()
     await dialog.getByRole('combobox', { name: 'Templat kedua' }).selectOption('signal')
