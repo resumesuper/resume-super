@@ -158,6 +158,7 @@ export const id: Record<string, string> = {
   'Zoom in': 'Perbesar',
   'Reset zoom': 'Atur ulang tampilan',
   'Fit page': 'Paskan halaman',
+  'Actual size': 'Ukuran asli',
   'Editable resume': 'CV yang dapat diedit',
   'Resume preview': 'Pratinjau CV',
   'Resume canvas': 'Halaman CV',
@@ -278,7 +279,6 @@ export const id: Record<string, string> = {
   'Previous template': 'Templat sebelumnya',
   'Next template': 'Templat berikutnya',
   'Layout preview. Your resume will stay blank.': 'Pratinjau tata letak. CV Anda tetap kosong.',
-  'Try a design on your own text before applying it.': 'Lihat desain dengan teks Anda sebelum menerapkannya.',
   'Preparing preview…': 'Menyiapkan pratinjau…',
   'Tighter spacing': 'Jarak lebih rapat',
   'Your words need this space. We kept the original design.':

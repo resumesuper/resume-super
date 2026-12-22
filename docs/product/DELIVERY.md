@@ -6,6 +6,16 @@
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
+## Template scale and comparison
+
+The first 40 designs used enlarged writing prompts in the picker and full preview of an empty draft. At full A4 width, Compact's body prompts appeared at about 33px. The [guide generator](../../scripts/layout-guides.mjs) now measures them at the editor's 15px body size and 32.85px name size. It rebuilt 160 English and Indonesian resume and letter illustrations. The 42 specialist designs already used measured pages. All 328 guides share the default 794 × 1123 A4 coordinate system. Fallback fonts and default settings make these illustrations approximate. Open a design with your own text to check custom fonts, US Letter and page breaks.
+
+The [picker](../../src/template-picker.ts) groups search, filters and Template studio above the results. The [preview](../../src/layout.ts) fits the first page below the controls. **Actual size** and **Fit page** preserve the editing zoom. On short landscape screens the inactive editor header gives its space to the page. At 1440 × 900 the Compact sheet went from 794 × 1123 with its bottom offscreen to 518 × 732 in full view. At 320 × 590 it fits at 277 × 392 beneath five controls.
+
+The [regression checks](../../tests/phase4-design.spec.ts) cover page units, the Compact type scale, resizing, A4, US Letter, touch panning, keyboard use, cancellation and applying a design. Isolated Chrome sessions used fictional details on 1440 × 900 and 1024 × 740 desktops and emulated phones at 390 × 844 and 320 × 590 in both orientations. Both desktop PDF comparisons retained every text item, position and dimension. Both phone sessions produced a one-page Compact PDF with the entered details. Local evidence lives in `tmp/template-fit/`. Physical devices and applicant sessions remain untested.
+
+`npm run verify` passed formatting, the build, 466 Chrome tests and 524 WebKit and Firefox tests. The [print and download checks](../../tests/templates.spec.ts) covered all 82 designs on A4 and US Letter. The largest startup script total across the measured English and Indonesian routes was 49,572 gzip bytes for the Indonesian example editor. Under the [throttled profile](../../scripts/measure.mjs), `npm run measure` recorded medians of 858 ms for home, 1,043 ms for the dashboard, 763 ms for the example editor, 345 ms to the first field and 1,798 ms and 346 ms for first and repeat PDF downloads. The p95 for 100 edits was 24.8 ms.
+
 ## Initial dialog focus
 
 Opening a new resume from home gave the Close button a blue keyboard outline on a fresh page in Chrome, WebKit and Firefox. WebKit also displayed that outline when opening template previews by pointer. Setup, shared editor and dashboard dialogs, template previews and comparisons, writing help, Smart Fit and the AI account and rewrite dialogs now use the title as the default focus target. Editors and tools that explicitly focus a field or choice retain that behavior.

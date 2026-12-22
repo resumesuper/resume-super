@@ -1,5 +1,79 @@
 import { expect, test } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
 import { templates } from '../src/catalog'
+
+test('blank resume and letter guides use editor page units in both languages', async () => {
+  for (const dir of ['public/layouts', 'public/layouts/id']) {
+    for (const { id } of templates) {
+      for (const file of [id, id === 'classic' ? 'letter' : 'letter-' + id]) {
+        const svg = await readFile(`${dir}/${file}.svg`, 'utf8')
+        expect(svg.split('\n')[0], file).toContain('viewBox="0 0 794 1123"')
+      }
+    }
+  }
+})
+
+test('Compact uses the real type scale and fits the available height independently of editor zoom', async ({
+  page,
+}) => {
+  await page.goto('/editor/?start=blank')
+  await page.locator('[data-action=start-work]').click()
+  await page.locator('.zoom [data-action=in]').click()
+  await page.locator('.tabs [data-action=design]').click()
+  const sheet = page.locator('.sheet').first()
+  const original = await sheet.boundingBox()
+  expect(original!.width).toBeGreaterThan(794)
+  await page.locator('[data-action=templates]').click()
+  const compact = page.locator('button[data-template=compact]')
+  await compact.focus()
+  const image = page.locator('.template-sample img')
+  await expect(image).toHaveAttribute('src', '/layouts/compact.svg')
+  await expect(image).toBeInViewport({ ratio: 0.999 })
+  const sizes = await image.evaluate(async (img: HTMLImageElement) => {
+    const markup = await (await fetch(img.src)).text()
+    const doc = new DOMParser().parseFromString(markup, 'image/svg+xml')
+    // The first line is the name, the first paragraph follows the Summary rule.
+    return ['text', 'rect:not(:first-child) + text'].map((selector) =>
+      Number(doc.querySelector(selector)?.getAttribute('font-size')),
+    )
+  })
+  await compact.press('Enter')
+  await expect(page.locator('#trial')).toContainText('Layout preview')
+  await expect(sheet).toBeInViewport({ ratio: 0.999 })
+  const fit = await sheet.boundingBox()
+  await page.setViewportSize({ width: 1024, height: 680 })
+  await expect(sheet).toBeInViewport({ ratio: 0.999 })
+  expect((await sheet.boundingBox())!.height).toBeLessThan(fit!.height)
+  await page.getByRole('button', { name: 'Actual size' }).press('Enter')
+  expect(await sheet.boundingBox()).toMatchObject({ width: 794, height: 1123 })
+  for (const [selector, size] of [
+    ['.fullName', sizes[0]],
+    ['.body', sizes[1]],
+  ] as const) {
+    const actual = await page
+      .locator('#resume ' + selector)
+      .first()
+      .evaluate((el) => parseFloat(getComputedStyle(el).fontSize))
+    expect(size).toBeCloseTo(actual, 1)
+  }
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#resume')).toHaveAttribute('data-template', 'classic')
+  expect((await sheet.boundingBox())!.width).toBeCloseTo(original!.width)
+
+  await page.locator('.fullName').fill('Maya Putri')
+  await page.locator('button[data-paper=letter]').click()
+  await page.locator('[data-action=templates]').click()
+  await compact.click()
+  await expect(page.locator('#trial')).toContainText('Compact')
+  await expect(sheet).toBeInViewport({ ratio: 0.999 })
+  await expect(sheet).toHaveCSS('background-image', 'none')
+  await page.getByRole('button', { name: 'Actual size' }).click()
+  expect(await sheet.boundingBox()).toMatchObject({ width: 816, height: 1056 })
+  await page.locator('[data-action=apply-design]').click()
+  await expect(page.locator('#resume')).toHaveAttribute('data-template', 'compact')
+  await expect(page.locator('.fullName')).toHaveText('Maya Putri')
+  await expect(page.locator('.zoom .scale')).toHaveText('110%')
+})
 
 test('compare templates by keyboard without committing intermediate designs or moving the caret', async ({
   page,
@@ -103,13 +177,25 @@ test.describe('empty resume on a phone', () => {
     expect(sources).toEqual(templates.map(({ id }) => `/layouts/id/${id}.svg`))
     await page.locator('button[data-template=graduate]').tap()
     await expect(page.locator('#trial')).toContainText('Pratinjau tata letak')
+    const sheet = page.locator('.sheet').first()
+    await expect(sheet).toBeInViewport({ ratio: 0.999 })
+    await page.getByRole('button', { name: 'Ukuran asli' }).tap()
+    expect(await sheet.boundingBox()).toMatchObject({ width: 794, height: 1123 })
+    await page.locator('#workspace').evaluate((el) => el.scrollTo(400, 200))
+    const fit = page.locator('#trial').getByRole('button', { name: 'Paskan halaman' })
+    await expect(fit).toBeInViewport({ ratio: 0.999 })
+    await fit.tap()
+    await expect(sheet).toBeInViewport({ ratio: 0.999 })
+    await page.setViewportSize({ width: 590, height: 320 })
+    await expect(sheet).toBeInViewport({ ratio: 0.999 })
+    await page.setViewportSize({ width: 320, height: 590 })
     await page.getByRole('button', { name: 'Templat berikutnya' }).tap()
     await expect(page.locator('.sheet').first()).toHaveCSS(
       'background-image',
       /\/layouts\/id\/editorial\.svg/,
     )
     const controls = page.locator('#trial button')
-    await expect(controls).toHaveCount(4)
+    await expect(controls).toHaveCount(5)
     for (const control of await controls.all()) await expect(control).toBeInViewport({ ratio: 0.9999 })
     await page.locator('[data-action=apply-design]').tap()
     await expect(page.locator('.sheet').first()).toHaveCSS('background-image', 'none')

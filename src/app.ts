@@ -527,9 +527,7 @@ function chooseTemplate(restore = false) {
         'Choose a template',
         (cover && !standalone()
           ? '<p>Try another design on your letter. A matching resume will change too.</p>'
-          : '<p>Try a design on your own text before applying it.</p>') +
-          `<button class="ui-button" data-action="style-studio">${icon('design')}Template studio</button>` +
-          gallery(data.design.template, false, cover),
+          : '') + gallery(data.design.template, false, cover),
       )
       filterPicker(hasPhoto() || hasDetails() ? data : undefined, cover)
       if (restore) $('[data-action="style-studio"]', dialog).focus()
@@ -651,8 +649,9 @@ async function tryDesign(template?: string, direction?: string) {
   const breakLabel = nextPage
     ? '<small>Page 2 starts with <b translate="no">' + escape(excerpt(nextPage)) + '</b></small>'
     : ''
+  const large = banner.classList.contains('actual')
   const compare = template
-    ? `<div class="compare-design">${tool('previous-template', 'next', 'Previous template')}${tool('next-template', 'next', 'Next template')}</div>`
+    ? `<div class="compare-design">${tool('previous-template', 'next', 'Previous template')}${tool('next-template', 'next', 'Next template')}${tool('trial-zoom', large ? 'fit' : 'enlarge', large ? 'Fit page' : 'Actual size')}</div>`
     : ''
   // A new draft has no printable fields. Keep the illustration completely
   // outside the document, print styles, saved data and undo history.
@@ -665,6 +664,7 @@ async function tryDesign(template?: string, direction?: string) {
       : '<small>Layout preview. Your resume will stay blank.</small>'
     : ` · ${originalPages} → ${pages} page${pages === 1 ? '' : 's'}${changes}${breakLabel}`
   banner.innerHTML = `<span role="status"><b>${label}</b>${info}</span>${compare}<button class="btn" data-action="cancel-design">Cancel</button><button class="btn primary" data-action="apply-design">Apply</button>`
+  resize()
   btn(direction ?? 'apply-design').focus({ preventScroll: true })
 }
 function excerpt(text: string) {
@@ -678,8 +678,10 @@ function endTrial(apply: boolean) {
   $('#paper').style.removeProperty('--layout-sheet')
   document.body.classList.remove('trying')
   $('#trial').hidden = true
+  $('#trial').classList.remove('actual')
   $('#trial').innerHTML = ''
   setPreview(false)
+  resize()
   if (apply && JSON.stringify(data.design) !== JSON.stringify(current.design))
     update(() => (data.design = current.design), undefined, previewOrigin)
   else {
@@ -1110,6 +1112,15 @@ document.addEventListener('click', (e) => {
     case 'try-template':
       void tryDesign(el.dataset.template)
       break
+    case 'trial-zoom': {
+      const large = $('#trial').classList.toggle('actual')
+      el.innerHTML = icon(large ? 'fit' : 'enlarge')
+      el.title = large ? 'Fit page' : 'Actual size'
+      el.setAttribute('aria-label', el.title)
+      resize()
+      workspace.scrollTo(0, 0)
+      break
+    }
     case 'previous-template':
     case 'next-template': {
       if (!trial) break

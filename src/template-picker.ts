@@ -12,6 +12,7 @@ export function gallery(id: string, start = false, cover = false) {
       ${familySelect()}
       <input class="ui-input" type="search" placeholder="${label}" aria-label="${label}" autocomplete="off" />
       <span role="status"></span>
+      ${start ? '' : `<button class="ui-button" data-action="style-studio" aria-label="Template studio" title="Template studio">${icon('design')}<span>Template studio</span></button>`}
     </div><div class="template-browser">
     <div class="template-sample" aria-hidden="true"><span class="paper-thumb" data-layout="${current}"><img src="${guide(current, cover)}" alt=""></span></div>
     <div class="template-grid">${templates

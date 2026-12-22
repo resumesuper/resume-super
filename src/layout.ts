@@ -21,6 +21,7 @@ export const resume = $('#resume')
 const bounds = $('#bounds')
 const stack = $('#document')
 const tools = $('.tools')
+const trial = $('#trial')
 const printSize = document.createElement('style')
 document.head.appendChild(printSize)
 export let scale = 1
@@ -30,9 +31,18 @@ let zoom: number | 'auto' | 'fit' = 'auto'
 export function resize() {
   const style = getComputedStyle(workspace)
   const available = workspace.clientWidth - parseFloat(style.paddingLeft) * 2
-  const height = workspace.clientHeight - tools.offsetHeight - 16
-  scale = typeof zoom === 'number' ? zoom : Math.min(available / WIDTH, zoom === 'fit' ? height / HEIGHT : 1)
-  scale = Math.max(0.2, scale)
+  // Template comparisons have their own toolbar and must leave editor zoom intact.
+  if (!trial.hidden && trial.querySelector('.compare-design')) {
+    const room = workspace.clientHeight - bounds.offsetTop - parseFloat(style.paddingBottom)
+    scale = trial.classList.contains('actual')
+      ? 1
+      : Math.max(0.1, Math.min(1, available / WIDTH, room / HEIGHT))
+  } else {
+    const height = workspace.clientHeight - tools.offsetHeight - 16
+    scale =
+      typeof zoom === 'number' ? zoom : Math.min(available / WIDTH, zoom === 'fit' ? height / HEIGHT : 1)
+    scale = Math.max(0.2, scale)
+  }
   stack.style.transform = 'scale(' + scale + ')'
   bounds.style.width = WIDTH * scale + 'px'
   bounds.style.height = (STEP * pages - pageGap) * scale + 'px'
@@ -62,7 +72,9 @@ function pageCount() {
   $('#page-count').textContent = 'Page ' + page + ' of ' + pages
 }
 workspace.addEventListener('scroll', pageCount, { passive: true })
-new ResizeObserver(resize).observe(workspace)
+const sizes = new ResizeObserver(resize)
+sizes.observe(workspace)
+sizes.observe(trial)
 document.fonts.addEventListener('loadingdone', queueLayout)
 
 export function applyStyle(design: Resume['design']) {
