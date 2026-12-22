@@ -7,9 +7,14 @@ test('the practice editor sends only a template choice to the real editor', asyn
   page.on('console', (event) => events.push(event.text()))
 
   await page.goto('/#how-it-works')
-  const demo = page.getByRole('region', { name: 'How it works' })
+  const demo = page.getByRole('region', { name: 'Try editing a resume' })
   const line = demo.getByRole('textbox', { name: 'Edit this sample bullet' })
-  await expect(demo.getByRole('listitem')).toHaveCount(3)
+  const start = demo.getByRole('link', { name: 'Create my resume' })
+  await expect(demo.getByRole('listitem')).toHaveCount(0)
+  await expect(line).toHaveAccessibleDescription('Edit the highlighted line. This sample isn’t saved.')
+  await expect(start).toHaveAccessibleDescription('Classic')
+  await expect(start).toHaveClass(/ui-primary/)
+  await expect(demo.getByRole('button', { name: 'Preview resume' })).not.toHaveClass(/ui-primary/)
   await expect(demo.locator('[data-demo-role]')).toHaveText('Business Student')
   await expect(demo.locator('[data-demo-title]')).toHaveText('Event Volunteer')
   await expect(line).toHaveValue('Helped at a career fair.')
@@ -26,13 +31,13 @@ test('the practice editor sends only a template choice to the real editor', asyn
     await expect(button).toHaveAttribute('aria-pressed', 'true')
     await expect(demo.locator('[aria-pressed=true]')).toHaveCount(1)
     await expect(demo.getByRole('article')).toHaveAttribute('data-template', design.toLowerCase())
+    await expect(start).toHaveAccessibleDescription(design)
+    await expect(start).toHaveAttribute('href', '/editor/?template=' + design.toLowerCase())
     await expect(line).toHaveValue(marker)
   }
 
   expect(JSON.stringify(await page.context().storageState({ indexedDB: true }))).not.toContain(marker)
   expect(await page.evaluate(() => JSON.stringify(sessionStorage))).not.toContain(marker)
-  const start = demo.getByRole('link', { name: 'Start with Graduate' })
-  await expect(start).toHaveAttribute('href', '/editor/?template=graduate')
   await start.press('Enter')
   await expect(page.locator('#start-design')).toHaveText('Graduate')
   await page.locator('[data-action=start-first]').click()
@@ -51,6 +56,8 @@ test('switching languages keeps practice edits and translates the sample until t
   const studio = demo.getByRole('button', { name: 'Studio' })
   const custom = 'Welcomed guests.'
   await language.selectOption('id')
+  await expect(demo).toHaveAccessibleName('Coba edit CV')
+  await expect(line).toHaveAccessibleDescription('Ubah kalimat yang disorot. Contoh ini tidak disimpan.')
   await expect(demo.locator('[data-demo-role]')).toHaveText('Mahasiswa Bisnis')
   await expect(demo.locator('[data-demo-title]')).toHaveText('Relawan Acara')
   await expect(line).toHaveValue('Membantu di bursa kerja.')
@@ -62,6 +69,9 @@ test('switching languages keeps practice edits and translates the sample until t
   await language.selectOption('id')
   await expect(line).toHaveValue('Mengatur pendaftaran 120 mahasiswa di bursa kerja kampus.')
   await expect(studio).toHaveAttribute('aria-pressed', 'true')
+  const start = demo.getByRole('link', { name: 'Buat CV saya' })
+  await expect(start).toHaveAccessibleDescription('Studio')
+  await expect(start).toHaveAttribute('href', '/editor/?template=studio')
   await page.setViewportSize({ width: 320, height: 640 })
   await expect(demo.getByRole('button', { name: 'Pratinjau CV' })).toBeVisible()
   expect(await demo.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
@@ -70,4 +80,35 @@ test('switching languages keeps practice edits and translates the sample until t
   await page.evaluate(() => window.dispatchEvent(new Event('pagehide')))
   await expect(line).toHaveValue('Membantu di bursa kerja.')
   await expect(demo.getByRole('button', { name: 'Classic' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(start).toHaveAttribute('href', '/editor/?template=classic')
+})
+
+test('the editable example and its start action fit together on desktop and phone', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#how-it-works')
+  const demo = page.locator('#how-it-works')
+  await expect(demo.getByRole('textbox')).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  for (const language of ['en', 'id']) {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.locator('#language').selectOption(language)
+    for (const [width, height] of [
+      [1440, 500],
+      [390, 640],
+      [320, 640],
+    ]) {
+      await page.setViewportSize({ width, height })
+      const dimensions = await demo.evaluate((section) => ({
+        height: section.offsetHeight,
+        overflow: section.scrollWidth - section.clientWidth,
+        targets: Array.from(
+          section.querySelectorAll('a,button,textarea'),
+          (el) => el.getBoundingClientRect().height,
+        ),
+      }))
+      expect(dimensions.height).toBeLessThanOrEqual(height)
+      expect(dimensions.overflow).toBeLessThanOrEqual(1)
+      expect(Math.min(...dimensions.targets)).toBeGreaterThanOrEqual(44)
+    }
+  }
 })

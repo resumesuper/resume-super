@@ -91,7 +91,10 @@ const illustrations = {
       <rect x="60" y="52" width="34" height="34" rx="10" stroke="white" fill="url(#tool-mint)"/>
       <path d="M69 69h16m-8-8v16" stroke="white" stroke-width="5"/>
     </g>`,
-  ai: `<use href="#spark" x="8" y="2" width="88" height="88"/>`,
+  industries: `<use href="#tool-resume" transform="rotate(-12 40 55)" color="#d5f0ff" fill="url(#tool-deep)"/>
+    <use href="#tool-resume" transform="translate(12 4) rotate(8 49 42)" color="#277bb9" fill="url(#tool-paper)"/>
+    <circle cx="75" cy="64" r="13" fill="url(#tool-mint)" stroke="white" stroke-width="3"/>
+    <path d="m84 74 10 10" stroke="#19798a" stroke-width="6"/>`,
   benefits: `<rect x="9" y="51" width="86" height="32" rx="9" fill="url(#tool-deep)"/>
     <g class="tool-detail">
       <path d="M24 71V14q0-8 8-8h31l17 17v48Z" fill="url(#tool-paper)" stroke="#9fc6ee"/>
@@ -104,22 +107,24 @@ const illustrations = {
 
 // The same keys identify the illustrations, anchors and example panels.
 const chapters = [
+  ['industries', 'Resume examples', 'Contoh CV'],
   ['customize', 'Design', 'Desain'],
-  ['writing', 'Writing', 'Menulis'],
+  ['writing', 'Writing tips', 'Kiat menulis'],
   ['fit', 'Page fit', 'Atur halaman'],
   ['review', 'Review', 'Periksa CV'],
   ['benefits', 'PDF layout', 'Format PDF'],
-  ['copies', 'Copies', 'Salinan'],
-  ['comparison', 'Job match', 'Lowongan'],
-  ['ai', 'ResumeSuper AI', 'ResumeSuper AI'],
+  ['copies', 'Copies', 'Salinan CV'],
+  ['comparison', 'Job match', 'Cek lowongan'],
 ] as const
 
 export function initTools(root: HTMLElement) {
   const panels = chapters.map(([id]) => document.getElementById(id)!)
   const fragment = () => chapters.findIndex(([id]) => location.hash === '#' + id)
-  let current = Math.max(0, fragment())
+  const examples = document.querySelector<HTMLElement>('.examples')!
+  let current = fragment()
   function select(index: number) {
     current = index
+    examples.hidden = index === -1
     panels.forEach((panel, i) => (panel.hidden = i !== current))
     root.querySelectorAll('.tour-index a').forEach((link, i) => {
       if (i === current) link.setAttribute('aria-current', 'location')
@@ -128,7 +133,13 @@ export function initTools(root: HTMLElement) {
   }
   function follow() {
     const i = fragment()
-    if (i === -1) return
+    if (i === -1) {
+      if (!location.hash || location.hash === '#tools' || location.hash === '#why') {
+        select(-1)
+        if (location.hash === '#tools') root.querySelector('h2')!.focus({ preventScroll: true })
+      }
+      return
+    }
     const panel = panels[i]
     select(i)
     const title = panel.querySelector('h2')!
@@ -136,7 +147,7 @@ export function initTools(root: HTMLElement) {
     title.focus({ preventScroll: true })
     panel.scrollIntoView({ block: 'start', behavior: 'instant' })
   }
-  // A fragment may come from an old bookmark, the feature menu or browser history.
+  // Bookmarks and browser history can open an example without visiting the index.
   window.addEventListener('hashchange', follow)
   // On reload, let the browser finish its own fragment navigation before focusing the heading.
   if (fragment() !== -1) window.addEventListener('load', () => requestAnimationFrame(follow), { once: true })
@@ -144,14 +155,14 @@ export function initTools(root: HTMLElement) {
     const id = language === 'id'
     const links = chapters.map(
       ([key, english, indonesian]) => `
-      <li><a href="#${key}"${key === 'ai' ? ' translate="no"' : ''}>
+      <li><a href="#${key}">
         <svg class="tool-art" viewBox="0 0 104 92" aria-hidden="true">${illustrations[key]}</svg>
         ${id ? indonesian : english}
       </a></li>`,
     )
     root.innerHTML = `${materials}
-      <h2 id="tools-title">${id ? 'Coba fitur CV' : 'Try the resume tools'}</h2>
-      <p>${id ? 'Pilih fitur untuk mencobanya pada contoh CV. Draf Anda tetap aman.' : 'Choose a tool to try on a sample resume. Your own drafts stay unchanged.'}</p>
+      <h2 id="tools-title" tabindex="-1">${id ? 'Jelajahi fitur editor' : 'Explore the editor'}</h2>
+      <p>${id ? 'Pilih topik untuk melihat contohnya. Draf Anda tetap utuh.' : 'Choose a topic to see an example. Your drafts stay unchanged.'}</p>
       <ul class="tour-index" aria-labelledby="tools-title">${links.join('')}</ul>`
     select(current)
   }

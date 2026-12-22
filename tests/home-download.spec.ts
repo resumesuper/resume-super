@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test'
+import { test, expect, type Download, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 
@@ -27,6 +27,21 @@ async function writePrivately(page: Page, phone = false) {
     await expect(sheet(page).getByRole('textbox')).toHaveValue(contribution)
     await expect(line).toBeEmpty()
   } else await expect(line).toHaveText(contribution)
+}
+
+async function readPage(file: Download) {
+  const reader = getDocument({ data: new Uint8Array(await readFile(await file.path())) })
+  try {
+    const pdf = await reader.promise
+    expect(pdf.numPages).toBe(1)
+    const content = await (await pdf.getPage(1)).getTextContent()
+    return content.items
+      .map((item) => ('str' in item ? item.str : ''))
+      .join(' ')
+      .replace(/\s+/g, ' ')
+  } finally {
+    await reader.destroy()
+  }
 }
 
 async function previewAndDownload(page: Page) {
@@ -59,38 +74,29 @@ async function previewAndDownload(page: Page) {
   }
   const file = await download
   expect(file.suggestedFilename()).toBe(expected + '.pdf')
-  const reader = getDocument({ data: new Uint8Array(await readFile(await file.path())) })
-  try {
-    const pdf = await reader.promise
-    expect(pdf.numPages).toBe(1)
-    const content = await (await pdf.getPage(1)).getTextContent()
-    const text = content.items
-      .map((item) => ('str' in item ? item.str : ''))
-      .join(' ')
-      .replace(/\s+/g, ' ')
-    expect(text).toContain('Mira West')
-    expect(text).toContain('mira@example.org')
-    expect(text).toContain('Student fair')
-    expect(text).toContain(contribution)
-    expect(text).toContain('Event planning')
-    expect(text).not.toMatch(
-      /Volunteer Experience|class exhibition|Help me start|Improve this bullet|Example •|ResumeSuper/i,
-    )
-  } finally {
-    await reader.destroy()
-  }
+  const text = await readPage(file)
+  expect(text).toContain('Mira West')
+  expect(text).toContain('mira@example.org')
+  expect(text).toContain('Student fair')
+  expect(text).toContain(contribution)
+  expect(text).toContain('Event planning')
+  expect(text).not.toMatch(
+    /Volunteer Experience|class exhibition|Help me start|Improve this bullet|Example •|ResumeSuper/i,
+  )
   await expect(button).toHaveAccessibleName('Download PDF')
   await expect(page.locator('#doc-title')).toHaveText('My Resume')
 }
 
-test.beforeEach(async ({ page }) => {
+async function startFromHome(page: Page) {
   await page.goto('/')
   await page.locator('#create').click()
   await expect(page.locator('#start-design')).toHaveText('Rail')
   await expect(page.locator('.start-alternatives')).toBeHidden()
   await page.locator('[data-action=start-first]').click()
-})
+}
+
 test('guest desktop from home to PDF with a reversible tip and a private bullet', async ({ page }) => {
+  await startFromHome(page)
   await page.locator('.fullName').fill('Mira West')
   await page.locator('.email').fill('mira@example.org')
   await page.locator('#preview').click()
@@ -115,6 +121,7 @@ test('guest desktop from home to PDF with a reversible tip and a private bullet'
 test.describe('phone from home to PDF', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
   test('cancel, skip a blank section and download without sharing a bullet', async ({ page }) => {
+    await startFromHome(page)
     const editor = sheet(page)
     const input = editor.getByRole('textbox')
     const done = editor.locator('button[type=submit]')
@@ -146,3 +153,48 @@ test.describe('phone from home to PDF', () => {
     await expect(page.locator('#resume [data-kind=volunteer] .title')).toBeVisible()
   })
 })
+
+for (const phone of [false, true]) {
+  test.describe('Indonesian homepage on ' + (phone ? 'phone' : 'desktop'), () => {
+    if (phone) test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+    test('use the practice design and download a clean CV with just the new details', async ({ page }) => {
+      await page.goto('/')
+      if (phone) await page.getByRole('button', { name: 'Menu' }).tap()
+      await page.locator('#language').selectOption('id')
+      const nav = page.getByRole('navigation')
+      await nav.getByRole('button', { name: 'Sumber daya' }).click()
+      await nav.getByRole('link', { name: 'Cara kerja' }).click()
+      const sample = page.locator('#how-it-works')
+      await sample.getByRole('button', { name: 'Graduate' }).click()
+      await sample.getByRole('textbox').fill('Hanya untuk latihan')
+      await sample.getByRole('button', { name: 'Pratinjau CV' }).click()
+      await sample.getByRole('link', { name: 'Buat CV saya' }).click()
+      await expect(page.locator('#start-design')).toHaveText('Graduate')
+      await page.getByRole('button', { name: 'Pekerjaan pertama' }).click()
+      const fields = [
+        ['.fullName', 'Mira Putri'],
+        ['.email', 'mira@example.org'],
+        ['[data-kind=project] .title', 'Pameran kampus'],
+        ['[data-kind=project] .bullet .body', 'Mendata 18 relawan.'],
+      ]
+      for (const [selector, value] of fields) {
+        const field = page.locator('#resume ' + selector).first()
+        if (phone) {
+          if (selector !== '.fullName') await field.tap()
+          await sheet(page).getByRole('textbox').fill(value)
+          await sheet(page).locator('button[type=submit]').tap()
+        } else await field.fill(value)
+      }
+      await expect(page.locator('#status')).toHaveText('Disimpan lokal')
+      await page.locator('#preview').click()
+      await expect(page.locator('#resume.preview')).toContainText('Mendata 18 relawan.')
+      const download = page.waitForEvent('download')
+      await page.getByRole('button', { name: 'Unduh PDF', exact: true }).click()
+      const file = await download
+      expect(file.suggestedFilename()).toBe('Mira Putri – CV.pdf')
+      const text = await readPage(file)
+      for (const [, value] of fields) expect(text).toContain(value)
+      expect(text).not.toMatch(/Jamie Lee|Hanya untuk latihan|Bursa Kerja|ResumeSuper/i)
+    })
+  })
+}

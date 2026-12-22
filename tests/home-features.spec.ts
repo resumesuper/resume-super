@@ -4,6 +4,9 @@ test('the chosen typeface works when keyboard focus reaches the sample before it
   page,
 }) => {
   await page.goto('/')
+  await page.locator('.tour-index [href="#customize"]').press('Enter')
+  await expect(page.locator('#customize-title')).toBeFocused()
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
   const font = page.locator('[name=sample-font][value=Lora]')
   await expect(font).not.toBeInViewport()
   await font.evaluate((input: HTMLInputElement) => input.focus({ preventScroll: true }))
@@ -139,6 +142,7 @@ test('the feature index reaches each example and every chapter has a heading', a
   await expect(titles).toHaveCount(18)
   for (const section of await page.locator('main section').all())
     await expect(section.locator('h1, h2')).toHaveCount(1)
+  await expect(page.locator('.examples')).toBeHidden()
   const index = page.locator('.tour-index a')
   await expect(index).toHaveCount(8)
   for (const link of await index.all()) {
@@ -202,12 +206,12 @@ test('switching tools keeps edits, follows browser history and stops motion on r
   await expect(page.locator('#review button').first()).toBeFocused()
 })
 
-test('hero rotation can be paused, resumed or replaced by a stable manual choice', async ({ page }) => {
+test('the hero always shows the design used by the quick and guided starts', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.clock.install()
   await page.goto('/')
   const sheet = page.locator('.featured')
-  const toggle = page.locator('.rotation')
+
   const selected = async (id: string) => {
     await expect(page.locator('[data-layout][aria-pressed=true]')).toHaveAttribute('data-layout', id)
     for (const link of ['#create', '.finish .primary'])
@@ -215,34 +219,20 @@ test('hero rotation can be paused, resumed or replaced by a stable manual choice
     await expect(page.locator('.home-guide')).toHaveAttribute('href', '/dashboard/?guide=1&template=' + id)
     await expect(page.locator('.fan img').last()).toHaveAttribute('src', '/previews/' + id + '.webp')
   }
-  await expect(toggle).toHaveAccessibleName('Pause examples')
   await expect(sheet).toBeInViewport()
-  await selected('rail')
-  await page.clock.fastForward(6200)
-  await expect(sheet).toHaveAttribute('data-paper', 'signal')
-  await selected('rail')
-  await toggle.press('Enter')
-  await expect(toggle).toHaveAccessibleName('Play examples')
-  await page.clock.fastForward(13000)
-  await expect(sheet).toHaveAttribute('data-paper', 'signal')
-  await toggle.press('Space')
-  await page.clock.fastForward(6200)
-  await expect(sheet).toHaveAttribute('data-paper', 'classic')
-  await page.locator('[data-layout=signal]').press('Enter')
-  await page.clock.fastForward(13000)
-  await expect(sheet).toHaveAttribute('data-paper', 'signal')
-  await expect(toggle).toHaveAccessibleName('Play examples')
-  await selected('signal')
-  await toggle.press('Space')
-  await page.clock.fastForward(6200)
-  await expect(sheet).toHaveAttribute('data-paper', 'classic')
-  await selected('signal')
+  for (const id of ['rail', 'signal', 'classic']) {
+    if (id !== 'rail') await page.locator('[data-layout=' + id + ']').press('Enter')
+    await page.clock.fastForward(13000)
+    await expect(sheet).toHaveAttribute('data-paper', id)
+    await selected(id)
+  }
   await sheet.press('Enter')
   await expect(page.getByRole('dialog')).toHaveAccessibleName('Classic')
   await page.keyboard.press('Escape')
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await expect(toggle).toBeHidden()
-  await selected('signal')
+  await page.locator('#language').selectOption('id')
+  await expect(sheet).toHaveAccessibleName('Perbesar contoh Classic')
+  await selected('classic')
 })
 
 test('choosing a different job only changes the example copy, including after switching languages', async ({

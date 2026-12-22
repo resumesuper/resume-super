@@ -72,82 +72,32 @@
         </button>
         <nav id="nav">
           <a href="#templates" data-id="Templat">Templates</a>
-          <a href="#how-it-works" data-id="Cara kerja">How it works</a>
-          <a href="#industries" data-id="Contoh CV">Examples</a>
-          <div class="nav-group">
-            <button aria-expanded="false" aria-controls="feature-links">
-              <span data-id="Fitur">Features</span><svg aria-hidden="true"><use href="#chevron" /></svg>
-            </button>
-            <div id="feature-links" class="nav-panel" hidden>
-              <a href="#customize"
-                ><svg aria-hidden="true"><use href="#split" /></svg
-                ><span data-id="Desain CV">Resume design</span></a
-              >
-              <a href="#fit"
-                ><svg aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="M3 8V4h4m10 0h4v4M3 16v4h4m10 0h4v-4M8 10h8m-8 4h8" /></svg
-                ><span data-id="Atur halaman">Page fit</span></a
-              >
-              <a href="#writing"
-                ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8V4h16v4M12 4v16m-4 0h8" /></svg
-                ><span data-id="Panduan menulis">Writing help</span></a
-              >
-              <a href="#comparison"
-                ><svg aria-hidden="true" viewBox="0 0 24 24">
-                  <rect x="2" y="7" width="20" height="14" rx="3" />
-                  <path d="M8 7V3h8v4M3 13c6 2 12 2 18 0m-9 0v3" /></svg
-                ><span data-id="Cek lowongan">Job match</span></a
-              >
-              <a href="#review"
-                ><svg aria-hidden="true" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="m8 12 3 3 5-6" /></svg
-                ><span data-id="Periksa CV">Resume review</span></a
-              >
-              <a href="#copies"
-                ><svg aria-hidden="true"><use href="#archive" /></svg
-                ><span data-id="Salinan CV">Resume copies</span></a
-              >
-              <a href="#letters"
-                ><svg aria-hidden="true" viewBox="0 0 24 24">
-                  <rect x="2" y="4" width="20" height="16" rx="3" />
-                  <path d="m3 6 9 7 9-7" /></svg
-                ><span data-id="Surat lamaran">Cover letters</span></a
-              >
-              <a href="#benefits"
-                ><svg aria-hidden="true"><use href="#check" /></svg
-                ><span data-id="Urutan teks PDF">PDF text order</span></a
-              >
-              <a href="#ai"
-                ><svg aria-hidden="true"><use href="#spark" /></svg
-                ><span translate="no">ResumeSuper AI</span></a
-              >
-              <a href="/dashboard/?tailor=1"
-                ><svg aria-hidden="true"><use href="#split" /></svg
-                ><span data-id="Sesuaikan CV saya">Tailor my resume</span></a
-              >
-              <a href="#tools"
-                ><span data-id="Lihat semua fitur">Explore all features</span
-                ><svg aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-            </div>
-          </div>
-
           <a class="ai-nav" href="#ai">
             <svg aria-hidden="true"><use href="#spark" /></svg>
             <span translate="no">ResumeSuper AI</span>
           </a>
-          <a href="#free" data-id="Harga">Pricing</a>
           <div class="nav-group">
-            <button aria-expanded="false" aria-controls="help-links">
-              <span data-id="Bantuan">Help</span><svg aria-hidden="true"><use href="#chevron" /></svg>
+            <button aria-expanded="false" aria-controls="resource-links">
+              <span data-id="Sumber daya">Resources</span
+              ><svg aria-hidden="true"><use href="#chevron" /></svg>
             </button>
-            <div id="help-links" class="nav-panel" hidden>
-              <a href="#faq" data-id="Tanya jawab">Common questions</a>
-              <a href="#privacy" data-id="Privasi dan cadangan">Privacy and backups</a>
-              <a href="/dashboard/" data-id="Dokumen saya">My documents</a>
-              <a href="/editor/?restore=1" data-id="Pulihkan cadangan">Restore a backup</a>
-              <a href="#project" data-id="Tentang proyek ini">About the project</a>
+            <div id="resource-links" class="nav-panel" hidden>
+              <div>
+                <b data-id="Mulai di sini">Get started</b>
+                <a href="#how-it-works" data-id="Cara kerja">How it works</a>
+                <a href="#industries" data-id="Contoh CV">Resume examples</a>
+                <a href="#tools" data-id="Fitur editor">Editor tools</a>
+                <a href="#letters" data-id="Surat lamaran">Cover letters</a>
+                <a href="/dashboard/?tailor=1" data-id="Sesuaikan CV saya">Tailor my resume</a>
+              </div>
+              <div>
+                <b data-id="Bantuan">Help</b>
+                <a href="#faq" data-id="Tanya jawab">Common questions</a>
+                <a href="#free" data-id="Fitur gratis">What’s free</a>
+                <a href="#privacy" data-id="Privasi dan cadangan">Privacy and backups</a>
+                <a href="/editor/?restore=1" data-id="Pulihkan cadangan">Restore a backup</a>
+                <a href="#project" data-id="Tentang proyek ini">About the project</a>
+              </div>
             </div>
           </div>
           <label class="language">
@@ -249,12 +199,6 @@
               ></span>
             </div>
             <div class="style-picker ui-tabs ui-segmented">
-              <button class="rotation" aria-label="Pause examples" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 6v12m8-12v12" stroke-width="3.5" />
-                  <path d="M7 4 20 12 7 20Z" fill="currentColor" />
-                </svg>
-              </button>
               <button data-layout="rail" aria-pressed="true">Rail</button>
               <button data-layout="signal" aria-pressed="false">Signal</button>
               <button data-layout="classic" aria-pressed="false">Classic</button>
@@ -290,11 +234,8 @@
               </span>
             </h2>
             <p class="field-intro"></p>
-            <p
-              class="general-intro"
-              data-id="Bandingkan dua desain dengan isi yang sama. Mulai dengan CV kosong."
-            >
-              Compare two designs with the same text. Start with a blank resume.
+            <p class="general-intro" data-id="Pilih desain untuk mulai dengan CV kosong.">
+              Choose a design to start with a blank resume.
             </p>
             <p class="creative-intro" data-id="Unduh sesuai desain atau pilih PDF satu kolom tanpa gambar.">
               Download your design or choose a one-column PDF without pictures.
@@ -473,17 +414,13 @@
           <div class="pair-pages"></div>
         </dialog>
       </section>
-      <div class="practice">
-        <svg class="ripples" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
-          <use href="#current" />
-          <use href="#current" y="38" />
-        </svg>
-        <section class="shell" id="how-it-works"></section>
-      </div>
+      <section class="shell" id="how-it-works"></section>
+      <section id="ai" class="shell" aria-labelledby="ai-title"></section>
       <div id="why">
         <section id="tools" class="shell" aria-labelledby="tools-title"></section>
-        <div class="examples">
-          <section id="customize" class="shell story" aria-labelledby="customize-title"></section>
+        <div class="examples" hidden>
+          <section id="industries" class="shell" aria-labelledby="industries-title" hidden></section>
+          <section id="customize" class="shell story" aria-labelledby="customize-title" hidden></section>
           <section id="writing" class="shell story" aria-labelledby="writing-title" hidden></section>
           <div class="finish-draft">
             <svg class="ripples" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
@@ -496,54 +433,27 @@
           <section id="benefits" class="shell" aria-labelledby="benefits-title" hidden></section>
           <section id="copies" class="shell story" aria-labelledby="copies-title" hidden></section>
           <section id="comparison" class="shell" aria-labelledby="comparison-title" hidden></section>
-          <section id="ai" class="shell" aria-labelledby="ai-title" hidden></section>
+          <a class="back-tools" href="#tools"
+            ><svg aria-hidden="true"><use href="#arrow" /></svg>
+            <span data-id="Kembali ke semua contoh">Back to all examples</span></a
+          >
         </div>
-        <div class="ai-invitation shell">
-          <div class="ai-copy">
-            <svg aria-hidden="true"><use href="#spark" /></svg>
-            <div>
-              <b translate="no">ResumeSuper AI</b>
-              <p data-id="Bandingkan dua cara menulis pengalaman yang sama untuk lowongan berbeda.">
-                Compare two ways to describe the same experience for different jobs.
-              </p>
-            </div>
-          </div>
-          <div class="tailor-links">
-            <a
-              class="ui-button ui-ai"
-              href="#ai"
-              aria-label="See how it works · ResumeSuper AI"
-              data-id-aria="Lihat cara kerjanya · ResumeSuper AI"
-              ><span data-id="Lihat cara kerjanya">See how it works</span>
-              <svg aria-hidden="true"><use href="#arrow" /></svg
-            ></a>
-            <a class="ui-button" href="/dashboard/?tailor=1"
-              ><span data-id="Sesuaikan CV saya">Tailor my resume</span></a
-            >
-          </div>
-        </div>
-        <section id="industries" class="shell" aria-labelledby="industries-title"></section>
-        <section id="letters" aria-labelledby="letter-title">
-          <div class="shell">
+        <div class="essentials shell">
+          <section id="letters" aria-labelledby="letter-title">
             <div class="correspondence">
-              <h2 id="letter-title" data-id="Surat lamaran yang serasi dengan CV Anda">
-                A cover letter to match your resume
-              </h2>
+              <h2 id="letter-title" data-id="Surat lamaran">Cover letters</h2>
               <p
-                data-id="Nama, detail kontak, dan desain CV Anda langsung muncul di surat lamaran. Gunakan ruang ini untuk bercerita tentang salah satu proyek Anda."
+                data-id="Gunakan desain dan detail kontak dari CV Anda. Unduh suratnya secara terpisah dalam format PDF atau Word."
               >
-                Your name, contact details and design carry over. Pick a project from your resume and tell the
-                story behind it.
+                Reuse your resume design and contact details. Download your letter separately as a PDF or Word
+                document.
               </p>
-              <p data-id="Unduh keduanya secara terpisah dalam format PDF atau Word.">
-                Download each document separately as a PDF or Word file.
-              </p>
-              <a class="primary ui-button ui-primary" href="/dashboard/?letters" data-id="Buka surat lamaran"
+              <a class="ui-button" href="/dashboard/?letters" data-id="Buka surat lamaran"
                 >Open cover letters</a
               >
               <button class="read-pair" aria-haspopup="dialog">
-                <span data-id="Lihat CV dan surat lamaran Olivia">Preview Olivia’s resume and letter</span
-                ><svg aria-hidden="true"><use href="#arrow" /></svg>
+                <span data-id="Lihat contoh CV dan surat">Preview a resume and letter</span>
+                <svg aria-hidden="true"><use href="#arrow" /></svg>
               </button>
             </div>
             <div class="papers" aria-hidden="true">
@@ -555,54 +465,33 @@
                 <path d="m10 26 31-13-11 28-6-11-14-4Z M24 30l17-17M24 30l-3 8 6-4" />
               </svg>
             </div>
-          </div>
-        </section>
-        <div class="ownership">
-          <svg class="ripples" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
-            <use href="#current" />
-            <use href="#current" y="38" />
-          </svg>
-          <section id="free" class="shell story" aria-labelledby="free-title">
-            <div class="pricing">
-              <div class="offer">
-                <h2 id="free-title" data-id="Buat dan unduh CV gratis">Free to create and download</h2>
-                <p
-                  data-id="Tambah halaman, buat salinan untuk lowongan lain, dan unduh sesering yang Anda mau. Tanpa kartu kredit atau tanda air. ResumeSuper AI bersifat opsional, memerlukan akun Google, dan memiliki batas harian."
-                >
-                  Add a page, make a copy for another job or download again. No credit card or watermark.
-                  ResumeSuper AI is optional, requires Google sign-in and has daily limits.
-                </p>
-                <a href="#templates" class="primary ui-button ui-primary"
-                  ><span data-id="Pilih templat">Choose a template</span
-                  ><svg aria-hidden="true"><use href="#arrow" /></svg
-                ></a>
-              </div>
-              <div class="receipt">
-                <ul>
-                  <li>
-                    <svg aria-hidden="true"><use href="#tick" /></svg
-                    ><span data-id="Semua 82 templat, font, dan warna"
-                      >All 82 templates, fonts and colors</span
-                    >
-                  </li>
-                  <li>
-                    <svg aria-hidden="true"><use href="#tick" /></svg
-                    ><span data-id="Halaman tambahan dan salinan CV"
-                      >Extra pages and copies for each job</span
-                    >
-                  </li>
-                  <li>
-                    <svg aria-hidden="true"><use href="#tick" /></svg
-                    ><span data-id="Surat lamaran yang serasi">Matching cover letters</span>
-                  </li>
-                  <li>
-                    <svg aria-hidden="true"><use href="#tick" /></svg
-                    ><span data-id="Unduhan PDF, Word, dan teks">PDF, Word and plain text downloads</span>
-                  </li>
-                </ul>
-                <div><span data-id="Total biaya">Total cost</span><strong data-id="Rp0">$0</strong></div>
-              </div>
+          </section>
+          <section id="free" aria-labelledby="free-title">
+            <h2 id="free-title" data-id="Fitur gratis">What’s free</h2>
+            <div class="receipt">
+              <ul>
+                <li>
+                  <svg aria-hidden="true"><use href="#tick" /></svg
+                  ><span data-id="Semua 82 templat, font, dan warna">All 82 templates, fonts and colors</span>
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#tick" /></svg
+                  ><span data-id="Halaman tambahan dan salinan CV">Extra pages and copies for each job</span>
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#tick" /></svg
+                  ><span data-id="Surat lamaran yang serasi">Matching cover letters</span>
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#tick" /></svg
+                  ><span data-id="Unduhan PDF, Word, dan teks">PDF, Word and plain text downloads</span>
+                </li>
+              </ul>
+              <div><span data-id="Total biaya">Total cost</span><strong data-id="Rp0">$0</strong></div>
             </div>
+            <p data-id="Hanya ResumeSuper AI yang memerlukan akun Google dan memiliki batas harian.">
+              Only ResumeSuper AI requires Google sign-in and has daily limits.
+            </p>
             <details class="format-help">
               <summary data-id="Sebaiknya pilih PDF atau Word?">Should I send PDF or Word?</summary>
               <div class="format-preview">
@@ -632,28 +521,18 @@
               </div>
             </details>
           </section>
-          <section id="privacy" class="shell story" aria-labelledby="privacy-title">
+          <section id="privacy" aria-labelledby="privacy-title">
             <div class="local-copy">
-              <h2 id="privacy-title" data-id="Draf Anda tersimpan di peramban ini">
-                Your drafts stay in this browser
-              </h2>
+              <h2 id="privacy-title" data-id="Draf Anda">Your drafts</h2>
               <p
-                data-id="Anda bisa mengimpor, mengedit, dan mengunduh CV di perangkat ini. Masuk ke ResumeSuper AI tidak menyinkronkan draf Anda."
+                data-id="Draf hanya tersimpan di peramban ini. Masuk ke ResumeSuper AI tidak menyinkronkannya."
               >
-                Import, edit and download on your device. Signing in to ResumeSuper AI doesn’t sync your
-                drafts.
+                Drafts stay in this browser. Signing in to ResumeSuper AI doesn’t sync them.
               </p>
               <p
-                data-id="Buat cadangan sebelum berganti perangkat atau menghapus data peramban. Tanpa cadangan, draf yang hilang tidak bisa dipulihkan."
+                data-id="Unduh cadangan sebelum berganti perangkat atau menghapus data peramban agar draf tidak hilang."
               >
-                Save a backup before switching devices or clearing browser data. Without one, a lost draft
-                can’t be recovered.
-              </p>
-              <p
-                data-id="Jika Anda memilih fitur AI, tinjau dulu data yang akan dikirim ke Cloudflare Workers AI. Pencocokan dan penulisan ulang perlu persetujuan Anda setiap kali."
-              >
-                If you use AI, review what you share with Cloudflare Workers AI. Matching and rewriting
-                require your consent each time.
+                Save a backup before switching devices or clearing browser data to avoid losing your work.
               </p>
               <details>
                 <summary data-id="Cara memindahkan CV">How to move a draft</summary>
@@ -854,9 +733,7 @@
         <div class="finish shell">
           <div class="cta">
             <h2 data-id="Siap membuat CV?">Ready to build your resume?</h2>
-            <p data-id="Mulai dari awal atau gunakan teks dari file PDF atau Word Anda.">
-              Start fresh or bring in a PDF or Word file you already have.
-            </p>
+
             <div class="actions">
               <a class="primary ui-button ui-primary" href="/editor/?start=blank&amp;template=rail"
                 ><span data-id="Buat CV saya">Create my resume</span>
@@ -890,13 +767,16 @@
             <h3 data-id="Buat CV">Build a resume</h3>
             <a href="#templates" data-id="Templat CV">Resume templates</a>
             <a href="#creative" data-id="Koleksi Kreatif">Creative Collection</a>
+            <a href="#free" data-id="Fitur gratis">What’s free</a>
             <a href="#industries" data-id="Contoh menurut bidang">Industry examples</a>
             <a href="#letters" data-id="Surat lamaran">Cover letters</a>
             <a href="/editor/?import=1" data-id="Impor CV">Import a resume</a>
           </div>
           <div>
             <h3 data-id="Bantuan">Help and tools</h3>
-            <a href="#tools" data-id="Jelajahi fitur">Explore features</a>
+            <a href="#how-it-works" data-id="Cara kerja">How it works</a>
+            <a href="#tools" data-id="Fitur editor">Editor tools</a>
+            <a href="#ai" translate="no">ResumeSuper AI</a>
             <a href="#privacy" data-id="Privasi dan cadangan">Privacy and backups</a>
             <a href="/dashboard/" data-id="Dokumen saya">My documents</a>
             <a href="#faq" data-id="Tanya jawab">Common questions</a>

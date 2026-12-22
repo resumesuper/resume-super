@@ -22,9 +22,7 @@
 .tide path:nth-child(2) {
   fill: #ffffff6b;
 }
-.finish-draft,
-.ownership,
-.practice {
+.finish-draft {
   isolation: isolate;
   position: relative;
 }
@@ -35,13 +33,6 @@
   transform: translateY(-50%);
   fill: url(#foam);
   stroke: #ffffffbd;
-}
-.ownership .ripples {
-  top: 54%;
-  transform: translateY(-50%) scaleX(-1);
-}
-.practice .ripples {
-  top: 62%;
 }
 .ripples use {
   vector-effect: non-scaling-stroke;

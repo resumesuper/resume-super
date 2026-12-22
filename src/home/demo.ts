@@ -9,81 +9,47 @@ let reset: (() => void) | undefined
 // travels to the editor, so a first application starts with empty fields.
 export function initDemo(root: HTMLElement, language: 'en' | 'id') {
   const copy = (en: string, id: string) => (language === 'id' ? id : en)
-  const steps = [
-    [
-      copy('Choose a design', 'Pilih desain'),
-      copy('Try all three layouts with the same text.', 'Coba tiga tata letak. Isi CV Jamie tetap sama.'),
-    ],
-    [
-      copy('Edit the highlighted line', 'Ubah kalimat yang disorot'),
-      copy(
-        'Write what Jamie did at the career fair, or try a more specific example.',
-        'Ceritakan tugas Jamie di bursa kerja atau coba contoh yang lebih spesifik.',
-      ),
-    ],
-    [
-      copy('Preview the result', 'Lihat hasilnya'),
-      copy(
-        'Check your edit. Start your own resume with the same design and a blank page.',
-        'Periksa kalimat baru. CV Anda memakai desain yang sama tanpa teks contoh.',
-      ),
-    ],
-  ]
   const original = copy('Helped at a career fair.', 'Membantu di bursa kerja.')
   const stronger = copy(
     'Organized check-in for 120 students at the campus career fair.',
     'Mengatur pendaftaran 120 mahasiswa di bursa kerja kampus.',
   )
-  const tip = copy('How many students did Jamie help?', 'Berapa mahasiswa yang dibantu Jamie?')
-  const role = copy('Business Student', 'Mahasiswa Bisnis')
-  const skills = `<h4>${copy('Skills', 'Keahlian')}</h4>
-    <span>${copy('Event planning, spreadsheets, teamwork', 'Perencanaan acara, pengolahan data, kerja tim')}</span>`
   root.setAttribute('aria-labelledby', 'demo-heading')
-  root.innerHTML = `<div class="demo-guide">
-      <h2 id="demo-heading">${copy('How it works', 'Cara kerjanya')}</h2>
-      <ol>${steps.map(([title, text], n) => `<li><span aria-hidden="true">${n + 1}</span><div><h3>${title}</h3><p>${text}</p></div></li>`).join('')}</ol>
-    </div>
-    <div class="demo-stage">
+  root.innerHTML = `<div class="demo-intro">
+      <h2 id="demo-heading">${copy('Try editing a resume', 'Coba edit CV')}</h2>
+      <p id="demo-tip">${copy('Edit the highlighted line. This sample isn’t saved.', 'Ubah kalimat yang disorot. Contoh ini tidak disimpan.')}</p>
       <div class="demo-controls ui-tabs ui-segmented" role="group" aria-label="${copy('Example design', 'Desain contoh')}">
-        ${layouts.map((name, n) => `<button type="button" data-demo-design="${name.toLowerCase()}" aria-pressed="${n === 0}">${name}</button>`).join('')}
+        ${layouts.map((name) => `<button type="button" id="demo-${name}" data-demo-design="${name.toLowerCase()}">${name}</button>`).join('')}
       </div>
-      <article id="practice-page" data-demo-paper data-template="classic" aria-label="${copy('Sample resume', 'Contoh CV')}">
-        <div class="demo-person">
-          <div><h3 data-demo-name>Jamie Lee</h3><span data-demo-role>${role}</span></div>
+    </div>
+    <article id="practice-page" data-demo-paper aria-label="${copy('Sample resume', 'Contoh CV')}">
+      <div class="demo-person">
+        <h3 data-demo-name>Jamie Lee</h3>
+        <span data-demo-role>${copy('Business Student', 'Mahasiswa Bisnis')}</span>
+      </div>
+      <h4>${copy('Experience', 'Pengalaman')}</h4>
+      <div class="demo-job"><strong data-demo-title>${copy('Event Volunteer', 'Relawan Acara')}</strong><span>2026</span></div>
+      <span data-demo-company>${copy('Campus Career Fair', 'Bursa Kerja Kampus')}</span>
+      <div class="demo-modes">
+        <div class="demo-entry">
+          <label for="demo-line"><svg aria-hidden="true"><use href="#pen" /></svg></label>
+          <textarea class="ui-input" id="demo-line" data-demo-line rows="2" maxlength="160" aria-label="${copy('Edit this sample bullet', 'Edit poin contoh ini')}" aria-describedby="demo-tip" autocomplete="off" autocapitalize="off" spellcheck="false">${original}</textarea>
         </div>
-        <div class="demo-contacts"><span data-demo-email>jamie.lee@example.com</span><span data-demo-location>San Francisco, CA</span></div>
-        <h4 data-demo-work>${copy('Experience', 'Pengalaman')}</h4>
-        <div class="demo-job"><strong data-demo-title>${copy('Event Volunteer', 'Relawan Acara')}</strong><span data-demo-dates>2026</span></div>
-        <span data-demo-company>${copy('Campus Career Fair', 'Bursa Kerja Kampus')}</span>
-        <div class="demo-modes">
-          <div class="demo-entry">
-            <div class="demo-edit">
-              <label for="demo-line"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4Zm10-10 4 4"/></svg></label>
-              <textarea class="ui-input" id="demo-line" data-demo-line rows="2" maxlength="160" aria-label="${copy('Edit this sample bullet', 'Edit poin contoh ini')}" aria-describedby="demo-tip demo-privacy" autocomplete="off" autocapitalize="off" spellcheck="false">${original}</textarea>
-            </div>
-            <div class="demo-writing">
-              <span id="demo-tip">${tip}</span>
-              <button type="button" data-demo-improve></button>
-            </div>
-            ${skills}
-          </div>
-          <div class="demo-result" hidden>
-            <p data-demo-preview></p>
-            ${skills}
-          </div>
-        </div>
-      </article>
-      <div class="demo-export">
-        <span id="demo-privacy">${copy('Practice only. Your edits here aren’t saved.', 'Latihan ini tidak disimpan.')}</span>
-        <button type="button" class="ui-button ui-primary" data-demo-toggle aria-controls="practice-page">
+        <p data-demo-preview hidden></p>
+      </div>
+      <div class="demo-actions">
+        <button type="button" data-demo-improve aria-controls="demo-line"></button>
+        <button type="button" class="ui-button" data-demo-toggle aria-controls="practice-page">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></svg>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
           <span></span>
         </button>
-        <small role="status" data-demo-status></small>
+        <span role="status" data-demo-status></span>
       </div>
-    </div>
-    <a data-demo-start href="/editor/?template=classic"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>`
+    </article>
+    <a data-demo-start class="ui-button ui-primary ui-large" href="/editor/?template=classic">
+      ${copy('Create my resume', 'Buat CV saya')}<svg aria-hidden="true"><use href="#arrow" /></svg>
+    </a>`
 
   const paper = root.querySelector<HTMLElement>('[data-demo-paper]')!
   const start = root.querySelector<HTMLAnchorElement>('[data-demo-start]')!
@@ -93,12 +59,11 @@ export function initDemo(root: HTMLElement, language: 'en' | 'id') {
   const status = root.querySelector<HTMLElement>('[data-demo-status]')!
   const toggle = root.querySelector<HTMLButtonElement>('[data-demo-toggle]')!
   const entry = root.querySelector<HTMLElement>('.demo-entry')!
-  const result = root.querySelector<HTMLElement>('.demo-result')!
   const finished = root.querySelector<HTMLElement>('[data-demo-preview]')!
   function preview(active: boolean) {
     practice.preview = active
     entry.inert = active
-    result.hidden = !active
+    improve.hidden = active
     finished.textContent = active ? line.value.trim() : ''
     finished.hidden = !finished.textContent
     toggle.querySelector('span')!.textContent = active
@@ -123,8 +88,7 @@ export function initDemo(root: HTMLElement, language: 'en' | 'id') {
     for (const option of designs) {
       const selected = option.dataset.demoDesign === design
       option.setAttribute('aria-pressed', String(selected))
-      if (selected)
-        start.querySelector('span')!.textContent = copy('Start with ', 'Mulai dengan ') + option.textContent
+      if (selected) start.setAttribute('aria-describedby', option.id)
     }
     paper.dataset.template = design
     start.href = '/editor/?template=' + design

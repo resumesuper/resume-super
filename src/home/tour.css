@@ -6,9 +6,7 @@
 }
 #writing > p,
 .review-copy p,
-#comparison > p,
-.local-copy p,
-.offer p {
+#comparison > p {
   margin-top: 18px;
   font-size: clamp(16px, 1.32vw, 19px);
   text-wrap: pretty;
@@ -83,15 +81,13 @@
     radial-gradient(ellipse 51% 40% at 17% 64%, #b4ceff99, transparent),
     linear-gradient(180deg, #fff, #edfbf8 19%, #e8f6ff 55%, #f0f4ff 81%, #fff);
 }
-#review,
-#privacy {
+#review {
   display: grid;
   grid-template-columns: 51% minmax(0, 1fr);
   column-gap: 7%;
   align-items: center;
 }
-.review-copy,
-.local-copy {
+.review-copy {
   grid-area: 1/2;
 }
 .proof {
@@ -325,27 +321,6 @@
 .match-row .missing {
   color: #91420d;
 }
-.ownership {
-  background:
-    radial-gradient(ellipse 41% 45% at 20% 44%, #94ddffa6, transparent),
-    radial-gradient(ellipse 45% 38% at 69% 65%, #99ebd56b, transparent),
-    linear-gradient(#fff, #e6f4ff 43%, #edfbf8 80%, #fff);
-}
-.local-copy details {
-  border: 0;
-  margin-top: 16px;
-}
-.local-copy summary {
-  color: #00675c;
-  justify-content: start;
-  padding: 10px 0;
-  font-size: clamp(16px, 1.32vw, 19px);
-  gap: 10px;
-}
-.local-copy details p {
-  margin: 4px 0 0;
-  font-size: 16px;
-}
 .local-copy a {
   color: #00665c;
   font-weight: 620;
@@ -454,8 +429,7 @@ svg.vault-shield {
   border-radius: 0 0 0 3px;
 }
 @media (max-width: 985px) {
-  #review,
-  #privacy {
+  #review {
     column-gap: 5%;
     grid-template-columns: 50% 45%;
   }
@@ -510,14 +484,12 @@ svg.vault-shield {
   .match-row {
     font-size: 1em;
   }
-  #review,
-  #privacy {
+  #review {
     max-width: 560px;
     grid-template-columns: 100%;
     gap: 26px;
   }
-  .review-copy,
-  .local-copy {
+  .review-copy {
     grid-area: auto;
   }
   .rewrite-pair {
@@ -543,13 +515,6 @@ svg.vault-shield {
   .rewrite-pair > div:last-child {
     min-height: 0;
   }
-  .vault {
-    width: min(95%, 400px);
-    margin: auto;
-  }
-  #privacy {
-    padding-bottom: 22px;
-  }
   .story {
     padding-block: 36px;
   }
@@ -569,9 +534,7 @@ svg.vault-shield {
   }
   #writing > p,
   .review-copy p,
-  #comparison > p,
-  .local-copy p,
-  .offer p {
+  #comparison > p {
     margin-top: 14px;
   }
   .proof {

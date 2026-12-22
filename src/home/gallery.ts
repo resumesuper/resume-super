@@ -261,6 +261,10 @@ export function initGallery() {
   zoom.onclick = () => setZoom(!frame.classList.contains('zoomed'))
   let paired = false
   let current = 0
+  const openLetters = document.querySelector<HTMLAnchorElement>('#letters a')!
+  const link = dialog.querySelector('a')!
+  const actionLabel = link.querySelector('span')!
+  const useTemplate = actionLabel.dataset.en ?? actionLabel.textContent!
   const comparePreview = dialog.querySelector<HTMLButtonElement>('.compare-trigger')!
   comparePreview.onclick = () => compareFrom(current, choices, industry)
   function preview(i: number) {
@@ -271,10 +275,10 @@ export function initGallery() {
     const title = dialog.querySelector('h3')!
     const imageTag = dialog.querySelector('img')!
     const description = dialog.querySelector('p')!
-    const link = dialog.querySelector('a')!
     const isID = document.documentElement.lang === 'id'
+    const letter = paired && i === 1
+    actionLabel.textContent = letter ? openLetters.textContent : isID ? actionLabel.dataset.id! : useTemplate
     if (paired) {
-      const letter = i === 1
       title.textContent = letter ? (isID ? 'Surat lamaran' : 'Cover letter') : isID ? 'CV' : 'Resume'
       imageTag.src = letter ? '/previews/letter.webp' : '/previews/rail.webp'
       description.textContent = isID
@@ -287,7 +291,7 @@ export function initGallery() {
         : isID
           ? 'CV Olivia Bennett dengan pendidikan desain, proyek peta, dan pengalaman sebagai relawan.'
           : 'Olivia Bennett’s design education, transit map project and volunteer work.'
-      link.href = '/editor/?template=rail'
+      link.href = letter ? openLetters.getAttribute('href')! : '/editor/?template=rail'
     } else {
       title.textContent = name
       imageTag.alt = ''
@@ -337,6 +341,7 @@ export function initGallery() {
   const hero = initHero(showTemplate)
   function display(language: 'en' | 'id') {
     hero(language)
+    if (dialog.open) preview(current)
     intro()
     updateArrows()
     const id = language === 'id'

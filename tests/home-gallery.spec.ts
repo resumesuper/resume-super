@@ -11,7 +11,10 @@ test('curated collections and column choices keep their order, including a singl
   await expect(cards.locator('h3')).toHaveText(galleryDesigns.map((t) => t.name))
   await expect(cards.locator('p')).toHaveText(galleryDesigns.map(() => /\S+/))
   for (const group of collections) {
-    await page.locator('[data-filter=' + group.id + ']').press('Enter')
+    const collection = page.locator('[data-filter=' + group.id + ']')
+    if (await collection.isHidden()) await page.locator('.more-fields').press('Enter')
+    await collection.press('Enter')
+    await expect(page.locator('.more-fields')).toHaveAttribute('aria-expanded', 'false')
     for (const layout of ['all', 'single', 'columns']) {
       await layouts.selectOption(layout)
       const ids = group.templates.filter((id) => layout === 'all' || isColumns(id) === (layout === 'columns'))

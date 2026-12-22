@@ -25,40 +25,27 @@ function menu() {
   const button = document.querySelector<HTMLButtonElement>('.menu')!
   const nav = document.querySelector('nav')!
   const expanded = () => button.getAttribute('aria-expanded') === 'true'
-  let active: HTMLButtonElement | undefined
-  const panel = (trigger: HTMLButtonElement) =>
-    document.getElementById(trigger.getAttribute('aria-controls')!)!
-  function collapse() {
-    if (!active) return
-    active.setAttribute('aria-expanded', 'false')
-    panel(active).hidden = true
-    active = undefined
+  const resources = nav.querySelector<HTMLButtonElement>('[aria-controls=resource-links]')!
+  const panel = document.getElementById('resource-links')!
+  function setResources(open: boolean) {
+    resources.setAttribute('aria-expanded', String(open))
+    panel.hidden = !open
   }
   function close() {
-    collapse()
+    setResources(false)
     button.setAttribute('aria-expanded', 'false')
   }
   button.onclick = () => {
     if (expanded()) close()
     else button.setAttribute('aria-expanded', 'true')
   }
-  for (const trigger of nav.querySelectorAll<HTMLButtonElement>('button[aria-controls]')) {
-    trigger.onclick = () => {
-      const open = active !== trigger
-      collapse()
-      if (open) {
-        active = trigger
-        trigger.setAttribute('aria-expanded', 'true')
-        panel(trigger).hidden = false
-      }
-    }
-  }
+  resources.onclick = () => setResources(panel.hidden)
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return
     if (CSS.supports('selector(select:open)') && document.querySelector('select:open')) return
-    if (active) {
-      active.focus()
-      collapse()
+    if (!panel.hidden) {
+      resources.focus()
+      setResources(false)
     } else if (expanded()) {
       close()
       button.focus()
@@ -69,11 +56,12 @@ function menu() {
     if (button.contains(target)) return
     if (!nav.contains(target) || (e.type === 'click' && target.closest('a'))) close()
     // Wait for a tap to finish before folding a menu above its target.
-    else if ((e.type === 'click' || !expanded()) && !active?.parentElement?.contains(target)) collapse()
+    else if ((e.type === 'click' || !expanded()) && !resources.parentElement!.contains(target))
+      setResources(false)
   }
   document.addEventListener('click', dismiss)
   document.addEventListener('focusin', dismiss)
-  matchMedia('(max-width:1100px)').addEventListener('change', close)
+  matchMedia('(max-width:985px)').addEventListener('change', close)
 }
 
 function languages() {
@@ -143,7 +131,7 @@ function revealExamples() {
     { threshold: 0.24 },
   )
   for (const area of document.querySelectorAll(
-    '.exhibit, .papers, .demo-stage, #gallery, .fan, .vault, .custom-stage, .rewrite-pair, .receipt, .fit-pages',
+    '.exhibit, .papers, #gallery, .fan, .vault, .custom-stage, .rewrite-pair, .receipt, .fit-pages',
   ))
     observer.observe(area)
 }

@@ -49,9 +49,12 @@ test('the job comparison, review, resume copies and paired documents are visible
   await page.goto('/#why')
   const tour = page.locator('#why')
   const dialog = page.getByRole('dialog')
+  const start = dialog.getByRole('link')
   const pair = page.locator('.read-pair')
   for (const lang of ['en', 'id']) {
     await page.locator('#language').selectOption(lang)
+    const letters = lang === 'id' ? 'Buka surat lamaran' : 'Open cover letters'
+    const template = lang === 'id' ? 'Gunakan templat ini' : 'Use this template'
     for (const key of ['copies', 'comparison', 'review']) {
       await page.locator('.tour-index [href="#' + key + '"]').press('Enter')
       await expect(page.locator('#' + key + ' .exhibit')).toBeVisible()
@@ -64,6 +67,8 @@ test('the job comparison, review, resume copies and paired documents are visible
     )
     await pair.press('Enter')
     await expect(dialog).toHaveAccessibleName(lang === 'id' ? 'Surat lamaran' : 'Cover letter')
+    await expect(start).toHaveAccessibleName(letters)
+    await expect(start).toHaveAttribute('href', '/dashboard/?letters')
     await expect(dialog.locator('img')).toHaveAttribute('src', '/previews/letter.webp')
     await dialog.locator('img').evaluate((i) => (i as HTMLImageElement).decode())
     await dialog.locator('.zoom').press('Enter')
@@ -72,12 +77,18 @@ test('the job comparison, review, resume copies and paired documents are visible
     await expect(dialog).toHaveAccessibleName(lang === 'id' ? 'CV' : 'Resume')
     await expect(dialog.locator('img')).toHaveAttribute('src', '/previews/rail.webp')
     await expect(dialog.locator('.zoom')).toHaveAttribute('aria-pressed', 'false')
-    await expect(dialog.getByRole('link')).toHaveAttribute('href', '/editor/?template=rail')
+    await expect(start).toHaveAccessibleName(template)
+    await expect(start).toHaveAttribute('href', '/editor/?template=rail')
+    await page.keyboard.press('ArrowRight')
+    await expect(start).toHaveAccessibleName(letters)
+    await expect(start).toHaveAttribute('href', '/dashboard/?letters')
     await page.keyboard.press('Escape')
     await expect(pair).toBeFocused()
     await page.locator('[data-layout=rail]').press('Enter')
     await page.locator('.featured').press('Enter')
     await expect(dialog).toHaveAccessibleName('Rail')
+    await expect(start).toHaveAccessibleName(template)
+    await expect(start).toHaveAttribute('href', '/editor/?template=rail')
     await page.keyboard.press('Escape')
   }
 })
