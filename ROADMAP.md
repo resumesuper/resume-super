@@ -1,5 +1,11 @@
 # ResumeSuper product roadmap
 
+## Current decision · 22 December 2026
+
+**Feature freeze approved.** The next milestone is an observed beta of the existing product. Start at the homepage and follow a first resume through a correct PDF, a second application that preserves the original and an editable backup restored in a fresh browser. Include both interface languages, with five applicants on computers and five on physical phones. The [pilot protocol](docs/product/VALIDATION.md#moderated-sessions) defines the tasks and pass criteria.
+
+Use the [engineering results](docs/product/DELIVERY.md#approved-feature-freeze) to prioritize fixes. Treat the optional AI pilot separately so that the core experience can be assessed without a hosted service. After the journeys pass, review hosting and open-source options with the owner. Publication still requires the [release checks and owner decisions](docs/product/VALIDATION.md#go-or-hold). There is no committed launch date.
+
 ## Specialized collections
 
 The [specialized collections](ULTRA.md#specialized-collections) bring the catalog to 82 free designs. Each of the six new fields has seven layouts and a suggested starting outline. [Browse the formats](README.md#choose-a-format-for-your-work) or see [verification and limits](docs/product/DELIVERY.md#specialized-collections).

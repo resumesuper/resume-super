@@ -6,6 +6,42 @@
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
+## Approved feature freeze
+
+**22 December 2026.** The owner approved a feature freeze at `9af8c37`. The immediate goal is to validate the [16 application journeys](UX-AUDIT.md#journey-coverage) and fix defects. The [beta tasks](VALIDATION.md#moderated-sessions) still need independent applicants. The owner will consider deployment and open sourcing after reviewing the evidence.
+
+**Final verification.** The code at `e438aff` passed `npm run verify` in an isolated source copy with locked dependencies installed using `npm ci --offline` on Node 22.17.0. Formatting, TypeScript and the production build passed. All 1,069 browser tests passed in one run, with 473 in Chrome, 298 in WebKit and 298 in Firefox. The production files matched the workspace build. All 16 journeys have automated coverage. Chrome ran the full suite, including [download and print comparisons](../../tests/templates.spec.ts) for 82 designs on A4 and US Letter at three lengths each, covering 492 combinations. WebKit and Firefox ran a subset.
+
+**Release recommendation.** Begin planning the standalone release and an observed private beta. Test in English and Indonesian with five people on computers and five on physical phones. At least four in each group should open an accurate PDF without help in ten minutes. At least eight of ten should complete each follow-up task, creating an independent copy and restoring an editable backup. These are targets. Applicant sessions, physical device checks and screen reader tests remain open.
+
+**Standalone application.** Both local preview addresses enable the AI pilot. The new [end-to-end test](../../tests/home-download.spec.ts) uses an intercepted HTTPS origin and serves files directly from `dist/`. It allows only same-origin GET requests. The test enters fictional first-job details from home, opens the designed PDF, compares a pasted job privately, confirms a possible match and edits one bullet. It opens the standard PDF from the named copy, checks both files for the expected facts and unwanted text, and reopens the unchanged original. A fresh desktop browser profile restores the copy from the homepage and verifies a new edit after reload.
+
+The focused checks passed in Chrome, WebKit and Firefox with English desktop and Indonesian touch emulation at 390 × 844. Standalone sign-in, job analysis and AI rewriting were unavailable as intended. The browser served local files for this test. No site was deployed.
+
+**Two defects surfaced during verification.**
+
+- In the first Chrome run, 472 tests passed and the [walkthrough](../../tests/home-preview.spec.ts) failed to pause when a visitor switched reduced motion back on. In two of 45 instrumented runs, the page received both preference changes but the player missed the second one. The [player](../../src/home/demo.ts) now updates playback and drawing from the same preference event. All 50 repetitions passed. The regression checks that 18 more seconds leave the paused scene unchanged.
+- Running the import, storage and version suites in WebKit and Firefox exposed one failure in 58 checks. WebKit cleared a selected bullet before the editor received the focus change. In eight isolated reproductions, inserting saved wording from Document options appended it instead of replacing the selection. The [formatting controls](../../src/format.ts) now pass the current selection to the [editor](../../src/app.ts) before focus moves. The editor discards obsolete offsets on input. Five WebKit repetitions passed, including the replacement prompt, inserted text, undo, redo and reload. The [portable suite](../../playwright.engines.config.ts) now includes those four test files.
+
+**Intermittent sign-in check.** After the fixes, one WebKit run timed out waiting for the [simulated sign-in frame](../../tests/ai-mock.ts) to close in the [job analysis and Back scenario](../../tests/ai-tailor-copy.spec.ts). The other 1,068 checks passed. Thirty instrumented attempts all recorded the click, sign-in message and simulated quota check. The complete scenario passed 15 consecutive WebKit repetitions and the full rerun without a code change. The cause of the single timeout remains unknown.
+
+**Local recovery.** In an isolated Chrome profile, a fictional Rail resume on US Letter included a photo, a hidden section and a matching letter. Switching the local files to the previous review build (`07185aa`) at the same simulated origin preserved the complete draft. The earlier build saved a role change and exported the resume. Switching forward retained the same ID and changed role, including in the letter header. Extracted resume PDF text agreed across builds. The hidden note and letter body stayed out of the resume PDF and Word file. Restoring the older build’s backup into a fresh profile preserved the data with a new ID. This checks these two builds locally. Staging, cache behavior and rollback at a hosting provider remain untested.
+
+**Separate AI pilot.** Backend verification passed 95 checks and the [browser integration](../../backend/tests/budget.browser.mjs) passed three cases using Node 24.24.0, local Worker logic, SQLite, test identities and simulated model responses. Offline replay reproduced [46 of 48 matches per language](AI-RESEARCH.md#contextual-matching-on-unseen-jobs) with preselected tasks. The stricter test including extraction and priority scored 92/105 English and 86/105 Indonesian, both below the 90% goal. No live sign-in, inference or billing was involved.
+
+**Startup.** On the standalone build at 1440 × 980, all eight measured entries stayed inside the 50,000 gzip byte initial JavaScript budget. The returning dashboard held a saved fictional resume. The script totals exclude translated JSON, fonts and images.
+
+| Entry | English | Indonesian |
+|---|---:|---:|
+| Home | 35,654 | 35,654 |
+| Empty dashboard | 44,934 | 46,268 |
+| Returning dashboard | 47,608 | 48,942 |
+| Example editor | 48,275 | 49,609 |
+
+**Performance.** After both fixes, `npm run measure` used [throttled desktop Chrome](../../scripts/measure.mjs) 159.0.8154.113 at 390 × 844 with fourfold CPU slowdown, 100 ms latency and 500 kB/s download. Five-run medians were 880 ms for home, 1,031 ms for My documents, 759 ms for the example editor, 353 ms to the first editable field, 1,783 ms for the first three-page PDF and 357 ms for a repeat. Input to next frame was 23.8 ms at the 95th percentile over 100 edits. Vite still warns about the large on-demand PDF bundle.
+
+**Open decisions.** Run the [applicant and device checks](VALIDATION.md#product-quality-checks) with authorization. Stop for lost writing, exposed information, stray sample details, broken downloads or blocked keyboard and touch tasks. Before public release, verify a staged rollback, review the [asset record](../../ASSETS.md) and [third-party notices](../../public/third-party-notices.txt) including the missing explicit entry for `@pdf-lib/fontkit`, and document how to contribute and report problems. Hosting, cost limits, licensing, source visibility and publication need separate owner decisions.
+
 ## Homepage question indicators
 
 Hovering over [PDF or Word](http://127.0.0.1:5173/#free) or [moving a draft](http://127.0.0.1:5173/#privacy) underlined the plus or minus separately from the label. The same minus appeared across the FAQ arrow when a question opened. All 12 questions now use one [centered CSS chevron](../../src/home/home.css) that turns upward when expanded. The two shorter questions darken on hover.

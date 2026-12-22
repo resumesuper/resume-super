@@ -1,5 +1,11 @@
 # ResumeSuper development handoff
 
+## Approved feature freeze
+
+On 22 December 2026 the owner froze the feature set at `9af8c37`. Focus on validating the [16 application journeys](docs/product/UX-AUDIT.md#journey-coverage), fixing reproducible defects and protecting the existing experience with regression tests. Keep the six AI actions in their local pilot. The development briefs below describe existing work.
+
+Use the [freeze results](docs/product/DELIVERY.md#approved-feature-freeze) and [release checklist](docs/product/VALIDATION.md#go-or-hold) to decide when to consider deployment and an open-source release. Record applicant observations, device tests and staged recovery separately from automated checks. Outreach, deployment, public source, licensing and spending still require separate owner approval.
+
 ## Application journeys
 
 Use the [audit and release checklist](docs/product/UX-AUDIT.md) and [current measurements](docs/product/DELIVERY.md#first-and-second-applications) when changing a flow. Protect unsaved writing during dismissal. Keep the explicit job handoff through setup in this tab only. Practice comparisons run locally, even for a signed-in applicant.
