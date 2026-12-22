@@ -6,12 +6,12 @@ Use the same controls from the first visit through export. The resume is a separ
 
 Use the [decision log](REFINEMENT.md) and [regression tests](../../tests/refine-editor.spec.ts) when changing the first screen or editor.
 
-- Give the page the most room. Lead with **Create my resume** for a new visitor and **Continue editing** for someone with saved work. Keep the local storage note next to these actions. The AI demo belongs with the practice examples and has a direct link in the navigation. See the [homepage decision log](HOMEPAGE.md).
+- Give the page the most room. Lead with **Create my resume** for a new visitor and **Continue editing** for someone with saved work. Keep the local storage note next to these actions. The ResumeSuper AI example belongs with the practice examples and has a direct link in the navigation. See the [homepage decision log](HOMEPAGE.md).
 - Adapt to the work already present. An empty library starts with writing or guidance. A populated library prioritizes finding and opening a document. Show a storage problem in place of any assurance that saving works.
 - Ask for an order of sections before secondary setup actions. Use the same order on screen and in the DOM. Keep the chosen design editable. After guided approval, only ask for a name when it is blank.
 - Start with Content, Design and Actions. Let the writer pin Actions when there is room. Keep the current hint dismissible and recoverable. Offer help on the active bullet outside the printable page. Label the destination of a rewrite and keep private edits available before sign-in.
 - Keep one set of history controls. Place it by the writing actions on narrow phones and leave room for the save status. Reserve the dock height outside the scrolling workspace. Retain full-size editing and a visible escape from each dialog.
-- Distinguish **Make a copy**, **Compare a job** and **Tailor a copy**. Keep the private route visible when an AI action is unavailable. Confirm before discarding edited text. A successful last-credit rewrite starts with the result and still explains the reset.
+- Distinguish **Make a copy**, **Compare a job** and **Tailor my resume**. Keep the private route visible when an AI action is unavailable. Confirm before discarding edited text. A successful last-credit rewrite starts with the result and still explains the reset.
 - Put preflight checks and downloads together in Review. Label the two PDFs **My design PDF** and **Standard PDF**. A private backup may include hidden details and photos. Keep it separate from employer-facing formats.
 
 ## Homepage art direction
@@ -41,7 +41,9 @@ Use `--ui-control-height` (44px) for standard buttons, fields and dialog actions
 
 ## ResumeSuper AI
 
-The [mark](../../public/intelligence.svg) accompanies AI tools, the practice demo and account access. Use the name **ResumeSuper AI** on first introduction in both languages. Pair the mark with a clear action label or an accessible name. Use `--ai-ink` for text, `--ai-wash` for introductions and balances, and `ui-button ui-ai` for the demo invitation. Keep the gradient out of body text, ordinary editing and exported documents.
+The [mark](../../public/intelligence.svg) accompanies AI tools, the practice example and account access. Use the name **ResumeSuper AI** on first introduction in both languages. Pair the mark with a clear action label or an accessible name. Use `--ai-ink` for text, `--ai-wash` for introductions and balances, and `ui-button ui-ai` for the example invitation. Keep the gradient out of body text, ordinary editing and exported documents.
+
+Use **See how it works** (**Lihat cara kerjanya**) for the prewritten example and **Tailor my resume** (**Sesuaikan CV saya**) for the personal workflow. Explain that edits go into a separate copy.
 
 The mark identifies where assistance is available. It does not indicate that a request has run. A private comparison, prewritten practice and a live request must each explain what happens. Keep the option to continue locally visible. A live request still needs a review of the exact material and fresh consent. Preserve the credit details and the warning that sign-in does not sync drafts.
 

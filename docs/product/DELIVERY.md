@@ -6,6 +6,18 @@
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
+## ResumeSuper AI in English and Indonesian
+
+[ResumeSuper AI](http://127.0.0.1:5173/#ai) keeps the same name in both languages. **See how it works** (**Lihat cara kerjanya**) opens a prewritten example with no AI requests or credit use. **Tailor my resume** (**Sesuaikan CV saya**) opens [the personal workflow](../../README.md#tailor-my-resume). It keeps the original intact. Comparing on the device and downloading a copy remain available without signing in.
+
+The longer name initially pushed My documents past the edge of the header on small laptops. The compact menu now applies through 1100px. The feature tiles also leave more room for the name at 651px. The [regression checks](../../tests/home-ai.spec.ts) cover language changes, keyboard and touch access, and layout at eight widths. An isolated Chrome check sampled both languages at 21 widths between 320 and 1920 CSS pixels.
+
+Five runs per entry with `npm run measure` at 390 × 844, 100 ms latency, 500 kB/s down and fourfold CPU slowdown gave median loads of 858 ms for home, 1,035 ms for My documents and 719 ms for the example editor. The median first PDF took 1,763 ms and a repeat took 350 ms.
+
+The final `npm run verify` passed formatting, TypeScript, the production build and 975 tests across Chrome (461), WebKit (257) and Firefox (257). The [guest](../../tests/home-download.spec.ts) and [tailored PDF](../../tests/ai-tailor-copy.spec.ts) journeys used isolated browser profiles and fictional data. Mobile checks used browser emulation. Sign-in and AI responses were simulated. Physical phones and their keyboards, screen readers, live AI quality and applicant comprehension still need separate checks.
+
+At 1440px, the English and Indonesian startup JavaScript totals in gzip bytes were 34,257 in both languages for home, 44,733 and 46,070 for an empty dashboard, 47,410 and 48,747 for a returning dashboard, and 48,062 and 49,399 for the example editor. All were within the 50,000-byte budget.
+
 ## From first visit to PDF
 
 This build includes the shared controls and homepage work through `3de4309`. Use the [same local homepage](http://127.0.0.1:5173/) for the combined experience. Automatic previews leave Rail selected. Choosing a design sets both starts. Setup keeps the section choices and template visible. **Other ways to start** holds the guide, studio, examples and import. Restore a backup from My documents.
@@ -189,7 +201,7 @@ Deferring editing code keeps the dashboard within budget and adds a request befo
 
 ## Job link to PDF
 
-**Import.** [Tailor for a job](../../README.md#tailor-a-copy) accepts a description or public Greenhouse, Lever or SmartRecruiters link. Loading a job and accepting its editable preview are separate actions. A live check from the local build in an isolated Chrome profile loaded one listing each from Lever US, Lever EU, SmartRecruiters and Greenhouse EU. The four descriptions ranged from 2,262 to 6,502 characters and each reached local comparison. Board access varies by listing. The [import tests](../../tests/ai-import.spec.ts) use simulated responses to check unsupported links, dropped tracking data, expired posts and failures without losing existing text. Paste remains available.
+**Import.** [Tailor for a job](../../README.md#tailor-my-resume) accepts a description or public Greenhouse, Lever or SmartRecruiters link. Loading a job and accepting its editable preview are separate actions. A live check from the local build in an isolated Chrome profile loaded one listing each from Lever US, Lever EU, SmartRecruiters and Greenhouse EU. The four descriptions ranged from 2,262 to 6,502 characters and each reached local comparison. Board access varies by listing. The [import tests](../../tests/ai-import.spec.ts) use simulated responses to check unsupported links, dropped tracking data, expired posts and failures without losing existing text. Paste remains available.
 
 **Matching.** A writer can shorten a long excerpt on the device after redacting it. The local matcher uses the quoted requirement and visible examples. It distinguishes common tasks and tools across languages, flags submission instructions and explains the proposed match. See [bilingual results and limitations](AI-RESEARCH.md#bilingual-matching-trials). A person still checks each suggestion. A missing example can be skipped or added manually to a visible entry.
 
