@@ -8,8 +8,11 @@ const clock = (seconds: number) => '0:' + String(Math.floor(seconds)).padStart(2
 // keeping the playhead and the visitor's pause choice.
 export function initDemo(root: HTMLElement) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  // Update playback and rendering together. Reading matches in a frame can
+  // observe the new preference before Chrome delivers the change event.
+  let still = motion.matches
   let visible = false
-  let playing = !motion.matches
+  let playing = !still
   let time = 0
   let frame = 0
   let last = 0
@@ -44,8 +47,9 @@ export function initDemo(root: HTMLElement) {
   )
   observer.observe(player)
   document.addEventListener('visibilitychange', sync)
-  motion.addEventListener('change', () => {
-    if (motion.matches) playing = false
+  motion.addEventListener('change', ({ matches }) => {
+    still = matches
+    if (still) playing = false
     render()
     sync()
   })
@@ -106,7 +110,6 @@ export function initDemo(root: HTMLElement) {
               : 'M6 3v18l15-9z',
         )
       }
-      const still = motion.matches
       if (still && wasStill && lastSecond === Math.floor(time)) return
       wasStill = still
       if (lastSecond !== Math.floor(time)) {
