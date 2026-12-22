@@ -92,6 +92,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
   // Keep manual redactions for this posting through an interrupted sign-in.
   // Changing the posting, scope or selection disposes this entire control.
   let pendingExcerpt: string | undefined
+  const choices = new Map<string, string>()
 
   function collapse(restore = false) {
     if (kind === 'analyze' && !disposed)
@@ -165,26 +166,43 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
           },
         ] as AIField[])
     const analyze = kind === 'analyze'
+    const action =
+      {
+        coach: t('Get questions', 'Buat pertanyaan'),
+        letter: t('Plan my letter', 'Rancang surat'),
+        professions: t('Suggest roles', 'Cari saran profesi'),
+        analyze: t('Analyze excerpt', 'Analisis kutipan'),
+        rewrite: t('Rewrite', 'Tulis ulang'),
+        tailor: t('Match lines', 'Cocokkan'),
+      }[kind] + t(' · 1 credit', ' · 1 kredit')
     box.innerHTML = `
+      <div class="ai-auth"></div>
+      <div class="ai-info">
+        <p class="ai-status" role="status" aria-live="polite"></p>
+        <button class="ui-button ui-quiet" type="button" data-logout hidden>${t('Sign out', 'Keluar')}</button>
+      </div>
+      <button type="button" class="ui-button ui-quiet" data-settings hidden aria-expanded="false">${analyze ? t('Review excerpt', 'Tinjau kutipan') : t('Review choices', 'Tinjau pilihan')}</button>
+      <div class="ai-inputs">
       <p class="ai-explain">${options.context ? escape(options.context.explain) : options.rewrite ? escape(options.rewrite.explain) : analyze ? t('Only the excerpt below and your language go to Cloudflare Workers AI. Remove personal details first.', 'Hanya kutipan di bawah dan bahasa yang dikirim ke Cloudflare Workers AI. Hapus data pribadi dahulu.') : t('Only these choices go to Cloudflare Workers AI. Your writing stays on this device.', 'Hanya pilihan ini yang dikirim ke Cloudflare Workers AI. Tulisan Anda tetap di perangkat ini.')}</p>
       ${options.rewrite ? '<div data-rewrite-request></div>' : options.context ? '<div data-context-request></div>' : ''}
       ${analyze ? `<label>${t('Job excerpt to send', 'Kutipan lowongan yang dikirim')}<textarea class="ui-input" rows="6" autocomplete="off" spellcheck="false"></textarea><small data-length></small></label>` : ''}
       <div class="ai-fields" ${fields.length ? '' : 'hidden'}>${fields.map((field) => `<label>${escape(field.label)}<select class="ui-input" aria-label="${escape(field.label)}" data-choice="${field.key}">${field.options.map(([key, label]) => `<option value="${escape(key)}"${field.initial === key ? ' selected' : ''}>${escape(label)}</option>`).join('')}</select></label>`).join('')}</div>
-      <div class="ai-auth"></div>
-      <p class="ai-status" role="status" aria-live="polite"></p>
+      </div>
       <div class="ai-out"></div>
       <div class="ai-actions">
-        <button class="ui-button ui-primary" type="button" data-generate hidden>${t('Generate', 'Buat')}</button>
+        <button class="ui-button ui-primary" type="button" data-generate hidden>${action}</button>
         <button class="ui-button" type="button" data-balance hidden>${t('Check allowance', 'Periksa kuota')}</button>
         <button class="ui-button ui-quiet" type="button" data-cancel>${t('Continue without AI', 'Lanjut tanpa AI')}</button>
-        <button class="ui-button ui-quiet" type="button" data-logout hidden>${t('Sign out', 'Keluar')}</button>
       </div>`
     const status = $('.ai-status', box)
     const result = $('.ai-out', box)
     const auth = $('.ai-auth', box)
-    if (options.context || options.rewrite) {
-      box.classList.add('ai-review')
-      box.prepend(auth, status)
+    if (options.context || options.rewrite) box.classList.add('ai-review')
+    const inputs = $('.ai-inputs', box)
+    const settings = $('[data-settings]', box)
+    settings.onclick = () => {
+      settings.setAttribute('aria-expanded', String(inputs.hidden))
+      inputs.hidden = !inputs.hidden
     }
     const run = $<HTMLButtonElement>('[data-generate]', box)
     const cancel = $<HTMLButtonElement>('[data-cancel]', box)
@@ -234,6 +252,10 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
       }
     }
     const selects = Array.from(box.querySelectorAll('select'))
+    for (const select of selects) {
+      const choice = choices.get(select.dataset.choice!)
+      if (choice) select.value = choice
+    }
     const review =
       options.rewrite?.prepare($('[data-rewrite-request]', box), changed, update) ??
       options.context?.prepare($('[data-context-request]', box), changed, update)
@@ -260,14 +282,11 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
       }
       signal.addEventListener('abort', () => observer.disconnect(), { once: true })
     }
-    if (options.context) run.textContent = t('Match lines · 1 credit', 'Cocokkan · 1 kredit')
-    if (options.rewrite) run.textContent = t('Rewrite · 1 credit', 'Tulis ulang · 1 kredit')
-    const action = run.textContent
     function focusStatus() {
       status.tabIndex = -1
       status.focus({ preventScroll: true })
       if (review && dialog) dialog.scrollTop = 0
-      else status.scrollIntoView({ block: 'nearest' })
+      else box.scrollIntoView({ block: 'start' })
     }
     function update() {
       if (!live()) {
@@ -307,15 +326,15 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
         box.classList.toggle('ai-blocked', paused)
         options.context?.expanded(true, paused)
       }
-      run.hidden = !balance || !signedIn() || blocked || !!result.firstChild
+      const sending = !!operation && generatingRequest && !result.firstChild
+      run.hidden = !sending && (!balance || !signedIn() || blocked || !!result.firstChild)
       run.disabled = invalid || !!operation || (!!review && !review.read())
-      if (review)
-        run.textContent =
-          operation && generatingRequest
-            ? options.context
-              ? t('Comparing…', 'Membandingkan…')
-              : t('Rewriting…', 'Menulis ulang…')
-            : action
+      run.textContent = sending ? t('Working…', 'Memproses…') : action
+      // On success, lead with the result. Inspecting the submitted
+      // choices again is free. Only an actual change clears the result.
+      settings.hidden = !!review || !result.firstChild
+      if (settings.hidden) settings.setAttribute('aria-expanded', 'false')
+      inputs.hidden = paused || (!!result.firstChild && settings.getAttribute('aria-expanded') !== 'true')
       if (consent && (run.hidden || operation)) {
         if (run.hidden && consent.checked) review?.uncheck()
         consent.disabled = true
@@ -328,7 +347,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
       logout.hidden = !signedIn()
       // These reviews already have a private action and a close button.
       // Keep Cancel for an in-flight request only.
-      cancel.hidden = !!review && (!operation || !generatingRequest)
+      cancel.hidden = !!review && !sending
       cancel.textContent = operation
         ? t('Cancel', 'Batal')
         : signedIn()
@@ -348,7 +367,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
       if (!balance.remaining && !balance.pending)
         return t('Daily limit reached. ', 'Batas harian tercapai. ') + reset
       const rule = t(
-        'A result that passes checks costs 1 credit, even if unused.',
+        'Valid results cost 1 credit each, even if unused.',
         'Hasil yang lolos pemeriksaan memakai 1 kredit meski tidak dipakai.',
       )
       return [available, notice, explain && balance.remaining && rule].filter(Boolean).join(' ')
@@ -439,11 +458,12 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
           status.textContent = options.rewrite
             ? t('Rewrite ready. 1 credit used. ', 'Hasil siap ditinjau. 1 kredit terpakai. ') + count(false)
             : t('1 credit used. ', '1 kredit terpakai. ') + count(false)
+          update()
           if (result.closest('[hidden]')) return
           result.tabIndex = -1
           result.focus({ preventScroll: true })
           if (options.rewrite && dialog) dialog.scrollTop = 0
-          else result.scrollIntoView({ block: 'nearest' })
+          else result.scrollIntoView({ block: 'start' })
         } else {
           await quota(controller.signal)
           if (!live() || operation !== controller) return
@@ -471,19 +491,20 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     function changed() {
       review?.uncheck()
       status.classList.remove('ai-failed')
-      if (operation && generatingRequest) {
-        operation.abort()
-        operation = undefined
-        balance = undefined
-      }
+      const interrupted = !!operation && generatingRequest
+      if (interrupted) stopWaiting()
       result.replaceChildren()
-      if (!operation && signedIn())
+      if (!interrupted && !operation && signedIn())
         status.textContent =
           count() ||
           t('Check your allowance before generating.', 'Periksa kuota sebelum mengirim permintaan.')
       update()
     }
-    for (const select of selects) select.onchange = changed
+    for (const select of selects)
+      select.onchange = () => {
+        choices.set(select.dataset.choice!, select.value)
+        changed()
+      }
     if (excerpt)
       excerpt.oninput = () => {
         priorText = ''
@@ -491,10 +512,25 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
       }
     check.onclick = () => void perform('quota')
     run.onclick = () => void perform('generate')
-    cancel.onclick = () => (options.rewrite ? options.rewrite.close() : collapse(true))
+    function stopWaiting() {
+      operation?.abort()
+      operation = undefined
+      balance = undefined
+      review?.uncheck()
+      status.textContent = t(
+        'Stopped waiting. Check your allowance before trying again. A completed result may still use a credit.',
+        'Berhenti menunggu. Periksa kuota sebelum mencoba lagi. Hasil yang sudah selesai mungkin tetap memakai kredit.',
+      )
+    }
+    cancel.onclick = () => {
+      if (!operation || !generatingRequest) return collapse(true)
+      stopWaiting()
+      update()
+      focusStatus()
+    }
     logout.onclick = signOut
     function prompt(defer = false) {
-      auth.innerHTML = `<p>${t('Sign in with Google to check your 3 daily credits. Only a valid AI result costs 1 credit.', 'Masuk dengan Google untuk mengecek 3 kredit harian. Hanya hasil AI yang valid memakai 1 kredit.')}</p>`
+      auth.innerHTML = `<p><strong>${t('3 free credits daily · 1 per result', '3 kredit gratis per hari · 1 per hasil')}</strong>${t('Sign in to check your balance. Nothing is sent to AI yet.', 'Masuk untuk melihat sisa kredit. Belum ada yang dikirim ke AI.')}</p>`
       const host = document.createElement('div')
       auth.append(host)
       login = new AbortController()
@@ -550,7 +586,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     if (signedIn()) void perform('quota')
     else prompt()
     if ((options.context || options.rewrite) && dialog) dialog.scrollTop = 0
-    else box.scrollIntoView({ block: 'nearest' })
+    else box.scrollIntoView({ block: 'start' })
   }
   trigger.onclick = () => (box.hidden ? open() : collapse(true))
   if (options.rewrite) {

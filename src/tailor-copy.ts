@@ -24,6 +24,7 @@ type Line = {
   label: string
   section: string
   qualification?: string
+  list?: 'skills' | 'language'
   keys: ReturnType<typeof describeBullet>
   change?: Change
   added?: boolean
@@ -53,6 +54,7 @@ function bullets(draft: Draft) {
           entry,
           at,
           label: isText(section.kind) ? section.label : entry.title || section.label,
+          list: section.kind === 'skills' || section.kind === 'language' ? section.kind : undefined,
           section: translate(kinds[section.kind]),
           keys: describeBullet(text),
         })
@@ -611,7 +613,9 @@ export function startTailor(
       if (!line) return
       const fresh = line.added && !line.change
       const fromAI = context?.index != null && lines[context.index] === line
-      rewrite.hidden = source === example || !aiAvailable || !!fresh || !!line.qualification
+      // A skills or languages list can support a requirement, but it is
+      // not a work example for the bullet rewriter.
+      rewrite.hidden = source === example || !aiAvailable || !!fresh || !!line.qualification || !!line.list
       editSelf.hidden = !!line.qualification
       const full =
         fresh &&
@@ -676,8 +680,11 @@ export function startTailor(
           choice.focus()
         },
         source === example ? 'practice' : 'copy',
-        manual,
-        !previous ? excerpts?.get(lines.indexOf(line)) : undefined,
+        {
+          manual,
+          reviewedExcerpt: !previous ? excerpts?.get(lines.indexOf(line)) : undefined,
+          list: line.list,
+        },
       )
     }
     confirmed.onchange = render

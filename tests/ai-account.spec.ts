@@ -139,6 +139,7 @@ test('expired rewrite keeps redactions, clears consent and requires another expl
   const box = page.locator('#ai-rewrite')
   await signInAI(page)
   await box.locator('[data-bullet]').fill('I took orders.')
+  await box.locator('[data-add-job]').click()
   await box.locator('[data-requirement]').fill('Customer service.')
   await box.locator('[data-consent]').check()
   await box.locator('[data-generate]').click()

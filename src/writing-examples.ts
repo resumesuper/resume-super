@@ -8,6 +8,7 @@ import { justify, marks } from './marks'
 import { followUp } from './ai-coach'
 import { aiAvailable } from './ai-available'
 import { showRewrite } from './ai-rewrite'
+import { reviewExit } from './review-exit'
 
 // Read-only examples have no draft IDs, save commands or editable fields.
 type Job = {
@@ -318,15 +319,44 @@ function showHelp(initial: Example, cover: boolean, role: string, field?: HTMLEl
           },
         }
       : undefined
+  // The detail may live only in memory while a different example is open.
+  const id = document.documentElement.lang === 'id'
+  const hasDetail = () => !!edit?.draft.trim()
+  const keep = id ? 'Lanjutkan menulis' : 'Keep writing'
+  const guard = reviewExit(dialog, content, hasDetail, {
+    question: id ? 'Buang detail yang belum ditambahkan ke poin ini?' : 'Discard your unsaved detail?',
+    keep,
+    discard: id ? 'Buang detail' : 'Discard detail',
+  })
   function rewriteOption() {
     if (!aiAvailable || !edit || cover || !field || !line.trim()) return
     const button = document.createElement('button')
     button.type = 'button'
     button.className = 'ui-button ui-quiet writing-rewrite'
-    button.innerHTML =
-      icon('spark') + (document.documentElement.lang === 'id' ? 'Tulis ulang dengan AI' : 'Rewrite with AI')
+    button.innerHTML = icon('spark') + (id ? 'Tulis ulang dengan AI' : 'Rewrite with AI')
     button.onclick = () => {
-      if (edit.current()) showRewrite(field, '', input ?? undefined, dismiss)
+      if (!edit.current()) return
+      if (!hasDetail()) return showRewrite(field, '', input ?? undefined, dismiss)
+      guard.confirm(
+        () => {
+          if (!edit.current()) return
+          edit.draft = ''
+          const detail = content.querySelector<HTMLTextAreaElement>('#follow-detail')
+          if (detail) {
+            detail.value = ''
+            detail.dispatchEvent(new Event('input'))
+          }
+          button.focus({ preventScroll: true })
+          showRewrite(field, '', input ?? undefined, dismiss)
+        },
+        {
+          question: id
+            ? 'Buang detail ini dan buka alat penulisan ulang?'
+            : 'Discard this detail and open the rewrite tool?',
+          keep,
+          discard: id ? 'Buang dan lanjutkan' : 'Discard and continue',
+        },
+      )
     }
     content.prepend(button)
   }
@@ -378,14 +408,18 @@ function showHelp(initial: Example, cover: boolean, role: string, field?: HTMLEl
   // The native close event runs later and can move the caret after the
   // applicant has already resumed typing. Restore it during dismissal.
   function dismiss() {
+    dialog.onclose = null
+    guard.dispose()
     clearQuestions()
     dialog.close()
     dialog.remove()
     if (input) input.focus({ preventScroll: true })
     else if (field && document.activeElement === field && caret) restoreCaret(field, caret)
   }
-  close.onclick = dismiss
+  close.onclick = () => guard.exit(dismiss)
+  dialog.onclose = dismiss
   dialog.oncancel = (event) => {
+    if (event.defaultPrevented) return
     event.preventDefault()
     dismiss()
   }

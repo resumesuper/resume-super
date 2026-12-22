@@ -35,6 +35,10 @@
   overflow: hidden;
   overflow-wrap: anywhere;
 }
+#writing-help > .review-exit {
+  padding: var(--s4);
+  overflow: auto;
+}
 #writing-help[open] {
   display: flex;
   flex-direction: column;

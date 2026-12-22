@@ -51,8 +51,33 @@
   color: var(--ai-ink);
 }
 .ai-tool .ai-box {
+  scroll-margin-top: 58px;
   border-color: var(--ai-line);
   border-radius: var(--ui-radius);
+}
+.ai-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: inherit;
+}
+.ai-tool .ai-box [data-settings] {
+  justify-self: start;
+  gap: 8px;
+  padding-inline: 4px 10px;
+  color: var(--ai-ink);
+  font-size: 13px;
+}
+.ai-box [data-settings]::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: var(--ui-chevron) no-repeat center / contain;
+}
+.ai-box [data-settings][aria-expanded='true']::before {
+  transform: rotate(180deg);
+}
+.ai-box .ai-out {
+  scroll-margin-top: 108px;
 }
 .ai-box .ai-fields {
   display: flex;
@@ -60,7 +85,16 @@
   gap: 10px;
 }
 .ai-box .ai-fields label {
-  flex: 1 1 210px;
+  flex: 1 1 174px;
+}
+.ai-tool .ai-box .ai-fields label:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.ai-fields label select {
+  flex: 1 1 150px;
 }
 .ai-box .ai-fields select {
   overflow: hidden;
@@ -77,16 +111,13 @@
   color: var(--ui-teal);
   font-weight: 550;
 }
-.ai-box.ai-blocked > :is(.ai-explain, [data-context-request], .ai-fields, label:has([data-length])) {
-  display: none;
-}
-.ai-tool .ai-box.ai-blocked > .ai-status {
+.ai-tool .ai-box.ai-blocked .ai-status {
   padding: 12px;
   border-radius: var(--ui-radius);
   background: var(--ui-canvas);
   color: var(--ui-ink);
 }
-.ai-tool .ai-box > .ai-status.ai-failed {
+.ai-tool .ai-box .ai-status.ai-failed {
   padding: 10px 12px;
   border-radius: var(--ui-radius);
   background: #fff7e9;
@@ -146,29 +177,62 @@
   white-space: normal;
   font-size: 13px;
 }
-.ai-box [data-logout] {
-  margin-left: auto;
+.ai-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
-.ai-review > .ai-auth:not(:empty) {
-  padding: var(--s3);
-  border-radius: var(--ui-radius);
-  background: var(--ai-wash);
+.ai-info:has(.ai-status:empty):has([data-logout][hidden]) {
+  display: none;
 }
-.ai-review > .ai-auth:not(:empty) p {
-  color: var(--ui-ink);
+.ai-tool .ai-auth:not(:empty) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  border-bottom: 1px solid var(--ui-line);
+  padding-bottom: 10px;
+  scroll-margin-block: 72px;
+}
+.ai-tool .ai-auth > p {
+  flex: 1 1 190px;
+}
+.ai-tool .ai-auth strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ai-ink);
+  font-weight: 650;
+}
+.ai-tool .ai-auth > div {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.ai-tool .ai-auth :is(.ai-signin, [data-login]) {
+  margin: 0;
+}
+.ai-tool .ai-actions [data-generate] {
+  flex: 1 1 auto;
+  padding-inline: var(--s3);
+}
+.ai-tool .ai-info [data-logout] {
+  flex: none;
+  padding-inline: 6px;
+  font-size: 13px;
+  color: var(--ui-muted);
+}
+.ai-tool .ai-info:has([data-logout]:not([hidden])) {
+  margin-block: -4px;
+}
+.ai-tool .ai-status:focus {
+  outline-offset: 3px;
+  border-radius: 3px;
 }
 /* The guest can still inspect and redact text. Ask for permission only
    after sign-in and a successful allowance check. */
-.ai-review:has(.ai-auth:not(:empty)) :is(.selection-consent, .rewrite-consent),
+.ai-review:has([data-generate][hidden]) :is(.selection-consent, label:has([data-consent])),
 .ai-review > .ai-actions:not(:has(button:not([hidden]))) {
   display: none !important;
-}
-.ai-review > .ai-actions [data-generate] {
-  flex: 1;
-}
-.ai-review > .ai-actions [data-logout] {
-  font-size: 13px;
-  color: var(--ui-muted);
 }
 @media (min-height: 440px) {
   .ai-review > .ai-actions:has([data-generate]:not([hidden])) {

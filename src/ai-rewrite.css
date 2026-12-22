@@ -14,15 +14,60 @@
 #ai-rewrite[style]::backdrop {
   background: #0f284738;
 }
-#ai-rewrite [data-ask-rewrite] {
-  color: var(--ai-ink);
-  background: var(--ai-surface);
-  margin-inline-start: auto;
+#ai-rewrite .rewrite-modes:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--s1);
+  background: var(--ui-canvas);
+  border-radius: var(--ui-radius-group);
+  padding: var(--s1);
+  margin-bottom: var(--s4);
 }
-#ai-rewrite [data-ask-rewrite] svg {
-  height: 20px;
-  width: 20px;
-  flex-shrink: 0;
+#ai-rewrite:has(.ai-review .ai-out:not(:empty)) .rewrite-modes {
+  display: none;
+}
+.rewrite-modes button {
+  min-height: var(--ui-control-height);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font: 600 14px/1.35 var(--ui-font);
+  color: var(--ui-muted);
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius);
+  padding: 5px;
+  gap: 7px;
+}
+.rewrite-modes [data-ask-rewrite] {
+  color: var(--ai-ink);
+}
+.rewrite-modes button[aria-pressed='false']:enabled:hover {
+  background: var(--ui-surface-hover);
+}
+.rewrite-modes button[aria-pressed='true'] {
+  background: var(--ui-surface);
+  border-color: var(--ui-line);
+  color: var(--ui-ink);
+  box-shadow: var(--ui-shadow);
+}
+.rewrite-modes [data-ask-rewrite][aria-pressed='true'] {
+  border-color: var(--ai-line);
+  color: var(--ai-ink);
+}
+.rewrite-modes button:disabled {
+  color: var(--ui-muted);
+  opacity: 0.7;
+  cursor: default;
+}
+.rewrite-modes button:focus-visible {
+  outline: var(--ui-ring);
+  outline-offset: 1px;
+}
+.rewrite-modes svg,
+#ai-rewrite [data-add-job] svg {
+  flex: none;
+  height: 18px;
+  width: 18px;
 }
 #ai-rewrite header {
   margin-bottom: var(--s3);
@@ -38,23 +83,26 @@
   color: var(--ui-teal);
   font-size: 14px;
 }
-#ai-rewrite [data-manual] {
-  justify-self: start;
-  min-height: 44px;
-  padding: 6px 10px;
-  color: var(--ui-teal);
-  background: var(--ui-mint);
-  white-space: normal;
+#ai-rewrite .rewrite-guide {
+  font-size: 14px;
 }
-#ai-rewrite [data-manual]:hover {
-  border-color: currentColor;
+#ai-rewrite .ai-out .ai-actions {
+  justify-content: flex-end;
+  margin-top: var(--s1);
 }
-#ai-rewrite .ai-box.ai-blocked [data-manual] {
-  background: var(--ui-blue);
-  color: white;
+#ai-rewrite details summary {
+  cursor: pointer;
+  padding-block: 9px;
+  font-size: 13px;
+  color: var(--ui-muted);
+  font-weight: 550;
 }
-#ai-rewrite:has(.ai-out:not(:empty)) [data-manual] {
-  display: none;
+#ai-rewrite details [data-before] {
+  border-left: 3px solid var(--ui-line);
+  padding-left: var(--s3);
+  white-space: pre-wrap;
+  max-height: 10em;
+  overflow: auto;
 }
 #ai-rewrite .ai-box {
   padding: 0;
@@ -69,8 +117,23 @@
   gap: 8px;
   min-width: 0;
 }
-#ai-rewrite .ai-box.ai-blocked [data-rewrite-request] {
-  display: none;
+#ai-rewrite [data-rewrite-request] {
+  grid-template-columns: minmax(0, 1fr);
+}
+#ai-rewrite [data-add-job] {
+  justify-self: start;
+  color: var(--ui-blue);
+  font-size: 13px;
+  padding: 4px;
+}
+@media (min-width: 570px) {
+  #ai-rewrite [data-rewrite-request]:has([data-add-job]:not([hidden])) {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--s5);
+  }
+  #ai-rewrite [data-rewrite-request] > :not([data-add-job], .ai-fields) {
+    grid-column: 1 / -1;
+  }
 }
 #ai-rewrite textarea.ui-input {
   font-size: 16px;
@@ -87,15 +150,10 @@
   display: none;
 }
 #ai-rewrite .ai-fields label {
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 10px;
+  flex-wrap: nowrap;
 }
 #ai-rewrite .ai-fields select {
   min-width: 0;
-}
-#ai-rewrite .ai-box:has(.ai-out:not(:empty)) :is([data-rewrite-request], .ai-fields, .ai-explain) {
-  display: none;
 }
 #ai-rewrite .rewrite-consent {
   display: flex;
@@ -149,7 +207,7 @@
   overflow: auto;
 }
 #ai-rewrite textarea[data-after] {
-  min-height: 7em;
+  min-height: 5.5em;
   max-height: 15em;
 }
 @media (max-width: 510px) {
@@ -170,13 +228,18 @@
   }
   #ai-rewrite {
     padding: 14px;
+    max-height: 94dvh;
   }
   #ai-rewrite textarea[data-after] {
     min-height: 5em;
     max-height: 14em;
   }
-  #ai-rewrite [data-ask-rewrite] {
-    width: 100%;
+  #ai-rewrite .rewrite-modes button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  #ai-rewrite .rewrite-modes {
+    margin-bottom: var(--s3);
   }
   #ai-rewrite .ai-out [data-apply] {
     flex: 1;

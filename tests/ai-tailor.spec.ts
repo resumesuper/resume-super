@@ -137,7 +137,7 @@ test('signed-in analysis sends only the chosen job excerpt, then finds and dismi
   await page.getByRole('button', { name: 'Analyze requirements with AI' }).click()
   await signInAI(page)
   expect(calls).toEqual([])
-  await page.getByRole('button', { name: 'Generate' }).click()
+  await page.getByRole('button', { name: 'Analyze excerpt · 1 credit' }).click()
   const card = page.locator('[data-job-ai] .tailor-card')
   await expect(card).toContainText('Took orders via WhatsApp.')
   expect(calls).toEqual([{ language: 'en', excerpt }])

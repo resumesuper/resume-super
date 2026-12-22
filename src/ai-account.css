@@ -1,9 +1,51 @@
-.ai-auth iframe {
+/* Reserve a single row while the provider loads and checks the account.
+   Keep the frame at its real width while Google renders its button. */
+.ai-signin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: var(--s2);
+}
+.ai-signin iframe {
+  grid-area: 1 / 1;
   display: block;
   border: 0;
   width: 100%;
   height: 46px;
-  margin-top: var(--s2);
+}
+.ai-signin span:not(:empty) + iframe {
+  visibility: hidden;
+}
+.ai-signin span:empty {
+  display: none;
+}
+.ai-signin span:not(:empty) {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding-inline: var(--s2);
+  font: 550 13px/1.4 var(--ui-font);
+  color: var(--ai-ink);
+  border-radius: var(--ui-radius);
+}
+.ai-signin span::before {
+  content: '';
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ai-line);
+  border-top-color: currentColor;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ai-signin span::before {
+    animation: ai-signin-spin 0.9s linear infinite;
+  }
+  @keyframes ai-signin-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
 }
 #ai-account {
   width: min(450px, calc(100vw - var(--s6)));

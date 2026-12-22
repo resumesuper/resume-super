@@ -54,9 +54,14 @@ export function mountSignIn(
 ) {
   const t = (en: string, indo: string) => (id ? indo : en)
   const label = t('Sign in with Google', 'Masuk dengan Google')
+  const slot = document.createElement('div')
+  slot.className = 'ai-signin'
+  const progress = document.createElement('span')
+  progress.setAttribute('role', 'status')
+  progress.tabIndex = -1
+  slot.append(progress)
   let frame: HTMLIFrameElement | undefined
   let timer = 0
-  let focusFrame = false
   let checking: AbortController | undefined
   function stop() {
     if (pauseLogin === prompt) pauseLogin = undefined
@@ -65,8 +70,10 @@ export function mountSignIn(
     checking = undefined
     frame?.remove()
     frame = undefined
+    slot.remove()
   }
   function prompt(error = '') {
+    const retry = error && host.contains(document.activeElement)
     stop()
     if (!live() || signedIn()) return
     const button = document.createElement('button')
@@ -77,6 +84,7 @@ export function mountSignIn(
     button.onclick = load
     host.replaceChildren(button)
     status.textContent = error
+    if (retry) button.focus({ preventScroll: true })
   }
   function failed() {
     prompt(
@@ -90,23 +98,27 @@ export function mountSignIn(
     if (signal.aborted || !live() || signedIn()) return
     pauseLogin?.()
     pauseLogin = prompt
-    focusFrame = host.contains(document.activeElement)
+    const focus = host.contains(document.activeElement)
     frame = document.createElement('iframe')
     frame.title = label
     frame.referrerPolicy = 'no-referrer'
     frame.allow = 'identity-credentials-get'
-    frame.style.visibility = 'hidden'
-    status.textContent = t('Loading sign-in…', 'Memuat tombol masuk…')
     frame.src = api + '/v1/sign-in'
     timer = window.setTimeout(failed, 8000)
-    host.replaceChildren(frame)
+    status.textContent = ''
+    slot.append(frame)
+    host.replaceChildren(slot)
+    progress.textContent = t('Loading sign-in…', 'Memuat tombol masuk…')
+    if (focus) progress.focus({ preventScroll: true })
   }
   async function verify(token: string) {
     clearTimeout(timer)
     const controller = new AbortController()
     checking = controller
     timer = window.setTimeout(() => controller.abort(), 18000)
-    status.textContent = t('Checking your allowance…', 'Memeriksa kuota Anda…')
+    const focus = document.activeElement === frame
+    progress.textContent = t('Checking your allowance…', 'Memeriksa kuota Anda…')
+    if (focus) progress.focus({ preventScroll: true })
     try {
       await signIn(token, controller.signal)
     } catch (error) {
@@ -131,9 +143,9 @@ export function mountSignIn(
       const msg = event.data
       if (msg?.type === 'google-ready') {
         clearTimeout(timer)
-        frame.style.visibility = 'visible'
-        if (focusFrame && document.activeElement === document.body) frame.focus()
-        status.textContent = ''
+        const focus = document.activeElement === progress
+        progress.textContent = ''
+        if (focus) frame.focus({ preventScroll: true })
       }
       if (msg?.type === 'google-error') failed()
       if (
