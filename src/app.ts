@@ -696,7 +696,7 @@ function endTrial(apply: boolean) {
 
 resume.addEventListener('focusout', (event) => {
   const el = event.target as HTMLElement
-  if (el.dataset.field === lastField) lastCaret = readCaret(el)
+  if (el.dataset.field === lastField) lastCaret = readCaret(el) ?? lastCaret
   if (el.matches('.section-name')) refreshSectionLabels(el, context(el).section)
 })
 resume.addEventListener('focusin', (event) => {
@@ -730,6 +730,7 @@ resume.addEventListener('input', (event) => {
   const id = el.dataset.field!
   const set = setters.get(id)
   if (!set) return
+  if (id === lastField) lastCaret = undefined
   // Browsers represent pasted newlines as either text, divs or br elements.
   // Store the visual lines as text so pagination and reload see identical data.
   if (!(event as InputEvent).isComposing && el.querySelector('div,br,p')) {
@@ -1928,13 +1929,19 @@ resize()
 installGuidance(() => data)
 function installInputs() {
   inputs.installBulletHelp(closePanel)
-  inputs.desktopFormat((field, caret, runs) => {
-    if (preview || exporting || files.busy || trial) return
-    const origin = { ...position(field), caret }
-    const binding = fields.get(origin.field)!
-    update(() => put(binding, runs), undefined, origin)
-    restorePosition(origin)
-  })
+  inputs.desktopFormat(
+    (field, caret, runs) => {
+      if (preview || exporting || files.busy || trial) return
+      const origin = { ...position(field), caret }
+      const binding = fields.get(origin.field)!
+      update(() => put(binding, runs), undefined, origin)
+      restorePosition(origin)
+    },
+    // WebKit can clear the selection before focusout when opening Document options.
+    (caret) => {
+      lastCaret = caret
+    },
+  )
   inputs.initTouch((el, value, runs) => {
     const { record, line } = context(el)
     update(() => {

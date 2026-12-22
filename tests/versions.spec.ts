@@ -163,6 +163,7 @@ test('selected text can be named and reused across drafts as a single reversible
   await line.press('ControlOrMeta+a')
   await page.locator('[data-action=options]').press('Enter')
   await page.locator('dialog [data-action=achievements]').press('Enter')
+  await expect(page.locator('.achievement-target')).toContainText('Replace selected text')
   await page.locator('[data-insert-achievement]').press('Enter')
   await expect(line).toHaveText(text)
   await expect(line).toBeFocused()

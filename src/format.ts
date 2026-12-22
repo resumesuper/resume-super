@@ -99,7 +99,10 @@ function toolbar(get: () => SelectionEdit | undefined) {
   return { bar, refresh, shortcut }
 }
 
-export function desktopFormat(commit: (field: HTMLElement, caret: Caret, runs: Mark[]) => void) {
+export function desktopFormat(
+  commit: (field: HTMLElement, caret: Caret, runs: Mark[]) => void,
+  remember: (caret: Caret) => void,
+) {
   const root = $('#resume')
   function get(): SelectionEdit | undefined {
     const field = document.activeElement
@@ -107,6 +110,7 @@ export function desktopFormat(commit: (field: HTMLElement, caret: Caret, runs: M
     const caret = readCaret(field)
     const binding = fields.get(field.dataset.field!)
     if (!caret || !binding) return
+    remember(caret)
     const original = marks(binding)
     return {
       caret,
