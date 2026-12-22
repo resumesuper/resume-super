@@ -24,6 +24,7 @@ async function exportFile(page: Page, format: string, name?: string) {
 test('presets use one undo step and manual controls stay in sync across layout changes', async ({ page }) => {
   await start(page)
   await page.locator('.fullName').fill('Lee Jensen')
+  await page.getByRole('button', { name: 'More tools' }).press('Enter')
   await page.locator('.design-links [data-shortcut=fonts]').press('Enter')
   await expect(page.locator('#font-family')).toBeFocused()
   const look = page.locator('[data-style-preset=dm]')
@@ -37,8 +38,10 @@ test('presets use one undo step and manual controls stay in sync across layout c
   await expect(page.locator('[data-color="#2c58c7"]')).toHaveAttribute('aria-pressed', 'true')
   await page.keyboard.press('Control+y')
   await expect(look).toHaveAttribute('aria-pressed', 'true')
+  await page.locator('#font-family').focus()
   await page.locator('#font-family').selectOption('lora')
   await expect(look).toHaveAttribute('aria-pressed', 'false')
+  await page.locator('.design-toggle').click()
   await page.locator('[data-shortcut=layout]').click()
   await expect(page.locator('button[data-paper=a4]')).toBeFocused()
   const space = page.locator('[data-spacing-preset=compact]')

@@ -292,6 +292,7 @@ test('oversized links and titles can span sheets and return to the original layo
   await page.locator('.fullName').fill('María López')
   const link = 'https://example.com/' + 'PortfolioShowcase'.repeat(340)
   await page.locator('.website').fill(link)
+  await page.locator('.more-tools').click()
   await page.getByLabel('Fit page').click()
   const saved = await comparePdf(page, 'a4')
   expect(saved.length).toBeGreaterThan(1)

@@ -38,7 +38,9 @@ export function resize() {
       ? 1
       : Math.max(0.1, Math.min(1, available / WIDTH, room / HEIGHT))
   } else {
-    const height = workspace.clientHeight - tools.offsetHeight - 16
+    // The field tools share the document toolbar's row. Fit the counter
+    // and its spacing below the sheet, including when the phone tools show.
+    const height = workspace.clientHeight - bounds.offsetTop - $('.page-info').offsetHeight - 12
     scale =
       typeof zoom === 'number' ? zoom : Math.min(available / WIDTH, zoom === 'fit' ? height / HEIGHT : 1)
     scale = Math.max(0.2, scale)
@@ -58,7 +60,7 @@ export function changeZoom(action: string) {
   else if (action === 'reset-zoom') zoom = 'auto'
   else zoom = Math.max(0.3, Math.min(1.8, Math.round(scale * 10 + (action === 'in' ? 1 : -1)) / 10))
   resize()
-  workspace.scrollTop = ratio * scale
+  workspace.scrollTop = zoom === 'fit' && pages === 1 ? 0 : ratio * scale
 }
 function pageCount() {
   const page = Math.min(

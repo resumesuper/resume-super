@@ -7,7 +7,6 @@ const icons = {
   fieldLink: lucide.SquareArrowOutUpRight,
   justify: lucide.AlignJustify,
   dates: lucide.CalendarDays,
-  textStyle: lucide.TextCursorInput,
   formatting: lucide.TypeOutline,
   library: lucide.FolderOpen,
   copy: lucide.Copy,

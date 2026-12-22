@@ -5,10 +5,9 @@ import { guidance } from './field-guidance'
 import { describeBullet } from './bullet-help'
 import { marks } from './marks'
 import type { Mark } from './model'
-import { phoneFormat } from './format-input'
+import { phoneFormat, phoneLayout } from './format-input'
 import { $, all, icon, fields as bindings } from './ui'
 
-const phone = matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 1024px)')
 type AddBullet = (field: HTMLElement, value: string, runs: Mark[]) => void
 let addBullet: AddBullet
 
@@ -17,7 +16,7 @@ export function initTouch(insert: AddBullet) {
   // Let scrolling and pinch zoom work. Only suppress the mouse focus that
   // would bring up a second keyboard on the scaled page before the click.
   resume.addEventListener('mousedown', (event) => {
-    if (phone.matches && event.button === 0 && (event.target as Element).closest('.field:read-write'))
+    if (phoneLayout.matches && event.button === 0 && (event.target as Element).closest('.field:read-write'))
       event.preventDefault()
   })
   resume.addEventListener('click', (event) => {
@@ -53,7 +52,7 @@ function position(sheet: HTMLDialogElement) {
 }
 
 export function editOnPhone(field: HTMLElement) {
-  if (!phone.matches || !field.isContentEditable || resume.matches('.preview, [inert]')) return false
+  if (!phoneLayout.matches || !field.isContentEditable || resume.matches('.preview, [inert]')) return false
 
   const sheet = document.createElement('dialog')
   sheet.id = 'touch-editor'

@@ -4,6 +4,126 @@
 .phone-start {
   display: none;
 }
+/* One row stays in place when design controls give way to the current field. */
+.tools > .zoom {
+  margin-left: auto;
+}
+.design-toggle,
+.more-tools {
+  display: none;
+}
+#document-menu {
+  position: fixed;
+  inset: var(--menu-y) auto auto var(--menu-x);
+  margin: 0;
+  width: 224px;
+  max-height: calc(100dvh - var(--menu-y) - 12px);
+  padding: 6px;
+  color: var(--ui-text);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-pop-shadow);
+  overscroll-behavior: contain;
+}
+#format-dock.editing ~ #document-menu {
+  transform: translateX(-100%);
+}
+#document-menu :is(.design-links, .record-actions) button {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  border-radius: var(--ui-radius-inner);
+  padding-inline: 12px;
+  min-height: 40px;
+  font: var(--ui-label);
+  font-size: 13px;
+}
+#document-menu .zoom {
+  justify-content: space-evenly;
+}
+#document-menu .zoom,
+.record-actions:not(:empty) {
+  padding-block: 4px;
+}
+.record-actions:not(:empty) {
+  border-bottom: 1px solid var(--ui-line);
+  margin-bottom: 4px;
+}
+#document-menu .design-links + .zoom {
+  margin-top: 4px;
+  border-top: 1px solid var(--ui-line);
+}
+#document-menu button:enabled:hover,
+.tools:has(:popover-open) :is(.design-toggle, .more-tools),
+.tools .design-toggle:hover,
+.tools .more-tools:hover {
+  color: var(--ui-blue-hover);
+  background: var(--ui-tint);
+}
+@media screen and (min-width: 961px) {
+  body:not(.previewing) .tools .design-toggle {
+    display: flex;
+    font: var(--ui-label);
+    font-size: 13px;
+    gap: 7px;
+    padding: 0 10px;
+    height: 40px;
+    color: var(--ui-text);
+    border-radius: var(--ui-radius-inner);
+  }
+  .design-toggle svg:first-child {
+    color: var(--ui-blue);
+  }
+  .design-toggle svg:last-child {
+    transform: rotate(90deg);
+    width: 14px;
+    color: var(--ui-muted);
+  }
+  #document-menu .design-links {
+    display: block;
+  }
+  .tools :is(.writing-trigger, .review-btn) {
+    padding-inline: 12px;
+    border-radius: var(--ui-radius-inner);
+  }
+  .tools .zoom {
+    gap: 4px;
+  }
+  .tools .zoom .scale {
+    font-variant-numeric: tabular-nums;
+  }
+}
+@media screen and (min-width: 761px) and (pointer: fine), screen and (min-width: 1025px) {
+  #format-dock.editing ~ .design-toggle,
+  #format-dock.editing ~ :is(.writing-trigger, .review-btn) span {
+    display: none;
+  }
+  body:not(.previewing) #format-dock.editing ~ .more-tools {
+    display: flex;
+  }
+  #format-dock.editing ~ :is(.more-tools, .writing-trigger, .review-btn) {
+    margin: 0;
+    padding: 0;
+    width: 34px;
+    min-height: 34px;
+    border-radius: var(--ui-radius-inner);
+    flex-shrink: 0;
+  }
+  #format-dock.editing ~ .writing-trigger {
+    margin-left: 10px;
+    position: relative;
+  }
+  #format-dock.editing ~ .writing-trigger::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    width: 1px;
+    height: 18px;
+    background: var(--ui-line);
+  }
+}
+
 @media screen {
   body:not(.previewing) #companion {
     display: block;
@@ -123,17 +243,6 @@
   #workspace .tools {
     gap: 6px;
   }
-  .tools .page-info {
-    margin: auto;
-    justify-content: center;
-    min-width: 0;
-  }
-  .tools .page-info svg {
-    display: none;
-  }
-  .tools .writing-trigger {
-    margin-left: 0;
-  }
   .tools .review-btn {
     color: var(--ui-teal);
     background: var(--ui-mint);
@@ -145,7 +254,6 @@
   .tools .review-btn:hover {
     background: #c3ece4;
   }
-  .design-links button,
   .phone-start > button {
     color: var(--ui-text);
     font: var(--ui-label);
@@ -155,13 +263,11 @@
     padding: 6px var(--s2);
     min-height: var(--ui-control-compact);
   }
-  .design-links svg,
   .phone-start > button svg {
     width: 16px;
     height: 16px;
     color: var(--ui-blue);
   }
-  .design-links button:hover,
   .phone-start > button:hover {
     background: var(--ui-tint);
     color: var(--ui-blue-hover);
@@ -179,7 +285,7 @@
     border-radius: var(--ui-radius-inner);
   }
   #sidebar .tabs {
-    margin: var(--s5) var(--s5) 0;
+    margin: var(--s4) var(--s5) 0;
   }
   #sidebar .tabs button {
     font: var(--ui-label);
@@ -191,7 +297,6 @@
     background: var(--ui-tint);
     box-shadow: inset 3px 0 var(--ui-blue);
   }
-  #controls #hint:first-child,
   .shared-note {
     background: var(--ui-canvas);
     color: var(--ui-text);
@@ -293,9 +398,6 @@
   }
 }
 @media screen and (min-width: 961px) {
-  body:not(.previewing) .design-links {
-    display: flex;
-  }
   .tools .zoom button {
     height: var(--ui-control-compact);
   }
@@ -305,17 +407,6 @@
   .tools :is(.writing-trigger, .review-btn) {
     min-height: var(--s10);
     font-size: 13px;
-  }
-  body:not(.previewing) #workspace .tools {
-    min-width: min(100%, 794px);
-  }
-  /* Leave space for “Halaman 10 dari 10” alongside the longer tool labels. */
-  .tools:lang(id) .design-links button {
-    padding-inline: var(--s1);
-    gap: var(--s1);
-  }
-  .tools:lang(id) .writing-trigger {
-    padding-inline: var(--s1);
   }
   body:not(.previewing) main > #companion {
     margin-top: 0;
@@ -333,15 +424,6 @@
   }
   .bar #preview {
     padding-inline: var(--s3);
-  }
-  .design-links button {
-    padding-inline: 6px;
-  }
-  .design-links svg {
-    display: none;
-  }
-  .tools .writing-trigger svg {
-    display: none;
   }
 }
 @media screen and (max-width: 960px) {
@@ -496,9 +578,6 @@
     color: var(--ui-blue-hover);
     box-shadow: inset 3px 0 var(--ui-blue);
   }
-  .tools .page-info {
-    white-space: nowrap;
-  }
   #sidebar > #companion {
     flex: 1;
     overflow: auto;
@@ -542,25 +621,6 @@
     padding-inline: 15px;
   }
 }
-@media screen and (min-width: 961px) and (max-width: 1110px),
-  screen and (min-width: 1240px) and (max-width: 1365px) {
-  .tools .page-info {
-    font-size: 11.5px;
-  }
-  .tools .writing-trigger span:first-of-type {
-    display: none;
-  }
-  .tools .writing-trigger span:last-child {
-    display: inline;
-  }
-  .design-links button {
-    padding-inline: 7px;
-  }
-  .tools .writing-trigger {
-    padding: 4px;
-  }
-}
-
 @media (pointer: coarse) {
   #controls .nav-row {
     grid-template-columns: 40px minmax(0, 1fr) 40px;

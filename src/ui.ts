@@ -47,20 +47,31 @@ export function choice(action: string, graphic: Icon, label: string, attrs = '')
   return `<button class="choice" type="button" data-action="${action}" ${attrs}>${icon(graphic)}${escape(label)}${icon('next')}</button>`
 }
 
-function sectionRows(items: Section[]) {
-  return items
-    .map((s) => {
-      const title = s.label || kinds[s.kind]
-      return `<div class="nav-row ${s.hidden ? 'muted' : ''}" data-id="${escape(s.id)}">
+function sectionList(data: Resume) {
+  // Number repeated headings in sidebar order across both columns. The stored
+  // section titles stay untouched, including when the user changes templates.
+  const key = (s: Section) => (s.label || kinds[s.kind]).trim().toLowerCase()
+  const next = new Map<string, number>()
+  for (const s of data.sections) {
+    const name = key(s)
+    next.set(name, next.has(name) ? 1 : 0)
+  }
+  function sectionRows(items: Section[]) {
+    return items
+      .map((s) => {
+        const name = key(s)
+        const n = next.get(name)!
+        if (n) next.set(name, n + 1)
+        const label = s.label || kinds[s.kind]
+        const title = label + (n ? ' ' + n : '')
+        return `<div class="nav-row ${s.hidden ? 'muted' : ''}" data-id="${escape(s.id)}">
       ${tool('section-menu', 'grip', 'Move or manage ' + title, 'data-handle')}
-      <button class="jump" data-action="jump">${icon(s.kind)}<span translate="no">${escape(title)}</span></button>
+      <button class="jump" data-action="jump">${icon(s.kind)}<span translate="no">${escape(label)}</span>${n ? ' <small>' + n + '</small>' : ''}</button>
       ${tool('visibility', s.hidden ? 'hidden' : 'eye', (s.hidden ? 'Show ' : 'Hide ') + title)}
     </div>`
-    })
-    .join('')
-}
-
-function sectionList(data: Resume) {
+      })
+      .join('')
+  }
   if (!isColumns(data.design.template)) return sectionRows(data.sections)
   return ['main', 'side']
     .map((column) => {
@@ -84,15 +95,12 @@ const letterLabels = {
 }
 const letterKeys = Object.keys(letterLabels) as (keyof Letter)[]
 export function contents(data: Resume, sample = false, cover = false, standalone = false) {
-  if (cover)
-    return `<div id="hint"><span>${icon('tip')}</span><p id="guide-text" role="status">Select a field to edit it. Empty fields disappear in Preview and your PDF.</p>${tool('dismiss', 'x', 'Dismiss tip')}</div>
-    <button class="btn wide" data-action="letter">${icon('back')}${standalone ? 'My documents' : 'Back to resume'}</button><h2>Cover letter</h2>
+  const content = cover
+    ? `<button class="btn wide" data-action="letter">${icon('back')}${standalone ? 'My documents' : 'Back to resume'}</button><h2>Cover letter</h2>
     <p class="fine">${standalone ? 'This letter has its own contact details and design.' : 'Personal details and design are shared with your resume. Download each document separately.'}</p>
     ${letterKeys.map((key) => choice('letter-field', 'line', letterLabels[key], 'data-target="letter.' + key + '"')).join('')}
     ${choice('letter-plan', 'pencil', 'Plan your letter')}`
-
-  const hint = `<div id="hint"><span>${icon('tip')}</span><p><span id="guide-text" role="status">${sample ? 'Try editing this example, or start yours without the sample text or photo.' : 'Select a field to edit it. Empty fields disappear in Preview and your PDF.'}</span>${sample ? '<button data-action="blank">Start with a blank resume</button>' : '<small id="next-hint" hidden>Enter for the next field</small>'}</p>${tool('dismiss', 'x', 'Dismiss tip')}</div>`
-  return `${sample ? '' : hint}<h2>Resume sections</h2>
+    : `<h2>Resume sections</h2>
     <div class="section-list">
       <div class="nav-row" data-id="profile">
         <span class="fixed"></span>
@@ -102,8 +110,15 @@ export function contents(data: Resume, sample = false, cover = false, standalone
       ${sectionList(data)}
     </div>
     <button class="add-section ui-button" data-action="add-section">${icon('plus')}Add section</button>
-    <button class="add-letter ui-button ui-quiet" data-action="letter">${icon('email')}Cover letter${icon('next')}</button>
-    ${sample ? hint : ''}`
+    <button class="add-letter ui-button ui-quiet" data-action="letter">${icon('email')}Cover letter${icon('next')}</button>`
+  const example = sample && !cover
+  const detail = cover
+    ? ''
+    : example
+      ? '<button data-action="blank">Start with a blank resume</button>'
+      : '<small id="next-hint" hidden>Enter for the next field</small>'
+  return `<div class="content-links">${content}</div>
+    <div id="hint"><span>${icon('tip')}</span><p><span id="guide-text" role="status">${example ? 'Try editing this example, or start yours without the sample text or photo.' : 'Select a field to edit it. Empty fields disappear in Preview and your PDF.'}</span>${detail}</p>${tool('dismiss', 'x', 'Dismiss tip')}</div>`
 }
 
 export const colors = {

@@ -18,6 +18,7 @@ test('Compact uses the real type scale and fits the available height independent
 }) => {
   await page.goto('/editor/?start=blank')
   await page.locator('[data-action=start-work]').click()
+  await page.locator('.more-tools').click()
   await page.locator('.zoom [data-action=in]').click()
   await page.locator('.tabs [data-action=design]').click()
   const sheet = page.locator('.sheet').first()

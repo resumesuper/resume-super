@@ -51,6 +51,7 @@ import './workbench.css'
 import './page-controls.css'
 import './touch.css'
 import './editing.css'
+import './sidebar.css'
 import { readCaret, restoreCaret, type Caret } from './selection'
 
 type EditorPosition = { cover: boolean; field: string; caret?: Caret; top: number; left: number }
@@ -959,6 +960,7 @@ document.addEventListener('keydown', (e) => {
     return
   }
   if (e.key === 'Escape') {
+    if ($('#document-menu:popover-open')) return
     if (CSS.supports('selector(select:open)') && document.querySelector('select:open')) return
     if (cancelDrag) return cancelDrag()
     if (workspace.inert) closePanel()
@@ -1951,6 +1953,17 @@ async function download(word = false, name = exportName(), standard = false) {
 resize()
 installGuidance(() => data)
 function installInputs() {
+  const menu = $('#document-menu')
+  menu.addEventListener('beforetoggle', (event) => {
+    if ((event as ToggleEvent).newState === 'closed') return
+    const rect = $('.tools').getBoundingClientRect()
+    menu.style.setProperty('--menu-y', rect.bottom - 5 + 'px')
+    menu.style.setProperty('--menu-x', ($('#format-dock.editing') ? rect.right : rect.left) + 'px')
+  })
+  window.addEventListener('resize', () => menu.hidePopover())
+  menu.onclick = (e) => {
+    if ((e.target as Element).closest('[data-shortcut]')) menu.hidePopover()
+  }
   inputs.installBulletHelp(closePanel)
   inputs.desktopFormat(
     (field, caret, runs, value) => {

@@ -1,12 +1,8 @@
 import type { Resume } from './model'
-import { $, icon } from './ui'
+import { $ } from './ui'
 import './guidance.css'
 
 export function installGuidance(get: () => Resume) {
-  $('.review-btn').insertAdjacentHTML(
-    'beforebegin',
-    `<button class="writing-trigger" type="button" data-writing-help aria-haspopup="dialog" aria-keyshortcuts="F1" title="Writing help (F1)">${icon('tip')}<span>Writing help</span><span>Examples</span></button>`,
-  )
   let last: HTMLElement | undefined
   $('#resume').addEventListener('focusin', (event) => {
     const target = event.target as HTMLElement

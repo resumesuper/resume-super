@@ -4,6 +4,7 @@ import { $ } from './ui'
 import { readCaret, type Caret } from './selection'
 import { t } from './locale'
 
+export const phoneLayout = matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 1024px)')
 export type Control = HTMLInputElement | HTMLTextAreaElement
 export type Commit = (field: HTMLElement, caret: Caret, runs: Mark[], text?: string) => void
 export type Command = (field: HTMLElement, action: string) => void
@@ -52,8 +53,8 @@ export function desktopFormat(
   toast: (message: string) => void,
 ) {
   const root = $('#resume')
-  function start() {
-    if (!$('#format-dock').offsetWidth) return
+  function start(e: FocusEvent) {
+    if (phoneLayout.matches || !(e.target as HTMLElement).isContentEditable) return
     root.removeEventListener('focusin', start)
     const ready = import('./format')
       .then(({ mountDesktop }) => mountDesktop(commit, command, toast))

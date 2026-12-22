@@ -30,7 +30,7 @@
   margin-left: auto;
   width: 16px;
 }
-#controls > .wide[data-action='letter'] {
+#controls .wide[data-action='letter'] {
   margin-bottom: 20px;
 }
 .letter-nav {
@@ -186,31 +186,38 @@
     display: none !important;
   }
 }
-.foot [data-action='language'] {
-  border: 1px solid var(--ui-line);
-  border-radius: var(--ui-radius-inner);
-  min-height: var(--ui-control-compact);
-  gap: var(--s1);
-  padding: 0 var(--s2);
-  font-size: 12px;
-  font-weight: 600;
-}
-.foot [data-action='language'] svg {
-  width: 16px;
-}
 .foot {
-  padding: var(--s3) var(--s2) var(--s3) var(--s4);
+  padding: 5px 12px;
   color: var(--ui-muted);
+  gap: var(--s1);
 }
 .foot button {
   min-height: var(--ui-control-height);
-}
-.foot [data-action='help'] {
+  min-width: var(--ui-control-height);
+  border-radius: var(--ui-radius-inner);
   gap: 6px;
 }
-@media (pointer: coarse) {
-  .foot [data-action='language'] {
-    min-height: var(--ui-control-height);
+.foot [data-action='help'] {
+  padding-inline: 8px;
+  margin-right: auto;
+}
+.foot [data-action='language'] {
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.foot button svg {
+  width: 17px;
+}
+.foot button:hover {
+  background: var(--ui-canvas);
+}
+@media (max-height: 720px) {
+  #sidebar .tabs.ui-tabs {
+    margin-top: 12px;
+  }
+  .foot {
+    padding-block: 2px;
   }
 }
 :lang(id) #touch-editor footer {

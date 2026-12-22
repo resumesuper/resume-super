@@ -2,7 +2,7 @@ import { $, fields, icon } from './ui'
 import { covers, marks, toggle, type Effect } from './marks'
 import { readCaret, restoreCaret, type Caret } from './selection'
 import { linkDialog } from './link'
-import { typing, type Control, type Command, type Commit } from './format-input'
+import { typing, phoneLayout, type Control, type Command, type Commit } from './format-input'
 import type { Mark } from './model'
 
 type Edit = {
@@ -235,10 +235,11 @@ export function mountDesktop(commit: Commit, command: Command, fail: (message: s
   bar.id = 'selection-tools'
   const commands = document.createElement('div')
   commands.className = 'record-commands'
-  const name = document.createElement('span')
-  name.className = 'active-field'
-  name.setAttribute('translate', 'no')
-  dock.append(bar, name, commands)
+  dock.append(bar, commands)
+  const rail = $('.tools')
+  const menu = $('#document-menu')
+  const secondary = $('.record-actions')
+  const zoom = $('.zoom')
   let active: HTMLElement | undefined
   let frozen: Caret | undefined
   function edit(): Edit | undefined {
@@ -266,7 +267,12 @@ export function mountDesktop(commit: Commit, command: Command, fail: (message: s
   const tools = toolbar(bar, edit, false, fail)
   function sync() {
     const field = document.activeElement
-    if (!(field instanceof HTMLElement) || !field.matches('#resume:not(.preview) .field:read-write')) return
+    if (
+      phoneLayout.matches ||
+      !(field instanceof HTMLElement) ||
+      !field.matches('#resume:not(.preview) .field:read-write')
+    )
+      return
     if (active !== field) {
       if (active) typing.delete(active)
       active = field
@@ -274,33 +280,32 @@ export function mountDesktop(commit: Commit, command: Command, fail: (message: s
       const record = field.closest<HTMLElement>('.record')
       const section = field.closest('.part')
       const entry = record?.querySelector('.entry-head')
-      name.textContent = field.dataset.hint ?? ''
-      const quick = (action: string, title: string, glyph: Parameters<typeof icon>[0], label = false) =>
-        `<button type="button" data-entry-command="${action}" aria-label="${title}" title="${title}">${icon(glyph)}${label ? '<span>' + title + '</span>' : ''}</button>`
+      const quick = (action: string, title: string, glyph: Parameters<typeof icon>[0]) =>
+        `<button type="button" data-entry-command="${action}" aria-label="${title}" title="${title}">${icon(glyph)}<span>${title}</span></button>`
       commands.innerHTML =
-        (!entry ? '' : quick('add-line', 'Add bullet', 'line', true)) +
-        (section?.querySelector('[data-action=add-entry]')
-          ? quick('add-entry', 'Add entry', 'plus', true)
-          : '') +
-        (!entry
-          ? ''
-          : (record!.previousElementSibling?.matches('.record')
-              ? quick('entry-up', 'Move entry up', 'up')
-              : '') +
-            (record!.nextElementSibling?.matches('.record')
-              ? quick('entry-down', 'Move entry down', 'down')
-              : '') +
-            quick('duplicate-entry', 'Duplicate entry', 'copy'))
+        (!entry ? '' : quick('add-line', 'Add bullet', 'line')) +
+        (section?.querySelector('[data-action=add-entry]') ? quick('add-entry', 'Add entry', 'plus') : '')
+      secondary.innerHTML = !entry
+        ? ''
+        : (record!.previousElementSibling?.matches('.record')
+            ? quick('entry-up', 'Move entry up', 'up')
+            : '') +
+          (record!.nextElementSibling?.matches('.record')
+            ? quick('entry-down', 'Move entry down', 'down')
+            : '') +
+          quick('duplicate-entry', 'Duplicate entry', 'copy')
+      dock.classList.add('editing')
+      if (!menu.contains(zoom)) menu.append(zoom)
     }
-    dock.classList.add('editing')
     tools.refresh()
     for (const b of dock.querySelectorAll('button')) b.tabIndex = -1
   }
   commands.onmousedown = (e) => e.preventDefault()
-  commands.onclick = (e) => {
+  commands.onclick = secondary.onclick = (e) => {
     const b = (e.target as Element).closest<HTMLElement>('[data-entry-command]')
     if (!b || !active) return
     const field = active
+    if (menu.matches(':popover-open')) menu.hidePopover()
     edit()?.restore()
     command(field, b.dataset.entryCommand!)
   }
@@ -313,7 +318,7 @@ export function mountDesktop(commit: Commit, command: Command, fail: (message: s
     if (
       !active ||
       e.target === active ||
-      dock.contains(e.target as Node) ||
+      rail.contains(e.target as Node) ||
       (e.target as Element).closest('dialog')
     )
       return
@@ -323,8 +328,22 @@ export function mountDesktop(commit: Commit, command: Command, fail: (message: s
     if (active) typing.delete(active)
     active = undefined
     frozen = undefined
+    if (menu.matches(':popover-open')) menu.hidePopover()
+    if (menu.contains(zoom)) rail.append(zoom)
+    secondary.replaceChildren()
     dock.classList.remove('editing')
   }
+  phoneLayout.addEventListener('change', () => (phoneLayout.matches ? reset() : sync()))
+  // Keep the same hit areas through a click, including browsers where
+  // pointer activation of a button does not itself move focus.
+  rail.addEventListener('mousedown', (e) => {
+    if (!active || dock.contains(e.target as Node)) return
+    const button = (e.target as Element).closest('button')
+    if (button && !button.matches('[data-writing-help]')) {
+      e.preventDefault()
+      button.focus({ preventScroll: true })
+    }
+  })
   // A redraw can detach the active field without a blur event.
   new MutationObserver(() => {
     if (active && !active.isConnected) reset()
@@ -340,8 +359,9 @@ export function mountDesktop(commit: Commit, command: Command, fail: (message: s
           reset()
       })
   })
-  dock.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' || e.key === 'Tab') {
+  rail.addEventListener('keydown', (e) => {
+    if (!active || menu.matches(':popover-open')) return
+    if (e.key === 'Escape' || (e.key === 'Tab' && dock.contains(e.target as Node))) {
       e.stopPropagation()
       e.preventDefault()
       edit()?.restore()
@@ -349,7 +369,7 @@ export function mountDesktop(commit: Commit, command: Command, fail: (message: s
     }
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return
     e.preventDefault()
-    const buttons = Array.from(dock.querySelectorAll('button:enabled')).filter(
+    const buttons = Array.from(rail.querySelectorAll('button:enabled')).filter(
       (b) => b.getClientRects().length,
     ) as HTMLButtonElement[]
     const i = buttons.indexOf(document.activeElement as HTMLButtonElement)

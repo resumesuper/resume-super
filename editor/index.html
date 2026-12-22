@@ -140,7 +140,9 @@
         </nav>
         <div id="controls"></div>
         <div class="foot">
-          <button data-action="help"><i data-icon="help"></i>Help &amp; shortcuts</button>
+          <button data-action="help" title="Help &amp; shortcuts" aria-label="Help &amp; shortcuts">
+            <i data-icon="help"></i>Help
+          </button>
           <button type="button" data-action="language" title="Language" aria-label="Language">
             <i data-icon="language"></i><span>EN</span>
           </button>
@@ -169,15 +171,42 @@
             >
               <i data-icon="panel"></i>Tools
             </button>
-            <div class="design-links">
-              <button data-shortcut="templates" aria-haspopup="dialog">
-                <i data-icon="content"></i>Templates
-              </button>
-              <button data-shortcut="fonts"><i data-icon="font"></i>Fonts</button>
-              <button data-shortcut="layout"><i data-icon="settings"></i>Layout</button>
+            <div id="format-dock"></div>
+            <button class="design-toggle" popovertarget="document-menu" aria-label="Design shortcuts">
+              <i data-icon="design"></i>Design<i data-icon="next"></i>
+            </button>
+            <button
+              class="writing-trigger"
+              type="button"
+              data-writing-help
+              aria-haspopup="dialog"
+              aria-label="Writing help"
+              aria-keyshortcuts="F1"
+              title="Writing help (F1)"
+            >
+              <i data-icon="tip"></i><span>Writing help</span><span>Examples</span>
+            </button>
+            <button class="review-btn" data-action="review" title="Review" aria-label="Review">
+              <i data-icon="review"></i><span>Review</span>
+            </button>
+            <button
+              class="more-tools"
+              popovertarget="document-menu"
+              title="More tools"
+              aria-label="More tools"
+            >
+              <i data-icon="more"></i>
+            </button>
+            <div id="document-menu" popover>
+              <div class="record-actions"></div>
+              <div class="design-links">
+                <button data-shortcut="templates" aria-haspopup="dialog">
+                  <i data-icon="content"></i>Templates
+                </button>
+                <button data-shortcut="fonts"><i data-icon="font"></i>Fonts</button>
+                <button data-shortcut="layout"><i data-icon="settings"></i>Layout</button>
+              </div>
             </div>
-            <span class="page-info"><i data-icon="page"></i><span id="page-count">Page 1 of 1</span></span>
-            <button class="review-btn" data-action="review"><i data-icon="review"></i>Review</button>
             <div class="zoom">
               <button class="icon-btn" data-action="out" aria-label="Zoom out" title="Zoom out">
                 <i data-icon="minus"></i>
@@ -193,10 +222,6 @@
                 <i data-icon="fit"></i>
               </button>
             </div>
-          </div>
-          <div id="format-dock">
-            <span class="format-intro"><i data-icon="textStyle"></i>Click a field to format text</span
-            ><kbd>Alt + F10</kbd>
           </div>
         </div>
         <div class="letter-nav">
@@ -225,6 +250,7 @@
             <article id="resume" aria-label="Editable resume"></article>
           </div>
         </div>
+        <div class="page-info"><span id="page-count">Page 1 of 1</span></div>
         <button class="btn review-end" data-action="review-end">
           <i data-icon="review"></i><span>Review resume</span>
         </button>

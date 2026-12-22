@@ -407,9 +407,6 @@ h2 {
 }
 .foot {
   margin-top: auto;
-  padding: 15px 20px 15px 24px;
-  color: #5c697e;
-  justify-content: space-between;
   border-top: 1px solid var(--border);
   font-size: 13px;
 }
@@ -428,26 +425,17 @@ h2 {
   scroll-padding-bottom: 8px;
 }
 .tools {
-  margin: 0 auto;
-  width: min(100%, 794px);
-  min-width: min(100%, 440px);
   height: 62px;
-  justify-content: space-between;
-  color: #586781;
-  font-weight: 500;
+  justify-content: flex-start;
+  color: var(--ui-muted);
   font-size: 13px;
-  position: sticky;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  background-color: #f0f3f8;
 }
 .page-info {
-  gap: 8px;
-  font-size: 12.5px;
-}
-.page-info svg {
-  width: 16px;
+  justify-content: center;
+  color: var(--ui-muted);
+  font: var(--ui-caption);
+  font-variant-numeric: tabular-nums;
+  padding-top: 12px;
 }
 .zoom {
   gap: 3px;
@@ -718,9 +706,6 @@ body.previewing .history,
 body.previewing .mobile-tools {
   display: none;
 }
-body.previewing .page-info {
-  display: flex;
-}
 .swatches {
   display: flex;
   gap: 10px;
@@ -932,9 +917,6 @@ dialog .choice:disabled {
     height: 34px;
     padding-right: 5px;
   }
-  .page-info {
-    display: none;
-  }
   .title-area {
     gap: 10px;
   }
@@ -1054,6 +1036,7 @@ dialog .choice:disabled {
   .bar,
   #sidebar,
   .tools,
+  .page-info,
   .review-end,
   #toast,
   dialog {

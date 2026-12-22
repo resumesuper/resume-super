@@ -1,0 +1,86 @@
+/* Keep sidebar-only numbering out of the headings on the page. */
+#controls .content-links h2 {
+  color: var(--ui-muted);
+  font: 600 13px/1.45 var(--ui-font);
+  letter-spacing: 0;
+  margin-bottom: var(--s2);
+}
+.jump small {
+  flex: none;
+  min-width: 20px;
+  padding: 0 var(--s1);
+  border-radius: 6px;
+  text-align: center;
+  font: 600 12px/20px var(--ui-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-muted);
+  background: var(--ui-canvas);
+}
+.jump[aria-current] small {
+  background: var(--ui-surface);
+  color: inherit;
+}
+
+/* Hide just the dots. Keep the handle's hit area and tab stop in place. */
+@media (min-width: 961px) and (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  .nav-row:not(:hover, :focus-within, .drag, .before, .after) [data-handle] svg {
+    opacity: 0;
+  }
+}
+#controls #hint {
+  padding: var(--s3);
+  gap: var(--s2);
+  border-radius: var(--ui-radius);
+  margin-top: var(--s3);
+  overflow-wrap: anywhere;
+  background: var(--ui-canvas);
+  color: var(--ui-text);
+  line-height: 1.45;
+}
+#hint > span svg {
+  color: #895009;
+  fill: #ffdf8c;
+}
+#hint .icon-btn:hover {
+  background: var(--ui-tint);
+}
+.content-links .add-letter {
+  margin-bottom: 0;
+}
+
+/* Keep guidance below the controls and visible while browsing a long list.
+   Narrow drawers and very short windows use one continuous scroll area. */
+@media screen and (min-width: 961px) and (min-height: 600px) {
+  #controls:has(> #hint) {
+    display: flex;
+    flex-direction: column;
+    padding-block: 0 var(--s4);
+  }
+  #controls:has(> #hint) .content-links {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: thin;
+    margin-inline: calc(-1 * var(--s3));
+    padding: var(--s5) var(--s3) var(--s2);
+  }
+}
+@media screen and (min-width: 961px) and (max-height: 800px) and (pointer: fine) {
+  #controls:has(> #hint) .content-links {
+    padding-top: var(--s4);
+  }
+  .section-list,
+  .column-group {
+    gap: 2px;
+  }
+  .nav-row,
+  .jump {
+    min-height: var(--s10);
+  }
+  .add-section {
+    margin-top: var(--s3);
+  }
+  .content-links .add-letter {
+    margin-top: var(--s1);
+  }
+}

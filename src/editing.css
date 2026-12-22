@@ -13,10 +13,6 @@
     background: var(--ui-canvas);
     z-index: 3;
   }
-  .canvas-rail > .tools {
-    position: static;
-    width: 100%;
-  }
   #resume:not(.preview) .field {
     --rule-ink: var(--field-line, var(--ui-blue));
     border-radius: 0;
@@ -73,50 +69,18 @@
     }
   }
   @media (min-width: 761px) and (pointer: fine), (min-width: 1025px) {
-    body:not(.previewing) #workspace {
-      scroll-padding-top: 118px;
-    }
-    body:not(.previewing) #format-dock {
-      box-sizing: border-box;
+    body:not(.previewing) #format-dock.editing {
       display: flex;
       align-items: center;
-      color: var(--ui-muted);
-      gap: 8px;
-      height: 48px;
-      padding: 4px 10px;
-      border: 1px solid var(--ui-line);
-      border-radius: 10px 10px 0 0;
-      background: var(--ui-surface);
-      font: var(--ui-label);
-      font-size: 12px;
+      flex: 1;
+      min-width: 0;
+      justify-content: space-between;
       container-type: inline-size;
-    }
-    #format-dock .format-intro {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    #format-dock kbd {
-      font: inherit;
-      margin-left: auto;
-      border: 1px solid var(--ui-line);
-      border-radius: 5px;
-      padding: 3px 6px;
-    }
-    #format-dock.editing :is(.format-intro, kbd),
-    #format-dock:not(.editing) :is(#selection-tools, .active-field, .record-commands) {
-      display: none;
     }
     #format-dock svg,
     .format-bar svg {
       width: 17px;
       height: 17px;
-    }
-    #format-dock .active-field {
-      margin-inline: auto;
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
     }
     #selection-tools,
     .record-commands {
@@ -169,9 +133,13 @@
     .record-commands button:has(span):hover {
       background: #dfeaff;
     }
-    @container (max-width:730px) {
-      .record-commands button span,
+    @container (max-width:535px) {
       #selection-tools .smart-trigger span {
+        display: none;
+      }
+    }
+    @container (max-width:635px) {
+      .record-commands button span {
         display: none;
       }
       #selection-tools button,

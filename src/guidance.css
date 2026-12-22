@@ -1,9 +1,5 @@
 /* Help stays outside the editable canvas and all print and export paths. */
-#workspace .tools {
-  min-width: min(100%, 540px);
-}
 .writing-trigger {
-  margin-left: auto;
   min-height: var(--ui-control-compact);
   border-radius: var(--ui-radius);
   color: var(--ui-text);
