@@ -42,7 +42,6 @@
   font-size: 14px;
   line-height: 1.45;
 }
-.demo-person,
 .demo-job {
   display: flex;
   align-items: baseline;
@@ -50,9 +49,22 @@
   flex-wrap: wrap;
   gap: var(--s1) var(--s3);
 }
+/* Reserve Graduate's two lines in every design so the controls stay put. */
+.demo-person {
+  --name-size: clamp(22px, 2vw, 28px);
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  gap: var(--s1) var(--s3);
+  min-height: calc(1.2 * var(--name-size) + var(--s1) + 1lh);
+  align-content: center;
+  align-items: center;
+  margin-inline: -8px;
+  padding-inline: 8px;
+}
 [data-demo-name] {
   margin: 0;
-  font-size: clamp(22px, 2vw, 28px);
+  font-size: var(--name-size);
   letter-spacing: -0.045em;
   line-height: 1.2;
   color: var(--ui-ink);
@@ -65,9 +77,10 @@
   display: flex;
   align-items: center;
   gap: var(--s3);
-  margin: var(--s5) 0 var(--s2);
+  margin: var(--s3) 0 var(--s2);
   color: var(--ui-blue);
   font-size: 13px;
+  line-height: 1.5rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -82,12 +95,10 @@
   font-size: 15px;
 }
 [data-demo-paper][data-template='graduate'] .demo-person {
-  flex-direction: column;
-  align-items: center;
+  grid-template-columns: 1fr;
+  justify-items: center;
 }
 [data-demo-paper][data-template='studio'] .demo-person {
-  margin: -10px -10px 0;
-  padding: 10px;
   border-radius: var(--ui-radius-inner);
   background: var(--ui-tint);
 }
@@ -131,10 +142,9 @@
 .demo-entry textarea {
   display: block;
   width: 100%;
-  field-sizing: content;
   resize: vertical;
   padding-right: 38px;
-  min-height: calc(3em + 20px);
+  min-height: calc(2lh + 20px);
   max-height: 13em;
   background: #f0fbf8;
   border-color: #39877b;
@@ -147,6 +157,8 @@
   color: var(--ui-teal);
 }
 [data-demo-preview] {
+  contain: size;
+  overflow: auto;
   padding-left: 1.2em;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -158,13 +170,15 @@
   left: 0;
 }
 .demo-actions {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(12.5em, 54%);
   align-items: center;
   gap: var(--s2);
   margin-top: var(--s3);
 }
 [data-demo-improve] {
+  max-width: 9em;
+  text-align: left;
   min-height: var(--ui-control-height);
   color: var(--ui-teal);
   font: var(--ui-label);
@@ -174,7 +188,7 @@
   text-underline-offset: 4px;
 }
 [data-demo-toggle] {
-  margin-left: auto;
+  grid-column: 2;
   padding-inline: var(--s3);
 }
 [data-demo-status] {
@@ -227,20 +241,24 @@
     font-size: 14px;
   }
   [data-demo-paper] {
-    padding: var(--s4);
+    padding: var(--s4) var(--s3);
     font-size: 13px;
   }
-  [data-demo-paper] h4 {
-    margin-top: var(--s4);
+  .demo-entry textarea {
+    min-height: calc(3lh + 20px);
   }
   [data-demo-start] {
     justify-self: stretch;
+  }
+  .demo-actions {
+    grid-template-columns: minmax(0, 1fr) min(10.25em, 52%);
+    gap: var(--s1);
   }
   .demo-actions button {
     font-size: 13px;
   }
   [data-demo-toggle] {
-    padding-inline: var(--s2);
+    padding-inline: var(--s1);
   }
   [data-demo-toggle] svg {
     display: none;

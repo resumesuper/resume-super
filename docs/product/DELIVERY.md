@@ -6,6 +6,14 @@
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
+## Stable homepage example
+
+At 1440px, switching from Classic to Graduate in [Try editing a resume](http://127.0.0.1:5173/#how-it-works) moved the design controls by 14px and the editable line by 29px. The [sample](../../src/home/demo.css) now reserves the two-line header and uses the same space for each heading, edit and preview. Long text scrolls inside the field or preview. The field still resizes manually. Tapping the sample controls no longer focuses the text field. Keyboard activation keeps the shortcut back to the field.
+
+In isolated Chrome sessions, clicks and emulated taps across 12 widths from 320px to 1440px in both languages produced no measurable movement in 13 tracked boxes, including the start link and the next section. The [layout checks](../../tests/home-demo.spec.ts) include switching designs after resizing, trying and undoing an example and returning from preview. The [preview checks](../../tests/home-preview.spec.ts) include keyboard scrolling through a 160-character line. The [download tests](../../tests/home-download.spec.ts) cover both languages on desktop and emulated phones. Local measurements and screenshots live in `tmp/stable-demo/`. Physical phone keyboards remain untested.
+
+`npm run verify` passed formatting, the build, 468 Chrome tests and 528 WebKit and Firefox tests. The homepage loaded 34,045 gzip bytes of initial JavaScript in both languages.
+
 ## Template scale and comparison
 
 The first 40 designs used enlarged writing prompts in the picker and full preview of an empty draft. At full A4 width, Compact's body prompts appeared at about 33px. The [guide generator](../../scripts/layout-guides.mjs) now measures them at the editor's 15px body size and 32.85px name size. It rebuilt 160 English and Indonesian resume and letter illustrations. The 42 specialist designs already used measured pages. All 328 guides share the default 794 × 1123 A4 coordinate system. Fallback fonts and default settings make these illustrations approximate. Open a design with your own text to check custom fonts, US Letter and page breaks.

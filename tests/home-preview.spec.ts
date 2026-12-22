@@ -33,7 +33,11 @@ test('practice previews the chosen design and typed text in place without downlo
   const unbroken = 'W'.repeat(160)
   await line.fill(unbroken)
   await toggle.click()
+  expect(await position()).toBe(top)
   await expect(preview).toHaveText(unbroken)
+  await expect(preview).toHaveAttribute('tabindex', '0')
+  await preview.press('End')
+  await expect.poll(() => preview.evaluate((el) => el.scrollTop)).toBeGreaterThan(0)
   expect(
     await demo.evaluate(
       (el) => el.scrollWidth <= el.clientWidth && !el.getAnimations({ subtree: true }).length,

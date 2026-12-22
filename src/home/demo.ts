@@ -66,20 +66,22 @@ export function initDemo(root: HTMLElement, language: 'en' | 'id') {
     improve.hidden = active
     finished.textContent = active ? line.value.trim() : ''
     finished.hidden = !finished.textContent
+    if (active) finished.tabIndex = finished.scrollHeight > finished.clientHeight ? 0 : -1
     toggle.querySelector('span')!.textContent = active
       ? copy('Back to editing', 'Kembali mengedit')
       : copy('Preview resume', 'Pratinjau CV')
     toggle.querySelectorAll('svg')[0].toggleAttribute('hidden', active)
     toggle.querySelectorAll('svg')[1].toggleAttribute('hidden', !active)
   }
-  function switchMode() {
+  function switchMode(focusLine = true) {
     preview(!practice.preview)
     status.textContent = practice.preview
       ? copy('Resume preview shown.', 'Pratinjau CV ditampilkan.')
       : copy('You can edit the example again.', 'Contoh bisa diedit lagi.')
-    if (!practice.preview) line.focus()
+    if (!practice.preview && focusLine) line.focus({ preventScroll: true })
   }
-  toggle.onclick = switchMode
+  // Keep taps on the controls from pulling up a phone keyboard mid-comparison.
+  toggle.onclick = (event) => switchMode(event.detail === 0)
   root.onkeydown = (event) => {
     if (event.key === 'Escape' && practice.preview) switchMode()
   }
@@ -105,11 +107,13 @@ export function initDemo(root: HTMLElement, language: 'en' | 'id') {
     line.value = practice.example ? stronger : (practice.custom ?? original)
     update()
   }
-  improve.onclick = () => {
+  improve.onclick = (event) => {
     practice.example = !practice.example
     showPractice()
-    line.focus({ preventScroll: true })
-    line.select()
+    if (event.detail === 0) {
+      line.focus({ preventScroll: true })
+      line.select()
+    }
   }
   line.oninput = () => {
     practice.custom = line.value

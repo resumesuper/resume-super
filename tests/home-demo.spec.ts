@@ -1,5 +1,54 @@
 import { expect, test } from '@playwright/test'
 
+for (const language of ['en', 'id']) {
+  test(`practice controls stay in place across designs, examples and preview in ${language}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.addInitScript((lang) => localStorage.setItem('resumesuper:language', lang), language)
+    await page.goto('/#how-it-works')
+    const demo = page.locator('#how-it-works')
+    const line = demo.getByRole('textbox')
+    await expect(line).toBeVisible()
+    await page.evaluate(() => document.fonts.ready)
+    const layout = () =>
+      page.evaluate(() =>
+        Array.from(
+          document.querySelectorAll(
+            '#how-it-works, .demo-controls, [data-demo-start], [data-demo-paper], .demo-job, .demo-modes, [data-demo-toggle], #ai',
+          ),
+          (el) => {
+            const { x, y, width, height } = el.getBoundingClientRect()
+            return [x, y + scrollY, width, height].map(Math.round)
+          },
+        ),
+      )
+    for (const width of [1440, 801, 390, 320]) {
+      await page.setViewportSize({ width, height: 840 })
+      await demo.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+      const initial = await layout()
+      const top = await page.evaluate(() => scrollY)
+      for (const action of [
+        'design=graduate',
+        'design=studio',
+        'improve',
+        'toggle',
+        'design=classic',
+        'toggle',
+        'improve',
+      ]) {
+        await demo.locator(`[data-demo-${action}]`).click()
+        expect(await layout(), `${width}px, ${action}`).toEqual(initial)
+        expect(await page.evaluate(() => scrollY)).toBe(top)
+        if (action === 'improve') {
+          await expect(line).not.toBeFocused()
+          expect(await line.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1)
+        }
+      }
+    }
+  })
+}
+
 test('the practice editor sends only a template choice to the real editor', async ({ page }) => {
   const marker = 'FictionalPracticeBullet'
   const events: string[] = []
