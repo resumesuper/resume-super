@@ -296,14 +296,17 @@ summary::-webkit-details-marker {
   display: none;
 }
 summary:after {
-  content: '+' / '';
-  font-size: 26px;
-  line-height: 1;
-  color: var(--ui-teal);
-  font-weight: 500;
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  margin-right: var(--s1);
+  transform: translateY(-2.5px) rotate(45deg);
 }
 details[open] summary:after {
-  content: '−' / '';
+  transform: translateY(2.5px) rotate(225deg);
 }
 details[open] summary,
 summary:hover {
@@ -324,6 +327,9 @@ details p {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  summary:after {
+    transition: transform 0.22s;
+  }
   html,
   #gallery {
     scroll-behavior: smooth;

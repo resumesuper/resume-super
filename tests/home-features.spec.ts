@@ -315,6 +315,33 @@ test('choosing a different job only changes the example copy, including after sw
   await expect(original.first()).toHaveText('Tutor')
 })
 
+test('homepage questions use a single centered chevron without underlining the icon on hover', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#free')
+  await page.evaluate(() => document.fonts.ready)
+  const summaries = page.locator('.essentials summary, #faq summary')
+  await expect(summaries).toHaveCount(12)
+  for (const summary of await summaries.all()) {
+    const marker = () =>
+      summary.evaluate((el) => {
+        const icon = getComputedStyle(el, '::after')
+        return { content: icon.content, direction: icon.transform, height: el.clientHeight }
+      })
+    await summary.hover()
+    await expect(summary).toHaveCSS('text-decoration-line', 'none')
+    await expect(summary).toHaveCSS('align-items', 'center')
+    const closed = await marker()
+    await summary.click()
+    const open = await marker()
+    expect(closed.content).toBe('""')
+    expect(open.content).toBe('""')
+    expect(open.direction).not.toBe(closed.direction)
+    expect(open.height).toBe(closed.height)
+  }
+})
+
 test('file guidance and ResumeSuper help point to app actions without offering fictional downloads', async ({
   page,
 }) => {

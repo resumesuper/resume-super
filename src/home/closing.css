@@ -48,7 +48,7 @@
   padding: var(--s2) 0;
 }
 .essentials summary:hover {
-  text-decoration: underline;
+  color: #00574c;
 }
 .essentials details p {
   margin: 0;
@@ -167,19 +167,6 @@
   letter-spacing: -0.02em;
   min-height: 58px;
   gap: 14px;
-}
-.questions summary:after {
-  content: '';
-  flex: none;
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
-  width: 9px;
-  height: 9px;
-  margin-right: var(--s1);
-  transform: translateY(-2px) rotate(45deg);
-}
-.questions details[open] summary:after {
-  transform: translateY(3px) rotate(225deg);
 }
 .questions p {
   margin: 0;
@@ -306,9 +293,6 @@ footer a:hover {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .questions summary:after {
-    transition: transform 0.22s;
-  }
   .questions details[open] p {
     animation: tour-lift 0.24s ease-out;
   }

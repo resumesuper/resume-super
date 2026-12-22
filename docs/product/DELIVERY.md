@@ -6,6 +6,12 @@
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
+## Homepage question indicators
+
+Hovering over [PDF or Word](http://127.0.0.1:5173/#free) or [moving a draft](http://127.0.0.1:5173/#privacy) underlined the plus or minus separately from the label. The same minus appeared across the FAQ arrow when a question opened. All 12 questions now use one [centered CSS chevron](../../src/home/home.css) that turns upward when expanded. The two shorter questions darken on hover.
+
+The [regression check](../../tests/home-features.spec.ts) opens each question and checks the icon, hover style and row height. Isolated Chrome, Firefox and WebKit sessions also checked English and Indonesian at widths of 1440, 875, 390 and 320 pixels. All 36 sampled rows kept their height and fit horizontally. Phone widths used touch emulation. Local screenshots and measurements are in `tmp/home-disclosures/`.
+
 ## Explore the editor
 
 The [topic links](../../src/home/tools.ts) used to scroll straight past the selector. In Chrome, clicking **Page fit** put its top edge 40px above the desktop viewport and 114px above the emulated phone viewport. A click or tap now shows the example below the controls and updates the bookmark without moving the page. Selecting the same topic again adds no history entry. Back and Forward restore the position of the selected control. Enter focuses the example heading and reveals it if needed. Opening a shared link still goes directly to its example.
