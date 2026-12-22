@@ -149,7 +149,7 @@ export const id: Record<string, string> = {
   'Add education, a project or skills to round out your resume.':
     'Lengkapi CV dengan pendidikan, proyek, atau keahlian.',
   'AI account': 'Akun AI',
-  'Tailor a copy': 'Sesuaikan salinan CV',
+  'Tailor my resume': 'Sesuaikan CV saya',
   'Compare, rewrite and save a copy': 'Bandingkan, ubah, dan simpan salinan',
   'Find skills shared by two or three jobs.': 'Cari keahlian yang sama di dua atau tiga lowongan.',
   'Explain a bullet or try a work sample.': 'Jelaskan satu poin atau coba latihan kerja.',

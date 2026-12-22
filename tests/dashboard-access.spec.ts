@@ -81,6 +81,9 @@ test('the empty dashboard distinguishes the source from a job copy and lets keyb
     await expect(action(page, 'profile')).toHaveAccessibleDescription(
       id ? 'Simpan semua pengalaman dalam satu CV' : 'Keep all your experience in one resume',
     )
+    await expect(action(page, 'ai-tailor')).toHaveAccessibleName(
+      id ? 'Sesuaikan CV saya' : 'Tailor my resume',
+    )
     await expect(action(page, 'ai-tailor')).toHaveAccessibleDescription(
       id ? 'Sesuaikan salinan CV dengan lowongan' : 'Match a copy to a job posting',
     )

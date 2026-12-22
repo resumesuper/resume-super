@@ -73,7 +73,7 @@ function menu() {
   }
   document.addEventListener('click', dismiss)
   document.addEventListener('focusin', dismiss)
-  matchMedia('(max-width:1030px)').addEventListener('change', close)
+  matchMedia('(max-width:1100px)').addEventListener('change', close)
 }
 
 function languages() {

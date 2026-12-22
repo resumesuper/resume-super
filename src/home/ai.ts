@@ -82,7 +82,7 @@ export function initAIExample(root: HTMLElement) {
       <div class="ai-intro">
         <div class="ai-kicker"><svg aria-hidden="true"><use href="#spark"/></svg><span translate="no">ResumeSuper AI</span></div>
         <h2 id="ai-title">${t('One bullet, two job openings', 'Satu poin CV, dua lowongan')}</h2>
-        <p>${t('Switch jobs to see which skill Maya puts first. This demo uses prewritten examples and no credits. Live AI is optional.', 'Ganti lowongan dan lihat keahlian yang ditonjolkan Maya. Demo ini memakai contoh siap pakai tanpa mengurangi kredit. Penggunaan AI opsional.')}</p>
+        <p>${t('Switch jobs to see which skill Maya puts first. These examples are prewritten. Trying them sends nothing to AI and uses no credits.', 'Ganti lowongan untuk melihat keahlian yang Maya tonjolkan. Contoh ini sudah disiapkan. Anda bisa mencobanya tanpa mengirim data ke AI atau memakai kredit.')}</p>
       </div>
       <div class="ai-sample">
         <div class="ai-role ui-tabs ui-segmented" role="group" aria-label="${t('Choose a sample role', 'Pilih contoh posisi')}">
@@ -115,19 +115,19 @@ export function initAIExample(root: HTMLElement) {
       </div>
       <div class="ai-guide">
         <div class="ai-launch">
-          <a class="ui-button ui-primary" href="/dashboard/?tailor=1">${t('Tailor a copy to a job', 'Sesuaikan salinan CV dengan lowongan')}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="ui-button ui-primary" href="/dashboard/?tailor=1">${t('Tailor my resume', 'Sesuaikan CV saya')}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
           ${aiAvailable ? `<a class="ui-button ui-quiet" href="/dashboard/?account=1">${t('Sign in for AI', 'Masuk untuk AI')}</a>` : ''}
         </div>
-        <p>${t('Compare your resume with a job posting, edit and download without signing in.', 'Bandingkan CV dengan lowongan, edit, dan unduh tanpa masuk.')}</p>
+        <p>${t('Compare your resume with a job posting, then edit and download a copy without signing in. Your original stays unchanged.', 'Bandingkan CV dengan lowongan, lalu edit dan unduh salinannya tanpa perlu masuk. CV asli Anda tetap utuh.')}</p>
         <p>${
           aiAvailable
             ? t(
-                'For live AI, all six tools share 3 credits per Google account per UTC day. Only results that pass our checks use a credit. Request limits and a shared daily AI budget also apply.',
-                'Keenam fitur AI berbagi 3 kredit per akun Google per hari (UTC). Hanya hasil yang lolos pemeriksaan yang memakai satu kredit. Ada juga batas permintaan dan kuota AI harian bersama.',
+                'All six ResumeSuper AI tools share 3 credits per Google account per UTC day. Only results that pass our checks use a credit. Request limits and a shared daily AI budget also apply.',
+                'Keenam fitur ResumeSuper AI berbagi 3 kredit per akun Google per hari (UTC). Hanya hasil yang lolos pemeriksaan yang memakai satu kredit. Ada juga batas permintaan dan kuota AI harian bersama.',
               )
             : t(
-                'Live AI is unavailable here. You can still use local tools.',
-                'AI tidak tersedia di sini. Anda tetap bisa memakai fitur lokal.',
+                'ResumeSuper AI is unavailable here. You can still use local tools.',
+                'ResumeSuper AI tidak tersedia di sini. Anda tetap bisa memakai fitur lokal.',
               )
         }</p>
         <details ${disclosure ? 'open' : ''}>

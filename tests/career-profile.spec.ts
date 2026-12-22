@@ -236,7 +236,7 @@ test('narrow Indonesian profile can start blank, preview, go back and cancel wit
   await page.locator('[data-action=library]:visible').first().click()
   await openProfile(page)
   const dialog = page.getByRole('dialog')
-  await expect(dialog.locator('#dialog-title')).toHaveText('Sesuaikan CV')
+  await expect(dialog.locator('#dialog-title')).toHaveText('Sesuaikan CV saya')
   await dialog.locator('[data-preview]').click()
   await expect(dialog.locator('.career-paper')).toContainText('Budi')
   await dialog.locator('[data-preview]').click()

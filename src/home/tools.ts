@@ -111,7 +111,7 @@ const chapters = [
   ['benefits', 'PDF layout', 'Format PDF'],
   ['copies', 'Copies', 'Salinan'],
   ['comparison', 'Job match', 'Lowongan'],
-  ['ai', 'AI demo', 'Demo AI'],
+  ['ai', 'ResumeSuper AI', 'ResumeSuper AI'],
 ] as const
 
 export function initTools(root: HTMLElement) {
@@ -144,7 +144,7 @@ export function initTools(root: HTMLElement) {
     const id = language === 'id'
     const links = chapters.map(
       ([key, english, indonesian]) => `
-      <li><a href="#${key}">
+      <li><a href="#${key}"${key === 'ai' ? ' translate="no"' : ''}>
         <svg class="tool-art" viewBox="0 0 104 92" aria-hidden="true">${illustrations[key]}</svg>
         ${id ? indonesian : english}
       </a></li>`,

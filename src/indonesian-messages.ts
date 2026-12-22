@@ -85,7 +85,6 @@ function message(text: string): string {
     .replace(/^Bullet (\d+)$/, 'Poin $1')
     .replace(/^Trash \(/, 'Sampah (')
     .replace(/^Move (.*) to trash$/, 'Pindahkan $1 ke Sampah')
-    .replace(/^Tailor a copy of /, 'Sesuaikan salinan ')
     .replace(/^Restore /, 'Pulihkan ')
     .replace(/^Start with /, 'Mulai dengan ')
     .replace(/^Choose /, 'Pilih ')

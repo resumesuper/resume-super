@@ -82,10 +82,11 @@
     flex-direction: row;
     justify-content: flex-start;
     text-align: left;
-    padding: 8px;
+    gap: 6px;
+    padding: 8px 6px;
   }
   .tour-index .tool-art {
-    width: 34px;
+    width: clamp(28px, 4.25vw, 34px);
   }
 }
 @media (max-width: 650px) {
@@ -94,11 +95,8 @@
     gap: 6px;
   }
   .tour-index a {
-    padding: 6px 8px;
+    padding: 6px;
     min-height: 44px;
-  }
-  .tour-index .tool-art {
-    width: 28px;
   }
   .examples section {
     scroll-margin-top: min(23vh, 196px);

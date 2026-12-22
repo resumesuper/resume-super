@@ -204,7 +204,6 @@ export const id: Record<string, string> = {
   'Stored in this browser on this device. Keep a backup to take your work elsewhere.':
     'CV tersimpan di peramban ini pada perangkat ini. Simpan cadangan untuk melanjutkan di perangkat lain.',
   Copy: 'Salinan',
-  'Tailor a copy of': 'Sesuaikan salinan',
   'Copy created. The original is unchanged.': 'Salinan dibuat. Dokumen asli tetap sama.',
   Move: 'Pindahkan',
   'to trash': 'ke Sampah',

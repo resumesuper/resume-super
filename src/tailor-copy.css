@@ -597,6 +597,9 @@ body:has(#fit-status, #resume.letter):has(#dashboard[hidden]) #return-job {
   }
 }
 @media (max-width: 360px) {
+  #tailor-copy header h2 {
+    font-size: 17px;
+  }
   .copy-steps li span {
     display: none;
   }

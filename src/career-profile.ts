@@ -151,7 +151,7 @@ export function careerProfile(
       portfolio(data.design.template) &&
       groups.some((g) => g.records.some((r) => r.heading && r.source.image))
     const hasPhoto = !data.design.hidePhoto && data.photo.startsWith('data:')
-    root.innerHTML = `${title(say('Tailor a resume', 'Sesuaikan CV'))}
+    root.innerHTML = `${title(say('Tailor my resume', 'Sesuaikan CV saya'))}
       <div class="career-columns">
         <div class="career-pane">
           <div class="career-source">

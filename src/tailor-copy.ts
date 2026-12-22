@@ -162,7 +162,7 @@ export function startTailor(
   dialog.id = 'tailor-copy'
   dialog.translate = false
   dialog.setAttribute('aria-labelledby', 'tailor-title')
-  dialog.innerHTML = `<header><div><h2 id="tailor-title">${icon('spark')}${t('Tailor a copy', 'Sesuaikan salinan CV')}</h2>
+  dialog.innerHTML = `<header><div><h2 id="tailor-title">${icon('spark')}${t('Tailor my resume', 'Sesuaikan CV saya')}</h2>
     <small data-original hidden translate="no"></small></div>
     <button type="button" class="ui-icon" aria-label="${t('Close', 'Tutup')}" data-exit>${icon('x')}</button></header>
     <ol class="copy-steps">${[t('Job', 'Lowongan'), t('Match', 'Cocokkan'), t('Review', 'Tinjau')].map((s, i) => `<li><span>${i + 1}</span>${s}</li>`).join('')}</ol>
