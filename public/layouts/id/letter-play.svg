@@ -1,33 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="id" fill="#344155" font-family="'DM Sans', Arial, sans-serif">
-<rect width="210" height="297" fill="white"/>
-<rect x="0" y="0" width="210" height="69" fill="#fff0dd"/>
-<svg x="137" y="8" width="70" height="52" color="#a72b52" class="creative-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 202" fill="currentColor">
-    <path fill="#3266cd" d="M9 152q0-82 74-82 67 0 67 82h-34q0-49-35-49-38 0-38 49Z"/>
-    <path fill="#f393aa" d="M46 160c42-52 52 29 85-6s48 18 79-10l11 21c-55 43-55-14-79 11s-60-19-78 4Z"/>
-    <path fill="#f5ad29" d="M117 54a54 54 0 1 1 108 0Z"/>
-    <path fill="currentColor" d="M161 55h45v61h-45z"/>
-    <circle fill="#31756c" cx="221" cy="106" r="48"/>
-    <path fill="#fcf3ca" d="M194 114q27-41 55 0-27 38-55 0Z"/>
-    <circle fill="currentColor" cx="220" cy="113" r="14"/>
-    <path fill="#f56840" d="m56 52-33 9 9-21L5 26l30-2L39 1l19 20L81 4l-5 25 30 6-28 10 6 19Z"/>
-    <circle fill="#ef6544" cx="88" cy="131" r="17"/>
-    <path fill="#303444" d="m239 183 33-13-18 32z"/></svg>
-<text x="14" y="29" font-size="20" font-weight="700" fill="#a72b52" letter-spacing="-.035em">Nama Anda</text>
-<text x="14" y="43" font-size="10.7" font-weight="700" fill="#16243b">Posisi yang dilamar</text>
-<text x="14" y="58" font-size="7.7" fill="#16243b">Email</text>
-<text x="39" y="58" font-size="7.7" fill="#16243b">Telepon</text>
-<text x="73" y="58" font-size="7.7" fill="#16243b">Kota</text>
-<text x="95" y="58" font-size="7.7" font-weight="700" fill="#a72b52">Portofolio</text>
-<text x="14" y="85" font-size="9" fill="#40516a">Tanggal</text>
-<text x="14" y="102" font-size="9">Nama penerima dan perusahaan</text>
-<text x="14" y="122" font-size="10.5" font-weight="700" fill="#a72b52">Lamaran untuk posisi [jabatan]</text>
-<text x="14" y="142" font-size="9">Dengan hormat,</text>
-<text x="14" y="161" font-size="9">Jelaskan mengapa Anda tertarik pada</text>
-<text x="14" y="174" font-size="9">posisi dan perusahaan ini.</text>
-<text x="14" y="193" font-size="9">Pilih satu keahlian yang dibutuhkan. Berikan</text>
-<text x="14" y="206" font-size="9">contoh penggunaannya dan ceritakan hasil</text>
-<text x="14" y="219" font-size="9">yang Anda capai.</text>
-<text x="14" y="238" font-size="9">Akhiri dengan ucapan terima kasih.</text>
-<text x="14" y="260" font-size="9">Hormat saya,</text>
-<text x="14" y="274" font-size="9" font-weight="600" fill="#16243b">Nama Anda</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="794" height="1123"><rect width="794" height="1123" fill="#fff"/>
+<rect x="0" y="0" width="794" height="235" fill="rgb(255, 240, 221)" opacity="1"/>
+<svg class="creative-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 202" fill="currentColor" data-art="play" x="525" y="25" width="257" height="190.9" color="rgb(167, 43, 82)">
+    <path fill="#3266cd" d="M9 152q0-82 74-82 67 0 67 82h-34q0-49-35-49-38 0-38 49Z"></path>
+    <path fill="#f393aa" d="M46 160c42-52 52 29 85-6s48 18 79-10l11 21c-55 43-55-14-79 11s-60-19-78 4Z"></path>
+    <path fill="#f5ad29" d="M117 54a54 54 0 1 1 108 0Z"></path>
+    <path fill="currentColor" d="M161 55h45v61h-45z"></path>
+    <circle fill="#31756c" cx="221" cy="106" r="48"></circle>
+    <path fill="#fcf3ca" d="M194 114q27-41 55 0-27 38-55 0Z"></path>
+    <circle fill="currentColor" cx="220" cy="113" r="14"></circle>
+    <path fill="#f56840" d="m56 52-33 9 9-21L5 26l30-2L39 1l19 20L81 4l-5 25 30 6-28 10 6 19Z"></path>
+    <circle fill="#ef6544" cx="88" cy="131" r="17"></circle>
+    <path fill="#303444" d="m239 183 33-13-18 32z"></path></svg>
+<text x="52" y="104" font-family="Arial,sans-serif" font-size="58.5" font-style="normal" font-weight="700" fill="rgb(167, 43, 82)" textLength="299.6" lengthAdjust="spacingAndGlyphs">Nama Anda</text>
+<text x="52" y="140.5" font-family="Arial,sans-serif" font-size="21.6" font-style="normal" font-weight="700" fill="rgb(35, 36, 64)" textLength="176.3" lengthAdjust="spacingAndGlyphs">Posisi yang dituju</text>
+<text x="52" y="175.3" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="66.1" lengthAdjust="spacingAndGlyphs">Email Anda</text>
+<text x="138.1" y="175.3" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="47.8" lengthAdjust="spacingAndGlyphs">Telepon</text>
+<text x="205.9" y="175.3" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="27.2" lengthAdjust="spacingAndGlyphs">Kota</text>
+<text x="253.1" y="175.3" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="58" lengthAdjust="spacingAndGlyphs">Portofolio</text>
+<text x="52" y="277.8" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(73, 89, 113)" textLength="52.6" lengthAdjust="spacingAndGlyphs">Tanggal</text>
+<text x="52" y="319.3" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="108.2" lengthAdjust="spacingAndGlyphs">Nama penerima</text>
+<text x="52" y="342.1" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="123.5" lengthAdjust="spacingAndGlyphs">Nama perusahaan</text>
+<text x="52" y="385.2" font-family="Arial,sans-serif" font-size="16.8" font-style="normal" font-weight="700" fill="rgb(167, 43, 82)" textLength="155.7" lengthAdjust="spacingAndGlyphs">Posisi yang dilamar</text>
+<text x="52" y="427.9" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="109.1" lengthAdjust="spacingAndGlyphs">Salam pembuka</text>
+<text x="52" y="470.4" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="645" lengthAdjust="spacingAndGlyphs">Ceritakan alasan Anda tertarik pada pekerjaan ini dan apa yang Anda sukai dari perusahaan ini.</text>
+<text x="52" y="519.9" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="683.3" lengthAdjust="spacingAndGlyphs">Berikan contoh pekerjaan yang relevan. Jelaskan apa yang Anda lakukan dan dampaknya bagi orang </text>
+<text x="52" y="544.6" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="26.1" lengthAdjust="spacingAndGlyphs">lain.</text>
+<text x="52" y="594.1" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="523.9" lengthAdjust="spacingAndGlyphs">Sampaikan bagaimana Anda dapat membantu tim dan ucapkan terima kasih.</text>
+<text x="52" y="636.6" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="97.4" lengthAdjust="spacingAndGlyphs">Salam hormat,</text>
+<text x="52" y="659.4" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="79.1" lengthAdjust="spacingAndGlyphs">Nama Anda</text>
 </svg>

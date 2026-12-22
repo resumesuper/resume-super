@@ -1,22 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="en" fill="#344155" font-family="Inter, Arial, sans-serif">
-<rect width="210" height="297" fill="white"/>
-<rect x="0" y="0" width="210" height="67" fill="#142b43"/>
-<text x="105" y="30" font-size="22" font-weight="500" fill="white" font-family="Lora, Georgia, serif" text-anchor="middle" letter-spacing="-.035em">Your Name</text>
-<text x="105" y="45" font-size="11.4" font-weight="500" fill="white" text-anchor="middle">Job title</text>
-<text x="42" y="59" font-size="8" fill="white">Email</text>
-<text x="74" y="59" font-size="8" fill="white">Phone</text>
-<text x="110" y="59" font-size="8" fill="white">City</text>
-<text x="137" y="59" font-size="8" fill="white">Website</text>
-<text x="14" y="85" font-size="9" fill="#40516a">Date</text>
-<text x="14" y="102" font-size="9">Recipient and company</text>
-<text x="14" y="122" font-size="10.5" font-weight="700" fill="#142b43">Application for [job title]</text>
-<text x="14" y="142" font-size="9">Dear Hiring Manager,</text>
-<text x="14" y="161" font-size="9">Explain why this role interests you and</text>
-<text x="14" y="174" font-size="9">what drew you to this company.</text>
-<text x="14" y="193" font-size="9">Choose one skill the job calls for. Give an</text>
-<text x="14" y="206" font-size="9">example of how you used it and what</text>
-<text x="14" y="219" font-size="9">changed as a result.</text>
-<text x="14" y="238" font-size="9">Thank the reader for their time.</text>
-<text x="14" y="260" font-size="9">Sincerely,</text>
-<text x="14" y="274" font-size="9" font-weight="600" fill="#16243b">Your Name</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="794" height="1123"><rect width="794" height="1123" fill="#fff"/>
+<rect x="0" y="0" width="794" height="186.1" fill="rgb(20, 43, 67)" opacity="1"/>
+<text x="292.9" y="90.7" font-family="Georgia,serif" font-size="42" font-style="normal" font-weight="500" fill="rgb(255, 255, 255)" textLength="208.3" lengthAdjust="spacingAndGlyphs">Your name</text>
+<text x="360.3" y="123.5" font-family="Arial,sans-serif" font-size="17.1" font-style="normal" font-weight="500" fill="rgb(255, 255, 255)" textLength="73.3" lengthAdjust="spacingAndGlyphs">Job title</text>
+<text x="275.4" y="158" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(255, 255, 255)" textLength="64.7" lengthAdjust="spacingAndGlyphs">Your email</text>
+<text x="362.2" y="158" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(255, 255, 255)" textLength="38.8" lengthAdjust="spacingAndGlyphs">Phone</text>
+<text x="422.9" y="158" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(255, 255, 255)" textLength="23.9" lengthAdjust="spacingAndGlyphs">City</text>
+<text x="468.8" y="158" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(255, 255, 255)" textLength="49.8" lengthAdjust="spacingAndGlyphs">Website</text>
+<text x="52" y="228.1" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(73, 89, 113)" textLength="32.4" lengthAdjust="spacingAndGlyphs">Date</text>
+<text x="52" y="268.1" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="107.7" lengthAdjust="spacingAndGlyphs">Recipient name</text>
+<text x="52" y="289.4" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="110" lengthAdjust="spacingAndGlyphs">Company name</text>
+<text x="52" y="330.3" font-family="Arial,sans-serif" font-size="16.8" font-style="normal" font-weight="700" fill="rgb(20, 43, 67)" textLength="200.9" lengthAdjust="spacingAndGlyphs">Role you are applying for</text>
+<text x="52" y="372" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="119.4" lengthAdjust="spacingAndGlyphs">Dear hiring team,</text>
+<text x="52" y="412" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="579.5" lengthAdjust="spacingAndGlyphs">Explain what interests you about this role and why you want to work with this team.</text>
+<text x="52" y="454.6" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="649.4" lengthAdjust="spacingAndGlyphs">Share one relevant example. Describe what you did, who you helped and what changed as a </text>
+<text x="52" y="475.9" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="43.2" lengthAdjust="spacingAndGlyphs">result.</text>
+<text x="52" y="518.5" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="485.1" lengthAdjust="spacingAndGlyphs">Mention how you could contribute and thank the reader for their time.</text>
+<text x="52" y="558.5" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="93.1" lengthAdjust="spacingAndGlyphs">Best regards,</text>
+<text x="52" y="579.8" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="76" lengthAdjust="spacingAndGlyphs">Your name</text>
 </svg>

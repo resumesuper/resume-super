@@ -1,38 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="id" fill="#344155" font-family="Inter, Arial, sans-serif">
-<rect width="210" height="297" fill="white"/>
-<text x="105" y="30" font-size="20" font-weight="700" fill="#16243b" text-anchor="middle" letter-spacing="-.035em">Nama Anda</text>
-<text x="105" y="45" font-size="11.4" font-weight="500" fill="#2c58c7" text-anchor="middle">Posisi yang dilamar</text>
-<path transform="translate(14 52)" fill="none" stroke="#2c58c7" stroke-width=".8" stroke-linejoin="round" d="M.5 1.5h7v5h-7z M.5 1.5 4 4.3l3.5-2.8"/>
-<text x="25" y="59" font-size="8" fill="#34445a">Email</text>
-<path transform="translate(56 52)" fill="none" stroke="#2c58c7" stroke-width=".8" stroke-linejoin="round" d="M1 .6h1.7l.6 2-1 1q.6 1.4 2.1 2.1l1-1 2 .6V7q-2.1 1.2-5-1.5T1 .6Z"/>
-<text x="67" y="59" font-size="8" fill="#34445a">Telepon</text>
-<path transform="translate(108 52)" fill="none" stroke="#2c58c7" stroke-width=".8" stroke-linejoin="round" d="M4 7.6Q1 4.6 1 3.4a3 3 0 0 1 6 0Q7 4.6 4 7.6ZM5 3.3a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/>
-<text x="119" y="59" font-size="8" fill="#34445a">Kota</text>
-<path transform="translate(147 52)" fill="none" stroke="#2c58c7" stroke-width=".8" stroke-linejoin="round" d="M.5 4a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0ZM4 .5Q1 4 4 7.5Q7 4 4 .5ZM.5 4h7"/>
-<text x="158" y="59" font-size="8" fill="#34445a">Situs web</text>
-<rect x="14" y="72" width="2.5" height="10" fill="#2c58c7"/>
-<text x="20.5" y="81" font-size="11.5" font-weight="700" fill="#16243b">Pendidikan</text>
-<text x="14" y="97" font-size="10" font-weight="700" fill="#2c58c7">Gelar atau kursus</text>
-<text x="196" y="97" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Tahun</text>
-<text x="14" y="109" font-size="8.5" font-weight="600" fill="#27364c">Sekolah</text>
-<text x="51" y="109" font-size="8.5" fill="#40516a">·  Lokasi</text>
-<rect x="14" y="122" width="2.5" height="10" fill="#2c58c7"/>
-<text x="20.5" y="131" font-size="11.5" font-weight="700" fill="#16243b">Proyek</text>
-<text x="14" y="147" font-size="10" font-weight="700" fill="#2c58c7">Nama proyek</text>
-<text x="196" y="147" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Tahun</text>
-<text x="14" y="159" font-size="8.5" font-weight="600" fill="#27364c">Organisasi</text>
-<text x="62" y="159" font-size="8.5" fill="#40516a">·  Lokasi</text>
-<circle cx="15.5" cy="170" r="1.15" fill="#2c58c7"/>
-<text x="21" y="173" font-size="8.6">Jelaskan karya Anda dan tujuannya.</text>
-<circle cx="15.5" cy="182" r="1.15" fill="#2c58c7"/>
-<text x="21" y="185" font-size="8.6">Ceritakan peran Anda dalam proyek ini.</text>
-<rect x="14" y="198" width="2.5" height="10" fill="#2c58c7"/>
-<text x="20.5" y="207" font-size="11.5" font-weight="700" fill="#16243b">Keahlian</text>
-<text x="14" y="222" font-size="8.6">Sebutkan keahlian dan alat yang relevan.</text>
-<rect x="14" y="236" width="2.5" height="10" fill="#2c58c7"/>
-<text x="20.5" y="245" font-size="11.5" font-weight="700" fill="#16243b">Pengalaman Relawan</text>
-<text x="14" y="261" font-size="10" font-weight="700" fill="#16243b">Jabatan</text>
-<text x="196" y="261" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Periode</text>
-<text x="14" y="273" font-size="8.5" font-weight="600" fill="#27364c">Organisasi</text>
-<text x="62" y="273" font-size="8.5" fill="#40516a">·  Lokasi</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="794" height="1123"><rect width="794" height="1123" fill="#fff"/>
+<text x="297" y="86.3" font-family="Arial,sans-serif" font-size="38.25" font-style="normal" font-weight="700" fill="rgb(22, 36, 59)" textLength="200" lengthAdjust="spacingAndGlyphs">Nama Anda</text>
+<text x="324.6" y="118" font-family="Arial,sans-serif" font-size="18.15" font-style="normal" font-weight="500" fill="rgb(44, 88, 199)" textLength="144.8" lengthAdjust="spacingAndGlyphs">Posisi yang dituju</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" x="222.6" y="140.9" color="rgb(44, 88, 199)"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+<text x="243.6" y="152.1" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="67.7" lengthAdjust="spacingAndGlyphs">Email Anda</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" x="331.3" y="140.9" color="rgb(44, 88, 199)"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+<text x="352.3" y="152.1" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="49.7" lengthAdjust="spacingAndGlyphs">Telepon</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" x="422" y="140.9" color="rgb(44, 88, 199)"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+<text x="443" y="152.1" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="27.8" lengthAdjust="spacingAndGlyphs">Kota</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" x="490.8" y="140.9" color="rgb(44, 88, 199)"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+<text x="511.8" y="152.1" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="59.5" lengthAdjust="spacingAndGlyphs">Situs web</text>
+<text x="66" y="201.5" font-family="Arial,sans-serif" font-size="18.45" font-style="normal" font-weight="700" fill="rgb(28, 48, 68)" textLength="96" lengthAdjust="spacingAndGlyphs">Pendidikan</text>
+<rect x="52" y="186.4" width="4" height="19.2" fill="rgb(44, 88, 199)" opacity="1"/>
+<text x="52" y="234.6" font-family="Arial,sans-serif" font-size="16.2" font-style="normal" font-weight="700" fill="rgb(44, 88, 199)" textLength="133" lengthAdjust="spacingAndGlyphs">Gelar atau kursus</text>
+<text x="701.6" y="234.4" font-family="Arial,sans-serif" font-size="13.35" font-style="normal" font-weight="500" fill="rgb(64, 81, 106)" textLength="40.4" lengthAdjust="spacingAndGlyphs">Tahun</text>
+<text x="52" y="257.7" font-family="Arial,sans-serif" font-size="14.55" font-style="normal" font-weight="700" fill="rgb(39, 54, 76)" textLength="174.6" lengthAdjust="spacingAndGlyphs">Sekolah atau universitas</text>
+<circle cx="238.6" cy="253.4" r="2" fill="rgb(131, 144, 164)"/>
+<text x="250.6" y="257.7" font-family="Arial,sans-serif" font-size="14.55" font-style="normal" font-weight="400" fill="rgb(72, 91, 116)" textLength="31.4" lengthAdjust="spacingAndGlyphs">Kota</text>
+<circle cx="59.3" cy="283.9" r="2.25" fill="rgb(44, 88, 199)"/>
+<text x="71.5" y="288.3" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="472.4" lengthAdjust="spacingAndGlyphs">Cantumkan mata kuliah, penelitian, atau penghargaan yang relevan.</text>
+<text x="66" y="338.4" font-family="Arial,sans-serif" font-size="18.45" font-style="normal" font-weight="700" fill="rgb(28, 48, 68)" textLength="60.8" lengthAdjust="spacingAndGlyphs">Proyek</text>
+<rect x="52" y="323.2" width="4" height="19.2" fill="rgb(44, 88, 199)" opacity="1"/>
+<text x="52" y="371.5" font-family="Arial,sans-serif" font-size="16.2" font-style="normal" font-weight="700" fill="rgb(44, 88, 199)" textLength="101.4" lengthAdjust="spacingAndGlyphs">Nama proyek</text>
+<text x="701.6" y="371.3" font-family="Arial,sans-serif" font-size="13.35" font-style="normal" font-weight="500" fill="rgb(64, 81, 106)" textLength="40.4" lengthAdjust="spacingAndGlyphs">Tahun</text>
+<text x="52" y="394.5" font-family="Arial,sans-serif" font-size="14.55" font-style="normal" font-weight="600" fill="rgb(39, 54, 76)" textLength="192" lengthAdjust="spacingAndGlyphs">Mata kuliah atau organisasi</text>
+<circle cx="59.3" cy="420.8" r="2.25" fill="rgb(44, 88, 199)"/>
+<text x="71.5" y="425.2" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="517.2" lengthAdjust="spacingAndGlyphs">Jelaskan tujuan, karya Anda, dan bagaimana orang lain menggunakannya.</text>
+<text x="66" y="475.3" font-family="Arial,sans-serif" font-size="18.45" font-style="normal" font-weight="700" fill="rgb(28, 48, 68)" textLength="184.3" lengthAdjust="spacingAndGlyphs">Pengalaman Relawan</text>
+<rect x="52" y="460.1" width="4" height="19.2" fill="rgb(44, 88, 199)" opacity="1"/>
+<text x="52" y="508.3" font-family="Arial,sans-serif" font-size="16.2" font-style="normal" font-weight="700" fill="rgb(26, 41, 62)" textLength="108.8" lengthAdjust="spacingAndGlyphs">Peran relawan</text>
+<text x="692.9" y="508.1" font-family="Arial,sans-serif" font-size="13.35" font-style="normal" font-weight="500" fill="rgb(64, 81, 106)" textLength="49.1" lengthAdjust="spacingAndGlyphs">Periode</text>
+<text x="52" y="531.4" font-family="Arial,sans-serif" font-size="14.55" font-style="normal" font-weight="600" fill="rgb(39, 54, 76)" textLength="75.3" lengthAdjust="spacingAndGlyphs">Organisasi</text>
+<circle cx="139.3" cy="527.1" r="2" fill="rgb(131, 144, 164)"/>
+<text x="151.3" y="531.4" font-family="Arial,sans-serif" font-size="14.55" font-style="normal" font-weight="400" fill="rgb(72, 91, 116)" textLength="31.4" lengthAdjust="spacingAndGlyphs">Kota</text>
+<circle cx="59.3" cy="557.6" r="2.25" fill="rgb(44, 88, 199)"/>
+<text x="71.5" y="562" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="528.7" lengthAdjust="spacingAndGlyphs">Ceritakan kegiatan yang Anda selenggarakan dan siapa yang berpartisipasi.</text>
+<text x="66" y="612.1" font-family="Arial,sans-serif" font-size="18.45" font-style="normal" font-weight="700" fill="rgb(28, 48, 68)" textLength="156" lengthAdjust="spacingAndGlyphs">Pengalaman Kerja</text>
+<rect x="52" y="597" width="4" height="19.2" fill="rgb(44, 88, 199)" opacity="1"/>
+<text x="52" y="645.2" font-family="Arial,sans-serif" font-size="16.2" font-style="normal" font-weight="700" fill="rgb(26, 41, 62)" textLength="61.4" lengthAdjust="spacingAndGlyphs">Jabatan</text>
+<text x="692.9" y="645" font-family="Arial,sans-serif" font-size="13.35" font-style="normal" font-weight="500" fill="rgb(64, 81, 106)" textLength="49.1" lengthAdjust="spacingAndGlyphs">Periode</text>
+<text x="52" y="668.3" font-family="Arial,sans-serif" font-size="14.55" font-style="normal" font-weight="600" fill="rgb(39, 54, 76)" textLength="83.5" lengthAdjust="spacingAndGlyphs">Perusahaan</text>
+<circle cx="147.5" cy="664" r="2" fill="rgb(131, 144, 164)"/>
+<text x="159.5" y="668.3" font-family="Arial,sans-serif" font-size="14.55" font-style="normal" font-weight="400" fill="rgb(72, 91, 116)" textLength="31.4" lengthAdjust="spacingAndGlyphs">Kota</text>
+<circle cx="59.3" cy="694.5" r="2.25" fill="rgb(44, 88, 199)"/>
+<text x="71.5" y="698.9" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="564.6" lengthAdjust="spacingAndGlyphs">Jelaskan masalah yang Anda bantu atasi dan siapa yang merasakan manfaatnya.</text>
+<circle cx="59.3" cy="721.3" r="2.25" fill="rgb(44, 88, 199)"/>
+<text x="71.5" y="725.7" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="623" lengthAdjust="spacingAndGlyphs">Ceritakan langkah yang Anda ambil, alat yang digunakan, dan cara Anda menilai hasilnya.</text>
+<text x="66" y="775.8" font-family="Arial,sans-serif" font-size="18.45" font-style="normal" font-weight="700" fill="rgb(28, 48, 68)" textLength="75" lengthAdjust="spacingAndGlyphs">Keahlian</text>
+<rect x="52" y="760.6" width="4" height="19.2" fill="rgb(44, 88, 199)" opacity="1"/>
+<text x="52" y="808" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="498.8" lengthAdjust="spacingAndGlyphs">Sebutkan keahlian dan alat yang bisa Anda peragakan saat wawancara.</text>
+<text x="66" y="858.2" font-family="Arial,sans-serif" font-size="18.45" font-style="normal" font-weight="700" fill="rgb(28, 48, 68)" textLength="63.4" lengthAdjust="spacingAndGlyphs">Bahasa</text>
+<rect x="52" y="843" width="4" height="19.2" fill="rgb(44, 88, 199)" opacity="1"/>
+<text x="52" y="890.4" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="463.2" lengthAdjust="spacingAndGlyphs">Sebutkan bahasa yang Anda kuasai beserta tingkat kemahirannya.</text>
 </svg>

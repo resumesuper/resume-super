@@ -1,22 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="id" fill="#344155" font-family="'Source Serif 4', Georgia, serif">
-<rect width="210" height="297" fill="white"/>
-<rect x="14" y="11" width="182" height="1.4" fill="#693343"/>
-<text x="14" y="36" font-size="22" font-weight="700" fill="#16243b" letter-spacing="-.035em">Nama Anda</text>
-<text x="14" y="51" font-size="11.4" font-weight="500" fill="#693343" font-style="italic">Posisi yang dilamar</text>
-<text x="14" y="65" font-size="8" fill="#34445a">Email</text>
-<text x="57" y="65" font-size="8" fill="#34445a">Telepon</text>
-<text x="108" y="65" font-size="8" fill="#34445a">Kota</text>
-<text x="146" y="65" font-size="8" fill="#34445a">Situs web</text>
-<text x="14" y="85" font-size="9" fill="#40516a">Tanggal</text>
-<text x="14" y="102" font-size="9">Nama penerima dan perusahaan</text>
-<text x="14" y="122" font-size="10.5" font-weight="700" fill="#693343">Lamaran untuk posisi [jabatan]</text>
-<text x="14" y="142" font-size="9">Dengan hormat,</text>
-<text x="14" y="161" font-size="9">Jelaskan mengapa Anda tertarik pada</text>
-<text x="14" y="174" font-size="9">posisi dan perusahaan ini.</text>
-<text x="14" y="193" font-size="9">Pilih satu keahlian yang dibutuhkan.</text>
-<text x="14" y="206" font-size="9">Berikan contoh penggunaannya dan</text>
-<text x="14" y="219" font-size="9">ceritakan hasil yang Anda capai.</text>
-<text x="14" y="238" font-size="9">Akhiri dengan ucapan terima kasih.</text>
-<text x="14" y="260" font-size="9">Hormat saya,</text>
-<text x="14" y="274" font-size="9" font-weight="600" fill="#16243b">Nama Anda</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="794" height="1123"><rect width="794" height="1123" fill="#fff"/>
+<rect x="52" y="52" width="690" height="3" fill="rgb(105, 51, 67)" opacity="1"/>
+<text x="52" y="107.8" font-family="Georgia,serif" font-size="42.75" font-style="normal" font-weight="600" fill="rgb(22, 36, 59)" textLength="233.4" lengthAdjust="spacingAndGlyphs">Nama Anda</text>
+<text x="52" y="137.8" font-family="Georgia,serif" font-size="20.1" font-style="italic" font-weight="500" fill="rgb(105, 51, 67)" textLength="160.8" lengthAdjust="spacingAndGlyphs">Posisi yang dituju</text>
+<text x="52" y="168.9" font-family="Georgia,serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="81.6" lengthAdjust="spacingAndGlyphs">Email Anda</text>
+<text x="157.6" y="168.9" font-family="Georgia,serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="57" lengthAdjust="spacingAndGlyphs">Telepon</text>
+<text x="238.6" y="168.9" font-family="Georgia,serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="32.3" lengthAdjust="spacingAndGlyphs">Kota</text>
+<text x="294.9" y="168.9" font-family="Georgia,serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="66.9" lengthAdjust="spacingAndGlyphs">Situs web</text>
+<text x="52" y="217.4" font-family="Georgia,serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(73, 89, 113)" textLength="57" lengthAdjust="spacingAndGlyphs">Tanggal</text>
+<text x="52" y="257.2" font-family="Georgia,serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="114.8" lengthAdjust="spacingAndGlyphs">Nama penerima</text>
+<text x="52" y="278.4" font-family="Georgia,serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="129.8" lengthAdjust="spacingAndGlyphs">Nama perusahaan</text>
+<text x="52" y="319.8" font-family="Georgia,serif" font-size="16.8" font-style="normal" font-weight="700" fill="rgb(105, 51, 67)" textLength="163" lengthAdjust="spacingAndGlyphs">Posisi yang dilamar</text>
+<text x="52" y="360.6" font-family="Georgia,serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="114.6" lengthAdjust="spacingAndGlyphs">Salam pembuka</text>
+<text x="52" y="400.5" font-family="Georgia,serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="684.1" lengthAdjust="spacingAndGlyphs">Ceritakan alasan Anda tertarik pada pekerjaan ini dan apa yang Anda sukai dari perusahaan ini.</text>
+<text x="52" y="442.7" font-family="Georgia,serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="676.2" lengthAdjust="spacingAndGlyphs">Berikan contoh pekerjaan yang relevan. Jelaskan apa yang Anda lakukan dan dampaknya bagi </text>
+<text x="52" y="463.9" font-family="Georgia,serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="77.4" lengthAdjust="spacingAndGlyphs">orang lain.</text>
+<text x="52" y="506.2" font-family="Georgia,serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="550.6" lengthAdjust="spacingAndGlyphs">Sampaikan bagaimana Anda dapat membantu tim dan ucapkan terima kasih.</text>
+<text x="52" y="546" font-family="Georgia,serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="104.7" lengthAdjust="spacingAndGlyphs">Salam hormat,</text>
+<text x="52" y="567.2" font-family="Georgia,serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="83.3" lengthAdjust="spacingAndGlyphs">Nama Anda</text>
 </svg>

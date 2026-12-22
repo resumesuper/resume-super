@@ -1,22 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="id" fill="#344155" font-family="Inter, Arial, sans-serif">
-<rect width="210" height="297" fill="white"/>
-<rect x="14" y="66" width="182" height="1.6" fill="#263349"/>
-<text x="105" y="30" font-size="22" font-weight="700" fill="#16243b" font-family="Lora, Georgia, serif" text-anchor="middle" letter-spacing="-.035em">Nama Anda</text>
-<text x="105" y="45" font-size="11.4" font-weight="500" fill="#84600b" font-family="Lora, Georgia, serif" text-anchor="middle" font-style="italic">Posisi yang dilamar</text>
-<text x="35" y="59" font-size="8" fill="#34445a">Email</text>
-<text x="67" y="59" font-size="8" fill="#34445a">Telepon</text>
-<text x="109" y="59" font-size="8" fill="#34445a">Kota</text>
-<text x="138" y="59" font-size="8" fill="#34445a">Situs web</text>
-<text x="14" y="85" font-size="9" fill="#40516a" font-family="'Source Serif 4', Georgia, serif">Tanggal</text>
-<text x="14" y="102" font-size="9" font-family="'Source Serif 4', Georgia, serif">Nama penerima dan perusahaan</text>
-<text x="14" y="122" font-size="10.5" font-weight="700" fill="#84600b" font-family="'Source Serif 4', Georgia, serif">Lamaran untuk posisi [jabatan]</text>
-<text x="14" y="142" font-size="9" font-family="'Source Serif 4', Georgia, serif">Dengan hormat,</text>
-<text x="14" y="161" font-size="9" font-family="'Source Serif 4', Georgia, serif">Jelaskan mengapa Anda tertarik pada</text>
-<text x="14" y="174" font-size="9" font-family="'Source Serif 4', Georgia, serif">posisi dan perusahaan ini.</text>
-<text x="14" y="193" font-size="9" font-family="'Source Serif 4', Georgia, serif">Pilih satu keahlian yang dibutuhkan.</text>
-<text x="14" y="206" font-size="9" font-family="'Source Serif 4', Georgia, serif">Berikan contoh penggunaannya dan</text>
-<text x="14" y="219" font-size="9" font-family="'Source Serif 4', Georgia, serif">ceritakan hasil yang Anda capai.</text>
-<text x="14" y="238" font-size="9" font-family="'Source Serif 4', Georgia, serif">Akhiri dengan ucapan terima kasih.</text>
-<text x="14" y="260" font-size="9" font-family="'Source Serif 4', Georgia, serif">Hormat saya,</text>
-<text x="14" y="274" font-size="9" font-weight="600" fill="#16243b" font-family="'Source Serif 4', Georgia, serif">Nama Anda</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="794" height="1123"><rect width="794" height="1123" fill="#fff"/>
+<rect x="52" y="175.9" width="690" height="3" fill="rgb(38, 51, 73)" opacity="1"/>
+<text x="281.9" y="94" font-family="Georgia,serif" font-size="45" font-style="normal" font-weight="700" fill="rgb(22, 36, 59)" textLength="230.2" lengthAdjust="spacingAndGlyphs">Nama Anda</text>
+<text x="320" y="126.3" font-family="Georgia,serif" font-size="18.9" font-style="italic" font-weight="500" fill="rgb(132, 96, 11)" textLength="154" lengthAdjust="spacingAndGlyphs">Posisi yang dituju</text>
+<text x="263.1" y="159.9" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="67.7" lengthAdjust="spacingAndGlyphs">Email Anda</text>
+<text x="351.8" y="159.9" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="49.7" lengthAdjust="spacingAndGlyphs">Telepon</text>
+<text x="422.5" y="159.9" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="27.8" lengthAdjust="spacingAndGlyphs">Kota</text>
+<text x="471.3" y="159.9" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="59.5" lengthAdjust="spacingAndGlyphs">Situs web</text>
+<text x="52" y="221.5" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(73, 89, 113)" textLength="59.9" lengthAdjust="spacingAndGlyphs">Tanggal</text>
+<text x="52" y="261.8" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="120.6" lengthAdjust="spacingAndGlyphs">Nama penerima</text>
+<text x="52" y="283.4" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="136.3" lengthAdjust="spacingAndGlyphs">Nama perusahaan</text>
+<text x="52" y="323.7" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="700" fill="rgb(132, 96, 11)" textLength="152.9" lengthAdjust="spacingAndGlyphs">Posisi yang dilamar</text>
+<text x="52" y="363.9" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="120.3" lengthAdjust="spacingAndGlyphs">Salam pembuka</text>
+<text x="52" y="404.2" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="693.1" lengthAdjust="spacingAndGlyphs">Ceritakan alasan Anda tertarik pada pekerjaan ini dan apa yang Anda sukai dari perusahaan </text>
+<text x="52" y="425.8" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="25.3" lengthAdjust="spacingAndGlyphs">ini.</text>
+<text x="52" y="468.9" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="674" lengthAdjust="spacingAndGlyphs">Berikan contoh pekerjaan yang relevan. Jelaskan apa yang Anda lakukan dan dampaknya </text>
+<text x="52" y="490.5" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="117.2" lengthAdjust="spacingAndGlyphs">bagi orang lain.</text>
+<text x="52" y="533.6" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="578.1" lengthAdjust="spacingAndGlyphs">Sampaikan bagaimana Anda dapat membantu tim dan ucapkan terima kasih.</text>
+<text x="52" y="573.9" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="109.9" lengthAdjust="spacingAndGlyphs">Salam hormat,</text>
+<text x="52" y="595.4" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="87.5" lengthAdjust="spacingAndGlyphs">Nama Anda</text>
 </svg>

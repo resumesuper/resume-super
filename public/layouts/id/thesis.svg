@@ -1,48 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297" lang="id" fill="#344155" font-family="'Source Serif 4', Georgia, serif">
-<rect width="210" height="297" fill="white"/>
-<rect x="14" y="65" width="182" height="0.7" fill="#523776"/>
-<text x="14" y="30" font-size="22" font-weight="700" fill="#523776" letter-spacing="-.035em">Nama Anda</text>
-<text x="14" y="45" font-size="11.4" font-weight="500" fill="#16243b" font-style="italic">Posisi yang dilamar</text>
-<text x="14" y="59" font-size="8" fill="#34445a">Email</text>
-<text x="57" y="59" font-size="8" fill="#34445a">Telepon</text>
-<text x="108" y="59" font-size="8" fill="#34445a">Kota</text>
-<text x="146" y="59" font-size="8" fill="#34445a">Situs web</text>
-<rect x="134" y="69" width="0.65" height="221" fill="#523776" opacity="0.55"/>
-<rect x="14" y="86" width="17" height="0.9" fill="#523776"/>
-<text x="14" y="83" font-size="10" font-weight="700" fill="#523776" font-style="italic">Ringkasan</text>
-<text x="14" y="99" font-size="8.2">Ceritakan keahlian Anda dan</text>
-<text x="14" y="110.5" font-size="8.2">jenis pekerjaan yang Anda</text>
-<text x="14" y="122" font-size="8.2">inginkan.</text>
-<rect x="14" y="148" width="17" height="0.9" fill="#523776"/>
-<text x="14" y="145" font-size="10" font-weight="700" fill="#523776" font-style="italic">Pengalaman Kerja</text>
-<text x="14" y="161" font-size="9" font-weight="700" fill="#16243b">Jabatan</text>
-<text x="127" y="161" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Periode</text>
-<text x="14" y="173" font-size="8.5" font-weight="600" fill="#27364c">Perusahaan</text>
-<circle cx="15.5" cy="184" r="1.15" fill="#523776"/>
-<text x="21" y="187" font-size="8.2">Uraikan masalah yang</text>
-<text x="21" y="198.5" font-size="8.2">Anda atasi.</text>
-<circle cx="15.5" cy="209" r="1.15" fill="#523776"/>
-<text x="21" y="212" font-size="8.2">Jelaskan hasil yang Anda</text>
-<text x="21" y="223.5" font-size="8.2">capai.</text>
-<rect x="14" y="248" width="17" height="0.9" fill="#523776"/>
-<text x="14" y="245" font-size="10" font-weight="700" fill="#523776" font-style="italic">Pendidikan</text>
-<text x="14" y="261" font-size="9" font-weight="700" fill="#16243b">Gelar</text>
-<text x="127" y="261" font-size="8" font-weight="500" fill="#40516a" text-anchor="end">Tahun</text>
-<text x="14" y="273" font-size="8.5" font-weight="600" fill="#27364c">Sekolah</text>
-<rect x="141" y="86" width="17" height="0.9" fill="#523776"/>
-<text x="141" y="83" font-size="10" font-weight="700" fill="#523776" font-style="italic">Keahlian</text>
-<text x="141" y="99" font-size="8.2">Sebutkan</text>
-<text x="141" y="110.5" font-size="8.2">keahlian dan</text>
-<text x="141" y="122" font-size="8.2">alat yang</text>
-<text x="141" y="133.5" font-size="8.2">relevan.</text>
-<rect x="141" y="168" width="17" height="0.9" fill="#523776"/>
-<text x="141" y="165" font-size="10" font-weight="700" fill="#523776" font-style="italic">Bahasa</text>
-<text x="141" y="181" font-size="8.2">Tulis bahasa</text>
-<text x="141" y="192.5" font-size="8.2">dan tingkat</text>
-<text x="141" y="204" font-size="8.2">kemahiran</text>
-<text x="141" y="215.5" font-size="8.2">Anda.</text>
-<rect x="141" y="248" width="17" height="0.9" fill="#523776"/>
-<text x="141" y="245" font-size="10" font-weight="700" fill="#523776" font-style="italic">Pelatihan</text>
-<text x="141" y="261" font-size="8.1" font-weight="700" fill="#16243b">Nama kursus</text>
-<text x="141" y="273" font-size="8.2" font-weight="500" fill="#40516a">Lembaga</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="794" height="1123"><rect width="794" height="1123" fill="#fff"/>
+<rect x="500.7" y="172.8" width="1" height="924.2" fill="rgb(82, 55, 118)" opacity="0.55"/>
+<rect x="52" y="168.8" width="690" height="1" fill="rgb(82, 55, 118)" opacity="1"/>
+<text x="52" y="96.6" font-family="Georgia,serif" font-size="46.5" font-style="normal" font-weight="600" fill="rgb(82, 55, 118)" textLength="250.5" lengthAdjust="spacingAndGlyphs">Nama Anda</text>
+<text x="52" y="127.8" font-family="Georgia,serif" font-size="18.45" font-style="italic" font-weight="500" fill="rgb(26, 41, 62)" textLength="147.6" lengthAdjust="spacingAndGlyphs">Posisi yang dituju</text>
+<text x="52" y="156.9" font-family="Georgia,serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="81.6" lengthAdjust="spacingAndGlyphs">Email Anda</text>
+<text x="159.6" y="156.9" font-family="Georgia,serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="57" lengthAdjust="spacingAndGlyphs">Telepon</text>
+<text x="242.6" y="156.9" font-family="Georgia,serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="32.3" lengthAdjust="spacingAndGlyphs">Kota</text>
+<text x="300.9" y="156.9" font-family="Georgia,serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="66.9" lengthAdjust="spacingAndGlyphs">Situs web</text>
+<text x="52" y="206" font-family="Georgia,serif" font-size="18.75" font-style="italic" font-weight="700" fill="rgb(82, 55, 118)" textLength="95.8" lengthAdjust="spacingAndGlyphs">Ringkasan</text>
+<rect x="52" y="217.3" width="36" height="1.5" fill="rgb(82, 55, 118)" opacity="1"/>
+<text x="52" y="242.4" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="408.5" lengthAdjust="spacingAndGlyphs">Jelaskan bidang kerja dan keahlian yang paling sering </text>
+<text x="52" y="264.3" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="377.4" lengthAdjust="spacingAndGlyphs">Anda gunakan. Ceritakan kontribusi terbaru yang </text>
+<text x="52" y="286.2" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="286.3" lengthAdjust="spacingAndGlyphs">relevan dengan posisi yang Anda tuju.</text>
+<text x="52" y="334.7" font-family="Georgia,serif" font-size="18.75" font-style="italic" font-weight="700" fill="rgb(82, 55, 118)" textLength="167" lengthAdjust="spacingAndGlyphs">Pengalaman Kerja</text>
+<rect x="52" y="346" width="36" height="1.5" fill="rgb(82, 55, 118)" opacity="1"/>
+<text x="52" y="372.5" font-family="Georgia,serif" font-size="17.1" font-style="normal" font-weight="700" fill="rgb(26, 41, 62)" textLength="65" lengthAdjust="spacingAndGlyphs">Jabatan</text>
+<text x="425.3" y="372.3" font-family="Georgia,serif" font-size="14.7" font-style="normal" font-weight="500" fill="rgb(82, 55, 118)" textLength="54.4" lengthAdjust="spacingAndGlyphs">Periode</text>
+<text x="52" y="395.4" font-family="Georgia,serif" font-size="13.95" font-style="normal" font-weight="600" fill="rgb(39, 54, 76)" textLength="80" lengthAdjust="spacingAndGlyphs">Perusahaan</text>
+<circle cx="141" cy="390.9" r="2" fill="rgb(131, 144, 164)"/>
+<text x="150" y="395.4" font-family="Georgia,serif" font-size="13.95" font-style="normal" font-weight="400" fill="rgb(72, 91, 116)" textLength="30.5" lengthAdjust="spacingAndGlyphs">Kota</text>
+<circle cx="54.3" cy="418.4" r="2.25" fill="rgb(82, 55, 118)"/>
+<text x="64.5" y="422.9" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="379.5" lengthAdjust="spacingAndGlyphs">Jelaskan masalah yang Anda bantu atasi dan siapa </text>
+<text x="64.5" y="444.8" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="221.9" lengthAdjust="spacingAndGlyphs">yang merasakan manfaatnya.</text>
+<circle cx="54.3" cy="466.2" r="2.25" fill="rgb(82, 55, 118)"/>
+<text x="64.5" y="470.7" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="349.2" lengthAdjust="spacingAndGlyphs">Ceritakan langkah yang Anda ambil, alat yang </text>
+<text x="64.5" y="492.6" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="330.4" lengthAdjust="spacingAndGlyphs">digunakan, dan cara Anda menilai hasilnya.</text>
+<text x="52" y="529.9" font-family="Georgia,serif" font-size="17.1" font-style="normal" font-weight="700" fill="rgb(26, 41, 62)" textLength="171.8" lengthAdjust="spacingAndGlyphs">Jabatan sebelumnya</text>
+<text x="425.3" y="529.7" font-family="Georgia,serif" font-size="14.7" font-style="normal" font-weight="500" fill="rgb(82, 55, 118)" textLength="54.4" lengthAdjust="spacingAndGlyphs">Periode</text>
+<text x="52" y="552.8" font-family="Georgia,serif" font-size="13.95" font-style="normal" font-weight="600" fill="rgb(39, 54, 76)" textLength="80" lengthAdjust="spacingAndGlyphs">Perusahaan</text>
+<circle cx="141" cy="548.3" r="2" fill="rgb(131, 144, 164)"/>
+<text x="150" y="552.8" font-family="Georgia,serif" font-size="13.95" font-style="normal" font-weight="400" fill="rgb(72, 91, 116)" textLength="30.5" lengthAdjust="spacingAndGlyphs">Kota</text>
+<circle cx="54.3" cy="575.8" r="2.25" fill="rgb(82, 55, 118)"/>
+<text x="64.5" y="580.3" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="418.1" lengthAdjust="spacingAndGlyphs">Berikan contoh tanggung jawab baru yang Anda terima </text>
+<text x="64.5" y="602.2" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="265.7" lengthAdjust="spacingAndGlyphs">seiring perkembangan peran Anda.</text>
+<circle cx="54.3" cy="623.6" r="2.25" fill="rgb(82, 55, 118)"/>
+<text x="64.5" y="628.1" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="360.8" lengthAdjust="spacingAndGlyphs">Jelaskan manfaat kontribusi Anda bagi tim atau </text>
+<text x="64.5" y="650" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="83" lengthAdjust="spacingAndGlyphs">pelanggan.</text>
+<text x="52" y="698.5" font-family="Georgia,serif" font-size="18.75" font-style="italic" font-weight="700" fill="rgb(82, 55, 118)" textLength="62.3" lengthAdjust="spacingAndGlyphs">Proyek</text>
+<rect x="52" y="709.8" width="36" height="1.5" fill="rgb(82, 55, 118)" opacity="1"/>
+<text x="52" y="736.3" font-family="Georgia,serif" font-size="17.1" font-style="normal" font-weight="700" fill="rgb(26, 41, 62)" textLength="112.9" lengthAdjust="spacingAndGlyphs">Nama proyek</text>
+<text x="433.9" y="736.1" font-family="Georgia,serif" font-size="14.7" font-style="normal" font-weight="500" fill="rgb(82, 55, 118)" textLength="45.8" lengthAdjust="spacingAndGlyphs">Tahun</text>
+<text x="52" y="759.2" font-family="Georgia,serif" font-size="13.95" font-style="normal" font-weight="600" fill="rgb(39, 54, 76)" textLength="95.3" lengthAdjust="spacingAndGlyphs">Klien atau tim</text>
+<circle cx="54.3" cy="782.2" r="2.25" fill="rgb(82, 55, 118)"/>
+<text x="64.5" y="786.7" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="418" lengthAdjust="spacingAndGlyphs">Jelaskan tujuan, karya Anda, dan bagaimana orang lain </text>
+<text x="64.5" y="808.6" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="140.3" lengthAdjust="spacingAndGlyphs">menggunakannya.</text>
+<text x="52" y="857.1" font-family="Georgia,serif" font-size="18.75" font-style="italic" font-weight="700" fill="rgb(82, 55, 118)" textLength="102.6" lengthAdjust="spacingAndGlyphs">Pendidikan</text>
+<rect x="52" y="868.4" width="36" height="1.5" fill="rgb(82, 55, 118)" opacity="1"/>
+<text x="52" y="894.9" font-family="Georgia,serif" font-size="17.1" font-style="normal" font-weight="700" fill="rgb(26, 41, 62)" textLength="149" lengthAdjust="spacingAndGlyphs">Gelar atau kursus</text>
+<text x="433.9" y="894.7" font-family="Georgia,serif" font-size="14.7" font-style="normal" font-weight="500" fill="rgb(82, 55, 118)" textLength="45.8" lengthAdjust="spacingAndGlyphs">Tahun</text>
+<text x="52" y="917.8" font-family="Georgia,serif" font-size="13.95" font-style="normal" font-weight="600" fill="rgb(39, 54, 76)" textLength="165.3" lengthAdjust="spacingAndGlyphs">Sekolah atau universitas</text>
+<circle cx="226.3" cy="913.3" r="2" fill="rgb(131, 144, 164)"/>
+<text x="235.3" y="917.8" font-family="Georgia,serif" font-size="13.95" font-style="normal" font-weight="400" fill="rgb(72, 91, 116)" textLength="30.5" lengthAdjust="spacingAndGlyphs">Kota</text>
+<circle cx="54.3" cy="940.8" r="2.25" fill="rgb(82, 55, 118)"/>
+<text x="64.5" y="945.3" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="413.5" lengthAdjust="spacingAndGlyphs">Cantumkan mata kuliah, penelitian, atau penghargaan </text>
+<text x="64.5" y="967.2" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="102.1" lengthAdjust="spacingAndGlyphs">yang relevan.</text>
+<text x="521.7" y="206" font-family="Georgia,serif" font-size="18.75" font-style="italic" font-weight="700" fill="rgb(82, 55, 118)" textLength="82.1" lengthAdjust="spacingAndGlyphs">Keahlian</text>
+<rect x="521.7" y="217.3" width="36" height="1.5" fill="rgb(82, 55, 118)" opacity="1"/>
+<text x="521.7" y="242.4" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="206.8" lengthAdjust="spacingAndGlyphs">Sebutkan keahlian dan alat </text>
+<text x="521.7" y="264.3" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="201.1" lengthAdjust="spacingAndGlyphs">yang bisa Anda peragakan </text>
+<text x="521.7" y="286.2" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="124.4" lengthAdjust="spacingAndGlyphs">saat wawancara.</text>
+<text x="521.7" y="334.7" font-family="Georgia,serif" font-size="18.75" font-style="italic" font-weight="700" fill="rgb(82, 55, 118)" textLength="91.9" lengthAdjust="spacingAndGlyphs">Sertifikasi</text>
+<rect x="521.7" y="346" width="36" height="1.5" fill="rgb(82, 55, 118)" opacity="1"/>
+<text x="521.7" y="372.5" font-family="Georgia,serif" font-size="17.1" font-style="normal" font-weight="700" fill="rgb(26, 41, 62)" textLength="92.8" lengthAdjust="spacingAndGlyphs">Kualifikasi</text>
+<text x="521.7" y="395.2" font-family="Georgia,serif" font-size="14.7" font-style="normal" font-weight="500" fill="rgb(82, 55, 118)" textLength="45.8" lengthAdjust="spacingAndGlyphs">Tahun</text>
+<text x="521.7" y="417" font-family="Georgia,serif" font-size="13.95" font-style="normal" font-weight="600" fill="rgb(39, 54, 76)" textLength="58.3" lengthAdjust="spacingAndGlyphs">Penerbit</text>
+<text x="521.7" y="466.1" font-family="Georgia,serif" font-size="18.75" font-style="italic" font-weight="700" fill="rgb(82, 55, 118)" textLength="66.4" lengthAdjust="spacingAndGlyphs">Bahasa</text>
+<rect x="521.7" y="477.4" width="36" height="1.5" fill="rgb(82, 55, 118)" opacity="1"/>
+<text x="521.7" y="502.5" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="214.1" lengthAdjust="spacingAndGlyphs">Sebutkan bahasa yang Anda </text>
+<text x="521.7" y="524.4" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="168.5" lengthAdjust="spacingAndGlyphs">kuasai beserta tingkat </text>
+<text x="521.7" y="546.3" font-family="Georgia,serif" font-size="15.75" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="115.1" lengthAdjust="spacingAndGlyphs">kemahirannya.</text>
 </svg>
