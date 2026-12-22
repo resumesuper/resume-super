@@ -55,6 +55,10 @@ The [feature tracker](AI.md) records what is implemented. Guests can finish with
 
 ## Six pilot interactions
 
+For each action, sign-in and the credit check occupy the same space. Only the button showing the one-credit cost submits a request. Canceling stops the browser from accepting a late response and leaves the reviewed inputs in place. A valid result that reached the Worker before cancellation can still use a credit.
+
+In coaching, job analysis, letter planning and profession suggestions, the result replaces the form. **Review choices** and **Review excerpt** show the inputs again without starting a second request. Editing the inputs clears the old result. A pending answer in Writing help requires a decision before dismissal or a separate rewrite. In Tailor my resume, skills and language lists remain available for comparison and private editing. The rewrite action applies to bullets.
+
 ### F01 · Ask a better question
 
 **First priority.** Use one coaching control in [Guide me](../../src/interview.ts) and [Writing help](../../src/writing-examples.ts). The first surface has the applicant’s story. The second already shows the current line. Neither needs a chat window.
@@ -88,9 +92,9 @@ Try local aliases in Template studio first. If there is no suitable match, let t
 
 ### F05 · Review one rewrite
 
-1. **Help me start** opens a private writing prompt. **Improve this bullet** starts with a private comparison. If the writer chooses AI on a nonempty line, show the exact plain text to share, a separately editable optional job requirement, and the language. A public posting lookup or analysis gives no permission to send a bullet. Do not attach other fields or link targets.
+1. **Help me start** opens a private writing prompt. **Improve this bullet** starts with a single local field. **View original** appears after an edit. **Rewrite with AI** opens a separate version of the text within the same dialog. **Add job requirement** reveals an optional second field. A requirement from a job comparison is visible immediately. Returning to **Edit myself** keeps the private draft. Switching back preserves the reviewed wording, requirement and language. If the writer redacted a passage, keep those redactions even after the private version changes. A public posting lookup or analysis gives no permission to send a bullet. Do not attach other fields or link targets.
 2. Ask the writer to remove confidential details. Require a fresh checkbox and **Rewrite · 1 credit** for each request. The Worker checks the requirement and sends the model the reviewed bullet or one sentence from it and up to six shared words. Any input or language change clears consent. The checkbox covers one automatic retry of the same input if the first candidate fails validation. Transport failures and discarding a displayed edit never trigger a retry.
-3. Show the original line beside an editable suggestion. Check responsibilities, quantities, tools and any redacted details. The writer can restore private details locally in **After**. Reattach only formatting with a clear destination and require approval for loss.
+3. Show the original line beside an editable suggestion. Check responsibilities, quantities, tools and any redacted details. The writer can restore private details locally in **Suggestion**. Reattach only formatting with a clear destination and require approval for loss.
 4. **Keep original** discards the proposal. In contextual editing, **Back to my edit** returns to the private version. **Update this resume** changes the open bullet and **Use in copy** stages an edit for a separate application. On phones, **Use in editor** changes the pending text, with **Done** or **Cancel** still available. Undo restores the committed line. Discard unapproved output when the session ends.
 
 ### F06 · Match the job with selected examples

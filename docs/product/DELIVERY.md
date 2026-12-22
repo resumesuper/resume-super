@@ -6,6 +6,20 @@
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
+## AI writing and review
+
+**Writing on the page.** Improve this bullet opens one editable field. Short entries get a prompt to describe the work. View original appears after a change. Role and job title fields continue to exclude the bullet command. In Tailor my resume, skills and language lists remain available for matching and private list edits. AI rewriting applies to individual bullets.
+
+**Private and shared text.** Edit myself and Rewrite with AI use one dialog. Switching back keeps the private draft separate from the text to share. A job requirement from matching is visible immediately. Add job requirement reveals an empty optional field on demand. Returning to AI keeps the selected language and any redactions, with fresh consent required. Only an actual suggestion opens the side-by-side comparison. Phone edits stay pending until Done.
+
+**All six tools.** Loading and checking the account share the sign-in button's space. The action shows its purpose and the one-credit cost. Sign out sits beside the allowance. Coaching, profession suggestions, letter planning and job analysis put the result first, with a control to review settings or the excerpt. Canceling an in-flight request keeps the reviewed inputs, ignores late results and offers a balance check. A completed result can still cost a credit. Matching and rewriting keep their separate consent steps.
+
+**Interaction checks.** The [rewrite checks](../../tests/ai-rewrite.spec.ts) cover one-field editing, redactions after a private change, a delayed or unavailable login, cancellation and closing a completed rewrite with unsaved input. The [Writing help checks](../../tests/ai-writing-detail.spec.ts) protect an unsaved detail when switching examples, closing or opening a separate rewrite. In a local Chrome walkthrough, the Guide me footer initially obscured the request button. Opening the panel now brings its start into view. The [coaching test](../../tests/ai-coach.spec.ts) checks that the action is visible.
+
+**Verification.** After a review identified a missing dismissal guard for completed suggestions, the first run was stopped. The fresh `npm run verify` on `0b5d616` passed formatting, strict TypeScript, the production build and 1,165 browser tests. Chrome passed 505, WebKit 330 and Firefox 330. Nine new tests ran in each engine. The largest initial JavaScript transfer in the English and Indonesian startup checks was the Indonesian example editor at 49,826 gzip bytes against a 50,000-byte limit.
+
+All three backend `npm run test:browser` integrations passed with Node 24.24.0, a local Worker, temporary SQLite and simulated sign-in and AI responses. They cover credit and retry handling, import through rewrite to a new PDF, and selected evidence through a separate PDF. Checks used isolated browser profiles and fictional resumes. The live AI service was offline during inspection. Live Google sign-in, model quality, physical phones and real applicant sessions remain unverified.
+
 ## Editor 2.1
 
 **Verification.** The code at `cbb3ec5` passed `npm run verify` in one run. Formatting, strict TypeScript and the production build passed, along with 1,138 browser tests. Chrome ran 496, WebKit 321 and Firefox 321. Each engine passed all six new layout tests and both [standalone application journeys](../../tests/home-download.spec.ts). Chrome also passed the [download and print comparisons](../../tests/templates.spec.ts) across the existing 82 templates, two paper sizes and three document lengths.
