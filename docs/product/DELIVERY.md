@@ -8,11 +8,11 @@ The near-term goal is for a new applicant to finish a correct PDF and safely reu
 
 ## Approved feature freeze
 
-**22 December 2026.** The owner approved a feature freeze at `9af8c37`. The immediate goal is to validate the [16 application journeys](UX-AUDIT.md#journey-coverage) and fix defects. The [beta tasks](VALIDATION.md#moderated-sessions) still need independent applicants. The owner will consider deployment and open sourcing after reviewing the evidence.
+**22 December 2026.** The owner approved a feature freeze at `9af8c37` and opted to skip a formal beta for this personal project. The [16 application journeys](UX-AUDIT.md#journey-coverage) have automated coverage.
 
 **Final verification.** The code at `e438aff` passed `npm run verify` in an isolated source copy with locked dependencies installed using `npm ci --offline` on Node 22.17.0. Formatting, TypeScript and the production build passed. All 1,069 browser tests passed in one run, with 473 in Chrome, 298 in WebKit and 298 in Firefox. The production files matched the workspace build. All 16 journeys have automated coverage. Chrome ran the full suite, including [download and print comparisons](../../tests/templates.spec.ts) for 82 designs on A4 and US Letter at three lengths each, covering 492 combinations. WebKit and Firefox ran a subset.
 
-**Release recommendation.** Begin planning the standalone release and an observed private beta. Test in English and Indonesian with five people on computers and five on physical phones. At least four in each group should open an accurate PDF without help in ten minutes. At least eight of ten should complete each follow-up task, creating an independent copy and restoring an editable backup. These are targets. Applicant sessions, physical device checks and screen reader tests remain open.
+**Next step.** Review hosting and the open-source license using the [short release checklist](VALIDATION.md#go-or-hold). The six standalone checks passed again on the same production files. Applicant sessions, physical device checks and screen reader tests remain unverified.
 
 **Standalone application.** Both local preview addresses enable the AI pilot. The new [end-to-end test](../../tests/home-download.spec.ts) uses an intercepted HTTPS origin and serves files directly from `dist/`. It allows only same-origin GET requests. The test enters fictional first-job details from home, opens the designed PDF, compares a pasted job privately, confirms a possible match and edits one bullet. It opens the standard PDF from the named copy, checks both files for the expected facts and unwanted text, and reopens the unchanged original. A fresh desktop browser profile restores the copy from the homepage and verifies a new edit after reload.
 
@@ -40,7 +40,7 @@ The focused checks passed in Chrome, WebKit and Firefox with English desktop and
 
 **Performance.** After both fixes, `npm run measure` used [throttled desktop Chrome](../../scripts/measure.mjs) 159.0.8154.113 at 390 × 844 with fourfold CPU slowdown, 100 ms latency and 500 kB/s download. Five-run medians were 880 ms for home, 1,031 ms for My documents, 759 ms for the example editor, 353 ms to the first editable field, 1,783 ms for the first three-page PDF and 357 ms for a repeat. Input to next frame was 23.8 ms at the 95th percentile over 100 edits. Vite still warns about the large on-demand PDF bundle.
 
-**Open decisions.** Run the [applicant and device checks](VALIDATION.md#product-quality-checks) with authorization. Stop for lost writing, exposed information, stray sample details, broken downloads or blocked keyboard and touch tasks. Before public release, verify a staged rollback, review the [asset record](../../ASSETS.md) and [third-party notices](../../public/third-party-notices.txt) including the missing explicit entry for `@pdf-lib/fontkit`, and document how to contribute and report problems. Hosting, cost limits, licensing, source visibility and publication need separate owner decisions.
+**Open decisions.** Review the [asset record](../../ASSETS.md) and [third-party notices](../../public/third-party-notices.txt), including the missing explicit entry for `@pdf-lib/fontkit`. Hosting, costs, licensing and publication need separate owner decisions.
 
 ## Homepage question indicators
 

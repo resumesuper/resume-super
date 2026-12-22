@@ -4,7 +4,7 @@
 
 On 22 December 2026 the owner froze the feature set at `9af8c37`. Focus on validating the [16 application journeys](docs/product/UX-AUDIT.md#journey-coverage), fixing reproducible defects and protecting the existing experience with regression tests. Keep the six AI actions in their local pilot. The development briefs below describe existing work.
 
-Use the [freeze results](docs/product/DELIVERY.md#approved-feature-freeze) and [release checklist](docs/product/VALIDATION.md#go-or-hold) to decide when to consider deployment and an open-source release. Record applicant observations, device tests and staged recovery separately from automated checks. Outreach, deployment, public source, licensing and spending still require separate owner approval.
+The [automated checks](docs/product/DELIVERY.md#approved-feature-freeze) passed. Use the [short release checklist](docs/product/VALIDATION.md#go-or-hold) for the standalone app. Skip the formal beta. The owner can check the main flow alone. Outreach, deployment, public source, licensing and spending still require separate owner approval.
 
 ## Application journeys
 

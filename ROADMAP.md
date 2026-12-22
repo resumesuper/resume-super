@@ -2,9 +2,9 @@
 
 ## Current decision · 22 December 2026
 
-**Feature freeze approved.** The next milestone is an observed beta of the existing product. Start at the homepage and follow a first resume through a correct PDF, a second application that preserves the original and an editable backup restored in a fresh browser. Include both interface languages, with five applicants on computers and five on physical phones. The [pilot protocol](docs/product/VALIDATION.md#moderated-sessions) defines the tasks and pass criteria.
+**Feature freeze approved.** The [automated checks](docs/product/DELIVERY.md#approved-feature-freeze) passed. Prepare the free, local-first app for static hosting and open source. Keep hosted AI separate.
 
-Use the [engineering results](docs/product/DELIVERY.md#approved-feature-freeze) to prioritize fixes. Treat the optional AI pilot separately so that the core experience can be assessed without a hosted service. After the journeys pass, review hosting and open-source options with the owner. Publication still requires the [release checks and owner decisions](docs/product/VALIDATION.md#go-or-hold). There is no committed launch date.
+Follow the [short release checklist](docs/product/VALIDATION.md#go-or-hold). Skip the formal beta and collect feedback as people use the project. Deployment and publishing the source still need approval.
 
 ## Specialized collections
 
@@ -126,7 +126,7 @@ The [local homepage](http://127.0.0.1:5173/) connects the [phase five brief](ULT
 | Help and project information | Answer ten questions in two columns, with five visible initially on phones. Repeat the start and import actions. Link to local tools and credits. Reserve space for the planned source release and license. |
 | Quality | Check both languages, keyboard, touch, reduced motion, responsiveness, speed, draft continuity and local-only requests. |
 
-Phase six remains applicant validation and release preparation. Phase seven requires explicit approval for a public release.
+Phase six covers the final check of the static build. Phase seven requires explicit approval for a public release.
 
 ## Phase four · Product polish and usability
 
@@ -182,7 +182,7 @@ When applicant observation is authorized, show the first screen briefly to peopl
 
 ## Delivery sequence
 
-The effort column preserves initial estimates in developer days. Development ran in parallel across storage, templates, UX and integration. See the [delivery record](docs/product/DELIVERY.md) for what remains.
+The early milestones preserve the original estimates and research ideas. Applicant sessions are optional. See the [delivery record](docs/product/DELIVERY.md) for what remains.
 
 | Milestone | Outcome | Effort | Evidence to move on |
 |---|---|---:|---|
@@ -192,11 +192,9 @@ The effort column preserves initial estimates in developer days. Development ran
 | M3 · Guided editor | Keyboard and emulated phone paths passed with fictional facts. Applicant sessions pending | 7–10 | Four of five new testers finish unaided in ten minutes using supplied facts |
 | M4 · Template gallery and review | Twelve designs in the 72-case PDF and print matrix. Review and reversible fit checked | 8–12 | Every published template passes the PDF matrix and content survives all switches |
 | M5 · Local library | Automated checks passed for two tailored copies, Trash and full collection transfer | 5–8 | Create two variants, restore a deleted copy and migrate to another browser |
-| M6 · Inclusive beta | Keyboard, browser and throttled lab checks run. Device, screen reader and applicant trials pending | 8–12 | Device, accessibility, performance and applicant trials pass |
-| M7 · Public v1 | Public hosting, open repository and optional support | 5–8 | Reproducible build, release checklist, working rollback and owner approval |
-| M8 · After launch | Repair the biggest measured failure, then choose an expansion | Days 7, 30, 90 | Publish a short decision record at each review |
-
-The next review focuses on first use, keyboard editing, real phone keyboards and the quality of exported PDFs. Do not treat the original estimates as a countdown to launch.
+| M6 · Final check | Export a PDF, tailor a copy and restore a backup | Done locally | Six automated standalone checks passed |
+| M7 · Publish | Static site and open repository | When approved | Follow the [release checklist](docs/product/VALIDATION.md#go-or-hold) |
+| M8 · After launch | Fix issues as people report them | As needed | Recheck the affected flow |
 
 ## Scope decisions
 
@@ -208,14 +206,12 @@ The next review focuses on first use, keyboard editing, real phone keyboards and
 | Evaluate after v1 | Offline installation | Requires testing the complete export path and app updates offline |
 | Requires a separate product decision | Public sharing, account sync, hosted AI, job tracking, third-party template execution | Adds personal data, operating cost or maintenance responsibilities |
 
-**Launch assumptions.** English and Indonesian interfaces, A4 default with Letter available, Latin text for direct download and a visibly explained browser-print route for other scripts. Validate these assumptions with the first cohort. Keep strings translatable. No launch date, license, donation provider, domain or hosting vendor has been chosen.
+**Launch assumptions.** English and Indonesian interfaces, A4 default with Letter available, Latin text for direct download and a visibly explained browser-print route for other scripts. Keep strings translatable. No launch date, license, donation provider, domain or hosting vendor has been chosen.
 
 ## How we will know it works
 
-The primary measure is **successful independent export**. In an observed first-use session, count a success when the applicant opens a usable PDF with the requested content and no leftover example details, within ten minutes and without moderator help. The beta target is at least 8 of 10, with at least 4 of 5 on each device group. Time starts at the public entry page. Participants receive prepared facts so this measures the tool, not writing speed.
-
-Also measure whether applicants can tailor a second copy and restore a backup. A click on Download does not establish that a file opened successfully. Use observed tasks and opt-in feedback. No production tracking is required for the plan. [See the test protocol and stop conditions.](docs/product/VALIDATION.md)
+Open the downloaded PDF and check the actual text and page breaks. Confirm the original stays unchanged when making a copy and that a restored backup is editable. The [optional usability tasks](docs/product/VALIDATION.md#moderated-sessions) are available if someone wants to give feedback.
 
 ## How to use this plan
 
-Use the [delivery record](docs/product/DELIVERY.md) for current risks and evidence. A failed safety check takes priority over new features. Review the applicant and release criteria separately from engineering test results.
+Use the [delivery record](docs/product/DELIVERY.md) for current risks and evidence. A failed safety check takes priority over new features.

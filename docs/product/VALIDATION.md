@@ -1,6 +1,8 @@
 # Usability tests and release checklist
 
-[Roadmap](../../ROADMAP.md) · [Milestones](MILESTONES.md) · **Proposed targets. Applicant sessions have not run.**
+[Roadmap](../../ROADMAP.md) · [Milestones](MILESTONES.md) · [Short release checklist](#go-or-hold)
+
+The owner can check the app alone. The research tasks and participant targets below are optional ideas for later. No applicant sessions have run.
 
 ## First visit to PDF
 
@@ -188,7 +190,7 @@ Record language, viewport or device, first action, mistaken edits, help given an
 
 ## Product quality checks
 
-| Area | Proposed release requirement | Evidence |
+| Area | Quality target | Evidence |
 |---|---|---|
 | PDF content | Every released template × A4 and Letter × short, two-page and three-page cases. No lost, clipped, duplicated or overlapping text. Never emit hidden fields, UI hints or watermarks. | Open each case and compare extracted text in logical order with the visible model. Check accents, long links, duplicate roles, unusual dates, photos, no photo and 96 pasted lines. Verify scaled preview and full-size zoom agree. |
 | Export recovery | Unsupported scripts receive clear print guidance. A missing font, failed photo load or layout error preserves the draft and permits retry. | Verify the fallback visually and by copying the name from the PDF. Explain any script limitation. Test offline export only if advertised. |
@@ -202,12 +204,10 @@ For public pages, use [Core Web Vitals](https://web.dev/articles/vitals) as fiel
 
 ## Go or hold
 
-- [ ] Applicant tasks and the browser matrix pass. Record actual results, unresolved limitations and the build tested.
-- [ ] No open issue causes lost drafts, exposure of personal content, broken downloads on a supported path, or a blocker in a required keyboard or touch task. Re-test any fix.
-- [ ] A fresh checkout builds and passes the automated suite. A static staging deployment works without a backend. Confirm that rollback can read existing drafts or offer a safe recovery copy.
-- [ ] Public documentation explains local-only storage, backups, deleting local data, supported scripts, known issues and how to report a problem with fictional data.
-- [ ] Owner approves name, license, public source, hosting, cost ceiling and release. Review contributor instructions, dependency notices and asset provenance. Verify a fresh user can self-host from the documentation.
-- [ ] If support is activated, the destination is approved, no payment is required, failed donation links never block the editor, and exports still work with that domain blocked.
-- [ ] Publish a versioned release and change notes only after approval. Assign the first support review for day 7.
+- [x] The [frozen build](DELIVERY.md#approved-feature-freeze) passed automated verification. The [standalone checks](../../tests/home-download.spec.ts) exported PDFs, tailored a copy, reopened the unchanged original and restored an editable backup without a backend.
+- [ ] **For hosting**, get the owner's approval for the host and any cost. Serve [the static build](../../README.md#verify-changes) at a stable address. Check that the editor opens directly, a fictional draft survives a reload and its downloaded PDF looks right.
+- [ ] **For open source**, review asset and dependency notices and the setup instructions. Get the owner's license choice and approval to publish the repository.
+
+Hold the affected release for lost writing, exposed personal information, incorrect or broken exports, or blocked keyboard or touch tasks. Fix the problem and repeat the affected check.
 
 **If a critical issue appears after launch**, pause the affected action, preserve and offer an editable backup, and roll back only to a build proven compatible with current drafts. Use a forward fix if migration makes rollback unsafe. Record the incident and add a regression test.

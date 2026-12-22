@@ -2,7 +2,7 @@
 
 [Roadmap](../../ROADMAP.md) · [Development status](DELIVERY.md) · [M2 backlog](M2.md) · [Release checks](VALIDATION.md)
 
-The maintainer owns product scope and release decisions. The developer owns the working demo, migrations and automated tests. A design or QA reviewer owns independent task observation and the device matrix. One person can perform multiple roles, but the developer's own run cannot replace a first-time applicant session.
+**Original planning notes.** The [current release checklist](VALIDATION.md#go-or-hold) supersedes the estimates, dependencies and research rounds below. The owner can release this personal project without recruiting testers or running a beta.
 
 ## M0 · Discovery and baseline
 
