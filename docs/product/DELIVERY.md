@@ -6,6 +6,35 @@
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
+## Shorter bilingual homepage
+
+The [local homepage](http://127.0.0.1:5173/) puts Templates, ResumeSuper AI and Resources in the header. Resources groups examples, tools, free features and help. The compact menu applies through 985px. The featured design stays in sync with the quick start, guide and closing action. The letter preview leads to the letter collection. Specialty filters, full editor examples and extra FAQ content open on request.
+
+[How it works](http://127.0.0.1:5173/#how-it-works) now has one editable line and a single hint. [ResumeSuper AI](http://127.0.0.1:5173/#ai) shows the change immediately for two different jobs. Practice and the account details open independently. The personal workflow still supports a separate copy without signing in.
+
+The following heights are in CSS pixels from isolated Chrome sessions at the default first visit. The comparison starts at `87dbfe3`. These measurements describe the layout. Applicant sessions are still needed to assess completion time.
+
+| Viewport and language | Full page before | Full page now | How it works before | How it works now |
+|---|---:|---:|---:|---:|
+| 1440 × 900 English | 7,569 | 4,433 | 847 | 417 |
+| 1440 × 900 Indonesian | 7,599 | 4,433 | 847 | 417 |
+| 390 × 844 English | 8,990 | 6,083 | 1,162 | 570 |
+| 390 × 844 Indonesian | 9,238 | 6,137 | 1,187 | 570 |
+| 320 × 640 English | 9,114 | 6,186 | 1,231 | 567 |
+| 320 × 640 Indonesian | 9,334 | 6,172 | 1,276 | 567 |
+
+The Chrome layout check covered 42 widths per language between 320 and 1920px. The final check found no horizontal page overflow or clipped header actions. The [local screenshot viewer](http://127.0.0.1:5173/tmp/home-refine/review.html) uses captures in the ignored `tmp/home-refine/` directory. The interface and interactive practice examples switch languages. Existing sample document artwork in the gallery remains in English.
+
+The [guest download checks](../../tests/home-download.spec.ts) read the exported PDFs. The English route starts from the hero and the Indonesian route uses Resources, a practice edit and the Graduate design. Both verify the applicant’s details and exclude sample wording. The [AI example checks](../../tests/home-ai.spec.ts) cover keyboard focus, role changes, credit explanations and private practice. The [navigation checks](../../tests/home-discovery.spec.ts) cover keyboard and touch.
+
+Initial JavaScript at 1440px in gzip bytes was 34,002 for home in each language. English and Indonesian totals were 44,733 and 46,070 for an empty dashboard, 47,410 and 48,747 for a returning dashboard, and 48,062 and 49,399 for the example editor. All stayed below 50,000 bytes.
+
+Five runs per entry with `npm run measure` at 390 × 844, 100 ms latency, 500 kB/s down and fourfold CPU slowdown gave median loads of 883 ms for home, 1,069 ms for My documents and 742 ms for the example editor. The median first PDF took 1,791 ms and a repeat took 357 ms.
+
+For `c5fa10b`, `npm run verify` passed formatting, TypeScript, the production build and 984 tests across Chrome (464), WebKit (260) and Firefox (260). All 82 enlarged previews opened a clean draft with the expected design. Chrome also compared PDF downloads and printed output for all 82 designs on A4 and Letter.
+
+The checks used fictional data and emulated phones. Sign-in and AI were simulated. Real device keyboards, screen readers, live AI quality and whether first-time visitors discover the new Resources menu remain open [observation tasks](VALIDATION.md#homepage-observation-guide).
+
 ## ResumeSuper AI in English and Indonesian
 
 [ResumeSuper AI](http://127.0.0.1:5173/#ai) keeps the same name in both languages. **See how it works** (**Lihat cara kerjanya**) opens a prewritten example with no AI requests or credit use. **Tailor my resume** (**Sesuaikan CV saya**) opens [the personal workflow](../../README.md#tailor-my-resume). It keeps the original intact. Comparing on the device and downloading a copy remain available without signing in.

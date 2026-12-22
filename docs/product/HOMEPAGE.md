@@ -1,8 +1,20 @@
 # ResumeSuper homepage · Design decisions and checklist
 
-## Current decision · Keep the original style
+## Current decision · Keep the path to a first draft short
 
-### Shared controls and ResumeSuper AI
+Keep **Templates**, **ResumeSuper AI** and **Resources** in the main navigation. Keep the language picker and **My documents** within reach. The compact menu groups the same links under **Get started** and **Help**. Preserve the original bookmark destinations, including [what’s free](http://127.0.0.1:5173/#free).
+
+| Visitor’s question | What the homepage shows |
+|---|---|
+| Which design will I start with? | The featured sheet stays still until selected. A choice updates both start routes and the closing preview. The gallery keeps specialty filters under **By field**. |
+| What is editing like? | [One sample line](http://127.0.0.1:5173/#how-it-works), one hint and three design choices. **Create my resume** carries just this design into setup. Preview and practice are optional. |
+| How can AI help? | A [comparison](http://127.0.0.1:5173/#ai) shows how the same facts can lead with different skills. Highlight the relevant phrase. Keep the prewritten example, separate-copy promise and daily allowance visible. Let the visitor open practice or account details independently. |
+| Can I look around first? | Eight [topics](http://127.0.0.1:5173/#tools) open one example at a time. Return to the list or revisit a topic through browser history. Keep the FAQ, letter, download and storage information available without opening a topic. |
+| Will I lose my work? | Keep the browser storage warning near the start controls. Include a backup link under **Resources**. The paired document preview offers the action for the page being viewed. |
+
+See the [verification record](DELIVERY.md#shorter-bilingual-homepage) and [observation guide](VALIDATION.md#homepage-observation-guide).
+
+### Earlier revision · Shared controls and ResumeSuper AI
 
 The returning screen offered six actions around the storage note. Guide and Continue looked unrelated even though they shared a row. The filled create button pulled attention away from the document the visitor came back for. Keep the art, colors and type. Change which task gets the most emphasis.
 

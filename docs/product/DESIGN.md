@@ -6,7 +6,7 @@ Use the same controls from the first visit through export. The resume is a separ
 
 Use the [decision log](REFINEMENT.md) and [regression tests](../../tests/refine-editor.spec.ts) when changing the first screen or editor.
 
-- Give the page the most room. Lead with **Create my resume** for a new visitor and **Continue editing** for someone with saved work. Keep the local storage note next to these actions. The ResumeSuper AI example belongs with the practice examples and has a direct link in the navigation. See the [homepage decision log](HOMEPAGE.md).
+- Give the page the most room. Lead with **Create my resume** for a new visitor and **Continue editing** for someone with saved work. Keep the local storage note next to these actions. Give ResumeSuper AI its own example and a direct link in the navigation. Keep secondary links in Resources. See the [homepage decision log](HOMEPAGE.md).
 - Adapt to the work already present. An empty library starts with writing or guidance. A populated library prioritizes finding and opening a document. Show a storage problem in place of any assurance that saving works.
 - Ask for an order of sections before secondary setup actions. Use the same order on screen and in the DOM. Keep the chosen design editable. After guided approval, only ask for a name when it is blank.
 - Start with Content, Design and Actions. Let the writer pin Actions when there is room. Keep the current hint dismissible and recoverable. Offer help on the active bullet outside the printable page. Label the destination of a rewrite and keep private edits available before sign-in.
@@ -16,9 +16,9 @@ Use the [decision log](REFINEMENT.md) and [regression tests](../../tests/refine-
 
 ## Homepage art direction
 
-Keep the original [homepage](../../src/home/home.css) styling. Frame a stack of three working template previews with a pale background. Use navy headings, a teal price promise and blue primary actions. Keep the front sheet, magnifier, style selector and start links in sync. Place the editable example directly after the gallery and keep the eight illustrated choices together above the selected example. At phone widths use two columns of labeled controls.
+Keep the original [homepage](../../src/home/home.css) styling. Frame a stack of three working template previews with a pale background. Use navy headings, a teal price promise and blue primary actions. Keep the front sheet, magnifier, style selector and start links in sync. Follow the gallery with one editable practice line and the ResumeSuper AI comparison. Keep the eight illustrated choices together. Open a topic on request. At phone widths use two columns of labeled controls.
 
-Keep the document, headings, examples and start controls independent of the decorative artwork. Preserve the local style, field and template choices. Use links to reveal one example at a time with an addressable fragment, keyboard focus on the heading and browser history. Respect a manual style choice, paused rotation and the system motion preference. Let the waves settle after scrolling and keep them still with reduced motion. See the [observation guide](VALIDATION.md#homepage-observation-guide) for the remaining usability questions.
+Keep the document, headings, examples and start controls independent of the decorative artwork. Preserve the local style, field and template choices. Use links to reveal one example at a time with an addressable fragment, keyboard focus on the heading and browser history. Keep the chosen sheet still until the visitor selects another. Respect the system motion preference. Let the waves settle after scrolling and keep them still with reduced motion. See the [observation guide](VALIDATION.md#homepage-observation-guide) for the remaining usability questions.
 
 ## Shared styles
 
@@ -41,15 +41,15 @@ Use `--ui-control-height` (44px) for standard buttons, fields and dialog actions
 
 ## ResumeSuper AI
 
-The [mark](../../public/intelligence.svg) accompanies AI tools, the practice example and account access. Use the name **ResumeSuper AI** on first introduction in both languages. Pair the mark with a clear action label or an accessible name. Use `--ai-ink` for text, `--ai-wash` for introductions and balances, and `ui-button ui-ai` for the example invitation. Keep the gradient out of body text, ordinary editing and exported documents.
+The [mark](../../public/intelligence.svg) accompanies AI tools, the practice example and account access. Use the name **ResumeSuper AI** on first introduction in both languages. Pair the mark with a clear action label or an accessible name. Use `--ai-ink` for text and `--ai-wash` for introductions and balances. Keep the gradient out of body text, ordinary editing and exported documents.
 
-Use **See how it works** (**Lihat cara kerjanya**) for the prewritten example and **Tailor my resume** (**Sesuaikan CV saya**) for the personal workflow. Explain that edits go into a separate copy.
+Show the prewritten comparison immediately. Use **See how it works** (**Lihat cara kerjanya**) to reveal the practice editor. Give **Tailor my resume** (**Sesuaikan CV saya**) the strongest emphasis. Explain that edits go into a separate copy. Keep the allowance visible and group sign-in, credit rules and privacy in one expandable section.
 
 The mark identifies where assistance is available. It does not indicate that a request has run. A private comparison, prewritten practice and a live request must each explain what happens. Keep the option to continue locally visible. A live request still needs a review of the exact material and fresh consent. Preserve the credit details and the warning that sign-in does not sync drafts.
 
 ## Template selection
 
-- **Browse by field.** Use the same [six field names](../../src/specialty-filter.ts) on the homepage, dashboard, in the studio and in the editor. Each field has a distinct illustration and a pressed state on the homepage. Group these options under **By field** on narrow screens. Keep **Skip template gallery** reachable in both row and grid views. Keep the applicant’s words out of template searches. In the picker, render personal thumbnails as cards become visible or receive focus. Show the first match when a filter excludes the current layout and clear the sample for no matches.
+- **Browse by field.** Use the same [six field names](../../src/specialty-filter.ts) on the homepage, dashboard, in the studio and in the editor. Each field has a distinct illustration and a pressed state on the homepage. Group these options under **By field** at every width. Keep **Skip template gallery** reachable in both row and grid views. Keep the applicant’s words out of template searches. In the picker, render personal thumbnails as cards become visible or receive focus. Show the first match when a filter excludes the current layout and clear the sample for no matches.
 - **Relevant prompts.** Use [suggested sections](../../src/specialty.ts) only for a fresh start. Keep saved section titles during a design change. Keep general interview answers under ordinary section names. Refresh entry prompts and accessible names when an applicant renames a heading.
 - **Spacing.** Give related links a shared gap and equal target heights. With a draft, put **Continue editing** first and **New resume** second. Give **Import PDF or Word** and **Guide me** matching 44px minimum targets with 24px between them. Verify the [homepage actions](../../src/home/hero.css) after saving, trashing and restoring a draft, in both languages.
 - **Focus.** Focus an actionable choice when opening Template studio. Returning from a nested view should restore the control that launched it. If a question or title must receive focus for announcement, use a static heading with `tabindex="-1"`. The shared rule applies only to non-editable headings. Keep keyboard outlines on interactive controls.
