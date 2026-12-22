@@ -1,3 +1,4 @@
+import { clearTemplatePreferences } from './template-preferences'
 import { t } from './locale'
 import { $, choice, escape, icon } from './ui'
 import {
@@ -184,6 +185,7 @@ export function libraryTools({
   }
   async function forget(snapshot: Parameters<typeof clearAll>[0]) {
     await clearAll(snapshot, legacyToClear)
+    clearTemplatePreferences()
     reset()
   }
   return {
