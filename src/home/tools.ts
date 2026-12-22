@@ -131,7 +131,13 @@ export function initTools(root: HTMLElement) {
       else link.removeAttribute('aria-current')
     })
   }
-  function follow() {
+  function focusExample(i: number) {
+    const title = panels[i].querySelector('h2')!
+    title.tabIndex = -1
+    title.focus({ preventScroll: true })
+    return title
+  }
+  function follow(fromHistory = false) {
     const i = fragment()
     if (i === -1) {
       if (!location.hash || location.hash === '#tools' || location.hash === '#why') {
@@ -140,30 +146,51 @@ export function initTools(root: HTMLElement) {
       }
       return
     }
-    const panel = panels[i]
     select(i)
-    const title = panel.querySelector('h2')!
-    title.tabIndex = -1
-    title.focus({ preventScroll: true })
-    panel.scrollIntoView({ block: 'start', behavior: 'instant' })
+    // Some browsers scroll to the fragment again on Back/Forward. Keep the
+    // selected topic where it was tapped, even if content above it has changed.
+    if (fromHistory && history.state?.topic === location.hash) {
+      const link = root.querySelector('[aria-current]')!
+      const top = Math.min(history.state.top, innerHeight - link.clientHeight)
+      window.scrollBy({ top: link.getBoundingClientRect().top - top, behavior: 'instant' })
+      return
+    }
+    focusExample(i)
+    panels[i].scrollIntoView({ block: 'start', behavior: 'instant' })
   }
   // Bookmarks and browser history can open an example without visiting the index.
-  window.addEventListener('hashchange', follow)
+  window.addEventListener('hashchange', () => follow(true))
   // On reload, let the browser finish its own fragment navigation before focusing the heading.
-  if (fragment() !== -1) window.addEventListener('load', () => requestAnimationFrame(follow), { once: true })
+  if (fragment() !== -1)
+    window.addEventListener('load', () => requestAnimationFrame(() => follow()), { once: true })
   return (language: 'en' | 'id') => {
     const id = language === 'id'
     const links = chapters.map(
       ([key, english, indonesian]) => `
-      <li><a href="#${key}">
+      <li><a href="#${key}" aria-controls="${key}">
         <svg class="tool-art" viewBox="0 0 104 92" aria-hidden="true">${illustrations[key]}</svg>
         ${id ? indonesian : english}
       </a></li>`,
     )
     root.innerHTML = `${materials}
       <h2 id="tools-title" tabindex="-1">${id ? 'Jelajahi fitur editor' : 'Explore the editor'}</h2>
-      <p>${id ? 'Pilih topik untuk melihat contohnya. Draf Anda tetap utuh.' : 'Choose a topic to see an example. Your drafts stay unchanged.'}</p>
+      <p>${id ? 'Pilih topik untuk melihat contohnya di bawah ini. Draf Anda tetap utuh.' : 'Choose a topic to see an example below. Your drafts stay unchanged.'}</p>
       <ul class="tour-index" aria-labelledby="tools-title">${links.join('')}</ul>`
+    root.querySelectorAll<HTMLAnchorElement>('.tour-index a').forEach((link, i) => {
+      link.onclick = (event) => {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+        // Keep the topics under the pointer, even when reselecting the same link.
+        event.preventDefault()
+        // Firefox reports a click count of one for Enter, with no pointer type.
+        const keyboard = event.detail === 0 || event.pointerType === ''
+        if (link.hash !== location.hash) {
+          const state = keyboard ? null : { topic: link.hash, top: link.getBoundingClientRect().top }
+          history.pushState(state, '', link.hash)
+        }
+        select(i)
+        if (keyboard) focusExample(i).scrollIntoView({ block: 'nearest', behavior: 'instant' })
+      }
+    })
     select(current)
   }
 }

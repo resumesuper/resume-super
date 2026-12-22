@@ -6,6 +6,14 @@
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
+## Explore the editor
+
+The [topic links](../../src/home/tools.ts) used to scroll straight past the selector. In Chrome, clicking **Page fit** put its top edge 40px above the desktop viewport and 114px above the emulated phone viewport. A click or tap now shows the example below the controls and updates the bookmark without moving the page. Selecting the same topic again adds no history entry. Back and Forward restore the position of the selected control. Enter focuses the example heading and reveals it if needed. Opening a shared link still goes directly to its example.
+
+The [navigation checks](../../tests/home-features.spec.ts) compare the positions of all eight controls on an English desktop and a narrow Indonesian touch screen. Local measurements in `tmp/topic-switch/` cover Chrome, WebKit and Firefox at 1440 × 900, 390 × 844 and 320 × 590. The selector stayed in place through Page fit, Review, a repeat selection, Back, Forward and Job match. Mobile testing used browser emulation.
+
+`npm run verify` passed formatting, the build, 469 Chrome tests and 530 WebKit and Firefox tests. The homepage loaded 35,908 gzip bytes of initial JavaScript in both languages. In five runs under the [throttled phone profile](../../scripts/measure.mjs), `npm run measure` recorded a median homepage time of 879 ms, compared with 883 ms in the preceding run. The editor’s first and repeat PDF medians were 2,017 ms and 564 ms. The p95 for 100 edits was 42.1 ms. These were slower than in the previous run. This change touched only the homepage, its tests and documentation.
+
 ## Homepage walkthrough
 
 [How it works](http://127.0.0.1:5173/#how-it-works) replaces the editable sample described below. Its [16-second illustration](../../src/home/demo-scene.ts) follows Jamie Lee from template selection through writing, preview and a simulated PDF download. It plays once in view and pauses offscreen or in a hidden tab. Visitors can pause, resume or replay it. Reduced motion starts with a still frame and offers four still scenes on request. **Create my resume** opens blank setup with the featured design at any time. The adjacent [ResumeSuper AI comparison](../../src/home/ai.ts) keeps the two roles and highlighted rewrites without asking visitors to type.

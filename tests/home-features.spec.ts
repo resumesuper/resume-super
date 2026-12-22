@@ -135,6 +135,65 @@ test.describe('mobile feature tour', () => {
   })
 })
 
+for (const phone of [false, true]) {
+  test.describe(phone ? 'topic taps on an Indonesian phone' : 'topic clicks on desktop', () => {
+    test.use({
+      viewport: phone ? { width: 320, height: 590 } : { width: 1440, height: 900 },
+      hasTouch: phone,
+      reducedMotion: phone ? 'reduce' : 'no-preference',
+    })
+
+    test('opening and switching examples keeps all eight topics in place through Back and Forward', async ({
+      page,
+    }) => {
+      if (phone) await page.addInitScript(() => localStorage.setItem('resumesuper:language', 'id'))
+      await page.goto(phone ? '/#tools' : '/')
+      await page.evaluate(() => document.fonts.ready)
+      const tools = page.locator('#tools')
+      if (!phone) await tools.evaluate((el) => el.scrollIntoView({ behavior: 'instant' }))
+      const topics = tools.getByRole('link')
+      await expect(topics).toHaveCount(8)
+      const positions = () =>
+        topics.evaluateAll((links) =>
+          links.map((link) => {
+            const { x, y } = link.getBoundingClientRect()
+            return [x, y]
+          }),
+        )
+      const original = await positions()
+      const check = async (id: string) => {
+        await expect(tools.locator('[aria-current]')).toHaveAttribute('href', '#' + id)
+        await expect(page.locator('.examples section:visible')).toHaveAttribute('id', id)
+        expect(new URL(page.url()).hash).toBe('#' + id)
+        expect(await positions()).toEqual(original)
+      }
+      for (const id of [
+        'fit',
+        'industries',
+        'writing',
+        'customize',
+        'benefits',
+        'copies',
+        'comparison',
+        'review',
+        'review',
+      ]) {
+        const link = tools.locator('[href="#' + id + '"]')
+        if (phone) await link.tap()
+        else await link.click()
+        await check(id)
+      }
+      await page.goBack()
+      await check('comparison')
+      await page.goForward()
+      await check('review')
+      await page.reload()
+      await expect(page.locator('#review h2')).toBeFocused()
+      await expect(page.locator('#review h2')).toBeInViewport()
+    })
+  })
+}
+
 test('the feature index reaches each example and every chapter has a heading', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#why')

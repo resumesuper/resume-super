@@ -1,5 +1,5 @@
 #tools {
-  padding-block: clamp(32px, 3.7vw, 54px);
+  padding-block: clamp(32px, 3.7vw, 54px) var(--s5);
   border-top: 1px solid var(--ui-line);
 }
 #tools > p {
@@ -60,6 +60,10 @@
 .examples section {
   scroll-margin-top: 16px;
 }
+.examples .story,
+.examples #industries {
+  padding-top: var(--s5);
+}
 .examples h2[tabindex='-1']:focus {
   outline: none;
 }
@@ -67,8 +71,7 @@
   padding-bottom: var(--s5);
 }
 .examples #comparison {
-  margin-top: 36px;
-  scroll-margin-top: 48px;
+  margin-top: 0;
 }
 .back-tools {
   display: flex;
