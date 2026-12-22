@@ -2,7 +2,7 @@
 
 ## Current decision · 22 December 2026
 
-**Feature freeze approved.** The [automated checks](docs/product/DELIVERY.md#approved-feature-freeze) passed. Prepare the free, local-first app for static hosting and open source. Keep hosted AI separate.
+**Editor 2.0 first.** The owner reopened editing and template selection after the [feature freeze](docs/product/DELIVERY.md#approved-feature-freeze). Review the [new editor](docs/product/DELIVERY.md#editor-20) on a first resume and a job-specific copy. The catalog stays at 82. Revisit the goal of 100+ designs later. Keep hosted AI separate.
 
 Follow the [short release checklist](docs/product/VALIDATION.md#go-or-hold). Skip the formal beta and collect feedback as people use the project. Deployment and publishing the source still need approval.
 

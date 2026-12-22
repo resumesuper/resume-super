@@ -1,5 +1,9 @@
 # ResumeSuper development handoff
 
+## Editor 2.0
+
+The owner reopened the editor after the initial freeze. Keep direct page editing, phone confirmation, free exports and local recovery intact. The [delivery record](docs/product/DELIVERY.md#editor-20) covers the toolbar, field tools, formatted exports and picker. Keep the current 82 templates. The proposed expansion to 100+ is separate.
+
 ## Approved feature freeze
 
 On 22 December 2026 the owner froze the feature set at `9af8c37`. Focus on validating the [16 application journeys](docs/product/UX-AUDIT.md#journey-coverage), fixing reproducible defects and protecting the existing experience with regression tests. Keep the six AI actions in their local pilot. The development briefs below describe existing work.

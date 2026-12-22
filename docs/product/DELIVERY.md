@@ -2,9 +2,34 @@
 
 [Roadmap](../../ROADMAP.md) · [M2 acceptance criteria](M2.md) · [Test protocol](VALIDATION.md)
 
-**22 December 2026 · Local development build**
+**23 December 2026 · Local development build**
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
+
+## Editor 2.0
+
+The owner reopened editing and template selection after the December freeze. All 82 existing designs are available. Adding more designs, hosting and publishing the source are separate decisions.
+
+**Verification.** The code at `b660fe8` passed `npm run verify` in a single run, including formatting, strict TypeScript, the production build and 1,120 browser tests. Chrome passed 490, WebKit 315 and Firefox 315. Each engine ran all 17 new scenarios and both [standalone journeys](../../tests/home-download.spec.ts) on English desktop and Indonesian touch emulation. Chrome compared PDF downloads with browser print across [492 combinations](../../tests/templates.spec.ts) of 82 designs, A4 and US Letter, and three document lengths. The long formatted paragraph has a separate multi-page test.
+
+**Editing.** Clicking a field underlines it and reveals formatting above the page. Keyboard users retain a visible focus outline. Alt + F10, the arrow keys and Escape move between text and controls. Users can format the next words or a selection, link a field, add a bullet or entry and duplicate or move the active entry. Short menus sit beside their buttons. Dates, skills and language levels have optional controls alongside free text. On a phone the field remains provisional until confirmed.
+
+**Templates.** The picker can combine purpose, column count and photo filters. A large desktop sample uses the current document. The sample approximates the layout. Open the full preview to judge page breaks. Favorites and the last 12 designs opened in the picker use local template IDs. Clear device removes both lists. They stay out of backups and undo history.
+
+**Compatibility.** The new [formatting](../../src/marks.ts) supports underline, subscript, superscript and whole-field justification in addition to bold, italics and links. IndexedDB v2 and the JSON envelope are unchanged. Older builds can reject drafts and backups that contain the added formatting flags. Keep a backup before switching builds and restore with a compatible build. A rollback to the earlier freeze has not been verified.
+
+**Checks.** The new [editing](../../tests/editor-typing-v2.spec.ts), [field](../../tests/editor-fields-v2.spec.ts), [format and export](../../tests/editor-marks-v2.spec.ts) and [picker](../../tests/editor-picker-v2.spec.ts) scenarios cover desktop shortcuts, delayed toolbar loading, movement and undo, phone confirmation, local preferences, page order and hidden text. The formatted export check reads downloaded PDF text and Word XML across engines and also checks Chrome print. In an early 320 px test the selected date hid the date control. The picker now stays reachable with all the text selected, and the expanded tools include Saved content. The phone tests use browser emulation. No physical phone or applicant session ran.
+
+**Initial JavaScript.** A local production preview at 1440 × 980 stayed below 50,000 gzip bytes on each measured entry. The largest total leaves 341 bytes. These figures count the requested script files through network idle, excluding fonts, images and translation data. The formatting controls load on first edit. The date and list controls, picker and PDF generator load on demand.
+
+| Entry | English | Indonesian |
+|---|---:|---:|
+| Home | 35,661 | 35,661 |
+| Empty dashboard | 45,158 | 46,494 |
+| Returning dashboard | 47,942 | 49,278 |
+| Example or reopened editor | 48,323 | 49,659 |
+
+**Performance.** Under the [throttled Chrome profile](../../scripts/measure.mjs) in Chrome 159.0.8154.113, five-run medians were 856 ms for home, 1,058 ms for My documents, 771 ms for the example editor and 344 ms to the first field. The three-page PDF took 1,847 ms on first download and 371 ms on repeat. Input to the next frame was 24.8 ms at the 95th percentile over 100 edits. The previous build measured 759 ms for editor readiness and 23.8 ms for edits under the same profile. Vite still warns about the large on-demand PDF bundle.
 
 ## Approved feature freeze
 
@@ -12,7 +37,7 @@ The near-term goal is for a new applicant to finish a correct PDF and safely reu
 
 **Final verification.** The code at `e438aff` passed `npm run verify` in an isolated source copy with locked dependencies installed using `npm ci --offline` on Node 22.17.0. Formatting, TypeScript and the production build passed. All 1,069 browser tests passed in one run, with 473 in Chrome, 298 in WebKit and 298 in Firefox. The production files matched the workspace build. All 16 journeys have automated coverage. Chrome ran the full suite, including [download and print comparisons](../../tests/templates.spec.ts) for 82 designs on A4 and US Letter at three lengths each, covering 492 combinations. WebKit and Firefox ran a subset.
 
-**Next step.** Review hosting and the open-source license using the [short release checklist](VALIDATION.md#go-or-hold). The six standalone checks passed again on the same production files. Applicant sessions, physical device checks and screen reader tests remain unverified.
+**At the freeze.** The planned next step was to review hosting and the open-source license using the [short release checklist](VALIDATION.md#go-or-hold). The six standalone checks passed again on the same production files. Applicant sessions, physical device checks and screen reader tests remain unverified.
 
 **Standalone application.** Both local preview addresses enable the AI pilot. The new [end-to-end test](../../tests/home-download.spec.ts) uses an intercepted HTTPS origin and serves files directly from `dist/`. It allows only same-origin GET requests. The test enters fictional first-job details from home, opens the designed PDF, compares a pasted job privately, confirms a possible match and edits one bullet. It opens the standard PDF from the named copy, checks both files for the expected facts and unwanted text, and reopens the unchanged original. A fresh desktop browser profile restores the copy from the homepage and verifies a new edit after reload.
 

@@ -4,6 +4,14 @@
 
 The owner can check the app alone. The research tasks and participant targets below are optional ideas for later. No applicant sessions have run.
 
+## Editor 2.0 spot check
+
+Use an isolated browser profile and a fictional example. The [delivery record](DELIVERY.md#editor-20) separates automated coverage from hands-on checks.
+
+1. Click a bullet. Check that its position stays put and the formatting controls appear. Start typing in bold, turn it off and underline a phrase. Use Alt + F10 and the arrow keys, then Escape. Check the caret and undo.
+2. Try a date range, reorder two skills and set a language level. Check Cancel and Done. On a phone, cancel the outer field after confirming a date. The original text should remain.
+3. Favorite a template and try another. Cancel the preview, reopen the draft and compare its first page, links and formatted text with the PDF. Restore a JSON backup separately.
+
 ## First visit to PDF
 
 Use five desktop sessions and five physical phones with fictional information. Include English and Indonesian, a phone with a short keyboard viewport and a keyboard-only desktop session. Aim for four of five in each group to open an accurate PDF without help within ten minutes. Record the first meaningful edit, wrong turns, time to download and any stray text. Keep observations separate from automated results.
@@ -204,7 +212,7 @@ For public pages, use [Core Web Vitals](https://web.dev/articles/vitals) as fiel
 
 ## Go or hold
 
-- [x] The [frozen build](DELIVERY.md#approved-feature-freeze) passed automated verification. The [standalone checks](../../tests/home-download.spec.ts) exported PDFs, tailored a copy, reopened the unchanged original and restored an editable backup without a backend.
+- [x] [Editor 2.0](DELIVERY.md#editor-20) passed automated verification after the [original freeze](DELIVERY.md#approved-feature-freeze). The [standalone checks](../../tests/home-download.spec.ts) exported PDFs, tailored a copy, reopened the unchanged original and restored an editable backup without a backend.
 - [ ] **For hosting**, get the owner's approval for the host and any cost. Serve [the static build](../../README.md#verify-changes) at a stable address. Check that the editor opens directly, a fictional draft survives a reload and its downloaded PDF looks right.
 - [ ] **For open source**, review asset and dependency notices and the setup instructions. Get the owner's license choice and approval to publish the repository.
 
