@@ -369,23 +369,35 @@ export function mountDesktop(commit: Commit, command: Command, fail: (message: s
     }
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return
     e.preventDefault()
+    navigate(e.key)
+  })
+  function navigate(key: string) {
     const buttons = Array.from(rail.querySelectorAll('button:enabled')).filter(
       (b) => b.getClientRects().length,
     ) as HTMLButtonElement[]
     const i = buttons.indexOf(document.activeElement as HTMLButtonElement)
     const next =
-      e.key === 'Home'
+      key === 'Home'
         ? 0
-        : e.key === 'End'
+        : key === 'End'
           ? buttons.length - 1
-          : (i + (e.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length
+          : (i + (key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length
     buttons[next]?.focus({ preventScroll: true })
-  })
+  }
   sync()
-  return (action: string) => {
+  return (action: string, navigation: string[] = []) => {
     if (action === 'focus') {
       edit()
       $('button:enabled', bar).focus({ preventScroll: true })
+      for (const key of navigation) {
+        const button = document.activeElement
+        if (!(button instanceof HTMLButtonElement) || !rail.contains(button)) break
+        if (key === 'Enter' || key === ' ') {
+          button.click()
+          break
+        }
+        navigate(key)
+      }
     } else tools.shortcut(action)
   }
 }

@@ -93,7 +93,7 @@ test('Design names each slider and Preview exposes reading text instead of editi
 }) => {
   await page.goto('/editor/?example=1')
   const resume = page.getByRole('article', { name: 'Editable resume' })
-  const title = resume.getByRole('textbox', { name: 'Position, Work Experience, entry 1' })
+  const title = resume.getByRole('textbox', { name: 'Position held, Work Experience, entry 1' })
   await expect(title).toBeEditable()
   await page.locator('[data-action=design]').click()
   for (const name of ['Font size', 'Section spacing', 'Page margins']) {

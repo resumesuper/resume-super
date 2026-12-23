@@ -37,7 +37,7 @@ export function initTouch(insert: AddBullet) {
 }
 
 // iOS and Android can shrink or pan the visual viewport without resizing the
-// layout viewport. Keep both the text and Done above the keyboard.
+// layout viewport. Keep both the text and save actions above the keyboard.
 function position(sheet: HTMLDialogElement) {
   const viewport = window.visualViewport
   const height = viewport?.height ?? innerHeight
@@ -57,30 +57,8 @@ export function editOnPhone(field: HTMLElement) {
   const sheet = document.createElement('dialog')
   sheet.id = 'touch-editor'
   sheet.setAttribute('aria-labelledby', 'touch-title')
-  sheet.innerHTML = `
-    <header>
-      <div>
-        <small id="touch-context"></small>
-        <h2 id="touch-title"></h2>
-      </div>
-      <button type="button" class="icon-btn" aria-label="Save and edit previous field">${icon('next')}</button>
-      <button type="button" class="icon-btn next-field" aria-label="Save and edit next field"><span>Next</span>${icon('next')}</button>
-    </header>
-    <form>
-      <div class="touch-tools">
-        <button type="button" class="ui-button" data-skip-section hidden>Skip section</button>
-        <button type="button" class="ui-button" data-bullet-help aria-keyshortcuts="Alt+Enter" aria-haspopup="dialog" hidden></button>
-        <button type="button" id="touch-actions" class="icon-btn">${icon('more')}</button>
-        <button type="button" data-writing-help class="icon-btn" aria-label="Writing help">${icon('tip')}</button>
-      </div>
-      <p id="touch-guide"></p>
-      <div id="touch-error" role="alert"></div>
-      <footer>
-        <button type="button" class="btn text-btn">Cancel</button>
-        <button type="button" class="btn add">${icon('plus')}Add bullet</button>
-        <button type="submit" class="btn primary">Done</button>
-      </footer>
-    </form>`
+  sheet.append($<HTMLTemplateElement>('#phone-fields').content.cloneNode(true))
+  for (const i of all('[data-icon]', sheet)) i.outerHTML = icon(i.dataset.icon as Parameters<typeof icon>[0])
   const [back, next, actions, cancel, add, done] = sheet.querySelectorAll<HTMLButtonElement>(
     'button:not([data-writing-help], [data-bullet-help], [data-skip-section])',
   )
@@ -274,7 +252,7 @@ export function editOnPhone(field: HTMLElement) {
     finish()
   }
   sheet.onkeydown = (event) => {
-    // Keep native text undo scoped to the editor until Done.
+    // Keep native text undo scoped to the editor until the edit is saved.
     event.stopPropagation()
     if (!event.isComposing && event.altKey && event.key === 'Enter' && !help.hidden) {
       event.preventDefault()

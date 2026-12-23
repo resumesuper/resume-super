@@ -170,6 +170,44 @@ body.trying #empty-preview,
 body.trying .actions {
   display: none;
 }
+/* Outside the paper so these optional actions never become document content.
+   Blank markers are refreshed on input, undo, redraw and template changes. */
+.draft-tips,
+.draft-tips button {
+  display: none;
+}
+@media screen {
+  body:not(.trying, .example-mode) .draft-tips {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    column-gap: 12px;
+  }
+  .draft-tips button {
+    min-height: var(--ui-control-height);
+    padding: 0 8px;
+    font-weight: 600;
+    font-size: 13px;
+    gap: 7px;
+    color: var(--ui-blue-hover);
+    border-radius: var(--ui-radius);
+  }
+  .draft-tips button:hover {
+    text-decoration: underline;
+  }
+  #workspace:has(#resume:not(.letter) .email[data-blank]):has(#resume .phone[data-blank])
+    [data-action='add-contact'] {
+    display: flex;
+    color: #874706;
+  }
+  .previewing
+    #workspace:has(#resume .main-column .field:not(.section-name, [data-blank])):not(
+      :has(#resume .side-column .field:not(.section-name, [data-blank]))
+    )
+    [data-action='one-column'] {
+    display: flex;
+  }
+}
 #empty-preview {
   max-width: 520px;
   margin: 12px auto 20px;

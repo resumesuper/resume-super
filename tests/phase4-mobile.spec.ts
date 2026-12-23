@@ -4,7 +4,7 @@ import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 
 test.use({ hasTouch: true, viewport: { width: 320, height: 590 } })
 
-test('an Indonesian applicant can follow Next through a first application and reopen the result', async ({
+test('an Indonesian applicant can follow Simpan & lanjut through a first application and reopen the result', async ({
   page,
 }) => {
   await page.addInitScript(() => localStorage.setItem('resumesuper:language', 'id'))
@@ -12,8 +12,8 @@ test('an Indonesian applicant can follow Next through a first application and re
   await page.locator('[data-action=start-first]').tap()
   const editor = page.locator('#touch-editor')
   const input = editor.getByRole('textbox')
-  const next = editor.getByLabel('Simpan dan edit kolom berikutnya')
-  await expect(next.getByText('Lanjut')).toBeVisible()
+  const next = editor.getByLabel('Simpan & lanjut')
+  await expect(next.getByText('Simpan & lanjut')).toBeVisible()
   await expect(input).toHaveAccessibleDescription(/1\/6 · Data diri/)
   for (const [label, value] of [
     ['Nama Anda', 'Nita Rahma'],
@@ -83,8 +83,8 @@ test('phone editors can rename headings deliberately and retain unsaved text acr
   const input = editor.getByRole('textbox')
   await heading.tap()
   await input.fill('Recent experience')
-  await editor.getByLabel('Save and edit next field').tap()
-  await expect(input).toHaveAccessibleName('Position')
+  await editor.getByLabel('Save & next').tap()
+  await expect(input).toHaveAccessibleName('Position held')
   await page.keyboard.press('Escape')
   await expect(heading).toHaveText('Recent experience')
   const bullet = work.locator('.body').first()
@@ -101,7 +101,7 @@ test('phone editors can rename headings deliberately and retain unsaved text acr
     await expect(editor).toHaveCSS('--visible-height', height + 'px')
     await expect(input).toHaveValue('Unsaved line')
     await expect(input).toBeInViewport({ ratio: 1 })
-    for (const name of ['Cancel', 'Add bullet', 'Done', 'Writing help', 'Save and manage bullet']) {
+    for (const name of ['Cancel', 'Add bullet', 'Save & close', 'Writing help', 'Save and manage bullet']) {
       await expect(editor.getByRole('button', { name, exact: true })).toBeInViewport({ ratio: 1 })
     }
   }

@@ -41,7 +41,7 @@ test('canceling a slow import cannot steal focus from a new phone draft', async 
   await expect(page.locator('#import-dialog')).toHaveCount(0)
   await expect(name).toBeFocused()
   await page.keyboard.type(' Rivera')
-  await editor.getByRole('button', { name: 'Done', exact: true }).tap()
+  await editor.getByRole('button', { name: 'Save & close', exact: true }).tap()
   await expect(page.locator('.fullName')).toHaveText('Sam Rivera')
   await expect(page.locator('#status')).toHaveText('Saved locally')
   await page.reload()
@@ -61,7 +61,7 @@ test('only pending phone edits request a warning before leaving, including forma
   expect(await requestsWarning()).toBe(false)
   await field.fill('Sam Rivera')
   expect(await requestsWarning()).toBe(true)
-  await action('Done').tap()
+  await action('Save & close').tap()
   await expect(page.locator('#status')).toHaveText('Saved locally')
   expect(await requestsWarning()).toBe(false)
 

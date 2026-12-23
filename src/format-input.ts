@@ -23,9 +23,22 @@ export const phoneMarks = new WeakMap<HTMLElement, () => Mark[]>()
 
 // Capture browser shortcuts even when a slow connection delays the first toolbar.
 // Never replay a queued command on a different field or document.
-type Handle = (action: string) => void
+type Handle = (action: string, navigation?: string[]) => void
 function shortcuts(root: HTMLElement, ready: Promise<Handle | undefined>, desktop = false) {
+  // While the toolbar downloads, End and Enter still target the paper.
+  // Keep navigation with the requested toolbar so Enter cannot split a bullet.
+  let pending: string[] | undefined
+  const cancel = () => (pending = undefined)
+  if (desktop) root.addEventListener('focusout', cancel)
   const press = (e: KeyboardEvent) => {
+    if (pending) {
+      if (!e.isComposing && ['Home', 'End', 'ArrowLeft', 'ArrowRight', 'Enter', ' '].includes(e.key)) {
+        e.preventDefault()
+        pending.push(e.key)
+        return
+      }
+      cancel()
+    }
     if (e.isComposing || (desktop && !(e.target as HTMLElement).isContentEditable)) return
     const action =
       desktop && e.altKey && e.key === 'F10'
@@ -36,12 +49,18 @@ function shortcuts(root: HTMLElement, ready: Promise<Handle | undefined>, deskto
     if (!action) return
     e.preventDefault()
     const target = e.target
+    const navigation = action === 'focus' ? (pending = []) : undefined
     void ready.then((run) => {
-      if (target === document.activeElement) run?.(action)
+      if (navigation && navigation !== pending) return
+      if (navigation) cancel()
+      if (target === document.activeElement) run?.(action, navigation)
     })
   }
   root.addEventListener('keydown', press)
-  return () => root.removeEventListener('keydown', press)
+  return () => {
+    root.removeEventListener('keydown', press)
+    root.removeEventListener('focusout', cancel)
+  }
 }
 
 // The same toolbar serves the paper and the phone's provisional text input.

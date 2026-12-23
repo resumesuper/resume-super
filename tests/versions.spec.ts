@@ -189,14 +189,14 @@ test('selected text can be named and reused across drafts as a single reversible
 
 test.describe('phone achievements', () => {
   test.use({ viewport: { width: 320, height: 620 }, hasTouch: true, isMobile: true })
-  test('a manually entered achievement respects Cancel and Done, then Clear device removes all local data', async ({
+  test('a manually entered achievement respects Cancel and Save & close, then Clear device removes all local data', async ({
     page,
   }) => {
     await page.goto('/editor/?start=blank')
     await action(page, 'start-work')
     const sheet = page.locator('#touch-editor')
     await sheet.locator('input').fill('Sam Rivera')
-    await sheet.getByRole('button', { name: 'Done' }).tap()
+    await sheet.getByRole('button', { name: 'Save & close' }).tap()
     const line = page.locator('.bullet .body').first()
     await line.tap()
     const achievements = sheet.locator('[data-action=achievements]')
@@ -212,7 +212,7 @@ test.describe('phone achievements', () => {
     await line.tap()
     await achievements.tap()
     await page.locator('[data-insert-achievement]').tap()
-    await sheet.getByRole('button', { name: 'Done' }).tap()
+    await sheet.getByRole('button', { name: 'Save & close' }).tap()
     await expect(line).toHaveText('Managed 80 signups.')
     await saved(page)
     expect(await metadata(page)).toContain('achievement')

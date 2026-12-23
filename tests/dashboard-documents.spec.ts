@@ -334,7 +334,7 @@ test.describe('Narrow Indonesian dashboard', () => {
     await expect(dialog.locator('img')).toHaveAttribute('src', '/layouts/id/letter.svg')
     await action(page, 'blank-letter').tap()
     const editor = page.locator('#touch-editor')
-    const done = editor.getByRole('button', { name: 'Selesai', exact: true })
+    const done = editor.getByRole('button', { name: 'Simpan & tutup', exact: true })
     await editor.getByRole('textbox', { name: 'Nama Anda' }).fill('Citra Bayu')
     await done.tap()
     await body(page).tap()

@@ -606,7 +606,7 @@ async function testPdf() {
 
 async function tryDesign(template?: string, direction?: string) {
   // All comparisons share one origin and create at most one undo step.
-  if (!trial) setPreview(true)
+  if (!trial && !preview) setPreview(true)
   const originalPages = trial?.originalPages ?? pages
   const design = { ...data.design }
   trial = { design, originalPages }
@@ -1133,6 +1133,7 @@ function execute(el: HTMLElement, action: string) {
     case 'templates':
       chooseTemplate()
       break
+    case 'one-column':
     case 'try-template':
       void tryDesign(el.dataset.template)
       break
@@ -1223,6 +1224,7 @@ function execute(el: HTMLElement, action: string) {
       setPreview(true)
       btn('preview').focus()
       break
+    case 'add-contact':
     case 'fix':
       if (preview) setPreview(false)
       focusField(el.dataset.target!)

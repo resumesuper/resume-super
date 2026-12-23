@@ -232,7 +232,7 @@ test('narrow Indonesian profile can start blank, preview, go back and cancel wit
   await page.locator('[data-blank]').click()
   const touch = page.locator('#touch-editor')
   await touch.getByRole('textbox', { name: 'Nama Anda' }).fill('Budi')
-  await touch.getByRole('button', { name: 'Selesai', exact: true }).click()
+  await touch.getByRole('button', { name: 'Simpan & tutup', exact: true }).click()
   await page.locator('[data-action=library]:visible').first().click()
   await openProfile(page)
   const dialog = page.getByRole('dialog')

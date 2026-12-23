@@ -49,6 +49,8 @@ export function resize() {
   bounds.style.width = WIDTH * scale + 'px'
   bounds.style.height = (STEP * pages - pageGap) * scale + 'px'
   tools.style.width = Math.min(WIDTH * scale, available) + 'px'
+  // Keep focused fields below the sticky tools, including any draft reminders.
+  workspace.style.scrollPaddingTop = tools.offsetHeight + 4 + 'px'
   $('.scale').textContent = Math.round(scale * 100) + '%'
   $<HTMLButtonElement>('[data-action="in"]').disabled = scale >= 1.8
   $<HTMLButtonElement>('[data-action="out"]').disabled = scale <= 0.3
@@ -76,6 +78,7 @@ function pageCount() {
 workspace.addEventListener('scroll', pageCount, { passive: true })
 const sizes = new ResizeObserver(resize)
 sizes.observe(workspace)
+sizes.observe(tools)
 sizes.observe(trial)
 document.fonts.addEventListener('loadingdone', queueLayout)
 

@@ -455,12 +455,10 @@ test.describe('First application on an emulated phone', () => {
       const field = editor.getByRole('textbox', { name: label, exact: true })
       await expect(field).toBeFocused()
       await field.fill(text)
-      await editor
-        .getByRole('button', { name: next ? 'Save and edit next field' : 'Done', exact: true })
-        .tap()
+      await editor.getByRole('button', { name: next ? 'Save & next' : 'Save & close', exact: true }).tap()
     }
     await write('Your name', 'Sam Rivera', true)
-    await write('Job title', 'Customer service assistant', true)
+    await write('Target job title', 'Customer service assistant', true)
     await write('Email', 'sam@example.com')
     await page.locator('[data-kind=school] .title').tap()
     await write('Degree', 'Business diploma', true)

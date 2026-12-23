@@ -172,7 +172,7 @@ test.describe('Phone dashboard', () => {
     await expect(name).toBeFocused()
     await expect(name).toHaveValue('')
     await name.fill('Preview')
-    await editor.getByRole('button', { name: 'Selesai', exact: true }).tap()
+    await editor.getByRole('button', { name: 'Simpan & tutup', exact: true }).tap()
     await expect(page.locator('#status')).toHaveText('Disimpan lokal')
     await page.locator('[data-action=library]:visible').first().tap()
     await expect(page.locator('.doc-main')).toContainText('CV Saya')

@@ -33,14 +33,16 @@ export function setting(notes: string) {
 
 // Preserve qualifications, estimates and negations. Only drop the first-person
 // subject before recognizable actions. Never infer an outcome or causal link.
-function action(text: string) {
+function action(text: string, rephrase = false) {
   if (/\b(?:not|never|didn't|didn’t|no|tidak|belum|bukan|tak)\b/i.test(text)) return text
-  return text
+  const phrase = text
     .replace(
       /^I (?=[a-z]+ed\b|(?:took|made|ran|wrote|gave|led|built|sold|taught|kept|set|drew|grew|sent|won|did)\b)/i,
       '',
     )
     .replace(/^(?:Saya|Aku) (?=(?:me|ber|bekerja|belajar|ikut|bantu|urus|buat|catat)\w*)/i, '')
+  if (!rephrase) return phrase
+  return phrase
     .replace(/^helped out with /i, 'Helped with ')
     .replace(/^took WhatsApp orders\b/i, 'Took orders via WhatsApp')
     .replace(/^menerima pesanan (?:di|lewat) WhatsApp\b/i, 'Menerima pesanan melalui WhatsApp')
@@ -69,14 +71,15 @@ function lines(text: string) {
 export function suggestBullet({ notes, context, result }: Facts): string {
   const place = setting(notes)
   const elaborated = place && context.trim() && !context.toLowerCase().includes(place.toLowerCase())
-  const tasks = lines(elaborated ? context : notes).map(action)
+  const tasks = lines(elaborated ? context : notes).map((task) => action(task, true))
   const scope = lines(elaborated ? place! : context)
   if (tasks.length === 1 && scope.length === 1 && scopePhrase.test(scope[0])) {
     tasks[0] =
       tasks[0].replace(/\.$/, '') + ' ' + scope[0].replace(/^[A-Z]/, (letter) => letter.toLowerCase())
     scope.pop()
   }
-  return [...tasks, ...scope, ...lines(result)].map(sentence).join(' ')
+  const details = [...scope, ...lines(result)].map((line) => action(line))
+  return [...tasks, ...details].map(sentence).join(' ')
 }
 
 // Suggest only phrases the applicant already used in an approved entry.

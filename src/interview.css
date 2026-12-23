@@ -84,7 +84,9 @@ dialog:has(> .interview):not(:has(> .review-exit)) {
   height: 100%;
   width: calc(100% * var(--fraction));
 }
-.interview-progress i.current::before,
+.interview-progress i.current::before {
+  background: var(--ui-blue);
+}
 .interview-progress i.done {
   background: #09867e;
 }
@@ -218,6 +220,13 @@ dialog:has(> .interview):not(:has(> .review-exit)) {
   font-weight: 440;
   line-height: 1.45;
   white-space: pre-wrap;
+}
+.interview-scroll .interview-line.needs-contact {
+  border-color: #e7bc74;
+  background: #fff9ec;
+}
+.interview-line.needs-contact > span > span {
+  color: #784713;
 }
 .interview-row .ui-icon:hover {
   color: var(--ui-danger);

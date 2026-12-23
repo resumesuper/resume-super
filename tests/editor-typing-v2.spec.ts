@@ -138,14 +138,16 @@ test('the first shortcut works even while the formatting controls are loading', 
 
 test.describe('single-column phone editing', () => {
   test.use({ hasTouch: true, viewport: { width: 320, height: 590 } })
-  test('extra controls format new text locally until Done, with cancel and undo', async ({ page }) => {
+  test('extra controls format new text locally until Save & close, with cancel and undo', async ({
+    page,
+  }) => {
     await page.goto('/editor/?example=1')
     const line = page.locator('.bullet .body').first()
     const sheet = page.locator('#touch-editor')
     const input = sheet.getByRole('textbox')
     const button = (name: string) => sheet.getByRole('button', { name, exact: true })
     const original = await line.textContent()
-    for (const action of ['Cancel', 'Done']) {
+    for (const action of ['Cancel', 'Save & close']) {
       await line.tap()
       await input.fill('Between ')
       await button('More formatting').tap()

@@ -220,7 +220,7 @@ function personal(data: Resume) {
   return `<section data-id="profile" class="unit personal">
     <div class="identity">
       ${data.design.hidePhoto ? '' : `<button class="portrait ${!data.photo ? 'empty' : ''}" data-action="photo" aria-label="Profile photo">${photo}</button>`}
-      <div>${detail('fullName', 'Your name')}${detail('role', 'Job title')}</div>
+      <div>${detail('fullName', 'Your name')}${detail('role', 'Target job title')}</div>
     </div>
     <div class="contacts">${(Object.keys(contacts) as (keyof typeof contacts)[])
       .map((key) => `<div class="contact">${icon(key)}${detail(key, contacts[key])}</div>`)
@@ -247,7 +247,11 @@ function sectionLabels(s: Section) {
   const hints = {
     title:
       prompts?.[0] ??
-      (s.kind === 'school' ? 'Degree' : s.kind === 'work' || s.kind === 'volunteer' ? 'Position' : 'Title'),
+      (s.kind === 'school'
+        ? 'Degree'
+        : s.kind === 'work' || s.kind === 'volunteer'
+          ? 'Position held'
+          : 'Title'),
     subtitle:
       prompts?.[1] ?? (s.kind === 'school' ? 'School' : s.kind === 'work' ? 'Company' : 'Organization'),
     location: prompts?.[2] ?? 'Location',

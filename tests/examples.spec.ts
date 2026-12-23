@@ -139,7 +139,7 @@ test.describe('Phone writing help', () => {
     await page.locator('#example').tap()
     await page.locator('[data-action=start-first]').tap()
     const sheet = page.locator('#touch-editor')
-    await sheet.getByText('Done').tap()
+    await sheet.getByText('Save & close').tap()
     const project = page.locator('.part[data-kind=project] .body')
     await project.tap()
     const input = sheet.getByRole('textbox')

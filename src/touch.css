@@ -48,11 +48,20 @@
 }
 #touch-editor header .next-field {
   width: auto;
-  padding-inline: 12px 8px;
+  padding-inline: 9px 5px;
   color: var(--ui-blue-hover);
   font-weight: 600;
   background: var(--ui-tint);
   gap: 2px;
+}
+#touch-editor:is([data-field='fullName'], [data-field='role']) .next-field:enabled {
+  background: var(--ui-blue);
+  color: white;
+}
+#touch-editor:is([data-field='fullName'], [data-field='role']) .primary {
+  background: var(--ui-tint);
+  border-color: transparent;
+  color: var(--ui-blue-hover);
 }
 #touch-editor:not(.narrow-screen) header .next-field span {
   display: inline;
@@ -134,6 +143,21 @@ body:has(#resume.keyboard) #touch-editor :is(input, textarea):focus {
   display: flex;
   gap: 8px;
   margin-top: 16px;
+}
+#touch-editor footer .btn {
+  white-space: nowrap;
+}
+@media (max-width: 380px), (max-height: 240px) {
+  #touch-editor footer .btn {
+    font-size: 13px;
+    padding-inline: 7px;
+  }
+  #touch-editor footer .add svg {
+    display: none;
+  }
+  #touch-editor header .next-field {
+    font-size: 13px;
+  }
 }
 #touch-editor .text-btn {
   margin-right: auto;

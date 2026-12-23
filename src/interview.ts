@@ -238,10 +238,18 @@ export function interview(
   }
   function summary(label: string, values: string[], open: Button) {
     const lines = values.filter((value) => value.trim()).map(escape)
+    const missingContact = label === columns[4] && !profile.email.trim() && !profile.phone.trim()
+    if (missingContact)
+      lines.push(
+        say(
+          'Add an email or phone so employers can reach you.',
+          'Tambahkan email atau nomor telepon agar perekrut bisa menghubungi Anda.',
+        ),
+      )
     return button(
       `<span><b>${label}</b><span>${lines.join('<br>') || say('Add details', 'Tambah detail')}</span></span>${icon('pencil')}`,
       open,
-      'ui-button interview-line',
+      'ui-button interview-line' + (missingContact ? ' needs-contact' : ''),
     )
   }
   function visit(destination: Step) {
@@ -681,7 +689,7 @@ export function interview(
         }
       case 'review':
         return {
-          title: say('Ready to make it yours?', 'Siap membuat CV Anda?'),
+          title: say('Review your draft', 'Periksa draf Anda'),
           hint: say(
             'Select any answer to change it. Create your resume to save it in this browser and continue editing.',
             'Pilih jawaban untuk mengubahnya. Buat CV untuk menyimpannya di peramban ini dan lanjut menyunting.',
@@ -717,6 +725,14 @@ export function interview(
     buttons.length = 0
     fields.length = 0
     const q = question()
+    const educationPath = step === 'path' && !editing
+    const answered = [
+      profile.role.trim(),
+      stories.length,
+      details(school).length,
+      details(skills).length,
+      profile.email.trim() || profile.phone.trim(),
+    ]
     const i = stepIndex[step]
     const phases = Object.keys(experienceSteps)
     const substep = phases.indexOf(step)
@@ -726,15 +742,16 @@ export function interview(
     const previous = button(icon('back') + say('Back', 'Kembali'), q.previous, 'ui-button ui-quiet')
     form.innerHTML = `<div id="interview-progress" class="interview-progress" style="--fraction:${fraction}">
       <b>${part}</b><span>${say('Part', 'Bagian')} ${i + 1} ${say('of', 'dari')} ${columns.length}</span>
-      <div>${columns.map((_, index) => `<i class="${index < i ? 'done' : index === i ? 'current' : ''}"></i>`).join('')}</div>
+      <div aria-hidden="true">${columns.map((_, index) => `<i class="${index === i ? 'current' : answered[index] ? 'done' : ''}"></i>`).join('')}</div>
     </div>
     <div class="interview-scroll">
       <h3 tabindex="-1" id="interview-question">${q.title}</h3>
       <p id="interview-hint">${q.hint}</p>
       ${q.body}
+      ${educationPath ? `<button class="ui-button interview-path" data-path="study" type="submit">${icon('school')}<span></span>${icon('next')}</button>` : ''}
     </div>
     <div class="interview-nav">${previous}
-      <button class="ui-button ${step === 'path' ? 'ui-quiet' : 'ui-primary'}" ${step === 'path' && !editing ? 'data-path="study"' : ''} type="submit"><span></span>${icon(step === 'review' ? 'check' : 'next')}</button>
+      ${educationPath ? '' : `<button class="ui-button ${step === 'path' ? 'ui-quiet' : 'ui-primary'}" type="submit"><span></span>${icon(step === 'review' ? 'check' : 'next')}</button>`}
     </div>`
     const primary = $('button[type=submit] span', form)
     primary.textContent = q.primary ?? say('Next', 'Lanjut')
@@ -758,8 +775,6 @@ export function interview(
     inputs.forEach((input, index) => {
       const field = fields[index]
       input.value = field.value
-      if (index === 0)
-        input.setAttribute('aria-describedby', 'interview-progress interview-question interview-hint')
       input.oninput = () => {
         field.update(input.value)
         updateLabel()
@@ -795,8 +810,20 @@ export function interview(
     cancelAnimationFrame(frame)
     paint()
     if (!dialog.open) dialog.showModal()
-    const focus = inputs[0] ?? $('h3', form)
-    if (!inputs.length) focus.setAttribute('aria-describedby', 'interview-progress interview-hint')
+    const focus =
+      step === 'contact' &&
+      editing &&
+      profile.fullName.trim() &&
+      !profile.email.trim() &&
+      !profile.phone.trim()
+        ? $('#answer-email', form)
+        : (inputs[0] ?? $('h3', form))
+    focus.setAttribute(
+      'aria-describedby',
+      inputs.length
+        ? 'interview-progress interview-question interview-hint'
+        : 'interview-progress interview-hint',
+    )
     focus.focus({ preventScroll: true })
     revealAnswer()
   }

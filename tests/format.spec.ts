@@ -207,21 +207,21 @@ test('formatted backups round trip across profiles and malformed runs leave the 
 
 test.describe('Touch formatting', () => {
   test.use({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true })
-  test('phone formatting is provisional until Done and supports link removal, cancel, undo and redo', async ({
+  test('phone formatting is provisional until Save & close and supports link removal, cancel, undo and redo', async ({
     page,
   }) => {
     const sheet = page.locator('#touch-editor')
     const text = sheet.getByRole('textbox')
     const action = (name: string) => sheet.getByRole('button', { name, exact: true })
     await text.fill('Sam Rivera')
-    await action('Done').tap()
+    await action('Save & close').tap()
     const line = page.locator('.bullet .body').first()
     await line.tap()
     await text.fill(bullet)
     await text.selectText()
     // Keep the full action row reachable when the keyboard reduces available height.
     await page.setViewportSize({ width: 320, height: 240 })
-    for (const name of ['Cancel', 'Add bullet', 'Done']) {
+    for (const name of ['Cancel', 'Add bullet', 'Save & close']) {
       await expect(action(name)).toBeInViewport({ ratio: 1 })
     }
     for (const name of ['Bold', 'Italic']) {
@@ -236,7 +236,7 @@ test.describe('Touch formatting', () => {
     await expect(text).toBeFocused()
     await expect(action('Edit link')).toHaveAttribute('aria-pressed', 'true')
     await expect(line).toBeEmpty()
-    await action('Done').tap()
+    await action('Save & close').tap()
     await page.setViewportSize({ width: 320, height: 568 })
     const anchor = line.locator('a')
     await expect(anchor).toHaveAttribute('href', 'mailto:sam@example.com')
@@ -245,7 +245,7 @@ test.describe('Touch formatting', () => {
     await expect(line).toBeEmpty()
     await page.getByRole('button', { name: 'Redo', exact: true }).tap()
     await expect(anchor).toHaveText(bullet)
-    for (const finish of ['Cancel', 'Done']) {
+    for (const finish of ['Cancel', 'Save & close']) {
       await line.tap()
       await text.selectText()
       await action('Edit link').tap()

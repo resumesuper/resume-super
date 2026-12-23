@@ -162,6 +162,14 @@
       <div id="shade" data-action="close-panel"></div>
       <section id="workspace" aria-label="Resume canvas">
         <div class="canvas-rail">
+          <div class="draft-tips">
+            <button data-action="add-contact" data-target="email">
+              <i data-icon="email"></i>Add an email or phone
+            </button>
+            <button data-action="one-column" data-template="classic">
+              <i data-icon="content"></i>Try one column
+            </button>
+          </div>
           <div class="tools">
             <button
               class="mobile-tools"
@@ -289,6 +297,44 @@
         </div>
       </aside>
     </main>
+    <template id="phone-fields">
+      <header>
+        <div>
+          <small id="touch-context"></small>
+          <h2 id="touch-title"></h2>
+        </div>
+        <button type="button" class="icon-btn" aria-label="Save and edit previous field">
+          <i data-icon="next"></i>
+        </button>
+        <button type="button" class="icon-btn next-field" aria-label="Save &amp; next">
+          <span>Save &amp; next</span><i data-icon="next"></i>
+        </button>
+      </header>
+      <form>
+        <div class="touch-tools">
+          <button type="button" class="ui-button" data-skip-section hidden>Skip section</button>
+          <button
+            type="button"
+            class="ui-button"
+            data-bullet-help
+            aria-keyshortcuts="Alt+Enter"
+            aria-haspopup="dialog"
+            hidden
+          ></button>
+          <button type="button" id="touch-actions" class="icon-btn"><i data-icon="more"></i></button>
+          <button type="button" data-writing-help class="icon-btn" aria-label="Writing help">
+            <i data-icon="tip"></i>
+          </button>
+        </div>
+        <p id="touch-guide"></p>
+        <div id="touch-error" role="alert"></div>
+        <footer>
+          <button type="button" class="btn text-btn">Cancel</button>
+          <button type="button" class="btn add"><i data-icon="plus"></i>Add bullet</button>
+          <button type="submit" class="btn primary">Save &amp; close</button>
+        </footer>
+      </form>
+    </template>
     <!-- prettier-ignore -->
     <template id="shortcut-help">
         <p>Click text to change it. Use the + beside a section heading for a new entry. Press Enter in a bullet to add another.</p>
