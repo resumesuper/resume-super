@@ -40,7 +40,8 @@
 .copy-foot,
 .copy-actions,
 .copy-steps,
-.copy-steps li {
+.copy-steps li,
+.copy-steps [data-job-label] {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -64,6 +65,16 @@
   min-height: 38px;
   color: var(--ui-muted);
   border-radius: 10px;
+}
+#tailor-copy .copy-steps [data-back-job] {
+  width: 100%;
+  padding: 4px;
+  font-size: inherit;
+  gap: 4px;
+  color: var(--ui-blue);
+}
+#tailor-copy [data-back-job] svg {
+  width: 16px;
 }
 .copy-steps li[aria-current='step'] {
   background: white;
@@ -178,23 +189,25 @@
 .copy-actions {
   flex-wrap: wrap;
 }
-.copy-nav,
 .copy-forward {
-  background: var(--ui-surface);
-  padding: 10px 0;
-}
-.copy-forward {
+  padding-top: 10px;
   justify-content: flex-end;
   border-top: 1px solid var(--ui-line);
 }
-@media (min-height: 440px) {
-  #tailor-copy .copy-forward {
-    position: sticky;
-    bottom: 0;
-    z-index: 1;
+/* Show the unchanged-copy option only after the examples. Once the writer
+   makes a change, reserve a review row outside the scrolling content. */
+@media screen and (min-height: 520px) {
+  #tailor-copy[open]:has(.copy-match:not([hidden]) [data-review].ui-primary),
+  #tailor-copy .copy-match:has([data-review].ui-primary) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
   }
-  #tailor-copy :is(select, input, textarea, summary, button) {
-    scroll-margin-bottom: 78px;
+  #tailor-copy .copy-match:has([data-review].ui-primary) .copy-body {
+    overflow: auto;
+    padding: 6px;
+    margin-inline: -6px;
+    scrollbar-width: thin;
   }
 }
 #tailor-copy article {
@@ -269,7 +282,7 @@
 #tailor-copy .copy-examples p:empty {
   margin: 0;
 }
-#tailor-copy [data-edit]:enabled {
+#tailor-copy [data-edit]:enabled:not(.ui-primary) {
   border-color: var(--ui-blue);
   color: var(--ui-blue);
 }
@@ -296,7 +309,6 @@
 }
 #tailor-copy [data-context-verdict] {
   display: block;
-  margin-top: 8px;
 }
 #tailor-copy [data-context-verdict='match'] {
   color: var(--ui-teal);
@@ -366,30 +378,10 @@
 #tailor-copy article:has(> .copy-requirement[open]) {
   border-color: var(--ui-blue);
 }
-/* Keep both comparison choices together, above the list of examples. */
-#tailor-copy [data-stage]:has([data-context-ai]:not([hidden]) .ai-start) {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  column-gap: 8px;
-}
-#tailor-copy [data-context-ai]:has(.ai-start),
-#tailor-copy [data-context-ai] .ai-tool:has(.ai-start) {
-  display: contents;
-}
-#tailor-copy [data-summary],
-#tailor-copy [data-how],
-#tailor-copy [data-results],
-#tailor-copy .copy-forward,
-#tailor-copy [data-context-ai] .ai-box,
-#tailor-copy [data-context-ai] .ai-signed-out {
-  grid-column: 1 / -1;
-}
 #tailor-copy [data-context-ai] .ai-start {
-  justify-self: end;
-  margin-block: 10px;
+  margin-block: 4px;
 }
-#tailor-copy [data-context-ai]:has(.ai-blocked) .ai-start[aria-expanded='true'] {
+#tailor-copy [data-context-ai]:has(.ai-blocked, [data-login].ui-quiet) .ai-start[aria-expanded='true'] {
   background: var(--ui-blue);
   color: white;
 }
@@ -589,12 +581,6 @@ body:has(#fit-status, #resume.letter):has(#dashboard[hidden]) #return-job {
   .copy-steps li:not([aria-current='step']) span {
     display: none;
   }
-  .copy-nav button svg {
-    display: none;
-  }
-  .copy-nav {
-    gap: 4px;
-  }
 }
 @media (max-width: 360px) {
   #tailor-copy header h2 {
@@ -610,17 +596,29 @@ body:has(#fit-status, #resume.letter):has(#dashboard[hidden]) #return-job {
   }
 }
 
-#tailor-copy [data-check-match]:not([hidden]) {
+#tailor-copy [data-check-match] {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 8px;
   cursor: pointer;
-  font-size: 0.875rem;
-  line-height: 1.45;
-  padding-block: 0.55rem;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+  border-radius: var(--ui-radius);
+  padding: 8px 10px;
+  color: var(--ui-blue);
+  background: var(--ui-tint);
 }
 #tailor-copy [data-check-match] input {
-  flex: 0 0 1.1rem;
-  height: 1.1rem;
+  flex: 0 0 18px;
+  height: 18px;
   margin: 0;
+  accent-color: var(--ui-blue);
+}
+#tailor-copy [data-decision]:has(:checked) {
+  margin-bottom: 8px;
+}
+#tailor-copy [data-decision]:has(:checked) label {
+  color: var(--ui-teal);
+  background: var(--ui-mint);
 }

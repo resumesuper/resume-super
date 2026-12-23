@@ -81,7 +81,7 @@ export function showJobMatch(
     <div data-job-ai></div>
     <section id="job-results" aria-labelledby="job-summary" hidden>
       <h3 id="job-summary" tabindex="-1"></h3>
-      <p>${copy('The count covers up to 24 terms in your job title and visible entries. A shared word alone cannot confirm experience.', 'Jumlah ini mencakup hingga 24 istilah dalam posisi dan entri yang terlihat. Kata yang sama belum tentu menunjukkan pengalaman.')}</p>
+      <p>${copy('This device checks up to 24 terms in your title and visible entries. Related examples can use different words.', 'Perangkat ini memeriksa hingga 24 istilah dalam posisi dan entri yang terlihat. Contoh terkait bisa memakai kata yang berbeda.')}</p>
       <div data-job-local></div>
       <h4>${copy('Not found in your resume', 'Belum ditemukan di CV')}</h4>
       <p>${copy('Only add a skill if you can describe how you used it.', 'Tambahkan keterampilan hanya jika Anda dapat menjelaskan cara menggunakannya.')}</p>
@@ -109,14 +109,13 @@ export function showJobMatch(
                     text,
                     actions: isText(section.kind)
                       ? undefined
-                      : (slot: HTMLElement, quote: string, confirm: () => void) => {
+                      : (slot: HTMLElement, quote: string) => {
                           const watch = document.createElement('button')
                           watch.className = 'ui-button'
                           watch.type = 'button'
                           watch.textContent = copy('Watch with Smart Fit', 'Pantau dengan Smart Fit')
                           watch.onclick = () => {
                             watchEvidence(resume, update, quote, entry, j)
-                            confirm()
                             watch.textContent = copy('Watching this bullet', 'Poin ini dipantau')
                             watch.disabled = true
                           }
@@ -186,8 +185,8 @@ export function showJobMatch(
     }
     const count = found.childElementCount
     summary.textContent = id
-      ? `${count} istilah ditemukan · ${selected.length - count} belum ditemukan`
-      : `${count} found · ${selected.length - count} not found`
+      ? `Kata kunci di perangkat ini · ${count} ditemukan · ${selected.length - count} belum ditemukan`
+      : `Keyword matches on this device · ${count} found · ${selected.length - count} not found`
     for (const list of [found, missing]) {
       if (list.childElementCount) continue
       const empty = document.createElement('li')

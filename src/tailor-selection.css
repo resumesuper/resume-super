@@ -3,6 +3,17 @@
   gap: 10px;
   grid-template-columns: minmax(0, 1fr);
 }
+/* Keep permission and the one-credit action together, after the selected
+   lines. Jumping to the checkbox never checks it or sends a request. */
+#tailor-copy [data-find-consent] {
+  justify-self: start;
+  color: var(--ui-blue);
+  padding-inline: 0;
+  margin-block: -6px;
+}
+.ai-review:has([data-generate][hidden]) [data-find-consent] {
+  display: none;
+}
 .tailor-selection fieldset {
   border: 0;
   padding: 0;

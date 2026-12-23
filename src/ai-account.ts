@@ -50,7 +50,8 @@ export function mountSignIn(
   id: boolean,
   signal: AbortSignal,
   live: () => boolean,
-  defer = false,
+  defer: boolean,
+  local: HTMLElement,
 ) {
   const t = (en: string, indo: string) => (id ? indo : en)
   const label = t('Sign in with Google', 'Masuk dengan Google')
@@ -65,6 +66,7 @@ export function mountSignIn(
   let checking: AbortController | undefined
   function stop() {
     if (pauseLogin === prompt) pauseLogin = undefined
+    local.classList.remove('ui-primary')
     clearTimeout(timer)
     checking?.abort()
     checking = undefined
@@ -78,13 +80,15 @@ export function mountSignIn(
     if (!live() || signedIn()) return
     const button = document.createElement('button')
     button.type = 'button'
-    button.className = 'ui-button ui-primary'
+    button.className = error ? 'ui-button ui-quiet' : 'ui-button ui-primary'
     button.dataset.login = ''
     button.textContent = error ? t('Try sign-in again', 'Coba masuk lagi') : label
     button.onclick = load
     host.replaceChildren(button)
     status.textContent = error
-    if (retry) button.focus({ preventScroll: true })
+    if (error) local.classList.add('ui-primary')
+    // A timeout must never steal focus from someone redacting a field.
+    if (retry) local.focus()
   }
   function failed() {
     prompt(
@@ -99,6 +103,7 @@ export function mountSignIn(
     pauseLogin?.()
     pauseLogin = prompt
     const focus = host.contains(document.activeElement)
+    local.classList.remove('ui-primary')
     frame = document.createElement('iframe')
     frame.title = label
     frame.referrerPolicy = 'no-referrer'
@@ -240,7 +245,7 @@ export function showAccount(opener?: HTMLElement) {
       'Masuk dengan Google untuk memeriksa sisa kredit. Masuk tidak memakai kredit.',
     )
     login = new AbortController()
-    mountSignIn(auth, status, id, login.signal, live, defer)
+    mountSignIn(auth, status, id, login.signal, live, defer, done)
   }
   function active() {
     actions(true)

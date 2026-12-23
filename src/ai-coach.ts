@@ -45,7 +45,7 @@ function addDetail(host: HTMLElement, edit: LineEdit) {
     <div class="follow-preview" hidden>
       <b>${say('Updated line', 'Kalimat setelah ditambah')}</b>
       <div></div>
-      ${edit.phone ? `<small>${say('Review the change and tap Done to save.', 'Periksa perubahan lalu ketuk Selesai untuk menyimpan.')}</small>` : ''}
+      ${edit.phone ? `<small>${say('Choose “Add detail”, then “Save &amp; close” in the editor.', 'Pilih “Tambahkan detail”, lalu “Simpan &amp; tutup” di editor.')}</small>` : ''}
       <button type="button" class="ui-button ui-primary">${say('Add detail', 'Tambahkan detail')}</button>
     </div>
     <div role="alert"></div>`

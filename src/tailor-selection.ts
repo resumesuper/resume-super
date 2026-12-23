@@ -50,6 +50,7 @@ export function prepareSelection(
   host.classList.add('tailor-selection')
   host.innerHTML = `
     <p>${t('Remove private details. Edits here won’t change your resume.', 'Hapus data pribadi. Perubahan di sini tidak mengubah CV Anda.')}</p>
+    <button type="button" data-find-consent class="ui-button ui-quiet">${t('Review permission to share', 'Periksa izin pengiriman')} ↓</button>
     <fieldset><legend>${t('Job requirements', 'Persyaratan kerja')} <span></span></legend></fieldset>
     <fieldset><legend>${t('Resume examples', 'Contoh dari CV')} <span></span></legend></fieldset>
     <div role="alert"></div>
@@ -58,8 +59,14 @@ export function prepareSelection(
       <span>${t('I agree to send the checked job and resume lines and my language (English) to Cloudflare Workers AI for this comparison only.', 'Saya setuju mengirim baris lowongan dan CV yang dicentang beserta pilihan bahasa (Bahasa Indonesia) ke Cloudflare Workers AI hanya untuk perbandingan ini.')}</span>
     </label>`
   const consent = $<HTMLInputElement>('[data-context-consent]', host)
-
   const warning = $('[role=alert]', host)
+  warning.tabIndex = -1
+  $('[data-find-consent]', host).onclick = () => {
+    const target = consent.disabled ? warning : consent
+    target.focus({ preventScroll: true })
+    target.scrollIntoView({ block: 'center' })
+  }
+
   const [job, resume] = host.querySelectorAll('fieldset')
   let approved = ''
 

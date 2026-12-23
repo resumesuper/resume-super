@@ -360,7 +360,7 @@ export function showStudio(dialog: HTMLDialogElement, source: Resume, options: O
     stopAI = mountAI(related, {
       kind: 'professions',
       id,
-      label: say('Suggest professions with AI', 'Cari saran profesi dengan AI'),
+      label: say('Suggest resume sections with AI', 'Cari saran bagian CV dengan AI'),
       fields: coachFields(id),
       onResult: ({ suggestions }, slot) => {
         if (!Array.isArray(suggestions) || !suggestions.length || suggestions.length > 2)

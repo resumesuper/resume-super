@@ -122,7 +122,7 @@ test('a profile previews exclusions, can keep a related line, undo and preserve 
   await expect(page.locator('#resume')).not.toContainText(/Packed boxes|mayor|preferred/)
 })
 
-test('signed-in analysis sends only the chosen job excerpt, then finds and dismisses possible evidence locally', async ({
+test('signed-in analysis sends only the chosen job excerpt, then reviews evidence locally before offering tools', async ({
   page,
 }) => {
   const calls = await mockAI(page)
@@ -141,8 +141,17 @@ test('signed-in analysis sends only the chosen job excerpt, then finds and dismi
   const card = page.locator('[data-job-ai] .tailor-card')
   await expect(card).toContainText('Took orders via WhatsApp.')
   expect(calls).toEqual([{ language: 'en', excerpt }])
-  await card.getByRole('button', { name: 'Dismiss' }).click()
+  await expect(card).toContainText('Does this example show order processing?')
+  await expect(card.getByRole('button')).toHaveCount(2)
+  await card.getByRole('button', { name: 'Skip' }).click()
   await expect(card).not.toContainText('WhatsApp')
+  await card.getByRole('button', { name: 'Undo skip' }).press('Enter')
+  const match = card.getByRole('button', { name: 'Yes, it matches' })
+  await expect(match).toBeFocused()
+  await match.press('Enter')
+  await expect(card.getByRole('button', { name: 'Watch with Smart Fit' })).toBeVisible()
+  await expect(card.getByRole('button', { name: 'Rewrite with AI' })).toBeVisible()
+  await expect(page.locator('#fit-status')).toHaveCount(0)
   await input.fill('Another role')
   await expect(card).toHaveCount(0)
   await page.keyboard.press('Escape')

@@ -31,7 +31,9 @@ test('compare visible content by whole terms, return to Review, then leave with 
   )
   await input.press('Control+Enter')
   await expect(page.locator('#job-summary')).toBeFocused()
-  await expect(page.locator('#job-summary')).toHaveText('5 found · 8 not found')
+  await expect(page.locator('#job-summary')).toHaveText(
+    'Keyword matches on this device · 5 found · 8 not found',
+  )
   await expect(page.locator('#job-found b')).toHaveText([
     'cash-handling',
     'customer service',
@@ -124,7 +126,9 @@ test.describe('Indonesian phone comparison', () => {
       .getByLabel('Deskripsi pekerjaan', { exact: true })
       .fill('Dibutuhkan pengalaman layanan pelanggan, Excel, pengolahan data dan bahasa Inggris.')
     await page.locator('#job-compare').tap()
-    await expect(page.locator('#job-summary')).toHaveText('2 istilah ditemukan · 2 belum ditemukan')
+    await expect(page.locator('#job-summary')).toHaveText(
+      'Kata kunci di perangkat ini · 2 ditemukan · 2 belum ditemukan',
+    )
     await expect(page.locator('#job-found b')).toHaveText(['layanan pelanggan', 'Excel'])
     await expect(page.locator('#job-missing b')).toHaveText(['pengolahan data', 'bahasa Inggris'])
     expect(

@@ -111,6 +111,10 @@
   color: var(--ui-teal);
   font-weight: 550;
 }
+.ai-box .ai-purpose {
+  color: var(--ui-ink);
+  font-weight: 600;
+}
 .ai-tool .ai-box.ai-blocked .ai-status {
   padding: 12px;
   border-radius: var(--ui-radius);
@@ -211,6 +215,31 @@
 .ai-tool .ai-auth :is(.ai-signin, [data-login]) {
   margin: 0;
 }
+/* Keep edited text mounted for a retry. Leave the form visible if the
+   provider fails while someone is reviewing or redacting a field. */
+.ai-tool .ai-auth > button:not(.ui-primary),
+.ai-tool .ai-box:has([data-login].ui-quiet) .ai-auth > p,
+.ai-tool .ai-box:has([data-login].ui-quiet) .ai-inputs:not(.ai-reviewed) {
+  display: none;
+}
+.ai-tool .ai-box:has([data-login].ui-quiet) .ai-info {
+  order: -2;
+}
+.ai-tool .ai-box:has([data-login].ui-quiet) .ai-status {
+  color: var(--ui-ink);
+}
+.ai-tool .ai-auth:has([data-login].ui-quiet) {
+  border: 0;
+  padding: 0;
+}
+.ai-tool .ai-auth > .ui-primary {
+  white-space: normal;
+  height: auto;
+  padding-block: var(--s2);
+}
+.ai-tool .ai-box:has([data-login].ui-quiet) > .ai-actions:has([data-cancel].ui-primary) {
+  order: -1;
+}
 .ai-tool .ai-actions [data-generate] {
   flex: 1 1 auto;
   padding-inline: var(--s3);
@@ -233,19 +262,6 @@
 .ai-review:has([data-generate][hidden]) :is(.selection-consent, label:has([data-consent])),
 .ai-review > .ai-actions:not(:has(button:not([hidden]))) {
   display: none !important;
-}
-@media (min-height: 440px) {
-  .ai-review > .ai-actions:has([data-generate]:not([hidden])) {
-    position: sticky;
-    z-index: 1;
-    bottom: 0;
-    padding-block: var(--s2);
-    border-top: 1px solid var(--ui-line);
-    background: var(--ui-surface);
-  }
-  .ai-review :is(textarea, select, input, button) {
-    scroll-margin-bottom: 82px;
-  }
 }
 .ai-signed-out {
   display: block;

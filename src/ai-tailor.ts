@@ -13,7 +13,7 @@ import {
 } from './job-requirements'
 import './ai-tailor.css'
 
-type Evidence = { text: string; actions?: (slot: HTMLElement, quote: string, confirm: () => void) => void }
+type Evidence = { text: string; actions?: (slot: HTMLElement, quote: string) => void }
 type Options = {
   lines: () => Evidence[]
   reset: () => void
@@ -109,59 +109,50 @@ function renderRequirements(slot: HTMLElement, rows: Requirement[], options: Opt
     const hint = candidates[0].uncertain
       ? reviewPrompt(row, candidates[0])
       : candidates[0].reasons.some(([name]) => name === 'Order processing')
-        ? say('What did you do after receiving an order?', 'Apa yang Anda lakukan setelah menerima pesanan?')
-        : say('Does your experience support this?', 'Apakah pengalaman Anda mendukung hal ini?')
-    card.insertAdjacentHTML(
-      'beforeend',
-      '<small>' + say('Possible evidence', 'Contoh yang mungkin sesuai') + ' · ' + hint + '</small>',
-    )
+        ? say(
+            'Does this example show order processing?',
+            'Apakah contoh ini menunjukkan pengalaman memproses pesanan?',
+          )
+        : say('Does this example match the requirement?', 'Apakah contoh ini memenuhi persyaratan?')
+    card.insertAdjacentHTML('beforeend', '<small>' + hint + '</small>')
     for (const { i, uncertain } of candidates.slice(0, 2)) {
       const { line } = lines[i]
       const example = document.createElement('div')
       example.className = 'tailor-line'
       example.setAttribute('role', 'group')
       example.setAttribute('aria-label', line.text)
-      const accept = options.keep ? say('Keep line', 'Sertakan baris') : say('Confirm', 'Konfirmasi')
-      example.innerHTML =
-        '<div>' +
-        escape(line.text) +
-        '</div><button class="ui-button" type="button">' +
-        accept +
-        '</button><button class="ui-button ui-quiet" type="button">' +
-        say('Dismiss', 'Abaikan') +
-        '</button>'
-      const [keep, dismiss] = example.querySelectorAll('button')
-      const finish = (message: string, confirmed = false) => {
+      const accept = options.keep
+        ? uncertain
+          ? say('Confirm and keep', 'Konfirmasi dan simpan')
+          : say('Keep line', 'Sertakan baris')
+        : say('Yes, it matches', 'Ya, sesuai')
+      example.innerHTML = `<div>${escape(line.text)}</div>
+        <button class="ui-button" type="button">${accept}</button>
+        <button class="ui-button ui-quiet" type="button">${say('Skip', 'Lewati')}</button>`
+      const [keep, skip] = example.querySelectorAll('button')
+      // Choose the evidence first. Confirming never edits or monitors a bullet.
+      keep.onclick = () => {
+        options.keep?.(line)
         const result = document.createElement('small')
         result.tabIndex = -1
-        result.textContent = message
-        if (confirmed && line.actions) {
-          keep.remove()
-          dismiss.remove()
-          example.firstElementChild!.replaceWith(result)
-        } else example.replaceChildren(result)
+        result.textContent = say('Confirmed', 'Dikonfirmasi') + ' · ' + line.text
+        example.replaceChildren(result)
+        line.actions?.(example, row.quote)
         result.focus()
       }
-      let revealed = false
-      const reveal = () => {
-        if (!revealed) {
-          revealed = true
-          line.actions?.(example, row.quote, confirm)
+      skip.onclick = () => {
+        const original = Array.from(example.children)
+        const undo = document.createElement('button')
+        undo.className = 'ui-button ui-quiet'
+        undo.type = 'button'
+        undo.textContent = say('Undo skip', 'Batal lewati')
+        undo.onclick = () => {
+          example.replaceChildren(...original)
+          keep.focus()
         }
+        example.replaceChildren(undo)
+        undo.focus()
       }
-      const confirm = () => {
-        if (!keep.parentNode) return
-        reveal()
-        options.keep?.(line)
-        finish(say('Confirmed', 'Dikonfirmasi') + ' · ' + line.text, true)
-      }
-      keep.onclick = confirm
-      dismiss.onclick = () => finish(say('Dismissed', 'Diabaikan'))
-      if (!uncertain) reveal()
-      else
-        keep.textContent = options.keep
-          ? say('Confirm and keep', 'Konfirmasi dan simpan')
-          : say('Confirm match', 'Konfirmasi kecocokan')
       card.append(example)
     }
   }

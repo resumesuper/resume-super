@@ -40,8 +40,8 @@ export function mountContext(host: HTMLElement, preview: Preview) {
         preview.expanded(open, blocked)
       },
       explain: id
-        ? 'AI hanya membandingkan baris yang Anda centang.'
-        : 'AI compares only the lines you check.',
+        ? 'AI mencari contoh yang cocok dari baris yang dicentang. Edit sendiri gratis. Tulis ulang dengan AI memakai 1 kredit lagi.'
+        : 'AI finds matches in the checked lines. Edit for free or use 1 more credit for an AI rewrite.',
       prepare(root, changed, update) {
         const selection = prepareSelection(
           root,

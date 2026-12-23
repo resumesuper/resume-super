@@ -70,6 +70,7 @@ test('an unavailable sign-in frame leaves the guest answer and local questions u
   await click(panel, ai)
   await expect(panel.locator('.ai-status')).toContainText('AI is unavailable')
   await expect(panel.locator('[data-generate]')).toBeHidden()
+  await expect(panel.locator('[data-cancel].ui-primary')).toBeVisible()
   await click(panel, 'Continue without AI')
   await click(panel, 'Pick a question')
   await expect(panel.locator('.follow-question')).toContainText('order')
@@ -119,7 +120,9 @@ test('a local answer changes a linked bullet only on approval and undoes in one 
   expect(calls).toEqual([])
 })
 
-test('Indonesian coaching leaves phone edits pending until Done and accepts Cancel', async ({ page }) => {
+test('Indonesian coaching leaves phone edits pending until Save & close and accepts Cancel', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 320, height: 590 })
   await page.addInitScript(() => localStorage.setItem('resumesuper:language', 'id'))
   await page.goto('/editor/?example=1')
@@ -141,6 +144,7 @@ test('Indonesian coaching leaves phone edits pending until Done and accepts Canc
   await help.getByLabel('Detail Anda').fill(detail)
   const content = help.locator('.writing-content')
   expect(await content.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
+  await expect(help.locator('.follow-preview small')).toContainText('Simpan & tutup')
   await click(help, 'Tambahkan detail')
   await expect(editing).toHaveValue(pending + ' ' + detail)
   await expect(line).toHaveText(before)

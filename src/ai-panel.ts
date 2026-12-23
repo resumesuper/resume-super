@@ -60,6 +60,7 @@ type Options<K extends keyof Results> = {
       read: () => { bullet: string; requirement: string; consent: true; retry: true } | null
       uncheck: () => void
     }
+    edit: () => void
     close: () => void
   }
   isCurrent?: () => boolean
@@ -170,7 +171,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
       {
         coach: t('Get questions', 'Buat pertanyaan'),
         letter: t('Plan my letter', 'Rancang surat'),
-        professions: t('Suggest roles', 'Cari saran profesi'),
+        professions: t('Suggest section order', 'Sarankan urutan bagian'),
         analyze: t('Analyze excerpt', 'Analisis kutipan'),
         rewrite: t('Rewrite', 'Tulis ulang'),
         tailor: t('Match lines', 'Cocokkan'),
@@ -183,6 +184,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
       </div>
       <button type="button" class="ui-button ui-quiet" data-settings hidden aria-expanded="false">${analyze ? t('Review excerpt', 'Tinjau kutipan') : t('Review choices', 'Tinjau pilihan')}</button>
       <div class="ai-inputs">
+      ${kind === 'professions' ? `<p class="ai-purpose">${t('See section orders for related roles. Your job title and design stay the same.', 'Lihat urutan bagian untuk profesi terkait. Posisi dan desain CV Anda tetap sama.')}</p>` : ''}
       <p class="ai-explain">${options.context ? escape(options.context.explain) : options.rewrite ? escape(options.rewrite.explain) : analyze ? t('Only the excerpt below and your language go to Cloudflare Workers AI. Remove personal details first.', 'Hanya kutipan di bawah dan bahasa yang dikirim ke Cloudflare Workers AI. Hapus data pribadi dahulu.') : t('Only these choices go to Cloudflare Workers AI. Your writing stays on this device.', 'Hanya pilihan ini yang dikirim ke Cloudflare Workers AI. Tulisan Anda tetap di perangkat ini.')}</p>
       ${options.rewrite ? '<div data-rewrite-request></div>' : options.context ? '<div data-context-request></div>' : ''}
       ${analyze ? `<label>${t('Job excerpt to send', 'Kutipan lowongan yang dikirim')}<textarea class="ui-input" rows="6" autocomplete="off" spellcheck="false"></textarea><small data-length></small></label>` : ''}
@@ -199,6 +201,7 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     const auth = $('.ai-auth', box)
     if (options.context || options.rewrite) box.classList.add('ai-review')
     const inputs = $('.ai-inputs', box)
+    inputs.addEventListener('focusin', () => inputs.classList.add('ai-reviewed'), { once: true })
     const settings = $('[data-settings]', box)
     settings.onclick = () => {
       settings.setAttribute('aria-expanded', String(inputs.hidden))
@@ -531,10 +534,21 @@ export function mountAI<K extends keyof Results>(host: HTMLElement, options: Opt
     logout.onclick = signOut
     function prompt(defer = false) {
       auth.innerHTML = `<p><strong>${t('3 free credits daily · 1 per result', '3 kredit gratis per hari · 1 per hasil')}</strong>${t('Sign in to check your balance. Nothing is sent to AI yet.', 'Masuk untuk melihat sisa kredit. Belum ada yang dikirim ke AI.')}</p>`
+      // Comparison already has a private route. For a rewrite opened directly,
+      // closing could discard the request, so return to the private draft.
+      let local = options.context ? trigger : cancel
+      if (options.rewrite) {
+        local = document.createElement('button')
+        local.type = 'button'
+        local.className = 'ui-button'
+        local.textContent = t('Keep editing on this device', 'Lanjutkan mengedit di perangkat ini')
+        local.onclick = options.rewrite.edit
+        auth.append(local)
+      }
       const host = document.createElement('div')
       auth.append(host)
       login = new AbortController()
-      mountSignIn(host, status, id, login.signal, live, defer)
+      mountSignIn(host, status, id, login.signal, live, defer, local)
     }
     onStatus((value, reason) => {
       if (signal.aborted) return

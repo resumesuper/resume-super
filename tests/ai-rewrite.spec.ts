@@ -240,6 +240,7 @@ test('job comparison passes only the selected quote and dismissing a rewrite kee
   const quote = 'Order processing required.'
   await input.fill(quote + '\nExcel preferred.\nSubmit a PDF.')
   await input.press('Control+Enter')
+  await page.locator('[data-job-local]').getByRole('button', { name: 'Yes, it matches' }).click()
   const rewrite = page.locator('[data-job-local]').getByRole('button', { name: 'Rewrite with AI' })
   await rewrite.click()
   const box = panel(page)
@@ -331,6 +332,7 @@ test('the narrow Tools shortcut can rewrite a matching bullet and return to the 
   const job = page.locator('#job-description')
   await job.fill('Order processing required.')
   await job.press('Control+Enter')
+  await page.locator('[data-job-local]').getByRole('button', { name: 'Yes, it matches' }).click()
   await page.locator('[data-job-local]').getByRole('button', { name: 'Rewrite with AI' }).click()
   await expect(panel(page)).toBeVisible()
   await signInAI(page)
@@ -402,7 +404,9 @@ test('Indonesian phone approval keeps the edit pending and allows Cancel', async
   await expect(box.locator('[data-before]')).toHaveText(local)
   await expect(box.locator('[data-after]')).toHaveValue(next)
   await expect(box.locator('[data-apply]')).toHaveText('Pakai di editor')
-  await expect(box.locator('.rewrite-pending')).toContainText('Ketuk Selesai')
+  await expect(box.locator('.rewrite-pending')).toContainText(
+    'Pilih “Pakai di editor”, lalu “Simpan & tutup”',
+  )
   expect(await box.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
   await box.locator('[data-apply]').click()
   await expect(edit).toHaveValue(next)
@@ -517,13 +521,62 @@ test('waiting for sign-in uses one row and never blocks a private phone edit', a
   } finally {
     release()
   }
-  await expect(box.locator('[data-login]')).toBeInViewport()
-  await box.locator('[data-manual]').click()
+  await expect(box.locator('[data-login].ui-quiet')).toBeInViewport()
+  const local = box.getByRole('button', { name: 'Keep editing on this device' })
+  await expect(local).toBeInViewport()
+  await expect(local).toHaveClass(/ui-primary/)
+  await expect(box.locator('[data-bullet]')).toBeHidden()
+  await local.click()
+  await expect(box.locator('.rewrite-pending')).toContainText('“Use in editor”, then “Save & close”')
   await expect(box.locator('[data-after]')).toHaveValue(original)
   await box.locator('[data-after]').fill(suggested)
   await box.locator('[data-apply]').click()
   await expect(sheet.getByRole('textbox')).toHaveValue(suggested)
   await expect(line).not.toHaveText(suggested)
+})
+
+test('a failed direct sign-in preserves focus, the private bullet and separate sharing edits', async ({
+  page,
+}) => {
+  const calls = await mockAI(page)
+  let release!: () => void
+  const wait = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await page.route(
+    'http://127.0.0.1:18787/v1/sign-in',
+    async (route) => {
+      await wait
+      await route.fulfill({
+        contentType: 'text/html',
+        body: `<script>parent.postMessage({type:'google-error'},'http://127.0.0.1:4180')</script>`,
+      })
+    },
+    { times: 1 },
+  )
+  const line = await start(page)
+  const box = await open(page)
+  const share = box.locator('[data-bullet]')
+  const redacted = 'I checked orders.'
+  try {
+    await box.locator('select').selectOption('id')
+    await share.fill(redacted)
+  } finally {
+    release()
+  }
+  const local = box.getByRole('button', { name: 'Keep editing on this device' })
+  await expect(local).toBeVisible()
+  await expect(share).toBeFocused()
+  await expect(share).toHaveValue(redacted)
+  await local.press('Enter')
+  await expect(box.locator('[data-after]')).toHaveValue(original)
+  await box.locator('[data-ask-rewrite]').click()
+  await signInAI(page)
+  await expect(share).toHaveValue(redacted)
+  await expect(box.locator('select')).toHaveValue('id')
+  await expect(box.locator('[data-consent]')).not.toBeChecked()
+  await expect(line).toHaveText(original)
+  expect(calls).toEqual([])
 })
 
 test('canceling a pending request keeps the reviewed text and rechecks credits before retry', async ({

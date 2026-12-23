@@ -377,6 +377,7 @@ export function reviewBullet(
           }
           return fields
         },
+        edit: showManual,
         close: () => (privateFirst ? showManual() : close()),
       },
       onResult: ({ rewrite }, slot) => {
@@ -401,7 +402,7 @@ export function reviewBullet(
         </div>
         ${local && before.trim() ? `<details hidden><summary>${say('View original', 'Lihat teks asli')}</summary><div data-before></div></details>` : ''}
         <p>${say('Check facts and numbers. Restore any removed details here. Unsaved edits clear when your session ends.', 'Periksa fakta dan angka. Tambahkan kembali detail yang dihapus di sini. Perubahan yang belum dipakai hilang saat sesi berakhir.')}</p>
-        ${destination === 'phone' ? `<strong class="rewrite-pending">${say('Tap Done in the editor to save this change.', 'Ketuk Selesai di editor untuk menyimpan perubahan ini.')}</strong>` : ''}
+        ${destination === 'phone' ? `<strong class="rewrite-pending">${say('Choose “Use in editor”, then “Save &amp; close” to save this change.', 'Pilih “Pakai di editor”, lalu “Simpan &amp; tutup” untuk menyimpan perubahan.')}</strong>` : ''}
         <label class="rewrite-consent" hidden><input type="checkbox" data-formatting><span>${say('I accept losing links or formatting on phrases that changed.', 'Saya setuju tautan atau format pada frasa yang berubah akan dihapus.')}</span></label>
         <p role="alert" hidden></p>
         <div class="ai-actions">

@@ -167,7 +167,12 @@ export function startTailor(
   dialog.innerHTML = `<header><div><h2 id="tailor-title">${icon('spark')}${t('Tailor my resume', 'Sesuaikan CV saya')}</h2>
     <small data-original hidden translate="no"></small></div>
     <button type="button" class="ui-icon" aria-label="${t('Close', 'Tutup')}" data-exit>${icon('x')}</button></header>
-    <ol class="copy-steps">${[t('Job', 'Lowongan'), t('Match', 'Cocokkan'), t('Review', 'Tinjau')].map((s, i) => `<li><span>${i + 1}</span>${s}</li>`).join('')}</ol>
+    <ol class="copy-steps">
+      <li><div data-job-label><span>1</span>${t('Job', 'Lowongan')}</div>
+        <button type="button" class="ui-button ui-quiet" data-back-job hidden>${icon('back')}${t('Job', 'Lowongan')}</button></li>
+      <li><span>2</span>${t('Match', 'Cocokkan')}</li>
+      <li><span>3</span>${t('Review', 'Tinjau')}</li>
+    </ol>
     <section data-stage>
       <label class="copy-label">${t('Resume to tailor', 'CV yang akan disesuaikan')}<select data-source class="ui-input"></select></label>
       <div data-example hidden>
@@ -199,15 +204,14 @@ export function startTailor(
       <div data-job-local></div>
       <p class="copy-foot">${icon('lock')}${t('Your original stays unchanged. Closing clears the job. Only text you approve goes to AI.', 'CV asli tetap utuh. Lowongan dihapus saat ditutup. AI bersifat opsional dan hanya menggunakan teks yang Anda setujui.')}</p>
     </section>
-    <section data-stage hidden>
-      <h3 tabindex="-1" data-summary></h3><p data-how></p>
-      <div class="copy-actions copy-nav">
-        <button type="button" class="ui-button" data-back-job>${icon('back')}${t('Job', 'Lowongan')}</button>
+    <section data-stage class="copy-match" hidden>
+      <div class="copy-body">
+        <h3 tabindex="-1" data-summary></h3><p data-how></p>
+        <div data-context-ai></div>
+        <div data-results></div>
       </div>
-      <div data-context-ai></div>
-      <div data-results></div>
       <div class="copy-actions copy-forward">
-        <button type="button" class="ui-button ui-primary" data-review data-next><span data-review-label></span> <span data-count></span>${icon('next')}</button>
+        <button type="button" class="ui-button" data-review data-next><span data-review-label></span>${icon('next')}</button>
       </div>
     </section>
     <section data-stage hidden>
@@ -283,9 +287,6 @@ export function startTailor(
         ? t('Practice on this device', 'Latihan di perangkat ini')
         : t('Compare on this device', 'Bandingkan di perangkat ini')
     get('[data-no-examples]').hidden = source === example || !!lines.length
-    for (const label of all('[data-review-label]', dialog))
-      label.textContent =
-        source === example ? t('Review practice', 'Tinjau latihan') : t('Review copy', 'Tinjau salinan')
     if (!$('#dashboard').hidden) {
       const button = get('[data-fill]')
       button.dataset.action = 'open-doc'
@@ -310,6 +311,8 @@ export function startTailor(
     original.hidden = n === 0 || source === example
     original.textContent = original.hidden ? '' : t('From ', 'Dari ') + source.data.name
     stages.forEach((el, i) => (el.hidden = n !== i))
+    get('[data-job-label]').hidden = n === 1
+    get('[data-back-job]').hidden = n !== 1
     all('li', get('.copy-steps')).forEach((el, i) =>
       el.setAttribute('aria-current', i === n ? 'step' : 'false'),
     )
@@ -348,10 +351,7 @@ export function startTailor(
         ? t('Job analysis · 1 credit used', 'Analisis lowongan · 1 kredit terpakai')
         : t('Check the matches', 'Periksa kecocokan')
       get('[data-how]').textContent = lines.length
-        ? t(
-            'Check each example. Only approved edits go into your new copy.',
-            'Periksa setiap contoh. Hanya perubahan yang Anda setujui masuk ke salinan baru.',
-          )
+        ? t('Only edits you approve go into the copy.', 'Hanya perubahan yang Anda setujui masuk ke salinan.')
         : destinations.length
           ? t(
               'Choose where to add an example from your own experience.',
@@ -377,18 +377,23 @@ export function startTailor(
     additions.splice(0, additions.length, ...additions.filter((item) => item.change))
     results.replaceChildren()
     const compact = rows.filter((r) => r.level !== 'instruction').length >= 4
-    let first = true
-    for (const row of rows) {
-      const article = card(row, reviewed?.get(row), excerpts)
-      const label = article.querySelector('label.copy-label')
-      if (compact && label) {
+    const articles = rows.map((row) => card(row, reviewed?.get(row), excerpts))
+    // Lead with an actual suggestion even if the posting starts with an
+    // instruction or a gap. Keep the other requirements in the same order.
+    const first =
+      articles.find((item) => item.querySelector('[data-context-verdict="match"]')) ??
+      articles.find((item) => item.querySelector('select')?.value) ??
+      articles.find((item) => item.querySelector('select'))
+    if (first) articles.unshift(...articles.splice(articles.indexOf(first), 1))
+    for (const article of articles) {
+      const candidate = article.querySelector('[data-candidate]')
+      if (compact && candidate) {
         const group = document.createElement('details')
         const summary = document.createElement('summary')
         group.className = 'copy-requirement'
-        while (article.firstChild && article.firstChild !== label) summary.append(article.firstChild)
+        while (article.firstChild && article.firstChild !== candidate) summary.append(article.firstChild)
         group.append(summary, ...Array.from(article.childNodes))
-        group.open = first
-        first = false
+        group.open = article === first
         article.append(group)
       }
       results.append(article)
@@ -424,8 +429,8 @@ export function startTailor(
         const count = reviewed.size - gaps
         get('[data-summary]').textContent = t('AI match · 1 credit used', 'Pencocokan AI · 1 kredit terpakai')
         get('[data-how]').textContent = t(
-          `AI found possible examples for ${count} of ${reviewed.size} selected requirements. Check each one. Other lines were compared on this device.`,
-          `AI menemukan kemungkinan contoh untuk ${count} dari ${reviewed.size} persyaratan pilihan Anda. Periksa tiap contoh. Baris lain dibandingkan di perangkat ini.`,
+          `Possible matches for ${count} of ${reviewed.size} selected requirements.`,
+          `Kemungkinan cocok untuk ${count} dari ${reviewed.size} persyaratan pilihan.`,
         )
         stage(1)
       },
@@ -512,8 +517,14 @@ export function startTailor(
   const renders: (() => void)[] = []
   function refreshLines() {
     for (const render of renders) render()
-    if (disposeContext) contextHost.hidden = changed().length > 0
-    get('[data-count]').textContent = changed().length ? '(' + changed().length + ')' : ''
+    const count = changed().length
+    if (disposeContext) contextHost.hidden = count > 0
+    get('[data-review]').classList.toggle('ui-primary', count > 0)
+    get('[data-review-label]').textContent = count
+      ? t(count === 1 ? 'Review 1 change' : `Review ${count} changes`, `Tinjau ${count} perubahan`)
+      : source === example
+        ? t('Review practice', 'Tinjau latihan')
+        : t('Review unchanged copy', 'Tinjau salinan tanpa perubahan')
   }
   function card(row: Requirement, context?: ContextMatch, excerpts?: Map<number, string>) {
     const card = document.createElement('article')
@@ -559,15 +570,18 @@ export function startTailor(
     card.insertAdjacentHTML(
       'beforeend',
       `
-      <label class="copy-label">${match ? t('Possible evidence', 'Bukti yang mungkin sesuai') : t('No clear match. Choose or add an example if relevant.', 'Tidak ada kecocokan jelas. Pilih atau tambahkan contoh jika sesuai.')}<select class="ui-input"></select></label>
-      <div data-candidate><small data-reason></small><blockquote></blockquote>
-        <label data-check-match hidden><input type="checkbox"> ${t('I checked that this example applies to the task.', 'Saya sudah memeriksa kesesuaian contoh dengan tugas ini.')}</label>
+      <div data-candidate><small data-reason></small><blockquote tabindex="-1"></blockquote>
+        <div class="copy-actions" data-decision hidden>
+          <label data-check-match><input type="checkbox"> ${t('Yes, this example fits', 'Ya, contoh ini cocok')}</label>
+          <button type="button" class="ui-button ui-quiet" data-decline>${t('Skip', 'Lewati')}</button>
+        </div>
         <div class="copy-actions">
           <button type="button" class="ui-button" data-edit></button>
           <button type="button" class="ui-button" data-rewrite>${icon('spark')}${t('Rewrite with AI', 'Tulis ulang dengan AI')}</button>
           <button type="button" class="ui-button ui-quiet" data-revert>${t('Undo edit', 'Urungkan perubahan')}</button>
         </div>
-      </div>`,
+      </div>
+      <label class="copy-label"><span data-choice-label></span><select class="ui-input"></select></label>`,
     )
     const choice = $<HTMLSelectElement>('select', card)
     choice.add(new Option(t('Skip this requirement', 'Lewati persyaratan ini'), ''))
@@ -596,11 +610,20 @@ export function startTailor(
     const undo = $('[data-revert]', card)
     const editSelf = $<HTMLButtonElement>('[data-edit]', card)
     const rewrite = $('[data-rewrite]', card)
-    const check = $('[data-check-match]', card)
+    const check = $('[data-decision]', card)
     const confirmed = $<HTMLInputElement>('input', check)
+    const quote = $('blockquote', card)
     function render() {
       refreshPicker?.()
       const line = current()
+      $('[data-choice-label]', card).textContent = line
+        ? t('Choose another example', 'Pilih contoh lain')
+        : match
+          ? t('Choose an example', 'Pilih contoh')
+          : t(
+              'No clear match. Choose or add an example if relevant.',
+              'Tidak ada kecocokan jelas. Pilih atau tambahkan contoh jika sesuai.',
+            )
       if (context) {
         verdict.textContent =
           line && (context.index === null || lines[context.index] !== line)
@@ -623,14 +646,16 @@ export function startTailor(
           additions.filter((item) => item.entry === line.entry && item.change).length >=
           LIMITS.lines
       const result = ranked.find((r) => lines[r.i] === line)
-      check.hidden = (!fromAI && (!result?.uncertain || !!line.change)) || !!line.qualification
+      const needsCheck = fromAI || (result?.uncertain && !line.change)
+      check.hidden = !needsCheck || !!line.qualification || (!!line.change && confirmed.checked)
       const pending = !check.hidden && !confirmed.checked
       editSelf.disabled = !!full || pending
       rewrite.toggleAttribute('disabled', pending)
+      editSelf.parentElement!.hidden = pending
+      editSelf.classList.toggle('ui-primary', !line.change)
       editSelf.innerHTML =
         icon('pencil') + (fresh ? t('Write an example', 'Tulis contoh') : t('Edit myself', 'Edit sendiri'))
       undo.hidden = !line.change
-      const quote = $('blockquote', card)
       quote.textContent = line.change?.text ?? originalText(line)
       quote.hidden = !!fresh
       quote.classList.toggle('edited', !!line?.change)
@@ -650,8 +675,8 @@ export function startTailor(
         )
       else if (fromAI)
         reason.textContent = t(
-          'Did you do the work described in this requirement?',
-          'Apakah Anda melakukan tugas dalam persyaratan ini?',
+          'Does this example show the work required?',
+          'Apakah contoh ini menunjukkan tugas yang diminta?',
         )
       else if (result?.score) {
         const labels = [...new Set(result.reasons.map((pair) => t(...pair)))].slice(0, 2)
@@ -677,7 +702,8 @@ export function startTailor(
         (text, runs) => {
           line.change = text === originalText(line) ? undefined : { text, runs }
           refreshLines()
-          choice.focus()
+          quote.focus({ preventScroll: true })
+          quote.scrollIntoView({ block: 'nearest' })
         },
         source === example ? 'practice' : 'copy',
         {
@@ -687,7 +713,15 @@ export function startTailor(
         },
       )
     }
-    confirmed.onchange = render
+    confirmed.onchange = () => {
+      render()
+      if (confirmed.checked) editSelf.parentElement!.scrollIntoView({ block: 'nearest' })
+    }
+    $('[data-decline]', card).onclick = () => {
+      choice.value = ''
+      choice.dispatchEvent(new Event('change'))
+      choice.focus()
+    }
     choice.onchange = () => {
       confirmed.checked = false
       render()
@@ -698,7 +732,8 @@ export function startTailor(
       const line = current()
       if (line) line.change = undefined
       refreshLines()
-      choice.focus()
+      if (quote.hidden) choice.focus()
+      else quote.focus()
     }
     renders.push(render)
     return card
