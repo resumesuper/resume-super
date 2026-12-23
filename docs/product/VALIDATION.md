@@ -62,6 +62,7 @@ Use a fresh profile and fictional details. These tasks are for future observatio
 2. Have them compare a one-column and two-column version, filter by field, and return from a trial without keeping it. Check their original text and section names.
 3. Give a portfolio applicant a project image and link. Ask for a styled copy and a plain copy on the requested paper size. Check where the image appears, that the link works and that the application reopens unchanged.
 4. Repeat in Indonesian and with keyboard-only navigation. On a physical phone record whether the controls leave enough room to judge the paper. Ask what a geographic design name means and record any expectation of official certification.
+5. Use the same resume in Lattice and Rail, or in Canopy and Bistro. Ask where the reader finds the role, date and first achievement. Try Engineering, Community and Craft & trades with a project, program or commission. Check that starting a blank document suggests useful headings and switching the layout of a saved document preserves its existing ones.
 
 ## Creative Collection
 

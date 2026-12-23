@@ -2,9 +2,25 @@
 
 [Roadmap](../../ROADMAP.md) · [M2 acceptance criteria](M2.md) · [Test protocol](VALIDATION.md)
 
-**23 December 2026 · Local development build**
+**24 December 2026 · Local development build**
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
+
+## Engineering, community and craft
+
+**Catalog.** The [gallery](../../README.md#choose-a-format-for-your-work) has 103 free layouts, with 61 single-column and 42 two-column options. The first 82 retained their IDs, names, order in the editor, accent colors, fields and column settings. New drafts can start with relevant headings. Applying a layout to a saved resume keeps its existing sections and text.
+
+| Collection | Seven layouts | Example of how the page changes |
+|---|---|---|
+| Engineering | Lattice, Terminal, Relay, Datum, Gantry, Trace, Vector | Gantry aligns role, date and contractor across the page. Vector places the role and dates beside the results. |
+| Community | Commons, Beacon, Canopy, Bridge, Haven, Tide, Mosaic | Bridge puts dates on the left and skills in a separate column. Canopy centers section labels below a landscape. |
+| Craft & trades | Atelier, Kiln, Dovetail, Bistro, Spade, Spindle, Yard | Atelier pairs each commission with a client and notes. Bistro centers entries in a menu layout. |
+
+**Comparison.** Each addition has a fictional career example, a preview of the same applicant used in the original 82, and blank resume and letter guides in English and Indonesian. We reviewed the rendered pages and measured section labels, rules, role titles, dates, subtitles and bullet positions relative to the first section. No new layout duplicated another set of measurements, even with the header artwork and accent excluded. The [research notes](RESEARCH.md#comparing-layouts-for-the-same-applicant) explain the choices. Personal preferences still need observation.
+
+**Checks during development.** The [localized starter checks](../../tests/specialties.spec.ts) cover blank starts, labels, prompts, saving and reopening. Field filters fit at eight widths from 320 to 1280 CSS pixels in both languages. The first PDF check caught Datum spilling a short resume onto a second page. Adjusted spacing brought it back to one. In Datum, Dovetail and Bistro, inset text also pulled editing buttons into the text area. Keeping the text inset inside full-width rows restored the outer margin for actions. The [control checks](../../tests/page-controls.spec.ts) passed for all 103 designs in Chrome, WebKit and Firefox. Regenerated guides and examples were byte-identical after that fix.
+
+**Verification at handoff.** On `ac96a5b`, formatting, TypeScript, the production build and 544 Chrome tests passed. These included [PDF and print comparisons](../../tests/templates.spec.ts) for all 103 designs at three lengths on A4 and US Letter. A separate Standard PDF check preserved the same text and order for all 21 additions on US Letter. The owner requested a wrap-up before the full WebKit and Firefox runs and final performance measurements completed. Testing used fictional content and browser emulation. Physical phones and real applicants remain untested.
 
 ## Application walkthrough
 

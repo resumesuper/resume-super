@@ -1,12 +1,18 @@
 # Design research for ResumeSuper
 
+## Comparing layouts for the same applicant
+
+[Novorésumé](https://novoresume.com/resume-templates) offers separate ways to browse by layout, career stage and industry. [Resume.io](https://resume.io/resume-templates) illustrates a timeline and offers a two-column category. [Kickresume](https://www.kickresume.com/en/resume-templates/) uses a visual theme in examples such as Radar and Leaf.
+
+For the [21 additions](DELIVERY.md#engineering-community-and-craft), we kept field and column filters independent. We compared identical text across layouts. For example, Vector places project details beside their outcomes, Datum puts dates in the right margin and Bridge puts dates on the left with skills in a separate column. The drawings and examples are original.
+
 ## Formats for different kinds of work
 
 [Spotlight’s explanation of searchable credits](https://www.spotlight.com/news-and-advice/spotlight/tips-to-help-be-found-in-spotlight-search/) describes production, role, company and director. The Entertainment starter uses those prompts in a repeatable credit and keeps the production title available for a link. No casting account or external service is involved.
 
 [Europass’s CV guide](https://europass.europa.eu/en/create-europass-cv) discusses selecting relevant experience and presenting a career history. The International starter puts languages alongside work, education and qualifications. Geographic names identify visual influences. Anyone applying with a prescribed form must still follow that application’s instructions.
 
-These references informed the [six collections](../../ROADMAP.md#specialized-collections). Layout artwork, gallery examples and bilingual prompts were created for ResumeSuper. The [proposed exercises](VALIDATION.md#specialized-collections) cover comprehension and how people choose between designs.
+These references informed the [first six collections](../../ROADMAP.md#specialized-collections). Layout artwork, gallery examples and bilingual prompts were created for ResumeSuper. The [proposed exercises](VALIDATION.md#specialized-collections) cover comprehension and how people choose between designs.
 
 ## Signed-in document review
 

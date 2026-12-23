@@ -1,5 +1,9 @@
 # ResumeSuper development handoff
 
+## Engineering, community and craft
+
+The owner reopened the catalog after the editor work. Keep all 103 layouts, the original IDs and the [nine collections](README.md#choose-a-format-for-your-work). Compare designs using the same resume, including the placement of dates, titles, sections and supporting information. Preserve both languages, both document types and both PDF choices. See the [checks and limits](docs/product/DELIVERY.md#engineering-community-and-craft).
+
 ## Application walkthrough
 
 Keep the [contact, file import and matching checks](docs/product/VALIDATION.md#recheck-the-application-walkthrough) with the [latest results](docs/product/DELIVERY.md#application-walkthrough). Draft reminders are optional. Check the first suggested example before a rewrite, preserve manual editing and keep the original resume separate.
@@ -10,7 +14,7 @@ Keep the [document toolbar and sidebar](docs/product/DELIVERY.md#editor-21) comp
 
 ## Editor 2.0
 
-The owner reopened the editor after the initial freeze. Keep direct page editing, phone confirmation, free exports and local recovery intact. The [delivery record](docs/product/DELIVERY.md#editor-20) covers the toolbar, field tools, formatted exports and picker. Keep the current 82 templates. The proposed expansion to 100+ is separate.
+The owner reopened the editor after the initial freeze. Keep direct page editing, phone confirmation, free exports and local recovery intact. The [delivery record](docs/product/DELIVERY.md#editor-20) covers the toolbar, field tools, formatted exports and picker.
 
 ## Approved feature freeze
 
@@ -59,7 +63,7 @@ Start from `35155c5`. Deliver one local journey across the homepage, dashboard a
 
 Use the [shared interface guide](docs/product/DESIGN.md), English and Indonesian, keyboard, narrow screens and reduced motion. Load new work on demand. Check the 50,000 gzip byte default startup script budget. Run isolated browser flows, inspect rendered screenshots, run `npm run measure` and `npm run verify` sequentially, and record results and limits. No public launch, marketing, licensing or donations.
 
-Implemented locally in English and Indonesian. The 82 designs support 63 profession starts across 12 fields. See the [guided paths](README.md#three-ways-to-get-started), [automated evidence and limitations](docs/product/DELIVERY.md#three-flagship-experiences) and [applicant observation tasks](docs/product/VALIDATION.md#three-flagship-experiences). Suggestions use local wording rules. Public launch and any optional model integration remain outside this assignment.
+Implemented locally in English and Indonesian. The 103 designs support 63 profession starts across 12 fields. See the [guided paths](README.md#three-ways-to-get-started), [automated evidence and limitations](docs/product/DELIVERY.md#three-flagship-experiences) and [applicant observation tasks](docs/product/VALIDATION.md#three-flagship-experiences). Suggestions use local wording rules. Public launch and any optional model integration remain outside this assignment.
 
 ## Interface redesign
 
@@ -98,7 +102,7 @@ Starting at `846a3c7`, extend the homepage handoff into a personal [dashboard](h
 
 ## Current handoff
 
-[Home](http://127.0.0.1:5173/), [My documents](http://127.0.0.1:5173/dashboard/) and the [editor](http://127.0.0.1:5173/editor/) use the original development origin. A fresh editor visit opens the dashboard. Keep the homepage’s illustrative gallery separate from the localized guides for all 82 resume and letter designs. A template or start bookmark opens setup on the dashboard. The editor may open a saved example only on explicit selection or reloading that work. Leave prior drafts intact.
+[Home](http://127.0.0.1:5173/), [My documents](http://127.0.0.1:5173/dashboard/) and the [editor](http://127.0.0.1:5173/editor/) use the original development origin. A fresh editor visit opens the dashboard. Keep the homepage’s illustrative gallery separate from the localized guides for all 103 resume and letter designs. A template or start bookmark opens setup on the dashboard. The editor may open a saved example only on explicit selection or reloading that work. Leave prior drafts intact.
 
 The [delivery record](docs/product/DELIVERY.md) covers current and earlier checks. Follow the [roadmap](ROADMAP.md), [journey audit](docs/product/JOURNEYS.md) and [dashboard observation guide](docs/product/VALIDATION.md#dashboard-observation-guide). Public deployment, SEO, marketing, outreach, donations, licensing and release decisions remain deferred.
 
@@ -106,7 +110,7 @@ For phase six, prepare to use the [homepage observation guide](docs/product/VALI
 
 Keep comparisons temporary, writing suggestions optional and old documents readable. Recheck browser Back after leaving an open comparison, delayed file tools after cancellation and concurrent changes during recovery. The [editor guide](README.md#tailor-and-check-a-resume) gives the steps.
 
-Protect the first application, second copy and browser transfer as the editor evolves. Check all 82 designs with both paper sizes and three document lengths. Check the resume and letter separately, including Word reflow, formatted links, language switching, import review, previous versions and categorized saved content. Treat the original brief below as historical context.
+Protect the first application, second copy and browser transfer as the editor evolves. Check all 103 designs with both paper sizes and three document lengths. Check the resume and letter separately, including Word reflow, formatted links, language switching, import review, previous versions and categorized saved content. Treat the original brief below as historical context.
 
 ## Phase five development brief
 

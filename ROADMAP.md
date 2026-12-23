@@ -1,14 +1,14 @@
 # ResumeSuper product roadmap
 
-## Current decision · 23 December 2026
+## Current decision · 24 December 2026
 
-**Editor refinement first.** The owner reopened editing and template selection after the [feature freeze](docs/product/DELIVERY.md#approved-feature-freeze). Review the [simplified toolbar and sidebar](docs/product/DELIVERY.md#editor-21) on a first resume and a job-specific copy. The catalog stays at 82. Revisit the goal of 100+ designs later. Keep hosted AI separate.
+**103 free templates.** After the [editor refinement](docs/product/DELIVERY.md#editor-21), the owner reopened the catalog. The [latest additions](docs/product/DELIVERY.md#engineering-community-and-craft) cover engineering, community work and skilled trades. Keep existing drafts and the first application flow intact. Hosted AI remains separate.
 
 Follow the [short release checklist](docs/product/VALIDATION.md#go-or-hold). Skip the formal beta and collect feedback as people use the project. Deployment and publishing the source still need approval.
 
 ## Specialized collections
 
-The [specialized collections](ULTRA.md#specialized-collections) bring the catalog to 82 free designs. Each of the six new fields has seven layouts and a suggested starting outline. [Browse the formats](README.md#choose-a-format-for-your-work) or see [verification and limits](docs/product/DELIVERY.md#specialized-collections).
+The [specialized collections](ULTRA.md#specialized-collections) bring the catalog to 103 free designs. Each of the nine fields has seven layouts and a suggested starting outline. [Browse the formats](README.md#choose-a-format-for-your-work) or see [verification and limits](docs/product/DELIVERY.md#specialized-collections).
 
 | Collection | What the applicant can emphasize |
 |---|---|
@@ -18,8 +18,11 @@ The [specialized collections](ULTRA.md#specialized-collections) bring the catalo
 | Executive | Leadership, results and board service |
 | International | Languages, qualifications and dated experience |
 | Entertainment | Productions, roles, companies and credits |
+| Engineering | Projects, technical skills and certifications |
+| Community | People served, programs and languages |
+| Craft & trades | Commissions, training, tools and techniques |
 
-The original 40 template IDs remain available. The two PDF choices apply to every design. The editor loads personal previews as they enter view. Next, use the [observation tasks](docs/product/VALIDATION.md#specialized-collections) to learn how quickly people can find an appropriate starting point and how they interpret the fields. Public launch remains deferred.
+All 82 previous template IDs remain available in the same editor order. The two PDF choices apply to every design. The editor loads personal previews as they enter view. Next, use the [observation tasks](docs/product/VALIDATION.md#specialized-collections) to learn how quickly people can find an appropriate starting point and how they interpret the fields. Public launch remains deferred.
 
 ## Creative Collection
 
@@ -27,7 +30,7 @@ The [collection brief](ULTRA.md#creative-collection) adds ten original formats t
 
 | Area | Acceptance check |
 |---|---|
-| Discover | Browse 82 layouts and find the Creative collection directly. Compare the same resume and try a profession without importing sample information. |
+| Discover | Browse 103 layouts and find the Creative collection directly. Compare the same resume and try a profession without importing sample information. |
 | Show work | Showcase projects, production credits and links. In Canvas Pro and the Portfolio collection, add a local project image, hide the entry, undo the change and recover from an editable backup. |
 | Apply | Export the chosen design and a single-column standard PDF. Verify visible text and links in both, art only in the chosen design, and an unchanged draft after success and recovery. |
 | Validate | Test reading order, printing and responsive controls across browsers. Measure initial script size and throttled performance before applicant sessions. |
@@ -41,7 +44,7 @@ The [development brief](ULTRA.md#three-flagship-experiences) connects three thin
 | Goal | Available locally | How to check |
 |---|---|---|
 | Turn ordinary experience into a resume | Guided questions, live page and editable suggestions based on the applicant’s own answers | A first-time applicant can describe family work, revise a line and export only what they approved. |
-| Find a design for a particular role | 82 layouts, 63 profession starts across 12 fields, personal previews and style controls | A designer, developer and law student can each find relevant sections and writing help, then change the look independently. |
+| Find a design for a particular role | 103 layouts, 63 profession starts across 12 fields, personal previews and style controls | A designer, developer and law student can each find relevant sections and writing help, then change the look independently. |
 | Reuse a private profile | A reusable master, local job comparison, selective inclusion and independent applications | Apply to two roles. Confirm neither copy changes the source or includes discarded details, and check a stale profile in a second tab. |
 
 Try [Guide me](http://127.0.0.1:5173/dashboard/?guide=1), [Template studio](http://127.0.0.1:5173/dashboard/?studio=1) or [My profile](http://127.0.0.1:5173/dashboard/?profile=1). The next product decision depends on whether first-time applicants understand the suggested wording, recognize their field and can explain which resume will change. Use the [observation tasks](docs/product/VALIDATION.md#three-flagship-experiences) and [delivery record](docs/product/DELIVERY.md#three-flagship-experiences). A general job tracker, public profiles, paid services and launch activities remain outside this work.
@@ -74,7 +77,7 @@ The [signed-in comparison and implementation plan](docs/product/DOCUMENTS.md) in
 
 [Current build and test results](docs/product/DELIVERY.md) · [Local homepage](http://127.0.0.1:5173/) · [My documents](http://127.0.0.1:5173/dashboard/) · [Local editor](http://127.0.0.1:5173/editor/)
 
-The local dashboard organizes resumes, letters, copies and backups. The editor includes 82 layouts, guided writing and draft recovery. It exports PDF, Word and plain text files. The bilingual homepage offers blank starts, local import, access to saved work and a short walkthrough from design to PDF. Applicant sessions and physical device checks remain open. SEO, marketing, donations and deployment are paused.
+The local dashboard organizes resumes, letters, copies and backups. The editor includes 103 layouts, guided writing and draft recovery. It exports PDF, Word and plain text files. The bilingual homepage offers blank starts, local import, access to saved work and a short walkthrough from design to PDF. Applicant sessions and physical device checks remain open. SEO, marketing, donations and deployment are paused.
 
 [Product research](docs/product/RESEARCH.md) · [Milestones and acceptance criteria](docs/product/MILESTONES.md) · [M2 implementation backlog](docs/product/M2.md) · [Usability and launch checks](docs/product/VALIDATION.md)
 
@@ -101,7 +104,7 @@ The collection dialog has become [My documents](http://127.0.0.1:5173/dashboard/
 
 | Goal | Acceptance check |
 |---|---|
-| Start privately | No fictional identity or seeded draft in setup, design selection or blank trials. First use offers both document types, PDF or Word import and backup restore. Inspect all 82 guides before creating a draft. |
+| Start privately | No fictional identity or seeded draft in setup, design selection or blank trials. First use offers both document types, PDF or Word import and backup restore. Inspect all 103 guides before creating a draft. |
 | Find the right draft | Find documents by type, tag, subject or name. Sort in either direction. Compare designs with personal text. |
 | Write a letter | Start independently or from a resume. Explain shared fields on both screen sizes. Copy a letter independently without copying the resume sections. |
 | Reuse wording | Save and find text by topic, copy or insert it deliberately, and undo an insertion. Keep this collection separate from document backups. |
@@ -116,7 +119,7 @@ The [local homepage](http://127.0.0.1:5173/) connects the [phase five brief](ULT
 |---|---|
 | First visit | A clean start and import are visible. Return visits offer a private shortcut. |
 | Navigation | Open Features and Help by keyboard or touch. Dismiss with Escape. Jump directly to examples, pricing or the FAQ. Keep the language and private return actions visible. |
-| Templates and examples | All 82 designs have large previews and direct starts. Filters and paging work together. Browse nine applications by field or career stage. Enlarge one and start with the same layout and empty fields. |
+| Templates and examples | All 103 designs have large previews and direct starts. Filters and paging work together. Browse nine applications by field or career stage. Enlarge one and start with the same layout and empty fields. |
 | Why ResumeSuper | Compare the same job history before and after formatting. Show what the PDF text order check can reveal. Avoid promises about screening results. |
 | How it works | Watch design selection, writing, preview and PDF download. Check pause, resume, replay and the still view for reduced motion. Start with the featured design and empty fields at any time. |
 | Design and writing | Try all four fonts, twelve colors and one or two columns. Compare the draft and improved line in five fields. |
@@ -172,7 +175,7 @@ Keep existing drafts readable, protect originals on import and keep file process
 
 The first screen names the product, shows the result and explains what stays on this device. Novorésumé is a reference for ease of use. ResumeSuper uses its own layouts, illustrations, examples and copy. Assess both languages separately.
 
-- **Show a result people can imagine making.** Rail is the default. Selecting Rail, Signal or Classic sets the starting layout for the walkthrough’s start link and the other homepage invitations. The gallery includes all 82 designs, a larger view and zoom.
+- **Show a result people can imagine making.** Rail is the default. Selecting Rail, Signal or Classic sets the starting layout for the walkthrough’s start link and the other homepage invitations. The gallery includes all 103 designs, a larger view and zoom.
 - **Explain existing tools visually.** Use Jamie Lee’s resume for the walkthrough and Alex’s work history for copies. Use Olivia for both the job comparison and the matching letter. Preserve choices when switching between examples. Let the background waves settle when scrolling stops. Keep meaning intact with motion disabled.
 - **Give one clear next step.** Emphasize **Create my resume**. Offer **Import PDF or Word** alongside it. A returning visitor can continue on this device without putting a name, photo or document in public HTML. Starting fresh must leave existing work intact.
 - **Remove uncertainty before the first click.** Say that downloading is free, no account is required and drafts stay in this browser. Show how the page changes when someone edits a line. Keep template browsing optional and advanced settings inside the editor.
