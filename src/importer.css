@@ -98,6 +98,12 @@
   display: block;
   font: var(--ui-label);
 }
+#import-checks mark {
+  border-radius: 3px;
+  background: #d1f3eb;
+  color: #065f54;
+  font-weight: 600;
+}
 #import-checks input:focus-visible {
   outline: var(--ui-ring);
   outline-offset: 2px;

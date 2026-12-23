@@ -1,6 +1,6 @@
 import { LIMITS } from './backup'
 import { createResume, entry, section, isText, type Entry, type Kind, type Resume } from './model'
-import { ImportError } from './read-file'
+import { ImportError, type PdfWraps } from './read-file'
 
 // Match complete headings only. Keep the author's wording and language.
 const headings = {
@@ -58,7 +58,7 @@ function profile(lines: string[], p: Resume['profile']) {
 // Some PDFs draw the bullet separately from the text. A sentence just below
 // a title can then be mistaken for an employer. Only suggest a change for
 // a standalone line, never a dated or delimited header.
-type ChooseBullet = (kind: Kind, title: string, line: string) => boolean
+type Check = (kind: Kind, title: string, line: string, previous?: string) => boolean
 function looksLikeTask(line: string) {
   if (divider.test(line) || /\b(?:inc|ltd|co|corp|pt|tbk)\.$/i.test(line)) return false
   const words = line.split(/\s+/)
@@ -72,17 +72,30 @@ function looksLikeTask(line: string) {
 
 // A header can be a single row ("Title · Dates · Employer · City"), or
 // span several lines. Keep ambiguous material as editable highlights.
-function records(kind: Kind, rows: string[], chooseBullet: ChooseBullet) {
+function records(kind: Kind, rows: string[], check: Check, joins: Set<number>) {
   const entries: Entry[] = []
   let current: Entry | undefined
   let reviewed: Entry | undefined
-  for (const line of rows) {
+  for (const [index, line] of rows.entries()) {
     if (!line) {
       // A field correction must not merge the following entry into this one.
       if (current?.lines.length || current?.dates || current === reviewed) current = undefined
       continue
     }
     const isBullet = bullet.test(line)
+    // Require a PDF hint for these two physical rows within the same entry.
+    // A blank line, explicit new bullet or edited row breaks the association.
+    const previous = rows[index - 1]
+    if (
+      current?.lines.length &&
+      !isBullet &&
+      previous &&
+      joins.has(index) &&
+      check(kind, current.title, line, previous)
+    ) {
+      current.lines[current.lines.length - 1] += ' ' + line
+      continue
+    }
     const parts = line
       .split(divider)
       .map((v) => v.trim())
@@ -104,7 +117,7 @@ function records(kind: Kind, rows: string[], chooseBullet: ChooseBullet) {
       looksLikeTask(line)
     ) {
       reviewed = current
-      if (chooseBullet(kind, current.title, line)) current.lines.push(line)
+      if (check(kind, current.title, line)) current.lines.push(line)
       else current.subtitle = line
       continue
     }
@@ -124,7 +137,19 @@ function records(kind: Kind, rows: string[], chooseBullet: ChooseBullet) {
   return entries
 }
 
-export function mapResume(text: string, organize = true, chooseBullet: ChooseBullet = () => true) {
+function paragraph(rows: string[], joins: Set<number>) {
+  return rows
+    .map((row, i) => (joins.has(i) ? ' ' : '\n') + row)
+    .join('')
+    .trim()
+}
+
+export function mapResume(
+  text: string,
+  organize = true,
+  check: Check = () => true,
+  wraps: PdfWraps = new Map(),
+) {
   const data = createResume(false)
   if (!organize) {
     const block = section('custom', entry('custom', '', '', '', '', [text]))
@@ -135,6 +160,8 @@ export function mapResume(text: string, organize = true, chooseBullet: ChooseBul
   data.sections = []
   let active: { kind: Kind; label: string } | undefined
   let rows: string[] = []
+  const joins = new Set<number>()
+  const seen = new Map<string, number>()
   function flush() {
     if (!rows.some(Boolean) && !active) return
     if (!active) rows = profile(rows, data.profile)
@@ -146,8 +173,8 @@ export function mapResume(text: string, organize = true, chooseBullet: ChooseBul
     if (rows.some(Boolean)) {
       const kind = active?.kind ?? 'custom'
       const entries = isText(kind)
-        ? [entry(kind, '', '', '', '', [rows.join('\n').trim()])]
-        : records(kind, rows, chooseBullet)
+        ? [entry(kind, '', '', '', '', [paragraph(rows, joins)])]
+        : records(kind, rows, check, joins)
       if (entries.length > LIMITS.entries || entries.some((e) => e.lines.length > LIMITS.lines))
         throw new ImportError('Split long sections into smaller sections before importing.')
       const block = section(kind, ...entries)
@@ -155,10 +182,30 @@ export function mapResume(text: string, organize = true, chooseBullet: ChooseBul
       data.sections.push(block)
     }
     rows = []
+    joins.clear()
   }
   const kinds = Object.keys(headings) as Kind[]
   for (const row of text.split(/\r?\n/)) {
     const line = row.trim()
+    const occurrences = wraps.get(line)
+    if (occurrences) {
+      const index = seen.get(line) ?? 0
+      seen.set(line, index + 1)
+      const wrap = occurrences[index]
+      if (
+        wrap &&
+        wrap.previous === rows.at(-1) &&
+        (wrap.marked || (!divider.test(line) && !date.test(line)))
+      ) {
+        // Only explicit PDF grouping can override a line break in free text.
+        if (active && (wrap.marked || !isText(active.kind))) joins.add(rows.length)
+        // Even a complete heading word can be the last word of a marked bullet.
+        if (wrap.marked) {
+          rows.push(line)
+          continue
+        }
+      }
+    }
     const colon = line.indexOf(':')
     const label = colon < 0 ? line : line.slice(0, colon).trim()
     const kind = kinds.find((k) => headings[k].test(label))

@@ -1,4 +1,11 @@
-import { PDFDocument, PDFHexString, rgb, setCharacterSpacing } from 'pdf-lib'
+import {
+  beginMarkedContent,
+  endMarkedContent,
+  PDFDocument,
+  PDFHexString,
+  rgb,
+  setCharacterSpacing,
+} from 'pdf-lib'
 import fontkit from '@pdf-lib/fontkit'
 import { safeLink } from './marks'
 import { designOptions, isDesignChoice } from './model'
@@ -128,6 +135,14 @@ export async function buildPdf(name: string) {
     const style = getComputedStyle(el)
     if (el.matches('.field, .page-number')) {
       if (!el.textContent) continue
+      // Keep visible runs together without adding any PDF text. Preserve
+      // deliberate line breaks in free text by marking only single paragraphs.
+      const group = el.matches('.bullet .body')
+        ? 'LBody'
+        : el.matches('.plain .body') && !el.textContent.includes('\n')
+          ? 'P'
+          : undefined
+      let groupPage: (typeof output)[number] | undefined
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
       while (walker.nextNode()) {
         const node = walker.currentNode as Text
@@ -151,6 +166,11 @@ export async function buildPdf(name: string) {
           if (Array.from(text).some((c) => !chars.has(c.codePointAt(0)!)))
             throw new Error('Browser font fallback required')
           const { page, x, y, width, height } = position(row.rect)
+          if (group && groupPage !== page) {
+            groupPage?.pushOperators(endMarkedContent())
+            page.pushOperators(beginMarkedContent(group))
+            groupPage = page
+          }
           // The Range gives the font box. Use each bundled face's ascent/descent to find its baseline.
           const baseline = y + height * descent
           const ink = color(style.color)
@@ -204,6 +224,7 @@ export async function buildPdf(name: string) {
           }
         }
       }
+      groupPage?.pushOperators(endMarkedContent())
     } else {
       const { page, x, y, width, height } = position(rect)
       if (el.matches('.rule,.masthead,.column-accent,.heading-label')) {

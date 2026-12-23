@@ -1,4 +1,4 @@
-import type { TextContent } from 'pdfjs-dist/types/src/display/api'
+import type { TextContent, TextItem } from 'pdfjs-dist/types/src/display/api'
 
 const MB = 1024 * 1024
 export const maxCharacters = 80_000
@@ -9,13 +9,17 @@ const invalid = 'We could not read this file. Try saving a fresh PDF or DOCX and
 // Only these messages reach the screen. A parser exception can contain file text.
 export class ImportError extends Error {}
 
-export async function readFile(file: File, signal: AbortSignal) {
+// The same fragment may be a continuation in one job and a standalone
+// bullet in another. Keep a hint for each occurrence in extraction order.
+export type PdfWraps = Map<string, ({ previous: string; marked: boolean } | undefined)[]>
+
+export async function readFile(file: File, signal: AbortSignal, wraps?: PdfWraps) {
   if (file.size > 8 * MB) throw new ImportError('Choose a PDF or DOCX up to 8 MB.')
   const bytes = new Uint8Array(await file.arrayBuffer())
   signal.throwIfAborted()
   let text: string
   if (/\.pdf$/i.test(file.name) && new TextDecoder().decode(bytes.subarray(0, 1024)).includes('%PDF-')) {
-    text = await readPdf(bytes, signal)
+    text = await readPdf(bytes, signal, wraps)
   } else if (/\.docx$/i.test(file.name)) {
     if (bytes[0] === 0xd0 && bytes[1] === 0xcf) throw new ImportError(protectedFile)
     if (bytes[0] !== 80 || bytes[1] !== 75) throw new ImportError(invalid)
@@ -30,7 +34,27 @@ export async function readFile(file: File, signal: AbortSignal) {
   return text
 }
 
-async function readPdf(data: Uint8Array, signal: AbortSignal) {
+type PdfRow = { text: string; start: TextItem; body: number }
+
+function continues(previous: PdfRow, row: PdfRow) {
+  // A marked list body or paragraph stays together, regardless of line height or case.
+  if (previous.body || row.body) return previous.body === row.body
+  // Older PDFs have only physical rows. Favor a lowercase continuation
+  // aligned under an unfinished line with normal leading, within one page.
+  const a = previous.start
+  const b = row.start
+  const step = (a.transform[5] - b.transform[5]) / a.height
+  return (
+    step > 0.8 &&
+    step < 1.6 &&
+    Math.abs(a.transform[4] - b.transform[4]) < 1 &&
+    Math.abs(a.height - b.height) < 0.5 &&
+    !/[.!?:;]$/.test(previous.text) &&
+    /^\p{Ll}/u.test(row.text)
+  )
+}
+
+async function readPdf(data: Uint8Array, signal: AbortSignal, wraps?: PdfWraps) {
   const [pdf, worker] = await Promise.all([
     import('pdfjs-dist'),
     import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
@@ -57,25 +81,48 @@ async function readPdf(data: Uint8Array, signal: AbortSignal) {
     let text = ''
     for (let i = 1; i <= doc.numPages; i++) {
       const page = await doc.getPage(i)
-      const stream = page.streamTextContent().getReader()
+      const stream = page.streamTextContent({ includeMarkedContent: !!wraps }).getReader()
       let line = ''
       let count = 0
+      let body = 0
+      let first: PdfRow | undefined
+      let previous: PdfRow | undefined
+      function finishLine() {
+        const value = line.trim()
+        if (wraps && first) {
+          first.text = value
+          const occurrences = wraps.get(value) ?? []
+          occurrences.push(
+            previous && continues(previous, first)
+              ? { previous: previous.text, marked: !!first.body }
+              : undefined,
+          )
+          wraps.set(value, occurrences)
+          previous = first
+          first = undefined
+        }
+        text += value + '\n'
+        line = ''
+      }
       while (true) {
         const { value, done } = await stream.read()
         if (done) break
         for (const item of (value as TextContent).items) {
-          if (!('str' in item)) continue
+          if (++count > 120_000) throw new ImportError(tooLarge)
+          if (!('str' in item)) {
+            if (item.type === 'endMarkedContent') body = 0
+            else if ('tag' in item && (item.tag === 'LBody' || item.tag === 'P')) body = count
+            continue
+          }
+          if (wraps && !first && item.str.trim()) first = { start: item, body, text: '' }
           // PDF.js may insert space items spanning a whole gutter, for
           // example between a job title and its right-aligned dates.
           line += item.str === ' ' && item.width > 10 ? '\t' : item.str
-          if (item.hasEOL && line.trim()) {
-            text += line.trim() + '\n'
-            line = ''
-          }
-          if (text.length + line.length > maxCharacters || ++count > 120_000) throw new ImportError(tooLarge)
+          if (item.hasEOL && line.trim()) finishLine()
+          if (text.length + line.length > maxCharacters) throw new ImportError(tooLarge)
         }
       }
-      text += line.trim() + '\n'
+      finishLine()
       page.cleanup()
     }
     return text

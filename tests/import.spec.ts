@@ -3,7 +3,9 @@ import { strToU8, zipSync } from 'fflate'
 import { createRequire } from 'node:module'
 import { readFile } from 'node:fs/promises'
 
-const { PDFDocument } = createRequire(import.meta.url)('pdf-lib') as typeof import('pdf-lib')
+const { PDFDocument, beginMarkedContent, endMarkedContent } = createRequire(import.meta.url)(
+  'pdf-lib',
+) as typeof import('pdf-lib')
 
 async function choose(page: Page, name: string, bytes: Uint8Array) {
   const picker = page.waitForEvent('filechooser')
@@ -161,6 +163,141 @@ test('a two-column PDF keeps an unmarked project achievement separate from the o
   await expect(project.locator('.subtitle')).toBeEmpty()
   await expect(school.locator('.subtitle')).toHaveText('North Coast College')
   await expect(page.locator('[data-kind=skills] .body')).toHaveText('Event planning, spreadsheets')
+})
+
+test('a wrapped Rail achievement survives PDF export and import as one bullet beside a real second bullet', async ({
+  page,
+}) => {
+  const first = 'Checked orders every morning and recorded changes in Microsoft Excel.'
+  const second = 'Prepared packing lists for the afternoon shift.'
+  await page.goto('/editor/?start=blank&template=rail')
+  await page.locator('[data-action=start-work]').click()
+  await page.locator('.fullName').fill('Marin Vega')
+  await page.locator('.email').fill('marin@example.org')
+  const work = page.locator('#resume [data-kind=work]')
+  await work.locator('.title').fill('Operations Assistant')
+  await work.locator('.dates').fill('2023 – Present')
+  await work.locator('.subtitle').fill('Hilltop Supplies')
+  await work.locator('.location').fill('Denver')
+  const bullets = work.locator('.bullet .body')
+  await bullets.first().fill(first)
+  await work.locator('[data-action=line-menu]').first().press('Enter')
+  await page.locator('dialog[open] [data-action=insert-line]').press('Enter')
+  await bullets.nth(1).fill(second)
+  const skills = 'Order processing, Inventory tracking, Microsoft Excel, Delivery records, Customer service'
+  await page.locator('#resume [data-kind=skills] .body').fill(skills)
+  const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#download').click()])
+  await page.locator('[data-action=library]').click()
+  await page.locator('#dashboard [data-action=import-file]:visible').first().click()
+  await choose(page, 'orders.pdf', await readFile(await download.path()))
+  const check = page.locator('#import-checks')
+  const join = check.getByRole('radio', { name: 'Join with previous bullet' })
+  await expect(join).toBeChecked()
+  await expect(check.locator('mark')).toHaveText(/Excel\.$/)
+  await page.locator('#import-dialog summary').click()
+  const preview = page.locator('#import-fields')
+  await expect(preview).toContainText('• ' + first + '\n• ' + second)
+  await join.press('ArrowRight')
+  const separate = check.getByRole('radio', { name: 'Keep separate' })
+  await expect(separate).toBeFocused()
+  await expect(preview).toContainText(/• (Microsoft )?Excel\./)
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('alertdialog')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(separate).toBeFocused()
+  await separate.press('ArrowLeft')
+  await expect(join).toBeChecked()
+  await page.locator('#import-confirm').press('Enter')
+  await expect(bullets).toHaveText([first, second])
+  await expect(work.locator('.subtitle')).toHaveText('Hilltop Supplies')
+  await expect(work.locator('.location')).toHaveText('Denver')
+  expect(await page.locator('#resume [data-kind=skills] .body').textContent()).toBe(skills)
+})
+
+test('unmarked PDF wraps are reviewable in Indonesian while DOCX paragraphs stay independent', async ({
+  page,
+}) => {
+  const source = [
+    'Rina Putri',
+    'Pengalaman Kerja',
+    'Asisten | 2024 | Kios',
+    'Mencatat pesanan di',
+    'buku penjualan.',
+    '- Menata produk.',
+  ]
+  const pdf = await PDFDocument.create()
+  pdf.addPage().drawText(source.join('\n'), { x: 40, y: 760, size: 11, lineHeight: 15 })
+  await page.setViewportSize({ width: 320, height: 590 })
+  await page.addInitScript(() => localStorage.setItem('resumesuper:language', 'id'))
+  await page.goto('/dashboard/')
+  const start = page.locator('#dashboard [data-action=import-file]:visible').first()
+  const check = page.locator('#import-checks')
+  const preview = page.locator('#import-fields')
+  await start.click()
+  await choose(page, 'pesanan.docx', docx(source))
+  await expect(check).toBeHidden()
+  await expect(preview).toContainText('• Mencatat pesanan di\n• buku penjualan.')
+  await page.keyboard.press('Escape')
+  await start.click()
+  await choose(page, 'pesanan.pdf', await pdf.save())
+  await expect(check.getByRole('radio', { name: 'Gabungkan dengan poin sebelumnya' })).toBeChecked()
+  await expect(preview).toContainText('• Mencatat pesanan di buku penjualan.\n• Menata produk.')
+  const separate = check.getByRole('radio', { name: 'Pisahkan' })
+  await separate.check()
+  const review = page.locator('#import-review')
+  await review.fill((await review.inputValue()) + '\nKeahlian\nExcel')
+  await expect(preview).toContainText('Excel')
+  await expect(separate).toBeChecked()
+  const dialog = page.locator('#import-dialog')
+  expect(await dialog.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
+  await page.locator('#import-confirm').click()
+  await expect(page.locator('#resume [data-kind=work] .bullet .body')).toHaveText([
+    'Mencatat pesanan di',
+    'buku penjualan.',
+    'Menata produk.',
+  ])
+})
+
+test('many wraps fold into a count and identical words in separate list items stay separate', async ({
+  page,
+}) => {
+  const pdf = await PDFDocument.create()
+  const sheet = pdf.addPage()
+  sheet.drawText('Ari Sample\nWork Experience\nAssociate | 2025 | Company', {
+    x: 40,
+    y: 760,
+    size: 11,
+    lineHeight: 14,
+  })
+  const rows = [
+    'Processed requests from\nwarehouse staff.',
+    'Counted deliveries for\nthe packing team.',
+    'Checked changes to\nshipping lists.',
+    'Reviewed reports for\nall stores.',
+    'Processed requests from',
+    'warehouse staff.',
+  ]
+  let y = 710
+  for (const row of rows) {
+    sheet.pushOperators(beginMarkedContent('LBody'))
+    sheet.drawText(row, { x: 40, y, size: 11, lineHeight: 14 })
+    sheet.pushOperators(endMarkedContent())
+    y -= row.split('\n').length * 14
+  }
+  await page.goto('/dashboard/')
+  await page.locator('#dashboard [data-action=import-file]:visible').first().click()
+  await choose(page, 'store.pdf', await pdf.save())
+  const checks = page.locator('#import-checks')
+  const summary = checks.locator('summary')
+  await expect(summary).toContainText('Review suggested choices (4)')
+  await expect(checks.locator('fieldset').first()).toBeHidden()
+  await summary.press('Enter')
+  await expect(checks.getByRole('radio', { name: 'Join with previous bullet' })).toHaveCount(4)
+  await summary.press('Enter')
+  await page.locator('#import-confirm').click()
+  await expect(page.locator('#resume [data-kind=work] .bullet .body')).toHaveText(
+    rows.map((row) => row.replace('\n', ' ')),
+  )
 })
 
 test('an Indonesian import lets the author override a guess and return to the job after saving', async ({

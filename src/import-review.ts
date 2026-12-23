@@ -1,18 +1,19 @@
 import { isText, type Resume } from './model'
 import { t } from './locale'
 import { $, escape } from './ui'
-import { ImportError, readFile, maxCharacters } from './read-file'
+import { ImportError, readFile, maxCharacters, type PdfWraps } from './read-file'
 import { mapResume } from './map-resume'
 import { reviewExit } from './review-exit'
 
 export type Save = (data: Resume) => Promise<boolean>
-type LineCheck = { key: string; kind: string; title: string; line: string }
+type LineCheck = { key: string; kind: string; title: string; line: string; previous?: string }
 
 export async function reviewFile(dialog: HTMLDialogElement, file: File, save: Save, signal: AbortSignal) {
   try {
-    const text = await readFile(file, signal)
+    const wraps: PdfWraps = new Map()
+    const text = await readFile(file, signal, wraps)
     signal.throwIfAborted()
-    if (dialog.open) showReview(dialog, text, file.name, save)
+    if (dialog.open) showReview(dialog, text, file.name, save, wraps)
   } catch (reason) {
     // Parser failures may include file content. Expose only our own messages.
     return reason instanceof ImportError
@@ -21,7 +22,7 @@ export async function reviewFile(dialog: HTMLDialogElement, file: File, save: Sa
   }
 }
 
-function showReview(dialog: HTMLDialogElement, text: string, filename: string, save: Save) {
+function showReview(dialog: HTMLDialogElement, text: string, filename: string, save: Save, wraps: PdfWraps) {
   const title = $('#import-title', dialog)
   const jobSelector = '#return-job [data-action=ai-tailor]'
   const job = document.querySelector<HTMLButtonElement>(jobSelector)
@@ -59,7 +60,10 @@ function showReview(dialog: HTMLDialogElement, text: string, filename: string, s
   const map = $<HTMLInputElement>('#import-map', dialog)
   const checks = $('#import-checks', dialog)
   const choices = $('div', checks)
-  const organizations = new Set<string>()
+  const more = document.createElement('details')
+  const summary = document.createElement('summary')
+  more.append(summary)
+  const overrides = new Set<string>()
   const fields = $('#import-fields', dialog)
   const guidance = $('#import-guidance', dialog)
   const error = $('#import-error', dialog)
@@ -71,8 +75,7 @@ function showReview(dialog: HTMLDialogElement, text: string, filename: string, s
   const guard = reviewExit(
     dialog,
     dialog,
-    () =>
-      name.value !== originalName || review.value !== originalText || !map.checked || !!organizations.size,
+    () => name.value !== originalName || review.value !== originalText || !map.checked || !!overrides.size,
     {
       question: t('Discard your import edits? Your original file will stay unchanged.'),
       keep: t('Keep editing'),
@@ -86,23 +89,43 @@ function showReview(dialog: HTMLDialogElement, text: string, filename: string, s
     // Leave an active radio and the user's keyboard focus in place when only
     // its value or unrelated text has changed.
     if (displayed.length === rows.length && rows.every((row, i) => row.key === displayed[i].key)) return
+    const focused = document.activeElement?.closest('fieldset')
+    const active = focused && displayed[Array.from(choices.children).indexOf(focused)]?.key
     displayed = rows
-    const groups = rows.map(({ key, kind, title, line }, index) => {
+    $('#import-check-title', checks).textContent = t(
+      rows.some((row) => row.previous) ? 'Check bullet points' : 'Check for missing bullets',
+    )
+    if (rows.length > 3) {
+      summary.textContent = t('Review suggested choices') + ' (' + rows.length + ')'
+      if (!more.isConnected) {
+        choices.before(more)
+        more.append(choices)
+      }
+      if (active) more.open = true
+    } else if (more.isConnected) more.replaceWith(choices)
+    const groups = rows.map(({ key, kind, title, line, previous }, index) => {
       const group = document.createElement('fieldset')
       const groupName = 'import-line-' + index
-      const useBullet = !organizations.has(key)
+      const suggested = !overrides.has(key)
+      const fragment = previous ? escape(previous) + ' <mark>' + escape(line) + '</mark>' : escape(line)
+      const accept = previous ? 'Join with previous bullet' : 'Use as bullet'
+      const change = previous ? 'Keep separate' : kind === 'work' ? 'Use as company' : 'Use as organization'
       group.innerHTML = `
-        <legend translate="no"><strong>${escape(title)}</strong> ${escape(line)}</legend>
-        <label><input type="radio" name="${groupName}" value="bullet" ${useBullet ? 'checked' : ''}>${t('Use as bullet')}</label>
-        <label><input type="radio" name="${groupName}" value="organization" ${useBullet ? '' : 'checked'}>${t(kind === 'work' ? 'Use as company' : 'Use as organization')}</label>`
+        <legend translate="no"><strong>${escape(title)}</strong> ${fragment}</legend>
+        <label><input type="radio" name="${groupName}" value="${previous ? 'join' : 'bullet'}" ${suggested ? 'checked' : ''}>${t(accept)}</label>
+        <label><input type="radio" name="${groupName}" value="${previous ? 'separate' : 'organization'}" ${suggested ? '' : 'checked'}>${t(change)}</label>`
       group.onchange = () => {
-        if ($<HTMLInputElement>('[value=bullet]', group).checked) organizations.delete(key)
-        else organizations.add(key)
+        if ($<HTMLInputElement>('input', group).checked) overrides.delete(key)
+        else overrides.add(key)
         update()
       }
       return group
     })
     choices.replaceChildren(...groups)
+    if (active)
+      groups[rows.findIndex((row) => row.key === active)]
+        ?.querySelector<HTMLInputElement>('input:checked')
+        ?.focus()
   }
   function update() {
     const content = review.value.trim()
@@ -114,16 +137,21 @@ function showReview(dialog: HTMLDialogElement, text: string, filename: string, s
         )
       const seen = new Map<string, number>()
       const rows: LineCheck[] = []
-      const data = mapResume(content, map.checked, (kind, title, line) => {
-        // Keep decisions on unrelated text edits. Identical tasks in separate
-        // entries can be classified independently.
-        const signature = JSON.stringify([kind, title, line])
-        const occurrence = seen.get(signature) ?? 0
-        seen.set(signature, occurrence + 1)
-        const key = occurrence + signature
-        rows.push({ key, kind, title, line })
-        return !organizations.has(key)
-      })
+      const data = mapResume(
+        content,
+        map.checked,
+        (kind, title, line, previous) => {
+          // Keep decisions on unrelated text edits. Identical tasks in separate
+          // entries can be classified independently.
+          const signature = JSON.stringify([kind, title, line, previous])
+          const occurrence = seen.get(signature) ?? 0
+          seen.set(signature, occurrence + 1)
+          const key = occurrence + signature
+          rows.push({ key, kind, title, line, previous })
+          return !overrides.has(key)
+        },
+        wraps,
+      )
       showChecks(rows)
       data.name = name.value.trim() || t('My Resume')
       fields.textContent = preview(data)
