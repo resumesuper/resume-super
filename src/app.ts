@@ -1229,7 +1229,7 @@ function execute(el: HTMLElement, action: string) {
     case 'add-contact':
     case 'fix':
       if (preview) setPreview(false)
-      focusField(el.dataset.target!)
+      focusField(action === 'add-contact' ? 'email' : el.dataset.target!)
       break
     case 'plain-text':
       loadTool('Text order', async () => {
