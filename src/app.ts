@@ -1134,6 +1134,8 @@ function execute(el: HTMLElement, action: string) {
       chooseTemplate()
       break
     case 'one-column':
+      void tryDesign('classic')
+      break
     case 'try-template':
       void tryDesign(el.dataset.template)
       break
