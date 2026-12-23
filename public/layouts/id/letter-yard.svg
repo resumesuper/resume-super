@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="794" height="1123"><rect width="794" height="1123" fill="#fff"/>
+<rect x="0" y="0" width="794" height="206" fill="rgb(21, 55, 83)" opacity="1"/>
+<svg class="creative-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 156" fill="currentColor" data-art="yard" x="540" y="37" width="219" height="147.3" color="rgb(30, 72, 102)">
+    <g stroke="#82b6cf" stroke-width=".6" opacity=".45">
+      <path d="M5 3h222"></path><path d="M5 18h222"></path><path d="M5 33h222"></path><path d="M5 48h222"></path><path d="M5 63h222"></path><path d="M5 78h222"></path><path d="M5 93h222"></path><path d="M5 108h222"></path><path d="M5 123h222"></path><path d="M5 138h222"></path><path d="M5 153h222"></path>
+      <path d="M11 2v152"></path><path d="M26 2v152"></path><path d="M41 2v152"></path><path d="M56 2v152"></path><path d="M71 2v152"></path><path d="M86 2v152"></path><path d="M101 2v152"></path><path d="M116 2v152"></path><path d="M131 2v152"></path><path d="M146 2v152"></path><path d="M161 2v152"></path><path d="M176 2v152"></path><path d="M191 2v152"></path><path d="M206 2v152"></path><path d="M221 2v152"></path>
+    </g>
+    <g transform="translate(79 78)" fill="none" stroke="#c2e8f2" stroke-width="1.5">
+      <path d="M51.6 -6.5L62.9 -4.0L62.9 4.0L51.6 6.5L50.2 13.7L59.6 20.4L56.6 27.7L45.2 25.8L41.1 31.9L47.3 41.7L41.7 47.3L31.9 41.1L25.8 45.2L27.7 56.6L20.4 59.6L13.7 50.2L6.5 51.6L4.0 62.9L-4.0 62.9L-6.5 51.6L-13.7 50.2L-20.4 59.6L-27.7 56.6L-25.8 45.2L-31.9 41.1L-41.7 47.3L-47.3 41.7L-41.1 31.9L-45.2 25.8L-56.6 27.7L-59.6 20.4L-50.2 13.7L-51.6 6.5L-62.9 4.0L-62.9 -4.0L-51.6 -6.5L-50.2 -13.7L-59.6 -20.4L-56.6 -27.7L-45.2 -25.8L-41.1 -31.9L-47.3 -41.7L-41.7 -47.3L-31.9 -41.1L-25.8 -45.2L-27.7 -56.6L-20.4 -59.6L-13.7 -50.2L-6.5 -51.6L-4.0 -62.9L4.0 -62.9L6.5 -51.6L13.7 -50.2L20.4 -59.6L27.7 -56.6L25.8 -45.2L31.9 -41.1L41.7 -47.3L47.3 -41.7L41.1 -31.9L45.2 -25.8L56.6 -27.7L59.6 -20.4L50.2 -13.7Z"></path>
+      <circle r="44"></circle><circle r="24"></circle><circle r="14"></circle>
+      <circle transform="rotate(0)" cy="-34" r="5"></circle><circle transform="rotate(60)" cy="-34" r="5"></circle><circle transform="rotate(120)" cy="-34" r="5"></circle><circle transform="rotate(180)" cy="-34" r="5"></circle><circle transform="rotate(240)" cy="-34" r="5"></circle><circle transform="rotate(300)" cy="-34" r="5"></circle>
+    </g>
+    <path d="M6 78H226M79 6V150M193 10V146" fill="none" stroke="#ffcb6e" stroke-width="1.5" stroke-dasharray="8 4 2 4"></path>
+    <path d="M176 15H209V54H216V102H209V141H176V102H169V54H176ZM176 26H209M176 130H209M169 64H216M169 92H216" stroke="#cfebf9" stroke-width="1.5" fill="none"></path>
+    <path d="M142 15H170M142 141H170M156 15V141" stroke="#ffcb6e" stroke-width="1"></path>
+    <path fill="#ffcb6e" d="M156 15L152 25H160ZM156 141L152 131H160Z"></path>
+    </svg>
+<text x="52" y="91.2" font-family="Arial,sans-serif" font-size="43.2" font-style="normal" font-weight="700" fill="rgb(255, 255, 255)" textLength="228.3" lengthAdjust="spacingAndGlyphs">Nama Anda</text>
+<text x="52" y="119.9" font-family="Arial,sans-serif" font-size="16.65" font-style="normal" font-weight="600" fill="rgb(255, 206, 119)" textLength="187.2" lengthAdjust="spacingAndGlyphs">POSISI YANG DITUJU</text>
+<text x="52" y="151.7" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(255, 255, 255)" textLength="67.7" lengthAdjust="spacingAndGlyphs">Email Anda</text>
+<text x="135.7" y="151.7" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(255, 255, 255)" textLength="49.7" lengthAdjust="spacingAndGlyphs">Telepon</text>
+<text x="201.4" y="151.7" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(255, 255, 255)" textLength="27.8" lengthAdjust="spacingAndGlyphs">Kota</text>
+<text x="52" y="246.4" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(73, 89, 113)" textLength="54.3" lengthAdjust="spacingAndGlyphs">Tanggal</text>
+<text x="52" y="285.6" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="105.9" lengthAdjust="spacingAndGlyphs">Nama penerima</text>
+<text x="52" y="306" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="122" lengthAdjust="spacingAndGlyphs">Nama perusahaan</text>
+<text x="52" y="345.2" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="700" fill="rgb(30, 72, 102)" textLength="134.5" lengthAdjust="spacingAndGlyphs">Posisi yang dilamar</text>
+<text x="52" y="384.4" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="107.2" lengthAdjust="spacingAndGlyphs">Salam pembuka</text>
+<text x="52" y="423.5" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="635" lengthAdjust="spacingAndGlyphs">Ceritakan alasan Anda tertarik pada pekerjaan ini dan apa yang Anda sukai dari perusahaan ini.</text>
+<text x="52" y="464.4" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="679.1" lengthAdjust="spacingAndGlyphs">Berikan contoh pekerjaan yang relevan. Jelaskan apa yang Anda lakukan dan dampaknya bagi orang </text>
+<text x="52" y="484.9" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="27.2" lengthAdjust="spacingAndGlyphs">lain.</text>
+<text x="52" y="525.8" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="510.9" lengthAdjust="spacingAndGlyphs">Sampaikan bagaimana Anda dapat membantu tim dan ucapkan terima kasih.</text>
+<text x="52" y="565" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="96.2" lengthAdjust="spacingAndGlyphs">Salam hormat,</text>
+<text x="52" y="585.4" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="78" lengthAdjust="spacingAndGlyphs">Nama Anda</text>
+</svg>

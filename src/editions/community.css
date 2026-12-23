@@ -1,0 +1,689 @@
+/* Use the same geometry on the editable page and in the picker. Leave the
+   vertical spacing on measured units so each column can paginate on its own. */
+:is(#resume[data-family='community'], .paper-preview[data-family='community'] .paper-page) {
+  --spacing: 0.82;
+  --entry-gap: 8px;
+  --record-gap: 14px;
+  --contact-gap: 12px;
+  --bullet-gap: 5px;
+  --text-size: 1em;
+  --line: 1.41;
+  --photo: 74px;
+  --name-size: 2.9em;
+  --role-size: 1.21em;
+  --title-size: 1.1em;
+  --gutter: 42px;
+  --divider: 1px;
+  --tint: 26%;
+  --edge: calc(-1 * var(--margin));
+  --span: calc(100% + 2 * var(--margin));
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    isolation: isolate;
+    padding: var(--frame);
+    min-height: var(--intro, 0);
+  }
+  .personal:where(:not([data-stack])) .masthead,
+  .paper-profile::before {
+    display: block;
+    position: absolute;
+    z-index: -2;
+    inset: var(--plate, auto 0 0);
+    height: var(--plate-height, auto);
+    background: var(--fill, var(--accent));
+  }
+  .creative-art {
+    inset: var(--placement);
+    width: var(--art-width);
+  }
+  .identity,
+  .paper-identity,
+  .contacts,
+  .paper-contacts {
+    min-width: 0;
+    justify-content: var(--align, start);
+    gap: 15px;
+  }
+  .portrait,
+  .paper-photo {
+    order: var(--portrait-order, -1);
+  }
+  .portrait,
+  .portrait img,
+  .paper-photo {
+    width: var(--photo);
+    height: var(--photo);
+  }
+  .fullName,
+  .paper-name {
+    font-family: var(--face, var(--display, 'DM Sans')), sans-serif;
+    font-size: var(--name-size);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-name, -0.04em);
+    color: var(--name-color, #192a3e);
+  }
+  .role,
+  .paper-role {
+    font-size: var(--role-size);
+    letter-spacing: -0.012em;
+    margin-top: 5px;
+  }
+  .contacts,
+  .paper-contacts {
+    margin-top: var(--contact-gap);
+    gap: 5px 18px;
+  }
+  .paper-contacts > * {
+    max-width: 100%;
+  }
+  .contact svg,
+  .paper-contacts svg {
+    display: none;
+  }
+  .columns {
+    gap: var(--gutter);
+    grid-template-columns: var(--split);
+  }
+  .column-accent {
+    width: var(--divider);
+    opacity: var(--tint);
+  }
+  .heading,
+  .paper-heading {
+    --lead: calc(var(--gap) * var(--spacing));
+    gap: var(--label-gap, 10px);
+    justify-content: start;
+  }
+  .section-name,
+  .paper-heading {
+    font-family: var(--face, var(--label, 'DM Sans')), sans-serif;
+    font-size: var(--label-size, 1em);
+    font-weight: var(--label-weight, 700);
+    text-transform: var(--case, uppercase);
+    color: var(--label-color, var(--accent));
+    letter-spacing: var(--label-space, 0.08em);
+    line-height: 1.29;
+  }
+  .rule,
+  .paper-heading::after {
+    background: var(--rule-ink, var(--accent));
+    height: var(--rule-height, 1px);
+    flex: var(--rule-flex, 1);
+    order: var(--rule-order, 0);
+  }
+  .entry-head,
+  .plain {
+    --lead: var(--entry-gap);
+  }
+  .record + .record .entry-head {
+    --lead: var(--record-gap);
+  }
+  .entry-head + .bullet {
+    --lead: var(--bullet-gap);
+  }
+  .title,
+  .paper-title {
+    font-family: var(--face, var(--titles, Inter)), sans-serif;
+    font-size: var(--title-size);
+    color: var(--title-color, #1b2b3e);
+    letter-spacing: -0.017em;
+  }
+  .company,
+  .paper-company {
+    font-size: 0.96em;
+    margin-top: 1px;
+  }
+  .dates,
+  .paper-dates {
+    color: var(--date-color, var(--accent));
+    font-weight: 600;
+  }
+  .bullet,
+  .plain {
+    line-height: var(--line);
+    font-size: var(--text-size);
+  }
+  .paragraph,
+  .paper-plain,
+  .paper-bullet,
+  .paper-letter {
+    font-family: var(--face, var(--copy, Inter)), sans-serif;
+  }
+  .bullet .dot {
+    background: var(--bullet, var(--accent));
+  }
+}
+
+/* Commons. The circle sits on a green field above a tinted reference column.
+   Use dark text again when a very long profile loses its backdrop. */
+:is(#resume[data-template='commons'], .paper-preview[data-layout='commons'] .paper-page) {
+  --frame: 0 170px 24px 0;
+  --intro: 143px;
+  --plate: var(--edge) var(--edge) 0;
+  --placement: -18px 0 auto auto;
+  --art-width: 150px;
+  --name-size: 3.16em;
+  --role-size: 1.18em;
+  --split: minmax(0, 65fr) minmax(0, 35fr);
+  --gutter: 48px;
+  --label-space: -0.03em;
+  --label-size: 1.34em;
+  --case: none;
+  --rule-flex: 0 0 8px;
+  --rule-order: -1;
+  --rule-ink: #e98054;
+  --rule-height: 18px;
+  --title-size: 1.07em;
+  --titles: 'DM Sans';
+  --text-size: 0.96em;
+  --date-color: #3d5360;
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    --field-line: white;
+    @supports (color: contrast-color(red)) {
+      --field-line: contrast-color(var(--accent));
+    }
+    .field,
+    .field a[href],
+    .field:empty::before,
+    .paper-name,
+    .paper-role,
+    .paper-link,
+    .paper-contacts {
+      color: var(--field-line);
+    }
+  }
+  .column-accent {
+    right: calc(var(--margin) / 2);
+    width: auto;
+    opacity: 0.075;
+  }
+  .paper-columns > .paper-side {
+    --divider: 100%;
+    --tint: 7.5%;
+    margin-right: calc(var(--edge) / 2);
+    padding-right: calc(var(--margin) / 2);
+  }
+  .subtitle,
+  .paper-subtitle {
+    color: var(--accent);
+  }
+  .side-column,
+  .paper-side {
+    --case: uppercase;
+    --label-size: 0.92em;
+    --label-space: 0.09em;
+    --rule-ink: #8bb5a8;
+    --rule-flex: 1;
+    --rule-height: 1px;
+    --rule-order: 0;
+    --entry-gap: 5px;
+  }
+}
+
+/* Beacon. A dispatch register keeps dates in the middle of every row, with
+   employers opposite roles. Descriptions run the full width beneath them. */
+:is(#resume[data-template='beacon'], .paper-preview[data-layout='beacon'] .paper-page) {
+  --frame: 3px 0 22px 165px;
+  --intro: 134px;
+  --plate-height: 5px;
+  --placement: 0 auto auto -12px;
+  --art-width: 155px;
+  --portrait-order: 1;
+  --display: Inter;
+  --name-color: var(--accent);
+  --name-size: 2.73em;
+  --role-size: 1.16em;
+  --label: Inter;
+  --label-size: 0.94em;
+  --label-space: 0.12em;
+  --rule-ink: #d7dfe4;
+  --rule-height: 3px;
+  --date-color: #445565;
+  --titles: 'DM Sans';
+  --title-size: 1.13em;
+  --record-gap: 17px;
+  .fullName,
+  .paper-name {
+    text-transform: uppercase;
+  }
+  .role,
+  .paper-role {
+    font-weight: 700;
+    color: #263747;
+  }
+  .entry-head:where(:not([data-stack])),
+  .paper-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 23% minmax(0, 1fr);
+    align-items: baseline;
+    gap: 12px;
+    .job,
+    .paper-job {
+      display: contents;
+    }
+    .title,
+    .paper-title {
+      grid-area: 1/1;
+    }
+    .dates,
+    .paper-dates {
+      grid-area: 1/2;
+      max-width: 100%;
+      text-align: center;
+    }
+    .company,
+    .paper-company {
+      grid-area: 1/3;
+      margin: 0;
+      align-items: end;
+      text-align: right;
+      flex-direction: column;
+      gap: 0;
+    }
+    .dot,
+    .paper-location::before {
+      display: none;
+    }
+  }
+}
+
+/* Canopy. A central reading column sits between two groups of paper trees.
+   Reserve a fixed distance from each paper edge even as margins change. */
+:is(#resume[data-template='canopy'], .paper-preview[data-layout='canopy'] .paper-page) {
+  --frame: 0 calc(204px - var(--margin)) 24px;
+  --intro: 164px;
+  --plate: var(--edge) var(--edge) 0;
+  --fill: #fff8e9;
+  --art-width: var(--span);
+  --placement: auto var(--edge) 0;
+  --align: center;
+  --display: Lora;
+  --name-color: #31432c;
+  --name-size: 2.68em;
+  --photo: 68px;
+  --role-size: 1.12em;
+  --contact-gap: 10px;
+  --label: Lora;
+  --label-size: 1.23em;
+  --label-weight: 600;
+  --case: none;
+  --label-space: -0.018em;
+  --label-gap: 5px;
+  --rule-ink: #d99042;
+  --rule-height: 2px;
+  --rule-flex: none;
+  --copy: 'Source Serif 4';
+  --text-size: 1.06em;
+  --title-size: 1.09em;
+  --titles: 'DM Sans';
+  --spacing: 0.74;
+  .identity,
+  .paper-identity,
+  .plain,
+  .paper-plain {
+    text-align: center;
+  }
+  .role,
+  .paper-role,
+  .subtitle,
+  .paper-subtitle {
+    font-style: italic;
+    font-family: var(--face, Lora), serif;
+    font-weight: 500;
+  }
+  .heading:where(:not([data-stack])),
+  .paper-heading {
+    flex-direction: column;
+  }
+  .rule,
+  .paper-heading::after {
+    width: 49px;
+  }
+  .plain,
+  .paper-plain,
+  .bullet,
+  .paper-bullet {
+    padding-inline: 4%;
+  }
+  .job,
+  .paper-job,
+  .company,
+  .paper-company {
+    text-align: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .dates,
+  .paper-dates {
+    font-weight: 500;
+  }
+}
+
+/* Bridge. The transit line connects a split profile. A short date column
+   marks each job, then field notes resume at the full measure. */
+:is(#resume[data-template='bridge'], .paper-preview[data-layout='bridge'] .paper-page) {
+  --frame: 0 0 97px;
+  --plate-height: 0;
+  --placement: auto 0 0;
+  --art-width: 100%;
+  --display: 'Source Serif 4';
+  --name-size: 2.94em;
+  --tracking-name: -0.024em;
+  --role-size: 1.13em;
+  --contact-gap: 0;
+  --split: minmax(0, 68fr) minmax(0, 32fr);
+  --divider: 2px;
+  --tint: 18%;
+  --case: uppercase;
+  --label-size: 0.95em;
+  --label-space: 0.12em;
+  --label-color: #233057;
+  --label-gap: 0;
+  --rule-flex: 0 0 26%;
+  --rule-height: 3px;
+  --rule-order: -1;
+  --title-size: 1.05em;
+  --text-size: 0.95em;
+  --line: 1.43;
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    display: grid;
+    grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+    align-items: center;
+    column-gap: 24px;
+  }
+  .contacts,
+  .paper-contacts {
+    grid-area: 1/2;
+    flex-direction: column;
+    text-align: right;
+    align-items: end;
+    gap: 2px;
+  }
+  :is(.main-column, .paper-main) {
+    .job,
+    .paper-job {
+      display: grid;
+      grid-template-columns: 26% minmax(0, 1fr);
+      gap: 0;
+    }
+    .title,
+    .paper-title {
+      grid-area: 1/2;
+    }
+    .dates,
+    .paper-dates {
+      grid-area: 1/1;
+      text-align: left;
+      max-width: 100%;
+      padding-right: 8px;
+    }
+    .section-name,
+    .paper-label,
+    .title,
+    .paper-title {
+      padding-left: 10px;
+    }
+    .entry-head:where(:not([data-stack])) .company,
+    .paper-company {
+      padding-left: calc(26% + 10px);
+    }
+  }
+  .side-column,
+  .paper-side {
+    --rule-flex: 0 0 16px;
+    --rule-ink: #e36d40;
+    --label-gap: 8px;
+    --case: none;
+    --label: 'Source Serif 4';
+    --label-size: 1.15em;
+    --label-space: 0;
+  }
+}
+
+/* Haven. Quilt stars frame a wide byline. Almost equal columns give the
+   supporting work room for longer notes. Dates sit beside the agency. */
+:is(#resume[data-template='haven'], .paper-preview[data-layout='haven'] .paper-page) {
+  --frame: 0 21% 19px;
+  --intro: 148px;
+  --plate: var(--edge) var(--edge) 0;
+  --fill: #fdf0ed;
+  --placement: 0 0 auto;
+  --art-width: 100%;
+  --align: center;
+  --portrait-order: 1;
+  --photo: 68px;
+  --display: 'Source Serif 4';
+  --name-size: 2.91em;
+  --name-color: var(--accent);
+  --tracking-name: -0.02em;
+  --role-size: 1.12em;
+  --contact-gap: 9px;
+  --split: minmax(0, 57fr) minmax(0, 43fr);
+  --gutter: 48px;
+  --divider: 0px;
+  --case: none;
+  --label: Lora;
+  --label-size: 1.25em;
+  --label-weight: 600;
+  --label-space: -0.015em;
+  --rule-ink: #deb1b3;
+  --title-size: 1.07em;
+  --titles: 'DM Sans';
+  --title-color: #3d2733;
+  --copy: 'Source Serif 4';
+  --line: 1.36;
+  --text-size: 1.02em;
+  --spacing: 0.76;
+  .identity,
+  .paper-identity {
+    text-align: center;
+  }
+  .role,
+  .paper-role {
+    color: #513345;
+    letter-spacing: 0.025em;
+  }
+  .section-name,
+  .paper-label {
+    font-style: italic;
+  }
+  .entry-head:where(:not([data-stack])),
+  .paper-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
+    align-items: baseline;
+    column-gap: 8px;
+    .job,
+    .paper-job {
+      display: contents;
+    }
+    .title,
+    .paper-title {
+      grid-area: 1/1/2/3;
+    }
+    .dates,
+    .paper-dates {
+      grid-area: 2/2;
+      max-width: 100%;
+      text-align: right;
+    }
+    .company,
+    .paper-company {
+      grid-area: 2/1;
+      font-size: 0.92em;
+    }
+    .subtitle,
+    .paper-subtitle {
+      font-weight: 500;
+    }
+  }
+  .side-column,
+  .paper-side {
+    --label-size: 1.12em;
+    --rule-height: 2px;
+    --rule-order: -1;
+    --rule-flex: 0 0 20px;
+    --text-size: 1.05em;
+  }
+}
+
+/* Tide. A wave runs across the paper edge. Clinical notes and short
+   paragraphs stop before a right-hand date register. */
+:is(#resume[data-template='tide'], .paper-preview[data-layout='tide'] .paper-page) {
+  --frame: calc(100px - var(--margin)) 0 17px;
+  --plate-height: 1px;
+  --fill: #97c9d3;
+  --placement: var(--edge) var(--edge) auto;
+  --art-width: var(--span);
+  --name-size: 3.34em;
+  --name-color: var(--accent);
+  --tracking-name: -0.055em;
+  --role-size: 1.18em;
+  --label: 'Source Serif 4';
+  --label-size: 1.35em;
+  --label-weight: 600;
+  --case: none;
+  --label-space: 0;
+  --rule-order: -1;
+  --rule-ink: #67b9bd;
+  --rule-height: 2px;
+  --label-gap: 14px;
+  --title-size: 1.09em;
+  --copy: 'DM Sans';
+  --entry-gap: 7px;
+  --spacing: 0.7;
+  .role,
+  .paper-role {
+    color: #203d50;
+    font-weight: 600;
+  }
+  .contacts,
+  .paper-contacts {
+    justify-content: space-between;
+  }
+  .entry-head:where(:not([data-stack])),
+  .paper-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22%;
+    gap: 0 12px;
+    .job,
+    .paper-job {
+      display: contents;
+    }
+    .title,
+    .paper-title {
+      grid-area: 1/1;
+    }
+    .dates,
+    .paper-dates {
+      grid-area: 1/2/3;
+      align-self: center;
+      max-width: 100%;
+      font-family: var(--face, 'Source Serif 4'), serif;
+      font-size: 1.05em;
+      font-style: italic;
+    }
+    .company,
+    .paper-company {
+      grid-area: 2/1;
+    }
+  }
+  .bullet,
+  .paper-bullet,
+  .plain,
+  .paper-plain {
+    padding-right: calc(22% + 12px);
+  }
+  .bullet {
+    padding-left: 0;
+  }
+  .subtitle,
+  .paper-subtitle {
+    font-weight: 500;
+    color: #335b6b;
+  }
+}
+
+/* Mosaic. Exhibition titles and dates take one side of the program,
+   venues the other. The inset descriptions repeat the tile spacing. */
+:is(#resume[data-template='mosaic'], .paper-preview[data-layout='mosaic'] .paper-page) {
+  --frame: 0 243px 15px 0;
+  --intro: 140px;
+  --plate-height: 0;
+  --placement: 0 0 auto auto;
+  --art-width: 220px;
+  --display: Lora;
+  --name-size: 2.96em;
+  --name-color: #332342;
+  --role-size: 1em;
+  --label-size: 1.31em;
+  --label-space: -0.032em;
+  --case: none;
+  --rule-flex: 0 0 16px;
+  --rule-order: -1;
+  --rule-height: 16px;
+  --label-gap: 13px;
+  --titles: 'DM Sans';
+  --title-size: 1.19em;
+  --date-color: #4b516a;
+  --spacing: 0.8;
+  --entry-gap: 7px;
+  --line: 1.4;
+  .role,
+  .paper-role {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+  }
+  [data-kind='work'] {
+    --rule-ink: #e97353;
+  }
+  [data-kind='project'] {
+    --rule-ink: #238679;
+  }
+  [data-kind='school'] {
+    --rule-ink: #eeb637;
+  }
+  .entry-head:where(:not([data-stack])),
+  .paper-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    column-gap: 24px;
+    padding-inline-start: 29px;
+    .job,
+    .paper-job {
+      flex-direction: column;
+      gap: 0;
+    }
+    .dates,
+    .paper-dates {
+      max-width: 100%;
+      text-align: left;
+      font-weight: 500;
+    }
+    .company,
+    .paper-company {
+      flex-direction: column;
+      gap: 0;
+      margin: 0;
+    }
+    .dot,
+    .paper-location::before {
+      display: none;
+    }
+    .subtitle,
+    .paper-subtitle {
+      font-family: var(--face, Lora), serif;
+      font-style: italic;
+      font-size: 1.08em;
+    }
+  }
+  .plain,
+  .paper-plain,
+  .bullet,
+  .paper-bullet {
+    margin-inline-start: 29px;
+  }
+}

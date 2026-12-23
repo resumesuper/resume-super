@@ -14,8 +14,28 @@ const columns = (d: Design) => (d.columns ? say('Two columns', 'Dua kolom') : sa
 // Every design accepts an optional portrait. Filter by its position relative
 // to the byline, and separately by support for images on individual projects.
 function portrait(id: string) {
-  if (['graduate', 'folio'].includes(id)) return 'above'
-  if (['studio', 'duo', 'focus', 'pulse', 'margin', 'lecture'].includes(id)) return 'left'
+  if (['graduate', 'folio', 'datum'].includes(id)) return 'above'
+  if (
+    [
+      'studio',
+      'duo',
+      'focus',
+      'pulse',
+      'margin',
+      'lecture',
+      'relay',
+      'trace',
+      'commons',
+      'canopy',
+      'bridge',
+      'tide',
+      'mosaic',
+      'atelier',
+      'spade',
+      'yard',
+    ].includes(id)
+  )
+    return 'left'
   return 'right'
 }
 

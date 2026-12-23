@@ -6,10 +6,12 @@ import { ImportError, type PdfWraps } from './read-file'
 const headings = {
   summary:
     /^(summary|professional summary|personal statement|profile|about me|objective|ringkasan|profil|tentang saya)$/i,
-  work: /^(work( history| experience)?|professional experience|employment( history)?|experience|pengalaman( kerja)?|riwayat pekerjaan)$/i,
+  work: /^(work( history| experience)?|professional experience|community experience|pengalaman sosial|employment( history)?|experience|pengalaman( kerja)?|riwayat pekerjaan)$/i,
   school: /^(education|qualifications|academic background|pendidikan|riwayat pendidikan)$/i,
-  skills: /^(skills|technical skills|core skills|key skills|competencies|keahlian|keterampilan)$/i,
-  project: /^(projects?|selected projects|personal projects|proyek)$/i,
+  skills:
+    /^(skills|technical skills|keahlian teknis|tools and techniques|alat dan teknik|core skills|key skills|competencies|keahlian|keterampilan)$/i,
+  project:
+    /^(projects?|selected projects|personal projects|engineering projects|selected work|programs?|proyek teknik|karya pilihan|proyek)$/i,
   volunteer: /^(volunteer( work| experience|ing)?|relawan|pengalaman relawan)$/i,
   certificate: /^(certifications?|certificates?|licenses|sertifikasi|sertifikat)$/i,
   language: /^(languages?|bahasa)$/i,

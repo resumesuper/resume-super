@@ -130,6 +130,9 @@ export function library(hooks: Hooks) {
     executive: 'Leadership and board roles',
     international: 'Languages and qualifications',
     entertainment: 'Credits and training',
+    engineering: 'Engineering projects and technical skills',
+    community: 'Community experience and programs',
+    craft: 'Selected work, training and tools',
   }
   function newResume(template = 'classic') {
     const design = getTemplate(template)

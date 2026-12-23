@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="794" height="1123"><rect width="794" height="1123" fill="#fff"/>
+<rect x="514" y="210" width="1" height="887" fill="rgb(25, 81, 120)" opacity="0.48"/>
+<rect x="52" y="52" width="690" height="148" fill="rgb(234, 242, 249)" opacity="1"/>
+<svg class="creative-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 148" fill="currentColor" data-art="lattice" x="52" y="52" width="168" height="148" color="rgb(25, 81, 120)">
+    <path d="M0 0H168V148H0Z"></path>
+    <g fill="none" stroke="#90d8fc" stroke-width=".7" opacity=".44">
+      <path d="M12 0V148M0 10H168"></path><path d="M28 0V148M0 26H168"></path><path d="M44 0V148M0 42H168"></path><path d="M60 0V148M0 58H168"></path><path d="M76 0V148M0 74H168"></path><path d="M92 0V148M0 90H168"></path><path d="M108 0V148M0 106H168"></path><path d="M124 0V148M0 122H168"></path><path d="M140 0V148M0 138H168"></path><path d="M156 0V148M0 154H168"></path>
+    </g>
+    <g stroke="#c2ebff" stroke-width="1" stroke-dasharray="3 3" fill="none">
+      <path d="M84 3V145M39 44V111M129 44V111M7 44H161M7 103H161"></path>
+    </g>
+    <g transform="translate(84 103)" stroke="#f5fdff" stroke-width="1.4">
+       <path d="M-55 0A55 26 0 0 0 55 0V10A55 26 0 0 1 -55 10Z" fill="currentColor"></path>
+       <ellipse rx="55" ry="26" fill="none"></ellipse>
+       <path d="M-30 0V-12A30 14 0 0 0 30 -12V0A30 14 0 0 1 -30 0Z" fill="currentColor"></path>
+       <ellipse cy="-12" rx="30" ry="14" fill="currentColor"></ellipse>
+       <ellipse cy="-12" rx="17" ry="8" fill="#70bbdc"></ellipse>
+       <g fill="#fff" stroke="none">
+         <ellipse cx="45" rx="5" ry="2.6"></ellipse><ellipse cx="-45" rx="5" ry="2.6"></ellipse>
+         <ellipse cy="20" rx="5" ry="2.6"></ellipse><ellipse cy="-20" rx="5" ry="2.6"></ellipse>
+       </g>
+    </g><g transform="translate(84 44)" stroke="#f5fdff" stroke-width="1.4">
+       <path d="M-55 0A55 26 0 0 0 55 0V10A55 26 0 0 1 -55 10Z" fill="currentColor"></path>
+       <ellipse rx="55" ry="26" fill="none"></ellipse>
+       <path d="M-30 0V-12A30 14 0 0 0 30 -12V0A30 14 0 0 1 -30 0Z" fill="currentColor"></path>
+       <ellipse cy="-12" rx="30" ry="14" fill="currentColor"></ellipse>
+       <ellipse cy="-12" rx="17" ry="8" fill="#70bbdc"></ellipse>
+       <g fill="#ffb866" stroke="none">
+         <ellipse cx="45" rx="5" ry="2.6"></ellipse><ellipse cx="-45" rx="5" ry="2.6"></ellipse>
+         <ellipse cy="20" rx="5" ry="2.6"></ellipse><ellipse cy="-20" rx="5" ry="2.6"></ellipse>
+       </g>
+    </g>
+    <path d="M14 37V111M9 44H20M9 103H20M146 11H160M153 4V18" stroke="#ffd597" stroke-width="1.6"></path> </svg>
+<text x="244" y="99.8" font-family="Arial,sans-serif" font-size="36.6" font-style="normal" font-weight="700" fill="rgb(25, 40, 59)" textLength="181.6" lengthAdjust="spacingAndGlyphs">Your name</text>
+<text x="244" y="129.1" font-family="Arial,sans-serif" font-size="16.8" font-style="normal" font-weight="600" fill="rgb(25, 81, 120)" textLength="65.2" lengthAdjust="spacingAndGlyphs">Job title</text>
+<text x="244" y="157" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="64.7" lengthAdjust="spacingAndGlyphs">Your email</text>
+<text x="491" y="157" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="38.8" lengthAdjust="spacingAndGlyphs">Phone</text>
+<text x="244" y="178.7" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="23.9" lengthAdjust="spacingAndGlyphs">City</text>
+<text x="52" y="243.6" font-family="Arial,sans-serif" font-size="13.35" font-style="normal" font-weight="700" fill="rgb(25, 81, 120)" textLength="202.8" lengthAdjust="spacingAndGlyphs">ENGINEERING PROJECTS</text>
+<rect x="52" y="221" width="442" height="3" fill="rgb(25, 81, 120)" opacity="1"/>
+<text x="52" y="271.7" font-family="Arial,sans-serif" font-size="15.6" font-style="normal" font-weight="700" fill="rgb(24, 38, 56)" textLength="97.1" lengthAdjust="spacingAndGlyphs">Project name</text>
+<text x="456.3" y="271.3" font-family="Arial,sans-serif" font-size="13.05" font-style="normal" font-weight="600" fill="rgb(25, 81, 120)" textLength="37.7" lengthAdjust="spacingAndGlyphs">Dates</text>
+<text x="67" y="293.1" font-family="Arial,sans-serif" font-size="14.25" font-style="normal" font-weight="600" fill="rgb(39, 54, 76)" textLength="98.3" lengthAdjust="spacingAndGlyphs">Team or client</text>
+<circle cx="54.3" cy="315.3" r="2.25" fill="rgb(25, 81, 120)"/>
+<text x="64.5" y="318.5" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="277.8" lengthAdjust="spacingAndGlyphs">Describe your contribution and the result.</text>
+<text x="52" y="368.2" font-family="Arial,sans-serif" font-size="13.35" font-style="normal" font-weight="700" fill="rgb(25, 81, 120)" textLength="157.2" lengthAdjust="spacingAndGlyphs">WORK EXPERIENCE</text>
+<rect x="52" y="345.6" width="442" height="3" fill="rgb(25, 81, 120)" opacity="1"/>
+<text x="52" y="396.2" font-family="Arial,sans-serif" font-size="15.6" font-style="normal" font-weight="700" fill="rgb(24, 38, 56)" textLength="67.7" lengthAdjust="spacingAndGlyphs">Your role</text>
+<text x="456.3" y="395.8" font-family="Arial,sans-serif" font-size="13.05" font-style="normal" font-weight="600" fill="rgb(25, 81, 120)" textLength="37.7" lengthAdjust="spacingAndGlyphs">Dates</text>
+<text x="67" y="417.6" font-family="Arial,sans-serif" font-size="14.25" font-style="normal" font-weight="600" fill="rgb(39, 54, 76)" textLength="88.6" lengthAdjust="spacingAndGlyphs">Organization</text>
+<circle cx="54.3" cy="439.8" r="2.25" fill="rgb(25, 81, 120)"/>
+<text x="64.5" y="443" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="277.8" lengthAdjust="spacingAndGlyphs">Describe your contribution and the result.</text>
+<text x="52" y="492.7" font-family="Arial,sans-serif" font-size="13.35" font-style="normal" font-weight="700" fill="rgb(25, 81, 120)" textLength="97.3" lengthAdjust="spacingAndGlyphs">EDUCATION</text>
+<rect x="52" y="470.1" width="442" height="3" fill="rgb(25, 81, 120)" opacity="1"/>
+<text x="52" y="520.7" font-family="Arial,sans-serif" font-size="15.6" font-style="normal" font-weight="700" fill="rgb(24, 38, 56)" textLength="127" lengthAdjust="spacingAndGlyphs">Degree or course</text>
+<text x="456.3" y="520.3" font-family="Arial,sans-serif" font-size="13.05" font-style="normal" font-weight="600" fill="rgb(25, 81, 120)" textLength="37.7" lengthAdjust="spacingAndGlyphs">Dates</text>
+<text x="67" y="542.2" font-family="Arial,sans-serif" font-size="14.25" font-style="normal" font-weight="600" fill="rgb(39, 54, 76)" textLength="137.5" lengthAdjust="spacingAndGlyphs">School or university</text>
+<circle cx="54.3" cy="564.4" r="2.25" fill="rgb(25, 81, 120)"/>
+<text x="64.5" y="567.5" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="262.8" lengthAdjust="spacingAndGlyphs">Include relevant coursework or honors.</text>
+<text x="534" y="241.6" font-family="Arial,sans-serif" font-size="13.35" font-style="normal" font-weight="700" fill="rgb(36, 51, 73)" textLength="138" lengthAdjust="spacingAndGlyphs">TECHNICAL SKILLS</text>
+<rect x="534" y="221" width="208" height="1" fill="rgb(25, 81, 120)" opacity="1"/>
+<text x="534" y="268.1" font-family="Arial,sans-serif" font-size="14.1" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="179.6" lengthAdjust="spacingAndGlyphs">List the skills you use most </text>
+<text x="534" y="288.1" font-family="Arial,sans-serif" font-size="14.1" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="38.2" lengthAdjust="spacingAndGlyphs">often.</text>
+<text x="534" y="335.3" font-family="Arial,sans-serif" font-size="13.35" font-style="normal" font-weight="700" fill="rgb(36, 51, 73)" textLength="122" lengthAdjust="spacingAndGlyphs">CERTIFICATIONS</text>
+<rect x="534" y="314.7" width="208" height="1" fill="rgb(25, 81, 120)" opacity="1"/>
+<text x="534" y="363.3" font-family="Arial,sans-serif" font-size="15.6" font-style="normal" font-weight="700" fill="rgb(24, 38, 56)" textLength="93.6" lengthAdjust="spacingAndGlyphs">Qualification</text>
+<text x="534" y="383" font-family="Arial,sans-serif" font-size="13.35" font-style="normal" font-weight="600" fill="rgb(25, 81, 120)" textLength="37.3" lengthAdjust="spacingAndGlyphs">Dates</text>
+<text x="534" y="404.4" font-family="Arial,sans-serif" font-size="14.25" font-style="normal" font-weight="600" fill="rgb(39, 54, 76)" textLength="88.6" lengthAdjust="spacingAndGlyphs">Organization</text>
+<circle cx="536.3" cy="426.4" r="2.25" fill="rgb(25, 81, 120)"/>
+<text x="546.5" y="429.8" font-family="Arial,sans-serif" font-size="14.1" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="145.8" lengthAdjust="spacingAndGlyphs">When did you qualify?</text>
+</svg>

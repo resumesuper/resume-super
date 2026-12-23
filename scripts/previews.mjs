@@ -7,7 +7,10 @@ import { collection as base } from './collection-examples.mjs'
 import { examples as press } from './press-examples.mjs'
 import { examples as study } from './study-examples.mjs'
 import { examples as stage } from './stage-examples.mjs'
-const collection = { ...base, ...press, ...study, ...stage }
+import { examples as engineering } from './engineering-examples.mjs'
+import { examples as community } from './community-examples.mjs'
+import { examples as craft } from './craft-examples.mjs'
+const collection = { ...base, ...press, ...study, ...stage, ...engineering, ...community, ...craft }
 const browser = await chromium.launch({
   channel: process.env.BROWSER_CHANNEL || (existsSync(chromium.executablePath()) ? undefined : 'chrome'),
 })
@@ -141,6 +144,7 @@ try {
         if (id === design && family) {
           const order = {
             academic: ['school', 'project', 'work'],
+            community: ['summary', 'work', 'project', 'school'],
             executive: ['summary', 'work', 'project', 'school'],
             international: ['summary', 'language', 'work', 'school'],
           }[family]

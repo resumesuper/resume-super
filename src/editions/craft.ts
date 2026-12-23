@@ -1,0 +1,51 @@
+export const designs = [
+  {
+    id: 'atelier',
+    cue: 'Dressmaking',
+    cueId: 'Tata busana',
+    description: 'A dress pattern above paired blocks for each commission and its client.',
+    descriptionId: 'Pola gaun di atas daftar pesanan dan nama klien yang ditampilkan berdampingan.',
+  },
+  {
+    id: 'kiln',
+    cue: 'Studio pottery',
+    cueId: 'Seni keramik',
+    description: 'A shelf of ceramics and a separate column for materials and techniques.',
+    descriptionId: 'Ilustrasi koleksi keramik dengan kolom khusus untuk bahan dan teknik.',
+  },
+  {
+    id: 'dovetail',
+    cue: 'Cabinetmaking',
+    cueId: 'Pembuatan mebel',
+    description: 'Interlocking wood joints above compact rows for roles, dates and workshops.',
+    descriptionId: 'Motif sambungan kayu di atas deretan jabatan, periode kerja, dan nama bengkel.',
+  },
+  {
+    id: 'bistro',
+    cue: 'Culinary arts',
+    cueId: 'Tata boga',
+    description: 'A menu layout with centered titles and italic restaurant names.',
+    descriptionId: 'Tata letak ala menu dengan judul di tengah dan nama restoran bercetak miring.',
+  },
+  {
+    id: 'spade',
+    cue: 'Landscaping',
+    cueId: 'Pertamanan',
+    description: 'A garden panorama above a project list and a shaded column for field skills.',
+    descriptionId: 'Panorama taman di atas daftar proyek dan kolom berwarna untuk keahlian lapangan.',
+  },
+  {
+    id: 'spindle',
+    cue: 'Textile weaving',
+    cueId: 'Seni tenun',
+    description: 'A woven wall hanging beside your name, with indented notes below each piece.',
+    descriptionId: 'Hiasan tenun di samping nama Anda dengan uraian menjorok di bawah tiap karya.',
+  },
+  {
+    id: 'yard',
+    cue: 'Industrial maintenance',
+    cueId: 'Perawatan mesin',
+    description: 'A gear drawing above a maintenance record with a separate equipment list.',
+    descriptionId: 'Gambar roda gigi di atas riwayat perawatan mesin dan daftar peralatan terpisah.',
+  },
+]

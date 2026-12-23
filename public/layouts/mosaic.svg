@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="794" height="1123"><rect width="794" height="1123" fill="#fff"/>
+<svg class="creative-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225 135" fill="currentColor" data-art="mosaic" x="522" y="52" width="220" height="132" color="rgb(109, 54, 136)"><path fill="#f8e1dc" d="M0 0H225V135H0Z"></path>
+     <path d="M0 0H45V45H0ZM90 0H135V45H90ZM135 90H180V135H135ZM90 90H45V45H90Z"></path>
+     <path fill="#e97353" d="M45 0H90A45 45 0 0 1 45 45ZM135 0H180V45H135ZM0 90H45V135H0ZM90 90H135L90 135ZM180 45H225V90A45 45 0 0 1 180 45Z"></path>
+     <path fill="#eeb637" d="M0 45A45 45 0 0 1 45 0V45ZM90 0H135L90 45ZM90 45A45 45 0 0 1 135 90H90ZM180 90H225V135H180Z"></path>
+     <path fill="#238679" d="M0 45L45 90H0ZM45 90H90V135A45 45 0 0 1 45 90ZM135 45H180V90H135ZM180 0H225V45H180Z"></path>
+     <circle cx="202.5" cy="22.5" r="15" fill="#9edfca"></circle>
+     <circle cx="22.5" cy="112.5" r="15" fill="#fff4d2"></circle>
+     <path d="M135 45Q135 90 180 90Q180 45 135 45ZM180 90Q180 135 225 135Q225 90 180 90Z" fill="#f9e8d1"></path>
+     <path d="M45 90L67.5 45L90 90ZM135 45A45 45 0 0 1 180 0V45Z" fill="#eaa7ce"></path>
+     <path stroke="#fff" stroke-width="2.5" d="M45 0V135M90 0V135M135 0V135M180 0V135M0 45H225M0 90H225" fill="none"></path></svg>
+<text x="52" y="92" font-family="Georgia,serif" font-size="44.4" font-style="normal" font-weight="700" fill="rgb(51, 35, 66)" textLength="215.5" lengthAdjust="spacingAndGlyphs">Your name</text>
+<text x="52" y="120.8" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="700" fill="rgb(109, 54, 136)" textLength="91.8" lengthAdjust="spacingAndGlyphs">JOB TITLE</text>
+<text x="52" y="151.2" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="64.7" lengthAdjust="spacingAndGlyphs">Your email</text>
+<text x="134.7" y="151.2" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="38.8" lengthAdjust="spacingAndGlyphs">Phone</text>
+<text x="191.5" y="151.2" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="23.9" lengthAdjust="spacingAndGlyphs">City</text>
+<text x="81" y="232.6" font-family="Arial,sans-serif" font-size="19.65" font-style="normal" font-weight="700" fill="rgb(109, 54, 136)" textLength="88" lengthAdjust="spacingAndGlyphs">Summary</text>
+<rect x="52" y="217.5" width="16" height="16" fill="rgb(109, 54, 136)" opacity="1"/>
+<text x="81" y="261.1" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="335" lengthAdjust="spacingAndGlyphs">Introduce yourself and the work you want to do.</text>
+<text x="81" y="306.7" font-family="Arial,sans-serif" font-size="19.65" font-style="normal" font-weight="700" fill="rgb(109, 54, 136)" textLength="214.4" lengthAdjust="spacingAndGlyphs">Community experience</text>
+<rect x="52" y="291.6" width="16" height="16" fill="rgb(233, 115, 83)" opacity="1"/>
+<text x="81" y="338.3" font-family="Arial,sans-serif" font-size="17.85" font-style="normal" font-weight="700" fill="rgb(27, 43, 62)" textLength="75.7" lengthAdjust="spacingAndGlyphs">Your role</text>
+<text x="81" y="357.9" font-family="Arial,sans-serif" font-size="13.35" font-style="normal" font-weight="500" fill="rgb(75, 81, 106)" textLength="36.8" lengthAdjust="spacingAndGlyphs">Dates</text>
+<text x="455.3" y="336.1" font-family="Georgia,serif" font-size="15.552" font-style="italic" font-weight="600" fill="rgb(39, 54, 76)" textLength="95.3" lengthAdjust="spacingAndGlyphs">Organization</text>
+<circle cx="88.3" cy="379.5" r="2.25" fill="rgb(109, 54, 136)"/>
+<text x="100.5" y="383.9" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="289.4" lengthAdjust="spacingAndGlyphs">Describe your contribution and the result.</text>
+<text x="81" y="429.5" font-family="Arial,sans-serif" font-size="19.65" font-style="normal" font-weight="700" fill="rgb(109, 54, 136)" textLength="87.3" lengthAdjust="spacingAndGlyphs">Programs</text>
+<rect x="52" y="414.4" width="16" height="16" fill="rgb(35, 134, 121)" opacity="1"/>
+<text x="81" y="461.1" font-family="Arial,sans-serif" font-size="17.85" font-style="normal" font-weight="700" fill="rgb(27, 43, 62)" textLength="123.9" lengthAdjust="spacingAndGlyphs">Program name</text>
+<text x="81" y="480.6" font-family="Arial,sans-serif" font-size="13.35" font-style="normal" font-weight="500" fill="rgb(75, 81, 106)" textLength="36.8" lengthAdjust="spacingAndGlyphs">Dates</text>
+<text x="455.3" y="458.9" font-family="Georgia,serif" font-size="15.552" font-style="italic" font-weight="600" fill="rgb(39, 54, 76)" textLength="95.3" lengthAdjust="spacingAndGlyphs">Organization</text>
+<circle cx="88.3" cy="502.3" r="2.25" fill="rgb(109, 54, 136)"/>
+<text x="100.5" y="506.7" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="289.4" lengthAdjust="spacingAndGlyphs">Describe your contribution and the result.</text>
+<text x="81" y="552.3" font-family="Arial,sans-serif" font-size="19.65" font-style="normal" font-weight="700" fill="rgb(109, 54, 136)" textLength="92.2" lengthAdjust="spacingAndGlyphs">Education</text>
+<rect x="52" y="537.2" width="16" height="16" fill="rgb(238, 182, 55)" opacity="1"/>
+<text x="81" y="583.8" font-family="Arial,sans-serif" font-size="17.85" font-style="normal" font-weight="700" fill="rgb(27, 43, 62)" textLength="144.8" lengthAdjust="spacingAndGlyphs">Degree or course</text>
+<text x="81" y="603.4" font-family="Arial,sans-serif" font-size="13.35" font-style="normal" font-weight="500" fill="rgb(75, 81, 106)" textLength="36.8" lengthAdjust="spacingAndGlyphs">Dates</text>
+<text x="455.3" y="581.6" font-family="Georgia,serif" font-size="15.552" font-style="italic" font-weight="600" fill="rgb(39, 54, 76)" textLength="142.6" lengthAdjust="spacingAndGlyphs">School or university</text>
+<circle cx="88.3" cy="625.1" r="2.25" fill="rgb(109, 54, 136)"/>
+<text x="100.5" y="629.5" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="273.8" lengthAdjust="spacingAndGlyphs">Include relevant coursework or honors.</text>
+<text x="81" y="675.1" font-family="Arial,sans-serif" font-size="19.65" font-style="normal" font-weight="700" fill="rgb(109, 54, 136)" textLength="45.8" lengthAdjust="spacingAndGlyphs">Skills</text>
+<rect x="52" y="660" width="16" height="16" fill="rgb(109, 54, 136)" opacity="1"/>
+<text x="81" y="703.6" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="231.7" lengthAdjust="spacingAndGlyphs">List the skills you use most often.</text>
+<text x="81" y="749.2" font-family="Arial,sans-serif" font-size="19.65" font-style="normal" font-weight="700" fill="rgb(109, 54, 136)" textLength="98.3" lengthAdjust="spacingAndGlyphs">Languages</text>
+<rect x="52" y="734.1" width="16" height="16" fill="rgb(109, 54, 136)" opacity="1"/>
+<text x="81" y="777.8" font-family="Arial,sans-serif" font-size="15" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="153.1" lengthAdjust="spacingAndGlyphs">Languages you speak</text>
+</svg>

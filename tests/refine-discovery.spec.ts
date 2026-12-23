@@ -16,7 +16,7 @@ test('the keyboard can bypass every design in either gallery view', async ({ pag
     await page.keyboard.press('Enter')
     await expect(profession).toBeFocused()
     await expect(profession).toBeInViewport()
-    await expect(page.locator('#gallery li')).toHaveCount(82)
+    await expect(page.locator('#gallery li')).toHaveCount(103)
   }
 })
 
@@ -39,7 +39,7 @@ test('on a narrow phone the first design is visible and a specialized collection
   await expect(page.locator('#gallery li')).toHaveCount(7)
   await expect(page.locator('#templates h2')).toContainText('Akademik')
   await page.locator('[data-filter=all]').press('Enter')
-  await expect(page.locator('#gallery li')).toHaveCount(82)
+  await expect(page.locator('#gallery li')).toHaveCount(103)
 })
 
 test('Back in a corrected experience asks before losing edits and leaves the guide guarded', async ({

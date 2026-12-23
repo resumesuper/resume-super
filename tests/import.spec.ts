@@ -2,6 +2,24 @@ import { expect, test, type Page } from '@playwright/test'
 import { strToU8, zipSync } from 'fflate'
 import { createRequire } from 'node:module'
 import { readFile } from 'node:fs/promises'
+import { mapResume } from '../src/map-resume'
+
+test('imports recognize engineering, community and craft headings in both languages', () => {
+  const headings = [
+    ['project', 'Engineering projects', 'Proyek teknik'],
+    ['skills', 'Technical skills', 'Keahlian teknis'],
+    ['work', 'Community experience', 'Pengalaman sosial'],
+    ['project', 'Programs', 'Program'],
+    ['project', 'Selected work', 'Karya pilihan'],
+    ['skills', 'Tools and techniques', 'Alat dan teknik'],
+  ]
+  for (const [kind, ...labels] of headings) {
+    for (const label of labels) {
+      const resume = mapResume(label + '\nEast Gate')
+      expect(resume.sections).toMatchObject([{ kind, label }])
+    }
+  }
+})
 
 const { PDFDocument, beginMarkedContent, endMarkedContent } = createRequire(import.meta.url)(
   'pdf-lib',

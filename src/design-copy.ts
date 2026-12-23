@@ -1,7 +1,10 @@
 import { designs as press } from './editions/press.ts'
 import { designs as study } from './editions/study.ts'
 import { designs as stage } from './editions/stage.ts'
-export const editions = [...press, ...study, ...stage]
+import { designs as engineering } from './editions/engineering.ts'
+import { designs as community } from './editions/community.ts'
+import { designs as craft } from './editions/craft.ts'
+export const editions = [...press, ...study, ...stage, ...engineering, ...community, ...craft]
 export const notes: Record<string, string> = {
   classic: 'A familiar layout with clear sections and an optional portrait.',
   compact: 'Shorter headers and tighter spacing for a longer work history.',

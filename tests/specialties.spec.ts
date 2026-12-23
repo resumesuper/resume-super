@@ -34,7 +34,17 @@ test('field links open seven matching designs and preserve the chosen design int
   page,
 }) => {
   const gallery = page.locator('#gallery')
-  for (const field of ['editorial', 'portfolio', 'executive', 'international', 'entertainment', 'academic']) {
+  for (const field of [
+    'editorial',
+    'portfolio',
+    'executive',
+    'international',
+    'entertainment',
+    'engineering',
+    'community',
+    'craft',
+    'academic',
+  ]) {
     await page.goto('/#' + field)
     const group = templates.filter((item) => item.family === field)
     expect(group).toHaveLength(7)
@@ -188,3 +198,58 @@ test.describe('Indonesian specialty picker on a small phone', () => {
     expect(examples).toEqual([])
   })
 })
+
+const starters = [
+  {
+    field: 'engineering',
+    template: 'lattice',
+    en: ['Engineering projects', 'Work Experience', 'Education', 'Technical skills', 'Certifications'],
+    id: ['Proyek teknik', 'Pengalaman Kerja', 'Pendidikan', 'Keahlian teknis', 'Sertifikasi'],
+    prompt: ['Project name', 'Nama proyek'],
+  },
+  {
+    field: 'community',
+    template: 'beacon',
+    en: ['Summary', 'Community experience', 'Programs', 'Education', 'Skills', 'Languages'],
+    id: ['Ringkasan', 'Pengalaman sosial', 'Program', 'Pendidikan', 'Keahlian', 'Bahasa'],
+    prompt: ['Program name', 'Nama program'],
+  },
+  {
+    field: 'craft',
+    template: 'spade',
+    en: ['Selected work', 'Work Experience', 'Training', 'Tools and techniques', 'Certifications'],
+    id: ['Karya pilihan', 'Pengalaman Kerja', 'Pelatihan', 'Alat dan teknik', 'Sertifikasi'],
+    prompt: ['Work title', 'Judul karya'],
+  },
+]
+
+for (const lang of ['en', 'id'] as const) {
+  for (const starter of starters) {
+    test(`${starter.field} starts with a clean, localized outline and matching illustration in ${lang}`, async ({
+      page,
+    }) => {
+      const { field, template, prompt } = starter
+      await page.addInitScript((language) => localStorage.setItem('resumesuper:language', language), lang)
+      await page.goto('/editor/?template=' + template)
+      const image = page.locator('.start-summary img')
+      await expect(image).toHaveAttribute(
+        'src',
+        '/layouts/' + (lang === 'id' ? 'id/' : '') + template + '.svg',
+      )
+      await image.evaluate((img: HTMLImageElement) => img.decode())
+      await page.locator('[data-action=start-skip]').press('Enter')
+      expect(await blankStart(page, template)).toEqual(starter[lang])
+      await expect(page.locator('#resume')).toHaveAttribute('data-family', field)
+      const art = page.locator('#resume .creative-art')
+      await expect(art).toHaveAttribute('data-art', template)
+      await expect(art).toBeVisible()
+      const project = page.locator('#resume [data-kind=project] .title')
+      await expect(project).toHaveAttribute('data-hint', prompt[lang === 'en' ? 0 : 1])
+      await project.fill('East Gate')
+      await expect(page.locator('#status')).toHaveText(lang === 'en' ? 'Saved locally' : 'Disimpan lokal')
+      await page.reload()
+      await expect(project).toHaveText('East Gate')
+      await expect(art).toHaveAttribute('data-art', template)
+    })
+  }
+}

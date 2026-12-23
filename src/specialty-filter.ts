@@ -6,6 +6,9 @@ export const families = [
   ['executive', 'Executive', 'Eksekutif'],
   ['international', 'International', 'Internasional'],
   ['entertainment', 'Entertainment', 'Hiburan'],
+  ['engineering', 'Engineering', 'Teknik'],
+  ['community', 'Community', 'Sosial'],
+  ['craft', 'Craft & trades', 'Kerajinan'],
 ] as const
 export function familySelect() {
   const id = document.documentElement.lang === 'id'

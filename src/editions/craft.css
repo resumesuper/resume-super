@@ -1,0 +1,697 @@
+/* Rules, mastheads and dividers have measured counterparts in the PDF.
+   The small read-only previews use their paper-* equivalents. */
+:is(#resume[data-family='craft'], .paper-preview[data-family='craft'] .paper-page) {
+  --name-size: 3em;
+  --role-size: 1.16em;
+  --title-size: 1.1em;
+  --photo: 74px;
+  --entry-gap: 8px;
+  --bullet-gap: 5px;
+  --record-gap: 14px;
+  --contact-gap: 12px;
+  --line: 1.41;
+  --spacing: 0.83;
+  --gutter: 38px;
+  --divider: 1px;
+  --tint: 32%;
+  --ink: #242832;
+  --sans: 'DM Sans', Arial, sans-serif;
+  --serif: 'Source Serif 4', Georgia, serif;
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    isolation: isolate;
+    min-height: var(--intro, 0);
+    padding: var(--inset, 0);
+  }
+  .personal:where(:not([data-stack])) .masthead,
+  .paper-profile::before {
+    position: absolute;
+    display: block;
+    inset: var(--panel, auto 0 0);
+    background: var(--fill, var(--accent));
+    z-index: -2;
+  }
+  .creative-art {
+    width: var(--art-width);
+    inset: var(--position);
+  }
+  .identity,
+  .paper-identity,
+  .contacts,
+  .paper-contacts {
+    min-width: 0;
+    gap: 15px;
+    justify-content: var(--align, start);
+  }
+  .portrait,
+  .portrait img,
+  .paper-photo {
+    width: var(--photo);
+    height: var(--photo);
+    order: var(--photo-order, 1);
+  }
+  .fullName,
+  .paper-name {
+    font-family: var(--face, var(--display, var(--sans)));
+    font-size: var(--name-size);
+    line-height: 1.09;
+    letter-spacing: var(--track, -0.04em);
+    color: var(--ink);
+  }
+  .role,
+  .paper-role {
+    margin-top: 5px;
+    font-size: var(--role-size);
+    letter-spacing: -0.01em;
+  }
+  .contacts,
+  .paper-contacts {
+    gap: 4px 16px;
+    margin-top: var(--contact-gap);
+  }
+  .paper-contacts > span {
+    max-width: 100%;
+  }
+  .contact svg,
+  .paper-contacts svg {
+    display: none;
+  }
+  .columns,
+  .paper-columns {
+    grid-template-columns: var(--split);
+    gap: var(--gutter);
+  }
+  .column-accent {
+    width: var(--divider);
+    opacity: var(--tint);
+  }
+  .heading,
+  .paper-heading {
+    --lead: calc(var(--gap) * var(--spacing));
+    gap: 11px;
+    justify-content: start;
+  }
+  .section-name,
+  .paper-heading {
+    font-family: var(--face, var(--label, var(--sans)));
+    font-size: var(--label-size, 0.96em);
+    text-transform: var(--case, uppercase);
+    letter-spacing: var(--tracking-label, 0.085em);
+    line-height: 1.34;
+    color: var(--label-ink, var(--accent));
+  }
+  .rule,
+  .paper-heading::after {
+    background: var(--rule, var(--accent));
+  }
+  .entry-head,
+  .plain {
+    --lead: var(--entry-gap);
+  }
+  .record + .record .entry-head {
+    --lead: var(--record-gap);
+  }
+  .entry-head + .bullet {
+    --lead: var(--bullet-gap);
+  }
+  .job,
+  .paper-job {
+    gap: 12px;
+  }
+  .title,
+  .paper-title {
+    font-family: var(--face, var(--title, var(--sans)));
+    font-size: var(--title-size);
+    letter-spacing: -0.016em;
+    color: var(--ink);
+  }
+  .dates,
+  .paper-dates {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .company,
+  .paper-company {
+    font-size: 0.95em;
+    margin-top: 1px;
+  }
+  .paragraph,
+  .paper-plain,
+  .paper-bullet,
+  .paper-letter {
+    font-family: var(--face, var(--body, Inter)), sans-serif;
+  }
+  :where(.part) .paragraph {
+    font-size: var(--text-size, 1em);
+    line-height: var(--line);
+  }
+  .bullet {
+    padding-left: 0;
+    gap: 9px;
+  }
+  .bullet .dot {
+    background: var(--accent);
+  }
+}
+
+/* Pair each piece and its date with a client and notes. Keep the two halves
+   of the entry head together even when the notes continue on a new sheet. */
+:is(#resume[data-template='atelier'], .paper-preview[data-layout='atelier'] .paper-page) {
+  --display: Lora, Georgia, serif;
+  --ink: #412a27;
+  --rule: #d3a694;
+  --name-size: 3.31em;
+  --role-size: 1em;
+  --photo-order: -1;
+  --art-width: 188px;
+  --position: -8px 0 auto auto;
+  --intro: 136px;
+  --inset: 4px 202px 8px 0;
+  --title: var(--serif);
+  --title-size: 1.21em;
+  --tracking-label: 0.15em;
+  --record-gap: 18px;
+  --pair: 37%;
+  .fullName,
+  .paper-name {
+    font-weight: 500;
+    font-style: italic;
+  }
+  .role,
+  .paper-role {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .entry-head:where(:not([data-stack])),
+  .paper-entry {
+    display: grid;
+    grid-template-columns: minmax(0, var(--pair)) minmax(0, 1fr);
+    align-items: start;
+    .job,
+    .paper-job {
+      flex-direction: column;
+      align-items: start;
+      padding-right: 18px;
+      gap: 0;
+    }
+    .dates,
+    .paper-dates {
+      text-align: left;
+      max-width: 100%;
+      font-weight: 500;
+    }
+    .company,
+    .paper-company {
+      grid-column: 2;
+      align-self: center;
+      margin-top: 0;
+      font-size: 1em;
+    }
+  }
+  .bullet,
+  .paper-bullet {
+    margin-left: var(--pair);
+    padding-left: 0;
+    text-indent: 0;
+  }
+  .bullet .dot,
+  .paper-bullet::before {
+    display: none;
+  }
+  [data-kind='summary'] {
+    --body: var(--serif);
+    --text-size: 1.09em;
+  }
+}
+
+/* Kiln. The shelf anchors the left edge. The name and the main headings
+   read back toward it from the right, opposite the materials list. */
+:is(#resume[data-template='kiln'], .paper-preview[data-layout='kiln'] .paper-page) {
+  --split: minmax(0, 64fr) minmax(0, 36fr);
+  --divider: 0px;
+  --intro: 143px;
+  --inset: 4px 0 10px 228px;
+  --panel: calc(0px - var(--margin)) auto 0 calc(0px - var(--margin));
+  --fill: #f9e7d9;
+  --art-width: 231px;
+  --position: auto auto 0 -19px;
+  --align: end;
+  --display: var(--serif);
+  --name-size: 3.34em;
+  --ink: #43302a;
+  --role-size: 1.25em;
+  --title-size: 1.12em;
+  --label: var(--serif);
+  --tracking-label: -0.018em;
+  --case: none;
+  --label-size: 1.41em;
+  --entry-gap: 6px;
+  --text-size: 0.97em;
+  --spacing: 0.75;
+  .masthead,
+  .paper-profile::before {
+    width: calc(209px + var(--margin));
+  }
+  .identity,
+  .paper-identity,
+  .contacts,
+  .paper-contacts {
+    text-align: right;
+  }
+  .role,
+  .paper-role {
+    font-family: var(--face, Lora), Georgia, serif;
+    font-style: italic;
+  }
+  .rule,
+  .paper-heading::after {
+    order: -1;
+    height: 3px;
+    background: #dd9c78;
+  }
+  .company,
+  .paper-company {
+    margin-left: 14px;
+  }
+  .subtitle,
+  .paper-subtitle {
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .side-column,
+  .paper-side {
+    --label: var(--sans);
+    --label-size: 0.91em;
+    --tracking-label: 0.11em;
+    --case: uppercase;
+    --label-ink: #295049;
+    --entry-gap: 5px;
+    --spacing: 0.89;
+    .rule,
+    .paper-heading::after {
+      order: 0;
+      height: 1px;
+      background: #83a6a1;
+    }
+    .company,
+    .paper-company {
+      margin-left: 0;
+    }
+  }
+}
+
+/* Dovetail. The title, period and shop form a compact ledger row.
+   Locations can continue underneath the shop without narrowing a job title. */
+:is(#resume[data-template='dovetail'], .paper-preview[data-layout='dovetail'] .paper-page) {
+  --art-width: 100%;
+  --position: 0 0 auto;
+  --inset: 55px 0 15px;
+  --ink: #392c24;
+  --panel: auto 0 0;
+  --fill: #b28c60;
+  --name-size: 2.72em;
+  --title-size: 1.14em;
+  --role-size: 1.18em;
+  --label-size: 1.03em;
+  --tracking-label: 0.065em;
+  --spacing: 0.92;
+  --contact-gap: 0;
+  --body: var(--sans);
+  --record-gap: 18px;
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    display: grid;
+    grid-template-columns: minmax(0, 66fr) minmax(0, 34fr);
+    align-items: center;
+    gap: 18px;
+  }
+  .masthead,
+  .paper-profile::before {
+    height: 1px;
+  }
+  .contacts,
+  .paper-contacts {
+    flex-direction: column;
+    align-items: end;
+    gap: 2px;
+    text-align: right;
+  }
+  .fullName,
+  .paper-name {
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+  .role,
+  .paper-role {
+    font-weight: 600;
+  }
+  .rule,
+  .paper-heading::after {
+    order: -1;
+    flex: 0 0 12px;
+    height: 12px;
+  }
+  .entry-head:where(:not([data-stack])),
+  .paper-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
+    gap: 18px;
+    align-items: baseline;
+    .company,
+    .paper-company {
+      grid-column: 2;
+      text-align: right;
+      flex-direction: column;
+      align-items: end;
+      margin: 0;
+      gap: 0;
+    }
+    .company .dot,
+    .paper-location::before {
+      display: none;
+    }
+    .dates,
+    .paper-dates {
+      font-weight: 700;
+      max-width: 37%;
+    }
+  }
+  .bullet,
+  .paper-bullet {
+    margin-inline-start: 23px;
+    padding-inline-end: 4%;
+  }
+}
+
+/* Bistro. Keep the centered menu headings and place names separate from
+   the descriptions so a long body can still break between lines. */
+:is(#resume[data-template='bistro'], .paper-preview[data-layout='bistro'] .paper-page) {
+  --art-width: 320px;
+  --position: -12px auto auto calc(50% - 160px);
+  --inset: 47px 0 0;
+  --align: center;
+  --display: var(--serif);
+  --name-size: 2.75em;
+  --ink: #173e34;
+  --track: 0.065em;
+  --role-size: 1.3em;
+  --body: var(--serif);
+  --text-size: 1.06em;
+  --label-size: 0.92em;
+  --tracking-label: 0.16em;
+  --rule: #b07e34;
+  --line: 1.37;
+  --entry-gap: 7px;
+  --record-gap: 12px;
+  --spacing: 0.73;
+  --contact-gap: 9px;
+  .fullName,
+  .paper-name {
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .role,
+  .paper-role,
+  .subtitle,
+  .paper-subtitle {
+    font-weight: 500;
+    font-family: var(--face, Lora), Georgia, serif;
+    font-style: italic;
+  }
+  .heading:where(:not([data-stack])),
+  .paper-heading {
+    flex-direction: column;
+    gap: 5px;
+  }
+  .rule,
+  .paper-heading::after {
+    width: 48px;
+    flex: none;
+    height: 2px;
+  }
+  .record > .unit,
+  .paper-record {
+    padding-inline: 4%;
+  }
+  .job,
+  .paper-job,
+  .company,
+  .paper-company {
+    justify-content: center;
+  }
+  .identity,
+  .paper-identity,
+  .section-name,
+  .paper-label,
+  .record,
+  .paper-record {
+    text-align: center;
+  }
+  .dates,
+  .paper-dates {
+    font-weight: 500;
+    color: #785420;
+  }
+  .bullet .dot,
+  .paper-bullet::before {
+    display: none;
+  }
+  .paper-bullet {
+    padding-left: 0;
+    text-indent: 0;
+  }
+}
+
+/* Spade. Reserve the garden below the contact line, then use the actual
+   per-page divider to shade the tools and field skills column. */
+:is(#resume[data-template='spade'], .paper-preview[data-layout='spade'] .paper-page) {
+  --art-width: 100%;
+  --position: auto 0 0;
+  --inset: 0 0 88px;
+  --display: Lora, Georgia, serif;
+  --photo-order: -1;
+  --name-size: 2.76em;
+  --role-size: 1.15em;
+  --contact-gap: 9px;
+  --split: minmax(0, 65fr) minmax(0, 35fr);
+  --divider: 100%;
+  --tint: 8%;
+  --gutter: 44px;
+  --ink: #2a4129;
+  --title: var(--serif);
+  --title-size: 1.18em;
+  --line: 1.38;
+  --text-size: 0.96em;
+  --entry-gap: 6px;
+  --spacing: 0.84;
+  --record-gap: 12px;
+  .column-accent {
+    right: 0;
+    width: auto;
+  }
+  .paper-columns > .paper-side {
+    margin-right: calc(0px - var(--margin));
+    padding-right: var(--margin);
+  }
+  .contacts,
+  .paper-contacts {
+    justify-content: space-between;
+  }
+  .role,
+  .paper-role {
+    font-weight: 600;
+  }
+  .rule,
+  .paper-heading::after {
+    height: 1px;
+    background: #91a672;
+  }
+  .side-column,
+  .paper-side {
+    --label: var(--display);
+    --case: none;
+    --label-size: 1.14em;
+    --tracking-label: 0;
+    --spacing: 0.94;
+    .section-name,
+    .paper-label {
+      font-style: italic;
+      font-weight: 600;
+    }
+    .rule,
+    .paper-heading::after {
+      order: -1;
+      flex: 0 0 9px;
+      height: 9px;
+      background: #b88a31;
+    }
+  }
+  .job,
+  .paper-job {
+    justify-content: start;
+    gap: 10px;
+  }
+  .dates,
+  .paper-dates {
+    font-weight: 500;
+  }
+  .subtitle,
+  .paper-subtitle {
+    color: var(--accent);
+  }
+}
+
+/* Spindle. Align section labels and indented descriptions with the inner
+   edge of the hanging. The larger titles step out into the open margin. */
+:is(#resume[data-template='spindle'], .paper-preview[data-layout='spindle'] .paper-page) {
+  --art-width: 111px;
+  --position: 0 auto auto 0;
+  --selvedge: 134px;
+  --inset: 5px 0 0 var(--selvedge);
+  --intro: 126px;
+  --display: var(--serif);
+  --name-size: 3.38em;
+  --track: -0.022em;
+  --ink: #3b253b;
+  --title: Lora, Georgia, serif;
+  --title-size: 1.23em;
+  --label-size: 0.89em;
+  --tracking-label: 0.16em;
+  --record-gap: 16px;
+  --body: var(--sans);
+  --role-size: 1em;
+  .fullName,
+  .paper-name {
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .role,
+  .paper-role {
+    text-transform: uppercase;
+    letter-spacing: 0.085em;
+    color: #3b253b;
+  }
+  .rule,
+  .paper-heading::after {
+    order: -1;
+    height: 6px;
+    flex: 0 0 calc(var(--selvedge) - 11px);
+    background: #c06772;
+  }
+  .part:nth-child(even of .part) .rule,
+  .paper-section:nth-child(even) .paper-heading::after {
+    background: var(--accent);
+  }
+  .title,
+  .paper-title {
+    font-weight: 500;
+    font-style: italic;
+  }
+  .dates,
+  .paper-dates {
+    font-family: var(--face, var(--sans));
+    font-size: 0.95em;
+    font-weight: 700;
+  }
+  .company,
+  .paper-company {
+    margin-top: 4px;
+    margin-left: var(--selvedge);
+  }
+  .bullet,
+  .paper-bullet,
+  .plain,
+  .paper-plain {
+    margin-left: var(--selvedge);
+  }
+}
+
+/* Yard. Keep the title at full width. A second line pairs the service
+   period with the employer above the maintenance notes. */
+:is(#resume[data-template='yard'], .paper-preview[data-layout='yard'] .paper-page) {
+  --art-width: 219px;
+  --position: -15px -17px auto auto;
+  --intro: 154px;
+  --inset: 0 222px 22px 0;
+  --fill: #153753;
+  --panel: calc(0px - var(--margin)) calc(0px - var(--margin)) 0;
+  --name-size: 2.88em;
+  --photo-order: -1;
+  --role-size: 1.11em;
+  --ink: #14324a;
+  --split: minmax(0, 66fr) minmax(0, 34fr);
+  --divider: 3px;
+  --tint: 50%;
+  --title-size: 1.14em;
+  --label-size: 1.04em;
+  --tracking-label: 0.065em;
+  --line: 1.39;
+  --text-size: 0.95em;
+  --record-gap: 14px;
+  --entry-gap: 6px;
+  .personal:where(:not([data-stack])),
+  .paper-profile {
+    --field-line: white;
+    .field,
+    .field:empty::before,
+    .field a[href],
+    .paper-name,
+    .paper-contacts,
+    .paper-link {
+      color: #fff;
+    }
+    .role,
+    .paper-role {
+      color: #ffce77;
+      font-weight: 600;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+    }
+  }
+  .rule,
+  .paper-heading::after {
+    background: #eaa94a;
+    height: 5px;
+  }
+  .main-column .entry-head:where(:not([data-stack])),
+  .paper-main .paper-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+    align-items: baseline;
+    column-gap: 9px;
+    .job,
+    .paper-job {
+      display: contents;
+    }
+    .title,
+    .paper-title {
+      grid-column: 1 / -1;
+    }
+    .dates,
+    .paper-dates {
+      grid-area: 2 / 1;
+      text-align: left;
+      max-width: 100%;
+    }
+    .company,
+    .paper-company {
+      grid-area: 2 / 2;
+      margin-top: 0;
+    }
+  }
+  .side-column,
+  .paper-side {
+    --tracking-label: 0;
+    --case: none;
+    --label-size: 1.11em;
+    --spacing: 0.93;
+    .rule,
+    .paper-heading::after {
+      order: -1;
+      flex: 0 0 6px;
+      height: 1em;
+      background: var(--accent);
+    }
+  }
+}

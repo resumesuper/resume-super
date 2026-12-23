@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="794" height="1123"><rect width="794" height="1123" fill="#fff"/>
+<rect x="52" y="52" width="690" height="148" fill="rgb(234, 242, 249)" opacity="1"/>
+<svg class="creative-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 148" fill="currentColor" data-art="lattice" x="52" y="52" width="168" height="148" color="rgb(25, 81, 120)">
+    <path d="M0 0H168V148H0Z"></path>
+    <g fill="none" stroke="#90d8fc" stroke-width=".7" opacity=".44">
+      <path d="M12 0V148M0 10H168"></path><path d="M28 0V148M0 26H168"></path><path d="M44 0V148M0 42H168"></path><path d="M60 0V148M0 58H168"></path><path d="M76 0V148M0 74H168"></path><path d="M92 0V148M0 90H168"></path><path d="M108 0V148M0 106H168"></path><path d="M124 0V148M0 122H168"></path><path d="M140 0V148M0 138H168"></path><path d="M156 0V148M0 154H168"></path>
+    </g>
+    <g stroke="#c2ebff" stroke-width="1" stroke-dasharray="3 3" fill="none">
+      <path d="M84 3V145M39 44V111M129 44V111M7 44H161M7 103H161"></path>
+    </g>
+    <g transform="translate(84 103)" stroke="#f5fdff" stroke-width="1.4">
+       <path d="M-55 0A55 26 0 0 0 55 0V10A55 26 0 0 1 -55 10Z" fill="currentColor"></path>
+       <ellipse rx="55" ry="26" fill="none"></ellipse>
+       <path d="M-30 0V-12A30 14 0 0 0 30 -12V0A30 14 0 0 1 -30 0Z" fill="currentColor"></path>
+       <ellipse cy="-12" rx="30" ry="14" fill="currentColor"></ellipse>
+       <ellipse cy="-12" rx="17" ry="8" fill="#70bbdc"></ellipse>
+       <g fill="#fff" stroke="none">
+         <ellipse cx="45" rx="5" ry="2.6"></ellipse><ellipse cx="-45" rx="5" ry="2.6"></ellipse>
+         <ellipse cy="20" rx="5" ry="2.6"></ellipse><ellipse cy="-20" rx="5" ry="2.6"></ellipse>
+       </g>
+    </g><g transform="translate(84 44)" stroke="#f5fdff" stroke-width="1.4">
+       <path d="M-55 0A55 26 0 0 0 55 0V10A55 26 0 0 1 -55 10Z" fill="currentColor"></path>
+       <ellipse rx="55" ry="26" fill="none"></ellipse>
+       <path d="M-30 0V-12A30 14 0 0 0 30 -12V0A30 14 0 0 1 -30 0Z" fill="currentColor"></path>
+       <ellipse cy="-12" rx="30" ry="14" fill="currentColor"></ellipse>
+       <ellipse cy="-12" rx="17" ry="8" fill="#70bbdc"></ellipse>
+       <g fill="#ffb866" stroke="none">
+         <ellipse cx="45" rx="5" ry="2.6"></ellipse><ellipse cx="-45" rx="5" ry="2.6"></ellipse>
+         <ellipse cy="20" rx="5" ry="2.6"></ellipse><ellipse cy="-20" rx="5" ry="2.6"></ellipse>
+       </g>
+    </g>
+    <path d="M14 37V111M9 44H20M9 103H20M146 11H160M153 4V18" stroke="#ffd597" stroke-width="1.6"></path> </svg>
+<text x="244" y="99.8" font-family="Arial,sans-serif" font-size="36.6" font-style="normal" font-weight="700" fill="rgb(25, 40, 59)" textLength="181.6" lengthAdjust="spacingAndGlyphs">Your name</text>
+<text x="244" y="129.1" font-family="Arial,sans-serif" font-size="16.8" font-style="normal" font-weight="600" fill="rgb(25, 81, 120)" textLength="65.2" lengthAdjust="spacingAndGlyphs">Job title</text>
+<text x="244" y="157" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="64.7" lengthAdjust="spacingAndGlyphs">Your email</text>
+<text x="491" y="157" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="38.8" lengthAdjust="spacingAndGlyphs">Phone</text>
+<text x="244" y="178.7" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="23.9" lengthAdjust="spacingAndGlyphs">City</text>
+<text x="52" y="240.4" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(73, 89, 113)" textLength="31.1" lengthAdjust="spacingAndGlyphs">Date</text>
+<text x="52" y="279.6" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="103.3" lengthAdjust="spacingAndGlyphs">Recipient name</text>
+<text x="52" y="300" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="105.5" lengthAdjust="spacingAndGlyphs">Company name</text>
+<text x="52" y="339.2" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="700" fill="rgb(25, 81, 120)" textLength="172.3" lengthAdjust="spacingAndGlyphs">Role you are applying for</text>
+<text x="52" y="378.4" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="114.7" lengthAdjust="spacingAndGlyphs">Dear hiring team,</text>
+<text x="52" y="417.5" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="556.3" lengthAdjust="spacingAndGlyphs">Explain what interests you about this role and why you want to work with this team.</text>
+<text x="52" y="458.4" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="664.8" lengthAdjust="spacingAndGlyphs">Share one relevant example. Describe what you did, who you helped and what changed as a result.</text>
+<text x="52" y="499.4" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="465.7" lengthAdjust="spacingAndGlyphs">Mention how you could contribute and thank the reader for their time.</text>
+<text x="52" y="538.5" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="89.4" lengthAdjust="spacingAndGlyphs">Best regards,</text>
+<text x="52" y="559" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="73" lengthAdjust="spacingAndGlyphs">Your name</text>
+</svg>

@@ -33,6 +33,28 @@ const outlines: Record<string, (Kind | [Kind, string])[]> = {
     'skills',
   ],
   international: ['summary', 'language', 'work', 'school', 'certificate', 'skills'],
+  engineering: [
+    ['project', 'Engineering projects'],
+    'work',
+    'school',
+    ['skills', 'Technical skills'],
+    'certificate',
+  ],
+  community: [
+    'summary',
+    ['work', 'Community experience'],
+    ['project', 'Programs'],
+    'school',
+    'skills',
+    'language',
+  ],
+  craft: [
+    ['project', 'Selected work'],
+    'work',
+    ['school', 'Training'],
+    ['skills', 'Tools and techniques'],
+    'certificate',
+  ],
   entertainment: [['project', 'Credits'], 'work', 'skills', ['school', 'Training'], 'language'],
 }
 

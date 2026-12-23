@@ -236,6 +236,9 @@ for (const [en, id, ...prompts] of [
   ['Credits', 'Kredit produksi', 'Production', 'Role or credit', 'Company or director'],
   ['Selected stories', 'Artikel pilihan', 'Story title', 'Publication'],
   ['Board service', 'Pengalaman dewan', 'Board role', 'Organization'],
+  ['Engineering projects', 'Proyek teknik', 'Project name', 'Team or client'],
+  ['Programs', 'Program', 'Program name', 'Organization'],
+  ['Selected work', 'Karya pilihan', 'Work title', 'Client'],
   ['Selected projects', 'Proyek pilihan', 'Project title', 'Client'],
 ])
   projectPrompts[en] = projectPrompts[id] = prompts

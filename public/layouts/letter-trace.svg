@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="794" height="1123"><rect width="794" height="1123" fill="#fff"/>
+<rect x="0" y="0" width="794" height="192" fill="rgb(251, 241, 239)" opacity="1"/>
+<svg class="creative-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 136" fill="currentColor" data-art="trace" x="537" y="52" width="205" height="124.5" color="rgb(122, 50, 88)">
+    <g stroke="currentColor" opacity=".19">
+      <path d="M16 8V128"></path><path d="M40 8V128"></path><path d="M64 8V128"></path><path d="M88 8V128"></path><path d="M112 8V128"></path><path d="M136 8V128"></path><path d="M160 8V128"></path><path d="M184 8V128"></path><path d="M208 8V128"></path>
+      <path d="M16 8H208"></path><path d="M16 32H208"></path><path d="M16 56H208"></path><path d="M16 80H208"></path><path d="M16 104H208"></path><path d="M16 128H208"></path>
+    </g>
+    <g stroke="currentColor" fill="none">
+      <path d="M0 68H224M112 0V136" opacity=".7" stroke-dasharray="2 4"></path>
+      <path d="M0 68H27C44 68 48 14 66 14S92 122 112 122S141 14 158 14S179 68 197 68H224" stroke-width="3.5"></path>
+      <path d="M0 68H39C57 68 62 103 80 103S106 33 124 33S152 103 170 103S192 68 212 68H224" stroke="#d07442" stroke-width="2.5"></path>
+    </g>
+    <circle cx="66" cy="14" r="5"></circle><circle cx="124" cy="33" r="5" fill="#d07442"></circle>
+    <circle cx="112" cy="122" r="5"></circle></svg>
+<text x="52" y="89.1" font-family="Georgia,serif" font-size="40.8" font-style="normal" font-weight="700" fill="rgb(122, 50, 88)" textLength="205.4" lengthAdjust="spacingAndGlyphs">Your name</text>
+<text x="52" y="117.7" font-family="Arial,sans-serif" font-size="16.65" font-style="normal" font-weight="500" fill="rgb(55, 38, 55)" textLength="63.9" lengthAdjust="spacingAndGlyphs">Job title</text>
+<text x="52" y="149.5" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="64.7" lengthAdjust="spacingAndGlyphs">Your email</text>
+<text x="134.7" y="149.5" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="38.8" lengthAdjust="spacingAndGlyphs">Phone</text>
+<text x="191.5" y="149.5" font-family="Arial,sans-serif" font-size="13.125" font-style="normal" font-weight="400" fill="rgb(52, 68, 90)" textLength="23.9" lengthAdjust="spacingAndGlyphs">City</text>
+<text x="52" y="232.4" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(73, 89, 113)" textLength="31.1" lengthAdjust="spacingAndGlyphs">Date</text>
+<text x="52" y="271.6" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="103.3" lengthAdjust="spacingAndGlyphs">Recipient name</text>
+<text x="52" y="292" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="105.5" lengthAdjust="spacingAndGlyphs">Company name</text>
+<text x="52" y="331.2" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="700" fill="rgb(122, 50, 88)" textLength="172.3" lengthAdjust="spacingAndGlyphs">Role you are applying for</text>
+<text x="52" y="370.4" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="114.7" lengthAdjust="spacingAndGlyphs">Dear hiring team,</text>
+<text x="52" y="409.5" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="556.3" lengthAdjust="spacingAndGlyphs">Explain what interests you about this role and why you want to work with this team.</text>
+<text x="52" y="450.4" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="664.8" lengthAdjust="spacingAndGlyphs">Share one relevant example. Describe what you did, who you helped and what changed as a result.</text>
+<text x="52" y="491.4" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="465.7" lengthAdjust="spacingAndGlyphs">Mention how you could contribute and thank the reader for their time.</text>
+<text x="52" y="530.5" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="89.4" lengthAdjust="spacingAndGlyphs">Best regards,</text>
+<text x="52" y="551" font-family="Arial,sans-serif" font-size="14.4" font-style="normal" font-weight="400" fill="rgb(52, 65, 85)" textLength="73" lengthAdjust="spacingAndGlyphs">Your name</text>
+</svg>

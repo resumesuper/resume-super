@@ -90,7 +90,7 @@ test.describe('comparison on a phone', () => {
     await page.goto('/#templates')
     await page.locator('[data-filter=technical]').tap()
     await expect(page.locator('#gallery h3').first()).toHaveText('Circuit')
-    await expect(page.locator('.range')).toHaveText('1 / 8')
+    await expect(page.locator('.range')).toHaveText('1 / 15')
     await page.locator('.gallery-intro .compare-trigger').tap()
     const dialog = page.getByRole('dialog', { name: 'Bandingkan desain' })
     await expect(dialog.locator('#pair-heading')).toBeFocused()
