@@ -6,11 +6,35 @@
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
 
+## Application walkthrough
+
+The [walkthrough checklist](VALIDATION.md#recheck-the-application-walkthrough) covers the issues found on local build `6ff77cf`. We replayed nine scripted journeys on the revised production build. The three main findings and their outcomes are below.
+
+| Finding | Change and recheck |
+| --- | --- |
+| A draft looked complete with no way to contact the applicant. | Guided review distinguishes skipped steps and puts the missing contact first. The editor keeps a shortcut above the page while scrolling. An email or a phone number clears it. Download still works with both blank. A student PDF contained the entered email and school, with no editor hints. |
+| Importing a two-job Rail PDF split five achievements into seven. | New PDFs mark list items and single paragraphs without adding visible text. Older files use conservative alignment and wording checks. The writer can join or separate suggested bullet fragments before saving. The original audit PDF, a fresh PDF and Word each restored all five achievements in order. Other files can still need manual corrections. See the [import checks](../../tests/import.spec.ts). |
+| On a phone, Review could take the writer past an unseen AI suggestion. | At 375 × 667 the first example, confirmation and Skip were visible together. An unchanged copy is labeled explicitly. After one edit, Review showed one change. The separate rewrite required its own consent and one credit. The new copy downloaded and the original reopened with its initial wording. See the [matching checks](../../tests/ai-context.spec.ts). |
+
+**Editor.** Education appears with the other starting paths. Follow-up suggestions preserve qualifications and use a consistent voice. The editor separates the target job title from a position held. An empty side column offers a reversible Classic preview. Phone actions distinguish saving and advancing from saving and closing. Indonesian controls fit at 320 pixels wide, including a 240-pixel-high editing viewport. [Keyboard and draft checks](../../tests/refine-walkthrough.spec.ts) include a delayed toolbar download, rapid Alt + F10, End and Enter, leaving the field during loading, guided contact focus, scrolling, Fit page and undo.
+
+**AI tools.** Unavailable sign-in leads back to private editing with retry still available. The private draft survived the failure. Job analysis asks about the evidence before offering more tools and labels the separate keyword count. The profession action states that it suggests section order. Coaching and rewriting explain the phone save step. The walkthrough covered all six actions with simulated sign-in, allowance and model responses.
+
+**Rechecks.** The first cross-browser pass caught a Firefox test taking its snapshot before a bullet appeared. It now waits for the field. The full run also exposed two ambiguous controls in the test journeys. The one-column shortcut and the contact reminder had reused attributes of the Classic picker card and the email issue in Review. Both shortcuts now have separate actions. The existing portfolio and review tests passed unchanged. The browser-to-Worker integration checks use temporary SQLite and simulated services.
+
+**Verification.** On `5760e00`, a fresh `npm run verify` passed formatting, TypeScript, the production build and 1,198 browser tests. Chrome passed 516, WebKit 341 and Firefox 341. Chrome compared downloaded and printed text across all 82 designs, A4 and Letter, and three document lengths. All three browser-to-Worker checks passed on this build.
+
+**Performance.** `npm run measure` used a 390 × 844 Chrome viewport, 4× CPU slowdown and 100 ms network latency. Across five samples the median time was 748 ms for the example editor, 337 ms for the first field, 1,818 ms for the first PDF and 366 ms for a repeat PDF. The 95th percentile across 100 simulated edits was 21.8 ms.
+
+**Startup.** In isolated English and Indonesian sessions, initial JavaScript transfers were 35,661 gzip bytes on the homepage, 45,339 and 46,673 on the empty dashboard, 48,126 and 49,460 on the returning dashboard, and 48,357 and 49,691 for both the example and the reopened editor. All stayed below 50,000 bytes.
+
+**Scope.** These checks used fictional resumes, isolated profiles and emulated phone views. We did not observe applicants, use live AI or test physical phones, native keyboards or screen readers. The results cover the exercised paths. They do not measure first-time discoverability or model quality.
+
 ## AI writing and review
 
 **Writing on the page.** Improve this bullet opens one editable field. Short entries get a prompt to describe the work. View original appears after a change. Role and job title fields continue to exclude the bullet command. In Tailor my resume, skills and language lists remain available for matching and private list edits. AI rewriting applies to individual bullets.
 
-**Private and shared text.** Edit myself and Rewrite with AI use one dialog. Switching back keeps the private draft separate from the text to share. A job requirement from matching is visible immediately. Add job requirement reveals an empty optional field on demand. Returning to AI keeps the selected language and any redactions, with fresh consent required. Only an actual suggestion opens the side-by-side comparison. Phone edits stay pending until Done.
+**Private and shared text.** Edit myself and Rewrite with AI use one dialog. Switching back keeps the private draft separate from the text to share. A job requirement from matching is visible immediately. Add job requirement reveals an empty optional field on demand. Returning to AI keeps the selected language and any redactions, with fresh consent required. Only an actual suggestion opens the side-by-side comparison. Phone edits stay pending until the field is saved.
 
 **All six tools.** Loading and checking the account share the sign-in button's space. The action shows its purpose and the one-credit cost. Sign out sits beside the allowance. Coaching, profession suggestions, letter planning and job analysis put the result first, with a control to review settings or the excerpt. Canceling an in-flight request keeps the reviewed inputs, ignores late results and offers a balance check. A completed result can still cost a credit. Matching and rewriting keep their separate consent steps.
 

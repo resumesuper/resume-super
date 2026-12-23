@@ -6,11 +6,19 @@ The owner can check the app alone. The research tasks and participant targets be
 
 ## Editor spot check
 
-Use an isolated browser profile and a fictional example. The [delivery record](DELIVERY.md#editor-21) separates automated coverage from hands-on checks.
+Use an isolated browser profile and a fictional example. The [delivery record](DELIVERY.md#application-walkthrough) separates automated coverage from hands-on checks.
 
 1. Open Design above the page and press Escape. Click a bullet. Check that the formatting row takes the place of the design controls without moving the paper. Open More tools, check zoom and return to the text. Start typing in bold, turn it off and underline a phrase. Use Alt + F10 and the arrow keys, then Escape. Check the caret and undo.
 2. Try a date range, reorder two skills and set a language level. Check Cancel and Done. On a phone, cancel the outer field after confirming a date. The original text should remain.
 3. Add a second Skills section. Check that only the sidebar numbers the two sections. Confirm the page count sits below the paper in Fit page. Favorite a template and try another. Cancel the preview, reopen the draft and compare its first page, links and formatted text with the PDF. Restore a JSON backup separately.
+
+## Recheck the application walkthrough
+
+1. Choose education in Guide me, skip work and leave both contact fields blank. Review should distinguish skipped answers. Select Contact and add a phone number. In the editor remove it, scroll down and follow the reminder back to email. Check that a draft still downloads with both fields blank.
+2. On a narrow phone, save a name with **Save & next**, cancel the target job title and reopen the name. Check the saved name. Try a single-column design from a sparse two-column preview, cancel, then apply and undo.
+3. On the first visit to a bullet, press Alt + F10, End and Enter in quick succession. Close the menu and return to the same bullet with Escape. Check the text and number of bullets.
+4. Export a Rail resume with two jobs and five achievements. Make two sentences wrap and include a short separate achievement. Reimport both PDF and Word. Count three achievements in the first job and two in the second. Check the PDF join choices and the saved draft.
+5. Use simulated sign-in and AI results. At phone width check the first example before approving it. Skip or change the example, then edit one and review the change count. Return to the original after saving the copy. Repeat with sign-in unavailable and recover a private edit.
 
 ## First visit to PDF
 
@@ -191,7 +199,7 @@ Use this guide for future sessions. The local scripted walkthroughs are recorded
 | Graduate | Add English and Spanish, then show the PDF. | Can the person find Languages and type without replacing a heading? |
 | Retail worker | Add a cashier job at Corner Market in 2024, correct the year to 2025, then undo the correction. | Watch how they find the next field, check the year and discover Undo. |
 | Career changer | Try two different layouts on your copy. Keep one, then return to the original look. | Do they recognize the current design, understand page count and preserve all their words? |
-| Indonesian phone user | Edit a project, rotate the phone, change your mind and keep the old wording. Change the name and reopen the draft. | Check the real keyboard, touch reach, Cancel, Done, saved status and understanding of browser storage. |
+| Indonesian phone user | Edit a project, rotate the phone, change your mind and keep the old wording. Change the name and reopen the draft. | Check the real keyboard, touch reach, Batal, Simpan & lanjut, Simpan & tutup, saved status and understanding of browser storage. |
 | Returning applicant | Use two tabs with different job titles. Keep both versions and take an editable copy to another browser. | Can they distinguish saved work from pending edits and choose the correct file? |
 
 Record language, viewport or device, first action, mistaken edits, help given and the first point of confusion alongside the A–C results. Review blocked tasks before adding features.

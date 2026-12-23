@@ -1,5 +1,9 @@
 # ResumeSuper development handoff
 
+## Application walkthrough
+
+Keep the [contact, file import and matching checks](docs/product/VALIDATION.md#recheck-the-application-walkthrough) with the [latest results](docs/product/DELIVERY.md#application-walkthrough). Draft reminders are optional. Check the first suggested example before a rewrite, preserve manual editing and keep the original resume separate.
+
 ## Editor 2.1
 
 Keep the [document toolbar and sidebar](docs/product/DELIVERY.md#editor-21) compact. The toolbar changes in place when a field is active. Repeated section names get sidebar numbers only. Preserve the keyboard route and the full-size phone editor.
