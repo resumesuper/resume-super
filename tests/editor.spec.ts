@@ -63,6 +63,8 @@ test('static editor starts without loading the PDF bundle and exports selectable
   const { texts } = await download(page)
   expect(texts).toHaveLength(1)
   expect(texts[0]).toContain('Olivia Bennett')
+  expect(texts[0]).toContain('olivia@example.com')
+  expect(texts[0]).toContain('olivia.example.com')
   expect(texts[0]).toContain('Senior Product Designer')
   expect(texts[0]).toContain('LANGUAGES')
   expect(texts[0]).not.toContain('ResumeSuper')

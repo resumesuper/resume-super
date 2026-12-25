@@ -135,10 +135,10 @@ export function createResume(sample: boolean): Resume {
   data.profile = {
     fullName: 'Olivia Bennett',
     role: 'Senior Product Designer',
-    email: 'olivia@bennett.design',
+    email: 'olivia@example.com',
     phone: '+1 (415) 555-0148',
     address: 'San Francisco, CA',
-    website: 'bennett.design',
+    website: 'olivia.example.com',
   }
   data.sections = [
     section(

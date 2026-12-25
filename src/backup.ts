@@ -338,6 +338,15 @@ export function asNewDocument(draft: Draft): Draft {
   return fresh
 }
 
+// Older drafts can contain either or both of these example fields. Match the
+// original pair for comparisons only. Never replace a writer's saved values.
+const oldContact = { email: 'olivia@bennett.design', website: 'bennett.design' }
+
+function matchingExample(data: Resume, example: Resume) {
+  if (data.profile.email !== oldContact.email || data.profile.website !== oldContact.website) return example
+  return { ...example, profile: { ...example.profile, ...oldContact } }
+}
+
 function signature(data: Resume) {
   return JSON.stringify(data, (key, value) => (key === 'id' ? undefined : value))
 }
@@ -348,12 +357,12 @@ export function isEditedExample(data: Resume, original: Resume) {
     JSON.stringify([profile, photo, sections], (key, value) =>
       key === 'id' || key === 'hidden' || key === 'column' || key === 'format' ? undefined : value,
     )
-  return content(data) !== content(original)
+  return content(data) !== content(matchingExample(data, original))
 }
 
 export function includesExample(data: Resume, sample = createResume(true)) {
   if (data.photo === '/sample.jpg') return true
-  const profile = Object.values(sample.profile)
+  const profile = [...Object.values(sample.profile), oldContact.email, oldContact.website]
   if (Object.values(data.profile).some((v) => v && profile.includes(v))) return true
   const originals = sample.sections.flatMap((s) => s.entries)
   const lines = new Set(originals.flatMap((e) => e.lines).filter(Boolean))
@@ -372,7 +381,7 @@ export function includesExample(data: Resume, sample = createResume(true)) {
 function migrate(value: unknown): Draft {
   const data = resume(value, true)
   const sample = resume(createResume(true), false)
-  const pristine = signature(data) === signature(sample)
+  const pristine = signature(data) === signature(matchingExample(data, sample))
   const migrated = makeDraft(data, pristine)
   if (!pristine && includesExample(data, sample)) migrated.needsReview = true
   return migrated

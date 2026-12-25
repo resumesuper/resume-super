@@ -81,6 +81,18 @@ for (const keyName of Object.keys(legacyCases) as (keyof typeof legacyCases)[]) 
   })
 }
 
+test('a single leftover example contact still flags an edited legacy draft for review', async ({ page }) => {
+  for (const field of ['email', 'website'] as const) {
+    const original = structuredClone(legacyCases.blank)
+    original.profile.fullName = 'Avery Example'
+    original.profile[field] = legacyCases.sample.profile[field]
+    const [draft] = await page.evaluate((raw) => window.vault.decodeBackup(raw), JSON.stringify(original))
+    expect(draft.data.profile).toEqual(original.profile)
+    expect(draft.sample).toBe(false)
+    expect(draft.needsReview).toBe(true)
+  }
+})
+
 test('invalid M1 data stays intact and available for emergency recovery', async ({ page }) => {
   for (const raw of broken) {
     const result = await page.evaluate(
