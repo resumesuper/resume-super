@@ -61,5 +61,10 @@ export default defineConfig({
   // first export can trigger Vite's dependency discovery reload.
   optimizeDeps: { include: ['@pdf-lib/fontkit', 'pdf-lib', 'fflate', 'docx', 'pdfjs-dist'] },
   build: { rolldownOptions: { input: { home: 'index.html', editor: 'editor/index.html' } } },
-  server: { watch: { ignored: ['**/tmp/**', '**/test-results/**', '**/site/**'] } },
+  server: {
+    host: '127.0.0.1',
+    port: 5173,
+    strictPort: true,
+    watch: { ignored: ['**/tmp/**', '**/test-results/**', '**/site/**'] },
+  },
 })

@@ -14,7 +14,7 @@ npm run verify
 
 The command checks formatting, generates binding types, runs strict TypeScript, and tests the Worker in Miniflare with SQLite. It needs temporary loopback ports. The tests generate a signing key in memory, intercept all signing-key requests locally and substitute a fixture for the AI binding. They require no account or provider credentials. Test keys, fake responses and failure switches exist only in the tests. The type generator uses the project Wrangler binary with a temporary home, an empty environment file and no inherited Cloudflare credentials.
 
-For the optional [browser and Worker integration checks](tests/budget.browser.mjs), build the site with `npm run build` at the project root. Then run `npm run test:browser` from `backend/` with port 4180 free. This uses temporary SQLite storage, an isolated Chromium profile, a signed test identity and simulated provider responses. The tests check recovery near the budget limit, the import, analysis and rewrite path, and a separately consented contextual match through to a PDF. Run them separately from the root browser suite.
+For the optional [browser and Worker integration checks](tests/budget.browser.mjs), build the standalone site and isolated test version with `npm run build:test` at the project root. Then run `npm run test:browser` from `backend/` with port 4180 free. This uses temporary SQLite storage, an isolated Chromium profile, a signed test identity and simulated provider responses. The tests check recovery near the budget limit, the import, analysis and rewrite path, and a separately consented contextual match through to a PDF. Run them separately from the root browser suite.
 
 Use the tests for offline development. A [real Workers AI binding](https://developers.cloudflare.com/workers-ai/configuration/bindings/) uses remote inference even during local development. Running a normal Wrangler development server with that binding can consume the active account’s allowance.
 
@@ -32,7 +32,7 @@ The launcher requires a private `~/.config/resumesuper/` directory with mode `07
 
 The launcher passes a clean environment to Wrangler and rebuilds the local configuration in `runtime/`. It does not check billing status. Confirm the active profile is `resumesuper`, AI is remote, and the ledger and rate limit are local. Stop if these differ. No public routes are needed.
 
-Start [the editor](../README.md#run-the-editor) separately on `http://127.0.0.1:5173`. The sign-in button runs on the Worker origin `http://127.0.0.1:18787`, so the Google web client must allow that exact JavaScript origin. Keep its audience in testing mode. The Playwright preview on port 4180 uses intercepted fixtures. It has no live access to the development Worker.
+Run `npm run dev:ai` at the project root to opt into the pilot. This starts [the editor](../README.md#run-the-editor) on `http://127.0.0.1:5173`. The sign-in button runs on the Worker origin `http://127.0.0.1:18787`, so the Google web client must allow that exact JavaScript origin. Keep its audience in testing mode. The default development server and the files in `dist/` leave the pilot off. The Playwright preview of `tmp/browser-build/` on port 4180 uses intercepted fixtures. It has no live access to the development Worker.
 
 ## Browser contract
 

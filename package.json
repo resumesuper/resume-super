@@ -5,12 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:ai": "vite --mode pilot",
     "build": "tsc --noEmit && vite build",
+    "build:test": "npm run build && vite build --mode test --outDir tmp/browser-build",
     "preview": "vite preview",
-    "test": "npm run build && playwright test",
+    "test": "npm run build:test && playwright test",
     "format": "prettier --write src tests scripts index.html editor/index.html vite.config.ts playwright*.config.ts",
     "format:check": "prettier --check src tests scripts index.html editor/index.html vite.config.ts playwright*.config.ts",
-    "test:engines": "npm run build && node scripts/test-engines.mjs",
+    "test:engines": "npm run build:test && node scripts/test-engines.mjs",
     "verify": "npm run format:check && npm test && node scripts/test-engines.mjs",
     "measure": "npm run build && node scripts/measure.mjs",
     "previews": "node scripts/previews.mjs"

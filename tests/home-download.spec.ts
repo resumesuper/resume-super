@@ -202,8 +202,23 @@ for (const phone of [false, true]) {
   })
 }
 
-// The preview origin enables the AI pilot. Serve only the built files at
-// a different origin to exercise the standalone editor without a network.
+// Serve the standalone build instead of the separate AI fixture build.
+test('static build stays standalone even on the pilot and preview origins', async ({ page }) => {
+  for (const origin of ['http://127.0.0.1:5173', 'http://127.0.0.1:4180']) {
+    await page.route('**/*', async (route) => {
+      const url = new URL(route.request().url())
+      expect(url.origin).toBe(origin)
+      const path = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname
+      await route.fulfill({ path: 'dist' + path })
+    })
+    await page.goto(origin + '/dashboard/?account=1')
+    await expect(page.locator('.desk-new')).toBeVisible()
+    await expect(page.locator('#ai-access')).toBeHidden()
+    await expect(page.locator('#ai-account, iframe')).toHaveCount(0)
+    await page.unrouteAll({ behavior: 'wait' })
+  }
+})
+
 const site = 'https://resumesuper.test'
 async function staticSite(route: Route) {
   const request = route.request()

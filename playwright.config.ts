@@ -10,7 +10,7 @@ export default defineConfig({
     viewport: { width: 1440, height: 980 },
   },
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4180 --strictPort',
+    command: 'npm run preview -- --outDir tmp/browser-build --host 127.0.0.1 --port 4180 --strictPort',
     url: 'http://127.0.0.1:4180',
   },
 })

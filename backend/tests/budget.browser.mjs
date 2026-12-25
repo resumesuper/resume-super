@@ -32,7 +32,11 @@ function hold(bullet) {
 }
 
 async function editor(t) {
-  const server = await preview({ root: '..', preview: { host: '127.0.0.1', port: 4180, strictPort: true } })
+  const server = await preview({
+    root: '..',
+    build: { outDir: 'tmp/browser-build' },
+    preview: { host: '127.0.0.1', port: 4180, strictPort: true },
+  })
   t.after(() => server.close())
   const { mf, status, calls, outputs, usages } = await sandbox(t, { appOrigin })
   const token = await credential('fictional-writer')
