@@ -1,0 +1,19 @@
+# Allow only the files required to compile and serve the static editor.
+**
+!LICENSE
+!package.json
+!package-lock.json
+!tsconfig.json
+!vite.config.ts
+!index.html
+!editor/
+!editor/index.html
+!src/
+!src/**
+!public/
+!public/**
+!deploy/
+!deploy/Caddyfile
+**/.env*
+**/.dev.vars*
+**/.DS_Store
