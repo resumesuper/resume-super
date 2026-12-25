@@ -10,6 +10,7 @@ import { unzipSync, zipSync } from 'fflate'
 const git = (...args) => execFileSync('git', args, { maxBuffer: 128 * 1024 * 1024 })
 assert.equal(git('status', '--porcelain', '--untracked-files=no').length, 0, 'Commit tracked edits first')
 const commit = git('rev-parse', 'HEAD').toString().trim()
+const mtime = new Date(Number(git('show', '-s', '--format=%ct', commit)) * 1000)
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version
 assert.match(version, /^\d+\.\d+\.\d+$/)
 const name = 'resumesuper-' + version
@@ -25,7 +26,9 @@ function save(suffix, bytes) {
 }
 
 try {
-  const archive = git('archive', '--format=zip', '--prefix=' + name + '/', commit + '^{tree}')
+  // Both ZIPs use the commit time, so repeating a local build doesn't change
+  // their checksums just because the clock advanced.
+  const archive = git('archive', '--format=zip', '--prefix=' + name + '/', commit)
   for (const [path, data] of Object.entries(unzipSync(archive))) {
     if (path.endsWith('/')) continue
     assert.ok(path.startsWith(name + '/') && !path.split('/').includes('..'))
@@ -56,7 +59,7 @@ try {
   assert.deepEqual(site['third-party-notices.txt'], readFileSync(join(cwd, 'public/third-party-notices.txt')))
   mkdirSync(output, { recursive: true })
   save('source', archive)
-  save('static', zipSync(site, { level: 6 }))
+  save('static', zipSync(site, { level: 6, mtime }))
   writeFileSync(join(output, 'SHA256SUMS'), checksums.join('\n') + '\n')
   console.log('Local archives for ' + commit + ' in ' + output)
 } finally {
