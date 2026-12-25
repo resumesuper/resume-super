@@ -1,6 +1,6 @@
 # ResumeSuper AI API
 
-This optional Worker supports the [six local pilot features](../README.md#optional-ai-tools). It verifies a Google ID token and holds one credit before calling Workers AI. Only a result that passes validation consumes that credit. The editor, draft storage, exports and manual alternatives work without it. There is no public route. Generating a result requires an explicit user action.
+This optional Worker supports the [six local pilot features](../docs/GUIDE.md#optional-ai-tools). It verifies a Google ID token and holds one credit before calling Workers AI. Only a result that passes validation consumes that credit. The editor, draft storage, exports and manual alternatives work without it. There is no public route. Generating a result requires an explicit user action.
 
 ## Verify locally
 

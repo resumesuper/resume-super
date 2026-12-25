@@ -1,8 +1,12 @@
 # ResumeSuper development handoff
 
+## Local release preparation
+
+Follow the [release procedure](docs/RELEASE.md) and [current verification record](docs/product/DELIVERY.md). MIT is the selected license. Preserve Git history. The default server and standalone files have AI off. Only the explicit pilot and isolated fixture builds expose sign-in. No publication, remote changes, deployment, spending or outreach is authorized. The briefs below describe earlier development.
+
 ## Engineering, community and craft
 
-The owner reopened the catalog after the editor work. Keep all 103 layouts, the original IDs and the [nine collections](README.md#choose-a-format-for-your-work). Compare designs using the same resume, including the placement of dates, titles, sections and supporting information. Preserve both languages, both document types and both PDF choices. See the [checks and limits](docs/product/DELIVERY.md#engineering-community-and-craft).
+The owner reopened the catalog after the editor work. Keep all 103 layouts, the original IDs and the [nine collections](docs/GUIDE.md#choose-a-format-for-your-work). Compare designs using the same resume, including the placement of dates, titles, sections and supporting information. Preserve both languages, both document types and both PDF choices. See the [checks and limits](docs/product/DELIVERY.md#engineering-community-and-craft).
 
 ## Application walkthrough
 
@@ -28,7 +32,7 @@ Use the [audit and release checklist](docs/product/UX-AUDIT.md) and [current mea
 
 ## Optional AI pilot
 
-The [six AI actions](README.md#optional-ai-tools) are integrated into local development. The homepage includes a fictional interactive example. **Tailor my resume** connects a reviewed posting to an independent copy and PDF. Guests can finish every step with private edits. **Sign in for AI** in My documents or the editor only checks the allowance. Generation needs separate confirmation each time. Rewrite consent includes one possible automatic retry with identical text. The three daily credits cover validated results. Each model call, including a retry, needs its own reservation against the [9,000-Neuron shared daily budget and per-account limits](backend/README.md#free-tier-controls). Keep the Worker on the dedicated Free account. The earlier briefs below describe the offline baseline.
+The [six AI actions](docs/GUIDE.md#optional-ai-tools) are integrated into local development. The homepage includes a fictional interactive example. **Tailor my resume** connects a reviewed posting to an independent copy and PDF. Guests can finish every step with private edits. **Sign in for AI** in My documents or the editor only checks the allowance. Generation needs separate confirmation each time. Rewrite consent includes one possible automatic retry with identical text. The three daily credits cover validated results. Each model call, including a retry, needs its own reservation against the [9,000-Neuron shared daily budget and per-account limits](backend/README.md#free-tier-controls). Keep the Worker on the dedicated Free account. The earlier briefs below describe the offline baseline.
 
 Keep documents, files, answers, private notes and searches local. **Match with AI** can send up to five reviewed requirements and twelve selected examples after explicit consent. Return only references to those lines or a gap. **Rewrite with AI** may separately share one editable bullet and optional requirement after the writer explicitly consents to that request. The Worker gives the model the reviewed bullet or one sentence from it and up to six words shared with the requirement. Keep the Before/After comparison and approval local. A separate job analysis may send a reviewed posting excerpt. A confirmed public Greenhouse, Lever or SmartRecruiters lookup sends the company and job ID to that board and never starts inference. Keep private credentials outside the checkout and the [Worker](backend/README.md) on the dedicated Free account. See the [tracker](docs/product/AI.md) and [verification record](docs/product/DELIVERY.md#contextual-ai-tailor-mvp) before extending the pilot. Public hosting, payments and release remain on hold.
 
@@ -40,7 +44,7 @@ Extend the `c22bbe3` catalog from 40 to 82 designs. Build seven new layouts each
 - **Write.** Let applicants begin with relevant sections such as publications, credits and board appointments. Offer optional project thumbnails across portfolio designs, with explicit inclusion in profile copies. Preserve existing drafts, links, hidden material, and all previous templates.
 - **Export and check.** Preserve both PDF styles, browser print, long text, links and section order. Keep per-route startup JavaScript below 50,000 bytes gzip and load optional work on demand. Run the [validation protocol](docs/product/VALIDATION.md), `npm run measure` and `npm run verify` sequentially. Record what was actually tested.
 
-The [delivery record](docs/product/DELIVERY.md#specialized-collections) and [browsing guide](README.md#choose-a-format-for-your-work) describe the implemented scope. Keep future additions subject to the same visual, content, export and performance checks. User observation remains open.
+The [delivery record](docs/product/DELIVERY.md#specialized-collections) and [browsing guide](docs/GUIDE.md#choose-a-format-for-your-work) describe the implemented scope. Keep future additions subject to the same visual, content, export and performance checks. User observation remains open.
 
 ## Creative Collection
 
@@ -51,7 +55,7 @@ Starting from `c514f98`, make choosing a layout a reason to use ResumeSuper. Gro
 - **Two PDF choices, one draft.** Keep the quick download for the chosen design. Offer a standard single-column resume from the same visible text and links, without pictures or decorative elements. Give matching and standalone letters the same choice. Respect paper size, filenames, sample review, print fallback and keyboard return. Leave the design, content, undo history and saved versions intact. Avoid screening guarantees.
 - **Acceptance.** Inspect the rendered collection. Exercise A4 and US Letter, short and long content, links, hidden details, failure paths, reload and backup. Check the 50,000-byte default JavaScript budget. Run `npm run measure` and `npm run verify` sequentially and record the actual [results](docs/product/DELIVERY.md#creative-collection). Keep all work local.
 
-Implemented locally. Open the [Creative Collection](http://127.0.0.1:5173/#creative) or the [project image guide](README.md#creative-collection). The [verification record](docs/product/DELIVERY.md#creative-collection) separates automated checks from pending applicant sessions.
+Implemented locally. Open the [Creative Collection](http://127.0.0.1:5173/#creative) or the [project image guide](docs/GUIDE.md#creative-collection). The [verification record](docs/product/DELIVERY.md#creative-collection) separates automated checks from pending applicant sessions.
 
 ## Three flagship experiences
 
@@ -63,7 +67,7 @@ Start from `35155c5`. Deliver one local journey across the homepage, dashboard a
 
 Use the [shared interface guide](docs/product/DESIGN.md), English and Indonesian, keyboard, narrow screens and reduced motion. Load new work on demand. Check the 50,000 gzip byte default startup script budget. Run isolated browser flows, inspect rendered screenshots, run `npm run measure` and `npm run verify` sequentially, and record results and limits. No public launch, marketing, licensing or donations.
 
-Implemented locally in English and Indonesian. The 103 designs support 63 profession starts across 12 fields. See the [guided paths](README.md#three-ways-to-get-started), [automated evidence and limitations](docs/product/DELIVERY.md#three-flagship-experiences) and [applicant observation tasks](docs/product/VALIDATION.md#three-flagship-experiences). Suggestions use local wording rules. Public launch and any optional model integration remain outside this assignment.
+Implemented locally in English and Indonesian. The 103 designs support 63 profession starts across 12 fields. See the [guided paths](docs/GUIDE.md#three-ways-to-get-started), [automated evidence and limitations](docs/product/DELIVERY.md#three-flagship-experiences) and [applicant observation tasks](docs/product/VALIDATION.md#three-flagship-experiences). Suggestions use local wording rules. Public launch and any optional model integration remain outside this assignment.
 
 ## Interface redesign
 
@@ -108,7 +112,7 @@ The [delivery record](docs/product/DELIVERY.md) covers current and earlier check
 
 For phase six, prepare to use the [homepage observation guide](docs/product/VALIDATION.md#homepage-observation-guide) and applicant tasks A–C. Distinguish the [direct editor baseline](docs/product/VALIDATION.md#phase-four-observation-guide), first impressions and timed homepage tasks. The five scripted walkthroughs used fictional applications. Real applicants, on-screen keyboards on physical phones, screen readers and release gates still need independent evidence. No outreach or publication is authorized.
 
-Keep comparisons temporary, writing suggestions optional and old documents readable. Recheck browser Back after leaving an open comparison, delayed file tools after cancellation and concurrent changes during recovery. The [editor guide](README.md#tailor-and-check-a-resume) gives the steps.
+Keep comparisons temporary, writing suggestions optional and old documents readable. Recheck browser Back after leaving an open comparison, delayed file tools after cancellation and concurrent changes during recovery. The [editor guide](docs/GUIDE.md#tailor-and-check-a-resume) gives the steps.
 
 Protect the first application, second copy and browser transfer as the editor evolves. Check all 103 designs with both paper sizes and three document lengths. Check the resume and letter separately, including Word reflow, formatted links, language switching, import review, previous versions and categorized saved content. Treat the original brief below as historical context.
 

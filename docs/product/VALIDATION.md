@@ -223,7 +223,8 @@ For public pages, use [Core Web Vitals](https://web.dev/articles/vitals) as fiel
 
 - [x] [Editor 2.1](DELIVERY.md#editor-21) passed automated verification after the [original freeze](DELIVERY.md#approved-feature-freeze). The [standalone checks](../../tests/home-download.spec.ts) exported PDFs, tailored a copy, reopened the unchanged original and restored an editable backup without a backend.
 - [ ] **For hosting**, get the owner's approval for the host and any cost. Serve [the static build](../../README.md#verify-changes) at a stable address. Check that the editor opens directly, a fictional draft survives a reload and its downloaded PDF looks right.
-- [ ] **For open source**, review asset and dependency notices and the setup instructions. Get the owner's license choice and approval to publish the repository.
+- [x] **For local preparation**, apply the owner’s MIT license, review assets and bundled notices, and document setup, private reporting and [packaging](../RELEASE.md).
+- [ ] **For publication**, obtain approval for the repository and publication. Preserve the chosen history, enable GitHub private reporting and confirm the [remaining checks](../RELEASE.md#before-going-public).
 
 Hold the affected release for lost writing, exposed personal information, incorrect or broken exports, or blocked keyboard or touch tasks. Fix the problem and repeat the affected check.
 

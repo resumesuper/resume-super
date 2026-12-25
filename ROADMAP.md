@@ -1,6 +1,10 @@
 # ResumeSuper product roadmap
 
-## Current decision · 24 December 2026
+## Current focus · 25 December 2026
+
+Prepare the [first standalone release](docs/RELEASE.md) under the [MIT license](LICENSE). Keep the default editor independent of accounts and services. Prioritize data recovery, accessible editing, output correctness and installation reports. New designs, hosted AI and a public deployment are outside this release.
+
+## Catalog decision · 24 December 2026
 
 **103 free templates.** After the [editor refinement](docs/product/DELIVERY.md#editor-21), the owner reopened the catalog. The [latest additions](docs/product/DELIVERY.md#engineering-community-and-craft) cover engineering, community work and skilled trades. Keep existing drafts and the first application flow intact. Hosted AI remains separate.
 
@@ -8,7 +12,7 @@ Follow the [short release checklist](docs/product/VALIDATION.md#go-or-hold). Ski
 
 ## Specialized collections
 
-The [specialized collections](ULTRA.md#specialized-collections) bring the catalog to 103 free designs. Each of the nine fields has seven layouts and a suggested starting outline. [Browse the formats](README.md#choose-a-format-for-your-work) or see [verification and limits](docs/product/DELIVERY.md#specialized-collections).
+The [specialized collections](ULTRA.md#specialized-collections) bring the catalog to 103 free designs. Each of the nine fields has seven layouts and a suggested starting outline. [Browse the formats](docs/GUIDE.md#choose-a-format-for-your-work) or see [verification and limits](docs/product/DELIVERY.md#specialized-collections).
 
 | Collection | What the applicant can emphasize |
 |---|---|
@@ -53,7 +57,7 @@ Try [Guide me](http://127.0.0.1:5173/dashboard/?guide=1), [Template studio](http
 
 The [journey audit](docs/product/UX-AUDIT.md) covers the full application, including interrupted setup and AI practice. The next product decision depends on observed first and second applications in English and Indonesian.
 
-The [six optional AI actions](README.md#optional-ai-tools) are available in local development. The [ResumeSuper AI example](http://127.0.0.1:5173/#ai) and **Tailor my resume** lead from one posting to an independent copy and PDF. Guests can compare and edit privately. Direct sign-in, the shared allowance, job analysis, [matching reviewed examples](docs/product/AI-RESEARCH.md#contextual-matching-on-unseen-jobs) and consent for individual rewrites are integrated. Next, [observe real applicants](docs/product/VALIDATION.md#guided-tailoring-and-sign-in) and assess missed claims and rejected improvements on [unseen bilingual examples](docs/product/AI-RESEARCH.md#bilingual-rewrite-checks). The [tracker](docs/product/AI.md) records remaining decisions. Public hosting and payments stay on hold.
+The [six optional AI actions](docs/GUIDE.md#optional-ai-tools) are available in local development. The [ResumeSuper AI example](http://127.0.0.1:5173/#ai) and **Tailor my resume** lead from one posting to an independent copy and PDF. Guests can compare and edit privately. Direct sign-in, the shared allowance, job analysis, [matching reviewed examples](docs/product/AI-RESEARCH.md#contextual-matching-on-unseen-jobs) and consent for individual rewrites are integrated. Next, [observe real applicants](docs/product/VALIDATION.md#guided-tailoring-and-sign-in) and assess missed claims and rejected improvements on [unseen bilingual examples](docs/product/AI-RESEARCH.md#bilingual-rewrite-checks). The [tracker](docs/product/AI.md) records remaining decisions. Public hosting and payments stay on hold.
 
 ## Shared interface design
 

@@ -1,10 +1,10 @@
 # Guest and signed-in journeys
 
-[Feature tracker](AI.md) · [Research and costs](AI-RESEARCH.md) · [Current app](../../README.md#three-ways-to-get-started) · [Delivery](DELIVERY.md#guest-flow-audit)
+[Feature tracker](AI.md) · [Research and costs](AI-RESEARCH.md) · [Current app](../GUIDE.md#three-ways-to-get-started) · [Delivery](DELIVERY.md#guest-flow-audit)
 
 **Decision · 21 December 2026.** Everyone gets the full local workflow. **Every live AI action requires a signed-in account.** Offer extra help where a writer gets stuck, with the existing action still visible. Signing in alone checks the allowance. It never starts generation, shares a document or changes a draft.
 
-The [local pilot](../../README.md#optional-ai-tools) uses a Google ID token and a shared allowance of three credits per UTC day. Writers can review, redact and share selected examples for matching or a single bullet with an optional job requirement for rewriting. Each request needs explicit consent. A public Greenhouse, Lever or SmartRecruiters lookup and job excerpt analysis are separate requests. Letter text, surrounding fields, typed answers, search terms and files stay on-device. See the [tracker](AI.md) for current status. There is no public deployment.
+The [local pilot](../GUIDE.md#optional-ai-tools) uses a Google ID token and a shared allowance of three credits per UTC day. Writers can review, redact and share selected examples for matching or a single bullet with an optional job requirement for rewriting. Each request needs explicit consent. A public Greenhouse, Lever or SmartRecruiters lookup and job excerpt analysis are separate requests. Letter text, surrounding fields, typed answers, search terms and files stay on-device. See the [tracker](AI.md) for current status. There is no public deployment.
 
 ## Feature freeze
 
@@ -29,7 +29,7 @@ The [feature tracker](AI.md) records what is implemented. Guests can finish with
 | Existing surface | Guest and signed-in baseline | Optional signed-in addition |
 |---|---|---|
 | Home, setup and My documents | Start blank, import, start guided, try a profession, practice with the interactive example, open existing work or return to editing. | The homepage links to the account dialog. **Sign in for AI** and **AI account** are separate from **My profile**, which points to a local source resume. |
-| Tailor my resume | Paste a posting or confirm a [supported import](../../README.md#tailor-my-resume). Compare full examples on the device, choose or write an example and review an independent copy with a choice of PDF layouts. | F02 labels quoted requirements. F06 compares selected evidence. F05 rewrites one reviewed bullet. Each runs independently. |
+| Tailor my resume | Paste a posting or confirm a [supported import](../GUIDE.md#tailor-my-resume). Compare full examples on the device, choose or write an example and review an independent copy with a choice of PDF layouts. | F02 labels quoted requirements. F06 compares selected evidence. F05 rewrites one reviewed bullet. Each runs independently. |
 | Homepage examples and dashboard layout guides | Browse fictional applications, enlarge a resume or letter guide and choose a layout without creating a draft. | Keep browsing local. Carry a chosen profession into Guide me. Use F01 there only if requested. Never turn a sample applicant’s details into suggested personal claims. |
 | Guide me → Goal and Experience | Choose a role or skip. Describe paid work, family work, a project, volunteering or study. The live page follows the writer. | **Ask AI for a question** at the optional follow-up, after the writer has tried describing a task. Keep the six-part sequence and existing preview. See F01 below. |
 | Guide me → wording, Education, Skills, Contact and Review | Confirm the printable wording and bullet count. Review after one entry or continue to education, skills and contact. A study-only start can skip experience. | Reuse a question about a class project if requested. No inferred skills, contact analysis, mandatory answer or automatic rewrite. |

@@ -8,7 +8,7 @@ The near-term goal is for a new applicant to finish a correct PDF and safely reu
 
 ## Engineering, community and craft
 
-**Catalog.** The [gallery](../../README.md#choose-a-format-for-your-work) has 103 free layouts, with 61 single-column and 42 two-column options. The first 82 retained their IDs, names, order in the editor, accent colors, fields and column settings. New drafts can start with relevant headings. Applying a layout to a saved resume keeps its existing sections and text.
+**Catalog.** The [gallery](../GUIDE.md#choose-a-format-for-your-work) has 103 free layouts, with 61 single-column and 42 two-column options. The first 82 retained their IDs, names, order in the editor, accent colors, fields and column settings. New drafts can start with relevant headings. Applying a layout to a saved resume keeps its existing sections and text.
 
 | Collection | Seven layouts | Example of how the page changes |
 |---|---|---|
@@ -227,7 +227,7 @@ The checks used fictional data and emulated phones. Sign-in and AI were simulate
 
 ## ResumeSuper AI in English and Indonesian
 
-[ResumeSuper AI](http://127.0.0.1:5173/#ai) keeps the same name in both languages. **See how it works** (**Lihat cara kerjanya**) opens a prewritten example with no AI requests or credit use. **Tailor my resume** (**Sesuaikan CV saya**) opens [the personal workflow](../../README.md#tailor-my-resume). It keeps the original intact. Comparing on the device and downloading a copy remain available without signing in.
+[ResumeSuper AI](http://127.0.0.1:5173/#ai) keeps the same name in both languages. **See how it works** (**Lihat cara kerjanya**) opens a prewritten example with no AI requests or credit use. **Tailor my resume** (**Sesuaikan CV saya**) opens [the personal workflow](../GUIDE.md#tailor-my-resume). It keeps the original intact. Comparing on the device and downloading a copy remain available without signing in.
 
 The longer name initially pushed My documents past the edge of the header on small laptops. The compact menu now applies through 1100px. The feature tiles also leave more room for the name at 651px. The [regression checks](../../tests/home-ai.spec.ts) cover language changes, keyboard and touch access, and layout at eight widths. An isolated Chrome check sampled both languages at 21 widths between 320 and 1920 CSS pixels.
 
@@ -420,7 +420,7 @@ Deferring editing code keeps the dashboard within budget and adds a request befo
 
 ## Job link to PDF
 
-**Import.** [Tailor for a job](../../README.md#tailor-my-resume) accepts a description or public Greenhouse, Lever or SmartRecruiters link. Loading a job and accepting its editable preview are separate actions. A live check from the local build in an isolated Chrome profile loaded one listing each from Lever US, Lever EU, SmartRecruiters and Greenhouse EU. The four descriptions ranged from 2,262 to 6,502 characters and each reached local comparison. Board access varies by listing. The [import tests](../../tests/ai-import.spec.ts) use simulated responses to check unsupported links, dropped tracking data, expired posts and failures without losing existing text. Paste remains available.
+**Import.** [Tailor for a job](../GUIDE.md#tailor-my-resume) accepts a description or public Greenhouse, Lever or SmartRecruiters link. Loading a job and accepting its editable preview are separate actions. A live check from the local build in an isolated Chrome profile loaded one listing each from Lever US, Lever EU, SmartRecruiters and Greenhouse EU. The four descriptions ranged from 2,262 to 6,502 characters and each reached local comparison. Board access varies by listing. The [import tests](../../tests/ai-import.spec.ts) use simulated responses to check unsupported links, dropped tracking data, expired posts and failures without losing existing text. Paste remains available.
 
 **Matching.** A writer can shorten a long excerpt on the device after redacting it. The local matcher uses the quoted requirement and visible examples. It distinguishes common tasks and tools across languages, flags submission instructions and explains the proposed match. See [bilingual results and limitations](AI-RESEARCH.md#bilingual-matching-trials). A person still checks each suggestion. A missing example can be skipped or added manually to a visible entry.
 
@@ -446,7 +446,7 @@ The pilot keeps three validated results per account, ten starts per account, req
 
 ## Rewrite quality and credits
 
-The [local pilot](../../README.md#optional-ai-tools) shares three result credits per verified account across all five AI actions each UTC day. The [Worker](../../backend/src/api.ts) holds a credit before inference and charges it only after validation. A rejected response, provider error or timeout releases the hold. Choosing **Keep original** after a valid proposal still uses one credit. If the client loses the connection after settlement, check the balance again. The [ledger](../../backend/src/budget.ts) expires abandoned holds after 45 seconds. Earlier attempts stay counted until the next reset.
+The [local pilot](../GUIDE.md#optional-ai-tools) shares three result credits per verified account across all five AI actions each UTC day. The [Worker](../../backend/src/api.ts) holds a credit before inference and charges it only after validation. A rejected response, provider error or timeout releases the hold. Choosing **Keep original** after a valid proposal still uses one credit. If the client loses the connection after settlement, check the balance again. The [ledger](../../backend/src/budget.ts) expires abandoned holds after 45 seconds. Earlier attempts stay counted until the next reset.
 
 **Earlier abuse controls.** This version limited model starts to ten per account and 800 overall per day. The [shared AI budget](#shared-ai-budget) supersedes the 800-call limit. Duplicate submissions cannot trigger another call. No paid fallback, public endpoint or billing change was added.
 
@@ -496,7 +496,7 @@ These responsibilities describe how work is divided during development sessions.
 
 ## Specialized collections
 
-The [brief](../../ULTRA.md#specialized-collections) extends `c22bbe3` to **82 free designs**. The [browsing guide](../../README.md#choose-a-format-for-your-work) links to all six collections. There are 49 single-column and 33 two-column layouts. The 63 profession starts remain a separate way to get started.
+The [brief](../../ULTRA.md#specialized-collections) extends `c22bbe3` to **82 free designs**. The [browsing guide](../GUIDE.md#choose-a-format-for-your-work) links to all six collections. There are 49 single-column and 33 two-column layouts. The 63 profession starts remain a separate way to get started.
 
 - **Discovery.** Seven new compositions each for editorial work, portfolios, academia, executives, international applications and entertainment. Each collection has a direct link, a short explanation and seven original examples. The separate two-page comparison holds the content constant. All 82 comparison images decoded at 794 × 1123 and passed through the correct design IDs in both positions in an isolated Chrome run.
 - **Writing.** Fresh starts offer an outline with relevant headings. Inline edits to headings refresh prompts and accessible labels. General interview answers keep general section names. An existing draft retains its sections when changing styles. The picker searches layout information only and builds personal previews as needed. Blank setup uses local guides. The 168 new resume and letter guides decoded in English and Indonesian.
@@ -585,7 +585,7 @@ The final `npm run verify` for `2ad2fa8` passed formatting, type checking, the p
 
 ## AI editor integration
 
-The initial integration offered [four optional actions](../../README.md#optional-ai-tools) locally in English and Indonesian. The [tracker](AI.md) distinguishes what can be tried today from the remaining applicant studies. Editing, applying a design, creating copies and exporting work without a Worker or an account.
+The initial integration offered [four optional actions](../GUIDE.md#optional-ai-tools) locally in English and Indonesian. The [tracker](AI.md) distinguishes what can be tried today from the remaining applicant studies. Editing, applying a design, creating copies and exporting work without a Worker or an account.
 
 - **F01 · Coaching.** Guide me and Writing help share a choice of eight local prompts and a signed-in request for two questions. Answers stay on the device. In the editor, review a detail before appending it and undo the change in one step.
 - **F02 · Tailoring.** My profile and Review accept a pasted posting or a separately requested public Greenhouse lookup. Choose one role or highlight a passage. The local comparison and the AI preview are separate. Generate sends only the reviewed excerpt and language. The Worker resolves quoted lines from the source. The browser suggests possible supporting lines, including a small English–Indonesian vocabulary. My profile previews exclusions and offers an undo before creating a copy.
@@ -647,7 +647,7 @@ This is documentation only. Checks covered 22 unique tracker IDs, local links, t
 
 ## Three flagship experiences
 
-The [brief](../../ULTRA.md#three-flagship-experiences) began at `35155c5`. The integrated build is `6242ae4`. [Local entry points and instructions](../../README.md#three-ways-to-get-started) cover English and Indonesian.
+The [brief](../../ULTRA.md#three-flagship-experiences) began at `35155c5`. The integrated build is `6242ae4`. [Local entry points and instructions](../GUIDE.md#three-ways-to-get-started) cover English and Indonesian.
 
 | Path | Implementation | Boundary |
 |---|---|---|
@@ -915,7 +915,7 @@ From `bfa8e0f`, the [phase four brief](../../ULTRA.md) and roadmap (`1f36dd1`) o
 
 ## Phase three · Earlier build at `bfa8e0f`
 
-The four [phase three improvements](../../ULTRA.md) and editor refinement are available locally. From `6f8993d`, the commits cover scope (`6d73714`), portable design settings (`ee32960`), first use (`3dcd2b5`), templates and export (`9e21ceb`), writing help (`ede3cdc`), review and job comparison (`c572a22`) and regression tests (`edd1a9d`). See [how to use the tools](../../README.md#tailor-and-check-a-resume).
+The four [phase three improvements](../../ULTRA.md) and editor refinement are available locally. From `6f8993d`, the commits cover scope (`6d73714`), portable design settings (`ee32960`), first use (`3dcd2b5`), templates and export (`9e21ceb`), writing help (`ede3cdc`), review and job comparison (`c572a22`) and regression tests (`edd1a9d`). See [how to use the tools](../GUIDE.md#tailor-and-check-a-resume).
 
 | Area | What changed | Checks and findings |
 |---|---|---|

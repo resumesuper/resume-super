@@ -2,7 +2,7 @@
 
 [Guest and signed-in journeys](AI-FLOWS.md) · [Research, costs and test cases](AI-RESEARCH.md) · [Roadmap](../../ROADMAP.md) · [Delivery](DELIVERY.md#first-and-second-applications)
 
-**21 December 2026 · Local pilot.** [Six AI actions](../../README.md#optional-ai-tools) use a local Worker and remote inference on Workers Free. Only generation requires Google sign-in. Guests keep all designs, writing help, job comparison, practice, manual letter planning, backups and exports. No public endpoint or billing was enabled.
+**21 December 2026 · Local pilot.** [Six AI actions](../GUIDE.md#optional-ai-tools) use a local Worker and remote inference on Workers Free. Only generation requires Google sign-in. Guests keep all designs, writing help, job comparison, practice, manual letter planning, backups and exports. No public endpoint or billing was enabled.
 
 ## What to try first
 
