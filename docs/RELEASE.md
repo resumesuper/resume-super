@@ -30,7 +30,7 @@ In that directory, run `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c S
 
 ## Before going public
 
-- The owner selected MIT, retained the existing history and chose GitHub private vulnerability reporting. Publication, the repository destination and any hosting still require separate approval.
+- Confirm approval for publication and the repository destination. Check the [MIT license](../LICENSE), third-party notices and complete Git history, including author metadata.
 - At repository setup, [enable private vulnerability reporting](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/configuring-private-vulnerability-reporting-for-a-repository) and verify the reporting route described in [SECURITY.md](../SECURITY.md). Confirm that maintainers receive notifications.
 - Confirm repository permissions, review the first hosted CI run and verify the issue forms. Replace the pre-release status in the changelog and link to the actual repository and license in both homepage languages once those destinations exist. Update the homepage test alongside that change.
 - Treat hosting, donations, external announcements and running a public AI service as separate decisions. Repository availability does not require any of them.

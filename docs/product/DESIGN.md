@@ -2,11 +2,11 @@
 
 Use the same controls from the first visit through export. The resume is a separate document. Its paper size, type, margins and colors belong to the applicant.
 
-## Hierarchy during the feature freeze
+## Page hierarchy
 
-Use the [decision log](REFINEMENT.md) and [regression tests](../../tests/refine-editor.spec.ts) when changing the first screen or editor.
+Check [editor regressions](../../tests/refine-editor.spec.ts) when changing the first screen or editor.
 
-- Give the page the most room. Lead with **Create my resume** for a new visitor and **Continue editing** for someone with saved work. Keep the local storage note next to these actions. Give ResumeSuper AI its own example and a direct link in the navigation. Keep secondary links in Resources. See the [homepage decision log](HOMEPAGE.md).
+- Give the page the most room. Lead with **Create my resume** for a new visitor and **Continue editing** for someone with saved work. Keep the local storage note next to these actions. Give ResumeSuper AI its own example and a direct link in the navigation. Keep secondary links in Resources.
 - Adapt to the work already present. An empty library starts with writing or guidance. A populated library prioritizes finding and opening a document. Show a storage problem in place of any assurance that saving works.
 - Ask for an order of sections before secondary setup actions. Use the same order on screen and in the DOM. Keep the chosen design editable. After guided approval, only ask for a name when it is blank.
 - Start with Content, Design and Actions. Let the writer pin Actions when there is room. Keep the current hint dismissible and recoverable. Offer help on the active bullet outside the printable page. Label the destination of a rewrite and keep private edits available before sign-in.
@@ -20,7 +20,7 @@ Keep the original [homepage](../../src/home/home.css) styling. Frame a stack of 
 
 Show Jamie Lee choosing a design, writing on the page, previewing the resume and downloading a PDF. Play the [walkthrough](../../src/home/demo.ts) once as it enters view. Keep the frame, playback controls and start link steady as the scene changes. Offer pause, resume and replay. With reduced motion, wait for the visitor to choose Play and show four still illustrations. Keep typing in the editor. The illustrated download leaves the visitor’s files untouched.
 
-Keep the document, headings, examples and start controls independent of the decorative artwork. Preserve the local style, field and template choices. Use links to reveal one example at a time with an addressable fragment, keyboard focus on the heading and browser history. Keep the chosen sheet still until the visitor selects another. Respect the system motion preference. Let the waves settle after scrolling and keep them still with reduced motion. See the [observation guide](VALIDATION.md#homepage-observation-guide) for the remaining usability questions.
+Keep the document, headings, examples and start controls independent of the decorative artwork. Preserve the local style, field and template choices. Use links to reveal one example at a time with an addressable fragment, keyboard focus on the heading and browser history. Keep the chosen sheet still until the visitor selects another. Respect the system motion preference. Let the waves settle after scrolling and keep them still with reduced motion.
 
 ## Shared styles
 
@@ -52,7 +52,7 @@ The mark identifies where assistance is available. It does not indicate that a r
 ## Template selection
 
 - **Scale.** Measure blank guides with the [editor layout](../../src/layout.ts) at the default type size and margins. Scale the whole sheet for a thumbnail. Keep the picker controls visible as the design list scrolls. When trying a template, fit the first page beneath the comparison controls. Offer **Actual size** and **Fit page** independently of the applicant’s editing zoom. Keep prompts out of drafts and exports.
-- **Browse by field.** Use the same [six field names](../../src/specialty-filter.ts) on the homepage, dashboard, in the studio and in the editor. Each field has a distinct illustration and a pressed state on the homepage. Group these options under **By field** at every width. Keep **Skip template gallery** reachable in both row and grid views. Keep the applicant’s words out of template searches. In the picker, render personal thumbnails as cards become visible or receive focus. Show the first match when a filter excludes the current layout and clear the sample for no matches.
+- **Browse by field.** Use the same [nine field names](../../src/specialty-filter.ts) on the homepage, dashboard, in the studio and in the editor. Each field has a distinct illustration and a pressed state on the homepage. Group these options under **By field** at every width. Keep **Skip template gallery** reachable in both row and grid views. Keep the applicant’s words out of template searches. In the picker, render personal thumbnails as cards become visible or receive focus. Show the first match when a filter excludes the current layout and clear the sample for no matches.
 - **Relevant prompts.** Use [suggested sections](../../src/specialty.ts) only for a fresh start. Keep saved section titles during a design change. Keep general interview answers under ordinary section names. Refresh entry prompts and accessible names when an applicant renames a heading.
 - **Spacing.** Give related links a shared gap and equal target heights. With a draft, put **Continue editing** first and **New resume** second. Give **Import PDF or Word** and **Guide me** matching 44px minimum targets with 24px between them. Verify the [homepage actions](../../src/home/hero.css) after saving, trashing and restoring a draft, in both languages.
 - **Focus.** In dialogs where Close would receive focus by default, start on the title with `tabindex="-1" autofocus`. Focus the new title when replacing an open dialog’s content. Keep the outline exemption specific to static headings. Tab must visibly identify the current control. Preserve intentional destinations such as the field being edited or the starting choice in Template studio. Returning from a nested view should restore the control that launched it.
@@ -72,4 +72,4 @@ The mark identifies where assistance is available. It does not indicate that a r
 - A two-column sidebar groups sections by their displayed column. Resolve a dragged row by its ID because the saved list may interleave columns. Use the same document history for pointer and keyboard changes. Cancel temporary drag state before replacing the sidebar.
 - Keep the 50,000 gzip byte budget for default initial JavaScript. Count shared chunks and the modules for a populated dashboard. Report static language data separately. Measure first visits, typing and PDF export with `npm run measure`. Run `npm run verify` after it finishes. Both use port 4180.
 
-See the [interface checks](VALIDATION.md#interface-checks) and [latest results](DELIVERY.md#feature-freeze-review).
+See the [interface checks](VALIDATION.md#interface-checks) and [latest results](DELIVERY.md).

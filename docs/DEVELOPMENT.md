@@ -29,6 +29,8 @@ Vite builds static HTML, CSS and TypeScript. No backend is required. The app use
 
 ## Verify changes
 
+Use the [journey index](product/JOURNEYS.md) to find tests for a particular change. The [validation checklist](product/VALIDATION.md) covers manual checks and [pilot evaluation](product/AI.md) explains how to replay fictional job matches offline.
+
 Start with `npm ci` from the project root. Use `npm run dev` to run the editor on its [usual local address](../README.md#run-the-editor).
 
 ```sh

@@ -86,7 +86,7 @@ For long postings, highlight the relevant text and choose **Use selected text**.
 - Select **All**, **Resumes** or **Cover letters**. The **All** view groups matching letters with their resumes. With two or more documents in a view, search by title, name, role, subject or tag and sort by date or title. Choose **More → Edit tags** to label an application. You can add up to eight comma-separated tags of 30 characters each.
 - Select **New cover letter → Start a blank letter** to write without creating a resume. Or choose a resume under **Match a resume** to share its contact details, photo and design. A resume can have one matching letter. Selecting that resume again reopens its letter. Use [Cover letters](http://127.0.0.1:5173/dashboard/?letters) to find both kinds.
 - From a matching letter choose **More → Save letter as a separate copy** to give it its own contact details, design and history. A standalone copy leaves the original pair intact. Backups, tags and Trash apply to both parts of a pair. Only the active document goes into a PDF, Word or plain text download.
-- Choose **My documents** or the folder icon in the editor to return. A pending save must finish first. Resolve a conflict or download an emergency backup if prompted. The [journey review](product/JOURNEYS.md) covers the complete workflow.
+- Choose **My documents** or the folder icon in the editor to return. A pending save must finish first. Resolve a conflict or [download an emergency backup](#keep-and-recover-drafts) if prompted.
 
 ## Make a resume
 
