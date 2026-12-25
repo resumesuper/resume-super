@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { id } from './src/indonesian.ts'
 import { defineConfig, normalizePath } from 'vite'
 import { templates } from './src/catalog.ts'
@@ -15,6 +16,13 @@ export default defineConfig({
   // These two routes share one application shell, including the file dialogs
   // and the session that must finish saving before the user changes views.
   plugins: [
+    {
+      name: 'project-license',
+      generateBundle() {
+        const source = readFileSync(new URL('./LICENSE', import.meta.url))
+        this.emitFile({ type: 'asset', fileName: 'LICENSE.txt', source })
+      },
+    },
     {
       name: 'indonesian-copy',
       configureServer(server) {
