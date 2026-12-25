@@ -2,9 +2,28 @@
 
 [Roadmap](../../ROADMAP.md) · [M2 acceptance criteria](M2.md) · [Test protocol](VALIDATION.md)
 
-**24 December 2026 · Local development build**
+**25 December 2026 · Local release candidate**
 
 The near-term goal is for a new applicant to finish a correct PDF and safely reuse it for a second application. Engineering and UI/UX take priority. Public hosting, SEO, launch copy, donations and promotion are on hold. No public deployment or outreach has taken place.
+
+## Open-source preparation
+
+**Local only.** The owner chose [MIT](../../LICENSE), keeping the existing Git history and GitHub private vulnerability reporting. The [release procedure](../RELEASE.md) covers repository setup and approval still needed before publication. No remote, tag, hosted service or public release was created. The contributor copyright line uses “ResumeSuper contributors”.
+
+**What ships.** The [standalone app](../../README.md) needs no credentials. The pilot has a separate development command and the simulated AI build lives under `tmp/`. The source ZIP includes the optional Worker. The static ZIP and read-only [Compose service](../SELF-HOSTING.md) serve the editor and its assets, including the project license and [updated notices](../../ASSETS.md#distribution).
+
+| Local check | Result |
+| --- | --- |
+| `npm run verify` | Formatting, strict TypeScript and production builds passed. All 545 Chrome, 349 WebKit and 349 Firefox checks passed, including PDF and print comparisons in Chrome for 103 designs at three lengths on A4 and US Letter. |
+| Final standalone build | After packaging and notice changes, repeated format, notice and build checks plus all nine standalone browser cases. Sign-in stayed disabled even on pilot and test origins. Desktop English and emulated Indonesian phone journeys covered exports, independent edits and backup transfer. |
+| Clean source and static ZIPs at `f442074` | Two local builds gave identical SHA-256 checksums for both archives. An install and rebuild from extracted source matched the unpacked static site byte for byte. Checked default and pilot startup separately. The static site exported selectable text for the original and edited fictional example. |
+| Optional Worker | Extracted source on Node 22.24.0 passed format and type checks, 95 offline tests and three browser integration checks with local SQLite and simulated providers. No live inference. |
+| Container and workflow | Docker Compose passed the loopback checks for three entry pages, script MIME types, notice files and missing routes. Removed the test service. Actionlint passed locally. The hosted workflow and GitHub reporting controls remain untested. |
+| Privacy review | Gitleaks 8.30.1 found no matches in the scanned history including merges or the extracted candidate archives. This scan does not cover every possible private detail. The owner elected to retain author metadata. |
+
+**Performance.** The packaged home, dashboard and example editor loaded 38,315, 45,372 and 48,333 gzip bytes of initial JavaScript respectively. All stayed below 50,000. Vite warned about large on-demand chunks. On this Mac, `npm run measure` used Chrome 159 with a 390 × 844 viewport, 4× CPU slowdown, 100 ms latency and 500,000 bytes/s download. Across five runs, median home, dashboard and editor times were 888, 1,070 and 772 ms. The first field took 327 ms. Three-page PDF export took 1,789 ms cold and 361 ms on repeat. Across 100 insertions the 95th percentile was 23.7 ms.
+
+These checks used fictional applications and browser emulation. Physical phones, assistive technology, real applicant sessions and a deployed rollback remain unverified.
 
 ## Engineering, community and craft
 
