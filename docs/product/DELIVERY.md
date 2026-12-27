@@ -34,6 +34,8 @@ The [Worker](../../backend/README.md#verify-locally) passed formatting, type che
 
 ## Pages and Cloudflare candidate
 
+The English and Indonesian footers link to the source repository, issue tracker and contribution guide. Both hosted builds passed the [Pages link checks](../../scripts/check-pages.mjs), including the license and privacy links. All ten [homepage discovery](../../tests/home-discovery.spec.ts) and [accessibility](../../tests/home-access.spec.ts) tests passed in the local Chrome run.
+
 On 27 December 2026 the standalone and fixture builds passed all 546 Chrome, 350 WebKit and 350 Firefox tests with fictional content. Both [GitHub workflows](../LAUNCH.md) passed Actionlint. The rebuilt read-only Docker service passed checks for all entry routes, module types, notices and missing files on loopback. The [production configuration](../../backend/wrangler.production.jsonc) bundled successfully in a credential-free Wrangler dry run.
 
 The [Pages checks](../../scripts/check-pages.mjs) passed at simulated HTTPS origins in English on desktop and Indonesian at a phone viewport. They checked the project links, CSP, hidden cross-site frames, guest PDF export, the exact AI origin and a build without AI. The largest initial JavaScript loads were 49,917 gzip bytes with AI and 49,835 without it. The 50,000-byte budget leaves very little room for growth. Keep additional code on demand.

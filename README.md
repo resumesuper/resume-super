@@ -2,7 +2,7 @@
 
 Write a resume directly on the page, check the exported text and make a separate copy for your next application. ResumeSuper runs in your browser. All 103 designs, cover letters and downloads are free, with no account, watermark or page limit.
 
-[Run locally](#run-the-editor) · [Self-host](docs/SELF-HOSTING.md) · [User guide](docs/GUIDE.md) · [Privacy](PRIVACY.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Open ResumeSuper](https://resumesuper.github.io/) · [Run locally](#run-the-editor) · [Self-host](docs/SELF-HOSTING.md) · [User guide](docs/GUIDE.md) · [Privacy](PRIVACY.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 
 ![ResumeSuper editing a fictional product designer’s resume, with section controls and a PDF download button](docs/images/editor.png)
 

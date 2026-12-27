@@ -27,6 +27,10 @@ test('the header supports keyboard dismissal, outside clicks and links to the fe
   await links.locator('a[href="#project"]').press('Enter')
   await expect(page.locator('#project')).toBeInViewport()
   await expect(page.locator('#project')).toContainText('MIT license')
+  await expect(page.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/resumesuper/resume-super',
+  )
   const broken = await page
     .locator('a[href^="#"]')
     .evaluateAll((links) =>
@@ -182,6 +186,10 @@ test.describe('compact homepage navigation', () => {
     await expect(page.locator('.receipt strong')).toHaveText('Rp0')
     await expect(more).toHaveAccessibleName('Lihat 5 pertanyaan lain')
     await expect(page.locator('#project')).toContainText('kode sumber')
+    await expect(page.getByRole('link', { name: 'Lihat di GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/resumesuper/resume-super',
+    )
     await menu.tap()
     await nav.getByRole('button', { name: 'Sumber daya' }).tap()
     await nav.getByRole('link', { name: 'Contoh CV' }).tap()

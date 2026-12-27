@@ -80,7 +80,14 @@ async function check(origin, phone) {
     await page.locator('#language').selectOption('id')
     await page.keyboard.press('Escape')
   }
-  await expect(page.locator('#project a').first()).toHaveAttribute('href', repo)
+  const project = page.locator('footer #project')
+  await expect(
+    project.getByRole('link', { name: phone ? 'Lihat di GitHub' : 'View on GitHub' }),
+  ).toHaveAttribute('href', repo)
+  assert.deepEqual(
+    await project.locator('a').evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
+    [repo, repo + '/issues', repo + '/blob/main/CONTRIBUTING.md', '/LICENSE.txt', '/privacy/'],
+  )
   await expect(page.locator('#ai-guide [href*="account=1"]')).toHaveCount(active ? 1 : 0)
   await expect(page.locator('[data-terms]')).toContainText(
     active ? '3 ' : phone ? 'AI tidak tersedia' : 'AI unavailable',

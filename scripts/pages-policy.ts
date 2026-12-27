@@ -10,8 +10,7 @@ const boards = [
   'https://api.smartrecruiters.com',
 ]
 
-// Only the dedicated Pages build links to the public repository. The static
-// ZIP, Docker image, local developer server and browser fixtures stay separate.
+// Only the dedicated Pages builds have the hosted policy and license links.
 export function pagesPolicy(): Plugin {
   let enabled = false
   let ai = false
@@ -36,8 +35,7 @@ export function pagesPolicy(): Plugin {
         if (page?.type !== 'asset' || typeof page.source !== 'string') this.error('Missing page ' + name)
         const linked = page.source.replace(
           '<!-- pages-links -->',
-          '<a href="https://github.com/resumesuper/resume-super" data-id="Kode sumber di GitHub">Source on GitHub</a> · ' +
-            '<a href="/LICENSE.txt" data-id="Lisensi MIT">MIT license</a> · ' +
+          '<a href="/LICENSE.txt" data-id="Lisensi MIT">MIT license</a>' +
             '<a href="/privacy/" data-id="Privasi">Privacy</a>',
         )
         // Pages cannot set the frame-ancestors HTTP header via a meta tag.

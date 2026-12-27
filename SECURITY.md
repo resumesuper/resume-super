@@ -4,11 +4,11 @@ Use GitHub private vulnerability reporting for suspected data exposure, unsafe i
 
 ## Report privately
 
-1. On the project’s GitHub repository, open **Security → Advisories → Report a vulnerability**. See [GitHub's private reporting instructions](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability).
+1. [Report a vulnerability privately](https://github.com/resumesuper/resume-super/security/advisories/new) in the source repository. See [GitHub's private reporting instructions](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability).
 2. Include the version or commit, browser and operating system, whether you used the standalone, Pages or local pilot build, the impact and the smallest safe reproduction with fictional data.
 3. Omit real resumes, backups, personal links, tokens, keys, network captures and screenshots of private details. Do not open a public issue, discussion or pull request containing the report.
 
-The private channel is planned for the public repository. If the button is missing, keep details private and ask the maintainer to enable private reporting without describing the issue publicly.
+If the button is missing, keep details private and ask the maintainer to enable private reporting without describing the issue publicly.
 
 ## Scope
 
