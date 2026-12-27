@@ -1,6 +1,6 @@
 # How ResumeSuper handles your data
 
-This guide describes the unmodified standalone app. A site operator controls the code your browser runs. Use a host you trust or [run your own copy](docs/SELF-HOSTING.md).
+This guide covers the standalone editor and the project’s GitHub Pages build. A site operator controls the code your browser runs. Use a host you trust or [run your own copy](docs/SELF-HOSTING.md).
 
 ## Your browser holds the drafts
 
@@ -14,6 +14,8 @@ The [draft store](src/storage.ts) uses IndexedDB. Your documents, version histor
 
 [Recovery and version history](docs/GUIDE.md#keep-and-recover-drafts) explains how to handle concurrent edits, migration and moving between devices.
 
+At `https://resumesuper.github.io`, [GitHub Pages logs visitors’ IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). The hosted site and a local copy have separate libraries. Switching the hosted site between its two AI settings keeps the same browser storage.
+
 ## When the browser makes requests
 
 | Action | What leaves your device |
@@ -25,9 +27,13 @@ The [draft store](src/storage.ts) uses IndexedDB. Your documents, version histor
 
 ## Optional AI pilot
 
-The default development server, static ZIP and Docker site disable sign-in and generation. The [separate pilot](backend/README.md) uses Google sign-in and a local Worker with remote Cloudflare inference. Signing in checks an allowance without syncing drafts. Running a Worker locally can still send approved inputs to the provider.
+Sign-in and generation are off in the default development server, the standalone ZIP, Docker and the emergency Pages build. The [AI-enabled Pages build](docs/LAUNCH.md) connects to `https://resumesuper-api.resumesuper.workers.dev`. The [local pilot](backend/README.md) can also send approved inputs to Cloudflare.
 
-Depending on the action, a request can include chosen categories, a reviewed posting excerpt, selected requirements and examples, or a bullet and optional requirement. Check every preview yourself. Automatic masking can miss identifying information. Rewrite consent can cover one retry. The Worker keeps daily usage and reservation records. See [what each tool receives](docs/GUIDE.md#six-signed-in-tools) and [how the allowance works](backend/README.md#free-tier-controls).
+Opening a sign-in prompt requests a separate frame from the Worker and loads [Google sign-in](https://policies.google.com/privacy) inside it. Google and [Cloudflare](https://www.cloudflare.com/privacypolicy/) can receive ordinary connection information. Google’s script cannot read the editor’s drafts. Signing in gives the editor a short-lived Google ID token, which it keeps in memory and sends to the Worker to verify your identity and check the allowance. No generation starts at sign-in. Reloading, signing out or expiry clears the session. Drafts stay in your browser.
+
+When you ask for an AI result, the Worker sends the approved input and task instructions to Cloudflare Workers AI. It does not send the Google token to the model.
+
+Depending on the action, a request can include chosen categories, a reviewed posting excerpt, selected requirements and examples, or a bullet and optional requirement. Check every preview yourself. Automatic masking can miss identifying information. Rewrite consent can cover one retry. The Worker uses a daily keyed network identifier for rate limiting. It stores daily totals, keyed account identifiers and request reservations, with deletion scheduled at midnight UTC. The usage ledger excludes text, model responses, tokens and raw Google identities. Application logs are disabled in the Worker configuration. Each provider controls its own processing and operational logs. See [what each tool receives](docs/GUIDE.md#six-signed-in-tools) and [how the allowance works](backend/README.md#free-tier-controls).
 
 ## When asking for help
 

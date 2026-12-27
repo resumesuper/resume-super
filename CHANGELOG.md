@@ -7,7 +7,8 @@ Initial standalone release in preparation. No release tag has been published.
 - Write directly on a resume or cover letter in English or Indonesian. Begin with a blank page, guided interview, profession outline or reviewed PDF and DOCX import.
 - Choose among 103 layouts and two paper sizes. Export a designed or single-column PDF, editable Word file or plain text.
 - Keep drafts on the device. Tailor a separate copy, recover earlier versions and move work with editable backups.
-- Run the static site with Node or Docker Compose. AI sign-in and generation require an explicit development pilot. The standard build needs no backend.
+- Run the static site with Node or Docker Compose. The standard build needs no backend.
+- Prepare a separate [GitHub Pages site](docs/LAUNCH.md) with an optional Cloudflare Worker, Google sign-in for AI and a fallback without AI.
 - Include the MIT license and third-party notices with the static build.
 
 ### Compatibility

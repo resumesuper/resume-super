@@ -15,22 +15,32 @@ The [standalone journeys](../../tests/home-download.spec.ts) use an English desk
 
 ## Performance
 
-The [measurement script](../../scripts/measure.mjs) used desktop Chrome 159 at 390 × 844 CSS pixels with touch emulation, a 4× CPU slowdown, 100 ms latency and a 500,000 bytes/s download limit. Each median uses five samples.
+On 27 December 2026 the [measurement script](../../scripts/measure.mjs) used desktop Chrome 159 at 390 × 844 CSS pixels with touch emulation, a 4× CPU slowdown, 100 ms latency and a 500,000 bytes/s download limit. Each median uses five samples.
 
 | Action | Median |
 | --- | ---: |
-| Home | 877 ms |
-| My documents | 1,072 ms |
-| Example editor | 779 ms |
-| First field after section selection | 326 ms |
-| First three-page PDF | 1,799 ms |
-| Repeat PDF | 363 ms |
+| Home | 884 ms |
+| My documents | 1,073 ms |
+| Example editor | 767 ms |
+| First field after section selection | 336 ms |
+| First three-page PDF | 1,767 ms |
+| Repeat PDF | 344 ms |
 
-For 100 insertions on three pages the 95th percentile was 23.9 ms. The initial JavaScript budget is 50,000 gzip bytes per entry. Vite warns about large chunks loaded on demand. Test the first export separately from startup.
+For 100 insertions on three pages the 95th percentile was 22.4 ms. The initial JavaScript budget is 50,000 gzip bytes per entry. Vite warns about large chunks loaded on demand. Test the first export separately from startup.
 
 ## Optional pilot
 
 The [Worker](../../backend/README.md#verify-locally) passed formatting, type checks, 95 offline tests and three browser integration tests on Node 24.24.0 with local SQLite and simulated providers. All four [matching evaluations](AI.md#matching-job-requirements) ran offline using recorded responses. No live inference was needed.
+
+## Pages and Cloudflare candidate
+
+On 27 December 2026 the standalone and fixture builds passed all 546 Chrome, 350 WebKit and 350 Firefox tests with fictional content. Both [GitHub workflows](../LAUNCH.md) passed Actionlint. The rebuilt read-only Docker service passed checks for all entry routes, module types, notices and missing files on loopback. The [production configuration](../../backend/wrangler.production.jsonc) bundled successfully in a credential-free Wrangler dry run.
+
+The [Pages checks](../../scripts/check-pages.mjs) passed at simulated HTTPS origins in English on desktop and Indonesian at a phone viewport. They checked the project links, CSP, hidden cross-site frames, guest PDF export, the exact AI origin and a build without AI. The largest initial JavaScript loads were 49,917 gzip bytes with AI and 49,835 without it. The 50,000-byte budget leaves very little room for growth. Keep additional code on demand.
+
+All three [browser integration journeys](../../backend/tests/budget.browser.mjs) passed in each of the Pages and local configurations. They exercised the Worker sign-in frame, signed test tokens, SQLite reservations, consent, matching, rewriting, retry and PDF export. Google sign-in and model responses were simulated.
+
+The Worker passed formatting, strict TypeScript and 98 offline tests on Node 22.24.0. The [owner command checks](../../backend/tests/production-launch.test.mjs) used a stand-in CLI. They exercised mismatched accounts, injected environment credentials, incomplete settings, the reviewed commit requirement and the emergency switch. The rewrite retry now uses Granite with the original approved input. Its live results still need evaluation in both languages.
 
 ## Prior packaging checks
 
@@ -48,3 +58,4 @@ At `f442074`, two local builds produced identical checksums for the source and s
 - Test physical iPhones and Android devices, including on-screen keyboards, file sharing and rotation. Check VoiceOver and a Windows screen reader.
 - Observe [first-time applicants](VALIDATION.md#moderated-sessions) making a PDF, tailoring a second copy and transferring an editable backup. Browser tests cannot measure independent completion.
 - Verify private vulnerability reporting and the hosted workflow during [repository setup](../RELEASE.md#before-going-public). A staged deployment rollback remains untested.
+- Before [activating AI](../LAUNCH.md), verify the personal account plan, Google’s authorized origin and audience, real provider behavior, usage metering and the emergency shutdown. Neither hosted environments nor real sign-in and inference were exercised during Pages preparation.

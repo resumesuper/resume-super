@@ -22,6 +22,6 @@ See [release checks](docs/RELEASE.md), [current results](docs/product/DELIVERY.m
 
 ## Longer-term possibilities
 
-Explore offline installation, broader script support and additional translations as needs emerge. Keep the editor usable without a network service for document storage or PDF generation. Any hosted AI service or account sync would need a separate privacy, reliability and operating cost review.
+Explore offline installation, broader script support and additional translations as needs emerge. Keep the editor usable without a network service for document storage or PDF generation. Review the [hosted AI setup](docs/LAUNCH.md) for privacy, reliability and operating costs before launch. Account sync would need a separate review.
 
 [Suggest a change](CONTRIBUTING.md) · [Read the changelog](CHANGELOG.md)

@@ -29,7 +29,7 @@ The interview uses short rules and follow-up questions in English and Indonesian
 
 ## Optional AI tools
 
-You can compare a pasted posting, tailor a copy and download it locally. The generation and account controls described here appear only when you explicitly run the pilot.
+You can compare a pasted posting, tailor a copy and download it locally. The generation and account controls described here appear only in the AI-enabled [GitHub Pages build](LAUNCH.md) at `https://resumesuper.github.io` or the local pilot. Read [what is shared](../PRIVACY.md#optional-ai-pilot) before signing in.
 
 In the [homepage comparison](http://127.0.0.1:5173/#ai), **Customer support** puts answering messages first. **Inventory clerk** leads with counting stock. Both versions use the same facts. Switching roles shows prewritten text, sends nothing to AI and uses no credits.
 

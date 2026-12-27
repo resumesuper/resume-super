@@ -1,6 +1,6 @@
 # Self-host ResumeSuper
 
-The editor runs in a browser. The server only needs to deliver files. There is no document database to install or back up on the server. Each browser profile has its own drafts.
+The editor runs in a browser. The server only needs to deliver files. There is no document database to install or back up on the server. Each browser profile has its own drafts. Use a dedicated origin for the editor. Code served from other paths on the same origin can access the same drafts. The [project’s GitHub Pages and Worker setup](LAUNCH.md) is separate from this standalone guide.
 
 ## Try it locally with Docker Compose
 

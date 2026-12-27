@@ -40,6 +40,8 @@ npm run preview
 
 The static build lives in `dist/`. It expects a secure origin with the files at the site root. Serve the three directory indexes at `/`, `/dashboard/` and `/editor/` and keep the asset paths intact. The dashboard and editor share a document shell. Sending all routes to the homepage breaks direct links. A change of scheme, hostname or port gives the browser a separate draft store. Use an editable backup to transfer work.
 
+The [Pages configuration](../scripts/pages-policy.ts) adds a content security policy, a framing guard and project links. Run `npm run check:pages` to exercise both modes on simulated HTTPS origins with no live traffic. Only the AI build at exactly `https://resumesuper.github.io` can use the production Worker. Follow [the launch guide](LAUNCH.md) to check the full sign-in and generation path with fixtures.
+
 The [AI pilot](../src/ai-available.ts) is off in `dist/` and in normal development. Only `npm run dev:ai` on 127.0.0.1:5173 can reach the local Worker. Playwright serves a separate fixture build in `tmp/browser-build/` on port 4180. Elsewhere, the editor can compare pasted job text, tailor a copy and export without a Worker. The [standalone checks](../tests/home-download.spec.ts) serve built files through Playwright at a simulated HTTPS origin, verify both PDFs and restore a backup in a fresh browser profile. To repeat just those checks after `npm run build:test`, run `npx playwright test tests/home-download.spec.ts -g "static build"`, then `node scripts/test-engines.mjs tests/home-download.spec.ts -g "static build"`.
 
 For a fresh checkout, install the Playwright browsers once after `npm ci`. The local development server can stay on 5173. Leave port 4180 free for the test preview.
