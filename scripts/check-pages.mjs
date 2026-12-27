@@ -85,6 +85,15 @@ async function check(origin, phone) {
   await expect(page.locator('[data-terms]')).toContainText(
     active ? '3 ' : phone ? 'AI tidak tersedia' : 'AI unavailable',
   )
+  const privacy = page.locator('#project a[href="/privacy/"]')
+  await expect(privacy).toHaveText(phone ? 'Privasi' : 'Privacy')
+  await page.goto(new URL(await privacy.getAttribute('href'), page.url()).href)
+  await expect(page).toHaveURL(origin + '/privacy/')
+  await expect(page.locator('script, iframe, form')).toHaveCount(0)
+  await expect(page.locator('article[lang="en"]')).toContainText('Google')
+  await expect(page.locator('article[lang="id"]')).toContainText('Cloudflare')
+  await expect(page.locator('header a[href="/"]')).toBeVisible()
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   await open('/dashboard/', '.desk-new')
   await expect(page.locator('#ai-access')).toBeVisible({ visible: active })
   await open('/editor/?example=1', '.fullName')

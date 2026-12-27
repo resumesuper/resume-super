@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import type { Plugin } from 'vite'
 
 const api = 'https://resumesuper-api.resumesuper.workers.dev'
@@ -24,6 +25,12 @@ export function pagesPolicy(): Plugin {
     },
     generateBundle(_, bundle) {
       if (!enabled) return
+      // The Google consent screen and homepage link to the same public policy.
+      this.emitFile({
+        type: 'asset',
+        fileName: 'privacy/index.html',
+        source: readFileSync(new URL('../deploy/privacy.html', import.meta.url)),
+      })
       for (const name of ['index.html', 'dashboard/index.html', 'editor/index.html']) {
         const page = bundle[name]
         if (page?.type !== 'asset' || typeof page.source !== 'string') this.error('Missing page ' + name)
@@ -31,7 +38,7 @@ export function pagesPolicy(): Plugin {
           '<!-- pages-links -->',
           '<a href="https://github.com/resumesuper/resume-super" data-id="Kode sumber di GitHub">Source on GitHub</a> · ' +
             '<a href="/LICENSE.txt" data-id="Lisensi MIT">MIT license</a> · ' +
-            '<a href="https://github.com/resumesuper/resume-super/blob/main/PRIVACY.md" data-id="Privasi">Privacy</a>',
+            '<a href="/privacy/" data-id="Privasi">Privacy</a>',
         )
         // Pages cannot set the frame-ancestors HTTP header via a meta tag.
         // Hide the UI until the top-level document can opt in to displaying it.

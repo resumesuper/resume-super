@@ -38,6 +38,8 @@ On 27 December 2026 the standalone and fixture builds passed all 546 Chrome, 350
 
 The [Pages checks](../../scripts/check-pages.mjs) passed at simulated HTTPS origins in English on desktop and Indonesian at a phone viewport. They checked the project links, CSP, hidden cross-site frames, guest PDF export, the exact AI origin and a build without AI. The largest initial JavaScript loads were 49,917 gzip bytes with AI and 49,835 without it. The 50,000-byte budget leaves very little room for growth. Keep additional code on demand.
 
+Both Pages builds also passed checks for the same-origin [privacy policy](../../deploy/privacy.html). The homepage links to `/privacy/` in each language. Both translations fit the tested viewports with no horizontal scrolling. The policy has no scripts, sign-in frames or forms. Google accepted the homepage, privacy link and Worker JavaScript origin in Testing. Reachability, domain verification and live sign-in still need to be checked after an approved launch.
+
 All three [browser integration journeys](../../backend/tests/budget.browser.mjs) passed in each of the Pages and local configurations. They exercised the Worker sign-in frame, signed test tokens, SQLite reservations, consent, matching, rewriting, retry and PDF export. Google sign-in and model responses were simulated.
 
 The Worker passed formatting, strict TypeScript and 98 offline tests on Node 22.24.0. The [owner command checks](../../backend/tests/production-launch.test.mjs) used a stand-in CLI. They exercised mismatched accounts, injected environment credentials, incomplete settings, the reviewed commit requirement and the emergency switch. The rewrite retry now uses Granite with the original approved input. Its live results still need evaluation in both languages.
@@ -58,4 +60,4 @@ At `f442074`, two local builds produced identical checksums for the source and s
 - Test physical iPhones and Android devices, including on-screen keyboards, file sharing and rotation. Check VoiceOver and a Windows screen reader.
 - Observe [first-time applicants](VALIDATION.md#moderated-sessions) making a PDF, tailoring a second copy and transferring an editable backup. Browser tests cannot measure independent completion.
 - Verify private vulnerability reporting and the hosted workflow during [repository setup](../RELEASE.md#before-going-public). A staged deployment rollback remains untested.
-- Before [activating AI](../LAUNCH.md), verify the personal account plan, Google’s authorized origin and audience, real provider behavior, usage metering and the emergency shutdown. Neither hosted environments nor real sign-in and inference were exercised during Pages preparation.
+- Before [activating AI](../LAUNCH.md), reconfirm Workers Free and the intended Google audience. Check real provider behavior, usage metering and the emergency shutdown. Local simulations do not test production sign-in or inference.
