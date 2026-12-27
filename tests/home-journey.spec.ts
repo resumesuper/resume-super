@@ -99,7 +99,9 @@ test('a first application from the live design chooser produces the applicant’
 
 test('all enlarged examples open a clean start with the previewed layout', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  test.setTimeout(templates.length * 1200)
+  // Linux WebKit can take over 1.2s per full navigation and local save.
+  // Keep the per-assertion deadlines unchanged across all 103 designs.
+  test.setTimeout(templates.length * (process.platform === 'linux' ? 2500 : 1200))
   for (const template of templates) {
     await page.goto('/#templates')
     const card = page

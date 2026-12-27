@@ -38,6 +38,10 @@ The initial [source check](https://github.com/resumesuper/resume-super/actions/r
 
 The first [AI-enabled deployment](https://github.com/resumesuper/resumesuper.github.io/actions/runs/52140409223) served the reviewed homepage, dashboard, editor and privacy page. The sign-in dialog loaded Google's button in the Worker frame and removed that frame on close. The live quota endpoint rejected an unsigned request. Preflight accepted the Pages origin and refused an unrelated origin. These checks did not sign in or generate text.
 
+The [header correction](https://github.com/resumesuper/resumesuper.github.io/actions/runs/52143322381) passed all 1,246 browser tests locally. On the public site, Google sign-in and one approved English rewrite of a fictional retail bullet succeeded. The suggestion retained the original quantity, the allowance changed from 3/3 to 2/3, and signing out restored guest controls. This checks one request and does not measure overall model quality.
+
+The [Linux run](https://github.com/resumesuper/resume-super/actions/runs/52143244774) passed 546 Chromium tests and 699 of 700 WebKit and Firefox tests. The [gallery journey](../../tests/home-journey.spec.ts) hit its total 123.6-second deadline on design 96 of 103. The Linux time budget now allows 2.5 seconds per design on average. The checks for each preview, empty document, local save and final library count are unchanged. The focused Linux WebKit run completed all 103 designs in 2.4 minutes.
+
 The English and Indonesian footers link to the source repository, issue tracker and contribution guide. Both hosted builds passed the [Pages link checks](../../scripts/check-pages.mjs), including the license and privacy links. All ten [homepage discovery](../../tests/home-discovery.spec.ts) and [accessibility](../../tests/home-access.spec.ts) tests passed in the local Chrome run.
 
 On 27 December 2026 the standalone and fixture builds passed all 546 Chrome, 350 WebKit and 350 Firefox tests with fictional content. Both [GitHub workflows](../LAUNCH.md) passed Actionlint. The rebuilt read-only Docker service passed checks for all entry routes, module types, notices and missing files on loopback. The [production configuration](../../backend/wrangler.production.jsonc) bundled successfully in a credential-free Wrangler dry run.
@@ -66,4 +70,4 @@ At `f442074`, two local builds produced identical checksums for the source and s
 - Test physical iPhones and Android devices, including on-screen keyboards, file sharing and rotation. Check VoiceOver and a Windows screen reader.
 - Observe [first-time applicants](VALIDATION.md#moderated-sessions) making a PDF, tailoring a second copy and transferring an editable backup. Browser tests cannot measure independent completion.
 - Both repositories have private vulnerability reporting enabled. Notifications and a staged deployment rollback remain untested.
-- Check [live sign-in and generation](../LAUNCH.md), usage metering and the emergency shutdown with an approved test account and fictional content. Local simulations do not test production sign-in or inference.
+- Check the other [live AI tools](../LAUNCH.md), Indonesian results, provider usage metering and the emergency shutdown with an approved test account and fictional content.
