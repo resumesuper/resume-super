@@ -917,7 +917,7 @@ dialog:has(.reading) {
     width: 26px;
   }
 }
-@media (max-width: 380px) {
+@media (max-width: 400px) {
   .bar #status svg {
     display: none;
   }

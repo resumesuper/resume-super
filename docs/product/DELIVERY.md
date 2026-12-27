@@ -32,7 +32,11 @@ For 100 insertions on three pages the 95th percentile was 22.4 ms. The initial J
 
 The [Worker](../../backend/README.md#verify-locally) passed formatting, type checks, 95 offline tests and three browser integration tests on Node 24.24.0 with local SQLite and simulated providers. All four [matching evaluations](AI.md#matching-job-requirements) ran offline using recorded responses. No live inference was needed.
 
-## Pages and Cloudflare candidate
+## Pages and Cloudflare launch
+
+The initial [source check](https://github.com/resumesuper/resume-super/actions/runs/52139606391) exposed two header layout failures. Local Linux Chromium reproduced 9 pixels of clipping on the example name at 961 pixels and 3 pixels on the Indonesian save label at 390 pixels. After the spacing change, the existing [account](../../tests/ai-account.spec.ts) and [mobile history](../../tests/refine-editor.spec.ts) checks passed in Linux Chromium, WebKit and Firefox. The keyboard template preview check failed once on macOS WebKit, then passed five focused repeats and a full 350-test WebKit rerun on the same build.
+
+The first [AI-enabled deployment](https://github.com/resumesuper/resumesuper.github.io/actions/runs/52140409223) served the reviewed homepage, dashboard, editor and privacy page. The sign-in dialog loaded Google's button in the Worker frame and removed that frame on close. The live quota endpoint rejected an unsigned request. Preflight accepted the Pages origin and refused an unrelated origin. These checks did not sign in or generate text.
 
 The English and Indonesian footers link to the source repository, issue tracker and contribution guide. Both hosted builds passed the [Pages link checks](../../scripts/check-pages.mjs), including the license and privacy links. All ten [homepage discovery](../../tests/home-discovery.spec.ts) and [accessibility](../../tests/home-access.spec.ts) tests passed in the local Chrome run.
 
@@ -40,7 +44,7 @@ On 27 December 2026 the standalone and fixture builds passed all 546 Chrome, 350
 
 The [Pages checks](../../scripts/check-pages.mjs) passed at simulated HTTPS origins in English on desktop and Indonesian at a phone viewport. They checked the project links, CSP, hidden cross-site frames, guest PDF export, the exact AI origin and a build without AI. The largest initial JavaScript loads were 49,917 gzip bytes with AI and 49,835 without it. The 50,000-byte budget leaves very little room for growth. Keep additional code on demand.
 
-Both Pages builds also passed checks for the same-origin [privacy policy](../../deploy/privacy.html). The homepage links to `/privacy/` in each language. Both translations fit the tested viewports with no horizontal scrolling. The policy has no scripts, sign-in frames or forms. Google accepted the homepage, privacy link and Worker JavaScript origin in Testing. Reachability, domain verification and live sign-in still need to be checked after an approved launch.
+Both Pages builds also passed checks for the same-origin [privacy policy](../../deploy/privacy.html). The homepage links to `/privacy/` in each language. Both translations fit the tested viewports with no horizontal scrolling. The policy has no scripts, sign-in frames or forms. Google sign-in is in production with no sensitive or restricted scopes. Google has not verified the custom branding.
 
 All three [browser integration journeys](../../backend/tests/budget.browser.mjs) passed in each of the Pages and local configurations. They exercised the Worker sign-in frame, signed test tokens, SQLite reservations, consent, matching, rewriting, retry and PDF export. Google sign-in and model responses were simulated.
 
@@ -61,5 +65,5 @@ At `f442074`, two local builds produced identical checksums for the source and s
 
 - Test physical iPhones and Android devices, including on-screen keyboards, file sharing and rotation. Check VoiceOver and a Windows screen reader.
 - Observe [first-time applicants](VALIDATION.md#moderated-sessions) making a PDF, tailoring a second copy and transferring an editable backup. Browser tests cannot measure independent completion.
-- Verify private vulnerability reporting and the hosted workflow during [repository setup](../RELEASE.md#before-going-public). A staged deployment rollback remains untested.
-- Before [activating AI](../LAUNCH.md), reconfirm Workers Free and the intended Google audience. Check real provider behavior, usage metering and the emergency shutdown. Local simulations do not test production sign-in or inference.
+- Both repositories have private vulnerability reporting enabled. Notifications and a staged deployment rollback remain untested.
+- Check [live sign-in and generation](../LAUNCH.md), usage metering and the emergency shutdown with an approved test account and fictional content. Local simulations do not test production sign-in or inference.

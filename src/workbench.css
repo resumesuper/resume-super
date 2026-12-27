@@ -637,6 +637,12 @@
     display: none;
   }
 }
+/* Leave room for the document name when the example and account share a row. */
+@media screen and (min-width: 961px) and (max-width: 1320px) {
+  .example-mode .bar:has(#ai-access:not([hidden])) {
+    column-gap: 10px;
+  }
+}
 /* Keep the home icon and make room for the draft name and storage status. */
 @media (min-width: 761px) and (max-width: 1280px) {
   .bar:has(#ai-access:not([hidden])) .brand span {
@@ -665,5 +671,10 @@
     height: 1px;
     clip-path: inset(50%);
     overflow: hidden;
+  }
+}
+@media (max-width: 390px) {
+  .bar .actions {
+    gap: var(--s1);
   }
 }
