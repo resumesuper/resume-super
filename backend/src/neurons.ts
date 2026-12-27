@@ -1,9 +1,9 @@
 import type { Action } from './actions.ts'
-import { retryModel, rewriteModel } from './rewrite.ts'
+import { rewriteModel } from './rewrite.ts'
 
 // Integer millionths of a Neuron throughout the ledger. Rates are Neurons per
 // million tokens, so multiplying them by token counts gives exactly these units.
-// https://developers.cloudflare.com/workers-ai/platform/pricing/ (2026-12-21)
+// https://developers.cloudflare.com/workers-ai/platform/pricing/ (2026-12-27)
 export const MICRO = 1_000_000
 export const DAILY_BUDGET = 9_000 * MICRO
 export const MIN_HOLD = 4 * MICRO
@@ -12,7 +12,6 @@ export const defaultModel = '@cf/ibm-granite/granite-4.0-h-micro'
 const prices = {
   [defaultModel]: { input: 1542, output: 10158 },
   [rewriteModel]: { input: 31876, output: 50488 },
-  [retryModel]: { input: 4119, output: 34868 },
 }
 export type Model = keyof typeof prices
 

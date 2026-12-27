@@ -5,7 +5,6 @@ import { resultText } from './coaching.ts'
 // Both models use the same approved input. A rejected proposal never
 // becomes context for another inference.
 export const rewriteModel = '@cf/aisingapore/gemma-sea-lion-v4-27b-it'
-export const retryModel = '@cf/meta/llama-3.1-8b-instruct-fp8-fast'
 
 export function retryInput(input: Omit<Action, 'read'>, language: 'en' | 'id') {
   const content =

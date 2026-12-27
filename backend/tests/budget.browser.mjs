@@ -4,18 +4,20 @@ import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { test } from 'node:test'
+import { resolve, sep } from 'node:path'
 import { readFile } from 'node:fs/promises'
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { chromium, expect } from '@playwright/test'
 import { preview } from 'vite'
 import { prepareAction } from '../src/actions.ts'
-import { DAILY_BUDGET, MICRO, estimate } from '../src/neurons.ts'
-import { retryModel, rewriteModel } from '../src/rewrite.ts'
+import { DAILY_BUDGET, MICRO, defaultModel, estimate } from '../src/neurons.ts'
+import { rewriteModel } from '../src/rewrite.ts'
 import { budgetDay } from '../src/usage.ts'
 import { credential, ledgerFor, meter, sandbox } from './worker-fixture.mjs'
 
-const appOrigin = 'http://127.0.0.1:4180'
-const api = 'http://127.0.0.1:18787'
+const pages = process.env.TEST_PAGES === '1'
+const appOrigin = pages ? 'https://resumesuper.github.io' : 'http://127.0.0.1:4180'
+const api = pages ? 'https://resumesuper-api.resumesuper.workers.dev' : 'http://127.0.0.1:18787'
 const short = 'I helped customers find products and also restocked 12 shelves before closing.'
 const full = 'During the summer holidays at a neighborhood store, ' + short
 const revised = 'Helped customers find products and restocked 12 shelves before closing.'
@@ -32,12 +34,14 @@ function hold(bullet) {
 }
 
 async function editor(t) {
-  const server = await preview({
-    root: '..',
-    build: { outDir: 'tmp/browser-build' },
-    preview: { host: '127.0.0.1', port: 4180, strictPort: true },
-  })
-  t.after(() => server.close())
+  if (!pages) {
+    const server = await preview({
+      root: '..',
+      build: { outDir: 'tmp/browser-build' },
+      preview: { host: '127.0.0.1', port: 4180, strictPort: true },
+    })
+    t.after(() => server.close())
+  }
   const { mf, status, calls, outputs, usages } = await sandbox(t, { appOrigin })
   const token = await credential('fictional-writer')
   assert.equal((await status(token)).status, 200)
@@ -46,23 +50,50 @@ async function editor(t) {
     channel: existsSync(chromium.executablePath()) ? undefined : 'chrome',
   })
   t.after(() => browser.close())
-  const page = await browser.newPage({ baseURL: appOrigin, serviceWorkers: 'block' })
+  const page = await browser.newPage({ baseURL: appOrigin, offline: pages, serviceWorkers: 'block' })
+  page.setDefaultTimeout(10000)
   const codes = []
   await page.route('**/*', async (route) => {
     const req = route.request()
     const url = new URL(req.url())
-    if (url.origin === appOrigin) return route.continue()
-    if (url.origin !== api) return route.abort()
-    if (url.pathname === '/v1/sign-in') {
-      // Only the identity picker is simulated. The Worker verifies the signature.
+    if (url.origin === appOrigin) {
+      if (!pages) return route.continue()
+      const root = resolve('../tmp/pages')
+      const file = resolve(
+        root,
+        '.' + decodeURIComponent(url.pathname) + (url.pathname.endsWith('/') ? 'index.html' : ''),
+      )
+      assert.ok(file.startsWith(root + sep))
+      assert.equal(req.method(), 'GET')
+      return route.fulfill({ path: file })
+    }
+    if (url.href === 'https://accounts.google.com/gsi/client') {
+      // Preserve the actual cross-origin frame, CSP and postMessage handshake.
+      // Only the Google library and its test identity are simulated here.
       return route.fulfill({
-        contentType: 'text/html',
-        body: `<button onclick="parent.postMessage({type:'google-id',credential:'${token}'},'${appOrigin}')">Test login</button><script>parent.postMessage({type:'google-ready'},'${appOrigin}')</script>`,
+        contentType: 'application/javascript',
+        body: `
+       let verify
+       window.google={accounts:{id:{
+        initialize:options=>{verify=options.callback},
+        renderButton:parent=>{
+         const b=document.createElement('button')
+         b.textContent='Test login'
+         b.onclick=()=>verify({credential:${JSON.stringify(token)}})
+         parent.append(b)
+        }
+       }}}
+      `,
       })
     }
+    if (url.origin !== api) return route.abort()
+    const headers = await req.allHeaders()
+    // Playwright can intercept navigation before Chromium attaches Fetch
+    // Metadata. Model the omitted browser header only for a child document.
+    if (req.isNavigationRequest() && req.frame().parentFrame()) headers['sec-fetch-dest'] ??= 'iframe'
     const response = await mf.dispatchFetch(url.href, {
       method: req.method(),
-      headers: req.headers(),
+      headers,
       body: req.postDataBuffer() ?? undefined,
     })
     if (req.method() === 'POST') codes.push(response.status)
@@ -94,7 +125,7 @@ test('browser → Worker → SQLite handles the last shared reservation, an over
   await page.locator('#resume [data-kind=work] [data-action=line-menu]').first().press('Enter')
   await page.locator('dialog[open] [data-action=rewrite]').press('Enter')
   const box = page.locator('#ai-rewrite')
-  await page.frameLocator('.ai-auth iframe').getByRole('button').click()
+  await page.frameLocator('.ai-auth iframe').getByRole('button').press('Enter')
   const message = box.locator('.ai-status')
   await expect(message).toContainText('shared daily AI budget is fully in use')
   await expect(box.locator('[data-generate]')).toBeHidden()
@@ -129,7 +160,7 @@ test('browser → Worker → SQLite handles the last shared reservation, an over
   assert.deepEqual(codes, [429, 200])
   assert.deepEqual(
     calls.map((call) => call.model),
-    [rewriteModel, retryModel],
+    [rewriteModel, defaultModel],
   )
   assert.equal(calls[0].input.messages[1].content, calls[1].input.messages[1].content)
   assert.ok(!JSON.stringify(calls).includes('summer holidays'))
@@ -171,7 +202,7 @@ test('approved job import through signed analysis and rewrite to an independent 
   const analyze = flow.locator('[data-job-ai]')
   await analyze.locator('.ai-start').click()
   await analyze.locator('textarea').fill(quote)
-  await page.frameLocator('.ai-auth iframe').getByRole('button').click()
+  await page.frameLocator('.ai-auth iframe').getByRole('button').press('Enter')
   assert.equal(calls.length, 0)
   outputs.push(
     JSON.stringify([
@@ -243,7 +274,7 @@ test('a consented comparison maps selected evidence back to a private edit and a
   await expect(examples.first()).toHaveValue(other)
   await expect(examples.last()).toHaveValue(short)
   await context.getByRole('checkbox', { name: /^Example 1\b/ }).uncheck()
-  await page.frameLocator('[data-context-ai] .ai-auth iframe').getByRole('button').click()
+  await page.frameLocator('[data-context-ai] .ai-auth iframe').getByRole('button').press('Enter')
   const consent = context.locator('[data-context-consent]')
   const generate = context.locator('[data-generate]')
   await expect(generate).toBeVisible()

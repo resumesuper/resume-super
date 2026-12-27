@@ -4,8 +4,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-// This is the only Wrangler command used by the offline build. No inherited
+// Both local checks are isolated from developer credentials. No inherited
 // Cloudflare token, default profile, shell env files, login or remote bindings.
+const dryRun = process.argv[2] === '--production-dry-run'
 const root = fileURLToPath(new URL('..', import.meta.url))
 const home = mkdtempSync(join(tmpdir(), 'resumesuper-types-'))
 try {
@@ -15,9 +16,9 @@ try {
     process.execPath,
     [
       join(root, 'node_modules/wrangler/bin/wrangler.js'),
-      'types',
+      ...(dryRun ? ['deploy', '--dry-run', '--outdir', join(home, 'output')] : ['types']),
       '--config',
-      'wrangler.jsonc',
+      dryRun ? 'wrangler.production.jsonc' : 'wrangler.jsonc',
       '--env-file',
       empty,
     ],

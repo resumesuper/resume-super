@@ -17,6 +17,9 @@ tmp/
 .dev.vars*
 !.dev.vars.example
 .wrangler/
+resumesuper.toml
+account.json
+production.json
 backend/worker-configuration.d.ts
 *.local
 .npmrc

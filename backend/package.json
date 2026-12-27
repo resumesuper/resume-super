@@ -8,12 +8,15 @@
     "node": ">=22.19.0"
   },
   "scripts": {
+    "worker:production": "node scripts/production.mjs",
     "dev:live": "node scripts/live.mjs",
     "types": "node scripts/types.mjs",
+    "check:production": "node scripts/types.mjs --production-dry-run",
+    "test:pages": "node --experimental-strip-types --test tests/pages.browser.mjs",
     "typecheck": "npm run types && tsc --noEmit",
     "test": "node --experimental-strip-types --test --test-concurrency=1 tests/*.test.mjs",
     "test:browser": "node --experimental-strip-types --test tests/budget.browser.mjs",
-    "format:check": "prettier --check src tests scripts tsconfig.json package.json wrangler.jsonc",
+    "format:check": "prettier --check src tests scripts tsconfig.json package.json wrangler.jsonc wrangler.production.jsonc",
     "verify": "npm run format:check && npm run typecheck && npm test"
   },
   "dependencies": {

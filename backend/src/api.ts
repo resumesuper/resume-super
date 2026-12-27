@@ -2,7 +2,7 @@ import { readLimited } from './body.ts'
 import { prepareAction, type Action } from './actions.ts'
 import { accountKey, verifyGoogle } from './identity.ts'
 import { budgetDay, isRequestId } from './usage.ts'
-import { rewriteModel, retryInput, retryModel } from './rewrite.ts'
+import { rewriteModel, retryInput } from './rewrite.ts'
 import { defaultModel, estimate, measured, type Model } from './neurons.ts'
 
 const routes = new Map([
@@ -149,10 +149,10 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
       retry: false,
       success: !!output,
       measured: first.cost,
-      nextHold: second && estimate(retryModel, second),
+      nextHold: second && estimate(defaultModel, second),
     })
     if (balance.retry && second) {
-      const result = await run(retryModel, (options) => env.AI.run(retryModel, second, options))
+      const result = await run(defaultModel, (options) => env.AI.run(defaultModel, second, options))
       output = result.output
       balance = await budget.settle(account, attempt.id, {
         retry: true,

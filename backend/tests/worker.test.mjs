@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { prepareAction } from '../src/actions.ts'
 import { readLimited } from '../src/body.ts'
 import { DAILY_BUDGET, defaultModel, estimate } from '../src/neurons.ts'
-import { retryInput, retryModel, rewriteModel } from '../src/rewrite.ts'
+import { retryInput, rewriteModel } from '../src/rewrite.ts'
 
 import { body, credential, ledgerFor, meter, origin, questions, sandbox } from './worker-fixture.mjs'
 
@@ -220,7 +220,7 @@ const rejectedEdit = JSON.stringify({ rewrite: 'Saya memimpin tim dan mencatat 5
 const acceptedEdit = JSON.stringify({ rewrite: 'Mencatat 15 pesanan.' })
 const primary = inputFor(edit.path, JSON.parse(edit.data))
 const rewriteHold = estimate(rewriteModel, primary)
-const retryHold = estimate(retryModel, retryInput(primary, 'id'))
+const retryHold = estimate(defaultModel, retryInput(primary, 'id'))
 const coachHold = estimate(defaultModel, inputFor('/v1/coach', body))
 
 test('one approved retry uses the original input and only one credit, even across concurrent replays', async (t) => {
@@ -234,7 +234,7 @@ test('one approved retry uses the original input and only one credit, even acros
   assert.equal(results.find((r) => r.status === 200).data.rewrite, 'Mencatat 15 pesanan.')
   assert.deepEqual(
     calls.map((c) => c.model),
-    ['@cf/aisingapore/gemma-sea-lion-v4-27b-it', '@cf/meta/llama-3.1-8b-instruct-fp8-fast'],
+    ['@cf/aisingapore/gemma-sea-lion-v4-27b-it', '@cf/ibm-granite/granite-4.0-h-micro'],
   )
   assert.deepEqual(calls[0].input.messages[1], calls[1].input.messages[1])
   assert.notEqual(calls[0].input.messages[0].content, calls[1].input.messages[0].content)

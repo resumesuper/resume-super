@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { prepareAction } from '../src/actions.ts'
 import { DAILY_BUDGET, MAX_HOLD, MICRO, MIN_HOLD, defaultModel, estimate, measured } from '../src/neurons.ts'
-import { retryInput, retryModel, rewriteModel } from '../src/rewrite.ts'
+import { retryInput, rewriteModel } from '../src/rewrite.ts'
 import { cases } from './quality-fixtures.mjs'
 import { evaluation } from './rewrite-evaluation.mjs'
 import { validation } from './rewrite-validation.mjs'
@@ -14,8 +14,8 @@ test('charge positive provider usage in millionths rounded up, including rejecte
   const usage = { neurons: 0.46417418122291565 }
   assert.equal(measured(defaultModel, { usage, response: 'invalid' }), 464175)
   assert.equal(measured(rewriteModel, { usage: { neurons: 6.301176071166992 } }), 6301177)
-  assert.equal(measured(retryModel, { usage: { neurons: 1.125 } }), 1125000)
-  assert.equal(measured(retryModel, { usage: { neurons: 1e-8 } }), 1)
+  assert.equal(measured(defaultModel, { usage: { neurons: 1.125 } }), 1125000)
+  assert.equal(measured(defaultModel, { usage: { neurons: 1e-8 } }), 1)
   assert.equal(measured(defaultModel, { usage: { neurons: 13000 } }), DAILY_BUDGET)
 })
 
@@ -24,7 +24,6 @@ test('complete provider token counts have a distinct exact rate per model', () =
   for (const [model, input, output] of [
     [defaultModel, 1542, 10158],
     [rewriteModel, 31876, 50488],
-    [retryModel, 4119, 34868],
   ]) {
     assert.equal(measured(model, { usage }), input * 150 + output * 27)
     assert.equal(measured(model, { usage: { prompt_tokens: 150, completion_tokens: 0 } }), input * 150)
@@ -87,7 +86,7 @@ test('all 192 fictional requests and fallback prompts fit and are priced indepen
   for (const item of [...cases, ...evaluation, ...validation, ...audit, ...blind]) {
     const { read, ...input } = prepareAction('/v1/rewrite', { ...item, retry: true })
     const primary = estimate(rewriteModel, input)
-    const fallback = estimate(retryModel, retryInput(input, item.language))
+    const fallback = estimate(defaultModel, retryInput(input, item.language))
     assert.ok(primary <= MAX_HOLD && primary > fallback && fallback >= MIN_HOLD)
   }
 })
