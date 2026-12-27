@@ -26,7 +26,7 @@ test('the header supports keyboard dismissal, outside clicks and links to the fe
   await resources.press('Enter')
   await links.locator('a[href="#project"]').press('Enter')
   await expect(page.locator('#project')).toBeInViewport()
-  await expect(page.locator('#project')).toContainText('plan to open source')
+  await expect(page.locator('#project')).toContainText('MIT license')
   const broken = await page
     .locator('a[href^="#"]')
     .evaluateAll((links) =>

@@ -1,7 +1,5 @@
-import { aiAvailable } from './ai-available'
-export { aiAvailable }
-// Never take an API origin from a URL, a draft or a message.
-export const api = 'http://127.0.0.1:18787'
+import { aiAvailable, api } from './ai-available'
+export { aiAvailable, api }
 export type Balance = {
   remaining: number
   resetAt: string
@@ -96,6 +94,7 @@ function parseBalance(data: Balance & { error?: string }): Balance {
   return { remaining: data.remaining, resetAt: data.resetAt, pending: data.pending, blocked }
 }
 async function request(path: string, token: string, signal: AbortSignal, body?: object) {
+  if (!aiAvailable) throw new APIError('unavailable')
   const headers = new Headers({ Authorization: 'Bearer ' + token })
   if (body) {
     headers.set('Content-Type', 'application/json')

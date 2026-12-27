@@ -4,6 +4,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY LICENSE tsconfig.json vite.config.ts index.html ./
 COPY editor/index.html ./editor/
+COPY scripts/pages-policy.ts ./scripts/
 COPY src/ ./src/
 COPY public/ ./public/
 RUN npm run build

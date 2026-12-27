@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { id } from './src/indonesian.ts'
 import { defineConfig, normalizePath } from 'vite'
+import { pagesPolicy } from './scripts/pages-policy.ts'
 import { templates } from './src/catalog.ts'
 import { creativeArt } from './src/creative-art.ts'
 import { editorIconSheet } from './src/editor-icons.ts'
@@ -64,6 +65,7 @@ export default defineConfig({
         this.emitFile({ type: 'asset', fileName: 'dashboard/index.html', source: editor.source })
       },
     },
+    pagesPolicy(),
   ],
   // Pre-bundle document tools during development. Otherwise the
   // first export can trigger Vite's dependency discovery reload.

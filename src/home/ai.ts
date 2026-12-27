@@ -85,7 +85,7 @@ export function initAIExample(root: HTMLElement) {
       <div class="ai-intro">
         <div class="ai-kicker"><svg aria-hidden="true"><use href="#spark"/></svg><span translate="no">ResumeSuper AI</span></div>
         <h2 id="ai-title">${t('Make your experience stand out', 'Tonjolkan pengalaman Anda')}</h2>
-        <p>${t('AI helps you highlight the skills each job calls for.', 'AI membantu Anda menyusun poin CV sesuai kebutuhan tiap posisi.')}</p>
+        <p>${aiAvailable ? t('AI helps you highlight the skills each job calls for.', 'AI membantu Anda menyusun poin CV sesuai kebutuhan tiap posisi.') : t('Compare a job and tailor a copy privately. This version works without AI.', 'Bandingkan lowongan dan sesuaikan salinan CV secara pribadi. Versi ini berjalan tanpa AI.')}</p>
       </div>
       <div class="ai-launch">
         <div class="tailor-links">
@@ -99,7 +99,7 @@ export function initAIExample(root: HTMLElement) {
       </div>
       <div class="ai-guide" id="ai-guide" ${guideOpen ? '' : 'hidden'}>
         <div>
-          <b>${t('AI credits', 'Kredit AI')}</b>
+          <b>${aiAvailable ? t('AI credits', 'Kredit AI') : t('About the optional AI service', 'Tentang layanan AI opsional')}</b>
           <p>${t('All six tools share 3 credits per Google account per UTC day. Only results that pass our checks use a credit. Request limits and a shared daily AI budget also apply.', 'Keenam fitur berbagi 3 kredit per akun Google per hari (UTC). Hanya hasil yang lolos pemeriksaan yang memakai satu kredit. Ada juga batas permintaan dan kuota AI harian bersama.')}</p>
           <p>${t('A valid suggestion uses one credit even if you keep the original. Signing in, failed checks and automatic retries use no extra credits.', 'Saran yang lolos pemeriksaan memakai satu kredit meski Anda tetap memakai teks asli. Masuk dan percobaan ulang otomatis tidak memakai kredit tambahan. Hasil yang tidak lolos pemeriksaan tidak mengurangi kredit Anda.')}</p>
           ${aiAvailable ? `<a class="ui-button" href="/dashboard/?account=1">${t('Sign in for AI', 'Masuk untuk AI')}</a>` : ''}
