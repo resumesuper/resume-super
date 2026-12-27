@@ -10,6 +10,7 @@ const local = process.argv.includes('--local')
 const dir = resolve(local ? 'tmp/pages-local' : 'tmp/pages')
 const site = 'https://resumesuper.github.io'
 const api = 'https://resumesuper-api.resumesuper.workers.dev'
+const stats = 'https://resumesuper-stats.resumesuper.workers.dev'
 const repo = 'https://github.com/resumesuper/resume-super'
 for (const item of readdirSync(dir, { recursive: true, withFileTypes: true })) {
   assert.ok(!item.name.startsWith('.') && !item.isSymbolicLink(), 'Unexpected hidden file or link')
@@ -34,15 +35,29 @@ async function check(origin, phone) {
     reducedMotion: 'reduce',
   })
   page.setDefaultTimeout(7500)
+  const counts = []
   const errors = [],
     scripts = new Set()
   page.on('pageerror', (e) => errors.push(e.name))
   page.on('console', (m) => {
     if (/content security policy/i.test(m.text())) errors.push(m.text().slice(0, 100))
   })
-  await page.route('**/*', (route) => {
+  await page.route('**/*', async (route) => {
     const req = route.request(),
       u = new URL(req.url())
+    if (active && u.origin === stats) {
+      assert.equal(req.method(), 'POST')
+      assert.equal(req.postData(), null)
+      assert.match(u.href.slice(stats.length), /^\/(new|daily|visit|editor|export)$/)
+      const headers = await req.allHeaders()
+      assert.equal(headers.origin, site)
+      for (const name of ['cookie', 'authorization', 'referer']) assert.equal(headers[name], undefined)
+      counts.push(u.pathname)
+      // A blocked counter must never prevent a download.
+      return phone
+        ? route.abort()
+        : route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': site } })
+    }
     const file = resolve(
       dir,
       '.' + decodeURIComponent(u.pathname) + (u.pathname.endsWith('/') ? 'index.html' : ''),
@@ -66,6 +81,7 @@ async function check(origin, phone) {
     await page.evaluate(() => document.fonts.ready)
     const policy = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content')
     assert.equal(policy.includes(api), !local)
+    assert.equal(policy.includes(stats), !local)
     assert.ok(policy.includes("object-src 'none'") && !policy.includes('unsafe-eval'))
     const inline = await page.locator('script:not([src])').allTextContents()
     const size =
@@ -79,6 +95,12 @@ async function check(origin, phone) {
     await page.getByRole('button', { name: 'Menu' }).tap()
     await page.locator('#language').selectOption('id')
     await page.keyboard.press('Escape')
+  }
+  const control = page.locator('#counts input')
+  await expect(control).toBeVisible({ visible: active })
+  if (active) {
+    await expect(control).toBeChecked()
+    await expect.poll(() => counts).toEqual(['/new'])
   }
   const project = page.locator('footer #project')
   await expect(
@@ -99,6 +121,7 @@ async function check(origin, phone) {
   await expect(page.locator('script, iframe, form')).toHaveCount(0)
   await expect(page.locator('article[lang="en"]')).toContainText('Google')
   await expect(page.locator('article[lang="id"]')).toContainText('Cloudflare')
+  await expect(page.locator('article a[href="/#counts"]')).toHaveCount(local ? 0 : 2)
   await expect(page.locator('header a[href="/"]')).toBeVisible()
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   await open('/dashboard/', '.desk-new')
@@ -131,6 +154,39 @@ async function check(origin, phone) {
       await expect(embedded).toHaveCSS('display', 'none')
     }
   }
+  if (active) {
+    await expect.poll(() => counts).toEqual(['/new', '/editor', '/export'])
+    await page.evaluate(() => {
+      localStorage.removeItem('resumesuper:counts')
+      sessionStorage.removeItem('resumesuper:counts')
+    })
+    await page.goto(site + '/#counts')
+    await expect(control).toBeInViewport()
+    await control.uncheck()
+    await page.goto(site + '/editor/?example=1')
+    await page.locator('.fullName').first().waitFor()
+    await page.goto(site + '/#counts')
+    await expect(control).not.toBeChecked()
+    assert.deepEqual(counts, ['/new', '/editor', '/export'])
+    await page.evaluate(() => localStorage.setItem('resumesuper:counts', '2020-01-01'))
+    await page.goto(site)
+    await expect.poll(() => counts.at(-1)).toBe('/daily')
+    await page.evaluate(() => sessionStorage.removeItem('resumesuper:counts'))
+    await page.reload()
+    await expect.poll(() => counts.at(-1)).toBe('/visit')
+    await page.addInitScript(
+      (signal) => {
+        Object.defineProperty(navigator, signal, { value: signal === 'doNotTrack' ? '1' : true })
+      },
+      phone ? 'doNotTrack' : 'globalPrivacyControl',
+    )
+    await page.reload()
+    await expect(control).toBeDisabled()
+    await expect(control).not.toBeChecked()
+    await page.goto(site + '/editor/?example=1')
+    await page.locator('.fullName').first().waitFor()
+    assert.deepEqual(counts, ['/new', '/editor', '/export', '/daily', '/visit'])
+  } else assert.deepEqual(counts, [])
   assert.deepEqual(errors, [])
   await page.close()
 }

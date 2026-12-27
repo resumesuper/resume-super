@@ -1,3 +1,4 @@
+import { count } from './usage'
 import { portfolio } from './catalog'
 import { aiAvailable } from './ai-available'
 import './editor.css'
@@ -53,6 +54,8 @@ import './touch.css'
 import './editing.css'
 import './sidebar.css'
 import { readCaret, restoreCaret, type Caret } from './selection'
+
+if (import.meta.env.MODE === 'pages') count()
 
 type EditorPosition = { cover: boolean; field: string; caret?: Caret; top: number; left: number }
 let history = new History<EditorPosition>()
@@ -1825,6 +1828,7 @@ function finishExport(mode: ExportMode, name = exportName()) {
     a.href = URL.createObjectURL(new Blob([text + '\n'], { type: 'text/plain;charset=utf-8' }))
     a.download = name.replace(/[/\\:*?"<>|]/g, '-') + '.txt'
     a.click()
+    if (import.meta.env.MODE === 'pages') count('export')
     setTimeout(() => URL.revokeObjectURL(a.href), 30000)
     return
   }
@@ -1908,6 +1912,7 @@ async function download(word = false, name = exportName(), standard = false) {
     paginate()
     if ('exportWord' in module) await module.exportWord(name, data.design)
     else await module.exportPdf(name)
+    if (import.meta.env.MODE === 'pages') count('export')
     toast(word ? 'Your editable Word file is ready.' : 'Your PDF is ready.')
   } catch (error) {
     if (word) {

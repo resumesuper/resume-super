@@ -4,7 +4,7 @@ This guide covers the standalone editor and the project’s GitHub Pages build. 
 
 ## Your browser holds the drafts
 
-Editing, importing a file, comparing pasted job descriptions, generating a document and restoring a backup run in your browser. The app includes its own fonts and has no analytics. It does not create an online account or sync your documents.
+Editing, importing a file, comparing pasted job descriptions, generating a document and restoring a backup run in your browser. The app includes its own fonts. The standalone build has no analytics. It does not create an online account or sync your documents.
 
 The [draft store](src/storage.ts) uses IndexedDB. Your documents, version history, Trash, reusable text and preferences are tied to a browser profile and site address. Anyone who can use that profile may be able to read them. A private window can discard its storage when closed. Browser cleanup, device loss or switching to a different address can make work inaccessible.
 
@@ -21,9 +21,18 @@ At `https://resumesuper.github.io`, [GitHub Pages logs visitors’ IP addresses 
 | Action | What leaves your device |
 | --- | --- |
 | Open the app or use a tool for the first time | The site serves HTML, fonts, previews and code. A host can see ordinary request information such as your IP address and requested path. The editor loads some modules on demand, so a page that is already open may still need a connection. |
+| Use the hosted site with [usage counts](#hosted-usage-counts) enabled | The stats service receives a fixed event name and ordinary connection information. |
 | Paste job text and compare locally | The comparison runs in the tab. The app keeps the posting out of saved drafts and backups unless you explicitly copy wording into your document. |
 | Confirm **Load job** for a supported link | The [job importer](src/job-providers.ts) requests the public company and job ID from Greenhouse, Lever or SmartRecruiters. The board sees the connection, including your IP address. Paste text to avoid this request. |
 | Follow an external link in a document | Your browser opens the destination. Check links and contact details before sharing a file. |
+
+## Hosted usage counts
+
+On [resumesuper.github.io](https://resumesuper.github.io/), the hosted build counts visits, editor opens and generated PDF, Word and text downloads. It estimates daily and first-time browsers. To opt out, [uncheck **Allow anonymous usage counts in this browser**](https://resumesuper.github.io/#counts). The preference page and privacy policy can be opened directly without sending a count. We also skip counting when the browser signals Do Not Track or Global Privacy Control, or storage is unavailable. This applies independently of Google sign-in.
+
+The [counter](src/usage.ts) saves the last counted UTC date in local storage and tab storage, or an off preference in local storage. Clearing site data resets this choice. We use no tracking cookies, visitor IDs or fingerprints. The browser sends an empty request to a fixed event address on `resumesuper-stats.resumesuper.workers.dev`. The request excludes referrers, document links, names, content, credentials and Google account data. [Cloudflare](https://www.cloudflare.com/privacypolicy/) handles normal connection information, including IP addresses.
+
+A [separate Worker](backend/src/stats.ts) increments daily totals in a private database. Those totals have no scheduled expiration. We store no individual activity records or IP addresses in the database. Worker logs are disabled. Blocking counts does not affect editing, exporting or the AI allowance. Development, standalone, Docker and emergency Pages builds omit counting.
 
 ## Optional AI pilot
 

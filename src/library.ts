@@ -1,3 +1,4 @@
+import { count } from './usage'
 import { portfolio } from './catalog'
 import { createResume, section, type Resume } from './model'
 import { includesExample, validateDraft } from './backup'
@@ -122,6 +123,7 @@ export function library(hooks: Hooks) {
     $('#example').hidden = !doc.sample
     document.body.classList.toggle('example-mode', doc.sample)
     hooks.open(doc.data, focus, letter)
+    if (import.meta.env.MODE === 'pages') count('editor')
   }
   const suggested: Record<string, string> = {
     editorial: 'Stories and publications',

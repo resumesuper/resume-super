@@ -38,7 +38,7 @@ These previews use the same fictional application. Select an image for a closer 
 3. **Check the result.** Preview your resume and cover letter. Download the chosen design or a single-column PDF with selectable text. Word and plain text exports are available too. Use browser print for unsupported characters. Word can reflow, and PDF reading order can vary by reader.
 4. **Tailor a copy.** Compare a pasted posting locally, choose relevant examples and keep your original intact. Use version history or Trash to recover edits.
 
-The app has no analytics. Loading a public job link contacts that board after confirmation. The standard build keeps AI off. The [dedicated GitHub Pages build](docs/LAUNCH.md) can offer optional Google sign-in and Cloudflare AI. Only use AI with text you choose to share. See [what stays on your device](PRIVACY.md).
+The standalone app has no analytics. The hosted site collects [aggregate usage counts](PRIVACY.md#hosted-usage-counts) with a [browser opt-out](https://resumesuper.github.io/#counts). Loading a public job link contacts that board after confirmation. The standard build keeps AI off. The [dedicated GitHub Pages build](docs/LAUNCH.md) can offer optional Google sign-in and Cloudflare AI. Only use AI with text you choose to share. See [what stays on your device](PRIVACY.md).
 
 ## Verify changes
 

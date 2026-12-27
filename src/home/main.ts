@@ -1,3 +1,4 @@
+import { allowed, count, hosted, key } from '../usage'
 import './features.css'
 import './closing.css'
 import { industries } from './industries'
@@ -198,4 +199,32 @@ else {
   prepareFonts()
   waves()
   returning()
+}
+
+if (import.meta.env.MODE === 'pages' && hosted) {
+  const control = document.querySelector<HTMLInputElement>('#counts input')!
+  const sync = () => {
+    try {
+      control.disabled = !allowed()
+      control.checked = allowed() && localStorage.getItem(key) !== 'off'
+    } catch {
+      control.checked = false
+      control.disabled = true
+    }
+  }
+  control.onchange = () => {
+    try {
+      if (control.checked) {
+        localStorage.removeItem(key)
+        count()
+      } else localStorage.setItem(key, 'off')
+    } catch {
+      sync()
+    }
+  }
+  sync()
+  addEventListener('storage', sync)
+  addEventListener('pageshow', sync)
+  document.getElementById('counts')!.hidden = false
+  if (location.hash !== '#counts') count()
 }

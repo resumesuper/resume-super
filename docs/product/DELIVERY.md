@@ -1,5 +1,11 @@
 # Verification results
 
+## Hosted usage counts
+
+Local checks on 27 December 2026 used isolated profiles, fictional data and intercepted network requests. Both modes passed `npm run check:pages`. The largest initial entry measured 49,959 gzip bytes on an emulated Indonesian phone. Chromium verified the five empty request paths, blocked counting during PDF export, opt-out, browser privacy signals, a copied origin and a hidden frame. Additional WebKit and Firefox checks opened the preference link directly, opted out, opened an example, then opted back in. The standalone and test builds retained identical JavaScript and CSS. Neither the emergency nor standalone files contained the stats endpoint.
+
+All 99 backend tests and three simulated Pages AI journeys passed. The local D1 test covered payload rejection, rate limiting, missing storage, daily increments and the private overview. These checks do not establish physical device coverage, the number of distinct people or delivery through real-world content blockers.
+
 ## Standalone editor
 
 Local checks on 25 December 2026 used the application at `ecd8e9b` with fictional documents in isolated browser profiles. See [how to repeat the checks](../DEVELOPMENT.md#verify-changes), the [journey index](JOURNEYS.md) and the [release checklist](../RELEASE.md).
