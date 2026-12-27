@@ -20,7 +20,7 @@
     "jose": "6.3.1"
   },
   "devDependencies": {
-    "esbuild": "^0.27.0",
+    "esbuild": "0.28.2",
     "miniflare": "5.20261216.0",
     "prettier": "3.10.3",
     "typescript": "5.9.3",
