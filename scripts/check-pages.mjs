@@ -101,6 +101,19 @@ async function check(origin, phone) {
         .toString(),
       '%PDF-',
     )
+    if (!phone) {
+      const parent = 'https://embed.example.org/'
+      await page.route(parent, (route) =>
+        route.fulfill({
+          contentType: 'text/html',
+          body: `<iframe src="${site}/editor/?example=1"></iframe>`,
+        }),
+      )
+      await page.goto(parent)
+      const embedded = page.frameLocator('iframe').locator('html')
+      await expect(embedded).toHaveCount(1)
+      await expect(embedded).toHaveCSS('display', 'none')
+    }
   }
   assert.deepEqual(errors, [])
   await page.close()

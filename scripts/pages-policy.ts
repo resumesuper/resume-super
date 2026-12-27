@@ -27,16 +27,22 @@ export function pagesPolicy(): Plugin {
       for (const name of ['index.html', 'dashboard/index.html', 'editor/index.html']) {
         const page = bundle[name]
         if (page?.type !== 'asset' || typeof page.source !== 'string') this.error('Missing page ' + name)
-        const html = page.source.replace(
+        const linked = page.source.replace(
           '<!-- pages-links -->',
           '<a href="https://github.com/resumesuper/resume-super" data-id="Kode sumber di GitHub">Source on GitHub</a> · ' +
             '<a href="/LICENSE.txt" data-id="Lisensi MIT">MIT license</a> · ' +
             '<a href="https://github.com/resumesuper/resume-super/blob/main/PRIVACY.md" data-id="Privasi">Privacy</a>',
         )
-        // The early language switch is the only inline script. Hash the
-        // final bytes so the policy doesn't need to allow arbitrary scripts.
+        // Pages cannot set the frame-ancestors HTTP header via a meta tag.
+        // Hide the UI until the top-level document can opt in to displaying it.
+        const html = linked.replace(
+          /<meta charset="utf-8"\s*\/?>/i,
+          '$&<style>html:not([data-top]){display:none!important}</style>' +
+            '<script>if(self===top)document.documentElement.dataset.top=""</script>',
+        )
+        // Hash the guard and early language switch after Vite's transforms.
         const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
-        if (inline.length !== (name === 'index.html' ? 1 : 0)) this.error('Unexpected inline script count')
+        if (inline.length !== (name === 'index.html' ? 2 : 1)) this.error('Unexpected inline script count')
         const hashes = inline.map(
           ([, code]) =>
             "'sha256-" + createHash('sha256').update(code.replace(/\r\n/g, '\n')).digest('base64') + "'",

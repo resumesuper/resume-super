@@ -14,10 +14,11 @@ const mtime = new Date(Number(git('show', '-s', '--format=%ct', commit)) * 1000)
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version
 assert.match(version, /^\d+\.\d+\.\d+$/)
 const name = 'resumesuper-' + version
+const pages = process.argv.includes('--pages')
 const root = 'tmp/releases'
 mkdirSync(root, { recursive: true })
 const work = mkdtempSync(join(root, 'build-'))
-const output = join(root, name + '-' + commit.slice(0, 12))
+const output = join(root, name + '-' + commit.slice(0, 12) + (pages ? '-pages' : ''))
 const checksums = []
 function save(suffix, bytes) {
   const filename = name + '-' + suffix + '.zip'
@@ -26,10 +27,11 @@ function save(suffix, bytes) {
 }
 
 try {
-  // Both ZIPs use the commit time, so repeating a local build doesn't change
+  // All ZIPs use the commit time, so repeating a local build doesn't change
   // their checksums just because the clock advanced.
   const archive = git('archive', '--format=zip', '--prefix=' + name + '/', commit)
-  for (const [path, data] of Object.entries(unzipSync(archive))) {
+  const source = unzipSync(archive)
+  for (const [path, data] of Object.entries(source)) {
     if (path.endsWith('/')) continue
     assert.ok(path.startsWith(name + '/') && !path.split('/').includes('..'))
     const file = join(work, path)
@@ -42,24 +44,53 @@ try {
   npm('ci', '--prefer-offline', '--no-audit', '--no-fund')
   npm('run', 'check:notices')
   npm('run', 'build')
-  const site = {}
-  function collect(folder, prefix = '') {
+  function collect(folder, site, prefix = '') {
     for (const item of readdirSync(folder, { withFileTypes: true })) {
       const path = join(folder, item.name)
-      if (item.isDirectory()) collect(path, prefix + item.name + '/')
+      assert.ok(!item.name.startsWith('.') && !item.name.endsWith('.map'))
+      if (item.isDirectory()) collect(path, site, prefix + item.name + '/')
       else {
-        assert.ok(item.isFile() && !item.name.startsWith('.') && !item.name.endsWith('.map'))
+        assert.ok(item.isFile())
         site[prefix + item.name] = readFileSync(path)
       }
     }
   }
-  collect(join(cwd, 'dist'))
-  for (const path of ['index.html', 'editor/index.html', 'dashboard/index.html']) assert.ok(site[path], path)
-  assert.deepEqual(site['LICENSE.txt'], readFileSync(join(cwd, 'LICENSE')))
-  assert.deepEqual(site['third-party-notices.txt'], readFileSync(join(cwd, 'public/third-party-notices.txt')))
+  function saveSite(folder, label) {
+    const site = {}
+    collect(join(cwd, folder), site)
+    for (const path of ['index.html', 'editor/index.html', 'dashboard/index.html'])
+      assert.ok(site[path], path)
+    assert.deepEqual(site['LICENSE.txt'], Buffer.from(source[name + '/LICENSE']))
+    assert.deepEqual(
+      site['third-party-notices.txt'],
+      Buffer.from(source[name + '/public/third-party-notices.txt']),
+    )
+    save(label, zipSync(site, { level: 6, mtime }))
+  }
   mkdirSync(output, { recursive: true })
   save('source', archive)
-  save('static', zipSync(site, { level: 6, mtime }))
+  saveSite('dist', 'static')
+  if (pages) {
+    npm('run', 'check:pages')
+    saveSite('tmp/pages', 'pages-ai')
+    saveSite('tmp/pages-local', 'pages-local')
+    // Allowlist the files for the separate site repo. Never copy .git,
+    // generated assets, project configuration or a private working tree.
+    const repo = 'resumesuper.github.io/'
+    assert.match(commit, /^[0-9a-f]{40}$/)
+    save(
+      'pages-repository',
+      zipSync(
+        {
+          [repo + 'LICENSE']: source[name + '/LICENSE'],
+          [repo + 'README.md']: source[name + '/deploy/pages/README.md'],
+          [repo + '.github/workflows/pages.yml']: source[name + '/deploy/pages/.github/workflows/pages.yml'],
+          [repo + 'source.sha']: Buffer.from(commit + '\n'),
+        },
+        { level: 6, mtime },
+      ),
+    )
+  }
   writeFileSync(join(output, 'SHA256SUMS'), checksums.join('\n') + '\n')
   console.log('Local archives for ' + commit + ' in ' + output)
 } finally {

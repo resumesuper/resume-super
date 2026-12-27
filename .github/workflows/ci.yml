@@ -44,8 +44,10 @@ jobs:
         run: npx playwright install --with-deps chromium firefox webkit
       - name: Check formatting, build and run browser suites in order
         run: npm run verify
-      - name: Verify clean source and static packaging locally
-        run: npm run release:local
+      - name: Build and check the Pages and emergency sites
+        run: npm run check:pages
+      - name: Package the committed source, static sites and separate Pages repository locally
+        run: npm run prepare:pages
       - name: Exercise the read-only Compose service
         run: |
           docker compose up --build --detach
@@ -63,3 +65,9 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           npm run verify
           npm run test:browser
+      - name: Check the Worker production bundle without a Cloudflare account
+        working-directory: backend
+        run: npm run check:production
+      - name: Exercise the Pages site with simulated Google and Cloudflare services
+        working-directory: backend
+        run: npm run test:pages
